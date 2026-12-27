@@ -9,7 +9,7 @@ How to read it:
 - Square brackets are slots the site fills from the data: `[n]`, `[Name]`, `[date]`. No count, date, version or price is typed.
 - **Limit** counts characters with spaces, from `screens.md` section 6. "assumed" means no file gave one and the line was kept short on my own judgement. A slot is counted at the longest value it holds today.
 - **Number from** says where each number comes from.
-- Apostrophes are typed straight here, as in the glossary. On the page print the curly one (’), as the page data does. The report's own text (section 5) stays straight, so that it survives an address and a paste.
+- Apostrophes are typed straight here, as in the glossary. On the page print the curly one (’), as the page data does. The report's own text (section 5) stays straight, so that it survives an address and a paste. Lines 7.1 and 4.30 are Grinding Gear Games' sentence and are printed character for character as typed here.
 - Game terms keep the game's capitals: Resistances, Life, Mana, Accuracy, Critical hits is ours and lower case after its first letter.
 
 ## 1. Home page
@@ -68,7 +68,7 @@ Everything else on these pages is a glossary label, the game's wording, or a sen
 
 ## 4. How we work it out
 
-One page. Three part headings are the designer's (`screens.md` 4.5); two more are added here because the brief asks for their content (see hand-back). A first sentence in bold is set in weight 600.
+One page. Three part headings are the designer's (`screens.md` 4.5); two more are added here because the brief asks for their content (see hand-back). A first sentence in bold is set in weight 600. Rows stand in page order; 4.32 and 4.33 were added later and numbered last, so that older numbers still point at the same lines.
 
 ### 4.1 Title and opening
 
@@ -76,6 +76,7 @@ One page. Three part headings are the designer's (`screens.md` 4.5); two more ar
 | --- | --- | --- |
 | 4.1 | How we work it out | glossary |
 | 4.2 | Every number on this site is a sum you can redo. This page says where the sums come from, what they assume and what they leave out. | 140, assumed |
+| 4.32 | The team that makes these pages uses AI, and the site's owner directs it. That is who "we" means on this site. | 120, assumed. Under 4.2, as a line of its own. Said here once and nowhere else. |
 
 ### 4.2 How sure we are
 
@@ -142,20 +143,19 @@ Added heading.
 | --- | --- |
 | 4.27 | Open a step on a skill page and press "I played this". Say whether it worked, then send the report on GitHub, which needs a free account, or copy it. A person reads each report before a label changes. |
 
-### 4.7 Free, open, and not the game's makers
+### 4.7 Free and open
 
 Sits last, above the page foot.
 
 | # | Text | Number from |
 | --- | --- | --- |
-| 4.28 | Why it works is free. There is no sign-in and nothing to pay for. Our own files are open under the MIT licence, for anyone to reuse. | none |
+| 4.28 | Why it works is free. It takes no money and carries no adverts, and uses none of the game's art or logos. The game's names and wording belong to Grinding Gear Games. | none |
+| 4.30 | This product isn't affiliated with or endorsed by Grinding Gear Games in any way. | none. Grinding Gear Games' own sentence, word for word, straight after 4.28 as a line of its own. Never reworded, shortened or joined to another sentence. See 9.1. |
+| 4.33 | There is no sign-in. Our own files are open under the MIT licence, for anyone to reuse. | none |
 | 4.29 | Our files, free to reuse, on GitHub | none |
-| 4.30 | Why it works is not made by or connected with Grinding Gear Games. Path of Exile 2 is their game, and its names and wording are theirs. We use none of its art. | none |
 | 4.31 | See what people are playing on poe.ninja | none |
 
 `GAP 4-A`: there is no way to reach us other than GitHub. No file names a mailbox, so this page gives no address.
-
-`GAP 4-B`: `research.md` (Unknown 6) says nobody has read Grinding Gear Games' rules for fan sites, or whether they ask for a set "not affiliated" wording. 4.30 and the page foot use our own wording until someone has.
 
 ## 5. "I played this"
 
@@ -245,7 +245,7 @@ On every page, in this order (`screens.md` 2.20).
 
 | # | Text | Limit |
 | --- | --- | --- |
-| 7.1 | Why it works is not made by or connected with Grinding Gear Games. Path of Exile 2 is their game. | glossary |
+| 7.1 | This product isn't affiliated with or endorsed by Grinding Gear Games in any way. | 82 characters, exact. Grinding Gear Games' own sentence, word for word: a line of its own, in plain view on every page, never behind a press. No second line of ours says the same thing beside it. See 9.1. |
 | 7.2 | The sums are done with Path of Building. Its data is used under the MIT licence. | glossary |
 | 7.3 | How we work it out | glossary |
 | 7.4 | Our files, free to reuse, on GitHub | 40 |
@@ -267,3 +267,14 @@ Words a screen reader says and a sighted reader does not see. Assumed limits thr
 - Patch notes: nothing is released yet.
 - Sentences on worked pages: `content/*.json` and `tools/make-pages.py`.
 - "After a report" lines from the feel guide's samples ("Your report is sent. Thank you."): retired by the plan review. The page cannot know.
+
+### 9.1 The one sentence that is not ours
+
+Lines 7.1 and 4.30 are not written by us and are never edited. The open question once marked 4-B is closed.
+
+- **The sentence:** "This product isn't affiliated with or endorsed by Grinding Gear Games in any way."
+- **Where it comes from:** Grinding Gear Games' developer documents, pathofexile.com/developer/docs, under "Third-Party Notice". Read by the producer on 27 December 2026 and passed to the writer as a checked fact; the writer has not opened the page.
+- **What it asks:** every public application includes exactly this sentence in a visible location. So it stands in the page foot on every page, and once more at the end of "How we work it out".
+- **The same notice also says**, in its words: a project may not be presented "in a way that could be construed as it being developed or officially authorised by Grinding Gear Games"; it bars "using our company or game logos in a way that imitates official platforms"; and "we cannot allow our Intellectual Property to be used to generate commercial revenue". Line 4.28 answers each in our own voice: no art or logos, no money, no adverts, and the game's names and wording are theirs.
+- **Retired with this:** our own line "Why it works is not made by or connected with Grinding Gear Games. Path of Exile 2 is their game." It is not shown anywhere, so that the notice is not said twice in two wordings.
+- **If the notice changes,** the sentence here changes with it, and the date above with it.

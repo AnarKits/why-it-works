@@ -24,7 +24,7 @@ Every claim carries one of three labels:
 
 - Sums are made with [Path of Building for Path of Exile 2](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2) (MIT licence), and the list of game pieces comes from its open data.
 - Orb prices come from poe.ninja's economy lists, read hourly by one job on GitHub and never from a visitor's device.
-- Game text and names belong to Grinding Gear Games. This project is not made by or connected with Grinding Gear Games, and uses none of its art.
+- Game text and names belong to Grinding Gear Games, and none of its art or logos is used. This product isn't affiliated with or endorsed by Grinding Gear Games in any way.
 - Links to the official trade site are built on the page and only ever pressed by a person.
 
 Our own work is under the MIT licence (`LICENSE`).

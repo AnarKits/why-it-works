@@ -134,7 +134,7 @@ How to read the table:
 | *not worked out line* | "[Name] is not worked out yet. So far we have worked out [n] skills and [n] unique items." Then the worked-out names, each a link. The counts are read from the names list and written as figures ("5 skills and 2 unique items"); none is typed. | The page of any other name |
 | *no script line* | "With scripts off, this page can't show a name. Every name is on the home page." | The page of any other name, scripts off |
 | There is no page at this address. | The page-not-found line, and the line for an address that names nothing. | Page not found, the page of any other name |
-| *footer line* | "Why it works is not made by or connected with Grinding Gear Games. Path of Exile 2 is their game." | Foot of every page |
+| *footer line* | "This product isn't affiliated with or endorsed by Grinding Gear Games in any way." Grinding Gear Games' own sentence, from the "Third-Party Notice" in its developer documents (pathofexile.com/developer/docs, read 27 December 2026), which asks for exactly this wording in a visible place. Word for word, a line of its own, never reworded or shortened, and with its straight apostrophe as typed. Changed 27 December 2026. | Foot of every page, end of How we work it out |
 | *credit line* | "The sums are done with Path of Building. Its data is used under the MIT licence." | Foot of every page |
 | Our files, free to reuse, on GitHub | The link to the repository. Changed from the working label "The source, free to reuse, on GitHub": "the source" is a programmer's word. | Foot of every page, How we work it out |
 | How sure we are; Where the numbers come from; What every sum rests on | The three part headings of "How we work it out". Every status label links to the first. | How we work it out |
@@ -144,6 +144,7 @@ How to read the table:
 | Find one, Find it (alone) | Retired. Always followed by "on the trade site". | Was: older drawing |
 | Yes, it does / No, it doesn't | Retired (older drawing). Read as a question about the reader. Use "I played this", then "It worked" / "It didn't work". | Was: combination page |
 | DPS, PoB | Not used. "damage a second", "Path of Building". | Nowhere |
+| Why it works is not made by or connected with Grinding Gear Games. Path of Exile 2 is their game. | Retired 27 December 2026. Use the footer line, which is Grinding Gear Games' own sentence. No line of ours repeats it in other words. | Was: foot of every page |
 | Skill, Support gem, Unique item (as search kinds) | Retired 27 December 2026. Search kinds are "Skill" and "Unique item". | Was: search results |
 | All support gems | Retired with the list it named. | Was: home page |
 | Sent, Your report is sent, It didn't send | Never used. The page cannot know. The only states are "Opened" and "Copied". | Nowhere |

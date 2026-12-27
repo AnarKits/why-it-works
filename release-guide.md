@@ -1,0 +1,78 @@
+# Release guide
+
+Written by the producer (no release-guide job was staffed), 27 December 2026, for the owner. It describes the build saved under `snapshots/` on that day. The team that made this site uses AI: code, text and the marks on the page were all made that way, and the numbers come from Path of Building.
+
+## What was built
+
+FILLED AT THE CHECKPOINT
+
+## Placeholders and known issues
+
+FILLED AT THE CHECKPOINT
+
+## Setup and run
+
+You need nothing installed to look at the site. It is a folder of ordinary web pages.
+
+**To look at it on your PC**
+
+1. Open github.com/AnarKits/why-it-works in your browser. *You see the list of files.*
+2. Press the green **Code** button, then **Download ZIP**. *A file named `why-it-works-main.zip` lands in Downloads.*
+3. Right-click the zip, **Extract All**, **Extract**. *A folder `why-it-works-main` opens.*
+4. Open the folder `docs` inside it and double-click `index.html`. *The home page opens in your browser, with a search box and the five worked skills.*
+5. First thing to try: type `comet`, press Enter, then press step 7. *The step opens and shows its sum, ending in 1,355 a second at level 65.*
+
+To remove it, delete the zip and the folder. Nothing else was put on your PC.
+
+Opened this way on Windows: not tested (it was opened from a folder on the team's Linux machine, in the Chromium browser).
+
+**To rebuild the pages after a change** (only needed if someone edits the files under `site/` or `data/`)
+
+Needs Node.js, the same one Rook uses. To check you have it: open a Command Prompt in the folder and type `node --version`; any version from 20 up is fine.
+
+1. In the `why-it-works-main` folder, click the address bar, type `cmd`, press Enter. *A black window opens in that folder.*
+2. Type `node site/build.js` and press Enter. *It lists the pages it wrote into `docs`.*
+3. Type `node --test site/test/` and press Enter. *It ends with a line of counts; "fail 0" means every check passed.*
+
+Run on Windows: not tested. Both commands were run on Linux.
+
+**To work the numbers again after a game patch**
+
+This is a job for a later session with the team, not for you by hand: it needs a Linux machine and about a minute a skill. `tools/README.md` says how. The script that sets it up from nothing, `tools/setup-work.sh`, was run on 27 December 2026 and reproduced Comet's figures.
+
+## Publish steps
+
+The site is **not public yet**. Switching it on is your decision and takes about two minutes. It costs nothing: GitHub's hosting is free for a public repository on a free account (read in GitHub's own help pages on 27 December 2026).
+
+**Before you switch it on**
+
+- Read "Placeholders and known issues" above and decide which you accept.
+- Open the pages as in Setup and run and press a few trade links yourself. Nobody on the team pressed one.
+- Once it is on, anyone with the address can read it. There is no private setting on a free account (not checked: stated from memory in the research notes). To take it down again, see the last step.
+
+**Steps**
+
+1. Sign in to GitHub and open github.com/AnarKits/why-it-works.
+2. Press **Settings** (top row of the repository), then **Pages** in the left column.
+3. Under **Build and deployment**, set **Source** to **Deploy from a branch**.
+4. Under **Branch**, choose `main` and the folder `/docs`, then press **Save**. *The page says a site is being built. This is the step that makes it public.*
+5. Wait a minute or two and reload the Pages setting. *It shows "Your site is live at https://anarkits.github.io/why-it-works/".*
+6. Open that address. Try the search, a skill page, an item page, and a made-up address such as `…/why-it-works/nothing-here` to see the "page not found" page. Not tested: the team could not switch hosting on, so links and the not-found page were only checked from a folder and a local server.
+7. For "I played this" to sort reports, make the label once: **Issues**, **Labels**, **New label**, name it `played`, **Create label**. Without it the reports still arrive; they just carry no label.
+8. To take the site down: **Settings**, **Pages**, set the branch to **None**, **Save**.
+
+**What goes public:** the whole repository already is public. The website itself is only the `docs` folder. Nothing private of yours is in either: the files call you "the owner" and hold no email address.
+
+**If anyone asks whether AI was used:** yes. The code, the text, the marks and the page layouts were made by an AI team that you directed; the numbers are Path of Building's, run by that team. The site's own "How we work it out" page says so.
+
+**Licences to keep with the files:** `LICENSE` (MIT, for our own work: your choice to confirm or change), the fonts' licence files in `docs/assets/fonts/` (SIL Open Font License: the fonts may be used and shipped free, and must keep their licence file beside them), and the credit to Path of Building (MIT) in `README.md`.
+
+## Likely errors
+
+FILLED AT THE CHECKPOINT
+
+## How to resume
+
+Keep the repository: it is the whole project. To pick it up again, start a new conversation, attach github.com/AnarKits/why-it-works and say "continue Why it works". The team reads `status.md` first: it records the stage reached, what is open, every decision, and what comes next. The last build that was checked is under `snapshots/`, named in `status.md` under Snapshots.
+
+After a game patch, ask for "the sums run again": the pages carry the game version they were worked for, and say so when it is older than the game.
