@@ -1,6 +1,6 @@
 # Release guide
 
-Written by the producer (no release-guide job was staffed), 27 December 2026, for the owner. It describes the build saved under `snapshots/` on that day. The team that made this site uses AI: code, text and the marks on the page were all made that way, and the numbers come from Path of Building.
+Written by the producer (no release-guide job was staffed), 27 December 2026, for the owner. It describes the build saved under `snapshots/2026-12-27-polish/` on that day (commit `410ccd5`), which is the same as `docs/`. The team that made this site uses AI: code, text and the marks on the page were all made that way, and the numbers come from Path of Building.
 
 ## What was built
 
@@ -43,6 +43,7 @@ Nothing on the pages is a stand-in picture: the marks beside names are our own d
 - A page does not yet warn when the game has moved on from the version it was worked out for.
 - There is no contact route but GitHub, and no place to post a copied report without a GitHub account.
 - With scripts switched off in the browser, a name that is not worked out cannot show the game's words for it. The seven worked pages and "How we work it out" read in full without scripts.
+- The three unique items named Grand Spectrum are told apart by their base in the lists ("Grand Spectrum, Ruby"), but typing "ruby" in the search finds nothing, and on a phone the search list breaks that row onto two lines.
 - A visitor cannot tick off the steps they already have. The page says to start at the first step not yet done, and that the numbers are not their character's.
 
 **Open questions only the game can answer**

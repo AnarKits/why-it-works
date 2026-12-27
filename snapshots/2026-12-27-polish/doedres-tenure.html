@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<!-- Doedre's Tenure: the page of a unique item on Why it works. It holds the item's lines in the game's words with what each means, keep or sell, and the skills it suits. Made by site/build.js from the files in data/. Do not edit it by hand: change the data or the page maker, then run "node site/build.js". -->
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doedre&#39;s Tenure: Why it works</title>
+<script>document.documentElement.className = 'js' + (window.matchMedia && window.matchMedia('(max-width: 719px)').matches ? ' narrow' : '');</script>
+<link rel="stylesheet" href="assets/app.css">
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+<script type="application/json" id="site-words">{"base":"","site":"Why it works","worked":"Worked out","notWorked":"Not worked out yet","allOnHome":"All {n}, on the home page","empty":"No skill or unique item is called “{q}”. Search by the name the game gives it, such as Comet.","close":"Close","gamesWords":"The game's own words","noWording":"The data we use holds no lines for it.","matchOne":"1 name matches.","matchMany":"{n} names match.","isNotWorked":"{name} is not worked out yet.","notChecked":"We have not checked these lines against a build, and nothing here says whether {name} is worth using.","noPage":"There is no page at this address.","allSkills":"All skills","allItems":"All unique items","title":"{name}: Why it works","kindItem":"Unique item","clear":"Clear","askTitle":"Asked for: {name}","askOpened":"Opened","titleNoName":"Not worked out yet. Why it works","kindSupport":"Support gem","kindPassive":"Passive","stepOnPage":"Step {n} on {page}’s page","usedOnePre":"{name} is ","usedOneLink":"step {n} on {page}’s page","usedManyPre":"{name} is a step on {n} pages: ","usedEach":"{page} (step {n})","usedAnd":" and ","usedWearPre":"{name} is in ","usedWearLink":"what you wear on {page}’s page"}</script>
+<script src="assets/names.js" defer></script>
+<script src="assets/app.js" defer></script>
+</head>
+<body class="page-item">
+<header class="bar">
+<div class="wrap bar-in">
+<a class="site-name" href="index.html">Why it works</a>
+<form class="search" role="search" action="index.html" method="get">
+<label class="vh" for="q">Find a skill or an item</label>
+<div class="search-box">
+<input id="q" name="q" type="text" maxlength="60" placeholder="A skill, or an item you found" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="q-list" aria-autocomplete="list">
+<button type="button" class="search-clear" aria-label="Clear the search" hidden>Clear</button>
+</div>
+<ul class="search-list" id="q-list" role="listbox" aria-label="Find a skill or an item" hidden></ul>
+</form>
+<a class="search-off" href="index.html">Find a skill or an item on the home page</a>
+<a class="bar-how" href="how.html">How we work it out</a>
+</div>
+</header>
+<main class="wrap">
+<div class="item">
+<div class="page-head">
+<p class="back"><a href="index.html#all-items">All unique items</a></p>
+<h1><svg class="mk mk-unique" width="14" height="14" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="7" height="7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="is-unique">Doedre&#39;s Tenure</span></h1>
+<p class="lead">Gloves that add a great deal of Spell Damage and make every cast a little longer.</p>
+<p class="status"><b><a href="how.html#how-sure">Adds up on paper</a>.</b> Worked out on 27 December 2026 for game version 1.0.1.</p>
+<p class="status status-note">Worked out for one skill, Comet. Other spells are not worked out yet.</p>
+</div>
+<div class="item-keep">
+<section class="panel keep-panel" id="keep" aria-labelledby="keep-h">
+<header class="panel-head"><h2 id="keep-h">Keep or sell</h2></header>
+<div class="keep"><p class="keep-say">Keep it if you cast a slow spell</p><p>On <button type="button" class="wn" data-card="card-comet" aria-expanded="false" aria-haspopup="dialog"><svg class="mk t-cold" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 .8 9.2 5 5 9.2.8 5z" fill="currentColor"/></svg><span class="wn-t">Comet</span><span class="vh">. Read it in the game&#39;s words</span></button> it adds +33% at level 65. On an attack it adds nothing.</p><div class="btns"><a class="btn btn-main" href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_02MMQ7CMBAEvxJtQ-MXuEbiAdChFAe-CEuHHfkukZDlv8dGFLQzO1uhRrYpfEVeLeYED9opCj2E0RwSvbmzc-ZQ-KTTjdNWGO4b9u5eYZ91TCiFjpcoxmWI2SFEHT8BfiFRbvOfr_38V14t2vPFYbpI3lnRDsOlESiXAAAA" target="_blank" rel="noopener noreferrer">See what it sells for on the trade site<span class="vh"> (opens in a new tab)</span></a></div><p class="trade-note">Opens the official trade site in a new tab, with the search filled in.</p></div>
+</section>
+</div>
+<div class="item-side">
+<section class="panel suit-panel" id="with" aria-labelledby="with-h">
+<header class="panel-head"><h2 id="with-h">Skills to use it with</h2></header>
+<ul class="suits"><li class="suit"><span class="suit-mark"><svg class="mk t-cold" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 .8 9.2 5 5 9.2.8 5z" fill="currentColor"/></svg></span><span class="suit-name"><a href="comet.html">Comet</a></span><span class="suit-gain"><span class="gain">+33%</span></span><span class="suit-text">After Comet’s eleven steps the gloves lift its damage from 2,688 to 3,579 a second. One cast goes from 1.714 to 1.814 seconds, which costs little next to what the Spell Damage adds.</span></li></ul>
+</section>
+</div>
+<div class="item-main">
+<section class="panel said-panel" id="said" aria-labelledby="said-h">
+<header class="panel-head"><h2 id="said-h">What it says, and what that means</h2></header>
+<div class="said gcard-unique"><div class="said-row said-first"><div class="said-game gcard-band"><div class="gcard-name">Doedre&#39;s Tenure</div><div class="gcard-kind">Stitched Gloves</div></div><div class="said-ours"></div></div>
+<div class="said-row"><div class="said-game"><p class="gl gl-prop">Requires Level 16</p></div><div class="said-ours"></div></div>
+<div class="said-row"><div class="said-game"><p class="gl">+(20-30) to maximum Energy Shield</p></div><div class="said-ours"><p>A little Energy Shield.</p></div></div>
+<div class="said-row"><div class="said-game"><p class="gl">100% increased Spell Damage</p></div><div class="said-ours"><p>The reason to wear it. It adds 100% to a spell’s increases: close to double on a character with few of them, less on one with many.</p></div></div>
+<div class="said-row"><div class="said-game"><p class="gl">+(10-15) to Intelligence</p></div><div class="said-ours"><p>Not counted here.</p></div></div>
+<div class="said-row"><div class="said-game"><p class="gl">Spells have +0.1 seconds to Total Cast Time</p></div><div class="said-ours"><p>The catch. Every spell takes a tenth of a second longer. A slow spell hardly notices. A fast one loses a lot.</p></div></div>
+<div class="said-row said-last"><div class="said-game gcard-foot">The game&#39;s own words</div><div class="said-ours"></div></div></div>
+</section>
+<section class="panel facts" id="facts" aria-labelledby="facts-h">
+<header class="panel-head"><h2 id="facts-h">Doedre&#39;s Tenure</h2></header>
+<dl class="lv"><div><dt>Kind</dt><dd>Unique gloves</dd></div><div><dt>You can wear it</dt><dd>at level 16</dd></div><div><dt>Good for</dt><dd>slow, hard-hitting spells</dd></div><div><dt>Wasted on</dt><dd>attacks, and spells you cast very fast</dd></div><div><dt>Keep or sell</dt><dd>keep it if you cast a slow spell, or want to. Otherwise sell it</dd></div></dl>
+</section>
+</div>
+<div class="item-rest">
+<section class="panel sums-panel" id="sums" aria-labelledby="sums-h">
+<header class="panel-head"><h2 id="sums-h">The sum behind what it adds</h2></header>
+<div class="item-sum"><p class="item-sum-what">On Comet at level 65, after its eleven steps <span class="gain">+33%</span></p>
+<h3 class="sum-h" id="sum-1">How 3,579 is made</h3>
+<div class="sum"><p class="sum-check"><span class="when-chain">Key in one figure at a time. The small number under each is what your calculator shows.</span><span class="when-tape">Key in one figure at a time. The small number at the right is what your calculator shows.</span></p><ol class="tape"><li class="lk"><span class="lk-name">Hit</span><span class="lk-val"><span class="lk-sign" aria-hidden="true"></span><span class="lk-num">560</span></span><span class="lk-detail"><span>448 to 672 Cold, Comet at level 16</span></span><span class="lk-run"><span class="vh">running total </span>560</span></li><li class="lk is-lit"><span class="lk-name">Increases</span><span class="lk-val"><span class="lk-sign" aria-hidden="true">×</span><span class="vh">times </span><span class="lk-num">3.54</span></span><span class="lk-detail"><span class="lk-was"><span class="vh">Changed by this item. </span>this item: was <b class="better">×2.54</b>, now better</span><span>Doedre&#39;s Tenure 100%, Raw Power 20%, Potent Incantation 25%, Breath of Ice 15%, Elemental Force 20%, small passives on the way 74%</span></span><span class="lk-run"><span class="vh">running total </span>1,982</span></li><li class="lk"><span class="lk-name">Multipliers</span><span class="lk-val"><span class="lk-sign" aria-hidden="true">×</span><span class="vh">times </span><span class="lk-num">2.57</span></span><span class="lk-detail"><span>Concentrated Area ×1.3, Elemental Focus ×1.25, your staff ×1.58</span></span><span class="lk-run"><span class="vh">running total </span>5,095</span></li><li class="lk"><span class="lk-name">Boss resists</span><span class="lk-val"><span class="lk-sign" aria-hidden="true">×</span><span class="vh">times </span><span class="lk-num">1.00</span></span><span class="lk-detail"><span>57 penetration against 50%</span></span><span class="lk-run"><span class="vh">running total </span>5,095</span></li><li class="lk is-lit"><span class="lk-name">Chaos on top</span><span class="lk-val"><span class="lk-sign" aria-hidden="true">+</span><span class="vh">plus </span><span class="lk-num">656</span></span><span class="lk-detail"><span class="lk-was"><span class="vh">Changed by this item. </span>this item: was <b class="better">+426</b>, now better</span><span>Chaos, each hit: 90 to 134 × 2.85 × 2.05</span></span><span class="lk-run"><span class="vh">running total </span>5,751</span></li><li class="lk"><span class="lk-name">Critical hits</span><span class="lk-val"><span class="lk-sign" aria-hidden="true">×</span><span class="vh">times </span><span class="lk-num">1.13</span></span><span class="lk-detail"><span>13% of hits land double</span></span><span class="lk-run"><span class="vh">running total </span>6,498</span></li><li class="lk is-lit"><span class="lk-name">Cast time</span><span class="lk-val"><span class="lk-sign" aria-hidden="true">÷</span><span class="vh">divided by </span><span class="lk-num">1.814</span></span><span class="lk-detail"><span class="lk-was"><span class="vh">Changed by this item. </span>this item: was <b class="worse">÷1.714</b>, now worse</span><span>seconds for one cast</span></span></li><li class="tape-result"><span class="res-name">Damage a second</span><span class="res-val"><span aria-hidden="true">= </span><span class="vh">equals </span>3,579</span><span class="res-was">was 2,688 without this item</span></li></ol><div class="sum-under"><p class="sum-line">(560 × 3.54 × 2.57 × 1.00 + 656) × 1.13 ÷ 1.814 = 3,579</p><p>The hit, times increases, times multipliers, times what the boss lets through. Add the Chaos on top. Then times critical hits, divided by the cast time. The calculator rounds as it goes, so your sum can land a few points off.</p></div></div>
+<p class="status"><b><a href="how.html#how-sure">Adds up on paper</a>.</b> Worked out on 27 December 2026 for game version 1.0.1.</p></div>
+</section>
+
+<section class="panel suit-panel" id="waste" aria-labelledby="waste-h">
+<header class="panel-head"><h2 id="waste-h">Skills that waste it</h2></header>
+<ul class="suits"><li class="suit"><span class="suit-mark"><svg class="mk t-lightning" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 .8 9.2 5 5 9.2.8 5z" fill="currentColor"/></svg></span><span class="suit-name"><a href="lightning-arrow.html">Lightning Arrow</a></span><span class="suit-gain"><span class="">+0%</span></span><span class="suit-text">1,362 a second without the gloves and 1,362 with them: nothing gained. Spell Damage does nothing for an attack.</span></li>
+<li class="suit"><span class="suit-mark"></span><span class="suit-name">Spells you cast very fast</span><span class="suit-gain"></span><span class="suit-text">The tenth of a second is added on top of the finished cast time, so Cast Speed can’t shrink it. The faster the spell, the bigger the share of every cast that tenth takes. Comet takes 1.714 seconds a cast, so it loses little.</span></li></ul>
+</section>
+<section class="panel" id="around" aria-labelledby="around-h">
+<header class="panel-head"><h2 id="around-h">What to build around it</h2></header>
+<div class="sure"><p>A slow spell with few increases of its own gains the most.</p></div>
+</section>
+<section class="panel" id="sure" aria-labelledby="sure-h">
+<header class="panel-head"><h2 id="sure-h">How sure are we?</h2></header>
+<div class="sure"><p class="status"><b><a href="how.html#how-sure">Adds up on paper</a>.</b> Worked out on 27 December 2026 for game version 1.0.1.</p><p class="status status-note">Worked out for one skill, Comet. Other spells are not worked out yet.</p><p>The Comet figures are Path of Building sums for a level 65 Sorceress, with the gloves at their middle rolls and nothing else changed. Nobody has played them for us yet.</p><p>Not worked out: any spell other than Comet.</p><p><a class="out" href="https://poe.ninja/poe2/builds/conquerorsofwraeclast" target="_blank" rel="noopener noreferrer">See what people are playing on poe.ninja<span class="vh"> (opens in a new tab)</span></a></p></div>
+</section>
+<div class="item-played"><div class="btns"><span class="played" data-played="Doedre&#39;s Tenure" data-version="1.0.1"><a class="btn" href="https://github.com/AnarKits/why-it-works/issues/new?template=played.yml" target="_blank" rel="noopener noreferrer">Report on GitHub (free account)<span class="vh"> (opens in a new tab)</span></a></span></div><div class="played-slot"></div></div>
+</div>
+</div>
+<div class="cards" hidden>
+<div class="gcard gcard-gem" id="card-comet" data-name="Comet"><div class="gcard-band"><div class="gcard-name">Comet</div><div class="gcard-kind">Area, Cold, Repeatable, Spell</div></div><div class="gcard-lines"><p class="gl gl-prop">Call down a mass of ice from the sky, dealing high damage at the targeted location. Targeting close to you will cause you to jump back as you cast. Consumes a Fire Infusion if possible to cause a devastating blast of ice and fire.</p></div><div class="gcard-foot">The game&#39;s own words</div></div>
+</div>
+<script type="application/json" id="played-words">{"open":"I played this","opened":"Opened","copied":"Copied","report":{"head":"Why it works: I played this","played":"Played","step":"Step","level":"Level","version":"Game version","result":"Result","page":"Page","note":"Note","notSaid":"not said","worked":"It worked","didnt":"It didn't work"},"line":"{played}, step {n}, {step}, at level {level}, game version {version}.","lineItem":"{played}, game version {version}."}</script>
+<template id="played-tpl" data-issues="https://github.com/AnarKits/why-it-works/issues/new">
+<div class="played-panel">
+<h4 class="played-h">Your report</h4>
+<p class="played-line" data-p="line"></p>
+<p class="played-small" data-p="wrong">Wrong level? Change the level tab at the top of the page.</p>
+<fieldset class="played-q"><legend>How it went in the game</legend>
+<label class="played-a"><input type="radio" value="worked"><span>It worked</span></label>
+<label class="played-a"><input type="radio" value="didnt"><span>It didn’t work</span></label>
+</fieldset>
+<div class="played-btns">
+<div><a data-p="github" class="btn" href="https://github.com/AnarKits/why-it-works/issues/new?template=played.yml" target="_blank" rel="noopener noreferrer">Report on GitHub (free account)<span class="vh"> (opens in a new tab)</span></a><p class="played-state" role="status" data-p="opened"></p></div>
+<div><button type="button" class="btn" data-p="copy">Copy this report</button><p class="played-state" role="status" data-p="copied"></p></div>
+</div>
+<div class="played-box" data-p="box" hidden><p>Your browser would not copy it. Select the text below and copy it yourself.</p><textarea readonly rows="8" aria-label="Your report"></textarea></div>
+<p class="played-small">A person reads each report before a status changes. Nothing is sent from this page.</p>
+<p class="played-small">GitHub needs a free account. Your report is public there, under your account’s name.</p>
+<p class="played-small">No account? Copy the report and post it where you like. Only GitHub is sure to reach us.</p>
+</div>
+</template>
+</main>
+<footer class="wrap foot">
+<p class="foot-notice">This product isn&#39;t affiliated with or endorsed by Grinding Gear Games in any way.</p>
+<p>The sums are done with Path of Building. Its data is used under the MIT licence.</p>
+<p class="foot-links"><a href="how.html">How we work it out</a> <a class="out" href="https://github.com/AnarKits/why-it-works" target="_blank" rel="noopener noreferrer">Our files, free to reuse, on GitHub<span class="vh"> (opens in a new tab)</span></a></p>
+</footer>
+</body>
+</html>

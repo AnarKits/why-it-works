@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<!-- The Hallowed Monarch: the page of a unique item on Why it works. It holds the item's lines in the game's words with what each means, keep or sell, and the skills it suits. Made by site/build.js from the files in data/. Do not edit it by hand: change the data or the page maker, then run "node site/build.js". -->
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Hallowed Monarch: Why it works</title>
+<script>document.documentElement.className = 'js' + (window.matchMedia && window.matchMedia('(max-width: 719px)').matches ? ' narrow' : '');</script>
+<link rel="stylesheet" href="assets/app.css">
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+<script type="application/json" id="site-words">{"base":"","site":"Why it works","worked":"Worked out","notWorked":"Not worked out yet","allOnHome":"All {n}, on the home page","empty":"No skill or unique item is called “{q}”. Search by the name the game gives it, such as Comet.","close":"Close","gamesWords":"The game's own words","noWording":"The data we use holds no lines for it.","matchOne":"1 name matches.","matchMany":"{n} names match.","isNotWorked":"{name} is not worked out yet.","notChecked":"We have not checked these lines against a build, and nothing here says whether {name} is worth using.","noPage":"There is no page at this address.","allSkills":"All skills","allItems":"All unique items","title":"{name}: Why it works","kindItem":"Unique item","clear":"Clear","askTitle":"Asked for: {name}","askOpened":"Opened","titleNoName":"Not worked out yet. Why it works","kindSupport":"Support gem","kindPassive":"Passive","stepOnPage":"Step {n} on {page}’s page","usedOnePre":"{name} is ","usedOneLink":"step {n} on {page}’s page","usedManyPre":"{name} is a step on {n} pages: ","usedEach":"{page} (step {n})","usedAnd":" and ","usedWearPre":"{name} is in ","usedWearLink":"what you wear on {page}’s page"}</script>
+<script src="assets/names.js" defer></script>
+<script src="assets/app.js" defer></script>
+</head>
+<body class="page-item">
+<header class="bar">
+<div class="wrap bar-in">
+<a class="site-name" href="index.html">Why it works</a>
+<form class="search" role="search" action="index.html" method="get">
+<label class="vh" for="q">Find a skill or an item</label>
+<div class="search-box">
+<input id="q" name="q" type="text" maxlength="60" placeholder="A skill, or an item you found" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="q-list" aria-autocomplete="list">
+<button type="button" class="search-clear" aria-label="Clear the search" hidden>Clear</button>
+</div>
+<ul class="search-list" id="q-list" role="listbox" aria-label="Find a skill or an item" hidden></ul>
+</form>
+<a class="search-off" href="index.html">Find a skill or an item on the home page</a>
+<a class="bar-how" href="how.html">How we work it out</a>
+</div>
+</header>
+<main class="wrap">
+<div class="item">
+<div class="page-head">
+<p class="back"><a href="index.html#all-items">All unique items</a></p>
+<h1><svg class="mk mk-unique" width="14" height="14" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="7" height="7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="is-unique">The Hallowed Monarch</span></h1>
+<p class="lead">A helmet for someone who fights beside minions that attack.</p>
+<p class="status"><b><a href="how.html#how-sure">Theory</a>.</b> Worked out on 27 December 2026 for game version 1.0.1.</p>
+<p class="status status-note">Read from the item’s and the skill’s own wording. Path of Building can’t count its last line, so there is no sum for it.</p>
+</div>
+<div class="item-keep">
+<section class="panel keep-panel" id="keep" aria-labelledby="keep-h">
+<header class="panel-head"><h2 id="keep-h">Keep or sell</h2></header>
+<div class="keep"><p class="keep-say">Keep it if you play attacking minions</p><p>Its skill adds Fire damage to your linked minion’s attacks, and the minion takes much less damage.</p><div class="btns"><a class="btn btn-main" href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_02NMQ7DIBAEv4K25gW0aVIkXbrIxSWcBdIFLCC2IsTfDZELtzs7uxW5UPlmmIq4FB8DDGglL_QSRtMI9OGePRyrK4nEja26x0Dp7aD_dpefFeW3jB4F2-PZS-E0wKRhfR5jFmYmydymE6_94TBvtPrs1CXFLaDt1DkahJkAAAA=" target="_blank" rel="noopener noreferrer">See what it sells for on the trade site<span class="vh"> (opens in a new tab)</span></a></div><p class="trade-note">Opens the official trade site in a new tab, with the search filled in.</p></div>
+</section>
+</div>
+<div class="item-side">
+<section class="panel suit-panel" id="with" aria-labelledby="with-h">
+<header class="panel-head"><h2 id="with-h">Skills to use it with</h2></header>
+<ul class="suits"><li class="suit"><span class="suit-mark"><svg class="mk t-physical" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 .8 9.2 5 5 9.2.8 5z" fill="currentColor"/></svg></span><span class="suit-name"><a href="name.html#skeletal-reaver">Skeletal Reaver</a></span><span class="suit-gain"></span><span class="suit-text">Start here. By their own wording they attack faster as they rage, and the Fire lands on every hit. <span class="suit-state">Not worked out yet</span></span></li>
+<li class="suit"><span class="suit-mark"><svg class="mk t-fire" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 .8 9.2 5 5 9.2.8 5z" fill="currentColor"/></svg></span><span class="suit-name"><a href="name.html#skeletal-sniper">Skeletal Sniper</a></span><span class="suit-gain"></span><span class="suit-text">Fights from a distance. <span class="suit-state">Not worked out yet</span></span></li>
+<li class="suit"><span class="suit-mark"><svg class="mk t-fire" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 .8 9.2 5 5 9.2.8 5z" fill="currentColor"/></svg></span><span class="suit-name"><a href="name.html#skeletal-arsonist">Skeletal Arsonist</a></span><span class="suit-gain"></span><span class="suit-text">Throws bombs. <span class="suit-state">Not worked out yet</span></span></li>
+<li class="suit"><span class="suit-mark"><svg class="mk t-physical" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 .8 9.2 5 5 9.2.8 5z" fill="currentColor"/></svg></span><span class="suit-name"><a href="name.html#raise-zombie">Raise Zombie</a></span><span class="suit-gain"></span><span class="suit-text">Short-lived, so you link again often. <span class="suit-state">Not worked out yet</span></span></li>
+<li class="suit"><span class="suit-mark"><svg class="mk t-physical" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 .8 9.2 5 5 9.2.8 5z" fill="currentColor"/></svg></span><span class="suit-name"><a href="name.html#wolf-pack">Wolf Pack</a></span><span class="suit-gain"></span><span class="suit-text">Companions. <span class="suit-state">Not worked out yet</span></span></li>
+<li class="suit"><span class="suit-mark"><svg class="mk t-physical" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 .8 9.2 5 5 9.2.8 5z" fill="currentColor"/></svg></span><span class="suit-name"><a href="name.html#skeletal-brute">Skeletal Brute</a></span><span class="suit-gain"></span><span class="suit-text">Hard-hitting, and it can stun. <span class="suit-state">Not worked out yet</span></span></li></ul><p class="panel-foot">The minion has to attack, and enemies have to be able to hit it. None of these is worked out yet.</p>
+</section>
+</div>
+<div class="item-main">
+<section class="panel said-panel" id="said" aria-labelledby="said-h">
+<header class="panel-head"><h2 id="said-h">What it says, and what that means</h2></header>
+<div class="said gcard-unique"><div class="said-row said-first"><div class="said-game gcard-band"><div class="gcard-name">The Hallowed Monarch</div><div class="gcard-kind">Lavish Crown</div></div><div class="said-ours"></div></div>
+<div class="said-row"><div class="said-game"><p class="gl gl-prop">Requires Level 54</p></div><div class="said-ours"></div></div>
+<div class="said-row"><div class="said-game"><p class="gl">Grants Skill: Level (1-20) Holyflame Link</p></div><div class="said-ours"><p>The reason to wear it. You get a skill that links you to one ally. Its level is the roll to look at: higher adds more.</p></div></div>
+<div class="said-row"><div class="said-game"><p class="gl">(150-200)% increased Armour and Energy Shield</p></div><div class="said-ours"><p>Two and a half to three times the plain helmet’s defences.</p></div></div>
+<div class="said-row"><div class="said-game"><p class="gl">+(10-15) to all Attributes</p></div><div class="said-ours"><p>Not counted here.</p></div></div>
+<div class="said-row"><div class="said-game"><p class="gl">+(10-15)% to all Elemental Resistances</p></div><div class="said-ours"><p>Useful on any character.</p></div></div>
+<div class="said-row"><div class="said-game"><p class="gl">50% increased Light Radius</p></div><div class="said-ours"><p>Not counted here.</p></div></div>
+<div class="said-row"><div class="said-game"><p class="gl">On Killing a Rare monster, a random Linked Minion gains its Modifiers for 60 seconds</p></div><div class="said-ours"><p>Kill a rare monster and your linked minion borrows its powers for a minute.</p><p class="said-unread">Path of Building does not count this line, so there is no number for it.</p></div></div>
+<div class="said-row said-last"><div class="said-game gcard-foot">The game&#39;s own words</div><div class="said-ours"></div></div></div>
+</section>
+<section class="panel facts" id="facts" aria-labelledby="facts-h">
+<header class="panel-head"><h2 id="facts-h">The Hallowed Monarch</h2></header>
+<dl class="lv"><div><dt>Kind</dt><dd>Unique helmet</dd></div><div><dt>You can wear it</dt><dd>at level 54</dd></div><div><dt>It gives you</dt><dd>a skill of its own, <button type="button" class="wn" data-card="card-holyflame-link" aria-expanded="false" aria-haspopup="dialog"><svg class="mk" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 .8 9.2 5 5 9.2.8 5z" fill="currentColor"/></svg><span class="wn-t">Holyflame Link</span><span class="vh">. Read it in the game&#39;s words</span></button>. Use it on a minion to link the two of you</dd></div><div><dt>Good for</dt><dd>minions that attack, and that enemies can hit</dd></div><div><dt>Wasted on</dt><dd>characters without minions, and minions that cast spells</dd></div><div><dt>Keep or sell</dt><dd>keep it if you play attacking minions, or want to. Otherwise sell it</dd></div></dl>
+</section>
+</div>
+<div class="item-rest">
+
+<section class="panel" id="para-1" aria-labelledby="para-1-h">
+<header class="panel-head"><h2 id="para-1-h">How much the link adds</h2></header>
+<div class="sure"><p>At skill level 14, every attack by the linked minion gains 32 to 45 Fire damage, plus 2% of your own Life. With 2,000 Life that is 40 more, so 72 to 85 on each hit. The minion also takes 48% less damage.</p><p>Holding the link costs you about 3 Mana a second. The skill’s level comes with the helmet, anywhere from 1 to 20: at level 1 it adds 8 to 11 and the minion takes 35% less. At level 20 it adds 49 to 69 and the minion takes 54% less.</p><p class="status"><b><a href="how.html#how-sure">Theory</a>.</b> Worked out on 27 December 2026 for game version 1.0.1.</p></div>
+</section>
+<section class="panel suit-panel" id="waste" aria-labelledby="waste-h">
+<header class="panel-head"><h2 id="waste-h">Skills that waste it</h2></header>
+<ul class="suits"><li class="suit"><span class="suit-mark"><svg class="mk t-cold" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 .8 9.2 5 5 9.2.8 5z" fill="currentColor"/></svg></span><span class="suit-name"><a href="name.html#skeletal-frost-mage">Skeletal Frost Mage</a></span><span class="suit-gain"></span><span class="suit-text">Doesn’t attack, and Path of Building’s data names the Fire as attack damage. <span class="suit-state">Not worked out yet</span></span></li>
+<li class="suit"><span class="suit-mark"><svg class="mk t-chaos" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 .8 9.2 5 5 9.2.8 5z" fill="currentColor"/></svg></span><span class="suit-name"><a href="name.html#ravenous-swarm">Ravenous Swarm</a></span><span class="suit-gain"></span><span class="suit-text">The game calls its swarms untargetable, and the link targets an ally. Not tried. <span class="suit-state">Not worked out yet</span></span></li></ul>
+</section>
+<section class="panel" id="around" aria-labelledby="around-h">
+<header class="panel-head"><h2 id="around-h">What to build around it</h2></header>
+<div class="sure"><p>Your own Life. Every 500 Life you add gives the linked minion 10 more Fire damage on each hit.</p></div>
+</section>
+<section class="panel" id="sure" aria-labelledby="sure-h">
+<header class="panel-head"><h2 id="sure-h">How sure are we?</h2></header>
+<div class="sure"><p class="status"><b><a href="how.html#how-sure">Theory</a>.</b> Worked out on 27 December 2026 for game version 1.0.1.</p><p class="status status-note">Read from the item’s and the skill’s own wording. Path of Building can’t count its last line, so there is no sum for it.</p><p>The numbers come from the skill’s own figures, read from the game’s data. Nobody has played the helmet for us yet.</p><p>Not worked out: how big the added Fire is next to the minion’s own hit, how many minions you can link at once, and what the borrowed powers are worth.</p><p><a class="out" href="https://poe.ninja/poe2/builds/conquerorsofwraeclast" target="_blank" rel="noopener noreferrer">See what people are playing on poe.ninja<span class="vh"> (opens in a new tab)</span></a></p></div>
+</section>
+<div class="item-played"><div class="btns"><span class="played" data-played="The Hallowed Monarch" data-version="1.0.1"><a class="btn" href="https://github.com/AnarKits/why-it-works/issues/new?template=played.yml" target="_blank" rel="noopener noreferrer">Report on GitHub (free account)<span class="vh"> (opens in a new tab)</span></a></span></div><div class="played-slot"></div></div>
+</div>
+</div>
+<div class="cards" hidden>
+<div class="gcard gcard-gem" id="card-holyflame-link" data-name="Holyflame Link"><div class="gcard-band"><div class="gcard-name">Holyflame Link</div><div class="gcard-kind">Buff, Duration, Fire, Link, Spell</div></div><div class="gcard-lines"><p class="gl gl-prop">Targets an Ally to apply a buff which Links you to them. While linked, they deal additional Fire damage based on your maximum Life. Linked Minions take significantly less damage.</p></div><div class="gcard-foot">The game&#39;s own words</div></div>
+</div>
+<script type="application/json" id="played-words">{"open":"I played this","opened":"Opened","copied":"Copied","report":{"head":"Why it works: I played this","played":"Played","step":"Step","level":"Level","version":"Game version","result":"Result","page":"Page","note":"Note","notSaid":"not said","worked":"It worked","didnt":"It didn't work"},"line":"{played}, step {n}, {step}, at level {level}, game version {version}.","lineItem":"{played}, game version {version}."}</script>
+<template id="played-tpl" data-issues="https://github.com/AnarKits/why-it-works/issues/new">
+<div class="played-panel">
+<h4 class="played-h">Your report</h4>
+<p class="played-line" data-p="line"></p>
+<p class="played-small" data-p="wrong">Wrong level? Change the level tab at the top of the page.</p>
+<fieldset class="played-q"><legend>How it went in the game</legend>
+<label class="played-a"><input type="radio" value="worked"><span>It worked</span></label>
+<label class="played-a"><input type="radio" value="didnt"><span>It didn’t work</span></label>
+</fieldset>
+<div class="played-btns">
+<div><a data-p="github" class="btn" href="https://github.com/AnarKits/why-it-works/issues/new?template=played.yml" target="_blank" rel="noopener noreferrer">Report on GitHub (free account)<span class="vh"> (opens in a new tab)</span></a><p class="played-state" role="status" data-p="opened"></p></div>
+<div><button type="button" class="btn" data-p="copy">Copy this report</button><p class="played-state" role="status" data-p="copied"></p></div>
+</div>
+<div class="played-box" data-p="box" hidden><p>Your browser would not copy it. Select the text below and copy it yourself.</p><textarea readonly rows="8" aria-label="Your report"></textarea></div>
+<p class="played-small">A person reads each report before a status changes. Nothing is sent from this page.</p>
+<p class="played-small">GitHub needs a free account. Your report is public there, under your account’s name.</p>
+<p class="played-small">No account? Copy the report and post it where you like. Only GitHub is sure to reach us.</p>
+</div>
+</template>
+</main>
+<footer class="wrap foot">
+<p class="foot-notice">This product isn&#39;t affiliated with or endorsed by Grinding Gear Games in any way.</p>
+<p>The sums are done with Path of Building. Its data is used under the MIT licence.</p>
+<p class="foot-links"><a href="how.html">How we work it out</a> <a class="out" href="https://github.com/AnarKits/why-it-works" target="_blank" rel="noopener noreferrer">Our files, free to reuse, on GitHub<span class="vh"> (opens in a new tab)</span></a></p>
+</footer>
+</body>
+</html>

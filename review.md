@@ -9,6 +9,7 @@
 - **What I only read.** `tools/` (Path of Building is not set up here), the two GitHub forms, the three guides, `screens.md` (searched, not read end to end: it is 112,000 characters).
 - **The first pass ran on a moving build.** `docs/` was rebuilt at least six times during it; the last build tested then was the one `test-report.md` calls E (20:48:09 UTC).
 - **Re-check, 21:07 to 21:25 UTC, on the frozen build, commit `789f722`.** Nothing changed under it. I ran the whole test pass again (45 passed, 1 failed and accepted, 10 not tested), checked each owner's fix on the page, and looked at what is new. Each finding below now reads **fixed (re-checked)**, **not fixed** or **accepted as a known issue**. Still independent: I read the owners' one-line answers, not how they built the fixes.
+- **Last look, 21:18 to 21:24 UTC, on commit `410ccd5`, the build that ships.** Two changes landed after the re-check: a base shown beside unique items that share a name (N5), and a tab icon. I built it clean (equal to `docs/`, 25 files), ran its 36 tests (all pass) and every sum again (318 runs, none wrong), and compared every built file with `789f722`: nothing differs but those two changes. `test-report.md` now reads 47 passed, 1 failed and accepted, 10 not tested. The icon is the site's own mark, a plain diamond, with nothing from the game.
 
 ## Asked for against built
 
@@ -137,7 +138,11 @@
 
 **N4. A sum with a "Not explained" link is still labelled "Adds up on paper".** Boneshatter carries ×1.02 to ×1.04 on every step, named and never hidden, and "How we work it out" allows it. Taste: I would label a sum we cannot fully explain "Theory" until the link is named. The owner decides. Owner: product lead, writer. **Not fixed**: not changed, held for the owner as a matter of taste.
 
-**N5. New at the re-check: the three Grand Spectrums read the same in every list.** On the home page and in the search list each row is "Grand Spectrum", "Unique item", with nothing to say which is the Ruby, the Emerald or the Sapphire until it is opened. Checked fact: watched at both sizes on `789f722`. Each row does open its own page, which names its base. Fix: show the base beside a name that another name shares ("Grand Spectrum, Ruby"). Owner: site builder. Not fixed (found after the fixes); small enough to list as a known issue.
+**N5. New at the re-check: the three Grand Spectrums read the same in every list.** On the home page and in the search list each row is "Grand Spectrum", "Unique item", with nothing to say which is the Ruby, the Emerald or the Sapphire until it is opened. Checked fact: watched at both sizes on `789f722`. Each row does open its own page, which names its base. Fix: show the base beside a name that another name shares ("Grand Spectrum, Ruby"). Owner: site builder. **Fixed (re-checked)** on `410ccd5`: the home page's list and the search list on every page read "Grand Spectrum, Ruby", "Grand Spectrum, Emerald" and "Grand Spectrum, Sapphire" at both sizes and with scripts off; each row opens its own page; no other row changed.
+
+**N6. New at the last look: typing a base finds nothing.** Type `ruby`, or `grand spectrum ruby` as the row now reads: "No skill or unique item is called “Grand Spectrum Ruby”." Checked fact: watched at both sizes on `410ccd5`. The line is true (the item's name is Grand Spectrum) and the builder kept matching on the name on purpose; typing `grand spectrum` finds all three. Craft principle: what a list shows should be findable as typed. Fix, for a later version: when a name is shared, match its base too. Owner: UI designer for the rule, site builder. Not fixed; small enough to leave.
+
+**N7. New at the last look: on a phone the search list breaks two of the three rows.** At 360 wide "Grand Spectrum, Ruby" sits on one line and the other two break after the comma ("Grand Spectrum," then "Emerald"), so the rows are 49, 71 and 70 high where every other row is 44. Checked fact: measured and seen in a screenshot on `410ccd5`. The home page's own list and the PC size are even. Taste for the fix: put the base on the kind line, as the name's own page does ("Unique item. Emerald"). Owner: site builder. Not fixed; a matter of look, nothing is cut off.
 
 ### Does it read as hand-made or machine-made?
 
@@ -155,6 +160,7 @@
 - **The four lightly reviewed pages' sentences against their data.** I checked Comet's twelve steps by hand and the other four by sum only.
 - **`screens.md` end to end.** Searched for what I needed; sizes and spacing were not compared with the build.
 - **A real phone, Windows, a screen reader.** The read-out text is in the pages; nobody listened to it.
+- **At the last look (`410ccd5`):** only the build, its tests, the sums, the file-by-file comparison and the two changes were run. Everything else stands on `789f722` by that comparison. The tab icon was not seen in a real browser's tab.
 - **At the re-check, not run again on the frozen build:** the "Copy this report" button, the whole glossary against the pages by list, and ten of Comet's twelve sentences against their figures. Each last passed on an earlier build.
 - **The new search for steps:** tried with four entries at both sizes. A passive that is named in a step but is not itself a step (Raw Power) is not found, and the page says "No skill or unique item is called “raw power”", which is true.
 - **The changed public text** (the home page's two lines, the item pages' sum words, "How we work it out") was read once and swept for the ban list. It was not compared line by line with `writing.md`.

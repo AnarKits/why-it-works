@@ -6,7 +6,11 @@ A new session starts cold and reads this file first. Update it at every checkpoi
 
 ## Stage
 
-Full build. Updated 27 December 2026, 20:15 UTC. First playable was handed back at 18:55 UTC (decision log). Work stopped at about 19:05 UTC on the usage limit and started again at 20:12 UTC, when the owner wrote "Keep going till 5PM or done with project." Every stage after Concept shares one checkpoint, at 5pm US Central (23:00 UTC) the same day. An hourly scheduled task restarts the work after any stop; a one-off wrap-up fires at 22:35 UTC: from then on no new work, only status, snapshot, push, the private preview and the checkpoint summary, and the hourly task is turned off.
+Polish and release, waiting for the owner's sign-off. Updated 27 December 2026, about 21:25 UTC.
+
+Everything on version one's list in `concept.md` is built. The reviewer's re-check passed on a frozen build, the last small round after it was checked again, and that build is saved as a snapshot (below). The site is **not released**: GitHub's hosting is off, and switching it on is the owner's (`release-guide.md`, Publish steps).
+
+Every stage after Concept shares one checkpoint, at 5pm US Central (23:00 UTC) on 27 December 2026, as the owner asked ("develop this in full", "Keep going till 5PM or done with project"). The work stopped once on the usage limit, from about 19:05 to 20:12 UTC. The hourly scheduled task that restarted it is turned off at the wrap-up.
 
 ## Done
 
@@ -23,45 +27,54 @@ Full build. Updated 27 December 2026, 20:15 UTC. First playable was handed back 
 - Page data for all seven pages, `data/pages/` (five skills at levels 41, 52 and 65; Doedre's Tenure; The Hallowed Monarch), with `data/names.json` (797 names, 7 worked). The page maker passed its own check on every row: our arithmetic within 1 in 100 of Path of Building's figure. Doedre's Tenure on Comet: 2,688 to 3,579 a second at level 65 (run in Path of Building). The Hallowed Monarch's page is theory throughout: its figures are read from Path of Building's data, not run. Trade links are finished in the data; none was pressed. Nothing tested in game.
 - `tools/setup-work.sh` run into an empty folder: passed (it rebuilt the calculator set-up and reproduced Comet's twelve figures at level 65).
 - `writing.md` (writer): the site's fixed text. `glossary.md` brought up to date. `concept.md` brought in line with the decision log (product lead).
+- First playable (handed back 18:55 UTC): Comet's page end to end, Home with search, the page for a name that is not worked out.
+- Full build: all five skill pages, both item pages, "How we work it out", the not-found page, the foot with Grinding Gear Games' notice, "I played this" and "Ask for this one" with their GitHub forms, the labels `played` and `asked` on the repository.
+- A claim check of every hand-written sentence on the seven pages against the game's wording in the data (researcher): 22 unbacked sentences cut or softened. Comet's first step now rests on Path of Building's own "Fire-Infused" figures.
+- Polish: a first-time reader's notes (`first-read.md`); an independent test pass and review (`test-report.md`, `review.md`, `playtest-checklist.md`); two must-fix findings fixed (three names showed another thing's wording; small figures were rounded too coarsely); the smaller findings fixed or accepted (decision log); the look moved to a warm near-black with a serif page name.
+- Checks on the final build (commit `410ccd5`): `node site/build.js` passed; `node --test site/test/` 36 of 36 passed; the reviewer's last look: 47 passed, 1 failed and accepted as a known limit (a name that is not worked out needs scripts to show its wording), 10 not tested (the game, trade links pressed, GitHub's forms, the public address, a real phone, Windows, two checks that need a newcomer). All 159 sums redo from the figures on the screen to within 1 in 100.
+- `release-guide.md` finished; a private preview of the build updated (https://claude.ai/artifact/G6PTtL3GR2iNT8VvwaaRMX, visible to the owner only).
 
 ## Open
 
-Decisions the producer made for the owner, under "fulfill with your best ideas". Each is his to overturn at the checkpoint:
+**Decisions the producer made for the owner**, under "fulfill with your best ideas". Each is his to overturn:
 
 - Distance from convention: medium.
-- Licence for our own work: MIT (`LICENSE`). The other real option is GPL-3.0, as Rook has.
-- The five skills: Comet (Sorceress), Lightning Arrow (Ranger), Ice Strike (Monk), Lightning Spear (Huntress), Boneshatter (Warrior). The two items: The Hallowed Monarch and Doedre's Tenure. Concept said the owner picks from ones he can play; he was not here to ask.
-- "I played this" opens a ready-filled GitHub issue (needs a free GitHub account) or copies the report. Only the owner's own play moves a label to "seen working in game" until he says who else may.
-- Staying alive: 75% Resistances, and Life for four boss hits. "Four" is the team's judgement and is labelled so.
+- Licence for our own work: MIT (`LICENSE`). The other real option is GPL-3.0, as Rook has. The fonts are under the SIL Open Font License and keep their licence files beside them.
+- The five skills: Comet (Sorceress), Lightning Arrow (Ranger), Ice Strike (Monk), Lightning Spear (Huntress), Boneshatter (Warrior). The two items: Doedre's Tenure and The Hallowed Monarch. `concept.md` said the owner picks from ones he can play; he was not here to ask.
+- The look: "a tool, not an article", built from the 53 screenshots he sent earlier (no new one arrived with the instruction). Late on the day the surfaces moved from blue-slate to a warm near-black with bronze rules, and a page's name is set in the game's serif small capitals, after the first-time reader took the first look for "GitHub's dark theme or a developer's dashboard". Ten colour values and one rule undo it.
+- "I played this" opens a ready-filled GitHub issue (needs a free GitHub account) or copies the report. Only the owner's own play moves a status to "Seen working in game" until he says who else may.
+- "Ask for this one on GitHub" on every name that is not worked out, and search results for the support gems and named passives that are steps: built without being on the list. Keep or cut.
+- Staying alive: 75% Resistances, and Life for four of a boss's hits. "Four" is the team's judgement and is labelled Theory.
 - Kept against the product lead's advice: "How it plays" and "If yours isn't working".
-- The look moves from "quiet page" to "a tool, not an article" (below).
-- The public website (GitHub's free hosting) stays switched OFF. Switching it on is the release, and that is the owner's.
+- Not built: ticking the steps you already have ("I have this"), the tree's zoom, drag and step picker, a line that warns when the game has moved on, a print sheet, a remembered level.
+- Comet's first step (cast Living Bomb first) reads "Adds up on paper", from Path of Building's own figures for a Fire-Infused Comet. The page's other sums stay the plain Comet's.
+- At level 65 the pages assume a level 14 skill gem.
+- Boneshatter keeps "Adds up on paper" with a "Not explained" line of up to ×1.04 in its sum. The reviewer would call it "Theory" until the gap is named.
+- A name that is not worked out needs scripts switched on to show its wording.
+- Grinding Gear Games' notice is in the foot of every page.
+- The public website (GitHub's free hosting) stays switched OFF. Switching it on is the release.
+- Staffing: up to three helpers at once; the producer also did the data builder's and the architect's work and covered the UI designer for late edits to `screens.md`; no tester, artist or release-guide job was staffed (the reviewer covered the tester; the producer wrote the release guide).
 
-Waiting on the owner (none of these blocks the build):
+**Waiting on the owner** (none blocks the files):
 
-- In the game: does a Fire Infusion from Living Bomb double the next Comet as the gem text says? Is the Resistance penalty at the end of the campaign 60%, as Path of Building counts it?
-- A contact mailbox of its own for the project (never the owner's own address).
+- The sign-off: continue, shrink or stop; and whether to release.
+- `playtest-checklist.md`: 12 steps, about 25 minutes, the checks only he can make (the game, a pressed trade link, the GitHub forms, his phone, Windows).
+- In the game: is a Fire Infusion there for every Comet in a real fight? When does the Resistance penalty land? Does Ice Strike's hit count as area damage? Which partner attack primes a boss for stun fastest?
+- A contact mailbox of its own for the project (never the owner's own address), and who may confirm an "I played this" report.
+- The name: the first-time reader found "Why it works" says the opposite of why a visitor comes (their build does not work).
+- The gap the first read found: the site answers "what would a character do, in order", not "why did mine stop". A visitor cannot place their own character on a page.
 
-**The feel direction** (the writer's `feel-guide.md` and the UI designer's `screens.md` start from this):
+**Ideas held for the owner** (none built): a "Played with:" line on an item's report (writer); wording cards that carry every line the calculator counts (researcher); marking Home's first row while typing (site builder); letting the search find passives named inside a step, such as Raw Power (reviewer); a refresh of orb prices; a warning when the game's version has moved on.
 
-The owner's instruction on 27 December 2026: "use screenshot provided to make UI look less AI". No new screenshot arrived with that message, so the team used the 53 he sent earlier the same day (poe.ninja, Mobalytics, Maxroll, Solved Exile, Buildlocker, Path of Building). Layout ideas only: none of their content, data, numbers or art.
-
-- **A tool, not an article.** The earlier drawing was a quiet essay page: a serif headline, large type, wide margins, hairline rules, one soft accent. That is what reads as machine-made. The tools players trust are compact and panel-built: small type, tight rows, tabs, tables with the numbers lined up, and colour that means something.
-- **Two voices, two typefaces.** The game's own words (names of skills, items and passives, and their lines) are set in a serif with small capitals, on a card built like the game's own tooltip: a header band, centred lines, a fading rule. Everything the site says itself is set in a plain technical sans. A reader can tell at a glance what is the game's wording and what is ours.
-- **Colour carries meaning, as it does in the game:** unique items in the game's orange-brown, the game's lines in its pale blue, damage types in their colours (fire, cold, lightning, chaos, physical), a gain in green, a cost in red, orbs in gold. Blue-black slate panels, not neutral charcoal. No colour is decoration.
-- **The sum is the one loud thing.** Every step carries its sum as a chain of factors (hit, increases, multipliers, what the boss resists, extra damage, critical hits, cast time, result), with the factor that step changed lit. Nothing else on the page competes with it.
-- **Dense but ordered.** The owner called the first drawing "horrific due to how noisy the page is visually" and the quiet one "sparse with the critical information". So: much on screen, but on one grid, in few sizes, with numbers in columns.
-- **Kept from the drawing:** our own marks (diamond for a gem, hollow diamond for a support, ring for a passive, box for an item), no game art, no mascot, the tree in dots and lines, plain sentences with the answer first.
-- **Distance from convention:** medium.
-
-Unfinished in the drawing, for Design to settle: staying alive (Life and Resistance targets), a scale for the damage number, what to play before level 41, item prices.
+**The feel direction** is in `feel-guide.md` (Look), with the late change dated there.
 
 ## Next
 
-1. Full build, now (the site builder's round 2, brief in the decision log's words: the item page for the two items and both on Home, "I played this" with `.github/ISSUE_TEMPLATE/played.yml`, "Ask for this one" with `ask.yml`, "How we work it out", the page foot, `404.html`, the writer's fixed lines, the phone read-out fault, script that is safe in a sandboxed frame). Tree pan and zoom is cut from this round (first in the cut order). When it hands back: run `node site/build.js` and `node --test site/test/`, look at its `r2-` screenshots, commit, push, refresh the private preview.
-2. A researcher is checking every hand-written sentence on the seven pages against the game's own wording in the page data and Path of Building's data. Its findings go to the producer as data builder: cut or soften, never add.
-3. Polish: reviewer (also runs the tests: no tester is staffed) and first-time player at the same time; fixes; `release-guide.md` (begun: Setup and run, Publish steps, How to resume are written); the retro questions in each job's last brief; a snapshot under `snapshots/`; the private preview (exists: https://claude.ai/artifact/G6PTtL3GR2iNT8VvwaaRMX, made from `docs/` by copying it and adding one tag to each page).
-4. Open gaps the writer marked in `writing.md` section 9: no contact other than GitHub; no named place to post a copied report.
+1. The owner's sign-off on this checkpoint. Nothing more is built before it.
+2. If he releases: `release-guide.md`, Publish steps (about two minutes, his own GitHub sign-in).
+3. His run of `playtest-checklist.md`; each answer becomes a task, and a failure goes back to the owner of that file.
+4. If he continues: the first things worth doing are the ones under "Waiting on the owner" that he settles, then more names worked out (seven of 797 today), then the held ideas.
+5. After any game patch: run the sums again (`tools/README.md`), rebuild, re-check.
 
 ## Decision log
 
@@ -147,10 +160,11 @@ One row per decision. "Owner" is the person the project belongs to. Rows dated "
 | 27 Dec 2026 | Site builder's objections: two stand-in lines needed the writer (settled: `writing.md` 2.22 and 1.15, accepted word for word); row 3.31's order (settled: "Worked out for" comes first, as the data has it); a support gem's or passive's own page shows only where it is a step and its wording, with no "Ask for this one" (accepted as built: it is not a name that can be worked out). Its ideas: a faint ring on the tree's pressable dots (taken, a last small round with two layout touches); marking Home's first row while typing (held for the owner). | Checked facts on the page. | Producer |
 | 27 Dec 2026 | Reviewer's re-check, 21:07 to 21:15 UTC, on the frozen build (commit `789f722`): 45 passed, 1 failed, 10 not tested. Every must-fix and should-fix finding is fixed and re-checked, except S5 (accepted as a known limit) and N4 (taste, held for the owner). All 797 names carry their own wording by list; 159 of 159 sums redo to 1 in 100 at both sizes; the new parts passed (step search, "used on" lines, tree passives, phone jump links). New minor finding N5: the three Grand Spectrums read the same in the lists. Not re-checked by it on this build: the "Copy this report" button, the whole glossary against the pages, ten of Comet's twelve sentences (each last passed on an earlier build). | Its own report; independent. | Reviewer |
 | 27 Dec 2026 | One last small round for the site builder after the re-check: N5 (a shared name shows its base: "Grand Spectrum, Ruby") and a tab icon of our own (the gem's diamond). The reviewer looks at these two changes before the snapshot. Its ideas held for the owner: search that finds passives named inside a step; redrawing the `screens.md` sketches without the cut buttons before a version two. | The skill's rule: a build that changes after the check is checked again. | Producer |
+| 27 Dec 2026 | Reviewer's last look, 21:18 to 21:23 UTC, on commit `410ccd5`: 47 passed, 1 failed (S5, accepted), 10 not tested. The built files differ from the re-checked build only by the icon link, the icon, three base spans on Home, one style rule and two places in the script; every sum was redone again with none wrong. N5 fixed. Two new minor findings, not fixed, listed as known issues: N6 (typing a base such as "ruby" finds nothing) and N7 (on a phone the search list breaks "Grand Spectrum," and its base onto two lines). The build is not changed again: this is the build saved as the snapshot. | Its own report; independent. Stopping here keeps the saved build the one that was checked. | Reviewer; producer |
 
 ## Snapshots
 
-None yet. The first is saved at the First playable checkpoint.
+- `snapshots/2026-12-27-polish/`: the website (`docs/`) as built from commit `410ccd5`, saved 27 December 2026, about 21:25 UTC. Checked on this build: the page maker and its tests (36 of 36 passed); the reviewer's full re-check of commit `789f722` and its last look at this one, which differs only by a tab icon and the base shown beside three shared names (47 passed, 1 failed and accepted, 10 not tested). Not tested: anything in the game, a pressed trade link, GitHub's forms, the public address, a real phone, Windows. To go back to it, copy the folder's contents over `docs/`.
 
 ## Retro
 
@@ -164,3 +178,19 @@ Gathered as each job hands back its last brief. The producer's own answers and t
 - **First-time player.** Slowed by: one tap on an "I played this" button that had folded away cost a 30-second wait; its first listing of Home printed all 789 hidden names. Brief lacked: its character's class, level and what it already wears, so three of its "lost" entries (placing its character, which level, which class) rest on a guess. Should change (checked fact, listed in its report's top lines): its session loaded another project's notes (Rook's), which weakened independence; start the first-time player from an empty working folder so no project notes load.
 - **Reviewer.** Slowed by: its first pass ran on a build that was rebuilt six times, so it re-ran and re-labelled results by build instead of reviewing; at the re-check its own clean copy lacked `.github/`, which cost one false alarm of three failing tests. Brief lacked: that other jobs were still editing, a commit to test against, and the folders the tests read. Should change (checked fact: the re-check on a frozen, named commit took eight minutes against the first pass's thirty): freeze the build and name its commit before any test pass; tell the reviewer when the list's size or a label changes.
 - **Producer.** Slowed by: holding three jobs at once (producer, data builder, and the architect's plan), so the data contract moved while the UI designer and the site builder were working from it; the usage limit, which stopped two helpers mid-run and cost about an hour; the claim check coming after the build, so 22 sentences were written, built and photographed before they were cut. Brief lacked: the owner's time zone (inferred as US Central from "5pm"); a new screenshot (the instruction named one and none arrived, so the 53 earlier ones were used). Should change (checked fact: the researcher's 22 findings arrived after round 2 of the build): the stage steps should put a claim check of hand-written facts on the thin version, before the pages are widened.
+
+### Proposed changes to the skill
+
+From the retro answers above. The owner decides on each; none has been made, and the skill's own files were not edited.
+
+1. **Freeze the build and name its commit before any test pass** (reviewer; checked fact: the re-check on a named commit took eight minutes, the first pass thirty). In SKILL.md, Polish and release step 1, and in `jobs/tester.md`: the producer starts no fix round while a test pass runs, and the brief names the commit.
+2. **A claim check on the thin version** (producer; checked fact: 22 unbacked sentences were found after two rounds of building). In First playable, after the builders: the researcher checks every hand-written fact on the thin version before the pages are widened.
+3. **"Not found" needs the entry printed** (researcher; checked fact: one of its rows said "not in Path of Building" for something that was there). In `jobs/researcher.md`, under "Keep not found apart from not possible": print the entry by name and line and confirm the name first.
+4. **A PLACEHOLDER sweep before the first read** (writer; checked fact: five stand-in lines were on built pages). In `jobs/writer.md`, Polish: the producer searches the build for PLACEHOLDER and sends the list to the writer before the first-time player reads.
+5. **A `writing.md` template** (writer): `jobs/writer.md` names one that `templates/` lacks. Columns: Text, Where, Limit, Number from.
+6. **The first-time player starts from an empty working folder** (first-time player; checked fact: another project's notes loaded into its session). In SKILL.md, Briefing a helper, and `jobs/first-time-player.md`.
+7. **Tell the first-time player who they are playing** (first-time player): the brief's "who the player is" should give a class, a level and what the character already has, where the project is a tool for a game.
+8. **Order in Design** (UI designer; site builder): start the UI designer after a first glossary and the data contract exist; when the contract changes, the UI designer re-issues that section's field names in the same round; cite sections by title, not number.
+9. **A one-line update brief to the product lead** in the same round a decision changes In, Out or a success check (product lead).
+10. **A fault sent to a builder carries the screenshot's path and the window size** (site builder).
+11. **One producer, one job** (producer; checked fact: the data contract moved under two helpers while the producer was also the data builder and the architect). In Staffing: when the producer covers a builder's or the architect's work, say so at kickoff as a cost, and settle that job's files before briefing anyone who reads them.

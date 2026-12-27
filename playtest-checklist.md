@@ -1,6 +1,6 @@
 # Playtest checklist
 
-Written by the reviewer for the owner, 27 December 2026. Its figures were checked again at 21:12 UTC on the frozen build, commit `789f722`, the one saved for release. If a figure below differs on your screen, note both and carry on.
+Written by the reviewer for the owner, 27 December 2026. Its figures were checked at 21:12 UTC on commit `789f722`. The build saved for release is the next one, commit `410ccd5`: it differs only by a tab icon and by the base shown beside the three Grand Spectrums, and every sum was run again on it at 21:22 UTC with the same results. If a figure below differs on your screen, note both and carry on.
 
 - **How long.** About 25 minutes: 15 on the PC, 10 on the phone.
 - **Have ready.** Your Windows PC with a browser and the Calculator app, your phone, and your GitHub sign-in. For step 8 and step 11, someone who has not seen the site (or do them yourself and say so).
