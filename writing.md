@@ -9,7 +9,7 @@ How to read it:
 - Square brackets are slots the site fills from the data: `[n]`, `[Name]`, `[date]`. No count, date, version or price is typed.
 - **Limit** counts characters with spaces, from `screens.md` section 6. "assumed" means no file gave one and the line was kept short on my own judgement. A slot is counted at the longest value it holds today.
 - **Number from** says where each number comes from.
-- Apostrophes are typed straight here, as in the glossary. On the page print the curly one (’), as the page data does. The report's own text (section 5) stays straight, so that it survives an address and a paste. Lines 7.1 and 4.30 are Grinding Gear Games' sentence and are printed character for character as typed here.
+- Apostrophes are typed straight here, as in the glossary. On the page print the curly one (’), as the page data does. The report's own text (section 5) stays straight, so that it survives an address and a paste. Line 7.1 is Grinding Gear Games' sentence and is printed character for character as typed here (4.30, the same sentence, is no longer shown).
 - Game terms keep the game's capitals: Resistances, Life, Mana, Accuracy, Critical hits is ours and lower case after its first letter.
 
 ## 1. Home page
@@ -24,8 +24,12 @@ How to read it:
 | 1.6 | Worked out | Heading over the worked pages, with their count at its right | glossary | `names.json`, names with `worked` |
 | 1.7 | These have steps, sums and a status. | One line under 1.6 | 60, assumed | none |
 | 1.8 | Not worked out yet | Beside the heads "All skills" and "All unique items", each with its count | glossary | `names.json` |
-| 1.9 | Most names are not worked out yet: [n] of [total]. Each still opens to the game's own words for it. | One line between the worked-out list and "All skills" | 110, assumed | `names.json`: names without `worked`, and all names |
+| 1.9 | Most names are not worked out yet: [n] of [total]. Each still opens to the game's own words for it. | Retired 27 December 2026, not shown: the lead says it now (1.11). Was: one line between the worked-out list and "All skills" | 110, assumed | `names.json`: names without `worked`, and all names |
 | 1.10 | Pick a name from the lists below. | In place of the search box when scripts are off, on this page | 40, assumed | none |
+| 1.11 | So far we have worked out [n] of [total] names. The rest show only the game's own words. | The lead's second line, straight under 1.1 and above the worked-out list, so that it is on the first phone screen. Figures, not words: "7 of 796". It replaces 1.9, which said the same below the list and is no longer shown. Answers the first read, lost 2. | 110, assumed, as 1.9; 82 today | `names.json`: names with `worked`, and all names |
+| 1.12 | What each status means | A link at the end of 1.7's line, to the part "How sure we are" of "How we work it out" (`how.html#how-sure`), so that a phone visitor reaches the three without going to the page foot. Answers the first read, lost 12. | 30, assumed, as a part heading; 22 | none |
+| 1.13 | Support gem; Passive | The kind beside a search result that is not a name of its own but a step on a worked page. They are the glossary's kinds of step, each with its mark (hollow diamond, ring). A skill that is a step keeps "Skill". The result leads to the step. | glossary | none |
+| 1.14 | Step [n] on [Page]'s page | The second line of such a result: "Step 5 on Comet's page". A step on several pages: "A step on [n] pages: [Page], [Page] and [Page]", with figures ("4 pages"). If each page is shown as a result of its own, each takes the first form. | 60, assumed; 33 with the longest page name today. The several form wraps (73 with four pages). | the worked pages' steps |
 
 Notes: 1.1 keeps the owner-accepted opening question from the feel guide and adds the item, since two of the seven pages are items. 1.9 is the line the brief asked for; it promises only what `name.html` does.
 
@@ -48,6 +52,7 @@ In the order the page shows them (`screens.md` 4.4).
 | 2.8 | See what people are playing on poe.ninja | The one link out | glossary | none |
 | 2.9 | There is no page at this address. | In the panel's place when the address names nothing | 40 | none |
 | 2.10 | With scripts off, this page can't show a name. Every name is on the home page. | Scripts off | 80 | none |
+| 2.21 | [Name] is step [n] on [Page]'s page. | In the state panel, straight after 2.1, when a worked page uses this name as a step: "Living Bomb is step 1 on Comet's page." On several pages: "[Name] is a step on [n] pages: [Page] (step [n]), [Page] (step [n]) and [Page] (step [n])." Each page's name with its step is a link to that step. Figures, not words: "4 pages". Left out when no worked page uses the name. Answers the first read, lost 9. | 110, as 2.1; 38 for Living Bomb. The several form wraps. | the worked pages' steps |
 
 Rows 2.11 to 2.13 were added after the others (the "Ask for this one" button, accepted 27 December 2026) and are numbered last so that the older numbers still point at the same lines. On the page they stand where the table puts them, after 2.5.
 
@@ -121,6 +126,12 @@ Everything else on these pages is a glossary label, the game's wording, or a sen
 | 3.25 | Changed by this item | Read out, not shown: before 3.22 or 3.23 on a lit figure of an item's sum. The item's form of 8.4. The stand-in, kept as it is: the same words as 8.4 with one changed, so a listener hears one pattern on both kinds of page. | assumed, as 8.4; 20, the same as 8.4 | none |
 | 3.26 | [Item], game version [version]. | The report, in one line, in the "I played this" panel on an item page: "Doedre's Tenure, game version 1.0.1." It is 5.3 with the step and the level left out, since an item has neither, and it names nothing the report does not carry. Line 5.4 is left out there. The stand-in, kept as it is. | 80; the longest today is 41 (The Hallowed Monarch) | the page's name, `status.gameVersion` |
 | 3.27 | [Item]: [It worked \| It didn't work \| not said] | The title of the issue for a report from an item page: "Doedre's Tenure: It worked". It is 5.1's title with the step left out. The name comes first, so that reports for one name can be counted by searching for it; a title with no ", step" is an item's. The stand-in, kept as it is. | none given; 36 with the longest today | the page's name, the answer picked |
+| 3.28 | Start at the first step you have not done. The numbers are not your character's. | One line under the heading "What to do, in order", above the column heads. It says where to start and promises no number. Whose the numbers are is said by the fact row 3.31 and by "These numbers are for". Answers the first read, lost 1. | 90, as 3.7; it is 80 | none |
+| 3.29 | Between two? Pick the highest level you have reached. | Straight after 3.4, beside the level tabs. Each tab's numbers assume only what a character of exactly that level can use (the producer's fact, 27 December 2026). Answers the first read, lost 14. | as 3.4, which is 56; it is 53 | none |
+| 3.30 | [Class] start | The label of the starting point on the tree's drawing: "Sorceress start". It replaces "You start here", which named no class. It says nothing about any other class. Answers the first read, lost 7. | 20, as the tree's other labels; 15 with the longest today | the page's class |
+| 3.31 | Worked out for | A fact row on a skill page, second, straight after "Kind". Its value: "a level [level] [Class]. The passives are counted from where a [Class] starts." Today: "a level 65 Sorceress. The passives are counted from where a Sorceress starts." It says nothing about any other class: we have no checked fact about them. | label 16, as a column head; it is 14. The value is 77 today, inside a fact's line. | the level tab, the page's class |
+| 3.32 | your Life on your character sheet in game | The value of "Compare" in the Life row of "Staying alive", in the pattern of the Resistances row. It replaces "this page's sums assume [n]", which read as a second target. Answers the first read, lost 6. | as the Resistances row's 42; it is 41 | none |
+| 3.33 | This page's stand-in character has [n] Life: a figure in our sums, not a second target. | In the Life row's note, after the sentence it has now. | 120, assumed; 89 today | the page's Life figure for that level |
 
 Rows 3.21 to 3.27 were added on 27 December 2026, in Polish and release, for the two item pages, which were built after the earlier rows. They replace the stand-ins marked PLACEHOLDER in `site/templates/words.js`. An item is not a step, so nothing in an item's sum says "step".
 
@@ -152,9 +163,9 @@ Then, as plain paragraphs:
 
 | # | Text | Number from |
 | --- | --- | --- |
-| 4.6 | **What moves a label.** Theory becomes Adds up on paper when the calculator can count the step and our sum of it lands within 1 in 100 of the calculator's own figure. Adds up on paper becomes Seen working in game only through play: someone does the step in the game and tells us with "I played this". No sum can earn it. A page carries the label of its sums. A step that is less sure is named beside it: "Adds up on paper. Step 1 is Theory." | "1 in 100": `tools/README.md`, What is assumed |
+| 4.6 | **What moves a status.** Theory becomes Adds up on paper when the calculator can count the step and our sum of it lands within 1 in 100 of the calculator's own figure. Adds up on paper becomes Seen working in game only through play: someone does the step in the game and tells us with "I played this". No sum can earn it. A page carries the status of its sums. A step that is less sure is named beside it: "Adds up on paper. Step 1 is Theory." | "1 in 100": `tools/README.md`, What is assumed |
 | 4.7 | **Lightly reviewed.** One page was gone over step by step. On a page marked "Lightly reviewed" the calculator ranked what helps the skill most, we picked the steps from its ranking and read them through once. Its sums pass the same check as any other page's. What is less sure is the choice of steps and their order: treat it as a first answer. | none |
-| 4.8 | **Every label has a date.** A number is worked out for one game version on one day, and the page says which. When the game changes, the sums have to be done again. | none |
+| 4.8 | **Every status has a date.** A number is worked out for one game version on one day, and the page says which. When the game changes, the sums have to be done again. | none |
 
 ### 4.3 Where the numbers come from
 
@@ -193,7 +204,7 @@ Added heading. Plain paragraphs.
 | 4.23 | **Whatever a page says it leaves out.** Under its steps each page says what its numbers count. Damage is for one enemy, a boss, with the skill used over and over. A second effect that only happens some of the time is named there and not counted. |
 | 4.24 | **Lines the calculator cannot count.** Where Path of Building does not count a line, we say so beside it and give no number for it. |
 | 4.25 | **The price of items.** Orbs are priced. Weapons, gear and unique items are not: the trade search shows what they cost today. |
-| 4.26 | **Play.** A sum is not a test. Until a step is labelled Seen working in game, nobody has told us it holds up in a fight. |
+| 4.26 | **Play.** A sum is not a test. Until a step's status is Seen working in game, nobody has told us it holds up in a fight. |
 
 ### 4.6 Tell us whether a step worked
 
@@ -201,7 +212,7 @@ Added heading.
 
 | # | Text |
 | --- | --- |
-| 4.27 | Open a step on a skill page, or go to the foot of an item page, and press "I played this". Say whether it worked, then send the report on GitHub, which needs a free account, or copy it. A person reads each report before a label changes. |
+| 4.27 | Open a step on a skill page, or go to the foot of an item page, and press "I played this". Say whether it worked, then send the report on GitHub, which needs a free account, or copy it. A person reads each report before a status changes. |
 
 ### 4.7 Free and open
 
@@ -210,7 +221,7 @@ Sits last, above the page foot.
 | # | Text | Number from |
 | --- | --- | --- |
 | 4.28 | Why it works is free. It takes no money and carries no adverts, and uses none of the game's art or logos. The game's names and wording belong to Grinding Gear Games. | none |
-| 4.30 | This product isn't affiliated with or endorsed by Grinding Gear Games in any way. | none. Grinding Gear Games' own sentence, word for word, straight after 4.28 as a line of its own. Never reworded, shortened or joined to another sentence. See 9.1. |
+| 4.30 | This product isn't affiliated with or endorsed by Grinding Gear Games in any way. | none. Retired from this page 27 December 2026, not shown here: the page foot (7.1) already carries the sentence on this page as on every other, and the first read found it twice. Where it stays, in 7.1, it stays word for word. See 9.1. |
 | 4.33 | There is no sign-in. Our own files are open under the MIT licence, for anyone to reuse. | none |
 | 4.29 | Our files, free to reuse, on GitHub | none |
 | 4.31 | See what people are playing on poe.ninja | none |
@@ -236,7 +247,7 @@ On an item page the button stands once, at the foot of the page. Its report line
 | 5.9 | Opened | Under 5.8 once pressed | glossary | none |
 | 5.10 | Copy this report | Second button | glossary | none |
 | 5.11 | Copied | Under 5.10 once pressed | glossary | none |
-| 5.12 | A person reads each report before a label changes. Nothing is sent from this page. | Under the buttons | 100 | none |
+| 5.12 | A person reads each report before a status changes. Nothing is sent from this page. | Under the buttons | 100 | none |
 | 5.13 | GitHub needs a free account. Your report is public there, under your account's name. | Under 5.12 | 100, assumed: a second line the sketch does not have | none |
 | 5.14 | No account? Copy the report and post it where you like. Only GitHub is sure to reach us. | Under 5.13 | 100, assumed: a third line | none |
 | 5.15 | Your browser would not copy it. Select the text below and copy it yourself. | Over the box shown when the clipboard is refused | 80, assumed | none |
@@ -286,7 +297,7 @@ The words a reader sees on GitHub.
 | 5.21 | Game version | Field |
 | 5.22 | How it went in the game | Choice, required: "It worked", "It didn't work" |
 | 5.23 | Note | Field, not required. Help: "Anything that would help: your weapon, what you fought, what happened." |
-| 5.24 | A person reads each report before a label changes. This report is public. | A line at the foot of the form |
+| 5.24 | A person reads each report before a status changes. This report is public. | A line at the foot of the form |
 
 ### 5.3 Scripts off
 
@@ -341,7 +352,7 @@ Lines 7.1 and 4.30 are not written by us and are never edited. The open question
 
 - **The sentence:** "This product isn't affiliated with or endorsed by Grinding Gear Games in any way."
 - **Where it comes from:** Grinding Gear Games' developer documents, pathofexile.com/developer/docs, under "Third-Party Notice". Read by the producer on 27 December 2026 and passed to the writer as a checked fact; the writer has not opened the page.
-- **What it asks:** every public application includes exactly this sentence in a visible location. So it stands in the page foot on every page, and once more at the end of "How we work it out".
+- **What it asks:** every public application includes exactly this sentence in a visible location. So it stands in the page foot on every page, "How we work it out" included, and once on each page. The second copy in that page's body (4.30) was taken out on 27 December 2026.
 - **The same notice also says**, in its words: a project may not be presented "in a way that could be construed as it being developed or officially authorised by Grinding Gear Games"; it bars "using our company or game logos in a way that imitates official platforms"; and "we cannot allow our Intellectual Property to be used to generate commercial revenue". Line 4.28 answers each in our own voice: no art or logos, no money, no adverts, and the game's names and wording are theirs.
 - **Retired with this:** our own line "Why it works is not made by or connected with Grinding Gear Games. Path of Exile 2 is their game." It is not shown anywhere, so that the notice is not said twice in two wordings.
 - **If the notice changes,** the sentence here changes with it, and the date above with it.

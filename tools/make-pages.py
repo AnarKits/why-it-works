@@ -413,8 +413,8 @@ def alive(level_out, last, cls):
         'targets': [
             {'label': 'Resistances', 'target': f'{target}% in Fire, Cold and Lightning', 'against': 'the number on your character sheet in game',
              'why': f'At {target}% a boss’s hit takes {n(at)}. With nothing on your gear it takes {n(now)}.', 'status': 'paper', 'sums': [0, 1]},
-            {'label': 'Life', 'target': f'{n(4 * hit)} or more', 'against': f'this page’s sums assume {n(life)}',
-             'why': 'Enough for four of the boss’s hits that Resistances don’t soften, such as a Physical hit.', 'status': 'theory', 'sums': [2]}],
+            {'label': 'Life', 'target': f'{n(4 * hit)} or more', 'against': 'your Life on your character sheet in game',
+             'why': 'Enough for four of the boss’s hits that Resistances don’t soften, such as a Physical hit. ' + f'This page’s stand-in character has {n(life)} Life: a figure in our sums, not a second target.', 'status': 'theory', 'sums': [2]}],
         'sums': [
             {'label': f'A boss’s hit at {target}% Resistance takes', 'links': l1, 'oneLine': o1, 'result': at, 'status': 'paper',
              'note': 'Path of Building’s stand-in for a boss, not a boss we measured in game.'},
@@ -546,7 +546,8 @@ def make_skill(c):
         gear_trade = {g['slot']: {'label': f"Search {g['linkWord']} on the trade site", 'query': life_query(g['life'], lv)} for g in c.get('gear', []) if g.get('life')}
         by_level[str(lv)] = {'gemLevel': rows[0].get('gemLevel'), 'gemLevelEnd': rows[-1].get('gemLevel'), 'weapon': weapon, 'rows': out_rows,
                              'alive': alive(L, rows[-1], c['class']), 'gearTrade': gear_trade,
-                             'facts': [[f[0], fill(f[1], {**ctx, 'i': len(rows) - 1})] for f in c.get('facts', [])]
+                             'facts': [['Worked out for', f"a level {lv} {c['class']}. The passives are counted from where a {c['class']} starts."]]
+                             + [[f[0], fill(f[1], {**ctx, 'i': len(rows) - 1})] for f in c.get('facts', [])]
                              + [['For scale', f"a plain level {lv} monster has {n(MONSTER['life'][str(lv)])} Life in Path of Building’s table, before anything is added for its kind. We have no figure for a boss’s Life"]],
                              'fixes': [{'symptom': f['symptom'], 'fix': fill(f['fix'], ctx), 'step': f.get('step')} for f in c.get('fixes', [])],
                              'sure': [fill(p, ctx) for p in c.get('sure', [])],
