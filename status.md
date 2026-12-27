@@ -6,7 +6,7 @@ A new session starts cold and reads this file first. Update it at every checkpoi
 
 ## Stage
 
-First playable. Updated 27 December 2026, 18:30 UTC. Design is finished and its plan review is done (one round; outcomes in the decision log and in `build-plan.md` under "Plan review"). Every stage after Concept shares one checkpoint, at 5pm US Central (23:00 UTC) the same day. An hourly scheduled task restarts the work after any stop; a one-off wrap-up fires at 22:35 UTC: from then on no new work, only status, snapshot, push, the private preview and the checkpoint summary.
+First playable. Updated 27 December 2026, 18:45 UTC. Design is finished and its plan review is done (one round; outcomes in the decision log and in `build-plan.md` under "Plan review"). Every stage after Concept shares one checkpoint, at 5pm US Central (23:00 UTC) the same day. An hourly scheduled task restarts the work after any stop; a one-off wrap-up fires at 22:35 UTC: from then on no new work, only status, snapshot, push, the private preview and the checkpoint summary, and the hourly task is turned off.
 
 ## Done
 
@@ -20,6 +20,9 @@ First playable. Updated 27 December 2026, 18:30 UTC. Design is finished and its 
 - The sums are repeatable: `tools/` (see `tools/README.md`). Comet re-run at levels 41, 52 and 65: same figures as the drawing; our arithmetic lands within 1 in 100 of Path of Building's own figure on every row (the page maker stops if it does not). Not tested in game.
 - Riskiest part, tested: the same sum holds for a bow attack, a spear throw and a melee strike (Lightning Arrow, Lightning Spear, Ice Strike: leftover ×1.00). Boneshatter leaves up to ×1.02, shown as its own line.
 - Sums run for Lightning Arrow, Ice Strike, Lightning Spear and Boneshatter at all three levels (`data/sums/`). Their steps were chosen from a ranking, with lighter hand review than Comet's.
+- Page data for all seven pages, `data/pages/` (five skills at levels 41, 52 and 65; Doedre's Tenure; The Hallowed Monarch), with `data/names.json` (796 names, 7 worked). The page maker passed its own check on every row: our arithmetic within 1 in 100 of Path of Building's figure. Doedre's Tenure on Comet: 2,688 to 3,579 a second at level 65 (run in Path of Building). The Hallowed Monarch's page is theory throughout: its figures are read from Path of Building's data, not run. Trade links are finished in the data; none was pressed. Nothing tested in game.
+- `tools/setup-work.sh` run into an empty folder: passed (it rebuilt the calculator set-up and reproduced Comet's twelve figures at level 65).
+- `writing.md` (writer): the site's fixed text. `glossary.md` brought up to date. `concept.md` brought in line with the decision log (product lead).
 
 ## Open
 
@@ -55,12 +58,10 @@ Unfinished in the drawing, for Design to settle: staying alive (Life and Resista
 
 ## Next
 
-1. First playable, now: the site builder makes `site/` and `docs/` from `build-plan.md` (thin version first: Comet at level 65, then the rest of the skill page, Home with search, `name.html`). The producer, as data builder, writes `content/` for the other four skills and the two items and makes their pages.
-2. Full build: the other skill pages, the item pages, "I played this", "How we work it out", `404.html`, `.github/ISSUE_TEMPLATE/played.yml`, final text from the writer where the builder used working text.
-3. Polish: reviewer (also runs the tests: no tester is staffed), first-time player, fixes, `release-guide.md`, the retro questions in each job's last brief.
-4. Wrap-up at 22:35 UTC: snapshot under `snapshots/`, push, private preview, checkpoint summary for the owner, turn off the hourly scheduled task.
-
-The work folder for the sums (Path of Building and LuaJIT, about 1 GB) is temporary: `/tmp/claude-0/s/146388108917/scratchpad`. If it is gone, `tools/setup-work.sh` rebuilds it (not yet run end to end: not tested).
+1. First playable, now: the site builder is making `site/` and `docs/` from `build-plan.md` (thin version first: the skill page, Home with search, `name.html`). When it hands back: run `node site/build.js` and `node --test site/test/`, look at its screenshots, route issue-board rows (row 4 is routed to it).
+2. Full build: the item page for the two items, "I played this" (texts in `writing.md` section 5), `.github/ISSUE_TEMPLATE/played.yml` (answer field required; the `played` label does not exist on GitHub yet: the owner or a later session makes it), "How we work it out" (`writing.md` section 4), `404.html`, tree pan and zoom, the fixed lines from `writing.md` in place of working text.
+3. Polish: reviewer (also runs the tests: no tester is staffed), first-time player, fixes, `release-guide.md`, the retro questions in each job's last brief, a snapshot under `snapshots/`, the private preview.
+4. Open gaps the writer marked in `writing.md` section 9: no contact other than GitHub; no named place to post a copied report; Grinding Gear Games' fan-site rules were not read, so "not connected with" is our own wording.
 
 ## Decision log
 
@@ -101,6 +102,14 @@ One row per decision. "Owner" is the person the project belongs to. Rows dated "
 | 27 Dec 2026 | Plan review, product lead: cut "How it plays", "If yours isn't working", the Mana column, "Did you mean" and the remembered level as not in version one. Refused for the first three, accepted for the last two. | The first two were in the drawing the owner accepted, and "If yours isn't working" answers the visitor he described; Mana is a Path of Building figure with a sum. | Producer; the owner can overturn |
 | 27 Dec 2026 | Plan review, product lead: `concept.md` has four success checks, not six; two proposed (a newcomer told "you found Doedre's Tenure" says keep or sell and names a skill within a minute; each Staying alive target opens to a sum). Accepted; the product lead's file is updated in its next brief. | | Producer |
 | 27 Dec 2026 | The UI designer did not take part in the plan review as a reviewer: it was still finishing `screens.md`. The accepted changes that touch its file are listed in `build-plan.md` and sent to it to fold in. | Reported as a skipped step. | Producer |
+| 27 Dec 2026 | Objections, UI designer: the contract lacked running totals on a sum (added); the Staying alive targets were not joined to their sums (added: each target names its sums); search names carried no label (added); the glossary's sum note keyed without brackets gives the wrong figure (the writer reworded it). All accepted. | Checked facts: read in the data. | Producer |
+| 27 Dec 2026 | UI designer's question: "Copy this report" has nowhere to be pasted until there is a mailbox. Kept: a player can still send it to a friend or keep it, and the page says plainly that GitHub is the only place we read. A contact mailbox is the owner's to add. | Dropping it would leave players without a GitHub account no way at all. | Producer |
+| 27 Dec 2026 | Objection, UI designer: "I have this" (a tick on a step) and "I played this" (the report) read alike. Held for the reviewer and the first-time player: if either trips on it, the tick is renamed. | Taste until someone trips. | Producer |
+| 27 Dec 2026 | Objections, writer (issue board 1, 2, 3, 5): the script's sentence used "more" for an increase; prices named Rook to visitors; the plan said a page takes its weakest step's label; the yardstick sentence put its answer second and items were marked "lightly reviewed". All accepted and fixed the same hour. Row 4 (rooms for longer lines and two more parts on "How we work it out") routed to the site builder with the UI designer's file as it stands: the lines wrap. | Craft principle and checked facts. | Producer |
+| 27 Dec 2026 | Objection, writer: "a person reads the ranking and writes the steps" is untrue of how the pages were made. Accepted: the site says "we", and "How we work it out" says the team uses AI. | Ground rule: never claim the work is human-made. | Producer |
+| 27 Dec 2026 | Objection, product lead: success check 4 cannot be run at a public address before release. Accepted: it is run on the built folder now and once more after hosting is switched on. | Checked fact: hosting is off. | Producer |
+| 27 Dec 2026 | The product lead changed one clause of Idea in `concept.md` ("through Path of Building where it can count it") to match the promise already accepted. Kept, and listed for the owner at the checkpoint. | Idea is the owner's; the change follows a logged decision. | Producer |
+| 27 Dec 2026 | Added by the producer as data builder: a "For scale" line on each skill page (a plain monster's Life at that level, from Path of Building's table). It answers part of "a scale for the damage number"; a boss's Life is not known to us and the page says so. | The owner found the drawing "sparse with the critical information"; a damage figure with nothing beside it tells a newcomer little. | Producer |
 
 ## Snapshots
 
@@ -108,4 +117,8 @@ None yet. The first is saved at the First playable checkpoint.
 
 ## Retro
 
-Filled at the end of Polish and release.
+Gathered as each job hands back its last brief. The producer's own answers and the proposed changes to the skill are added at the checkpoint.
+
+- **UI designer.** Slowed by: files that overrule the screens (the glossary, the data contract) landed while it was mid-draft. Brief lacked: the contract's real shape and the ban list, and it cited a section by a number that was not its own. Change: start the UI designer after a first glossary and contract exist; name sections by title, not number.
+- **Product lead.** Slowed by: the picks, the report route and the Staying alive method were open when it wrote the brief, so `concept.md` went stale within hours. Brief lacked: whether Idea could be touched; and the plan-review brief said "six success checks" when the file held four. Change: `jobs/product-lead.md` should have the producer send a one-line update brief in the same round a decision changes In, Out or a check; and say that an accepted, logged objection counts as agreement to change the file.
+- **Writer.** Slowed by: the sentences to write were scattered through `screens.md` instead of gathered in one section; the page script changed during its pass. Brief lacked: who read the rankings (a person or a helper), and rooms for the new lines. Change: `jobs/writer.md` names a `writing.md` template that `templates/` lacks: add one (columns Text, Where, Limit, Number from); sentences a script writes should live where the writer may edit them.
