@@ -46,7 +46,7 @@
    "name": "Cast Living Bomb first",
    "card": "Living Bomb",
    "type": "fire",
-   "short": "Partner skill",
+   "short": "Partner skill. With it, {alt.r1}",
    "adds": "next Comet ×{alt.x1}",
    "why": "When Living Bomb goes off it leaves a Fire {w:Infusion} behind, a {w:Remnant} you pick up. Your next Comet uses it up to land as ice and fire together. Path of Building gives that Comet the same hit again as Fire, {lo} to {hi}, and counts {alt.r1} damage a second in place of {dps}.",
    "catch": "One Infusion feeds one Comet, and the bomb has to go off first: the enemy dies, or takes enough damage. The steps below show the Comet without it, so you can check each one alone. After step 11 an Infusion is worth ×{alt.x11}, {alt.r11} in place of {r11.dps}: step 8’s Cold passives lift only the Cold half.",
@@ -58,7 +58,7 @@
    "name": "Get a staff made for it",
    "short": "Both hands",
    "why": "Comet lives off its weapon. A staff’s line reads “more Spell Damage”, which multiplies everything else you gather. Its two extra levels lift Comet’s own hit from {prev.lo} to {prev.hi} up to {lo} to {hi}, and its Cast Speed cuts a cast from {prev.time} seconds to {time}.",
-   "catch": "Both hands, so no shield or focus.",
+   "catch": "Both hands, so no shield or focus. Casting without a stop, your Mana now runs out in {lasts} seconds, down from {prev.lasts}.",
    "costs": "What a staff like this costs changes by the day. The search shows it."
   },
   {
@@ -157,7 +157,7 @@
    "label": "Gloves",
    "card": "Doedre's Tenure",
    "sub": "A lot of Spell Damage. Each cast takes 0.1 seconds longer.",
-   "gain": "+34%",
+   "gainJob": "doedres-tenure",
    "unique": [
     "Doedre's Tenure",
     "Stitched Gloves"
@@ -226,7 +226,7 @@
    "linkWord": "rings"
   }
  ],
- "gearNote": "The three unique items are each counted at level 65, on top of all twelve steps, against an empty slot. Their prices aren’t on this page. The other searches ask only for Life and at least one Resistance.",
+ "gearNote": "The three unique items are each counted at level 65 against an empty slot: Doedre’s Tenure on top of the eleven steps, as on its own page, and the other two on top of all twelve. Their prices aren’t on this page. The other searches ask only for Life and at least one Resistance.",
  "plays": {
   "steps": [
    {
@@ -277,7 +277,7 @@
   },
   {
    "symptom": "The big blast feels weak",
-   "fix": "Take out {w:Cold Attunement}. It halves Fire damage, and half of that blast is Fire.",
+   "fix": "Take out {w:Cold Attunement} if it is in: it halves Fire damage, and the blast’s second half is Fire. If it isn’t in, go back to step 1: the blast only comes when the Comet has a Fire Infusion to use up.",
    "step": null
   }
  ],

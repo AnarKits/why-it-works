@@ -336,6 +336,9 @@ def fill(text, ctx):
         if field == 'hitChance':
             return str(round(row['hitChance']))
         v = row[field]
+        if field == 'lasts' and v >= 90:
+            # the site shows a minute and a half or more in minutes; a sentence does the same, with the unit
+            return f"{int(v / 6 + 0.5) / 10:g} minutes"
         return secs(v) if field == 'time' else n(v)
     return re.sub(r'\{([^{}]+)\}', val, text)
 
@@ -524,7 +527,7 @@ def make_skill(c):
                 short = short or f"{pts} points"
             row = {'dps': round(r['dps']), 'adds': adds, 'bare': i == 0 and s['kind'] in ('partner',),
                    'time': round(r['time'], 2), 'cost': round(r['cost']), 'lasts': round(r['lasts']) if r['lasts'] >= 0 else -1,
-                   'points': r['points'], 'ex': ex_total, 'costs': costs, 'short': short,
+                   'points': r['points'], 'ex': ex_total, 'costs': costs, 'short': fill(short, ctx),
                    'why': fill(why, ctx), 'catch': fill(catch, ctx), 'note': fill(s.get('note'), ctx), 'onTheWay': way,
                    'get': s.get('get') or ({'support': f"You make a support gem from an Uncut Support Gem, and socket it into {c['name']}.", 'passive': 'You’ll find it on the passive tree.'}.get(s['kind'])),
                    'life': round(r['life']), 'res': round(r['res']['Fire']), 'hitChance': round(r['hitChance']),
@@ -574,6 +577,9 @@ def make_skill(c):
         if sub and '{wstep}' in sub:
             sub = sub.replace('{wstep}', str(wstep)) if wstep else None
         o = {'slot': g['slot'], 'label': g['label'], 'text': g.get('text') or g.get('card'), 'sub': sub, 'gain': g.get('gain'), 'card': g.get('card'), 'trade': None, 'byLevel': None}
+        if g.get('gainJob'):
+            jr = J('data', 'sums', g['gainJob'] + '.json')['levels'][str(levels[-1])]['rows']
+            o['gain'] = f"+{round((jr[-1]['dps'] / jr[-2]['dps'] - 1) * 100)}%"
         if g.get('card'):
             words_wanted.add(g['card'])
         if g.get('unique'):
@@ -721,8 +727,34 @@ def make_names(worked):
         cd = card(x['name'])
         if cd:
             words[sl] = cd
+    # where a worked page uses a name: as a step, or in what you wear
+    used = {}
+    for sl in sorted(worked):
+        pg = J('data', 'pages', sl + '.json')
+        if pg.get('kind') != 'skill':
+            continue
+        for st in pg['steps']:
+            if st.get('card'):
+                used.setdefault(st['card'], []).append({'slug': sl, 'name': pg['name'], 'step': st['n'], 'optional': bool(st.get('optional'))})
+        for g in pg.get('gear', []):
+            if g.get('card'):
+                used.setdefault(g['card'], []).append({'slug': sl, 'name': pg['name'], 'step': None, 'gear': g['label']})
+    by_name = {e['name']: e for e in names}
+    also = []
+    for nm in sorted(used, key=str.lower):
+        if nm in by_name:
+            if not by_name[nm]['worked']:
+                by_name[nm]['usedOn'] = used[nm]
+            continue
+        cd = card(nm)
+        sl = slug(nm)
+        if not cd or sl in seen or cd.get('kind') not in ('Support gem', 'Notable passive', 'Keystone passive'):
+            continue
+        seen.add(sl)
+        words[sl] = cd
+        also.append({'name': nm, 'kind': cd.get('kind'), 'slug': sl, 'usedOn': used[nm]})
     names.sort(key=lambda a: (not a['worked'], a['name'].lower()))
-    return names, words
+    return names, words, also
 
 
 def main():
@@ -741,8 +773,8 @@ def main():
         add_urls(page)
         json.dump(page, open(os.path.join(ROOT, 'data', 'pages', c['slug'] + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
         print('wrote data/pages/' + c['slug'] + '.json', os.path.getsize(os.path.join(ROOT, 'data', 'pages', c['slug'] + '.json')))
-    names, words = make_names(worked)
-    json.dump({'made': WORKED_ON, 'gameVersion': GAME, 'league': LEAGUE, 'names': names, 'words': 'names-words.json'},
+    names, words, also = make_names(worked)
+    json.dump({'made': WORKED_ON, 'gameVersion': GAME, 'league': LEAGUE, 'names': names, 'also': also, 'words': 'names-words.json'},
               open(os.path.join(ROOT, 'data', 'names.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     json.dump(words, open(os.path.join(ROOT, 'data', 'names-words.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print('names', len(names), 'worked', sum(1 for x in names if x['worked']))

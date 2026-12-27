@@ -80,7 +80,7 @@
   },
   {
    "name": "Spells you cast very fast",
-   "text": "The tenth of a second is added on top of the finished cast time, so Cast Speed can’t shrink it. The gloves stop paying once one cast takes fewer seconds than a tenth of your increases figure. Comet’s increases are ×{inc.before} and one cast takes {time.before} seconds, so it is far on the safe side."
+   "text": "The tenth of a second is added on top of the finished cast time, so Cast Speed can’t shrink it. The faster the spell, the bigger the share of every cast that tenth takes. Comet takes {time.before} seconds a cast, so it loses little."
   }
  ],
  "build": [

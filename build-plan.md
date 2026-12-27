@@ -153,6 +153,14 @@ count that line: say so beside it. `sums[]` uses the same tape shape as a step.
   `doedres-tenure`, `the-hallowed-monarch` (items). The four new skills are attacks: their tapes carry a
   "Chance to hit" link, Boneshatter's a "Not explained" link, and their first step is the weapon (`adds`: "the start").
 
+### Added in Polish (27 December 2026, 20:45 UTC), after the first-time player's read
+
+- `data/names.json` gains a top-level `also`: support gems and named passives that are a step on a worked page and are not among `names`. Each is `{name, kind ("Support gem" | "Notable passive" | "Keystone passive"), slug, usedOn}`. They are not counted in the 796. Their wording card is in `names-words.json` under `slug`, so `name.html#<slug>` can show it.
+- A name in `names` that is not worked may carry `usedOn`. In both places `usedOn` is a list of `{slug, name, step, optional}` (a step on that page) or `{slug, name, step: null, gear}` (in that page's "What you wear", `gear` being the slot's label).
+- A skill page's `byLevel[L].rows[i].short` may now carry a figure (Comet's step 1: "Partner skill. With it, 197").
+- `content/<slug>.json` may name `alt`, a second run of the same steps (`comet-fire`): the page maker fills `{alt.rN}` (damage after step N in that run) and `{alt.xN}` (how many times the plain figure) into sentences. Nothing of it reaches the page file but those sentences.
+- A gear line may name `gainJob` in `content/`: its `gain` is then worked out from that item's own sums, so the item's page and the skill's page show one figure.
+
 ### Trade links
 
 Every link is finished in the data: `{label, url}`. The site prints it as a link that opens in a new tab with
