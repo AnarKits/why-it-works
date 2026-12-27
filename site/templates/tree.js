@@ -109,11 +109,23 @@ function treePanel(page, ctx, pointsNote) {
 
   // names beside the named passives of the path, and at the start
   const named = pathNodes.filter(i => N[i][2] === NOTABLE || N[i][2] === KEYSTONE);
-  const wanted = [{ node: st, text: W.youStartHere, start: true, prefer: 'b' }]
+  const wanted = [{ node: st, text: page.class ? W.classStart(page.class) : W.youStartHere, start: true, prefer: 'b' }]
     .concat(named.map(i => ({ node: N[i], text: N[i][3], step: stepOf.get(i) })));
+  // A named passive in the picture opens the same wording card as its name in the list under the
+  // picture. The control is a round button over its dot, 28 px across, which a keyboard reaches;
+  // the name beside the dot is a second place to press for the same button.
+  const hitId = name => 't-hit-' + P.slug(name);
+  const pressable = name => !!ctx.words[name];
   const labels = placeLabels(wanted, view, [st].concat(pathNodes.map(i => N[i]), samples)).map(l => {
     const x = ((l.node[0] - view.x) / view.w * 100).toFixed(2), y = ((l.node[1] - view.y) / view.h * 100).toFixed(2);
-    return `<span class="t-label t-${l.side}${l.start ? ' t-label-start' : ''}"${l.step ? ` data-s="${l.step}"` : ''} style="left:${x}%;top:${y}%">${P.esc(l.text)}</span>`;
+    const press = !l.start && pressable(l.text);
+    return `<span class="t-label t-${l.side}${l.start ? ' t-label-start' : ''}"${l.step ? ` data-s="${l.step}"` : ''}${press ? ` data-hit="${hitId(l.text)}"` : ''} style="left:${x}%;top:${y}%">${P.esc(l.text)}</span>`;
+  });
+  const hits = named.filter(i => pressable(N[i][3])).map(i => {
+    const n = N[i];
+    ctx.used.add(n[3]);
+    const x = ((n[0] - view.x) / view.w * 100).toFixed(2), y = ((n[1] - view.y) / view.h * 100).toFixed(2);
+    return `<button type="button" class="wn t-hit" id="${hitId(n[3])}" data-card="card-${P.esc(P.slug(n[3]))}" aria-expanded="false" aria-haspopup="dialog" aria-label="${P.esc(n[3])}. ${P.esc(W.readInWords)}" style="left:${x}%;top:${y}%"></button>`;
   });
 
   // the list under the picture: how a thumb, a keyboard or a screen reader reaches the names
@@ -128,10 +140,11 @@ function treePanel(page, ctx, pointsNote) {
   });
 
   return `<section class="panel tree" id="tree" aria-labelledby="tree-h">
-<header class="panel-head"><h3 id="tree-h">${P.esc(W.tree)}</h3><span class="panel-note" id="tree-points">${P.esc(pointsNote || '')}</span></header>
-<div class="tree-canvas"><div class="tree-in" role="img" aria-label="${P.esc(W.treeAlt(page.name))}">
-<svg viewBox="${view.x} ${view.y} ${view.w} ${view.h}" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">${svg.join('')}</svg>
+<header class="panel-head"><h3 id="tree-h" tabindex="-1">${P.esc(W.tree)}</h3><span class="panel-note" id="tree-points">${P.esc(pointsNote || '')}</span></header>
+<div class="tree-canvas"><div class="tree-in">
+<svg viewBox="${view.x} ${view.y} ${view.w} ${view.h}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${P.esc(W.treeAlt(page.name))}" focusable="false">${svg.join('')}</svg>
 ${labels.join('')}
+${hits.join('')}
 </div></div>
 <div class="onstep"><p class="onstep-h">${P.esc(W.onThisStep)}</p><ul>${rows.join('')}</ul></div>
 <p class="panel-foot">${P.esc(W.treeLegend)}</p>

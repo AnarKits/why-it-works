@@ -2,7 +2,8 @@
   app.css: the one stylesheet of Why it works.
 
   Every size, colour and space here comes from screens.md, section 1. Two typefaces: IBM Plex
-  Sans for everything the site says, Alegreya for the game's own words on the wording card.
+  Sans for everything the site says, Alegreya for the game's own words on the wording card
+  and for the name of the skill or item a page is about.
   No shadows, glows or blurs. One light surface on the whole site (--lit): a link of the sum
   that the open step changed. The fonts are our own files in assets/fonts/, so no page asks
   another site for anything.
@@ -16,20 +17,20 @@
 
 :root {
   /* surfaces */
-  --bg:        #0c1016; /* the page */
-  --panel:     #141a23; /* a panel's body */
-  --raise:     #1b2330; /* a panel's head, the chosen tab, a button, an open row, a row under the pointer */
-  --well:      #07090d; /* sunk: the tree, the wording card, an unlit link of the sum, a text field */
+  --bg:        #11100e; /* the page */
+  --panel:     #1a1815; /* a panel's body */
+  --raise:     #25211c; /* a panel's head, the chosen tab, a button, an open row, a row under the pointer */
+  --well:      #0a0908; /* sunk: the tree, the wording card, an unlit link of the sum, a text field */
   --lit:       #f1ead9; /* THE ONE LIGHT SURFACE: a link of the sum that this step changed. Used for nothing else. */
   /* lines */
-  --line:      #273140; /* rules and panel edges. Never the only sign of a control. */
-  --edge:      #5f6f86; /* the edge of anything pressed or typed in */
+  --line:      #3b342a; /* rules and panel edges. Never the only sign of a control. */
+  --edge:      #84765f; /* the edge of anything pressed or typed in */
   /* our own text */
-  --text:      #e7eaf0;
-  --text-2:    #aab4c3;
-  --text-3:    #8a97aa;
-  --ink:       #0c1016; /* text on --lit */
-  --ink-2:     #3d4654; /* second line on --lit */
+  --text:      #ece7dc;
+  --text-2:    #bbb2a3;
+  --text-3:    #9a907f;
+  --ink:       #14110d; /* text on --lit */
+  --ink-2:     #4a4338; /* second line on --lit */
   /* the game's colours */
   --unique:      #af6025;
   --unique-text: #d9905a;
@@ -186,6 +187,8 @@ main.wrap { padding-top: var(--s4); padding-bottom: var(--s6); }
 .back a { display: inline-block; padding: 13px 0; color: var(--text-2); }
 h1 { display: flex; align-items: baseline; gap: var(--s3); font: 600 20px/26px var(--sans); }
 h1 .mk { align-self: center; }
+.page-skill h1, .page-item h1, .page-name h1 { font: 500 24px/28px "Alegreya SC", Georgia, serif; letter-spacing: .01em; }
+@media (min-width: 700px) { .page-skill h1, .page-item h1, .page-name h1 { font: 500 26px/30px "Alegreya SC", Georgia, serif; } }
 h1 .is-unique { color: var(--unique-text); }
 .lead { margin-top: var(--s2); }
 .page-head .status { margin-top: var(--s2); }
@@ -363,7 +366,7 @@ h1 .is-unique { color: var(--unique-text); }
 .float { position: absolute; inset: auto; margin: 0; padding: 0; width: 320px; max-width: calc(100vw - 24px); max-height: 60vh; overflow: auto; background: var(--well); color: var(--text); border: 1px solid var(--edge); border-radius: var(--r2); z-index: 40; }
 .float .gcard { border: 0; max-width: none; }
 .float-bar { display: none; }
-.float::backdrop { background: rgba(12, 16, 22, 0.5); }
+.float::backdrop { background: rgba(17, 16, 14, 0.5); } /* --bg, half seen through */
 .float.is-sheet { position: fixed; left: 0; right: 0; bottom: 0; top: auto; width: 100%; max-width: none; max-height: 70vh; border-width: 1px 0 0; border-radius: 0; }
 .is-sheet .float-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); min-height: 44px; padding: 0 0 0 var(--s4); background: var(--raise); border-bottom: 1px solid var(--line); position: sticky; top: 0; font-weight: 500; }
 .float-close { min-height: 44px; padding: 0 var(--s5); background: none; border: 0; border-left: 1px solid var(--line); font-weight: 500; }
@@ -443,10 +446,11 @@ h1 .is-unique { color: var(--unique-text); }
 .tree-in { position: absolute; top: 0; left: 50%; height: 100%; aspect-ratio: 4 / 3; transform: translateX(-50%); }
 .tree-in svg { display: block; width: 100%; height: 100%; }
 .tree-in path { fill: none; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-.t-off-e { stroke: var(--line); stroke-width: 1px; }
-.t-off-n { stroke: var(--line); stroke-width: 4px; }
-.t-off-o { stroke: var(--line); stroke-width: 8px; } .t-off-i { stroke: var(--well); stroke-width: 5px; }
-.t-off-k1 { stroke: var(--line); stroke-width: 14px; } .t-off-k2 { stroke: var(--well); stroke-width: 11px; }
+.tree-in { --tree-faint: #2a251e; } /* the passives and lines that are not on the path */
+.t-off-e { stroke: var(--tree-faint); stroke-width: 1px; }
+.t-off-n { stroke: var(--tree-faint); stroke-width: 4px; }
+.t-off-o { stroke: var(--tree-faint); stroke-width: 8px; } .t-off-i { stroke: var(--well); stroke-width: 5px; }
+.t-off-k1 { stroke: var(--tree-faint); stroke-width: 14px; } .t-off-k2 { stroke: var(--well); stroke-width: 11px; }
 .t-e { stroke: var(--text); stroke-width: 1.5px; }
 .t-e.is-later { stroke: var(--text-3); stroke-dasharray: 0.1 5; }
 .t-n .o { stroke: var(--text); stroke-width: 7px; } .t-n .i { stroke: var(--well); stroke-width: 4px; }
@@ -722,3 +726,73 @@ h1 .is-unique { color: var(--unique-text); }
   .how-rows > div { display: grid; grid-template-columns: 176px minmax(0, 1fr); column-gap: var(--s4); align-items: baseline; }
   .how-links a, .nf-links a { padding: 9px 0; }
 }
+
+/* ---------- Polish, after the first read ---------- */
+.home-so-far { color: var(--text-2); }
+.panel-line a { white-space: nowrap; }
+.np-used { margin-top: var(--s1); }
+.hatch-in > .np-used:first-child, .hatch-say[hidden] + .np-used { margin-top: 0; font-weight: 500; }
+/* a search result that is a step on a worked page: where its press goes, as its second line */
+.search-list .sr-where { grid-column: 2 / -1; font: 400 13px/18px var(--sans); color: var(--text-3); }
+@media (min-width: 720px) { .search-list .sr-where { grid-column: 4; grid-row: 1; text-align: right; white-space: nowrap; } }
+/* "On this page" on a narrow screen: one wrapping row of links under the status line, set apart by space alone */
+@media (max-width: 1079px) {
+  .page-head .onpage { display: block; margin-top: var(--s2); }
+  .page-head .onpage h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .page-head .onpage ul { display: flex; flex-wrap: wrap; column-gap: var(--s5); list-style: none; font: 400 13px/18px var(--sans); }
+  .page-head .onpage a { display: inline-block; padding: 13px 0; }
+}
+@media (min-width: 720px) and (max-width: 1079px) { .page-head .onpage a { padding: 9px 0; } }
+
+/* the named passives in the tree's picture: a round button over each dot, and its name, open the wording card */
+.tree .t-hit { position: absolute; display: block; width: 28px; height: 28px; margin: 0; padding: 0; transform: translate(-50%, -50%); background: none; border: 0; border-radius: 50%; cursor: pointer; }
+.tree .t-hit:hover { border-color: var(--text); }
+.no-js .t-hit { display: none; }
+.js .t-label[data-hit] { pointer-events: auto; cursor: pointer; line-height: 24px; text-decoration: underline dotted var(--text-3); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.js .t-label[data-hit]:hover { text-decoration-color: var(--text); }
+.js .t-label[data-hit].t-r { transform: translate(16px, -50%); } .js .t-label[data-hit].t-l { transform: translate(calc(-100% - 16px), -50%); }
+.js .t-label[data-hit].t-b { transform: translate(-50%, 12px); } .js .t-label[data-hit].t-a { transform: translate(-50%, calc(-100% - 12px)); }
+/* the link at the end of a panel's opening line: tall enough to press, without moving the lines */
+.panel-line a { display: inline-block; padding: 13px 0; margin: -13px 0; }
+/* a status that links to what it means: tall enough to press, without moving the lines */
+.status a { display: inline-block; padding: 13px 0; margin: -13px 0; }
+
+/* ---------- after the review ---------- */
+/* a very long entry in the search box: the line that repeats it breaks anywhere */
+.search-none, .match, #match-say { overflow-wrap: anywhere; min-width: 0; }
+/* an open wording card on a wide screen: "Close" after the card's lines, where Tab reaches it */
+.float[open] { display: flex; flex-direction: column; }
+.float:not(.is-sheet) .float-bar { display: flex; justify-content: flex-end; order: 2; flex: none; background: var(--raise); border-top: 1px solid var(--line); }
+.float:not(.is-sheet) .float-bar > span { display: none; }
+.float:not(.is-sheet) .float-close { min-height: 36px; border-left: 0; }
+.float-body { min-height: 0; }
+/* a skill's name that stands in a list: tall enough to press on a phone */
+.suit-name a { display: inline-block; padding: 3px 0; }
+#tree-h:focus { outline-offset: 2px; }
+/* the "Step 7" links in the list under the tree, and the trade link beside what you wear: tall
+   enough to press, without moving the lines */
+.onstep-n { display: inline-block; padding: 13px 0; margin: -13px 0; }
+@media (min-width: 720px) {
+  .onstep-n { padding: 7px 0; margin: -7px 0; }
+}
+@container wear (min-width: 640px) {
+  .wear-link .trade { display: inline-block; padding: 7px 0; margin: -7px 0; }
+}
+
+/* ---------- the last small round ---------- */
+/* the steps table, wide: "never runs out" stays on one line in a "Mana lasts" column wide enough to
+   stand clear of the damage figure; the width comes from "kind and costs" */
+@container steps (min-width: 836px) {
+  .steps-cols, .step-row { grid-template-columns: 28px 20px minmax(0, 1fr) 166px 100px 72px 108px 116px 24px; }
+  .steps-total { grid-template-columns: minmax(0, 1fr) 166px 172px 248px; }
+  .c-lasts { white-space: nowrap; }
+}
+/* the steps table, phone: "next Comet ×2" fits on one line. The 6 px come from the column of the
+   plus and minus signs; the step's name keeps its width. (The "×2" is tied to the word before it
+   by a non-breaking space, put in by the page maker.) */
+@container steps (max-width: 559px) {
+  .steps-cols, .step-row { grid-template-columns: 24px 18px minmax(0, 1fr) 102px 18px; }
+}
+/* the tree's pressable dots carry a thin ring always; hover is stronger, and the focus ring stronger still */
+.tree .t-hit { border: 1px solid var(--edge); }
+.tree .t-hit:hover { border: 2px solid var(--text); }

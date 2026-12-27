@@ -8,10 +8,10 @@ Written by the producer (no release-guide job was staffed), 27 December 2026, fo
 
 What is in it:
 
-- **A home page** with a search box for 797 names (skills and unique items). Seven are worked out; each of the other 790 opens to the game's own words for it, marked "Not worked out yet", with a button to ask for it.
+- **A home page** with a search box for 797 names (skills and unique items). Seven are worked out; each of the other 790 opens to the game's own words for it, marked "Not worked out yet", with a button to ask for it. The search also finds the support gems and named passives that are steps on a worked page, and opens that page at the step.
 - **Five skill pages**: Comet, Lightning Arrow, Ice Strike, Lightning Spear and Boneshatter. Each has its steps in order with what each adds, three level tabs (41, 52, 65), the sum behind every step, a drawing of the passive tree path, the game's own wording on every gem and passive, links that open the official trade site with the search filled in, a first answer for staying alive, "If yours isn't working", and "I played this" on every step.
 - **Two item pages**: Doedre's Tenure (keep or sell, with the sum on Comet and on Lightning Arrow) and The Hallowed Monarch (read from its wording: Path of Building cannot count its last line).
-- **"How we work it out"**: where the numbers come from, what the three labels mean (Theory, Adds up on paper, Seen working in game), what is left out, and that an AI team made it under your direction.
+- **"How we work it out"**: where the numbers come from, what the three statuses mean (Theory, Adds up on paper, Seen working in game), what is left out, and that an AI team made it under your direction.
 - **A "page not found" page**, and a foot on every page with Grinding Gear Games' required notice.
 
 How it is made: the numbers are Path of Building's, run by scripts in `tools/`; the sentences are in `content/`; `site/build.js` turns both into the plain pages in `docs/`. The pages never work out a game number themselves.
@@ -24,21 +24,26 @@ Nothing on the pages is a stand-in picture: the marks beside names are our own d
 
 - Anything in the game. Every step is "Adds up on paper" or "Theory": none is "Seen working in game" until someone plays it and says so.
 - Any trade link pressed. They are packed the same way as the ones you pressed in the first drawing.
+- The reviewer's list of what only you can check: `playtest-checklist.md`, 12 steps, about 25 minutes.
 - The GitHub forms behind "Report on GitHub" and "Ask for this one on GitHub", in a signed-in browser.
 - The site on GitHub's hosting (it is off), on Windows, in Firefox or Safari, with a screen reader, and on a real phone (a phone-sized window was used).
+
+**The look changed late.** On 27 December the surfaces went from blue-slate to a warm near-black with bronze rules, and a page's name is set in the game's serif small capitals. The first-time reader had taken the first look for "GitHub's dark theme or a developer's dashboard". It is yours to keep or reverse: ten colour values and one rule in `site/static/app.css`.
 
 **Known limits of version one**
 
 - Seven names are worked out, of 797.
 - Four of the five skill pages are marked "lightly reviewed": their steps came from Path of Building's ranking and were read once. Comet had a second pass.
 - At level 65 the pages assume a level 14 skill gem. A level 15 gem can be used from level 64, so your real figures can be a little higher.
-- Boneshatter: our own sum lands up to 5 in 100 away from the calculator's figure at levels 41 and 52. The page shows the gap as its own line, "Not explained".
+- Boneshatter: our own sum lands up to 5 in 100 away from the calculator's figure at levels 41 and 52. The page shows the gap as its own line, "Not explained", and still reads "Adds up on paper". The reviewer would call it "Theory" until the gap is named: your call.
 - Staying alive gives a first target only: Resistances at 75%, and Life for four of a boss's hits. The "four hits" is our judgement and is labelled Theory. We have no figure for a boss's Life.
 - The Hallowed Monarch has no sum, and none of the minions it names is worked out.
-- The passive tree drawing cannot be dragged or zoomed. Its passives still open their wording.
+- The passive tree drawing cannot be dragged or zoomed, and has no step-by-step picker. Its named passives open the game's wording when pressed, on the drawing or in the list under it.
 - Orb prices are one day's figures (27 December 2026, the Conquerors of Wraeclast league). The pages say so. Nothing refreshes them yet.
 - A page does not yet warn when the game has moved on from the version it was worked out for.
 - There is no contact route but GitHub, and no place to post a copied report without a GitHub account.
+- With scripts switched off in the browser, a name that is not worked out cannot show the game's words for it. The seven worked pages and "How we work it out" read in full without scripts.
+- A visitor cannot tick off the steps they already have. The page says to start at the first step not yet done, and that the numbers are not their character's.
 
 **Open questions only the game can answer**
 
@@ -116,4 +121,4 @@ The site is **not public yet**. Switching it on is your decision and takes about
 
 Keep the repository: it is the whole project. To pick it up again, start a new conversation, attach github.com/AnarKits/why-it-works and say "continue Why it works". The team reads `status.md` first: it records the stage reached, what is open, every decision, and what comes next. The last build that was checked is under `snapshots/`, named in `status.md` under Snapshots.
 
-After a game patch, ask for "the sums run again": the pages carry the game version they were worked for, and say so when it is older than the game.
+After a game patch, ask for "the sums run again": each page carries the game version it was worked out for. It does not yet warn by itself when the game has moved on.

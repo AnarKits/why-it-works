@@ -43,7 +43,7 @@ ${part('how-from', H.fromHead, from)}
 ${part('how-rests', H.restsHead, rows(H.rests))}
 ${part('how-leaves-out', H.leftOutHead, H.leftOut.map(t => para(t)).join('\n'))}
 ${part('how-tell', H.tellHead, para(H.tell))}
-${part('how-free', H.freeHead, para(H.free) + `<p class="foot-notice">${esc(W.footer)}</p>` + para(H.open) +
+${part('how-free', H.freeHead, para(H.free) + para(H.open) +
     `<p class="how-links">${P.outLink(P.SOURCE_URL, W.source)}</p><p class="how-links">${P.outLink(P.NINJA_URL, W.poeNinja)}</p>`)}
 </div>`;
   return P.frame({

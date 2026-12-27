@@ -22,6 +22,13 @@ function num(n) {
   return Math.round(Number(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 }
 
+// A damage figure: under 100 it is shown to one decimal place, always (28.6, 42.0), so that a small
+// sum can be keyed through and land on the figure shown; from 100 up it is a whole number.
+function dmg(n) {
+  const v = Number(n);
+  return v < 100 ? v.toFixed(1) : num(v);
+}
+
 // 2.02, 2.4, 2: up to two decimals, no trailing zero.
 function dec(n) {
   return String(Math.round(Number(n) * 100) / 100);
@@ -277,6 +284,7 @@ function tape(sum, opts) {
   const C = o.item ? { changed: W.itemChanged, was: W.itemWas, isNew: W.itemNew, before: W.itemBefore }
     : { changed: W.changedByStep, was: W.thisStepWas, isNew: W.thisStepNew, before: W.wasBefore };
   const links = sum.links || [];
+  const fig = o.damage ? dmg : num; // a sum of damage shows its small figures to one decimal place
   const items = links.map((l, i) => {
     const last = i === links.length - 1;
     const sign = l.sign === 'start' ? '' : l.sign;
@@ -296,12 +304,12 @@ function tape(sum, opts) {
       `<span class="lk-name">${esc(l.label)}</span>` +
       `<span class="lk-val${shown.length > 6 ? ' is-long' : ''}"><span class="lk-sign" aria-hidden="true">${esc(sign)}</span>${signWord}<span class="lk-num">${esc(shown)}</span></span>` +
       `<span class="lk-detail">${was}${l.detail ? `<span>${plain(l.detail)}</span>` : ''}</span>` +
-      (last ? '' : `<span class="lk-run"><span class="vh">${esc(W.runningTotal)} </span>${num(l.total)}</span>`) +
+      (last ? '' : `<span class="lk-run"><span class="vh">${esc(W.runningTotal)} </span>${fig(l.total)}</span>`) +
       '</li>';
   });
-  const was = (o.was !== null && o.was !== undefined) ? `<span class="res-was">${esc(C.before(num(o.was)))}</span>` : '';
+  const was = (o.was !== null && o.was !== undefined) ? `<span class="res-was">${esc(C.before(fig(o.was)))}</span>` : '';
   items.push(`<li class="tape-result"><span class="res-name${o.hideName ? ' vh' : ''}">${esc(o.resultName || W.result)}</span>` +
-    `<span class="res-val"><span aria-hidden="true">= </span><span class="vh">${esc(W.equals)} </span>${num(sum.result)}</span>${was}</li>`);
+    `<span class="res-val"><span aria-hidden="true">= </span><span class="vh">${esc(W.equals)} </span>${fig(sum.result)}</span>${was}</li>`);
   const under = [];
   if (sum.oneLine) under.push(`<p class="sum-line">${esc(sum.oneLine)}</p>`);
   if (o.note) under.push(`<p>${plain(o.note)}</p>`);
@@ -338,6 +346,9 @@ const SCRIPT_WORDS = {
   isNotWorked: W.isNotWorked('{name}'), notChecked: W.notChecked('{name}'), noPage: W.noPage, allSkills: W.allSkills, allItems: W.allItems,
   title: W.title('{name}'), kindItem: W.kindItem, clear: W.clear,
   askTitle: W.ASK.title('{name}'), askOpened: W.ASK.opened, titleNoName: W.titleNoName,
+  kindSupport: W.kindSupport, kindPassive: W.kindPassive, stepOnPage: W.stepOnPage,
+  usedOnePre: W.usedOnePre, usedOneLink: W.usedOneLink, usedManyPre: W.usedManyPre, usedEach: W.usedEach, usedAnd: W.usedAnd,
+  usedWearPre: W.usedWearPre, usedWearLink: W.usedWearLink,
 };
 
 // o: {title, bodyClass, main, comment, scripts: [paths], home: true on the home page, how: true on
@@ -366,7 +377,7 @@ ${scripts}
 <form class="search" role="search" action="${esc(base)}index.html" method="get"${o.home ? ' data-home="1"' : ''}>
 <label class="vh" for="q">${esc(W.searchName)}</label>
 <div class="search-box">
-<input id="q" name="q" type="text" placeholder="${esc(W.searchGrey)}" autocomplete="off" autocapitalize="off" spellcheck="false"${o.home ? '' : ' role="combobox" aria-expanded="false" aria-controls="q-list" aria-autocomplete="list"'}>
+<input id="q" name="q" type="text" maxlength="60" placeholder="${esc(W.searchGrey)}" autocomplete="off" autocapitalize="off" spellcheck="false"${o.home ? '' : ' role="combobox" aria-expanded="false" aria-controls="q-list" aria-autocomplete="list"'}>
 <button type="button" class="search-clear" aria-label="${esc(W.clearSearch)}" hidden>${esc(W.clear)}</button>
 </div>
 ${o.home ? '' : '<ul class="search-list" id="q-list" role="listbox" aria-label="' + esc(W.searchName) + '" hidden></ul>'}
@@ -403,14 +414,14 @@ function workedRows(worked, base) {
 function workedPanel(worked, base) {
   return `<section class="panel" id="worked" aria-labelledby="worked-h">
 <header class="panel-head"><h2 id="worked-h">${esc(W.worked)}</h2><span class="panel-note" id="worked-n">${worked.length}</span></header>
-<p class="panel-line">${esc(W.workedLine)}</p>
+<p class="panel-line">${esc(W.workedLine)} <a href="${esc(base || '')}how.html#how-sure">${esc(W.whatStatusMeans)}</a></p>
 <div class="wlist"><div class="wlist-cols" aria-hidden="true"><span></span><span>${esc(W.colName)}</span><span>${esc(W.colKind)}</span><span>${esc(W.colStatus)}</span></div>
 <ul class="wrows">${workedRows(worked, base)}</ul></div>
 </section>`;
 }
 
 module.exports = {
-  esc, num, dec, lasts, date, spent, slug, statusLabel, statusLine, mark, markForStep, shapeForCard, markedName, rich, plain,
+  esc, num, dmg, dec, lasts, date, spent, slug, statusLabel, statusLine, mark, markForStep, shapeForCard, markedName, rich, plain,
   wordingCard, bandFor, tape, sumNote, notWorkedPanel, outLink, frame, workedRows, workedPanel, SOURCE_URL, NINJA_URL,
   ISSUES_URL, statusNote, playedLink, playedTemplate,
 };

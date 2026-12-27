@@ -57,7 +57,7 @@ function readingFor(page, L, row, title) {
   return {
     t: title,
     ts: `${W.levelHead(L)}, ${title.charAt(0).toLowerCase()}${title.slice(1)}`,
-    dps: row.dps === null || row.dps === undefined ? W.notWorkedInline : P.num(row.dps),
+    dps: row.dps === null || row.dps === undefined ? W.notWorkedInline : P.dmg(row.dps),
     cast: oneUse(page, row, false) || W.notWorkedInline,
     castS: oneUse(page, row, true) || W.notWorkedInline,
     lasts: P.lasts(row.lasts) || W.notWorkedInline,
@@ -73,7 +73,7 @@ function stepItem(page, L, top, step, row, ctx, maxDps) {
   const id = top ? `step-${step.n}` : `l${L}-step-${step.n}`;
   const bodyId = `l${L}-body-${step.n}`;
   const of = page.steps.length;
-  const adds = row.adds ? `<span class="${/^\+/.test(row.adds) ? 'gain' : ''}">${esc(row.adds)}</span>` : nwo();
+  const adds = row.adds ? `<span class="${/^\+/.test(row.adds) ? 'gain' : ''}">${esc(row.adds).replace(/ ×/g, '\u00a0×')}</span>` : nwo(); // "×2" never starts a line
   const hasDps = row.dps !== null && row.dps !== undefined;
   const share = hasDps && maxDps ? Math.max(2, Math.round(row.dps / maxDps * 100)) : 0;
   const lasts = P.lasts(row.lasts);
@@ -100,8 +100,8 @@ function stepItem(page, L, top, step, row, ctx, maxDps) {
   let sum;
   if (row.sum) {
     const first = row.sum.before === null || row.sum.before === undefined;
-    const head = first && row.bare ? W.howMadeAlone(P.num(row.sum.result), page.name) : W.howMade(P.num(row.sum.result));
-    sum = `<h4 class="sum-h">${esc(head)}</h4>` + P.tape(row.sum, { was: row.sum.before, check: true, note: P.sumNote(row.sum, page.use) });
+    const head = first && row.bare ? W.howMadeAlone(P.dmg(row.sum.result), page.name) : W.howMade(P.dmg(row.sum.result));
+    sum = `<h4 class="sum-h">${esc(head)}</h4>` + P.tape(row.sum, { was: row.sum.before, check: true, note: P.sumNote(row.sum, page.use), damage: true });
   } else {
     sum = `<p class="no-sum">${esc(W.noSum)}</p>`; // nothing is missing here, so it is a plain line
   }
@@ -124,7 +124,7 @@ function stepItem(page, L, top, step, row, ctx, maxDps) {
 <span class="c-name">${esc(step.name)}</span>
 <span class="c-kind">${P.plain(kindLine(step, row))}</span>
 <span class="c-adds"><span class="vh">${esc(W.adds)} </span>${adds}</span>
-<span class="c-dps">${share ? `<span class="share" style="width:${share}%"></span>` : ''}<span class="vh">${esc(W.damageASecond)} </span><span class="c-fig">${hasDps ? P.num(row.dps) : nwo()}</span></span>
+<span class="c-dps">${share ? `<span class="share" style="width:${share}%"></span>` : ''}<span class="vh">${esc(W.damageASecond)} </span><span class="c-fig">${hasDps ? P.dmg(row.dps) : nwo()}</span></span>
 <span class="c-lasts"><span class="vh">${esc(W.manaLasts)} </span>${lasts ? esc(lasts) : nwo()}</span>
 <span class="c-status">${esc(P.statusLabel(step.status))}</span>
 <span class="c-pm" aria-hidden="true"></span>
@@ -147,15 +147,16 @@ function stepsPanel(page, L, top, ctx) {
   const main = [], extra = [];
   page.steps.forEach((s, i) => (s.optional ? extra : main).push(stepItem(page, L, top, s, rows[i], ctx, maxDps)));
   const T = B.totals || {};
-  const firstDps = rows.length && rows[0].dps !== null && rows[0].dps !== undefined ? P.num(rows[0].dps) : null;
+  const firstDps = rows.length && rows[0].dps !== null && rows[0].dps !== undefined ? P.dmg(rows[0].dps) : null;
   const points = extra.length ? (rows.filter((r, i) => !page.steps[i].optional).slice(-1)[0] || {}).points : T.points;
   const ex = extra.length ? T.exBeforeOptional : T.ex;
   const endDps = extra.length ? T.dpsBeforeOptional : T.dps;
   const totals = `<div class="steps-total"><span class="st-name">${esc(W.allSteps(main.length))}</span>` +
     `<span class="st-cost">${P.plain(P.spent(points, ex, false))}</span>` +
-    `<span class="st-dps">${firstDps !== null && endDps !== null && endDps !== undefined ? `${firstDps} to ${P.num(endDps)}` : nwo()}</span></div>`;
+    `<span class="st-dps">${firstDps !== null && endDps !== null && endDps !== undefined ? `${firstDps} to ${P.dmg(endDps)}` : nwo()}</span></div>`;
   const prices = page.prices ? W.pricesFrom(page.prices.source, P.date(page.prices.date), page.prices.league) : '';
-  const body = `<div class="steps">
+  const body = `<p class="panel-line">${esc(W.startAtFirst)}</p>
+<div class="steps">
 <div class="steps-cols" aria-hidden="true"><span>${esc(W.colNumber)}</span><span></span><span>${esc(W.colStep)}</span><span class="h-kind">${esc(W.colKindCosts)}</span><span class="h-adds">${esc(W.adds)}</span><span class="h-dps">${esc(W.damage)}</span><span class="h-lasts">${esc(W.manaLasts)}</span><span class="h-status">${esc(W.colStatus)}</span><span></span></div>
 <ol class="steps-list">${main.join('\n')}</ol>
 ${totals}
@@ -373,7 +374,7 @@ ${onThisPage(page, L, { fixes: !!fixes, ends: !!ends, tree: !!tree, wear: !!wear
 
   const tabs = `<nav class="levels" aria-label="${esc(W.yourLevel)}"><span class="levels-l">${esc(W.yourLevel)}</span><span class="tabs">` +
     levels.slice().reverse().map(L => `<a class="tab" href="?level=${L}#level-${L}" data-level="${L}"${L === top ? ' aria-current="true"' : ''}>${L}</a>`).join('') +
-    `</span><span class="levels-line">${esc(W.levelLine)}</span></nav>`;
+    `</span><span class="levels-line">${esc(W.levelLine)} ${esc(W.betweenTwo)}</span></nav>`;
 
   const head = `<div class="page-head">
 <p class="back"><a href="index.html#all-skills">${esc(W.allSkills)}</a></p>
@@ -381,6 +382,7 @@ ${onThisPage(page, L, { fixes: !!fixes, ends: !!ends, tree: !!tree, wear: !!wear
 ${page.lead ? `<p class="lead">${P.rich(page.lead, ctx)}</p>` : ''}
 ${P.statusLine(page.status.label, page.status, page.status.except)}
 ${P.statusNote(page.status)}
+<div class="slot" data-slot="onpage"></div>
 ${tabs}
 </div>`;
 

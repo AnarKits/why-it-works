@@ -65,14 +65,16 @@ function keyThrough(links, field) {
 }
 
 for (const page of pages) {
-  test(`sums: every sum in ${page.slug}.json, keyed from the figures as shown, lands within 1 in 100 of its result or within one point of it`, () => {
+  test(`sums: every sum in ${page.slug}.json, keyed from the figures as shown, lands within 1 in 100 of its result as the page shows it`, () => {
     const sums = sumsIn(page, page.slug, []);
     const off = [];
     for (const { where, sum } of sums) {
       // what a reader keys in is the figure as the page shows it, with its thousands commas taken out
       const got = keyThrough(sum.links, 'shown');
-      const miss = Math.abs(got - sum.result) / Math.abs(sum.result || 1);
-      if (!(miss <= 0.01) && !(Math.abs(got - sum.result) <= 1)) off.push(`${where}: the links come to ${Number(got).toFixed(2)}, the result says ${sum.result} (${(miss * 100).toFixed(2)} in 100 off)`);
+      // the result as the page shows it: a damage figure under 100 to one decimal place, a "Staying alive" sum whole
+      const shown = Number((/\.alive\b/.test(where) ? P.num(sum.result) : P.dmg(sum.result)).replace(/,/g, ''));
+      const miss = Math.abs(got - shown) / Math.abs(shown || 1);
+      if (!(miss <= 0.01)) off.push(`${where}: the links come to ${Number(got).toFixed(2)}, the page shows ${shown} (${(miss * 100).toFixed(2)} in 100 off)`);
     }
     assert.deepStrictEqual(off, [], `${off.length} of ${sums.length} sums miss`);
   });
@@ -362,4 +364,99 @@ test('the page maker stops, and names the sum, when a sum cannot be keyed throug
     fs.rmSync(data, { recursive: true, force: true });
     fs.rmSync(out, { recursive: true, force: true });
   }
+});
+
+// ---- Polish, after the first read ----
+
+// the names as the site ships them, and the script's own matching code, run here as the browser runs it
+function shipped() {
+  const sandbox = { window: {} };
+  vm.runInNewContext(fs.readFileSync(path.join(OUT, 'assets/names.js'), 'utf8'), sandbox);
+  const data = JSON.parse(JSON.stringify(sandbox.window.WIW_NAMES));
+  const js = fs.readFileSync(path.join(OUT, 'assets/app.js'), 'utf8');
+  const from = js.indexOf('  function lower(s) {'), to = js.indexOf('  NAMES.forEach(prep);');
+  assert.ok(from !== -1 && to > from, 'the matching code is in app.js');
+  const match = vm.runInNewContext('(function () {' + js.slice(from, to) + '; return { norm: norm, prep: prep, rankOf: rankOf, ranked: ranked }; })()');
+  const hits = (list, typed) => list.filter(n => { match.prep(n); return match.rankOf(n, match.norm(typed)) !== -1; }).map(n => n.name);
+  const order = (list, typed) => { list.forEach(match.prep); return Array.from(match.ranked(list, typed), n => n.name); };
+  return { data, hits, order };
+}
+
+test('search: spaces, hyphens, apostrophes and capitals are ignored on both sides ("fire ball" finds Fireball, "doedres" finds Doedre\'s Tenure)', () => {
+  const { data, hits } = shipped();
+  assert.ok(hits(data.names, 'fire ball').includes('Fireball'), '"fire ball" finds Fireball');
+  assert.ok(hits(data.names, 'FIREBALL').includes('Fireball'), 'capitals');
+  assert.ok(hits(data.names, 'doedres').includes("Doedre's Tenure"), '"doedres" finds Doedre\'s Tenure');
+  assert.ok(hits(data.names, "doedre's-tenure").includes("Doedre's Tenure"), 'a hyphen and an apostrophe typed');
+  assert.ok(hits(data.names, 'lightningarrow').includes('Lightning Arrow'), 'no space typed');
+  assert.ok(hits(data.also, 'elemental pen').includes('Elemental Penetration'), 'a support gem that is a step is found');
+  assert.deepStrictEqual(hits(data.names.concat(data.also), 'zzqx'), [], 'and what is in no name finds nothing');
+});
+
+test('names that are steps: all of data/names.json "also" reach the site, each with its card, and every link lands on a step that is on that page', () => {
+  const { data } = shipped();
+  const source = JSON.parse(fs.readFileSync(path.join(DATA, 'names.json'), 'utf8'));
+  assert.strictEqual(data.also.length, source.also.length, 'every "also" entry is shipped');
+  assert.ok(data.also.length >= 33, `${data.also.length} entries`);
+  const sandbox = { window: {} };
+  vm.runInNewContext(fs.readFileSync(path.join(OUT, 'assets/names-words.js'), 'utf8'), sandbox);
+  let links = 0;
+  for (const n of data.also.concat(data.names.filter(x => x.usedOn))) {
+    assert.ok(n.usedOn.length, `${n.name} is used somewhere`);
+    assert.ok(sandbox.window.WIW_WORDS[n.slug], `${n.name} has its wording card`);
+    for (const u of n.usedOn) {
+      const [file, id] = u.href.split('#');
+      assert.ok(html[file], `${n.name}: ${file} is a page`);
+      assert.ok(id && html[file].includes(` id="${id}"`), `${n.name}: ${u.href} lands on something that is there`);
+      if (u.step !== null) assert.strictEqual(id, 'step-' + u.step, `${n.name}: a step's link goes to the step`);
+      links++;
+    }
+  }
+  assert.ok(links >= data.also.length);
+  assert.ok(!data.also.some(a => data.names.some(n => n.slug === a.slug)), 'no slug is both a name and a step');
+});
+
+test('how.html#how-sure is there, and the home page and every status line lead to it', () => {
+  assert.ok(html['how.html'].includes('<section class="how-part" id="how-sure"'), 'the part "How sure we are" carries the id');
+  assert.ok(html['index.html'].includes('<a href="how.html#how-sure">What each status means</a>'), 'the home page links to it by name');
+  const all = JSON.parse(fs.readFileSync(path.join(DATA, 'names.json'), 'utf8')).names.length;
+  assert.ok(html['index.html'].includes(`So far we have worked out ${pages.length} of ${all} names.`), 'the home page says how many names are worked out, in figures read from the data');
+  for (const p of pages) assert.ok(html[p.slug + '.html'].includes('<a href="how.html#how-sure">'), `${p.slug}: its status leads there`);
+  assert.ok(!/\blabels?\b/i.test(html['how.html'].replace(/<[^>]+>/g, ' ').replace(/aria-label/g, '')), 'how.html says "status", never "label"');
+});
+
+// ---- after the review ----
+
+test('search order: the name that was typed comes first, then names that start with it, then a word that starts with it, then the rest; worked names first only inside each group', () => {
+  const { data, order } = shipped();
+  assert.strictEqual(order(data.names, 'arc')[0], 'Arc', '"arc" ranks Arc first, not a worked name that only holds it');
+  assert.ok(order(data.names, 'arc').includes('The Hallowed Monarch'), 'and still finds The Hallowed Monarch');
+  assert.strictEqual(order(data.names, 'comet')[0], 'Comet', '"comet" ranks Comet first');
+  assert.strictEqual(order(data.names, 'Lightning')[0], 'Lightning Arrow', 'inside a group a worked name comes first');
+  assert.strictEqual(order(data.names, 'ice')[0], 'Ice Strike');
+  const made = [
+    { name: 'Zed Arcade', worked: true }, { name: 'Arc', worked: false }, { name: 'Arctic Howl', worked: false },
+    { name: 'Monarch', worked: true }, { name: 'Arcane Worked', worked: true }, { name: 'Blue Arc', worked: false },
+  ];
+  assert.deepStrictEqual(order(made, 'arc'), ['Arc', 'Arcane Worked', 'Arctic Howl', 'Zed Arcade', 'Blue Arc', 'Monarch']);
+});
+
+test('the search box takes at most 60 letters on every page, and the script cuts a longer entry in the address', () => {
+  for (const [file, text] of Object.entries(html)) assert.ok(/<input id="q" name="q" type="text" maxlength="60"/.test(text), file);
+  assert.ok(fs.readFileSync(path.join(OUT, 'assets/app.js'), 'utf8').includes('.slice(0, 60)'));
+});
+
+test('a damage figure under 100 is shown to one decimal place, always; from 100 up it is whole', () => {
+  assert.strictEqual(P.dmg(28.6), '28.6');
+  assert.strictEqual(P.dmg(42), '42.0');
+  assert.strictEqual(P.dmg(99.3), '99.3');
+  assert.strictEqual(P.dmg(100), '100');
+  assert.strictEqual(P.dmg(2688), '2,688');
+  const bone = pages.find(p => p.slug === 'boneshatter');
+  const L = Math.min(...Object.keys(bone.byLevel).map(Number));
+  const first = bone.byLevel[L].rows[0];
+  assert.ok(first.dps < 100, 'Boneshatter starts under 100 at its lowest level');
+  const text = html['boneshatter.html'];
+  assert.ok(text.includes(`<span class="c-fig">${P.dmg(first.dps)}</span>`), 'the row shows it');
+  assert.ok(text.includes(`</span>${P.dmg(first.sum.result)}</span>`), 'the sum shows it');
 });

@@ -9,7 +9,7 @@ Every job that makes something a visitor will see or read follows this guide. Th
 The owner's own first.
 
 - **The owner's 53 screenshots of the tools players already trust** (poe.ninja, Mobalytics, Maxroll, Solved Exile, Buildlocker, Path of Building), sent 27 December 2026. Taken: how a tool is laid out. Small type, tight rows, tabs, panels, tables with the numbers lined up in columns, colour that means something. Left behind: every word, number, build, icon and piece of art on them. The writer has not seen the screenshots; this line rests on the producer's summary in `status.md`.
-- **The game's own tooltip.** Taken: its build (a header band, centred lines, a rule that fades at both ends), its serif with small capitals, and its colour language (a unique item's orange-brown, the pale blue of a Modifier line, a colour for each damage type). Used only on the card that shows the game's own words. Left behind: its textures, frames, icons, logos and fonts. No Grinding Gear Games art.
+- **The game's own tooltip.** Taken: its build (a header band, centred lines, a rule that fades at both ends), its serif with small capitals, and its colour language (a unique item's orange-brown, the pale blue of a Modifier line, a colour for each damage type). Used only on the card that shows the game's own words; since 27 December 2026 its serif is also on a page's own name (see Look). Left behind: its textures, frames, icons, logos and fonts. No Grinding Gear Games art.
 - **The game's own wording**, from Path of Building's open data (MIT, credited). Taken: each skill, item and passive line exactly as the game writes it, capitals included. Never reworded on a card, never mixed into our own sentences without its capitals.
 - **Path of Building's calculation breakdown.** Taken: a number is shown as the chain of things that made it. Left behind: its window, its jargon and its hundred other figures. We show one chain, in plain words, short enough to redo on a pocket calculator.
 - **The drawing the owner accepted for its wording** (`concept/drawing/`, the Comet page). Taken: the voice (plain sentences, the answer first, a game term explained the first time), the four marks, the tree in dots and lines, and the labels he has already read. Left behind: its look, a quiet essay page.
@@ -94,18 +94,20 @@ Beside it, the game's voice, on its card, untouched:
 - A name with no page: "[Name] is not worked out yet. So far we have worked out five skills and two unique items."
 - A link that leaves: "Find a staff like this on the trade site". Under it: "Opens the official trade site in a new tab, with the search filled in."
 - After a report (sample only, until it is decided where reports go): "Your report is sent. Thank you." If it fails: "Your report was not sent. Check your connection and press it again."
-- A button names what it does: "Show it on the tree", "Copy this report", "Whole path".
+- A button names what it does: "Show it on the tree", "Copy this report", "Ask for this one on GitHub (free account)".
 - The first line of the home page: "Build not working? Look up the skill you're using."
 
 ## Look
 
 For the UI designer. `screens.md` settles sizes and places; this says what the look is made of and where each part comes from.
 
+**Changed in Polish, 27 December 2026.** The producer changed two things in the look after the guide was written: the surfaces went from blue-black slate to a warm near-black with bronze rules, and a page's own name is now set in the serif. The reasons were the first-time player's read of the first look ("GitHub's dark theme or a developer's dashboard") and the owner's instruction to make the pages look less machine-made. Colour, Type, The wording card and one ban-list line below now say what is built; `screens.md` section 1 has the note and the contrast figures. This change is the owner's to accept or reverse at the checkpoint.
+
 - **Shape.** Panels on one grid, built like the tools in the owner's screenshots: tabs, tight rows, tables. Corners square or barely rounded. A panel has a job and a name, and no two panels look alike only because they are both panels. Our four marks (diamond, hollow diamond, ring, box) tell the kinds of thing apart at a glance; no other icons.
-- **Type.** Two typefaces, one for each voice. The game's words: a serif with small capitals, only on the wording card. Our words: a plain technical sans, small, in few sizes, with figures that line up in columns. No game fonts and nothing paid for: typefaces with open licences.
-- **Colour.** Blue-black slate panels, not neutral charcoal. Every colour means one thing, taken from the game where the game has one: a unique item's orange-brown, the pale blue of the game's lines, fire, cold, lightning, chaos and physical each in their own colour, a gain in green, a cost in red, orbs in gold. If a colour cannot be named in a legend, it is not used. Meaning never rests on colour alone: the word is always there too.
+- **Type.** Two typefaces, one for each voice. The game's words: a serif with small capitals, on the wording card and on a page's own name (the h1 of a skill, item or unworked-name page), nowhere else. Our words: a plain technical sans, small, in few sizes, with figures that line up in columns. No game fonts and nothing paid for: typefaces with open licences.
+- **Colour.** Warm near-black panels with bronze rules, not neutral charcoal and no longer blue-black slate. Every colour means one thing, taken from the game where the game has one: a unique item's orange-brown, the pale blue of the game's lines, fire, cold, lightning, chaos and physical each in their own colour, a gain in green, a cost in red, orbs in gold. If a colour cannot be named in a legend, it is not used. Meaning never rests on colour alone: the word is always there too.
 - **The sum.** The one loud thing. A chain of factors across the step: hit, increases, multipliers, what the boss resists, extra damage, critical hits, cast time, result. The factor this step changed is lit. Nothing else on the page is as bright.
-- **The wording card.** Built like the game's tooltip: a header band with the name, centred lines, a rule that fades at both ends, and the foot line "The game's own words". It is the only centred text and the only serif on the site.
+- **The wording card.** Built like the game's tooltip: a header band with the name, centred lines, a rule that fades at both ends, and the foot line "The game's own words". It is the only centred text on the site. The serif is on it and on a page's own name, nowhere else.
 - **Spacing.** Dense, and ordered. Rows are close, groups are clearly apart, numbers share a right edge. No sideways scrolling on a phone.
 - **The tree.** Dots and lines of our own. The path so far is solid, the part still to come is dotted.
 - **Motion** (the writer's addition, taste). Nothing moves unless the reader pressed something. A step opens in place. No numbers that count up, nothing that fades in as the page scrolls.
@@ -176,7 +178,7 @@ One entry to a line. Each can be searched for in the text or looked for on a scr
 **Visual habits that read as machine-made**
 
 - A serif headline over a column of large text: the essay page.
-- A serif anywhere but the wording card.
+- A serif anywhere but the wording card and the page's own name.
 - One soft accent colour on near-black, or neutral charcoal panels.
 - Hairline rules laid out like a newspaper. The fading rule on the wording card is the game's, and stays there.
 - A grid of identical rounded cards.

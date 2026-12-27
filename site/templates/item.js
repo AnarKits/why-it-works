@@ -71,11 +71,11 @@ function sumsPanel(page) {
     const time = (s.links || []).find(l => l.key === 'time');
     const use = time && /^attack/i.test(time.label || '') ? 'attack' : 'cast';
     return `<div class="item-sum"><p class="item-sum-what">${esc(s.label)}${s.adds ? ` <span class="gain">${esc(s.adds)}</span>` : ''}</p>
-<h3 class="sum-h" id="sum-${i + 1}">${esc(W.howMade(P.num(s.result)))}</h3>
-${P.tape(s, { was: s.before, check: true, note: P.sumNote(s, use), item: true })}
+<h3 class="sum-h" id="sum-${i + 1}">${esc(W.howMade(P.dmg(s.result)))}</h3>
+${P.tape(s, { was: s.before, check: true, note: P.sumNote(s, use), item: true, damage: true })}
 ${P.statusLine(s.status, page.status)}</div>`;
   }).join('\n');
-  return panel('sums', W.itemSums, body, { cls: 'sums-panel' });
+  return panel('sums', W.itemSums(page.sums.length), body, { cls: 'sums-panel' });
 }
 
 function itemPage(page, site) {

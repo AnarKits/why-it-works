@@ -68,7 +68,8 @@ function dropUnfilled(value, where, warnings) {
 }
 
 // Every sum a page prints must come out when a reader keys it in from the figures as shown: within
-// 1 in 100 of its result, or within one point of it. This is a check on the data, not a new number:
+// 1 in 100 of its result as the page shows it (a damage figure under 100 is shown to one decimal
+// place; the sums of "Staying alive" are whole). This is a check on the data, not a new number:
 // nothing worked out here is printed. A sum that misses stops the build, so it never reaches a page.
 function sumsThatMiss(value, where, out) {
   if (Array.isArray(value)) value.forEach((v, i) => sumsThatMiss(v, `${where}[${i}]`, out));
@@ -84,8 +85,8 @@ function sumsThatMiss(value, where, out) {
         else if (l.sign === '\u2212') total -= v;
         else total = NaN;
       }
-      const gap = Math.abs(total - value.result);
-      if (!(gap <= Math.abs(value.result) * 0.01) && !(gap <= 1)) out.push(`${where}: its figures as shown come to ${Number(total).toFixed(2)}, and its result says ${value.result}`);
+      const shown = Number((/\.alive\b/.test(where) ? P.num(value.result) : P.dmg(value.result)).replace(/,/g, ''));
+      if (!(Math.abs(total - shown) <= Math.abs(shown) * 0.01)) out.push(`${where}: its figures as shown come to ${Number(total).toFixed(2)}, and the page shows ${shown}`);
     }
     for (const k of Object.keys(value)) if (k !== 'tree') sumsThatMiss(value[k], `${where}.${k}`, out);
   }
@@ -110,7 +111,7 @@ function build(opts) {
     if (!page.slug || !/^[a-z0-9-]+$/.test(page.slug) || RESERVED.has(page.slug)) throw new Error(`data/pages/${f}: its "slug" must be lower-case letters, digits and hyphens, and not a name the site uses itself.`);
     if (page.slug + '.json' !== f) throw new Error(`data/pages/${f}: its "slug" is "${page.slug}", which does not match the file's name.`);
     const off = sumsThatMiss(page, `data/pages/${f}`, []);
-    if (off.length) throw new Error(`${off.length} sum${off.length === 1 ? '' : 's'} cannot be keyed through from the figures shown (within 1 in 100 of the result, or within one point). The first: ${off[0]}`);
+    if (off.length) throw new Error(`${off.length} sum${off.length === 1 ? '' : 's'} cannot be keyed through from the figures shown (within 1 in 100 of the result as shown). The first: ${off[0]}`);
     return dropUnfilled(page, `data/pages/${f}`, warnings);
   });
 
@@ -129,14 +130,29 @@ function build(opts) {
     else skipped.push(`${page.slug} (kind "${page.kind}": no template for it yet)`);
   }
 
+  // Where a name is used on a worked page: its step there, or that page's "What you wear". Each entry
+  // gets the address its link goes to; a page that was not made is left out.
+  const topLevel = new Map(pages.filter(p => p.kind === 'skill').map(p => [p.slug, Math.max(...Object.keys(p.byLevel).map(Number))]));
+  const usedOn = list => (list || []).filter(u => statusOf.has(u.slug) && topLevel.has(u.slug)).map(u => {
+    const isStep = u.step !== null && u.step !== undefined;
+    const page = pages.find(p => p.slug === u.slug);
+    if (isStep && !page.steps.some(s => s.n === u.step)) throw new Error(`data/names.json: ${u.name} has no step ${u.step}.`);
+    return isStep ? { slug: u.slug, name: u.name, step: u.step, href: `${u.slug}.html#step-${u.step}` }
+      : { slug: u.slug, name: u.name, step: null, gear: u.gear || null, href: `${u.slug}.html#l${topLevel.get(u.slug)}-wear` };
+  });
+
   // the names: a name counts as worked out here only if its page was really made
   const names = namesFile.names.map(n => {
     const made = statusOf.has(n.slug);
     if (n.worked && !made && !pages.some(p => p.slug === n.slug)) warnings.push(`data/names.json calls "${n.name}" worked, but data/pages/ holds no ${n.slug}.json.`);
     const out = { name: n.name, kind: n.kind, slug: n.slug, worked: made, type: n.type || null, sub: n.sub || null };
     if (made) out.status = statusOf.get(n.slug);
+    else if (n.usedOn && usedOn(n.usedOn).length) out.usedOn = usedOn(n.usedOn);
     return out;
   });
+  // support gems and named passives that are a step on a worked page: not names of their own, but findable
+  const also = (namesFile.also || []).map(a => ({ name: a.name, kind: a.kind, slug: a.slug, usedOn: usedOn(a.usedOn) })).filter(a => a.usedOn.length);
+  for (const a of also) if (names.some(n => n.slug === a.slug)) throw new Error(`data/names.json: "${a.slug}" is in both "names" and "also".`);
   for (const slug of built) if (!names.some(n => n.slug === slug)) warnings.push(`${slug}.html was made, but data/names.json does not list "${slug}": search will not find it.`);
   const worked = names.filter(n => n.worked).sort((a, b) => (a.kind === b.kind ? a.name.localeCompare(b.name) : a.kind === 'Skill' ? -1 : 1));
   const site = { names, worked, byName: new Map(names.map(n => [n.name, n])) };
@@ -152,9 +168,9 @@ function build(opts) {
 
   write(path.join(outDir, 'assets', 'names.js'),
     '/* The list of every name the site knows: the skills a player picks as a gem, and the unique items. Made by site/build.js from data/names.json. It sets one global for the search. */\n' +
-    'window.WIW_NAMES = ' + JSON.stringify({ made: namesFile.made, gameVersion: namesFile.gameVersion, league: namesFile.league, names }) + ';\n');
+    'window.WIW_NAMES = ' + JSON.stringify({ made: namesFile.made, gameVersion: namesFile.gameVersion, league: namesFile.league, names, also }) + ';\n');
   const cards = {};
-  for (const n of names) {
+  for (const n of names.concat(also)) {
     const c = words[n.slug];
     if (c) cards[n.slug] = { name: c.name, kind: c.kind, sub: c.sub || null, req: c.req || null, lines: c.lines || [], prose: !!c.prose };
   }

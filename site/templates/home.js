@@ -48,11 +48,15 @@ function homePage(site) {
   const rest = site.names.filter(n => !n.worked);
   const main = `<div class="home">
 <p class="lead home-line">${esc(W.homeLine)}</p>
+<p class="home-so-far">${esc(W.soFarOf(P.num(site.worked.length), P.num(site.names.length)))}</p>
 <p class="match" id="match" hidden><span id="match-say" aria-live="polite"></span> <button type="button" class="btn-text" id="match-clear" aria-label="${esc(W.clearSearch)}">${esc(W.clear)}</button></p>
 ${P.workedPanel(site.worked)}
-<p class="home-most">${esc(W.mostNot(P.num(rest.length), P.num(site.names.length)))}</p>
 ${nameList('all-skills', W.allSkills, rest.filter(n => n.kind === W.kindSkill))}
 ${nameList('all-items', W.allItems, rest.filter(n => n.kind === W.kindItem))}
+<section class="panel" id="also" aria-labelledby="also-h" hidden>
+<header class="panel-head"><h2 id="also-h">${esc(W.alsoHead)}</h2><span class="panel-note" id="also-n"></span></header>
+<div class="wlist"><ul class="wrows" id="also-rows"></ul></div>
+</section>
 </div>`;
   return P.frame({
     title: W.site,
@@ -79,7 +83,7 @@ function namePage(site) {
 <p class="lead" id="np-kind"></p>
 </div>
 <div class="np-top" id="np-top" hidden>
-<div class="panel"><div class="hatch"><div class="hatch-in"><p class="hatch-say" id="np-say"></p><p class="hatch-what" id="np-what">${esc(W.nothingForIt)}</p></div></div></div>
+<div class="panel"><div class="hatch"><div class="hatch-in"><p class="hatch-say" id="np-say"></p><p class="np-used" id="np-used" hidden></p><p class="hatch-what" id="np-what">${esc(W.nothingForIt)}</p></div></div></div>
 <div class="np-words" id="np-words" hidden><p class="np-have">${esc(W.whatWeHave)}</p><div id="np-card"></div><p class="np-checked" id="np-checked"></p></div>
 <div class="np-ask" id="np-ask" data-issues="${esc(P.ISSUES_URL)}" hidden><a class="btn" id="np-ask-go" href="${esc(P.ISSUES_URL)}?template=ask.yml" target="_blank" rel="noopener noreferrer">${esc(W.ASK.button)}<span class="vh"> (${esc(W.newTab)})</span></a><p class="played-state" id="np-ask-state" role="status"></p><p class="np-checked">${esc(W.ASK.line)}</p></div>
 </div>

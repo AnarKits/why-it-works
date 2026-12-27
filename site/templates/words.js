@@ -5,8 +5,8 @@
     1. GLOSSARY: taken letter for letter from glossary.md.
     2. WRITING: the writer's fixed lines, from writing.md, and labels that began as
        working labels in screens.md and now stand in glossary.md.
-    3. STAND_IN: words no file gives, put in by the site builder so the page reads.
-       PLACEHOLDER: each needs a row in glossary.md or writing.md, or to be cut.
+    3. STAND_IN: words that began as the site builder's stand-ins. The writer has since given
+       every one of them a row in writing.md or glossary.md; none is waiting for one.
 
   The game's own words are never here: they come from the data and are printed as they are.
 */
@@ -109,6 +109,20 @@ const WORKING = {
   onThisPage: 'On this page',
   source: 'Our files, free to reuse, on GitHub',
   step: n => `Step ${n}`,
+  // Polish, after the first read (writing.md 1.11 to 1.14, 2.21, 3.28 to 3.30)
+  soFarOf: (n, total) => `So far we have worked out ${n} of ${total} names. The rest show only the game\u2019s own words.`,
+  whatStatusMeans: 'What each status means',
+  startAtFirst: 'Start at the first step you have not done. The numbers are not your character\u2019s.',
+  betweenTwo: 'Between two? Pick the highest level you have reached.',
+  classStart: c => `${c} start`,
+  kindSupport: 'Support gem',
+  kindPassive: 'Passive',
+  stepOnPage: 'Step {n} on {page}\u2019s page',
+  usedOnePre: '{name} is ',
+  usedOneLink: 'step {n} on {page}\u2019s page',
+  usedManyPre: '{name} is a step on {n} pages: ',
+  usedEach: '{page} (step {n})',
+  usedAnd: ' and ',
   // an item page (glossary rows "What it says, and what that means", "Keep or sell", the three sections; writing.md 3.12)
   itemSaid: 'What it says, and what that means',
   keepOrSell: 'Keep or sell',
@@ -130,7 +144,7 @@ const WORKING = {
 };
 
 // This group began as the site builder's stand-ins. The writer has since settled all of them
-// (writing.md 3.14 to 3.20 and 8.5 to 8.7, and the glossary), except the five marked PLACEHOLDER below.
+// (writing.md 1.15, 2.22, 3.14 to 3.27 and 8.5 to 8.7, and the glossary).
 const STAND_IN = {
   // the browser tab's titles (writing.md 3.20)
   title: name => `${name}: Why it works`,
@@ -138,16 +152,20 @@ const STAND_IN = {
   titleNotFound: 'Page not found. Why it works',
   titleNoName: 'Not worked out yet. Why it works',
   levelHead: n => `Level ${n}`,
+  // a name that is not a step but is worn on a worked page (writing.md 2.22)
+  usedWearPre: '{name} is in ',
+  usedWearLink: 'what you wear on {page}\u2019s page',
+  // the heading over search results on the home page that are steps on worked pages (writing.md 1.15)
+  alsoHead: 'Steps on worked-out pages',
   thisStepNew: 'this step: new',
-  // PLACEHOLDER: "I played this" on an item page. writing.md 5.3 has a step and a level, and an item has neither
+  // "I played this" on an item page (writing.md 3.26; its title, 3.27, is put together in app.js)
   playedItemLine: (item, version) => `${item}, game version ${version}.`,
-  // PLACEHOLDER: the heading over an item's sums
-  itemSums: 'The sum behind it',
-  // PLACEHOLDER: a changed figure in an item's sum: the writer's lines 3.15 and 3.16 say "this step", and an item is not a step
+  // an item's sum (writing.md 3.21 to 3.25)
+  itemSums: n => (n > 1 ? 'The sums behind what it adds' : 'The sum behind what it adds'),
   itemChanged: 'Changed by this item',
-  itemWas: 'without it:',
-  itemNew: 'with it: new',
-  itemBefore: n => `was ${n} without it`,
+  itemWas: 'this item: was',
+  itemNew: 'this item: new',
+  itemBefore: n => `was ${n} without this item`,
   // on a phone the running total sits at the right of each line, so writing.md 3.7 ("under each") does not fit there
   checkRight: 'Key in one figure at a time. The small number at the right is what your calculator shows.',
   onTheWay: 'On the way',
@@ -185,9 +203,9 @@ const HOW = {
     ["Adds up on paper", "The sum is on the page and lands within 1 in 100 of Path of Building\u2019s own figure. Nobody has played it yet."],
     ["Seen working in game", "A player did this in the game and told us, and a person read the report."],
   ],
-  moves: "**What moves a label.** Theory becomes Adds up on paper when the calculator can count the step and our sum of it lands within 1 in 100 of the calculator\u2019s own figure. Adds up on paper becomes Seen working in game only through play: someone does the step in the game and tells us with \u201cI played this\u201d. No sum can earn it. A page carries the label of its sums. A step that is less sure is named beside it: \u201cAdds up on paper. Step 1 is Theory.\u201d",
+  moves: "**What moves a status.** Theory becomes Adds up on paper when the calculator can count the step and our sum of it lands within 1 in 100 of the calculator\u2019s own figure. Adds up on paper becomes Seen working in game only through play: someone does the step in the game and tells us with \u201cI played this\u201d. No sum can earn it. A page carries the status of its sums. A step that is less sure is named beside it: \u201cAdds up on paper. Step 1 is Theory.\u201d",
   light: "**Lightly reviewed.** One page was gone over step by step. On a page marked \u201cLightly reviewed\u201d the calculator ranked what helps the skill most, we picked the steps from its ranking and read them through once. Its sums pass the same check as any other page\u2019s. What is less sure is the choice of steps and their order: treat it as a first answer.",
-  dated: "**Every label has a date.** A number is worked out for one game version on one day, and the page says which. When the game changes, the sums have to be done again.",
+  dated: "**Every status has a date.** A number is worked out for one game version on one day, and the page says which. When the game changes, the sums have to be done again.",
   fromHead: 'Where the numbers come from',
   from: [
     "**The names and the game\u2019s words come from Path of Building\u2019s open data.** Path of Building is the free calculator these sums are done with. Its data is open under the MIT licence. Every skill you can pick as a gem and every unique item in it can be searched here: [n] names. Each one\u2019s wording is shown as the game writes it, never reworded. We used Path of Building as it stood on [date].",
@@ -213,10 +231,10 @@ const HOW = {
     "**Whatever a page says it leaves out.** Under its steps each page says what its numbers count. Damage is for one enemy, a boss, with the skill used over and over. A second effect that only happens some of the time is named there and not counted.",
     "**Lines the calculator cannot count.** Where Path of Building does not count a line, we say so beside it and give no number for it.",
     "**The price of items.** Orbs are priced. Weapons, gear and unique items are not: the trade search shows what they cost today.",
-    "**Play.** A sum is not a test. Until a step is labelled Seen working in game, nobody has told us it holds up in a fight.",
+    "**Play.** A sum is not a test. Until a step\u2019s status is Seen working in game, nobody has told us it holds up in a fight.",
   ],
   tellHead: 'Tell us whether a step worked',
-  tell: "Open a step on a skill page and press \u201cI played this\u201d. Say whether it worked, then send the report on GitHub, which needs a free account, or copy it. A person reads each report before a label changes.",
+  tell: "Open a step on a skill page, or go to the foot of an item page, and press \u201cI played this\u201d. Say whether it worked, then send the report on GitHub, which needs a free account, or copy it. A person reads each report before a status changes.",
   freeHead: 'Free and open',
   free: "Why it works is free. It takes no money and carries no adverts, and uses none of the game\u2019s art or logos. The game\u2019s names and wording belong to Grinding Gear Games.",
   open: "There is no sign-in. Our own files are open under the MIT licence, for anyone to reuse.",
@@ -234,7 +252,7 @@ const PLAYED = {
   opened: "Opened",
   copy: "Copy this report",
   copied: "Copied",
-  person: "A person reads each report before a label changes. Nothing is sent from this page.",
+  person: "A person reads each report before a status changes. Nothing is sent from this page.",
   account: "GitHub needs a free account. Your report is public there, under your account\u2019s name.",
   noAccount: "No account? Copy the report and post it where you like. Only GitHub is sure to reach us.",
   refused: "Your browser would not copy it. Select the text below and copy it yourself.",
