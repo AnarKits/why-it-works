@@ -68,7 +68,7 @@ How to read the table:
 | One cast, One attack | How long one cast takes and its Mana: "2.02 seconds, 120 Mana". On the phone bar: "a cast". On an attack page every "cast" is "attack": "One attack", "an attack". The data says which (`use`). Kept. | Page facts, the reading beside the steps, the sum |
 | After step [n] of [m]; Before step 1; nothing; never runs out | The reading's own words. "After step 7 of 12" heads it. "Before step 1" when nothing is done. "nothing" is Spent so far before any cost. "never runs out" is Mana lasts when it does not. | The reading beside the steps |
 | I have this | Retired 27 December 2026: cut from version one. Was a button that marked the step done on this device, so the page showed what to do next; it sent nothing, and pressed again it read "I don't have this". The words are kept here in case it returns. | Was: open step |
-| I played this | Button. Opens a small panel in the open step, where the reader says they played this step in the game. The panel shows the report, asks one thing with two answers ("It worked", "It didn't work"), and has two buttons. The page sends nothing itself, so it never says a report was sent. Changed 27 December 2026: it no longer "sends us a report". The panel's sentences are in `writing.md`. | Open step |
+| I played this | Button. Opens a small panel, in the open step or at the foot of an item page, where the reader says they played this step, or this item, in the game. The panel shows the report, asks one thing with two answers ("It worked", "It didn't work"), and has two buttons. The page sends nothing itself, so it never says a report was sent. Changed 27 December 2026: it no longer "sends us a report". The panel's sentences are in `writing.md`. | Open step, foot of an item page |
 | Your report | Heading of that panel, over the one line that says what was played. | I played this |
 | It worked, It didn't work | The two answers. Neither is picked for the reader. | I played this, the report |
 | Report on GitHub (free account) | Button. Opens GitHub in a new tab with the report filled in as a new issue. The reader presses GitHub's own button to post it. It needs a free GitHub account, and the report is public under that account's name. | I played this |
@@ -82,6 +82,9 @@ How to read the table:
 | this step: was [figure], now better | On a figure this step changed: "this step: was ×1.00, now better", or "this step: was 1.71, now worse". The word is always there, so colour is not alone, and "now" ties it to the new figure. Changed 27 December 2026 from a bare "better" or "worse", which could be read as the old figure's. | The sum |
 | this step: new | On a figure that was not in the sum before this step. No "better" or "worse". Never "added", which sits too close to the column "adds". | The sum |
 | was [number] before this step | The result's second line: "was 838 before this step". | The sum |
+| this item: was [figure], now better | On a figure the item changed, in an item's sum: "this item: was ×2.54, now better", or "this item: was ÷1.714, now worse". The same note as a step's, with "item" for "step": an item is not a step. Read out before it: "Changed by this item". Added 27 December 2026. | The sum, item page |
+| this item: new | On a figure that is in an item's sum only because of the item. No "better" or "worse". | The sum, item page |
+| was [number] without this item | The second line of an item's result: "was 2,688 without this item". Never "before this item": an item is not a place in an order. | The sum, item page |
 | *check line* | Two, one for each layout. Figures in a row, running total under each: "Key in one figure at a time. The small number under each is what your calculator shows." Figures one to a line, running total at the right (phone): "Key in one figure at a time. The small number at the right is what your calculator shows." | Above the sum |
 | times, plus, minus, divided by, equals; running total | Read-out words for the signs in a sum and for the small number with each figure. Never shown. | The sum |
 | This step has no sum. It changes none of the numbers on this page. | Where a step has no sum. A plain line, not a "not worked out yet" panel: nothing is missing. | Open step |
@@ -118,6 +121,7 @@ How to read the table:
 | What it says, and what that means | Item page: each line of the item in the game's words, beside its meaning in ours. Kept. | Item page |
 | Keep or sell | Item page: the verdict. It reads "Keep it" or "Sell it", then one sentence of reason. A verdict with a condition is a sentence: "Keep it if you play [skill]." | Item page |
 | Skills to use it with, Skills that waste it, What to build around it | Item page sections. Kept. | Item page |
+| The sum behind what it adds | Item page: the heading of the panel that holds the item's sum, under the gain it explains ("+33%"). "It" is the item, as in the other headings of the page. Two or more sums: "The sums behind what it adds". Added 27 December 2026. | Item page |
 | How we work it out | Item page: where its numbers come from. Kept. | Item page |
 | 1,040 | Thousands take a comma. Damage is a whole number. | All numbers |
 | +41% | A gain: a plus sign, a whole number, no space before %. In a sentence the game's own figure stands as the game writes it ("30% more damage"). | adds, the sum |
@@ -147,6 +151,7 @@ How to read the table:
 | *credit line* | "The sums are done with Path of Building. Its data is used under the MIT licence." | Foot of every page |
 | Our files, free to reuse, on GitHub | The link to the repository. Changed from the working label "The source, free to reuse, on GitHub": "the source" is a programmer's word. | Foot of every page, How we work it out |
 | How sure we are; Where the numbers come from; What every sum rests on | The three part headings of "How we work it out". Every status label links to the first. | How we work it out |
+| The sum behind it; without it: [figure], now better; with it: new; was [number] without it | Retired 27 December 2026: the site builder's stand-ins on an item page. Use "The sum behind what it adds", "this item: was [figure], now better", "this item: new" and "was [number] without this item". | Was: item page, the sum |
 | The price | Retired. Use "Costs" and "The catch". | Was: open step |
 | What it costs you | Retired (older drawing). Read as a price in orbs. Use "The catch". | Was: combination page |
 | Nothing here uses that yet. | Retired (older drawing). It stopped a newcomer and offered nothing to try. Use the empty search line. | Was: search |

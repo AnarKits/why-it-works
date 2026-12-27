@@ -114,6 +114,17 @@ Everything else on these pages is a glossary label, the game's wording, or a sen
 | 3.18 | The data we use holds no lines for it. | On a wording card whose list of lines is empty. Replaces the stand-in "We do not hold the game's wording for this one." and the glossary's earlier line. It does not say "yet": we cannot tell an item with no lines from lines we are missing. | 40 | none |
 | 3.19 | Orb prices: [source]'s figures from [date], for the [league] league. | Under the steps, after "These numbers count". Today: "Orb prices: poe.ninja's figures from 27 December 2026, for the Conquerors of Wraeclast league." As a label and value row, the label is "Orb prices" and the value starts at "[source]'s". | 100, assumed; 94 today | `prices.source`, `prices.date`, `prices.league` |
 | 3.20 | [Name]: Why it works | The browser tab's title on a worked page, and on the page of a name not worked out once it shows a name: "Comet: Why it works". The name comes first because a tab is cut short from the right. Home: "Why it works". The other pages take a full stop, since a colon after them would read as a claim: "How we work it out. Why it works", "Page not found. Why it works", and before a name is known "Not worked out yet. Why it works". Replaces the stand-in "[Name]. Why it works". | none given; 40 with the longest name today | none |
+| 3.21 | The sum behind what it adds | Heading of the panel that holds an item's sum, on an item page. "It" is the item, as in every other heading on that page, and the sum belongs to the number the item adds, not to the item. Two or more sums: "The sums behind what it adds" (no item has two today). Replaces the stand-in "The sum behind it". | none given for an item page's headings; 27, inside its longest neighbour's 33 ("What it says, and what that means") | none |
+| 3.22 | this item: was [figure], now better | Under a lit figure the item changed for the better, in an item's sum: "this item: was ×2.54, now better". Where it changed against you: "this item: was ÷1.714, now worse". The item's form of 3.15, word for word but for "item": a lit figure always carries the words that say what lit it, and "was" and "now" stay a pair. Replaces the stand-in "without it: [figure], now better", where "without it" and "now worse" stood side by side. | 22 for "this item: was ×2.54" (20; 21 with "÷1.714", the longest figure today), then 10 for the two words | the link's `was` |
+| 3.23 | this item: new | Under a lit figure that is in the sum only because of the item. The item's form of 3.16. No "better" or "worse". No item has one today. Replaces the stand-in "with it: new". | 22; it is 14 | none |
+| 3.24 | was [number] without this item | The second line of an item's result, under the total: "was 2,688 without this item". The item's form of "was [number] before this step". Not "before": an item is not a place in an order. Replaces the stand-in "was [number] without it". | 30; 27 today, 29 with a six-figure number. A seven-figure number makes 31 and wraps; no item has one. | the sum's `before` |
+| 3.25 | Changed by this item | Read out, not shown: before 3.22 or 3.23 on a lit figure of an item's sum. The item's form of 8.4. The stand-in, kept as it is: the same words as 8.4 with one changed, so a listener hears one pattern on both kinds of page. | assumed, as 8.4; 20, the same as 8.4 | none |
+| 3.26 | [Item], game version [version]. | The report, in one line, in the "I played this" panel on an item page: "Doedre's Tenure, game version 1.0.1." It is 5.3 with the step and the level left out, since an item has neither, and it names nothing the report does not carry. Line 5.4 is left out there. The stand-in, kept as it is. | 80; the longest today is 41 (The Hallowed Monarch) | the page's name, `status.gameVersion` |
+| 3.27 | [Item]: [It worked \| It didn't work \| not said] | The title of the issue for a report from an item page: "Doedre's Tenure: It worked". It is 5.1's title with the step left out. The name comes first, so that reports for one name can be counted by searching for it; a title with no ", step" is an item's. The stand-in, kept as it is. | none given; 36 with the longest today | the page's name, the answer picked |
+
+Rows 3.21 to 3.27 were added on 27 December 2026, in Polish and release, for the two item pages, which were built after the earlier rows. They replace the stand-ins marked PLACEHOLDER in `site/templates/words.js`. An item is not a step, so nothing in an item's sum says "step".
+
+The report's text from an item page is 5.1's with the lines "Step:" and "Level:" left out, and "Page:" is the page's address alone.
 
 ## 4. How we work it out
 
@@ -190,7 +201,7 @@ Added heading.
 
 | # | Text |
 | --- | --- |
-| 4.27 | Open a step on a skill page and press "I played this". Say whether it worked, then send the report on GitHub, which needs a free account, or copy it. A person reads each report before a label changes. |
+| 4.27 | Open a step on a skill page, or go to the foot of an item page, and press "I played this". Say whether it worked, then send the report on GitHub, which needs a free account, or copy it. A person reads each report before a label changes. |
 
 ### 4.7 Free and open
 
@@ -209,6 +220,8 @@ Sits last, above the page foot.
 ## 5. "I played this"
 
 On each step of a skill page (`screens.md` 2.14). In the order shown.
+
+On an item page the button stands once, at the foot of the page. Its report line and its issue title are rows 3.26 and 3.27; every other line here is used as it stands, and 5.4 is left out.
 
 | # | Text | Where | Limit | Number from |
 | --- | --- | --- | --- | --- |
@@ -266,8 +279,8 @@ The words a reader sees on GitHub.
 | # | Text | Where |
 | --- | --- | --- |
 | 5.16 | I played this | The form's name |
-| 5.17 | Tell us whether a step worked when you played it. | The form's description |
-| 5.18 | What you played | Field. Help: "The skill, as its page names it." |
+| 5.17 | Tell us whether a step or a unique item worked when you played it. | The form's description |
+| 5.18 | What you played | Field. Help: "The skill or unique item, as its page names it." |
 | 5.19 | Step | Field. Help: "The step's number and name." |
 | 5.20 | Level | Field. Help: "Your character's level when you played it." |
 | 5.21 | Game version | Field |

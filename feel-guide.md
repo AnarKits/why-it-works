@@ -58,7 +58,7 @@ How the voice works, in seven rules:
 > The catch: against enemies with less Resistance, the penetration is worth less.
 >
 > You'll find it on the passive tree. [Show it on the tree]
-> [I have this] [I played this]
+> [I played this]
 >
 > How 1,040 is made
 >
@@ -94,7 +94,7 @@ Beside it, the game's voice, on its card, untouched:
 - A name with no page: "[Name] is not worked out yet. So far we have worked out five skills and two unique items."
 - A link that leaves: "Find a staff like this on the trade site". Under it: "Opens the official trade site in a new tab, with the search filled in."
 - After a report (sample only, until it is decided where reports go): "Your report is sent. Thank you." If it fails: "Your report was not sent. Check your connection and press it again."
-- A button names what it does: "Show it on the tree", "I have this", "Whole path".
+- A button names what it does: "Show it on the tree", "Copy this report", "Whole path".
 - The first line of the home page: "Build not working? Look up the skill you're using."
 
 ## Look
