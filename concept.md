@@ -27,7 +27,7 @@ Most important first. The last lines are cut first.
 5. **Two item pages:** The Hallowed Monarch and Doedre's Tenure, chosen the same way. Each line of a unique item in the game's words beside its meaning, then keep or sell, and the skills it suits.
 6. **Tree, wording, gear.** A step shows its passives on a tree of dots and lines. A tapped name shows the game's own words. Each gear slot says what to look for.
 7. **Trade links.** A press opens the official trade site with the search filled in. Nothing else visits it. *Needs that site's link format, which can change.*
-8. **Search.** 796 names are found: the 290 skills a player picks as a gem and 506 unique items. The seven worked ones open. The rest say "not worked out yet" and show the game's own wording for the name.
+8. **Search.** 797 names are found: the 290 skills a player picks as a gem and 507 unique items. The seven worked ones open. The rest say "not worked out yet" and show the game's own wording for the name.
 9. **"I played this"** on each step opens a ready-filled GitHub issue, or you press "Copy this report". Nothing needs a sign-in to read. Only the owner's own play moves a label to "seen working in game", until he says who else may. *Sending the issue needs a free GitHub account.*
 
 ## Out of version one
@@ -47,7 +47,7 @@ Most tempting first.
 
 1. Any step on a skill page opens to a sum, a game version, a date and a label. Redone on a pocket calculator, the sum gives the number shown, to within 1 in 100.
 2. Someone new to the site, told "you play this skill and it feels weak", names the next step and what it adds within three minutes, on a phone, with no help.
-3. Twenty names picked at random from the 796 are all found. Each opens a worked page, or says "not worked out yet" and shows the game's own wording.
+3. Twenty names picked at random from the 797 are all found. Each opens a worked page, or says "not worked out yet" and shows the game's own wording.
 4. On a phone and a PC, every line under In version one does what it says, nothing needs a sign-in to read, nothing scrolls sideways and nothing is paid for. The public address exists only once the owner switches hosting on; until then, check the preview.
 5. Someone new, told "you found Doedre's Tenure", says keep or sell and names a skill within a minute, with no help.
 6. Pressing either Staying alive target opens its sum.

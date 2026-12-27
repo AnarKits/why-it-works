@@ -8,7 +8,7 @@ Written by the producer (no release-guide job was staffed), 27 December 2026, fo
 
 What is in it:
 
-- **A home page** with a search box for 796 names (skills and unique items). Seven are worked out; each of the other 789 opens to the game's own words for it, marked "Not worked out yet", with a button to ask for it.
+- **A home page** with a search box for 797 names (skills and unique items). Seven are worked out; each of the other 790 opens to the game's own words for it, marked "Not worked out yet", with a button to ask for it.
 - **Five skill pages**: Comet, Lightning Arrow, Ice Strike, Lightning Spear and Boneshatter. Each has its steps in order with what each adds, three level tabs (41, 52, 65), the sum behind every step, a drawing of the passive tree path, the game's own wording on every gem and passive, links that open the official trade site with the search filled in, a first answer for staying alive, "If yours isn't working", and "I played this" on every step.
 - **Two item pages**: Doedre's Tenure (keep or sell, with the sum on Comet and on Lightning Arrow) and The Hallowed Monarch (read from its wording: Path of Building cannot count its last line).
 - **"How we work it out"**: where the numbers come from, what the three labels mean (Theory, Adds up on paper, Seen working in game), what is left out, and that an AI team made it under your direction.
@@ -29,7 +29,7 @@ Nothing on the pages is a stand-in picture: the marks beside names are our own d
 
 **Known limits of version one**
 
-- Seven names are worked out, of 796.
+- Seven names are worked out, of 797.
 - Four of the five skill pages are marked "lightly reviewed": their steps came from Path of Building's ranking and were read once. Comet had a second pass.
 - At level 65 the pages assume a level 14 skill gem. A level 15 gem can be used from level 64, so your real figures can be a little higher.
 - Boneshatter: our own sum lands up to 5 in 100 away from the calculator's figure at levels 41 and 52. The page shows the gap as its own line, "Not explained".

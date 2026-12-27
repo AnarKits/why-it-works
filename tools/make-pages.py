@@ -49,6 +49,18 @@ def n(v):
     return f'{round(v):,}'
 
 
+MISSES = []    # sums whose shown figures, keyed through, miss the shown result by more than 1 in 100
+
+
+def dv(v):
+    """A damage figure as the page shows it: one decimal under 100, whole from there up."""
+    return round(v, 1) if round(v, 1) < 100 else round(v)
+
+
+def nd(v):
+    return f'{v:.1f}' if round(v, 1) < 100 else n(v)
+
+
 def secs(v):
     s = f'{v:.2f}'.rstrip('0').rstrip('.')
     if v and abs(float(s) - v) / v > 0.0015:
@@ -78,19 +90,29 @@ def piece(name, kinds):
     return None
 
 
+def card_of(x):
+    """The game's own words for one thing on our list, taken from its own record (two things can share a name)."""
+    name = x['name']
+    if x['kind'] == 'skill':
+        prose = [l for l in x['lines'] if not l.startswith('[gem level')]
+        tags = ', '.join(t.replace('_', ' ').title() for t in x.get('tags', []) if t not in ('grants_active_skill', 'strength', 'dexterity', 'intelligence'))
+        return {'name': name, 'kind': 'Skill', 'sub': tags or None, 'lines': prose[:1], 'more': prose[1:] or None}
+    if x['kind'] == 'unique':
+        return {'name': name, 'kind': 'Unique item', 'sub': x.get('base'), 'req': f"Requires Level {x['level']}" if x.get('level') else None, 'lines': x['lines']}
+    return None
+
+
 def card(name):
     """The game's own words for a name. Never ours."""
     x = piece(name, ('skill',))
     if x:
-        prose = [l for l in x['lines'] if not l.startswith('[gem level')]
-        tags = ', '.join(t.replace('_', ' ').title() for t in x.get('tags', []) if t not in ('grants_active_skill', 'strength', 'dexterity', 'intelligence'))
-        return {'name': name, 'kind': 'Skill', 'sub': tags or None, 'lines': prose[:1], 'more': prose[1:] or None}
+        return card_of(x)
     x = piece(name, ('support',))
     if x:
         return {'name': name, 'kind': 'Support gem', 'sub': None, 'lines': x['lines']}
     x = piece(name, ('unique',))
     if x:
-        return {'name': name, 'kind': 'Unique item', 'sub': x.get('base'), 'req': f"Requires Level {x['level']}" if x.get('level') else None, 'lines': x['lines']}
+        return card_of(x)
     x = piece(name, ('passive_notable',))
     if x:
         return {'name': name, 'kind': 'Notable passive', 'sub': None, 'lines': x['lines']}
@@ -195,7 +217,7 @@ def make_sum(r, prev, skill, weapon_word, use, step_names):
                       'more': round(more, 4), 'moreParts': parts(t.get('moreParts', []), weapon_word, step_names, mult=True),
                       'resist': resist_words(t, weapon_word), 'avg': round(t['avg'], 1), 'simple': bool(t.get('plain'))})
     types.sort(key=lambda t: -t['avg'])
-    s = {'result': round(r['dps']), 'use': use,
+    s = {'result': dv(r['dps']), 'use': use,
          'hitLabel': f"{skill} at level {r.get('gemLevel')} hits for",
          'types': types,
          'crit': {'chance': round(r['crit']['chance'], 1), 'mult': round(r['crit']['mult'], 2), 'effect': round(r['crit']['effect'], 4)},
@@ -231,8 +253,11 @@ def make_sum(r, prev, skill, weapon_word, use, step_names):
     main, extra = types[0], types[1:]
     unit = 'cast' if use == 'cast' else 'attack'
     links, run = [], (main['lo'] + main['hi']) / 2
+    keyed = [0.0]
     def link(key, label, sign, value, shown, detail, better_high=True):
-        links.append({'key': key, 'label': label, 'sign': sign, 'value': value, 'shown': shown, 'detail': detail, 'total': round(run), 'betterHigh': better_high})
+        v = float(shown.replace(',', ''))
+        keyed[0] = v if sign == 'start' else keyed[0] * v if sign == '×' else keyed[0] / v if sign == '÷' else keyed[0] + v
+        links.append({'key': key, 'label': label, 'sign': sign, 'value': value, 'shown': shown, 'detail': detail, 'total': dv(keyed[0]), 'betterHigh': better_high})
     with_weapon = '' if use == 'cast' else f', with this {weapon_word}'
     link('hit', 'Hit', 'start', round(run, 1), amt(run), f"{n(main['lo'])} to {n(main['hi'])} {main['type']}, {skill} at level {r.get('gemLevel')}{with_weapon}")
     run *= main['inc']
@@ -265,6 +290,7 @@ def make_sum(r, prev, skill, weapon_word, use, step_names):
     if abs(r['other'] - 1) > 0.004:
         run *= r['other']
         link('other', 'Not explained', '×', round(r['other'], 3), fac(r['other']), 'Path of Building’s figure differs from the lines above by this much. We can’t name the reason yet.')
+    s['keyed'] = round(keyed[0], 2)
     links[-1]['total'] = s['result']
     pl = {l['key']: l for l in (prev or {}).get('links', [])}
     for l in links:
@@ -278,7 +304,7 @@ def make_sum(r, prev, skill, weapon_word, use, step_names):
     inner = ' × '.join(l['shown'] for l in links if l['key'] in ('hit', 'inc', 'more', 'resist'))
     ex = ''.join(' + ' + l['shown'] for l in links if l['key'].startswith('extra:'))
     tail = ''.join(f" {l['sign']} {l['shown']}" for l in links if l['key'] in ('crit', 'hitChance', 'time', 'other'))
-    s['oneLine'] = (f"({inner}{ex})" if ex else inner) + tail + f" = {n(s['result'])}"
+    s['oneLine'] = (f"({inner}{ex})" if ex else inner) + tail + f" = {nd(s['result'])}"
     s['before'] = prev['result'] if prev else None
     return s
 
@@ -336,6 +362,8 @@ def fill(text, ctx):
         if field == 'hitChance':
             return str(round(row['hitChance']))
         v = row[field]
+        if field == 'dps':
+            return nd(v)
         if field == 'lasts' and v >= 90:
             # the site shows a minute and a half or more in minutes; a sentence does the same, with the unit
             return f"{int(v / 6 + 0.5) / 10:g} minutes"
@@ -480,7 +508,7 @@ def make_skill(c):
             arows = J('data', 'sums', c['alt'] + '.json')['levels'][str(lv)]['rows']
             assert len(arows) == len(rows), (c['slug'], 'alt rows')
             for k, (ar, pr) in enumerate(zip(arows, rows), 1):
-                base_ctx[f'alt.r{k}'] = n(ar['dps'])
+                base_ctx[f'alt.r{k}'] = nd(ar['dps'])
                 x = ar['dps'] / pr['dps']
                 base_ctx[f'alt.x{k}'] = f'{x:.1f}'.rstrip('0').rstrip('.') if abs(x - round(x)) < 0.03 else f'{x:.2f}'
         ex_total, prev_sum, out_rows, prev_pts = 0, None, [], 0
@@ -494,8 +522,8 @@ def make_skill(c):
             prev_pts = r['points']
             adds = fill(s.get('adds'), ctx)
             prev_dps = rows[i - 1]['dps'] if i else 0
-            if adds is None and i and prev_dps > 0 and round(r['dps']) != round(prev_dps):
-                adds = f"+{round((r['dps'] / prev_dps - 1) * 100)}%"
+            if adds is None and i and prev_dps > 0 and dv(r['dps']) != dv(prev_dps):
+                adds = f"+{round((dv(r['dps']) / dv(prev_dps) - 1) * 100)}%"
             costs = fill(s.get('costs'), ctx)
             short = s.get('short')
             if orb:
@@ -525,7 +553,7 @@ def make_skill(c):
             if s['kind'] == 'passive':
                 costs = costs or f"{pts} passive points" + (" from where a " + c['class'] + " starts." if not any(x['kind'] == 'passive' for x in steps_c[:i]) else " more.")
                 short = short or f"{pts} points"
-            row = {'dps': round(r['dps']), 'adds': adds, 'bare': i == 0 and s['kind'] in ('partner',),
+            row = {'dps': dv(r['dps']), 'adds': adds, 'bare': i == 0 and s['kind'] in ('partner',),
                    'time': round(r['time'], 2), 'cost': round(r['cost']), 'lasts': round(r['lasts']) if r['lasts'] >= 0 else -1,
                    'points': r['points'], 'ex': ex_total, 'costs': costs, 'short': fill(short, ctx),
                    'why': fill(why, ctx), 'catch': fill(catch, ctx), 'note': fill(s.get('note'), ctx), 'onTheWay': way,
@@ -534,6 +562,8 @@ def make_skill(c):
                    'sum': sm}
             if sm:
                 assert abs(sm['check'] - r['dps']) <= max(1.0, r['dps'] * 0.01), (c['slug'], lv, i, sm['check'], r['dps'])
+                if abs(sm['keyed'] - sm['result']) > sm['result'] * 0.01:
+                    MISSES.append((c['slug'], lv, i + 1, sm['keyed'], sm['result']))
                 prev_sum = sm
             out_rows.append(row)
         ctx = {**base_ctx, 'i': len(rows) - 1}
@@ -552,9 +582,9 @@ def make_skill(c):
                              'fixes': [{'symptom': f['symptom'], 'fix': fill(f['fix'], ctx), 'step': f.get('step')} for f in c.get('fixes', [])],
                              'sure': [fill(p, ctx) for p in c.get('sure', [])],
                              'mana': round(rows[-1]['pool']), 'life': round(rows[-1]['life']),
-                             'totals': {'points': rows[-1]['points'], 'ex': ex_total, 'dps': round(rows[-1]['dps']),
+                             'totals': {'points': rows[-1]['points'], 'ex': ex_total, 'dps': dv(rows[-1]['dps']),
                                         'exBeforeOptional': sum((orb_cost(x['orb']) if x.get('orb') else x.get('ex', 0)) for x in steps_c if not x.get('optional')),
-                                        'dpsBeforeOptional': round(next((r2['dps'] for x, r2 in reversed(list(zip(steps_c, rows))) if not x.get('optional')), rows[-1]['dps']))},
+                                        'dpsBeforeOptional': dv(next((r2['dps'] for x, r2 in reversed(list(zip(steps_c, rows))) if not x.get('optional')), rows[-1]['dps']))},
                              'assumes': f"level {lv}, a boss with 50% Resistances"}
 
     sockets = []
@@ -580,7 +610,7 @@ def make_skill(c):
         o = {'slot': g['slot'], 'label': g['label'], 'text': g.get('text') or g.get('card'), 'sub': sub, 'gain': g.get('gain'), 'card': g.get('card'), 'trade': None, 'byLevel': None}
         if g.get('gainJob'):
             jr = J('data', 'sums', g['gainJob'] + '.json')['levels'][str(levels[-1])]['rows']
-            o['gain'] = f"+{round((jr[-1]['dps'] / jr[-2]['dps'] - 1) * 100)}%"
+            o['gain'] = f"+{round((dv(jr[-1]['dps']) / dv(jr[-2]['dps']) - 1) * 100)}%"
         if g.get('card'):
             words_wanted.add(g['card'])
         if g.get('unique'):
@@ -637,8 +667,8 @@ def make_item(c):
         rows = job_rows(job)
         a, b = rows[-2], rows[-1]
         inc = lambda r: max(r['types'], key=lambda t: t['avg'])['inc'] if r['types'] else 1
-        gain = round((b['dps'] / a['dps'] - 1) * 100) if a['dps'] else 0
-        vals = {'before': n(a['dps']), 'after': n(b['dps']), 'gain': f'+{gain}%', 'time.before': secs(a['time']), 'time.after': secs(b['time']),
+        gain = round((dv(b['dps']) / dv(a['dps']) - 1) * 100) if a['dps'] else 0
+        vals = {'before': nd(a['dps']), 'after': nd(b['dps']), 'gain': f'+{gain}%', 'time.before': secs(a['time']), 'time.after': secs(b['time']),
                 'inc.before': f"{inc(a):.2f}", 'inc.after': f"{inc(b):.2f}"}
         return re.sub(r'\{([a-z.]+)\}', lambda m: vals.get(m.group(1), m.group(0)), text)
     main_job = next((u.get('job') for u in c.get('with', []) if u.get('job')), None)
@@ -649,14 +679,14 @@ def make_item(c):
         after = make_sum(rows[-1], before, t['skill'], t['weaponWord'], t['use'], [])
         assert abs(after['check'] - rows[-1]['dps']) <= max(1.0, rows[-1]['dps'] * 0.01), (c['slug'], after['check'], rows[-1]['dps'])
         sums.append({'label': t['label'], 'status': t.get('status', 'paper'), 'result': after['result'], 'before': before['result'],
-                     'adds': f"+{round((rows[-1]['dps'] / rows[-2]['dps'] - 1) * 100)}%", 'links': after['links'], 'oneLine': after['oneLine']})
+                     'adds': f"+{round((dv(rows[-1]['dps']) / dv(rows[-2]['dps']) - 1) * 100)}%", 'links': after['links'], 'oneLine': after['oneLine']})
     worked = {f[:-5] for f in os.listdir(os.path.join(ROOT, 'content')) if f.endswith('.json')}
 
     def use(u):
         o = {'name': u['name'], 'slug': u.get('slug'), 'worked': bool(u.get('slug') and u['slug'] in worked), 'text': fill_item(u.get('text'), u.get('job') or main_job), 'gain': None, 'card': u['name'] if card(u['name']) else None}
         if u.get('job'):
             r = job_rows(u['job'])
-            o['gain'] = f"+{round((r[-1]['dps'] / r[-2]['dps'] - 1) * 100)}%"
+            o['gain'] = f"+{round((dv(r[-1]['dps']) / dv(r[-2]['dps']) - 1) * 100)}%"
         if o['card']:
             words_wanted.add(u['name'])
         t = piece(u['name'], ('skill',))
@@ -700,12 +730,18 @@ def add_urls(o):
 def make_names(worked):
     names, words, seen = [], {}, set()
     KIND = {'skill': 'Skill', 'unique': 'Unique item'}
+    dup = {}
+    for x in PIECES:
+        if x['kind'] == 'unique':
+            dup[x['name']] = dup.get(x['name'], 0) + 1
     for x in PIECES:
         if x['kind'] not in KIND:
             continue
         if x['kind'] == 'skill' and not (x.get('tier') or 0) >= 1:
             continue    # granted by an item or an ascendancy: not a gem a player picks
         sl = slug(x['name'])
+        if x['kind'] == 'unique' and dup[x['name']] > 1:
+            sl = slug(x['name'] + ' ' + (x.get('base') or ''))    # three Grand Spectrums: one name, three bases
         if sl in seen:
             sl = sl + '-' + x['kind']
         if sl in seen:
@@ -725,7 +761,7 @@ def make_names(worked):
             entry['class'] = pg.get('class')
             entry['type'] = (pg.get('mark') or {}).get('type') or typ
         names.append(entry)
-        cd = card(x['name'])
+        cd = card_of(x)
         if cd:
             words[sl] = cd
     # where a worked page uses a name: as a step, or in what you wear
@@ -778,6 +814,12 @@ def main():
     json.dump({'made': WORKED_ON, 'gameVersion': GAME, 'league': LEAGUE, 'names': names, 'also': also, 'words': 'names-words.json'},
               open(os.path.join(ROOT, 'data', 'names.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     json.dump(words, open(os.path.join(ROOT, 'data', 'names-words.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    # every wording card belongs to the name it is filed under
+    for e in names:
+        w = words.get(e['slug'])
+        assert not w or (w['kind'] == e['kind'] and (e['kind'] != 'Unique item' or w.get('sub') == e.get('sub'))), ('wrong wording', e['slug'], w and w['kind'])
+    if MISSES:
+        print('sums that miss 1 in 100 when keyed from the figures shown:', MISSES)
     print('names', len(names), 'worked', sum(1 for x in names if x['worked']))
 
 

@@ -48,5 +48,11 @@ number). The words for each step live in `content/<slug>.json`, in the same orde
   stops if it does not. Where our own links do not reach the figure, the gap is one more link in the sum, named
   "Not explained", and the 1 in 100 is counted with that link in. Only Boneshatter has one: ×1.037 at level 41 and
   ×1.042 at level 52, so there our links alone land up to 5 in 100 away.
+- A damage figure under 100 is kept to one decimal (28.6); from 100 up it is whole. The running totals in a sum
+  are keyed from the figures as shown, the way a reader keys them, and `make-pages.py` lists any sum where that
+  keying ends more than 1 in 100 from the figure shown (none today).
+- A name's wording is taken from that thing's own record. Two things can share a name (Briarpatch the boots and
+  Briarpatch the skill; three Grand Spectrums), and `make-pages.py` stops if a card's kind or base is not its
+  name's.
 - `jobs/comet-fire.json` is Comet's job with its second stat set, "Fire-Infused", chosen (`"part": 2`). The Comet
   page's first step quotes its figures; the page's own sums are the plain Comet's.

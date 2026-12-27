@@ -45,8 +45,8 @@ and `screens.md` disagree, this section wins (the list of differences is under "
 
 ### `data/names.json`
 
-`{made, gameVersion, league, words: "names-words.json", names: [...]}`. 796 names: the 290 skills a player can
-pick as a gem and the 506 unique items. Support gems are not names of their own (they appear on the pages that
+`{made, gameVersion, league, words: "names-words.json", names: [...]}`. 797 names: the 290 skills a player can
+pick as a gem and the 507 unique items. Support gems are not names of their own (they appear on the pages that
 use them). Each name: `{name, kind: "Skill" | "Unique item", slug, worked, type, sub}`. `type` is `fire`, `cold`,
 `lightning`, `chaos`, `physical` or null (the colour of its mark); `sub` is the skill's tags or the item's base.
 Worked names sort first. Counts shown on Home come from this file, never typed.
@@ -153,8 +153,12 @@ count that line: say so beside it. `sums[]` uses the same tape shape as a step.
   `doedres-tenure`, `the-hallowed-monarch` (items). The four new skills are attacks: their tapes carry a
   "Chance to hit" link, Boneshatter's a "Not explained" link, and their first step is the weapon (`adds`: "the start").
 
-### Added in Polish (27 December 2026, 20:45 UTC), after the first-time player's read
+### Added in Polish (27 December 2026, about 20:40 UTC), after the first-time player's read
 
+- **After the review (27 December 2026, about 21:00 UTC).**
+  - A damage figure under 100 carries one decimal (28.6, 42.0, 98.6); from 100 up it is whole. This holds for `rows[].dps`, a sum's `result` and `before`, every link's `total`, `totals.dps` and an item's sums. The site shows a figure under 100 with one decimal, always. "adds" is worked from the two figures as shown.
+  - A sum's running totals (`links[].total`) are keyed from the figures shown, as a reader would key them. `sum.keyed` is where that keying ends. The page maker lists any sum whose `keyed` misses its `result` by more than 1 in 100; today none does.
+  - A name's wording card is taken from that thing's own record, not looked up by name (Briarpatch the boots and Briarpatch the skill share a name). Unique items that share a name carry their base in the slug: `grand-spectrum-ruby`, `grand-spectrum-emerald`, `grand-spectrum-sapphire`. The page maker stops if a card's kind or base differs from its name's.
 - `data/names.json` gains a top-level `also`: support gems and named passives that are a step on a worked page and are not among `names`. Each is `{name, kind ("Support gem" | "Notable passive" | "Keystone passive"), slug, usedOn}`. They are not counted in the 796. Their wording card is in `names-words.json` under `slug`, so `name.html#<slug>` can show it.
 - A name in `names` that is not worked may carry `usedOn`. In both places `usedOn` is a list of `{slug, name, step, optional}` (a step on that page) or `{slug, name, step: null, gear}` (in that page's "What you wear", `gear` being the slot's label).
 - A skill page's `byLevel[L].rows[i].short` may now carry a figure (Comet's step 1: "Partner skill. With it, 197").

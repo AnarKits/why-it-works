@@ -33,7 +33,7 @@ Owner: UI designer. Written 27 December 2026, in Design. Builders build from thi
 | Motion | Nothing moves unless it was pressed. Opening and closing: 120 ms ease-out. With `prefers-reduced-motion: reduce`: none. No counting numbers, no hover lifts, no scroll effects. |
 | Depth | No shadows, glows, blurs or gradients. Things stand apart by their fill and a 1 px edge. The one gradient is the fading rule inside the wording card. |
 | Text alignment | Left. Numbers in columns share a right edge. Only the wording card is centred. |
-| Without script | every page still shows its content: steps open, names as plain links, the tree as a still picture, the three levels one after another (2.2). Search, the floating card, the level tabs, "I have this" and "I played this" need script (see their states). |
+| Without script | every worked-out page and the how page still show their content (a name that is not worked out needs script to show its wording: `name.html` is one page for all of them, and says so; review S5, accepted as a limit of version one on 27 December 2026): steps open, names as plain links, the tree as a still picture, the three levels one after another (2.2). Search, the floating card, the level tabs, "I have this" and "I played this" need script (see their states). |
 
 ### 1.2 Colours
 
@@ -228,7 +228,7 @@ Phone, 52 px, the same on every page, does not stay:
 Notes for the builder:
 - The box is named "Find a skill or an item" (its label, read out but not shown). Its grey text is "A skill, or an item you found". 360 px wide on desktop; on phone it takes the row beside the name. `--well`, 1 px `--edge`, 44 px on phone. Once it holds text, a "Clear" button sits inside its right end.
 - On phone the link "How we work it out" is not in the bar: it is in the page foot and on every status line.
-- **Search rules.** It searches every name in the names list: the skills a player picks as a gem, and the unique items. Support gems are not names of their own (they appear on the pages that use them), so they are not found here. Capitals, apostrophes, hyphens and accents are ignored on both sides ("doedres" finds Doedre's Tenure). Order: worked-out names first; then names where a word starts with what was typed; then names that hold it anywhere; A to Z inside each group. Searching starts at the first character.
+- **Search rules.** It searches every name in the names list: the skills a player picks as a gem, and the unique items. Support gems and passives are not names of their own, but one that is a step on a worked-out page is found, and its row opens that page at that step (added 27 December 2026, from the first read; `names.json` `also`). Capitals, spaces, apostrophes, hyphens and accents are ignored on both sides ("doedres" finds Doedre's Tenure). Order (changed 27 December 2026, review S2: "arc" opened The Hallowed Monarch): a name equal to what was typed; then names that start with it; then names where a word starts with it; then names that hold it anywhere. Inside each group, worked-out names first, then A to Z. Searching starts at the first character. The box takes at most 60 letters.
 - **On the home page** the results are the page itself: its lists narrow as you type (4.1).
 - **On every other page** results open as a list under the box (on phone: the full width, under the bar): at most 8 rows of 44 px (36 on desktop), each a mark, the name, its kind ("Skill" or "Unique item"), and "Worked out" or "Not worked out yet". Under them, when there are more: "[All 23, on the home page]", which opens the home page with the search filled in. A worked-out name opens its own page; any other opens the one page for names not worked out, `name.html#slug` (4.4).
 - Keys: Down and Up move through the results, Enter opens the one marked (the first if none is), Escape clears and closes. Build it as a combobox with a listbox (`role="combobox"`, `aria-expanded`, `aria-activedescendant`).
@@ -600,6 +600,7 @@ Notes for the builder:
 Notes for the builder:
 - Our own drawing in dots and lines, on `--well`. **It is drawn into the page as SVG when the site is made** (`site/build.js`, from `tree`): nothing is fetched or drawn after load, and script only moves the view and restyles the path for the chosen step. No game art. The canvas is as wide as its column: 4 to 3 on desktop and at most 560 px high; square on phone.
 - **Dots on the path.** This step's passives: filled `--text`, 1.3 times the plain size. Earlier steps': a 1.5 px ring in `--text`, joined by a solid 1.5 px `--text` line. Later steps': a ring in `--text-3`, joined by a dotted line. Everything off the path: dots and lines in `--line`. The start is a double ring with "You start here". Named passives on the path carry their name in `col`; on phone only this step's names show.
+- **Cut from version one (27 December 2026): the step picker, "Whole path", "Zoom in", "Zoom out" and dragging.** The three notes below describe them and are not built. What is built: a still picture of the whole path; "Show it on the tree" on a step lights that step; a step's named passives can be pressed, on the picture or in the list under it, to open the game's wording.
 - **Step picker.** "Step before" and "Step after" move through `tree.steps`, with the step's number and name between them. It also moves when a step row is opened, and "Show it on the tree" in an open step lands here. With no step open it shows the whole path.
 - **Whole path** is a switch (a checkbox drawn as a switch, with its label). On: the view fits every step, and later steps are dotted. Off: the view fits the path up to the chosen step.
 - **Moving it.** Buttons "Zoom in" and "Zoom out". Mouse: drag to move; the wheel zooms only with Ctrl held (a plain wheel scrolls the page). Touch: one finger scrolls the page, two fingers move and zoom the tree (`touch-action: pan-y`). The view starts fitted, so most people never need to move it.
@@ -789,7 +790,10 @@ Notes for the builder:
 - **Out of date** (only if the idea in the hand-back is approved): when the sums were made for an older game version than `names.json` gives, a second line follows in `small` `--cost`: "The game has changed since. These sums are being redone." (working label).
 - Data needed: `status` on the page and on each step and sum. **Not in the contract:** a status for each worked name in `names.json`, for the home page and search.
 
-### 2.13 "I have this"
+### 2.13 "I have this" (CUT from version one, 27 December 2026: not built)
+
+**Cut.** Nothing in this section is built, and every other mention of "I have this" in this file is cut with it. A set of steps picked out of order has no sum of its own, so a figure that follows the ticks would be a guess. The page says instead: "Start at the first step you have not done. The numbers are not your character's." (`writing.md` 3.28).
+
 
 A button in the open step. It marks the step done on this device, so the page shows what to do next. It sends nothing.
 
