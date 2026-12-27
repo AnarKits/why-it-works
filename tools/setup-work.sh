@@ -4,9 +4,11 @@
 set -e
 W=${1:?usage: tools/setup-work.sh <work folder>}
 mkdir -p "$W" && cd "$W"
-[ -d pob/src ] || git clone https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2 pob/src
+[ -d pob/src ] || git clone --filter=blob:none --no-checkout https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2 pob/src
 git -C pob/src checkout cce19dded62c037ef570ebbcb7080dc18adb83cb
-[ -x ljsrc/src/luajit ] || { git clone https://github.com/LuaJIT/LuaJIT ljsrc && make -C ljsrc -j4; }
+# LuaJIT at the commit these tools were written against: a later one (28 November 2026) refused Path of Building's
+# HeadlessWrapper.lua, whose first line starts with '#'.
+[ -x ljsrc/src/luajit ] || { git clone https://github.com/LuaJIT/LuaJIT ljsrc && git -C ljsrc checkout 2460b3ff93a1c955de3d62cfc825de7d68dc272e && make -C ljsrc -j4; }
 # lua-utf8, built against the LuaJIT headers above
 if [ ! -f rocks/lib/lua/5.1/lua-utf8.so ]; then
   git clone https://github.com/starwing/luautf8 luautf8

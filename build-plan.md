@@ -136,6 +136,23 @@ verdict: {keep, text}, with: [{name, slug, worked, gain, text}], waste: [{name, 
 trade: {label, url}, sums: [...], words, league, pob}`. `lines[].read` is false where Path of Building does not
 count that line: say so beside it. `sums[]` uses the same tape shape as a step.
 
+### Added after the first contract (27 December 2026, 18:30 UTC)
+
+- `status.except`: `[{n, label}]`, the steps whose label is weaker than the page's. Print it with the status line
+  ("Adds up on paper. Step 1 is Theory.").
+- `alive.targets[].sums`: indexes into `alive.sums`, so each target opens its own tapes.
+- `sockets[].plain`: true where the "skill" is a plain phrase, not a game name (no mark, no card).
+- A worked name in `names.json` also carries `status`, `lead` and `class`.
+- An item page, as built: `{slug, kind: "item", name, base, slot, req, mark, lead, status, facts[[label, text]],
+  card, lines[{text, means, read}], verdict{keep, text}, paras[{heading, status, text[]}], sums[{label, status,
+  result, before, adds, links, oneLine}], with[{name, slug, worked, text, gain, card, type}], withNote,
+  waste[same shape], build[], trade{label, url}, sure[], words, league, pob}`. `with` and `waste` entries link
+  to `<slug>.html` when `worked`, else to `name.html#<slug of the name>` when the name is in `names.json`,
+  else they are plain text.
+- Seven pages exist: `comet`, `lightning-arrow`, `ice-strike`, `lightning-spear`, `boneshatter` (skills) and
+  `doedres-tenure`, `the-hallowed-monarch` (items). The four new skills are attacks: their tapes carry a
+  "Chance to hit" link, Boneshatter's a "Not explained" link, and their first step is the weapon (`adds`: "the start").
+
 ### Trade links
 
 Every link is finished in the data: `{label, url}`. The site prints it as a link that opens in a new tab with
