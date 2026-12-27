@@ -27,4 +27,4 @@ Every claim carries one of three labels:
 - Game text and names belong to Grinding Gear Games. This project is not made by or connected with Grinding Gear Games, and uses none of its art.
 - Links to the official trade site are built on the page and only ever pressed by a person.
 
-The licence for our own work is not chosen yet.
+Our own work is under the MIT licence (`LICENSE`).

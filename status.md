@@ -6,7 +6,7 @@ A new session starts cold and reads this file first. Update it at every checkpoi
 
 ## Stage
 
-Concept. Updated 27 December 2026. Waiting for the owner's sign-off on `concept.md`.
+Design. Updated 27 December 2026, about noon US Central. The owner signed off the concept by telling the team to "develop this in full" and to "fulfill with your best ideas"; every stage after Concept now shares one checkpoint, at 5pm US Central (23:00 UTC) the same day. An hourly scheduled task restarts the work after any stop; a one-off wrap-up fires at 22:35 UTC.
 
 ## Done
 
@@ -15,32 +15,44 @@ Concept. Updated 27 December 2026. Waiting for the owner's sign-off on `concept.
 - The sums behind the drawing, `concept/sums/`: Path of Building run without its window, for a level 41, 52 and 65 Sorceress. The page's own sum matches the calculator within 0.4% at every step. Not tested in game.
 - Our own list of about 10,600 game pieces, `concept/lists/pieces.json`, made from Path of Building's open data.
 - Earlier research and reviews, `concept/research/`.
-- `concept.md`, first full draft (27 December 2026). Not yet signed off.
+- `concept.md`, completed by the product lead (27 December 2026). Signed off by the owner's instruction to develop in full, the same day.
 
 ## Open
 
-Waiting on the owner:
+Decisions the producer made for the owner, under "fulfill with your best ideas". Each is his to overturn at the checkpoint:
 
-- Sign-off on `concept.md`: what version one is, and the feel (direction and Distance from convention).
-- Which five skills and two items version one works out (Comet and The Hallowed Monarch are the two drawn so far).
-- The licence for our own work. Producer's pick: MIT. The other real option: GPL-3.0, as Rook has.
-- In the game: does a Fire Infusion from Living Bomb double the next Comet as the gem text says? And is the Resistance penalty at the end of the campaign 60%, as Path of Building counts it?
+- Distance from convention: medium.
+- Licence for our own work: MIT (`LICENSE`). The other real option is GPL-3.0, as Rook has.
+- The five skills and two items worked out: see the decision log once chosen.
+- The look moves from "quiet page" to "a tool, not an article" (below).
+- The public website (GitHub's free hosting) stays switched OFF. Switching it on is the release, and that is the owner's.
+
+Waiting on the owner (none of these blocks the build):
+
+- In the game: does a Fire Infusion from Living Bomb double the next Comet as the gem text says? Is the Resistance penalty at the end of the campaign 60%, as Path of Building counts it?
 - A contact mailbox of its own for the project (never the owner's own address).
 
-The feel direction the owner picked on 27 December 2026 (kept here for the writer's second pass, because no other file holds it):
+**The feel direction** (the writer's `feel-guide.md` and the UI designer's `screens.md` start from this):
 
-- **Direction: the drawing as it stands in `concept/drawing/index.html`.** A quiet, dark, text-first page set in Alegreya and Alegreya Sans. One column of plain sentences, with the numbers carried in small tables. Our own simple marks (a diamond for a gem, a ring for a passive, a box for an item), no game art, no mascot. Parts players know from other tools are kept where they help: a passive tree in dots and lines, gear slots, a card with the game's own words when a name is tapped.
-- **What it draws on:** the owner's own words (below, in the decision log), and layout ideas only from his screenshots of poe.ninja, Mobalytics, Maxroll and Path of Building. None of their content, data or art.
-- **Distance from convention proposed:** medium. A familiar frame (search, tree, gear slots, tooltips) with a voice of its own (ordered steps, each with its sum shown, in plain words). The owner has not yet chosen the level.
-- **His reasons, in his words:** the old look was "horrific due to how noisy the page is visually"; the quiet redraw "still feels sparse with the critical information somehow"; "the mascot thing is tonally contrasting with the mature themes of the game".
+The owner's instruction on 27 December 2026: "use screenshot provided to make UI look less AI". No new screenshot arrived with that message, so the team used the 53 he sent earlier the same day (poe.ninja, Mobalytics, Maxroll, Solved Exile, Buildlocker, Path of Building). Layout ideas only: none of their content, data, numbers or art.
+
+- **A tool, not an article.** The earlier drawing was a quiet essay page: a serif headline, large type, wide margins, hairline rules, one soft accent. That is what reads as machine-made. The tools players trust are compact and panel-built: small type, tight rows, tabs, tables with the numbers lined up, and colour that means something.
+- **Two voices, two typefaces.** The game's own words (names of skills, items and passives, and their lines) are set in a serif with small capitals, on a card built like the game's own tooltip: a header band, centred lines, a fading rule. Everything the site says itself is set in a plain technical sans. A reader can tell at a glance what is the game's wording and what is ours.
+- **Colour carries meaning, as it does in the game:** unique items in the game's orange-brown, the game's lines in its pale blue, damage types in their colours (fire, cold, lightning, chaos, physical), a gain in green, a cost in red, orbs in gold. Blue-black slate panels, not neutral charcoal. No colour is decoration.
+- **The sum is the one loud thing.** Every step carries its sum as a chain of factors (hit, increases, multipliers, what the boss resists, extra damage, critical hits, cast time, result), with the factor that step changed lit. Nothing else on the page competes with it.
+- **Dense but ordered.** The owner called the first drawing "horrific due to how noisy the page is visually" and the quiet one "sparse with the critical information". So: much on screen, but on one grid, in few sizes, with numbers in columns.
+- **Kept from the drawing:** our own marks (diamond for a gem, hollow diamond for a support, ring for a passive, box for an item), no game art, no mascot, the tree in dots and lines, plain sentences with the answer first.
+- **Distance from convention:** medium.
 
 Unfinished in the drawing, for Design to settle: staying alive (Life and Resistance targets), a scale for the damage number, what to play before level 41, item prices.
 
 ## Next
 
-1. Producer: bring `concept.md` to the owner for sign-off, with the open decisions above.
-2. Writer, second pass: write `feel-guide.md` from the direction above and the Distance the owner chooses, with a first ban list. Show the owner the guide.
-3. Design, in this order: researcher (`research.md`: Path of Building's data and how it is run, the trade site's links, GitHub's free hosting, what changes with a game patch); writer (`glossary.md`) and UI designer (`screens.md`) together; builder (`build-plan.md`); plan review; sign-off together with the first usable version.
+1. Design, now: researcher (`research.md`), writer (`feel-guide.md`, `glossary.md`) and UI designer (`screens.md`) at the same time. The producer, working as the data builder, chooses the skills, makes the sums repeatable (`tools/`) and writes `build-plan.md` with the contract for page data.
+2. Plan review, one round, by the jobs that build from the plan. Accepted changes go to each file's owner.
+3. First playable: the site builder makes the generator, the home page with search, and the Comet page from the contract; the reviewer runs what can run.
+4. Full build: the other skill and item pages, staying alive, "I played this", final text.
+5. Polish and release: reviewer, first-time player, fixes, `release-guide.md`, a private preview for the owner, the checkpoint at 5pm.
 
 ## Decision log
 
@@ -66,6 +78,9 @@ One row per decision. "Owner" is the person the project belongs to. Rows dated "
 | 27 Dec 2026 | Team size small, one helper at a time, the count told before each stage. Three sign-offs: Concept; Design together with First playable; Full build together with Polish and release. | The owner's choice of fewer stops. | Owner |
 | 27 Dec 2026 | Jobs staffed: producer, product lead, writer, UI designer, researcher, one builder, reviewer, first-time player. Not staffed: game designer (no game rules of our own), architect (the builder writes `build-plan.md`), artist (no art beyond our own marks), tester (the reviewer runs the tests), release guide (the producer writes it). The check left out: an independent tester. | Smallest team that covers the risks. The first-time player is added because the site is for newcomers. | Producer |
 | 27 Dec 2026 | Helpers can be started in this setting. Work is pushed straight to the default branch, `main`. | The owner's instruction. | Owner |
+| 27 Dec 2026 | Concept signed off. Every stage after it shares one checkpoint at 5pm US Central; work restarts after any stop until then. | The owner: "develop this in full using dev team, run it starting back up every time after using credit limit until 5pm ... fulfill with your best ideas". | Owner |
+| 27 Dec 2026 | Up to three helpers at once from here on; the producer does the data builder's job itself (the sums), because the know-how sits in this session and a cold helper would have to be taught it. | Developing in full by 5pm needs parallel work. Reported to the owner at the checkpoint. | Producer |
+| 27 Dec 2026 | The look changes to "a tool, not an article" (see Open). Distance from convention: medium. Licence: MIT. Hosting stays off until the owner releases. | The owner: "use screenshot provided to make UI look less AI"; "fulfill with your best ideas". Each is his to overturn. | Producer, for the owner |
 | 27 Dec 2026 | Rook (the overlay) is parked. Its hourly price job on GitHub keeps running; this project reads orb prices from the file it publishes. | | Owner |
 
 ## Snapshots
