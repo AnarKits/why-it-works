@@ -39,24 +39,26 @@ Owner: UI designer. Written 27 December 2026, in Design. Builders build from thi
 
 Paste as they are. Each has one meaning and can be named in a legend; none is decoration. The game colours are our own nearest hues, not sampled from the game's files.
 
+**Changed in Polish, 27 December 2026 (producer, covering the UI designer).** The first-time player read the first palette (blue-slate surfaces) as "GitHub's dark theme or a developer's dashboard"; only the wording card looked like the game. The surfaces, rules and our own text moved to a warm near-black with bronze rules, which sits with the card's bands and the parchment of the lit link. Contrast, checked: `--text` 14.4, `--text-2` 8.4, `--text-3` 5.6 on `--panel`; `--text-3` 5.1 on `--raise`; `--edge` 4.0 on `--panel`. The game's colours, gain, cost, orb and the bands are unchanged. And the page's name (the h1 of a skill, item or unworked-name page) is set in the game's voice: Alegreya SC 500, 26/30 (24/28 under 700 px wide). Everything else we say stays in IBM Plex Sans.
+
 ```css
 :root {
   /* surfaces */
-  --bg:        #0c1016; /* the page */
-  --panel:     #141a23; /* a panel's body */
-  --raise:     #1b2330; /* a panel's head, the chosen tab, a button, an open row, a row under the pointer */
-  --well:      #07090d; /* sunk: the tree, the wording card, an unlit link of the sum, a text field */
+  --bg:        #11100e; /* the page */
+  --panel:     #1a1815; /* a panel's body */
+  --raise:     #25211c; /* a panel's head, the chosen tab, a button, an open row, a row under the pointer */
+  --well:      #0a0908; /* sunk: the tree, the wording card, an unlit link of the sum, a text field */
   --lit:       #f1ead9; /* THE ONE LIGHT SURFACE: a link of the sum that this step changed.
                            Used for nothing else, anywhere. */
   /* lines */
-  --line:      #273140; /* rules and panel edges. Never the only sign of a control. */
-  --edge:      #5f6f86; /* the edge of anything pressed or typed in */
+  --line:      #3b342a; /* rules and panel edges. Never the only sign of a control. */
+  --edge:      #84765f; /* the edge of anything pressed or typed in */
   /* our own text */
-  --text:      #e7eaf0; /* what the site says */
-  --text-2:    #aab4c3; /* second line, notes, panel heads */
-  --text-3:    #8a97aa; /* column heads, running totals */
-  --ink:       #0c1016; /* text on --lit */
-  --ink-2:     #3d4654; /* second line on --lit */
+  --text:      #ece7dc; /* what the site says */
+  --text-2:    #bbb2a3; /* second line, notes, panel heads */
+  --text-3:    #9a907f; /* column heads, running totals */
+  --ink:       #14110d; /* text on --lit */
+  --ink-2:     #4a4338; /* second line on --lit */
   /* the game's colours */
   --unique:      #af6025; /* a unique item: the box mark and rules only (too dark for small text) */
   --unique-text: #d9905a; /* a unique item's name as text */
