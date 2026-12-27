@@ -72,7 +72,7 @@ How to read the table:
 | It worked, It didn't work | The two answers. Neither is picked for the reader. | I played this, the report |
 | Report on GitHub (free account) | Button. Opens GitHub in a new tab with the report filled in as a new issue. The reader presses GitHub's own button to post it. It needs a free GitHub account, and the report is public under that account's name. | I played this |
 | Copy this report | Button. Puts the same report on the clipboard, to paste wherever the reader likes. For a reader with no GitHub account. | I played this |
-| Opened | The one word under "Report on GitHub (free account)" once pressed. It means the form was opened, and nothing more. Never "Sent". | I played this |
+| Opened | The one word under "Report on GitHub (free account)" once pressed, and under "Ask for this one on GitHub (free account)". It means the form was opened, and nothing more. Never "Sent". | I played this, the page of a name not worked out |
 | Copied | The one word under "Copy this report" once pressed. | I played this |
 | Show it on the tree | Button. Moves to the passive tree with this step's path picked out. Kept. | Open step (passives) |
 | How [number] is made | The line that opens the sum: "How 1,040 is made". For the first step: "How 62 is made, with Comet alone". Kept. | Open step |
@@ -133,6 +133,11 @@ How to read the table:
 | *empty search line* | "No skill or unique item is called "[what was typed]". Search by the name the game gives it, such as Comet." The same line when a support gem's name is typed. | Search, nothing found |
 | *not worked out line* | "[Name] is not worked out yet. So far we have worked out [n] skills and [n] unique items." Then the worked-out names, each a link. The counts are read from the names list and written as figures ("5 skills and 2 unique items"); none is typed. | The page of any other name |
 | *no script line* | "With scripts off, this page can't show a name. Every name is on the home page." | The page of any other name, scripts off |
+| Ask for this one on GitHub (free account) | Button, under the wording card of a name that is not worked out. Opens GitHub in a new tab with a request filled in, asking us to work that name out next. The visitor sends it there: it needs a free GitHub account and is public under that account's name. The only route: no copy button, no address. After a press, the one word "Opened". Added 27 December 2026. | The page of any other name |
+| *ask line* | "Opens GitHub in a new tab, with the request filled in. It needs a free account and is public under your account's name. We count these when we choose what to work out next, and can't say when." It promises the order and no date. | Under that button |
+| request | What that button opens. Never "report" (that is "I played this"), and never "vote", "ticket" or "wish". Its title on GitHub: "Asked for: [Name]". | The ask line, GitHub's form |
+| Ask for a name | The name of GitHub's form for a request (`ask.yml`). Its fields: "The name you want worked out" and "What you play it with". | GitHub |
+| *played*, *asked* | The two labels GitHub puts on issues made from our forms: `played` on a report, `asked` on a request. Lower case, one word each. A visitor sees them only on GitHub. Each has to exist in the repository before its form can apply it. | GitHub |
 | There is no page at this address. | The page-not-found line, and the line for an address that names nothing. | Page not found, the page of any other name |
 | *footer line* | "This product isn't affiliated with or endorsed by Grinding Gear Games in any way." Grinding Gear Games' own sentence, from the "Third-Party Notice" in its developer documents (pathofexile.com/developer/docs, read 27 December 2026), which asks for exactly this wording in a visible place. Word for word, a line of its own, never reworded or shortened, and with its straight apostrophe as typed. Changed 27 December 2026. | Foot of every page, end of How we work it out |
 | *credit line* | "The sums are done with Path of Building. Its data is used under the MIT licence." | Foot of every page |

@@ -58,7 +58,7 @@ The site is **not public yet**. Switching it on is your decision and takes about
 4. Under **Branch**, choose `main` and the folder `/docs`, then press **Save**. *The page says a site is being built. This is the step that makes it public.*
 5. Wait a minute or two and reload the Pages setting. *It shows "Your site is live at https://anarkits.github.io/why-it-works/".*
 6. Open that address. Try the search, a skill page, an item page, and a made-up address such as `…/why-it-works/nothing-here` to see the "page not found" page. Not tested: the team could not switch hosting on, so links and the not-found page were only checked from a folder and a local server.
-7. For "I played this" to sort reports, make the label once: **Issues**, **Labels**, **New label**, name it `played`, **Create label**. Without it the reports still arrive; they just carry no label.
+7. Reports from "I played this" arrive under **Issues** with the label `played`; requests from "Ask for this one" arrive with the label `asked`. Both labels were made on 27 December 2026. Not tested: whether GitHub puts the label on an issue sent by a visitor (it needs a signed-in browser). If reports arrive without one, they are still there, just unsorted.
 8. To take the site down: **Settings**, **Pages**, set the branch to **None**, **Save**.
 
 **What goes public:** the whole repository already is public. The website itself is only the `docs` folder. Nothing private of yours is in either: the files call you "the owner" and hold no email address.

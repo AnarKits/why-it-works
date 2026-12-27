@@ -40,11 +40,53 @@ In the order the page shows them (`screens.md` 4.4).
 | 2.3 | What we do have is how the game words it. | Under the panel, straight above the wording card. Left out when the name has no card. | 60, assumed | none |
 | 2.4 | The game's own words | The card's foot line | glossary | none |
 | 2.5 | We have not checked these lines against a build, and nothing here says whether [Name] is worth using. | Under the wording card | 120, assumed | none |
+| 2.11 | Ask for this one on GitHub (free account) | One button under 2.5, only when the page shows a name. It opens GitHub in a new tab with the request in 2.14 and 2.15 filled in. Nothing is sent from this page: the visitor presses GitHub's own button. There is no second route, no copy button and no address. | 44, assumed | none |
+| 2.12 | Opens GitHub in a new tab, with the request filled in. It needs a free account and is public under your account's name. We count these when we choose what to work out next, and can't say when. | Under the button, small. It promises the order and nothing about when. | 200, assumed | none |
+| 2.13 | Opened | Under the button once pressed: the glossary's word, as on "I played this". The only state. It means the form was opened and nothing more. Never "Sent", never "Asked", never a thank-you. Nothing is kept on the device. | glossary | none |
 | 2.6 | Worked out | Heading over the list of worked pages | glossary | `names.json` |
 | 2.7 | These have steps, sums and a status. | Under 2.6, as 1.7 | 60, assumed | none |
 | 2.8 | See what people are playing on poe.ninja | The one link out | glossary | none |
 | 2.9 | There is no page at this address. | In the panel's place when the address names nothing | 40 | none |
 | 2.10 | With scripts off, this page can't show a name. Every name is on the home page. | Scripts off | 80 | none |
+
+Rows 2.11 to 2.13 were added after the others (the "Ask for this one" button, accepted 27 December 2026) and are numbered last so that the older numbers still point at the same lines. On the page they stand where the table puts them, after 2.5.
+
+### 2.1 The request itself
+
+What "Ask for this one on GitHub (free account)" fills in. Plain characters only, so that it survives an address. A sender can leave every line as it is.
+
+2.14, the title of the issue:
+
+```
+Asked for: [Name]
+```
+
+2.15, the text:
+
+```
+Why it works: please work this out
+Name: [Name]
+Kind: [Skill | Unique item]
+What I play it with (leave this empty if you like):
+```
+
+- `[Name]` is the name exactly as the game writes it, from the names list. `[Skill | Unique item]` is its `kind` there.
+- The last line is the only one a sender is invited to add to. Nothing is added about the sender or their device.
+- The title always starts the same way, so that requests for one name can be counted by searching for it.
+
+### 2.2 GitHub's form (`.github/ISSUE_TEMPLATE/ask.yml`)
+
+The words a sender reads on GitHub. The form carries the label `asked`, so GitHub puts it on every issue made this way. By `research.md` (Note 2) a form's label is applied only if that label already exists in the repository, so `asked` has to be made there first, as `played` was to be.
+
+| # | Text | Where |
+| --- | --- | --- |
+| 2.16 | Ask for a name | The form's name |
+| 2.17 | Ask us to work out a skill or a unique item next. | The form's description |
+| 2.18 | The name you want worked out | Field, required. Help: "As the game writes it, and whether it is a skill or a unique item." Filled in from the page: "[Name] ([Skill or Unique item])". |
+| 2.19 | What you play it with | Field, not required. Help: "Your class, your weapon, or the skill you use it with. Leave it empty if you like." |
+| 2.20 | We count these when we choose what to work out next, and can't say when. This request is public. | A line at the foot of the form |
+
+Scripts off: the page cannot tell which name was asked for (2.10), so the button is left out. If a plain link is wanted there all the same, it reads "Ask for a name on GitHub (free account)" and opens the form with nothing filled in.
 
 ## 3. A skill page and an item page: the fixed lines
 
