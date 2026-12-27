@@ -18,6 +18,14 @@
   var WORDS = {};
   try { WORDS = JSON.parse(doc.getElementById('site-words').textContent); } catch (e) { WORDS = {}; }
   var NAMES = (window.WIW_NAMES && window.WIW_NAMES.names) || [];
+  // Unique items that share a name with another unique item (the three Grand Spectrums): in the
+  // search list their base follows the name, so the rows can be told apart. Matching stays on the name.
+  var SHARED = {};
+  (function () {
+    var times = {};
+    NAMES.forEach(function (n) { if (n.kind === 'Unique item') times[n.name] = (times[n.name] || 0) + 1; });
+    NAMES.forEach(function (n) { if (n.kind === 'Unique item' && times[n.name] > 1 && n.sub) SHARED[n.slug] = true; });
+  })();
   var phone = window.matchMedia('(max-width: 719px)');
   var wide = window.matchMedia('(min-width: 1080px)');
 
@@ -191,7 +199,9 @@
           var m = el('span', 'sr-mark');
           m.appendChild(markFor(n));
           a.appendChild(m);
-          a.appendChild(el('span', 'sr-name', n.name));
+          var nm = el('span', 'sr-name', n.name);
+          if (SHARED[n.slug]) nm.appendChild(el('span', 'nm-base', ', ' + n.sub));
+          a.appendChild(nm);
           a.appendChild(el('span', 'sr-kind', n.kind));
           a.appendChild(el('span', 'sr-state', n.worked ? WORDS.worked : WORDS.notWorked));
           li.appendChild(a);

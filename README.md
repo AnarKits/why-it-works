@@ -4,13 +4,13 @@ A free, public website for Path of Exile 2, in the making.
 
 You start from one thing you like, a skill gem or a unique item you just found. The site works a build up from there: what to do next, in order, what each step adds, what it costs, and the sum behind every number, so you can check it yourself.
 
-**Where it stands (27 December 2026):** a first version is built and not yet released. Five skills (Comet, Lightning Arrow, Ice Strike, Lightning Spear, Boneshatter) and two unique items (Doedre's Tenure, The Hallowed Monarch) are worked out; the other 789 names are searchable and show the game's own wording. The numbers are sums run in Path of Building for game version 1.0.1. Nobody has played them in the game yet, and the public website is not switched on.
+**Where it stands (27 December 2026):** a first version is built and not yet released. Five skills (Comet, Lightning Arrow, Ice Strike, Lightning Spear, Boneshatter) and two unique items (Doedre's Tenure, The Hallowed Monarch) are worked out; the other 790 names are searchable and show the game's own wording. The numbers are sums run in Path of Building for game version 1.0.1. Nobody has played them in the game yet, and the public website is not switched on.
 
 To look at it: download this repository and open [`docs/index.html`](docs/index.html) in a browser. [`release-guide.md`](release-guide.md) has the steps.
 
 ## How sure we are
 
-Every claim carries one of three labels:
+Every claim carries one of three statuses:
 
 - **Theory:** each link rests on the game's own wording; something is still open.
 - **Adds up on paper:** the sum is shown and Path of Building agrees.
@@ -26,6 +26,8 @@ Every claim carries one of three labels:
 - [`concept.md`](concept.md), [`build-plan.md`](build-plan.md), [`screens.md`](screens.md), [`feel-guide.md`](feel-guide.md), [`glossary.md`](glossary.md), [`writing.md`](writing.md), [`research.md`](research.md): the brief, the plan, the screens, the voice, the names, the fixed text and the checked facts.
 - [`status.md`](status.md): where the project stands, what is open, and every decision so far.
 - [`release-guide.md`](release-guide.md): what was built, what is unfinished, and how to switch the website on.
+- [`review.md`](review.md), [`test-report.md`](test-report.md), [`playtest-checklist.md`](playtest-checklist.md), [`first-read.md`](first-read.md): the independent review, what was tested and what was not, the checks only a player can make, and a first-time reader's notes.
+- [`snapshots/`](snapshots/): the last build that was checked, as it stood at the checkpoint.
 - [`concept/`](concept/): the first drawing, the sums behind it and earlier research.
 
 The team that makes this uses AI, directed by the project's owner. Code, text and marks were made that way; the numbers are Path of Building's.
@@ -34,7 +36,7 @@ The team that makes this uses AI, directed by the project's owner. Code, text an
 
 - Sums are made with [Path of Building for Path of Exile 2](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2) (MIT licence), and the list of game pieces comes from its open data.
 - Fonts: IBM Plex Sans, Alegreya and Alegreya SC, each under the SIL Open Font License; their licence files sit beside them in `docs/assets/fonts/`.
-- Orb prices come from poe.ninja's economy lists, read hourly by one job on GitHub and never from a visitor's device.
+- Orb prices come from poe.ninja's economy lists. One job on GitHub reads them hourly and publishes a price file; the pages take their prices from that file when they are made (today's are from 27 December 2026) and nothing refreshes them yet. A visitor's device never asks poe.ninja for anything.
 - Game text and names belong to Grinding Gear Games, and none of its art or logos is used. This product isn't affiliated with or endorsed by Grinding Gear Games in any way.
 - Links to the official trade site are built on the page and only ever pressed by a person.
 

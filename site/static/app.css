@@ -796,3 +796,6 @@ h1 .is-unique { color: var(--unique-text); }
 /* the tree's pressable dots carry a thin ring always; hover is stronger, and the focus ring stronger still */
 .tree .t-hit { border: 1px solid var(--edge); }
 .tree .t-hit:hover { border: 2px solid var(--text); }
+
+/* a unique item that shares its name with another: its base after the name, in the second voice */
+.nm-base { color: var(--text-2); font-weight: 400; }

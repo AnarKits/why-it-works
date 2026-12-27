@@ -27,12 +27,17 @@ function nameList(id, head, names) {
     if (!groups.has(l)) groups.set(l, []);
     groups.get(l).push(n);
   });
+  // Unique items that share a name (the three Grand Spectrums): the base follows the name, so the
+  // rows can be told apart before one is opened. Every other row stays as it is.
+  const times = new Map();
+  names.forEach(n => { if (n.kind === W.kindItem) times.set(n.name, (times.get(n.name) || 0) + 1); });
+  const baseOf = n => (n.kind === W.kindItem && times.get(n.name) > 1 && n.sub ? `<span class="nm-base">, ${esc(n.sub)}</span>` : '');
   const letters = [...groups.keys()];
   const jump = letters.map(l => `<a href="#${id}-${l === '#' ? 'other' : l}">${esc(l)}</a>`).join('');
   const blocks = letters.map(l => {
     const rows = groups.get(l).map(n => {
       const item = n.kind === W.kindItem;
-      return `<li data-slug="${esc(n.slug)}"><a href="name.html#${esc(n.slug)}">${item ? P.mark('item', { unique: true }) : P.mark('gem', { type: n.type })}<span>${esc(n.name)}</span></a></li>`;
+      return `<li data-slug="${esc(n.slug)}"><a href="name.html#${esc(n.slug)}">${item ? P.mark('item', { unique: true }) : P.mark('gem', { type: n.type })}<span>${esc(n.name)}${baseOf(n)}</span></a></li>`;
     }).join('');
     return `<details class="az-letter" id="${id}-${l === '#' ? 'other' : l}" open><summary><span class="az-l">${esc(l)}</span><span class="az-n">${groups.get(l).length}</span></summary><ul>${rows}</ul></details>`;
   }).join('\n');

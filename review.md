@@ -7,7 +7,8 @@
 - **What I reviewed.** `docs/` (what ships), `site/`, `data/`, `content/`, `tools/README.md`, `.github/ISSUE_TEMPLATE/`, `README.md`, `release-guide.md`, against `concept.md`, `feel-guide.md`, `glossary.md`, `writing.md`, `screens.md`, `build-plan.md` and `research.md`.
 - **What I ran.** The page maker and its 28 tests. Every page in Chromium at a phone size (360 wide, touch) and a PC size: every level tab, every step, every Staying alive row, the search, twenty random names, both item pages, "I played this", the keyboard alone, scripts off, and the folder served under `/why-it-works/` with a not-found page. Every sum on every skill page redone from the figures on the screen. Every trade link decoded here, none pressed. Full results: `test-report.md`.
 - **What I only read.** `tools/` (Path of Building is not set up here), the two GitHub forms, the three guides, `screens.md` (searched, not read end to end: it is 112,000 characters).
-- **The build moved while I worked.** Other jobs were still polishing: `docs/` was rebuilt at least six times during the review (20:39:55, 20:42:55, 20:47:30, 20:48:09, 20:50:59 and 20:51:30 UTC), and `glossary.md`, `writing.md` and `screens.md` changed too. `test-report.md` names the builds A to G. The last build I tested in full is **E** (20:48:09). **F** (20:50:59: names in the tree's picture can be pressed) and **G** (20:51:30) are not tested. Every open finding below was seen again on E unless it says otherwise.
+- **The first pass ran on a moving build.** `docs/` was rebuilt at least six times during it; the last build tested then was the one `test-report.md` calls E (20:48:09 UTC).
+- **Re-check, 21:07 to 21:25 UTC, on the frozen build, commit `789f722`.** Nothing changed under it. I ran the whole test pass again (45 passed, 1 failed and accepted, 10 not tested), checked each owner's fix on the page, and looked at what is new. Each finding below now reads **fixed (re-checked)**, **not fixed** or **accepted as a known issue**. Still independent: I read the owners' one-line answers, not how they built the fixes.
 
 ## Asked for against built
 
@@ -16,29 +17,29 @@
 | Line | Mark | Note |
 | --- | --- | --- |
 | 1. Five skill pages | present | Comet 12 steps, the other four 10 or 11, each with adds, costs and damage. The four say "Lightly reviewed"; Comet does not |
-| 2. The promise | present | Every step and both Staying alive targets carry a sum, a label, a date and a version. Two sums miss the 1 in 100 (M2). No label is "Seen working in game": nobody has played |
+| 2. The promise | present | Every step and both Staying alive targets carry a sum, a label, a date and a version. Every sum now redoes to within 1 in 100. No label is "Seen working in game": nobody has played |
 | 3. Staying alive | present | Two targets, three sums; "four hits" is labelled a judgement |
 | 4. Level tabs | present | 41, 52, 65 |
 | 5. Two item pages | present | Doedre's Tenure with a sum; The Hallowed Monarch as Theory with no sum, and says why |
-| 6. Tree, wording, gear | present | The tree is a drawing with no zoom and no step picker (S4). A tapped name shows the game's words. Ten gear rows on each skill page |
+| 6. Tree, wording, gear | present | The tree is a still drawing with no zoom and no step picker; the planning files now say so (S4). Its named passives open their wording. A tapped name shows the game's words. Ten gear rows on each skill page |
 | 7. Trade links | present | 152 links of the right form. None pressed by anyone on the team |
-| 8. Search | present | 796 names. Three open to the wrong wording (M1) |
+| 8. Search | present | 797 names (290 skills, 507 unique items), each opening to its own wording, and 33 support gems and passives that are steps on worked pages |
 | 9. "I played this" | present | On every step and both item pages; the filled GitHub link and "Copy this report" both work here |
 
 **Success checks**
 
 | Check | Mark | From |
 | --- | --- | --- |
-| 1. A step opens to a sum, version, date and label; the sum redoes to 1 in 100 | **failed** | 157 of 159 sums pass; two give 28.6 against a shown 29 (T6) |
+| 1. A step opens to a sum, version, date and label; the sum redoes to 1 in 100 | passed | 159 of 159 sums at both sizes on the frozen build (T3 to T7) |
 | 2. A newcomer names the next step in three minutes on a phone | not tested | Needs a person (checklist step 11) |
-| 3. Twenty random names are found and show a worked page or the game's wording | passed for the twenty drawn; **failed** by list | 20 of 20 (T12); three of the 796 show another thing's wording (T14) |
+| 3. Twenty random names are found and show a worked page or the game's wording | passed | 20 of 20 (T12); by list, all 797 show their own wording (T14) |
 | 4. Phone and PC: every line works, no sign-in, nothing sideways, nothing paid | passed at both sizes in Chromium; not tested on a real phone or Windows | T24, T26, T27; T25 |
 | 5. A newcomer says keep or sell for Doedre's Tenure in a minute | not tested | Needs a person (checklist step 8). The answer is the first heading on the page |
 | 6. Either Staying alive target opens its sum | passed | T10 |
 
 **The Signature shows.** One name goes in and an ordered road comes out, each step with a sum that can be keyed through. The sum is the best thing on the site.
 
-**Built without being asked for.** Two things. First, from build E the search also finds a support gem or a passive that is a step on a worked page ("Elemental Penetration. Support gem. Step 3 on Comet's page"). `glossary.md` records it as added on 27 December; `concept.md` line 8 still says the search finds 796 names, skills and unique items. It helps the reader the concept describes; the owner should hear of it, and the product lead should bring line 8 up to date. Second, "Ask for this one on GitHub" on every name that is not worked out, with its own form (`ask.yml`). `concept.md` asks only that such a name says "not worked out yet" and shows its wording. Small and in keeping; the owner decides whether it stays. Also the panels "If yours isn't working" and "How it plays", and the page "How we work it out": these serve lines 1 and 2 and I count them as part of those.
+**Built without being asked for.** Two things. First, from build E the search also finds a support gem or a passive that is a step on a worked page ("Elemental Penetration. Support gem. Step 3 on Comet's page"). `glossary.md` and `screens.md` 2.1 record it as added on 27 December. At the re-check it works at both sizes (33 names, 45 rows; T52). It helps the reader the concept describes; the owner should hear of it, and the product lead should see that `concept.md` line 8 names it (not re-read at the re-check). Second, "Ask for this one on GitHub" on every name that is not worked out, with its own form (`ask.yml`). `concept.md` asks only that such a name says "not worked out yet" and shows its wording. Small and in keeping; the owner decides whether it stays. Also the panels "If yours isn't working" and "How it plays", and the page "How we work it out": these serve lines 1 and 2 and I count them as part of those.
 
 **Nothing from Out of version one was built.** No sign-in, comments, item prices, best-build lists, settings or remembered level (nothing is stored on the device).
 
@@ -46,7 +47,7 @@
 
 ### Must-fix
 
-**M1. Three names show another thing's wording under "The game's own words".** Status: open.
+**M1. Three names showed another thing's wording under "The game's own words".** Status: **fixed (re-checked)** on `789f722`. By list, each of the 797 wording entries has its own name, kind and base. Watched: Briarpatch the boots (Laced Boots, five lines of their own), Idle Hands the bracers, and Grand Spectrum as Ruby, Emerald and Sapphire, each with its own line. The dropped third Grand Spectrum is back (797 names). What follows is the finding as first written.
 - Place: `data/names-words.json`, entries `briarpatch`, `grand-spectrum-unique`, `idle-hands`; made by `tools/make-pages.py`. Shows on `name.html#briarpatch`, `#grand-spectrum-unique`, `#idle-hands`.
 - Wrong: the unique boots Briarpatch show the skill Briarpatch's line, under the heading "Unique item. Laced Boots". Grand Spectrum (Emerald) shows the Ruby's line. The bracers Idle Hands show a skill's line. The card's foot says "The game's own words".
 - Backing: checked fact. Watched on the page for Briarpatch; compared by list for all 796 (kind and base of each wording entry against `data/names.json`): these three differ. Build A; the files have not changed since.
@@ -54,7 +55,7 @@
 - Fix: in `make-pages.py`, look the wording up by the thing's own record (its kind and base as well as its name), not by name alone. Add a test that every wording entry's kind and base equal the name's. Check whether a third Grand Spectrum is missing from the 506.
 - Owner: data builder.
 
-**M2. Small figures are rounded to whole numbers, so two sums miss the 1 in 100 and six "adds" disagree with the figures beside them.** Status: open.
+**M2. Small figures are rounded to whole numbers, so two sums miss the 1 in 100 and six "adds" disagree with the figures beside them.** Status: **fixed (re-checked)** on `789f722`. Boneshatter at level 41, steps 1 and 2, now read 28.6 in the row, the heading and the sum, and the sum keys to 28.6. All 159 sums pass at both sizes; all "adds" agree with the figures shown; the site's tests now compare each sum as shown. What follows is the finding as first written.
 - Place: Boneshatter, level 41, steps 1 and 2 (`data/pages/boneshatter.json`; shown by `site/templates/skill.js`). "adds" on Boneshatter 41 steps 3 and 5, Comet 41 step 2, Ice Strike 41 step 2, Lightning Arrow 41 step 2, Lightning Spear 52 step 2.
 - Wrong: `242 × 1.00 × 1.00 × 0.25 × 1.028 × 0.56 ÷ 1.25 × 1.027` gives 28.6; the page says 29. That is 1.3 in 100. "adds +47%" sits beside 29 and 42, which is +45%.
 - Backing: checked fact. Watched on builds A, B and C at both sizes; the data's own unrounded figure is 28.6. `make-pages.py` checks the sum against the unrounded figure, so it does not stop.
@@ -64,14 +65,14 @@
 
 ### Should-fix
 
-**S1. On the home page, Enter does not open the match.** Status: open.
+**S1. On the home page, Enter does not open the match.** Status: **fixed (re-checked)**. "comet" and Enter opens Comet; "light" and Enter opens the first row shown; with no match it stays. The guide's step 5 now reads true.
 - Place: `site/static/app.js`, home search; `release-guide.md`, Setup and run, step 5.
 - Wrong: type `comet`, press Enter: the page stays, narrowed to Comet. `screens.md` says "One match: that row alone; Enter opens it", and the guide's first thing to try says "type `comet`, press Enter, then press step 7".
 - Backing: checked fact. Watched at both sizes, build A.
 - Fix: on Enter, open the first row shown. Until then the guide's step 5 should read "type `comet`, press Comet in the list, then press row 7".
 - Owner: site builder; producer for the guide.
 
-**S2. The search puts a worked page above an exact match.** Status: open.
+**S2. The search puts a worked page above an exact match.** Status: **fixed (re-checked)**. "arc" lists Arc first and Enter opens Arc; "spear" lists the names that start with it before Lightning Spear; "ice" still opens Ice Strike.
 - Place: the ordering rule in `screens.md` 2.1; built in `site/static/app.js`.
 - Wrong: on any page but the home page, type `arc` and press Enter: The Hallowed Monarch opens, because "Monarch" holds "arc" and worked names come first. A player who types the name of their skill lands on a helmet.
 - Backing: checked fact. Watched, build A. The build follows the rule, so the rule is the fault.
@@ -85,21 +86,21 @@
 - Re-check: its owner changed it while I was reviewing. On builds D and E the page reads "The sum behind what it adds", "this item: was ×2.54, now better" and "was 2,688 without this item", and its sum still gives the number shown.
 - Owner: site builder.
 
-**S4. The planning files describe a tree and a button that were not built.** Status: open.
+**S4. The planning files describe a tree and a button that were not built.** Status: **fixed (re-checked)**, in the documents. `screens.md` 2.13 is headed "CUT from version one" and its tree notes begin "Cut from version one (27 December 2026)"; `glossary.md`'s tree row marks the five buttons cut and says what is built. The sketches in `screens.md` still draw the cut buttons, under those notes.
 - Place: `glossary.md`, row *tree* ("Zoom in", "Zoom out", "Whole path", "Step before", "Step after"); `screens.md`, the tree section and every mention of "I have this" (2.13 and six other places), which the glossary retired on 27 December.
 - Wrong: none of the five tree buttons is in `site/` or `docs/`. A later builder working from these files would build to a design that was cut.
 - Backing: checked fact. Searched `docs/comet.html`, `docs/assets/app.js` and `site/templates/tree.js`: no occurrence.
 - Fix: mark the five buttons and "I have this" as cut from version one in both files, with the date.
 - Owner: writer (`glossary.md`), UI designer (`screens.md`).
 
-**S5. With scripts off, 789 of the 796 names cannot be read.** Status: open.
+**S5. With scripts off, 790 of the 797 names cannot be read.** Status: **accepted as a known issue** by the producer, as a limit of version one. Not fixed in the build: the page still says "With scripts off, this page can’t show a name. Every name is on the home page." `screens.md` ("Without script") and `release-guide.md` ("Known limits of version one") now say so. The owner should see it in that list.
 - Place: `docs/name.html`.
 - Wrong: it says "With scripts off, this page can't show a name." `screens.md` says "Without script: every page still shows its content", and the home page says each name "still opens to the game's own words for it". Every other page reads well with scripts off.
 - Backing: checked fact. Watched, build A.
 - Fix: either write the wording cards into plain pages (one a letter) that the home page's links fall back to, or say in `screens.md` and on the home page that the wording needs scripts.
 - Owner: site builder; UI designer if the second.
 
-**S6. The keyboard loses its place in two spots.** Status: open.
+**S6. The keyboard loses its place in two spots.** Status: **fixed (re-checked)**. With a card open, Tab reaches "Close" and stays in the card, and Escape or "Close" returns the focus to the name. "Show it on the tree" moves the focus to the heading "The passive tree", on screen and ringed.
 - Place: `site/static/app.js`, the wording card and "Show it on the tree".
 - Wrong: with a card open, Tab jumps to the top of the page and never reaches "Close" (Escape does close it and returns the focus). After "Show it on the tree" the focus stays on the link, now off the screen, so the next Tab scrolls back up.
 - Backing: checked fact, watched, build A. Craft principle for the fix: focus follows what the press opened.
@@ -109,17 +110,17 @@
 **S7. `release-guide.md` had two empty sections.** Status: fixed and re-checked.
 - Was: "What was built" and "Placeholders and known issues" both read "FILLED AT THE CHECKPOINT" at 20:27 UTC.
 - Re-check: the producer filled both a minute later. Read again at 20:53: they are complete and agree with what I found (nothing played, no trade link pressed, the tree cannot be zoomed, Boneshatter's "Not explained" line).
-- Still to do there: add the findings that stay open at release (M1, M2, S1, S2 and S5 as they stand); correct step 5 of Setup and run (S1); and the guide twice names a `snapshots/` folder that is not in the project yet. Checked fact: no such folder at 20:53.
+- At the re-check: step 5 of Setup and run is true on the frozen build, and S5 is in the known limits. The `snapshots/` folder the guide names is still not in the project (checked fact, 21:14 UTC): the producer makes it after this re-check, from this build.
 - Owner: producer.
 
-**S8. A very long search entry makes the phone page scroll sideways.** Status: open.
+**S8. A very long search entry makes the phone page scroll sideways.** Status: **fixed (re-checked)**. The box takes 60 letters, a 3,000-letter `?q=` is cut to 60, and the page stays 360 wide.
 - Place: the "No skill or unique item is called …" line on `docs/index.html`.
 - Wrong: 3,000 letters with no space make the page 19,800 wide.
 - Backing: checked fact, watched at 360 wide, build A.
 - Fix: let that line break anywhere, and cap the search box at about 60 letters.
 - Owner: site builder.
 
-**S9. `feel-guide.md` and the build now say opposite things about the look.** Status: open.
+**S9. `feel-guide.md` and the build now say opposite things about the look.** Status: **fixed (re-checked)**, in the document. `feel-guide.md` now carries "Changed in Polish, 27 December 2026", describes the warm near-black with bronze rules, and allows the serif "on the wording card and the page's own name". Whether the warm look stays is the owner's to accept or reverse at the checkpoint.
 - Place: `feel-guide.md`, Look ("Blue-black slate panels, not neutral charcoal"; the serif "only on the wording card") and Ban list ("A serif anywhere but the wording card"). Against `screens.md`, the note "Changed in Polish, 27 December 2026", and builds D to F.
 - Wrong: since build D the surfaces are a warm near-black with bronze rules, and the name at the top of a skill, item or name page is set in the serif's small capitals. `screens.md` records why. The feel guide, which every job that makes something visible must follow, still forbids both, and its Look is the owner's to overturn.
 - Backing: checked fact. Read both files at 20:52 UTC; measured on build D (`--bg` is `#11100e`; the h1 is Alegreya SC).
@@ -128,13 +129,15 @@
 
 ### Minor
 
-**N1. "Three small passives" beside a list of six.** Comet, step 7: the sentence says "three small passives on the way"; "On the way" lists six (2 Elemental Damage, 3 Strength, 1 Spell Damage) and the tree says "6 small passives". Checked fact, read on the page. Fix: "three of the six small passives on the way add damage". Owner: data builder. Open.
+**N1. "Three small passives" beside a list of six.** Comet, step 7: the sentence says "three small passives on the way"; "On the way" lists six (2 Elemental Damage, 3 Strength, 1 Spell Damage) and the tree says "6 small passives". Checked fact, read on the page. Fix: "three of the six small passives on the way add damage". Owner: data builder. **Fixed (re-checked)**: step 7 reads "the three small passives on the way that add damage. The three Strength ones are only the road."; step 9 reads "the three Spell Damage passives on the way".
 
-**N2. "The small number … is what your calculator shows" is not quite so.** The running totals come from unrounded figures: Comet 65, step 7, shows 2,416 after ×2.57 where a calculator shows 2,418. Checked fact. Fix: work the running totals from the figures shown. Owner: data builder. Open.
+**N2. "The small number … is what your calculator shows" is not quite so.** The running totals come from unrounded figures: Comet 65, step 7, shows 2,416 after ×2.57 where a calculator shows 2,418. Checked fact. Fix: work the running totals from the figures shown. Owner: data builder. **Fixed (re-checked)**: Comet 65, step 7, now shows 2,418 after ×2.57.
 
-**N3. Small links on a phone.** The status links are 17 high, and the eight skill names on The Hallowed Monarch are 19 high, one under another. Craft principle: a thing to tap wants about 24 or more. Fix: more height on links that stand in a list. Owner: site builder. Open.
+**N3. Small links on a phone.** The status links are 17 high, and the eight skill names on The Hallowed Monarch are 19 high, one under another. Craft principle: a thing to tap wants about 24 or more. Fix: more height on links that stand in a list. Owner: site builder. **Fixed (re-checked)**: at 360 wide no link or button on nine pages, or on the served not-found page, is under 24 high.
 
-**N4. A sum with a "Not explained" link is still labelled "Adds up on paper".** Boneshatter carries ×1.02 to ×1.04 on every step, named and never hidden, and "How we work it out" allows it. Taste: I would label a sum we cannot fully explain "Theory" until the link is named. The owner decides. Owner: product lead, writer. Open.
+**N4. A sum with a "Not explained" link is still labelled "Adds up on paper".** Boneshatter carries ×1.02 to ×1.04 on every step, named and never hidden, and "How we work it out" allows it. Taste: I would label a sum we cannot fully explain "Theory" until the link is named. The owner decides. Owner: product lead, writer. **Not fixed**: not changed, held for the owner as a matter of taste.
+
+**N5. New at the re-check: the three Grand Spectrums read the same in every list.** On the home page and in the search list each row is "Grand Spectrum", "Unique item", with nothing to say which is the Ruby, the Emerald or the Sapphire until it is opened. Checked fact: watched at both sizes on `789f722`. Each row does open its own page, which names its base. Fix: show the base beside a name that another name shares ("Grand Spectrum, Ruby"). Owner: site builder. Not fixed (found after the fixes); small enough to list as a known issue.
 
 ### Does it read as hand-made or machine-made?
 
@@ -152,5 +155,6 @@
 - **The four lightly reviewed pages' sentences against their data.** I checked Comet's twelve steps by hand and the other four by sum only.
 - **`screens.md` end to end.** Searched for what I needed; sizes and spacing were not compared with the build.
 - **A real phone, Windows, a screen reader.** The read-out text is in the pages; nobody listened to it.
-- **Build F and anything after it** (20:50:59 UTC onward): the names in the tree's picture that can now be pressed, and whatever else lands before release. The whole pass should be run once more on the build that ships.
-- **The new search results for steps** (build E): seen for one name ("elemental penetration" lists four steps and leads to them). Its edges were not tried.
+- **At the re-check, not run again on the frozen build:** the "Copy this report" button, the whole glossary against the pages by list, and ten of Comet's twelve sentences against their figures. Each last passed on an earlier build.
+- **The new search for steps:** tried with four entries at both sizes. A passive that is named in a step but is not itself a step (Raw Power) is not found, and the page says "No skill or unique item is called “raw power”", which is true.
+- **The changed public text** (the home page's two lines, the item pages' sum words, "How we work it out") was read once and swept for the ban list. It was not compared line by line with `writing.md`.

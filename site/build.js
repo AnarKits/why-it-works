@@ -119,8 +119,8 @@ function build(opts) {
   fs.mkdirSync(path.join(outDir, 'assets', 'fonts'), { recursive: true });
   write(path.join(outDir, '.nojekyll'), '');
 
-  // the shared files: one stylesheet, one script, the fonts and their licences
-  for (const f of ['app.css', 'app.js']) fs.copyFileSync(path.join(staticDir, f), path.join(outDir, 'assets', f));
+  // the shared files: one stylesheet, one script, the tab icon, the fonts and their licences
+  for (const f of ['app.css', 'app.js', 'icon.svg']) fs.copyFileSync(path.join(staticDir, f), path.join(outDir, 'assets', f));
   for (const f of fs.readdirSync(path.join(staticDir, 'fonts'))) fs.copyFileSync(path.join(staticDir, 'fonts', f), path.join(outDir, 'assets', 'fonts', f));
 
   // which files become pages: a kind the site has no template for is left out, and said

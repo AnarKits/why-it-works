@@ -367,6 +367,7 @@ function frame(o) {
 <title>${esc(o.title)}</title>
 <script>document.documentElement.className = 'js' + (window.matchMedia && window.matchMedia('(max-width: 719px)').matches ? ' narrow' : '');</script>
 <link rel="stylesheet" href="${esc(base)}assets/app.css">
+<link rel="icon" type="image/svg+xml" href="${esc(base)}assets/icon.svg">
 <script type="application/json" id="site-words">${JSON.stringify(words).replace(/</g, '\\u003c')}</script>
 ${scripts}
 </head>

@@ -460,3 +460,26 @@ test('a damage figure under 100 is shown to one decimal place, always; from 100 
   assert.ok(text.includes(`<span class="c-fig">${P.dmg(first.dps)}</span>`), 'the row shows it');
   assert.ok(text.includes(`</span>${P.dmg(first.sum.result)}</span>`), 'the sum shows it');
 });
+
+// ---- the two last small things ----
+
+test('every page links the tab icon with a relative link, the file is in the folder, and docs/ holds 25 files', () => {
+  assert.ok(files.includes('assets/icon.svg'), 'docs/assets/icon.svg is there');
+  for (const [file, text] of Object.entries(html)) {
+    const want = file === '404.html' ? /<link rel="icon" type="image\/svg\+xml" href="\/why-it-works\/assets\/icon\.svg">/ : /<link rel="icon" type="image\/svg\+xml" href="assets\/icon\.svg">/;
+    assert.ok(want.test(text), file);
+  }
+  const icon = fs.readFileSync(path.join(OUT, 'assets/icon.svg'), 'utf8');
+  assert.ok(icon.includes('#f1ead9') && icon.includes('#11100e') && !/<text|href|<image|<script/.test(icon), 'our own mark: two colours, no letters, nothing fetched');
+  assert.strictEqual(files.length, 25, files.length + ' files');
+});
+
+test('unique items that share a name show their base after it on the home page; every other row stays as it is', () => {
+  const all = JSON.parse(fs.readFileSync(path.join(DATA, 'names.json'), 'utf8')).names.filter(n => n.kind === 'Unique item');
+  const times = new Map();
+  all.forEach(n => times.set(n.name, (times.get(n.name) || 0) + 1));
+  const shared = all.filter(n => times.get(n.name) > 1);
+  assert.ok(shared.length >= 3, 'the three Grand Spectrums share a name');
+  for (const n of shared) assert.ok(html['index.html'].includes(`<li data-slug="${n.slug}"><a href="name.html#${n.slug}">`) && new RegExp(`name\\.html#${n.slug}">.*?<span>${n.name}<span class="nm-base">, ${n.sub}</span></span>`).test(html['index.html']), n.slug);
+  assert.strictEqual((html['index.html'].match(/class="nm-base"/g) || []).length, shared.length, 'no other row carries a base');
+});
