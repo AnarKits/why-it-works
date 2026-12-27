@@ -25,6 +25,7 @@ How to read the table:
 | *out of date line* | "The game has changed since. These sums are for the older version." Only if the producer approves showing it. Changed from the working label, which promised the sums "are being redone". | Under a status line |
 | How sure are we? | The section that says what every number on the page rests on: the calculator, the character it was worked out for, the boss it was worked out against, the date of the prices. Kept. | Skill page, item page, page menu |
 | Why it works | The site's name. A working name, the owner's. Lower-case "it" and "works". | Top of every page, footer |
+| *tab title* | "[Name]: Why it works" on the page of any name. Home: "Why it works". Other pages: "How we work it out. Why it works", "Page not found. Why it works". The name first, the site's name last. | Browser tab |
 | Find a skill or an item | The name of the search box. Kept. | Home page, top of every page |
 | A skill, or an item you found | The grey text inside the empty search box. Kept. | Search box |
 | Skill, Unique item | The kind shown beside each name the search finds. Only these two. A support gem is not a name of its own in search: it appears on the pages that use it, with its own wording card. Changed 27 December 2026 from "Skill, Support gem, Unique item". | Search results, lists |
@@ -43,13 +44,13 @@ How to read the table:
 | Your level | The level tabs. A character level, one of three on each skill page (41, 52 and 65 on Comet). Line beside it: "The steps stay the same. The numbers follow your level." Kept. With scripts off the three levels follow one another under the headings "Level 65", "Level 52", "Level 41". | Top of a skill page |
 | level | Alone, always the character's level ("level 41", lower case). A gem's level always carries the gem's name: "Comet at level 13". The game's own "Requires Level 54" keeps its capital on the card. | Everywhere |
 | If yours isn't working | The fault-finding section: a symptom in the reader's words, then the fix, then the step that holds it. Kept. | Skill page, first section, page menu |
-| The steps | The ordered list of steps, as named in the page menu and in sentences. Its heading changes with what is ticked: "What to do, in order" (nothing ticked), "What to do next" (some ticked), "You've done every step" (all ticked). Kept. | Skill page |
+| The steps | The ordered list of steps, as named in the page menu and in sentences. Its heading: "What to do, in order". Kept. Retired 27 December 2026, with "I have this": the headings "What to do next" and "You've done every step". | Skill page |
 | step | One change to make, with what it adds, what it costs and its sum. Numbered from 1: "Step 8", "step 8 of 12", "after step 8". Never stage, phase, tier, upgrade or node. | The steps, the tree, sentences |
 | #, step, kind and costs | Column heads of the steps, before the glossary's "adds", "damage" and "Mana lasts". | The steps |
 | All [n] steps | The totals row: "All 11 steps". It counts the steps above it, not the ones under "If you can afford it". | The steps |
 | If you can afford it | Heading of the second group: steps that are left out of the totals because they cost a great deal (a fifth socket, as the prices stand). | The steps |
-| Done. | In a step's row once "I have this" is pressed. | Step row |
-| These numbers are for; These numbers count; Orb prices | Three label rows under the steps. "These numbers are for" takes the data's line ("level 65, a boss with 50% Resistances"). "These numbers count" takes the page's own line of what is in and out. "Orb prices" takes source, date and league. "Orb prices", not "Prices": the site prices orbs and nothing else. | Under the steps |
+| Done. | Retired 27 December 2026, with "I have this". Was: in a step's row once that button was pressed. | Was: step row |
+| These numbers are for; These numbers count; Orb prices | Three label rows under the steps. "These numbers are for" takes the data's line ("level 65, a boss with 50% Resistances"). "These numbers count" takes the page's own line of what is in and out. "Orb prices" takes source, date and league, in this form: "Orb prices: [source]'s figures from [date], for the [league] league." "Orb prices", not "Prices": the site prices orbs and nothing else. | Under the steps |
 | Partner skill | Kind of step: a second skill cast to set the main one up. Mark: diamond, in its damage type's colour. Short line: "Partner skill, from level [n]". Kept. | Step row |
 | Weapon | Kind of step: the weapon the skill needs. Mark: box. Kept. | Step row, gear slots |
 | Support gem | Kind of step: a gem socketed into the skill. Mark: hollow diamond. First use on a page: "You make a support gem from an Uncut Support Gem, and socket it into [skill]." Also the kind line on its wording card. Never a kind in search. Kept. | Step row, sockets list, wording card |
@@ -66,7 +67,7 @@ How to read the table:
 | Spent so far | The running total of costs up to the step shown: "15 passive points, about 2 Exalted". On the phone bar: "spent". Kept. | The reading beside the steps, phone bar |
 | One cast, One attack | How long one cast takes and its Mana: "2.02 seconds, 120 Mana". On the phone bar: "a cast". On an attack page every "cast" is "attack": "One attack", "an attack". The data says which (`use`). Kept. | Page facts, the reading beside the steps, the sum |
 | After step [n] of [m]; Before step 1; nothing; never runs out | The reading's own words. "After step 7 of 12" heads it. "Before step 1" when nothing is done. "nothing" is Spent so far before any cost. "never runs out" is Mana lasts when it does not. | The reading beside the steps |
-| I have this | Button. Marks the step done on this device, so the page shows what to do next. Sends nothing. Pressed again it reads "I don't have this". Kept. | Open step |
+| I have this | Retired 27 December 2026: cut from version one. Was a button that marked the step done on this device, so the page showed what to do next; it sent nothing, and pressed again it read "I don't have this". The words are kept here in case it returns. | Was: open step |
 | I played this | Button. Opens a small panel in the open step, where the reader says they played this step in the game. The panel shows the report, asks one thing with two answers ("It worked", "It didn't work"), and has two buttons. The page sends nothing itself, so it never says a report was sent. Changed 27 December 2026: it no longer "sends us a report". The panel's sentences are in `writing.md`. | Open step |
 | Your report | Heading of that panel, over the one line that says what was played. | I played this |
 | It worked, It didn't work | The two answers. Neither is picked for the reader. | I played this, the report |
@@ -78,9 +79,12 @@ How to read the table:
 | How [number] is made | The line that opens the sum: "How 1,040 is made". For the first step: "How 62 is made, with Comet alone". Kept. | Open step |
 | the sum | The working behind one number, line by line, with the lines this step changed lit. Never calculation, breakdown, formula or math. | Open step, sentences |
 | *figure* | One cell of the sum as drawn across the step: its short name, its figure, and under it the running total so far. The team and the data call it a link; a visitor never reads that word, because to them a link is something you press. In our sentences: "figure", "line". | Team word |
-| this step: was [figure] | On a figure this step changed: "this step: was ×1.00". With it one word, so colour is not alone: "better" or "worse". | The sum |
+| this step: was [figure], now better | On a figure this step changed: "this step: was ×1.00, now better", or "this step: was 1.71, now worse". The word is always there, so colour is not alone, and "now" ties it to the new figure. Changed 27 December 2026 from a bare "better" or "worse", which could be read as the old figure's. | The sum |
+| this step: new | On a figure that was not in the sum before this step. No "better" or "worse". Never "added", which sits too close to the column "adds". | The sum |
 | was [number] before this step | The result's second line: "was 838 before this step". | The sum |
-| *check line* | "Key in one figure at a time. The small number under each is what your calculator shows." | Above the sum |
+| *check line* | Two, one for each layout. Figures in a row, running total under each: "Key in one figure at a time. The small number under each is what your calculator shows." Figures one to a line, running total at the right (phone): "Key in one figure at a time. The small number at the right is what your calculator shows." | Above the sum |
+| times, plus, minus, divided by, equals; running total | Read-out words for the signs in a sum and for the small number with each figure. Never shown. | The sum |
+| This step has no sum. It changes none of the numbers on this page. | Where a step has no sum. A plain line, not a "not worked out yet" panel: nothing is missing. | Open step |
 | [skill] at level [n] hits for | Row 1 of the sum: the skill's own hit, low to high. Short name in the chain: "Hit". | The sum |
 | Increases from your passives | Row 2: every "increased" line added together. "+99%", or "none yet". Short name: "Increases". | The sum |
 | Multipliers | Row 3: every "more" line multiplied together, each one named: "×2.34", with "your staff ×1.44, Concentrated Area ×1.3". Short name the same. | The sum |
@@ -97,7 +101,7 @@ How to read the table:
 | What you end up with | The section that gathers the finished character: sockets, passives, gear. Kept. | Skill page, page menu |
 | In [skill]'s sockets | The list of support gems, each with the step that adds it. Kept. | What you end up with |
 | The passive tree | The tree section and its page-menu name. The list beside it is headed "On your passive tree". In sentences: "the passive tree", then "the tree". Kept. | Skill page |
-| *tree* | Our own drawing of part of the passive tree in dots and lines. Solid path: what you have by the step you are on. Dotted: still to come. Buttons: "Zoom in", "Zoom out", "Whole path", "Step before", "Step after". The starting point is labelled "You start here". Legend: "Solid path: what you have by the step you are on. Dotted: still to come. Filled: this step." Beside it: "On this step" (the passives this step takes) and "[n] points in all". | The passive tree |
+| *tree* | Our own drawing of part of the passive tree in dots and lines. Solid path: what you have by the step you are on. Dotted: still to come. Buttons: "Zoom in", "Zoom out", "Whole path", "Step before", "Step after". The starting point is labelled "You start here". Legend: "Solid path: what you have by the step you are on. Dotted: still to come. Filled: this step." Beside it: "On this step" (the passives this step takes) and "[n] points in all". Read out as: "Our drawing of the part of the passive tree that [Skill]'s steps take." | The passive tree |
 | Passive, Notable passive, Keystone, Jewel socket | The kind line on a tree card. An unnamed one is "a small passive" in our sentences. The start is "Where a Sorceress starts" (the class changes). | Wording card on the tree |
 | passive points | What passives cost. "7 passive points" in a sentence, "7 points" in a step's short line, "pts" only on the phone bar. "Points" never means anything else. | Costs, Spent so far |
 | What you wear | The gear slots. Column heads: "slot", "look for", "adds". Kept. | What you end up with |
@@ -105,7 +109,7 @@ How to read the table:
 | The game's own words | The foot line of the card that shows a skill, item or passive exactly as the game writes it, and the name of that card in our sentences. Kept. | Wording card |
 | *wording card* | The card built like the game's tooltip. Holds only the game's text, never ours. | Team word |
 | Read it in the game's words | The link on a name that opens its wording card. Kept. | Page facts, any name |
-| We don't have this one's wording yet. | On a wording card with no lines. | Wording card |
+| The data we use holds no lines for it. | On a wording card with no lines. Changed 27 December 2026 from "We don't have this one's wording yet.": we cannot tell an item that has no lines from lines we are missing, so no "yet". | Wording card |
 | Open its page | The link from a wording card to that name's own page, where it has one. | Wording card |
 | Close | Button on a wording card that floats over the page. | Wording card |
 | The lines to look for, as the game words them | Foot line of a card that lists what a search asks for, where no single item is meant. Head line: "A [slot] with at least". Kept. | Weapon step |

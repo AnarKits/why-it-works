@@ -100,13 +100,20 @@ Everything else on these pages is a glossary label, the game's wording, or a sen
 | 3.4 | The steps stay the same. The numbers follow your level. | Beside the level tabs | glossary | none |
 | 3.5 | Damage is per second, against a boss. Each number counts the steps above it as done. Mana lasts: how long you can cast without stopping before your own Mana runs out, with no flask. | Under the steps, on a spell page | 240 | none |
 | 3.6 | Damage is per second, against a boss. Each number counts the steps above it as done. Mana lasts: how long you can attack without stopping before your own Mana runs out, with no flask. | The same, on an attack page | 240 | none |
-| 3.7 | Key in one figure at a time. The small number under each is what your calculator shows. | Above a sum | 90 | none |
+| 3.7 | Key in one figure at a time. The small number under each is what your calculator shows. | Above a sum, where its figures stand in a row with the running total under each (the wide layout). Where they stand one to a line, use 3.14. | 90 | none |
 | 3.8 | The hit, times increases, times multipliers, times what the boss lets through. Add the [Type] on top. Then times critical hits, divided by the cast time. The calculator rounds as it goes, so your sum can land a few points off. | Under a sum, spell page. With nothing on top, leave the second sentence out. | 240 | none |
 | 3.9 | The hit, times increases, times multipliers, times what the boss lets through. Add the [Type] on top. Then times critical hits, times chance to hit, divided by the attack time. The calculator rounds as it goes, so your sum can land a few points off. | Under a sum, attack page. Where the sum ends in "Not explained", add 3.10. | 240; with "Lightning" on top it is a few characters over and wraps | none |
 | 3.10 | The last figure is the gap between our lines and Path of Building's own result. | After 3.9, only on a sum that has "Not explained" | 90, assumed | none |
 | 3.11 | Opens the official trade site in a new tab, with the search filled in. | Under the first trade link on a page | glossary | none |
 | 3.12 | Path of Building does not count this line, so there is no number for it. | Beside an item's line where `read` is false | 80, assumed | none |
 | 3.13 | The game has changed since. These sums are for the older version. | Under a status line, only if the producer approves the out-of-date line | 70 | `names.json` `gameVersion` against the page's |
+| 3.14 | Key in one figure at a time. The small number at the right is what your calculator shows. | Above a sum, where its figures stand one to a line with the running total at the right (the phone layout). One line for each layout, so each is exactly true. Answers board row 13. | 90 | none |
+| 3.15 | this step: was [figure], now better | Under a lit figure this step changed for the better: "this step: was ×1.00, now better". Where it changed against you: "this step: was 1.71, now worse". The word "now" ties "better" to the new figure, not the old one. Answers board row 14. | 22 for "this step: was ×1.00", then 10 for the two words | the link's `was` |
+| 3.16 | this step: new | Under a lit figure that was not in the sum before this step, such as damage on top the first time it appears. No "better" or "worse": there is no older figure to hold it against. Replaces the stand-in "this step: added", which sat too close to the column "adds". | 22 | none |
+| 3.17 | This step has no sum. It changes none of the numbers on this page. | In the open step, where a step's `sum` is null. A plain line, not under "Not worked out yet.": nothing is missing. No step has this today. Replaces the stand-in "The sum behind this step." | 80, assumed | none |
+| 3.18 | The data we use holds no lines for it. | On a wording card whose list of lines is empty. Replaces the stand-in "We do not hold the game's wording for this one." and the glossary's earlier line. It does not say "yet": we cannot tell an item with no lines from lines we are missing. | 40 | none |
+| 3.19 | Orb prices: [source]'s figures from [date], for the [league] league. | Under the steps, after "These numbers count". Today: "Orb prices: poe.ninja's figures from 27 December 2026, for the Conquerors of Wraeclast league." As a label and value row, the label is "Orb prices" and the value starts at "[source]'s". | 100, assumed; 94 today | `prices.source`, `prices.date`, `prices.league` |
+| 3.20 | [Name]: Why it works | The browser tab's title on a worked page, and on the page of a name not worked out once it shows a name: "Comet: Why it works". The name comes first because a tab is cut short from the right. Home: "Why it works". The other pages take a full stop, since a colon after them would read as a claim: "How we work it out. Why it works", "Page not found. Why it works", and before a name is known "Not worked out yet. Why it works". Replaces the stand-in "[Name]. Why it works". | none given; 40 with the longest name today | none |
 
 ## 4. How we work it out
 
@@ -302,6 +309,11 @@ Words a screen reader says and a sighted reader does not see. Assumed limits thr
 | 8.2 | opens in a new tab | Added to every link that leaves the site |
 | 8.3 | Skill gem; Support gem; Passive; Item | The four marks, where a mark stands without its word |
 | 8.4 | Changed by this step | A lit figure in a sum, before "this step: was [figure]" |
+| 8.5 | times; plus; minus; divided by; equals | Read out in place of the signs ×, +, −, ÷ and = in a sum. The signs themselves are hidden from the read-out. |
+| 8.6 | running total | Read out before the small number that goes with each figure of a sum |
+| 8.7 | Our drawing of the part of the passive tree that [Skill]'s steps take. | The name read out for the tree's picture. The builder's stand-in, kept as it is. |
+
+Rows 3.14 to 3.20 and 8.5 to 8.7 were added on 27 December 2026 for the labels the site builder had to invent (`site/templates/words.js`, STAND_IN). Older numbers are unchanged.
 
 ## 9. Not written here, and why
 

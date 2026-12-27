@@ -4,7 +4,9 @@ A free, public website for Path of Exile 2, in the making.
 
 You start from one thing you like, a skill gem or a unique item you just found. The site works a build up from there: what to do next, in order, what each step adds, what it costs, and the sum behind every number, so you can check it yourself.
 
-**Where it stands (27 December 2026):** concept. Nothing is built yet. There is a clickable drawing in [`concept/drawing/index.html`](concept/drawing/index.html); download it and open it in a browser. Its numbers are sums, not tests: nobody has played them.
+**Where it stands (27 December 2026):** a first version is built and not yet released. Five skills (Comet, Lightning Arrow, Ice Strike, Lightning Spear, Boneshatter) and two unique items (Doedre's Tenure, The Hallowed Monarch) are worked out; the other 789 names are searchable and show the game's own wording. The numbers are sums run in Path of Building for game version 1.0.1. Nobody has played them in the game yet, and the public website is not switched on.
+
+To look at it: download this repository and open [`docs/index.html`](docs/index.html) in a browser. [`release-guide.md`](release-guide.md) has the steps.
 
 ## How sure we are
 
@@ -16,13 +18,22 @@ Every claim carries one of three labels:
 
 ## What is in this folder
 
-- [`concept.md`](concept.md): the one-page brief.
+- [`docs/`](docs/): the website as it will be served. Made by `node site/build.js`; do not edit it by hand.
+- [`site/`](site/): the page maker, its templates, styles, script and tests (`node --test site/test/`).
+- [`data/`](data/): the page data the site is made from, one file a page, with every sum.
+- [`content/`](content/): the sentences and step lists a page is written from.
+- [`tools/`](tools/): how the numbers are made from Path of Building ([`tools/README.md`](tools/README.md)).
+- [`concept.md`](concept.md), [`build-plan.md`](build-plan.md), [`screens.md`](screens.md), [`feel-guide.md`](feel-guide.md), [`glossary.md`](glossary.md), [`writing.md`](writing.md), [`research.md`](research.md): the brief, the plan, the screens, the voice, the names, the fixed text and the checked facts.
 - [`status.md`](status.md): where the project stands, what is open, and every decision so far.
-- [`concept/`](concept/): the drawing, the sums behind it, our own list of game pieces, and earlier research.
+- [`release-guide.md`](release-guide.md): what was built, what is unfinished, and how to switch the website on.
+- [`concept/`](concept/): the first drawing, the sums behind it and earlier research.
+
+The team that makes this uses AI, directed by the project's owner. Code, text and marks were made that way; the numbers are Path of Building's.
 
 ## Credits and sources
 
 - Sums are made with [Path of Building for Path of Exile 2](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2) (MIT licence), and the list of game pieces comes from its open data.
+- Fonts: IBM Plex Sans, Alegreya and Alegreya SC, each under the SIL Open Font License; their licence files sit beside them in `docs/assets/fonts/`.
 - Orb prices come from poe.ninja's economy lists, read hourly by one job on GitHub and never from a visitor's device.
 - Game text and names belong to Grinding Gear Games, and none of its art or logos is used. This product isn't affiliated with or endorsed by Grinding Gear Games in any way.
 - Links to the official trade site are built on the page and only ever pressed by a person.
