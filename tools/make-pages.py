@@ -18,6 +18,7 @@ WORKED_ON = '2026-12-27'
 GEAR_MOD_NOTE = 'stand-in gear'
 
 PRICES = J('data', 'prices.json')
+MONSTER = J('data', 'monster.json')
 ORB = {'lesser': "Lesser Jeweller's Orb", 'greater': "Greater Jeweller's Orb", 'perfect': "Perfect Jeweller's Orb"}
 SOCKET = {'lesser': 'third', 'greater': 'fourth', 'perfect': 'fifth'}
 
@@ -266,34 +267,30 @@ def make_sum(r, prev, skill, weapon_word, use, step_names):
 
 
 def auto_passive(name, sm, prev, use):
-    """What a passive step changed, read straight off the two sums. Used when no sentence was written by hand."""
-    x = card(name)
-    said = '; '.join(x['lines']) if x else ''
+    """What a passive step changed, read straight off the two sums. Used when no sentence was written by hand.
+    "increased" lines add together and "more" lines multiply: the words are kept apart here as the glossary keeps them."""
     unit = 'cast' if use == 'cast' else 'attack'
     now = {l['key']: l for l in sm['links']}
     was = {l['key']: l for l in prev['links']}
-    bits, catch = [], None
+    out, catch = [], None
     d = round((now['inc']['value'] - was['inc']['value']) * 100)
     if d > 0:
         first = abs(was['inc']['value'] - 1) < 0.005
-        bits.append(f"{d}% more in your increases" + (', your first, so they count in full' if first else ''))
+        out.append(f"With the small passives on the way, this adds {d}% to your increases." + (' They are your first, so they count in full.' if first else ''))
     mt, pt = sm['types'][0], prev['types'][0]
     dp = round((mt['resist'].get('pen') or 0) - (pt['resist'].get('pen') or 0))
     if dp > 0:
         tot, er = round(mt['resist']['pen']), round(mt['resist']['enemy'])
-        bits.append(f"{dp} more penetration, {tot} in all against the {er}% the boss resists" + (', so its Resistance stops counting and the rest is spare' if tot > er else ''))
-    if 'hitChance' in now and 'hitChance' in was and now['hitChance']['value'] > was['hitChance']['value'] + 0.004:
-        bits.append(f"{round(now['hitChance']['value'] * 100)} in 100 {unit}s land, up from {round(was['hitChance']['value'] * 100)}")
-    if now['time']['value'] < was['time']['value'] - 0.0005:
-        bits.append(f"one {unit} takes {now['time']['shown']} seconds, down from {was['time']['shown']}")
-    if now['time']['value'] > was['time']['value'] + 0.0005:
+        out.append(f"It adds {dp} penetration, {tot} in all against the {er}% the boss resists." + (' That is more than the boss has, so its Resistance stops counting.' if tot > er else ''))
+    if 'hitChance' in now and 'hitChance' in was and now['hitChance']['shown'] != was['hitChance']['shown']:
+        out.append(f"{round(now['hitChance']['value'] * 100)} in 100 {unit}s land, up from {round(was['hitChance']['value'] * 100)}.")
+    if now['time']['value'] < was['time']['value'] - 0.0005 and now['time']['shown'] != was['time']['shown']:
+        out.append(f"One {unit} takes {now['time']['shown']} seconds, down from {was['time']['shown']}.")
+    if now['time']['value'] > was['time']['value'] + 0.0005 and now['time']['shown'] != was['time']['shown']:
         catch = f"One {unit} takes {now['time']['shown']} seconds, up from {was['time']['shown']}."
     if now['crit']['shown'] != was['crit']['shown']:
-        bits.append(f"critical hits now count for ×{now['crit']['shown']}")
-    why = ''
-    if bits:
-        why = 'Counting the small passives on the way: ' + '; '.join(bits) + '.'
-    return why, catch
+        out.append(f"Critical hits now count for ×{now['crit']['shown']}.")
+    return ' '.join(out), catch
 
 
 def fill(text, ctx):
@@ -520,7 +517,8 @@ def make_skill(c):
         gear_trade = {g['slot']: {'label': f"Search {g['linkWord']} on the trade site", 'query': life_query(g['life'], lv)} for g in c.get('gear', []) if g.get('life')}
         by_level[str(lv)] = {'gemLevel': rows[0].get('gemLevel'), 'gemLevelEnd': rows[-1].get('gemLevel'), 'weapon': weapon, 'rows': out_rows,
                              'alive': alive(L, rows[-1], c['class']), 'gearTrade': gear_trade,
-                             'facts': [[f[0], fill(f[1], {**ctx, 'i': len(rows) - 1})] for f in c.get('facts', [])],
+                             'facts': [[f[0], fill(f[1], {**ctx, 'i': len(rows) - 1})] for f in c.get('facts', [])]
+                             + [['For scale', f"a plain level {lv} monster has {n(MONSTER['life'][str(lv)])} Life in Path of Building’s table, before anything is added for its kind. We have no figure for a boss’s Life"]],
                              'fixes': [{'symptom': f['symptom'], 'fix': fill(f['fix'], ctx), 'step': f.get('step')} for f in c.get('fixes', [])],
                              'sure': [fill(p, ctx) for p in c.get('sure', [])],
                              'mana': round(rows[-1]['pool']), 'life': round(rows[-1]['life']),
@@ -636,7 +634,7 @@ def make_item(c):
     return {'slug': c['slug'], 'kind': 'item', 'name': c['name'], 'base': x.get('base'), 'slot': x.get('slot'),
             'req': f"Requires Level {x['level']}" if x.get('level') else None,
             'mark': {'shape': 'item'}, 'lead': c['lead'],
-            'status': {'label': c.get('status', 'theory'), 'workedOn': WORKED_ON, 'gameVersion': GAME, 'review': c.get('review', 'light'), 'note': c.get('statusNote'), 'except': []},
+            'status': {'label': c.get('status', 'theory'), 'workedOn': WORKED_ON, 'gameVersion': GAME, 'review': c.get('review'), 'note': c.get('statusNote'), 'except': []},
             'facts': [[f[0], fill_item(f[1], main_job)] for f in c.get('facts', [])],
             'card': c['name'], 'lines': c.get('lines', []), 'verdict': verdict,
             'paras': c.get('paras', []), 'sums': sums,

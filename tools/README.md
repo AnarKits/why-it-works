@@ -5,9 +5,10 @@ Everything in `data/` is made by these scripts. Nothing in `data/` is typed by h
 | Script | What it does |
 | --- | --- |
 | `sums/road.lua` | Walks one skill's steps in order at one level inside Path of Building and writes how each number is made. |
-| `sums/rank.lua` | Ranks what helps a skill most (supports, then passives for each point, then unique items). A person reads the ranking and writes the steps into `sums/jobs/<slug>.json`. |
+| `sums/rank.lua` | Ranks what helps a skill most (supports, then passives for each point, then unique items). We read the ranking and write the steps into `sums/jobs/<slug>.json`. |
 | `sums/weapon.lua` | Makes the stand-in weapon for a level: the newest plain base, each wanted line one tier below the best that can roll at that level, at that tier's lowest roll. |
 | `sums/tree.lua` | Writes the whole passive tree once (`data/tree.json`). |
+| `sums/monster.py` | Copies a monster's base Life and damage at each level out of Path of Building's data (`data/monster.json`): the yardstick line on a skill page. |
 | `sums/run.sh` | Runs every job at every level and writes `data/sums/<slug>.json`. |
 | `make-pages.py` | Joins the sums, the hand-written words in `content/` and the game's own wording into `data/pages/<slug>.json`, `data/names.json` and `data/names-words.json`. |
 
@@ -22,7 +23,7 @@ and is not kept in this repository. `WIW_WORK` names the folder that holds it:
 <work folder>/rocks/lib/lua/5.1/lua-utf8.so   the one Lua library Path of Building needs
 ```
 
-`setup-work.sh` builds that folder. Then:
+`setup-work.sh` builds that folder (run into an empty folder on 27 December 2026: it reproduced Comet's twelve figures at level 65). Then:
 
 ```
 WIW_WORK=<work folder> tools/sums/run.sh        # every job, every level: about a minute a skill

@@ -1,0 +1,269 @@
+# Writing
+
+Owner: writer. Started in Full build, 27 December 2026. Read `feel-guide.md` for the voice and `glossary.md` for the fixed names. This file holds the site's own fixed text: everything a visitor reads that is not a label in the glossary, not the game's wording, and not a sentence in `content/` or written by `tools/make-pages.py`.
+
+How to read it:
+
+- Sections run in the order a newcomer meets them. There is no store page: the home page's first lines do that job.
+- **Text** is final and ready to paste, unless the row says `PLACEHOLDER` or `GAP`. Search for those two words to find what is not settled.
+- Square brackets are slots the site fills from the data: `[n]`, `[Name]`, `[date]`. No count, date, version or price is typed.
+- **Limit** counts characters with spaces, from `screens.md` section 6. "assumed" means no file gave one and the line was kept short on my own judgement. A slot is counted at the longest value it holds today.
+- **Number from** says where each number comes from.
+- Apostrophes are typed straight here, as in the glossary. On the page print the curly one (’), as the page data does. The report's own text (section 5) stays straight, so that it survives an address and a paste.
+- Game terms keep the game's capitals: Resistances, Life, Mana, Accuracy, Critical hits is ours and lower case after its first letter.
+
+## 1. Home page
+
+| # | Text | Where | Limit | Number from |
+| --- | --- | --- | --- | --- |
+| 1.1 | Build not working? Look up the skill you use, or an item you found. You get what to do next, in order, with the sum behind every number. | Under the top bar, the page's only opening text | 140 | none |
+| 1.2 | Find a skill or an item | The search box's label (read out, not shown) | glossary | none |
+| 1.3 | A skill, or an item you found | Grey text in the empty box. An empty box shows nothing else: no list, no line. | glossary | none |
+| 1.4 | No skill or unique item is called "[typed]". Search by the name the game gives it, such as Comet. | Nothing found, here and under the box on other pages. Then "Clear". | 110, with up to 20 typed characters; longer wraps | none |
+| 1.5 | [n] names match. | Above the lists while searching. One: "1 name matches." Then "Clear". | 40 | counted from the names list |
+| 1.6 | Worked out | Heading over the worked pages, with their count at its right | glossary | `names.json`, names with `worked` |
+| 1.7 | These have steps, sums and a status. | One line under 1.6 | 60, assumed | none |
+| 1.8 | Not worked out yet | Beside the heads "All skills" and "All unique items", each with its count | glossary | `names.json` |
+| 1.9 | Most names are not worked out yet: [n] of [total]. Each still opens to the game's own words for it. | One line between the worked-out list and "All skills" | 110, assumed | `names.json`: names without `worked`, and all names |
+| 1.10 | Pick a name from the lists below. | In place of the search box when scripts are off, on this page | 40, assumed | none |
+
+Notes: 1.1 keeps the owner-accepted opening question from the feel guide and adds the item, since two of the seven pages are items. 1.9 is the line the brief asked for; it promises only what `name.html` does.
+
+## 2. A name that is not worked out
+
+In the order the page shows them (`screens.md` 4.4).
+
+| # | Text | Where | Limit | Number from |
+| --- | --- | --- | --- | --- |
+| 2.1 | [Name] is not worked out yet. So far we have worked out [n] skills and [n] unique items. | The state panel, above the wording card | 110; the longest name today, 26 characters, gives 108 | `names.json`. Figures, not words: "5 skills and 2 unique items". One: "1 skill", "1 unique item". |
+| 2.2 | No steps, no sums and no status for it yet. | The panel's second line: what is missing | 60, assumed | none |
+| 2.3 | What we do have is how the game words it. | Under the panel, straight above the wording card. Left out when the name has no card. | 60, assumed | none |
+| 2.4 | The game's own words | The card's foot line | glossary | none |
+| 2.5 | We have not checked these lines against a build, and nothing here says whether [Name] is worth using. | Under the wording card | 120, assumed | none |
+| 2.6 | Worked out | Heading over the list of worked pages | glossary | `names.json` |
+| 2.7 | These have steps, sums and a status. | Under 2.6, as 1.7 | 60, assumed | none |
+| 2.8 | See what people are playing on poe.ninja | The one link out | glossary | none |
+| 2.9 | There is no page at this address. | In the panel's place when the address names nothing | 40 | none |
+| 2.10 | With scripts off, this page can't show a name. Every name is on the home page. | Scripts off | 80 | none |
+
+## 3. A skill page and an item page: the fixed lines
+
+Everything else on these pages is a glossary label, the game's wording, or a sentence from the page data.
+
+| # | Text | Where | Limit | Number from |
+| --- | --- | --- | --- | --- |
+| 3.1 | [Label]. Worked out on [date] for game version [version]. | The status line | 80 | `status.workedOn`, `status.gameVersion` |
+| 3.2 | [Label]. Step [n] is [Label]. Worked out on [date] for game version [version]. | The status line when `status.except` holds a step. Two or more: "Steps [n] and [n] are [Label]." | 80; with the exception it runs to about 95 and wraps | `status.except` |
+| 3.3 | Lightly reviewed: the steps come from a ranking and were read through once. | The line shown on a lightly reviewed page, straight after the status line. It is the data's `status.note`, unchanged. "Lightly reviewed" links to 4.7. | 80 | none |
+| 3.4 | The steps stay the same. The numbers follow your level. | Beside the level tabs | glossary | none |
+| 3.5 | Damage is per second, against a boss. Each number counts the steps above it as done. Mana lasts: how long you can cast without stopping before your own Mana runs out, with no flask. | Under the steps, on a spell page | 240 | none |
+| 3.6 | Damage is per second, against a boss. Each number counts the steps above it as done. Mana lasts: how long you can attack without stopping before your own Mana runs out, with no flask. | The same, on an attack page | 240 | none |
+| 3.7 | Key in one figure at a time. The small number under each is what your calculator shows. | Above a sum | 90 | none |
+| 3.8 | The hit, times increases, times multipliers, times what the boss lets through. Add the [Type] on top. Then times critical hits, divided by the cast time. The calculator rounds as it goes, so your sum can land a few points off. | Under a sum, spell page. With nothing on top, leave the second sentence out. | 240 | none |
+| 3.9 | The hit, times increases, times multipliers, times what the boss lets through. Add the [Type] on top. Then times critical hits, times chance to hit, divided by the attack time. The calculator rounds as it goes, so your sum can land a few points off. | Under a sum, attack page. Where the sum ends in "Not explained", add 3.10. | 240; with "Lightning" on top it is a few characters over and wraps | none |
+| 3.10 | The last figure is the gap between our lines and Path of Building's own result. | After 3.9, only on a sum that has "Not explained" | 90, assumed | none |
+| 3.11 | Opens the official trade site in a new tab, with the search filled in. | Under the first trade link on a page | glossary | none |
+| 3.12 | Path of Building does not count this line, so there is no number for it. | Beside an item's line where `read` is false | 80, assumed | none |
+| 3.13 | The game has changed since. These sums are for the older version. | Under a status line, only if the producer approves the out-of-date line | 70 | `names.json` `gameVersion` against the page's |
+
+## 4. How we work it out
+
+One page. Three part headings are the designer's (`screens.md` 4.5); two more are added here because the brief asks for their content (see hand-back). A first sentence in bold is set in weight 600.
+
+### 4.1 Title and opening
+
+| # | Text | Limit |
+| --- | --- | --- |
+| 4.1 | How we work it out | glossary |
+| 4.2 | Every number on this site is a sum you can redo. This page says where the sums come from, what they assume and what they leave out. | 140, assumed |
+
+### 4.2 How sure we are
+
+The address every status label links to. Each meaning is at most 120 characters.
+
+| # | Label | Meaning |
+| --- | --- | --- |
+| 4.3 | Theory | It follows from the game's own wording. There is no sum behind it yet, or the calculator cannot count it. |
+| 4.4 | Adds up on paper | The sum is on the page and lands within 1 in 100 of Path of Building's own figure. Nobody has played it yet. |
+| 4.5 | Seen working in game | A player did this in the game and told us, and a person read the report. |
+
+Then, as plain paragraphs:
+
+| # | Text | Number from |
+| --- | --- | --- |
+| 4.6 | **What moves a label.** Theory becomes Adds up on paper when the calculator can count the step and our sum of it lands within 1 in 100 of the calculator's own figure. Adds up on paper becomes Seen working in game only through play: someone does the step in the game and tells us with "I played this". No sum can earn it. A page carries the label of its sums. A step that is less sure is named beside it: "Adds up on paper. Step 1 is Theory." | "1 in 100": `tools/README.md`, What is assumed |
+| 4.7 | **Lightly reviewed.** One page was gone over step by step. On a page marked "Lightly reviewed" the calculator ranked what helps the skill most, we picked the steps from its ranking and read them through once. Its sums pass the same check as any other page's. What is less sure is the choice of steps and their order: treat it as a first answer. | none |
+| 4.8 | **Every label has a date.** A number is worked out for one game version on one day, and the page says which. When the game changes, the sums have to be done again. | none |
+
+### 4.3 Where the numbers come from
+
+Five parts.
+
+| # | Text | Number from |
+| --- | --- | --- |
+| 4.9 | **The names and the game's words come from Path of Building's open data.** Path of Building is the free calculator these sums are done with. Its data is open under the MIT licence. Every skill you can pick as a gem and every unique item in it can be searched here: [n] names. Each one's wording is shown as the game writes it, never reworded. We used Path of Building as it stood on [date]. | `names.json` (count of names); `pob.date` |
+| 4.10 | **The calculator ranks, then we write the steps.** For each skill, Path of Building ranks what helps it most: support gems first, then passives for each point they cost, then unique items. We read that ranking and write the steps from it, in the order to take them. | none |
+| 4.11 | **Every number is shown as its sum.** Path of Building works the number out. We rebuild it from its parts: the hit, your increases, your multipliers, what the boss lets through, any other damage on top, critical hits, your chance to hit, and how long one cast or attack takes. A sum goes on a page only if those parts land within 1 in 100 of the calculator's own figure. Where something is left over, it is shown as a line of its own, "Not explained", and never hidden. | "1 in 100": `tools/README.md` |
+| 4.12 | **Orb prices are poe.ninja's figures, with their date.** One job on GitHub reads poe.ninja's economy lists hourly and publishes a price file. Our pages take orb prices from that file when they are made: today's are from [date], for the [league] league. Your device never asks poe.ninja for anything. A price is always "about", because it moves. We price orbs only. What an item costs changes by the day, so the trade search shows it and we do not. | `prices.date`, `prices.league` |
+| 4.13 | **Trade links are followed only when you press them.** A trade link opens the official trade site in a new tab, with the search filled in. This site never visits the trade site itself. Nothing leaves a page until you press a link that leaves it. | none |
+
+### 4.4 What every sum rests on
+
+Label and value rows.
+
+| # | Label | Value | Number from |
+| --- | --- | --- | --- |
+| 4.14 | The boss | Path of Building's stand-in boss, at your character's level, with 50% Fire, Cold and Lightning Resistance. It is not a boss we measured in the game. | `tools/README.md`, What is assumed |
+| 4.15 | Your level | One of three levels on each skill page. The skill gem's level follows it. | `levels` |
+| 4.16 | Your weapon | A stand-in you could find at that level, not a perfect one: the newest plain base, with each line we ask for one tier below the highest that level can roll, at that tier's lowest roll. It is the least the page's trade search asks for. | none |
+| 4.17 | The rest of your gear | A stand-in: a flat amount of Life and Mana and some Mana Regeneration, and nothing else. | none |
+| 4.18 | Resistances | None from gear. So the Resistances worked out for you are the campaign's penalty with nothing to answer it. | none |
+| 4.19 | Accuracy | None from gear. On an attack page, fewer attacks land in the sums than will for you once your gear has some. | none |
+| 4.20 | Critical hits, chance to hit, cast and attack time | Path of Building's own figures. | none |
+| 4.21 | Rounding | The calculator rounds as it goes, so your own sum can land a few points off. | none |
+
+### 4.5 What the numbers leave out
+
+Added heading. Plain paragraphs.
+
+| # | Text |
+| --- | --- |
+| 4.22 | **Most of staying alive.** Each skill page gives two targets, one for Resistances and one for Life, each with its sum. Armour, Evasion and Energy Shield are not worked out yet. |
+| 4.23 | **Whatever a page says it leaves out.** Under its steps each page says what its numbers count. Damage is for one enemy, a boss, with the skill used over and over. A second effect that only happens some of the time is named there and not counted. |
+| 4.24 | **Lines the calculator cannot count.** Where Path of Building does not count a line, we say so beside it and give no number for it. |
+| 4.25 | **The price of items.** Orbs are priced. Weapons, gear and unique items are not: the trade search shows what they cost today. |
+| 4.26 | **Play.** A sum is not a test. Until a step is labelled Seen working in game, nobody has told us it holds up in a fight. |
+
+### 4.6 Tell us whether a step worked
+
+Added heading.
+
+| # | Text |
+| --- | --- |
+| 4.27 | Open a step on a skill page and press "I played this". Say whether it worked, then send the report on GitHub, which needs a free account, or copy it. A person reads each report before a label changes. |
+
+### 4.7 Free, open, and not the game's makers
+
+Sits last, above the page foot.
+
+| # | Text | Number from |
+| --- | --- | --- |
+| 4.28 | Why it works is free. There is no sign-in and nothing to pay for. Our own files are open under the MIT licence, for anyone to reuse. | none |
+| 4.29 | Our files, free to reuse, on GitHub | none |
+| 4.30 | Why it works is not made by or connected with Grinding Gear Games. Path of Exile 2 is their game, and its names and wording are theirs. We use none of its art. | none |
+| 4.31 | See what people are playing on poe.ninja | none |
+
+`GAP 4-A`: there is no way to reach us other than GitHub. No file names a mailbox, so this page gives no address.
+
+`GAP 4-B`: `research.md` (Unknown 6) says nobody has read Grinding Gear Games' rules for fan sites, or whether they ask for a set "not affiliated" wording. 4.30 and the page foot use our own wording until someone has.
+
+## 5. "I played this"
+
+On each step of a skill page (`screens.md` 2.14). In the order shown.
+
+| # | Text | Where | Limit | Number from |
+| --- | --- | --- | --- | --- |
+| 5.1 | I played this | The button that opens the panel | glossary | none |
+| 5.2 | Your report | The panel's heading | 14 | none |
+| 5.3 | [Skill], step [n], [step name], at level [level], game version [version]. | The report, in one line | 80; the longest today is 97 (Boneshatter, step 1) and wraps | the page, the open step, the chosen level tab, `status.gameVersion` |
+| 5.4 | Wrong level? Change the level tab at the top of the page. | Under 5.3, small | 60, assumed | none |
+| 5.5 | How it went in the game | The name of the pair of answers (the legend of the two radio buttons) | 30, assumed | none |
+| 5.6 | It worked | First answer. Neither is chosen for the reader. | glossary | none |
+| 5.7 | It didn't work | Second answer | glossary | none |
+| 5.8 | Report on GitHub (free account) | First button | glossary | none |
+| 5.9 | Opened | Under 5.8 once pressed | glossary | none |
+| 5.10 | Copy this report | Second button | glossary | none |
+| 5.11 | Copied | Under 5.10 once pressed | glossary | none |
+| 5.12 | A person reads each report before a label changes. Nothing is sent from this page. | Under the buttons | 100 | none |
+| 5.13 | GitHub needs a free account. Your report is public there, under your account's name. | Under 5.12 | 100, assumed: a second line the sketch does not have | none |
+| 5.14 | No account? Copy the report and post it where you like. Only GitHub is sure to reach us. | Under 5.13 | 100, assumed: a third line | none |
+| 5.15 | Your browser would not copy it. Select the text below and copy it yourself. | Over the box shown when the clipboard is refused | 80, assumed | none |
+
+Why 5.13 is there: `research.md`, Rules, says reports on GitHub are public and show the reporter's name, and asks that the page say so beside the button.
+
+`GAP 5-A`: 5.14 cannot name a place to post a copied report, because no file names one where we look. If one is chosen, the line becomes "No account? Copy the report and post it [there]."
+
+### 5.1 The report itself
+
+The same text goes into the GitHub form and onto the clipboard. Plain characters only. Well under the 2,000 characters `research.md` allows for the whole address.
+
+Title of the issue:
+
+```
+[Skill], step [n], [step name]: [It worked | It didn't work | not said]
+```
+
+Text:
+
+```
+Why it works: I played this
+Played: [Skill]
+Step: [n], [step name]
+Level: [level]
+Game version: [version]
+Result: [It worked | It didn't work]
+Page: [the page's address, with the level and the step]
+Note:
+```
+
+- With neither answer picked, "Result:" is left empty and the title ends "not said". GitHub's form then asks.
+- "Note:" is left empty for the reader. Nothing is added about the reader or their device.
+- "Page:" is the address in the browser, so a copied report still says where it came from once the site has a public address. Opened from a folder, leave the line out.
+
+### 5.2 GitHub's form (`.github/ISSUE_TEMPLATE/played.yml`)
+
+The words a reader sees on GitHub.
+
+| # | Text | Where |
+| --- | --- | --- |
+| 5.16 | I played this | The form's name |
+| 5.17 | Tell us whether a step worked when you played it. | The form's description |
+| 5.18 | What you played | Field. Help: "The skill, as its page names it." |
+| 5.19 | Step | Field. Help: "The step's number and name." |
+| 5.20 | Level | Field. Help: "Your character's level when you played it." |
+| 5.21 | Game version | Field |
+| 5.22 | How it went in the game | Choice, required: "It worked", "It didn't work" |
+| 5.23 | Note | Field, not required. Help: "Anything that would help: your weapon, what you fought, what happened." |
+| 5.24 | A person reads each report before a label changes. This report is public. | A line at the foot of the form |
+
+### 5.3 Scripts off
+
+One plain link, 5.8, to the form with nothing filled in.
+
+## 6. Page not found
+
+| # | Text | Where | Limit |
+| --- | --- | --- | --- |
+| 6.1 | There is no page at this address. | The one line | 40 |
+| 6.2 | Search for a skill or an item above, or pick one below. | Under 6.1 | 60, assumed |
+| 6.3 | Worked out | Heading of the list | glossary |
+| 6.4 | All skills; All unique items | The two links to the home page's lists | glossary |
+
+## 7. Page foot
+
+On every page, in this order (`screens.md` 2.20).
+
+| # | Text | Limit |
+| --- | --- | --- |
+| 7.1 | Why it works is not made by or connected with Grinding Gear Games. Path of Exile 2 is their game. | glossary |
+| 7.2 | The sums are done with Path of Building. Its data is used under the MIT licence. | glossary |
+| 7.3 | How we work it out | glossary |
+| 7.4 | Our files, free to reuse, on GitHub | 40 |
+
+## 8. Read-out names
+
+Words a screen reader says and a sighted reader does not see. Assumed limits throughout.
+
+| # | Text | Where |
+| --- | --- | --- |
+| 8.1 | Clear the search | The "Clear" button |
+| 8.2 | opens in a new tab | Added to every link that leaves the site |
+| 8.3 | Skill gem; Support gem; Passive; Item | The four marks, where a mark stands without its word |
+| 8.4 | Changed by this step | A lit figure in a sum, before "this step: was [figure]" |
+
+## 9. Not written here, and why
+
+- A store page: there is no store. The README and line 1.1 do that job.
+- Patch notes: nothing is released yet.
+- Sentences on worked pages: `content/*.json` and `tools/make-pages.py`.
+- "After a report" lines from the feel guide's samples ("Your report is sent. Thank you."): retired by the plan review. The page cannot know.

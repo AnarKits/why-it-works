@@ -73,7 +73,7 @@ Top level:
 | --- | --- |
 | `slug, kind: "skill", name, class, lead, use` | `use` is `"cast"` or `"attack"`: use it for "one cast" / "one attack" |
 | `mark` | `{shape: "gem", type}` |
-| `status` | `{label: "theory" \| "paper" \| "seen", workedOn, gameVersion, review: "full" \| "light", note}`. The page's label is its weakest step's. `review: "light"` must be said on the page (`note` has the sentence). |
+| `status` | `{label: "theory" \| "paper" \| "seen", workedOn, gameVersion, review: "full" \| "light", note}`. The page's label is the label of its sums. A weaker step is listed in `except`. `review: "light"` must be said on the page (`note` has the sentence). |
 | `levels` | `[41, 52, 65]`; the first tab shown is the highest |
 | `steps[]` | `{n, id, kind: "partner" \| "item" \| "support" \| "passive", name, card, type, status, optional, treeStep}`. `id` is the anchor (`#step-<n>` is fine too). `optional` steps are drawn apart, after the others. `treeStep` indexes `tree.steps`. |
 | `sockets[]` | "What you end up with": `{skill, type, supports: [{name, note}], note}` |

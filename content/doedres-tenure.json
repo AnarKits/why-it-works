@@ -3,7 +3,6 @@
  "kind": "item",
  "name": "Doedre's Tenure",
  "status": "paper",
- "review": "light",
  "statusNote": "Worked out for one skill, Comet. Other spells are not worked out yet.",
  "lead": "Gloves that add a great deal of Spell Damage and make every cast a little longer.",
  "facts": [
@@ -40,7 +39,7 @@
   },
   {
    "text": "100% increased Spell Damage",
-   "means": "The reason to wear it. It adds 100% to a spell’s Increases: close to double on a character with few of them, less on one with many.",
+   "means": "The reason to wear it. It adds 100% to a spell’s increases: close to double on a character with few of them, less on one with many.",
    "read": true
   },
   {
@@ -50,7 +49,7 @@
   },
   {
    "text": "Spells have +0.1 seconds to Total Cast Time",
-   "means": "The catch. Every spell takes a tenth of a second longer. A slow spell hardly notices; a fast one loses a lot.",
+   "means": "The catch. Every spell takes a tenth of a second longer. A slow spell hardly notices. A fast one loses a lot.",
    "read": true
   }
  ],
@@ -69,7 +68,7 @@
    "name": "Comet",
    "slug": "comet",
    "job": "doedres-tenure",
-   "text": "After Comet’s eleven steps the gloves lift it from {before} to {after} a second. One cast goes from {time.before} to {time.after} seconds, which costs little next to what the Spell Damage adds."
+   "text": "After Comet’s eleven steps the gloves lift its damage from {before} to {after} a second. One cast goes from {time.before} to {time.after} seconds, which costs little next to what the Spell Damage adds."
   }
  ],
  "waste": [
@@ -81,11 +80,11 @@
   },
   {
    "name": "Spells you cast very fast",
-   "text": "The tenth of a second is added on top of the finished cast time, so Cast Speed can’t shrink it. The gloves stop paying once one cast takes less, in seconds, than a tenth of your Increases figure. Comet’s Increases are ×{inc.before} and its cast takes {time.before} seconds, so it is far on the safe side."
+   "text": "The tenth of a second is added on top of the finished cast time, so Cast Speed can’t shrink it. The gloves stop paying once one cast takes fewer seconds than a tenth of your increases figure. Comet’s increases are ×{inc.before} and one cast takes {time.before} seconds, so it is far on the safe side."
   }
  ],
  "build": [
-  "A slow spell with few Increases of its own gains the most."
+  "A slow spell with few increases of its own gains the most."
  ],
  "sure": [
   "The Comet figures are Path of Building sums for a level 65 Sorceress, with the gloves at their middle rolls and nothing else changed. Nobody has played them for us yet.",
