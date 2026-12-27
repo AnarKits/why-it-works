@@ -286,7 +286,7 @@ Desktop (row 36 px):
 +-------------------------------------------------------------------------------------------------+
 ```
 
-(The sketch wraps cells that fit on one line at 1280 px. The columns are, in px: number 28, mark 20, name at least 180 and taking what is left, kind and costs 210, adds 100, damage 72, Mana lasts 64, status 116, the plus 24.)
+(The sketch wraps cells that fit on one line at 1280 px. The columns are, in px: number 28, mark 20, name at least 180 and taking what is left, kind and costs 198, adds 100, damage 72, Mana lasts 76, status 116, the plus 24. The two widths were changed on 27 December 2026 from issue-board row 12: at 64 px a damage figure ran into "22.4 min".)
 
 Phone (row 52 px, two lines; the status is in the open step, not in the row):
 
@@ -919,7 +919,7 @@ Phone (a bar fixed to the bottom of the screen, 56 px):
 ```
 
 Notes for the builder:
-- With no step open: "Before step 1" and the bare skill's figures (the first row's). It then follows whichever step was opened last, and keeps showing it after that step is closed.
+- With no step open: "Before step 1" and the bare skill's figures (the first row's). It then follows whichever step was opened last, and keeps showing it after that step is closed. On an attack page there is no bare row (step 1 is the weapon, and an attack with no weapon has no figures): there the reading starts at "After step 1 of [n]" with the first row's figures. (Added by the producer on 27 December 2026 from issue-board row 11; no UI designer was at work.)
 - The damage figure (`dps`) is in `link-value` on desktop. On the phone bar every figure is `figure` at weight 600 with its caption in `col` under it: four small figures, not a row of big numbers. "pts" and "Ex" are used on the phone bar only.
 - The other lines: one cast (`time`, `cost`), Mana lasts (`lasts`; "never runs out" when it is −1: working label), spent so far (`points`, `ex`).
 - The phone bar is `--raise` with a 1 px `--edge` line on top. Give the page 64 px of bottom padding and `scroll-padding-bottom: 64px`, so the bar never covers the thing in focus. The bar is not pressable.

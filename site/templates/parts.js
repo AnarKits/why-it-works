@@ -1,0 +1,356 @@
+/*
+  parts.js: the small pieces every page is made from.
+
+  Escaping, the number forms from glossary.md, our four marks, a marked name, the wording card
+  (the game's own words), the sum as a tape, a link that leaves the site, and the page frame
+  (top bar and page foot). Each function returns a string of HTML. Every value from the data
+  goes through esc() on its way in: nothing from the data is pasted in as HTML.
+*/
+'use strict';
+
+const W = require('./words');
+
+/* ---------- escaping and number forms ---------- */
+
+function esc(value) {
+  return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+// 1,040: a whole number with a comma for thousands.
+function num(n) {
+  return Math.round(Number(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+
+// 2.02, 2.4, 2: up to two decimals, no trailing zero.
+function dec(n) {
+  return String(Math.round(Number(n) * 100) / 100);
+}
+
+// A length of time in a column ("11 s", "1.5 min") or a sentence ("11 seconds", "1.5 minutes").
+// From 90 seconds up it is minutes with one decimal. -1 means it never runs out.
+function lasts(seconds, long) {
+  if (seconds === null || seconds === undefined) return null;
+  if (seconds === -1) return W.neverRunsOut;
+  if (seconds >= 90) return (Math.round(seconds / 6) / 10) + (long ? ' minutes' : ' min');
+  return dec(seconds) + (long ? ' seconds' : ' s');
+}
+
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+// 27 December 2026, from 2026-12-27.
+function date(iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso));
+  if (!m) throw new Error('A date in the data is not year-month-day: ' + iso);
+  return `${Number(m[3])} ${MONTHS[Number(m[2]) - 1]} ${m[1]}`;
+}
+
+// "8 passive points, about 2 Exalted", or "nothing". Short form for the phone bar: "8 pts, 2 Ex".
+function spent(points, ex, short) {
+  const bits = [];
+  if (points) bits.push(short ? `${num(points)} pts` : `${num(points)} passive ${points === 1 ? 'point' : 'points'}`);
+  if (ex) bits.push(short ? `${num(ex)} Ex` : `about ${num(ex)} Exalted`);
+  return bits.length ? bits.join(', ') : W.nothing;
+}
+
+function slug(name) {
+  return String(name).toLowerCase().replace(/['\u2019]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+function statusLabel(key) {
+  const label = W.status[key];
+  if (!label) throw new Error('A status in the data is not theory, paper or seen: ' + key);
+  return label;
+}
+
+// "Adds up on paper. Worked out on 27 December 2026 for game version 1.0.1."
+// With except, the steps weaker than the page's label follow: "Step 1 is Theory."
+function statusLine(key, status, except) {
+  const rest = W.statusLine('', date(status.workedOn), status.gameVersion).replace(/^\. /, '');
+  // the steps that are weaker than the page's label come before the date (writing.md 3.2)
+  const byLabel = new Map();
+  for (const e of except || []) { if (!byLabel.has(e.label)) byLabel.set(e.label, []); byLabel.get(e.label).push(e.n); }
+  const weaker = [...byLabel].map(([label, ns]) => (ns.length === 1 ? W.stepIs(ns[0], statusLabel(label)) : W.stepsAre(ns, statusLabel(label))) + ' ').join('');
+  return `<p class="status"><b>${esc(statusLabel(key))}.</b> ${esc(weaker + rest)}</p>`;
+}
+
+/* ---------- marks: the only pictures on the site ---------- */
+
+const MARK_SHAPES = {
+  gem: '<path d="M5 .8 9.2 5 5 9.2.8 5z" fill="currentColor"/>',
+  support: '<path d="M5 1.4 8.6 5 5 8.6 1.4 5z" fill="none" stroke="currentColor" stroke-width="1.5"/>',
+  passive: '<circle cx="5" cy="5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>',
+  item: '<rect x="1.5" y="1.5" width="7" height="7" fill="none" stroke="currentColor" stroke-width="1.5"/>',
+};
+const TYPES = ['fire', 'cold', 'lightning', 'chaos', 'physical'];
+
+// shape: gem, support, passive or item. type colours a gem; unique colours a box.
+function mark(shape, opts) {
+  const o = opts || {};
+  if (!MARK_SHAPES[shape]) return '';
+  const size = o.size || 10;
+  const cls = ['mk'];
+  if (TYPES.includes(o.type)) cls.push('t-' + o.type);
+  if (shape === 'item' && o.unique) cls.push('mk-unique');
+  return `<svg class="${cls.join(' ')}" width="${size}" height="${size}" viewBox="0 0 10 10" aria-hidden="true" focusable="false">${MARK_SHAPES[shape]}</svg>`;
+}
+
+// Which mark a wording card's kind takes. A game term has none.
+function shapeForCard(card) {
+  if (!card) return null;
+  if (card.kind === 'Skill') return 'gem';
+  if (card.kind === 'Support gem') return 'support';
+  if (card.kind === 'Unique item') return 'item';
+  if (/passive|keystone|jewel socket/i.test(card.kind)) return 'passive';
+  return null;
+}
+
+function markForStep(step) {
+  if (step.kind === 'partner') return mark('gem', { type: step.type });
+  if (step.kind === 'support') return mark('support');
+  if (step.kind === 'passive') return mark('passive');
+  return mark('item');
+}
+
+/* ---------- marked names ---------- */
+
+// A game name that opens its wording card. ctx.words is the page's cards, ctx.types says which
+// damage colour a skill's diamond takes, ctx.used collects the cards the page must print.
+// With no card for the name it is plain text. opts.mark replaces the mark the card's kind gives.
+function markedName(name, shown, ctx, opts) {
+  const o = opts || {};
+  const card = ctx.words[name];
+  const text = shown || name;
+  if (!card) return (o.mark || '') + esc(text);
+  ctx.used.add(name);
+  const shape = shapeForCard(card);
+  const m = o.mark !== undefined ? o.mark : (shape ? mark(shape, { type: shape === 'gem' ? ctx.types[name] : null, unique: true }) : '');
+  const cls = 'wn' + (card.kind === 'Unique item' ? ' wn-unique' : '');
+  const isLabel = text.replace(/\u2019/g, "'") === W.readInWords;
+  const hidden = isLabel ? '' : `<span class="vh">. ${esc(W.readInWords)}</span>`;
+  return `<button type="button" class="${cls}" data-card="card-${esc(slug(name))}" aria-expanded="false" aria-haspopup="dialog">${m}<span class="wn-t">${esc(text)}</span>${hidden}</button>`;
+}
+
+// Our own sentences: escapes the text, turns each {w:Name} or {w:Name|words shown} into a marked
+// name, and puts an orb price in the orb colour.
+function rich(text, ctx) {
+  if (text === null || text === undefined) return '';
+  const out = [];
+  let last = 0;
+  const re = /\{w:([^}|]+)(?:\|([^}]*))?\}/g;
+  let m;
+  const s = String(text);
+  while ((m = re.exec(s))) {
+    out.push(plain(s.slice(last, m.index)));
+    out.push(markedName(m[1], m[2], ctx));
+    last = m.index + m[0].length;
+  }
+  out.push(plain(s.slice(last)));
+  return out.join('');
+}
+
+// Escaped text with "about 2 Exalted" in the orb colour.
+function plain(text) {
+  return esc(text).replace(/about [\d,]+ Exalted/g, x => `<span class="orb">${x}</span>`);
+}
+
+/* ---------- the wording card: the game's own words, never ours ---------- */
+
+function bandFor(kind) {
+  if (kind === 'Unique item') return 'unique';
+  if (kind === 'Skill' || kind === 'Support gem') return 'gem';
+  if (/passive|keystone|jewel socket/i.test(kind || '')) return 'passive';
+  return 'plain';
+}
+
+// Which lines take the property colour: requirements, properties (a colon), and description text.
+function isPropLine(card, line, index) {
+  if (card.prose || card.kind === 'Skill') return true;
+  if (card.kind === 'Support gem' && index === 0 && /^Supports /.test(line)) return true;
+  return /:/.test(line) || /^Requires\b/.test(line);
+}
+
+// opts.id puts an id on the card; opts.head and opts.foot replace the head band's name and the foot.
+// The lines are printed letter for letter as the data holds them.
+function wordingCard(card, opts) {
+  const o = opts || {};
+  const band = o.band || bandFor(card.kind);
+  const lines = (card.lines || []).filter(l => l !== null && l !== undefined && String(l) !== '');
+  let body;
+  if (!lines.length && !card.req) {
+    body = `<p class="gcard-none">${esc(W.noWording)}</p>`;
+  } else {
+    const req = card.req ? `<p class="gl gl-prop">${esc(card.req)}</p>${lines.length ? '<div class="gcard-rule"></div>' : ''}` : '';
+    body = req + lines.map((l, i) => `<p class="gl${isPropLine(card, l, i) ? ' gl-prop' : ''}">${esc(l)}</p>`).join('');
+  }
+  const under = card.sub || card.kind;
+  return `<div class="gcard gcard-${band}"${o.id ? ` id="${esc(o.id)}"` : ''} data-name="${esc(o.head || card.name)}">` +
+    `<div class="gcard-band"><div class="gcard-name">${esc(o.head || card.name)}</div>${under ? `<div class="gcard-kind">${esc(under)}</div>` : ''}</div>` +
+    `<div class="gcard-lines">${body}</div>` +
+    `<div class="gcard-foot">${esc(o.foot || W.gamesWords)}</div></div>`;
+}
+
+/* ---------- the sum, as a tape ---------- */
+
+// The sum note (writing.md 3.8 to 3.10), made from the figures this sum really has: what is
+// multiplied first, what is added on top, what comes after, then the line on rounding.
+function sumNote(sum, use) {
+  const N = W.noteParts;
+  const first = [], tops = [], then = [];
+  let gap = false;
+  for (const l of sum.links) {
+    if (l.key === 'hit') first.push(N.hit);
+    else if (l.key === 'inc') first.push(N.inc);
+    else if (l.key === 'more') first.push(N.more);
+    else if (l.key === 'resist') first.push(N.resist);
+    else if (l.key.indexOf('extra:') === 0) tops.push(l.key.slice(6));
+    else if (l.key === 'crit') then.push(N.crit);
+    else if (l.key === 'hitChance') then.push(N.hitChance);
+    else if (l.key === 'time') then.push(N.time(use));
+    else if (l.key === 'other') gap = true;
+    else return W.sumNoteEnd; // a figure we have no words for: say only the line on rounding
+  }
+  const out = [];
+  if (first.length) out.push(first.join(', ') + '.');
+  if (tops.length) out.push(N.onTop(tops));
+  if (then.length) out.push(N.then + ' ' + then.join(', ') + '.');
+  out.push(W.sumNoteEnd);
+  if (gap) out.push(N.gap);
+  return out.join(' ');
+}
+
+// sum: {links, result, oneLine}. opts: resultName, hideName (the name is said but not shown),
+// was (the number before, or null), small, check (print the line on how to check it),
+// note (a sentence under the sum). The page prints the links as they are; it does no sum itself.
+function tape(sum, opts) {
+  const o = opts || {};
+  const links = sum.links || [];
+  const items = links.map((l, i) => {
+    const last = i === links.length - 1;
+    const sign = l.sign === 'start' ? '' : l.sign;
+    const cls = ['lk'];
+    if (l.changed) cls.push('is-lit');
+    if (l.key === 'other') cls.push('is-hatch');
+    let was = '';
+    if (l.changed && l.was !== null && l.was !== undefined) {
+      const turn = l.better === false ? 'worse' : 'better';
+      was = `<span class="lk-was"><span class="vh">${esc(W.changedByStep)}. </span>${esc(W.thisStepWas)} <b class="${turn}">${esc(sign + l.was)}</b>, ${esc(W[turn])}</span>`;
+    } else if (l.changed) {
+      was = `<span class="lk-was"><span class="vh">${esc(W.changedByStep)}. </span>${esc(W.thisStepNew)}</span>`;
+    }
+    const signWord = sign && W.signWord[sign] ? `<span class="vh">${esc(W.signWord[sign])} </span>` : '';
+    const shown = String(l.shown);
+    return `<li class="${cls.join(' ')}">` +
+      `<span class="lk-name">${esc(l.label)}</span>` +
+      `<span class="lk-val${shown.length > 6 ? ' is-long' : ''}"><span class="lk-sign" aria-hidden="true">${esc(sign)}</span>${signWord}<span class="lk-num">${esc(shown)}</span></span>` +
+      `<span class="lk-detail">${was}${l.detail ? `<span>${plain(l.detail)}</span>` : ''}</span>` +
+      (last ? '' : `<span class="lk-run"><span class="vh">${esc(W.runningTotal)} </span>${num(l.total)}</span>`) +
+      '</li>';
+  });
+  const was = (o.was !== null && o.was !== undefined) ? `<span class="res-was">${esc(W.wasBefore(num(o.was)))}</span>` : '';
+  items.push(`<li class="tape-result"><span class="res-name${o.hideName ? ' vh' : ''}">${esc(o.resultName || W.result)}</span>` +
+    `<span class="res-val"><span aria-hidden="true">= </span><span class="vh">${esc(W.equals)} </span>${num(sum.result)}</span>${was}</li>`);
+  const under = [];
+  if (sum.oneLine) under.push(`<p class="sum-line">${esc(sum.oneLine)}</p>`);
+  if (o.note) under.push(`<p>${plain(o.note)}</p>`);
+  const check = o.check ? `<p class="sum-check"><span class="when-chain">${esc(W.checkUnder)}</span><span class="when-tape">${esc(W.checkRight)}</span></p>` : '';
+  return `<div class="sum${o.small ? ' sum-small' : ''}">${check}<ol class="tape">${items.join('')}</ol><div class="sum-under">${under.join('')}</div></div>`;
+}
+
+/* ---------- "not worked out yet", as a panel ---------- */
+
+function notWorkedPanel(missing) {
+  return `<div class="hatch"><div class="hatch-in"><p class="hatch-say">${esc(W.notWorked)}.</p>` +
+    (missing ? `<p class="hatch-what">${esc(missing)}</p>` : '') + '</div></div>';
+}
+
+/* ---------- links ---------- */
+
+// A link that leaves the site: a new tab, and the hidden words that say so. Only https is let through.
+function outLink(url, label, cls) {
+  if (!/^https:\/\//.test(String(url))) throw new Error('A link that leaves the site must start with https://, and this one does not: ' + url);
+  return `<a class="${cls || 'out'}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}<span class="vh"> (${esc(W.newTab)})</span></a>`;
+}
+
+/* ---------- the page frame ---------- */
+
+const SOURCE_URL = 'https://github.com/AnarKits/why-it-works';
+const NINJA_URL = 'https://poe.ninja/poe2/builds';
+
+// The fixed words script needs, handed over in the page so that words.js stays their one home.
+const SCRIPT_WORDS = {
+  site: W.site, worked: W.worked, notWorked: W.notWorked, allOnHome: W.allOnHome('{n}'), empty: W.emptySearch('{q}'),
+  close: W.close, gamesWords: W.gamesWords, noWording: W.noWording, matchOne: W.namesMatch(1), matchMany: W.namesMatch(2).replace('2', '{n}'),
+  isNotWorked: W.isNotWorked('{name}'), notChecked: W.notChecked('{name}'), noPage: W.noPage, allSkills: W.allSkills, allItems: W.allItems,
+  title: W.title('{name}'), kindItem: W.kindItem, clear: W.clear,
+};
+
+// o: {title, bodyClass, main, comment, scripts: [paths], home: true on the home page}
+function frame(o) {
+  const scripts = ['assets/names.js'].concat(o.scripts || [], ['assets/app.js'])
+    .map(s => `<script src="${esc(s)}" defer></script>`).join('\n');
+  return `<!DOCTYPE html>
+<!-- ${o.comment} Made by site/build.js from the files in data/. Do not edit it by hand: change the data or the page maker, then run "node site/build.js". -->
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(o.title)}</title>
+<script>document.documentElement.className = 'js' + (window.matchMedia && window.matchMedia('(max-width: 719px)').matches ? ' narrow' : '');</script>
+<link rel="stylesheet" href="assets/app.css">
+<script type="application/json" id="site-words">${JSON.stringify(SCRIPT_WORDS).replace(/</g, '\\u003c')}</script>
+${scripts}
+</head>
+<body class="${esc(o.bodyClass)}">
+<header class="bar">
+<div class="wrap bar-in">
+<a class="site-name" href="index.html">${esc(W.site)}</a>
+<form class="search" role="search" action="index.html" method="get"${o.home ? ' data-home="1"' : ''}>
+<label class="vh" for="q">${esc(W.searchName)}</label>
+<div class="search-box">
+<input id="q" name="q" type="text" placeholder="${esc(W.searchGrey)}" autocomplete="off" autocapitalize="off" spellcheck="false"${o.home ? '' : ' role="combobox" aria-expanded="false" aria-controls="q-list" aria-autocomplete="list"'}>
+<button type="button" class="search-clear" aria-label="${esc(W.clearSearch)}" hidden>${esc(W.clear)}</button>
+</div>
+${o.home ? '' : '<ul class="search-list" id="q-list" role="listbox" aria-label="' + esc(W.searchName) + '" hidden></ul>'}
+</form>
+${o.home ? `<p class="search-off">${esc(W.homeNoScript)}</p>` : `<a class="search-off" href="index.html">${esc(W.findOnHome)}</a>`}
+</div>
+</header>
+<main class="wrap">
+${o.main}
+</main>
+<footer class="wrap foot">
+<p class="foot-notice">${esc(W.footer)}</p>
+<p>${esc(W.credit)}</p>
+<p>${outLink(SOURCE_URL, W.source)}</p>
+</footer>
+</body>
+</html>
+`;
+}
+
+// The rows of the "Worked out" list, as on the home page: each whole row is a link to the page.
+function workedRows(worked) {
+  return worked.map(w => {
+    const item = w.kind === W.kindItem;
+    return `<li data-slug="${esc(w.slug)}"><a class="wrow" href="${esc(w.slug)}.html">` +
+      `<span class="wrow-mark">${item ? mark('item', { unique: true }) : mark('gem', { type: w.type })}</span>` +
+      `<span class="wrow-name${item ? ' is-unique' : ''}">${esc(w.name)}</span>` +
+      `<span class="wrow-kind">${esc(w.kind)}${w.sub ? '. ' + esc(w.sub) : ''}</span>` +
+      `<span class="wrow-status">${esc(statusLabel(w.status))}</span></a></li>`;
+  }).join('');
+}
+
+function workedPanel(worked) {
+  return `<section class="panel" id="worked" aria-labelledby="worked-h">
+<header class="panel-head"><h2 id="worked-h">${esc(W.worked)}</h2><span class="panel-note" id="worked-n">${worked.length}</span></header>
+<p class="panel-line">${esc(W.workedLine)}</p>
+<div class="wlist"><div class="wlist-cols" aria-hidden="true"><span></span><span>${esc(W.colName)}</span><span>${esc(W.colKind)}</span><span>${esc(W.colStatus)}</span></div>
+<ul class="wrows">${workedRows(worked)}</ul></div>
+</section>`;
+}
+
+module.exports = {
+  esc, num, dec, lasts, date, spent, slug, statusLabel, statusLine, mark, markForStep, shapeForCard, markedName, rich, plain,
+  wordingCard, bandFor, tape, sumNote, notWorkedPanel, outLink, frame, workedRows, workedPanel, SOURCE_URL, NINJA_URL,
+};

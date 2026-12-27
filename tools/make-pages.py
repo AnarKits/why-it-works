@@ -51,7 +51,24 @@ def n(v):
 
 def secs(v):
     s = f'{v:.2f}'.rstrip('0').rstrip('.')
+    if v and abs(float(s) - v) / v > 0.0015:
+        s = f'{v:.3f}'
     return s
+
+
+def fac(v):
+    """A factor as a visitor keys it: two decimals, or three where two would throw the sum off by more than 0.15 in 100."""
+    s = f'{v:.2f}'
+    if v and abs(float(s) - v) / abs(v) > 0.0015:
+        s = f'{v:.3f}'
+    return s
+
+
+def amt(v):
+    """An amount as a visitor keys it: a whole number, or one decimal where rounding would throw the sum off."""
+    if v and abs(round(v) - v) / abs(v) > 0.0015:
+        return f'{v:,.1f}'
+    return n(v)
 
 
 def piece(name, kinds):
@@ -217,16 +234,16 @@ def make_sum(r, prev, skill, weapon_word, use, step_names):
     def link(key, label, sign, value, shown, detail, better_high=True):
         links.append({'key': key, 'label': label, 'sign': sign, 'value': value, 'shown': shown, 'detail': detail, 'total': round(run), 'betterHigh': better_high})
     with_weapon = '' if use == 'cast' else f', with this {weapon_word}'
-    link('hit', 'Hit', 'start', round(run, 1), n(run), f"{n(main['lo'])} to {n(main['hi'])} {main['type']}, {skill} at level {r.get('gemLevel')}{with_weapon}")
+    link('hit', 'Hit', 'start', round(run, 1), amt(run), f"{n(main['lo'])} to {n(main['hi'])} {main['type']}, {skill} at level {r.get('gemLevel')}{with_weapon}")
     run *= main['inc']
-    link('inc', 'Increases', '×', main['inc'], f"{main['inc']:.2f}", ', '.join(f"{p['name']} {round(p['value'])}%" for p in main['incParts']) or 'none yet')
+    link('inc', 'Increases', '×', main['inc'], fac(main['inc']), ', '.join(f"{p['name']} {round(p['value'])}%" for p in main['incParts']) or 'none yet')
     run *= main['more']
-    link('more', 'Multipliers', '×', main['more'], f"{main['more']:.2f}", ', '.join(f"{p['name']} ×{p['value']:g}" for p in main['moreParts']) or 'none yet')
+    link('more', 'Multipliers', '×', main['more'], fac(main['more']), ', '.join(f"{p['name']} ×{p['value']:g}" for p in main['moreParts']) or 'none yet')
     if main['simple']:
         run *= main['resist']['mult']
     else:
         run = main['avg']
-    link('resist', 'Boss resists', '×', main['resist']['mult'], f"{main['resist']['mult']:.2f}", main['resist']['note'])
+    link('resist', 'Boss resists', '×', main['resist']['mult'], fac(main['resist']['mult']), main['resist']['note'])
     for t in extra:
         run += t['avg']
         bits = f"{n(t['lo'])} to {n(t['hi'])}"
@@ -236,10 +253,10 @@ def make_sum(r, prev, skill, weapon_word, use, step_names):
             bits += f" × {t['more']:.2f}"
         if t['resist']['mult'] != 1:
             bits += f" × {t['resist']['mult']:.2f}"
-        link('extra:' + t['type'], f"{t['type']} on top", '+', t['avg'], n(t['avg']), f"{t['type']}, each hit: {bits}")
+        link('extra:' + t['type'], f"{t['type']} on top", '+', t['avg'], amt(t['avg']), f"{t['type']}, each hit: {bits}")
     run *= s['crit']['effect']
     cm = s['crit']['mult']
-    link('crit', 'Critical hits', '×', s['crit']['effect'], f"{s['crit']['effect']:.2f}", f"{s['crit']['chance']:g}% of hits land " + ('double' if cm == 2 else f'×{cm:g}'))
+    link('crit', 'Critical hits', '×', s['crit']['effect'], fac(s['crit']['effect']), f"{s['crit']['chance']:g}% of hits land " + ('double' if cm == 2 else f'×{cm:g}'))
     if s['hitChance'] < 100:
         run *= s['hitChance'] / 100
         link('hitChance', 'Chance to hit', '×', s['hitChance'] / 100, f"{s['hitChance'] / 100:.2f}", f"{s['hitChance']} in 100 attacks land")
@@ -247,7 +264,7 @@ def make_sum(r, prev, skill, weapon_word, use, step_names):
     link('time', 'Cast time' if use == 'cast' else 'Attack time', '÷', round(r['time'], 3), secs(r['time']), f'seconds for one {unit}', better_high=False)
     if abs(r['other'] - 1) > 0.004:
         run *= r['other']
-        link('other', 'Not explained', '×', round(r['other'], 3), f"{r['other']:.2f}", 'Path of Building’s figure differs from the lines above by this much. We can’t name the reason yet.')
+        link('other', 'Not explained', '×', round(r['other'], 3), fac(r['other']), 'Path of Building’s figure differs from the lines above by this much. We can’t name the reason yet.')
     links[-1]['total'] = s['result']
     pl = {l['key']: l for l in (prev or {}).get('links', [])}
     for l in links:
@@ -543,7 +560,11 @@ def make_skill(c):
         sockets.append({'skill': s['skill'], 'type': s.get('type'), 'supports': sup, 'note': s.get('note')})
     gear = []
     for g in c.get('gear', []):
-        o = {'slot': g['slot'], 'label': g['label'], 'text': g.get('text') or g.get('card'), 'sub': g.get('sub'), 'gain': g.get('gain'), 'card': g.get('card'), 'trade': None, 'byLevel': None}
+        wstep = next((k + 1 for k, st in enumerate(c['steps']) if st.get('kind') == 'weapon'), None)
+        sub = g.get('sub')
+        if sub and '{wstep}' in sub:
+            sub = sub.replace('{wstep}', str(wstep)) if wstep else None
+        o = {'slot': g['slot'], 'label': g['label'], 'text': g.get('text') or g.get('card'), 'sub': sub, 'gain': g.get('gain'), 'card': g.get('card'), 'trade': None, 'byLevel': None}
         if g.get('card'):
             words_wanted.add(g['card'])
         if g.get('unique'):

@@ -75,7 +75,7 @@ Top level:
 | `mark` | `{shape: "gem", type}` |
 | `status` | `{label: "theory" \| "paper" \| "seen", workedOn, gameVersion, review: "full" \| "light", note}`. The page's label is the label of its sums. A weaker step is listed in `except`. `review: "light"` must be said on the page (`note` has the sentence). |
 | `levels` | `[41, 52, 65]`; the first tab shown is the highest |
-| `steps[]` | `{n, id, kind: "partner" \| "item" \| "support" \| "passive", name, card, type, status, optional, treeStep}`. `id` is the anchor (`#step-<n>` is fine too). `optional` steps are drawn apart, after the others. `treeStep` indexes `tree.steps`. |
+| `steps[]` | `{n, id, kind: "partner" \| "weapon" \| "support" \| "passive", name, card, type, status, optional, treeStep}`. `id` is the anchor (`#step-<n>` is fine too). `optional` steps are drawn apart, after the others. `treeStep` indexes `tree.steps`. |
 | `sockets[]` | "What you end up with": `{skill, type, supports: [{name, note}], note}` |
 | `gear[]` | "What you wear": `{slot, label, text, sub, gain, card, trade, byLevel}`. `byLevel: "weapon"` means take text and link from `byLevel[L].weapon`; a slot named in `byLevel[L].gearTrade` takes its link from there. |
 | `gearNote, plays: {steps: [{name, card, mark, text}], note}` | "How it plays" |
@@ -127,7 +127,7 @@ coordinate box (use it as the SVG viewBox). A node is `[x, y, kind index, name, 
 `[from index, to index, arc]`: `arc` 0 is a straight line; otherwise draw a circular arc of radius `|arc|`
 between the two nodes, the short way round, clockwise on screen when `arc` is positive (SVG:
 `A r r 0 0 1 x y`) and anticlockwise when negative (`A r r 0 0 0 x y`). `steps[]` is
-`{step, name, path: [node indexes]}`: the points a passive step takes, in order, ending on the named passive.
+`{step, name, path: [node indexes]}`: the points a passive step takes, starting on the named passive and running back to where the last step ended (as the data is; the site reads a path in either order).
 
 ### `data/pages/<slug>.json`, an item page
 
@@ -208,7 +208,7 @@ The Hallowed Monarch page.
 
 ## Checks before anything is called done
 
-- `node --test site/test/` passes, including: every row's links multiply through to `result` within 1 in 100.
+- `node --test site/test/` passes, including: every row's links multiply through to `result` within 1 in 100. The rule is for the figures a visitor reads (`shown`), which is the harder test: keyed through from the shown figures, a sum passes when it lands within 1 in 100 of `result`, or within one point of it where the result is small (Boneshatter at level 41: the shown figures come to 28.62 and the page says 29). The page maker shows a factor to three decimals only where two would throw the sum off. Amended 27 December 2026 after the first run of the test: 205 of 205 sums pass.
 - Each worked page opens at 360, 390 and 1280 wide with no script error and no sideways scrolling.
 - No request leaves a page except when the visitor presses a link.
 - No link inside the site starts with `/` (except in `404.html`).

@@ -1,0 +1,228 @@
+/*
+  index.js: checks on the finished site. Run from the project folder:  node --test site/test/
+  (It is named index.js so that this command finds it in every Node version from 20 on.)
+
+  It makes the site afresh in a scratch folder with site/build.js and checks what came out:
+  the sums can be keyed through on a calculator, no page asks another site for anything,
+  every in-site link is relative, the game's own words are printed letter for letter, and
+  the folder stays small enough to preview. It also says if docs/ is older than the data.
+*/
+'use strict';
+
+const test = require('node:test');
+const assert = require('node:assert');
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+const vm = require('vm');
+const { build } = require('../build');
+const P = require('../templates/parts');
+
+const ROOT = path.join(__dirname, '..', '..');
+const DATA = path.join(ROOT, 'data');
+const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'why-it-works-'));
+const made = build({ dataDir: DATA, outDir: OUT });
+test.after(() => fs.rmSync(OUT, { recursive: true, force: true }));
+
+function walk(dir, base) {
+  let out = [];
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const rel = base ? base + '/' + e.name : e.name;
+    out = out.concat(e.isDirectory() ? walk(path.join(dir, e.name), rel) : [rel]);
+  }
+  return out.sort();
+}
+const files = walk(OUT, '');
+const htmlFiles = files.filter(f => f.endsWith('.html'));
+const html = Object.fromEntries(htmlFiles.map(f => [f, fs.readFileSync(path.join(OUT, f), 'utf8')]));
+const pageFiles = fs.readdirSync(path.join(DATA, 'pages')).filter(f => f.endsWith('.json')).sort();
+const pages = pageFiles.map(f => JSON.parse(fs.readFileSync(path.join(DATA, 'pages', f), 'utf8')));
+
+// every sum in a page file, wherever it sits: an object with a list of links and a result
+function sumsIn(value, where, out) {
+  if (Array.isArray(value)) value.forEach((v, i) => sumsIn(v, `${where}[${i}]`, out));
+  else if (value && typeof value === 'object') {
+    if (Array.isArray(value.links) && typeof value.result === 'number') out.push({ where, sum: value });
+    for (const k of Object.keys(value)) if (k !== 'tree') sumsIn(value[k], `${where}.${k}`, out);
+  }
+  return out;
+}
+// keyed the way a person keys it: the first link starts the sum, each later link is done to the total
+function keyThrough(links, field) {
+  let total = null;
+  for (const l of links) {
+    const v = typeof l[field] === 'number' ? l[field] : Number(String(l[field]).replace(/,/g, ''));
+    if (l.sign === 'start') total = v;
+    else if (l.sign === '×') total *= v;
+    else if (l.sign === '+') total += v;
+    else if (l.sign === '÷') total /= v;
+    else if (l.sign === '−') total -= v;
+    else return NaN;
+  }
+  return total;
+}
+
+for (const page of pages) {
+  test(`sums: every sum in ${page.slug}.json, keyed through link by link, lands within 1 in 100 of its result`, () => {
+    const sums = sumsIn(page, page.slug, []);
+    const off = [];
+    for (const { where, sum } of sums) {
+      const got = keyThrough(sum.links, 'value');
+      const miss = Math.abs(got - sum.result) / Math.abs(sum.result || 1);
+      if (!(miss <= 0.01)) off.push(`${where}: the links come to ${Number(got).toFixed(2)}, the result says ${sum.result} (${(miss * 100).toFixed(2)} in 100 off)`);
+    }
+    assert.deepStrictEqual(off, [], `${off.length} of ${sums.length} sums miss`);
+  });
+}
+
+test('build: one page for each skill file, and item files are left out without a crash', () => {
+  const skills = pages.filter(p => p.kind === 'skill').map(p => p.slug).sort();
+  const items = pages.filter(p => p.kind !== 'skill').map(p => p.slug);
+  assert.deepStrictEqual(made.built.slice().sort(), skills);
+  for (const s of skills) assert.ok(html[s + '.html'], `${s}.html was made`);
+  for (const s of items) {
+    assert.ok(!html[s + '.html'], `${s}.html is not made yet`);
+    assert.ok(!html['index.html'].includes(`href="${s}.html"`), `${s} is not listed as worked out on the home page`);
+  }
+  assert.ok(html['index.html'] && html['name.html']);
+  assert.strictEqual(fs.readFileSync(path.join(OUT, '.nojekyll'), 'utf8'), '');
+});
+
+test('docs/ holds fewer than 250 files', () => {
+  assert.ok(files.length < 250, `${files.length} files`);
+});
+
+test('docs/ is what the page maker makes from the data as it is now', () => {
+  const docs = path.join(ROOT, 'docs');
+  assert.ok(fs.existsSync(docs), 'docs/ is missing: run "node site/build.js"');
+  assert.deepStrictEqual(walk(docs, ''), files, 'the file lists differ: run "node site/build.js"');
+  const stale = files.filter(f => !fs.readFileSync(path.join(docs, f)).equals(fs.readFileSync(path.join(OUT, f))));
+  assert.deepStrictEqual(stale, [], 'these files are out of date: run "node site/build.js"');
+});
+
+test('links: nothing in a page starts with "/" or asks another site, except links that leave in a new tab', () => {
+  const bad = [];
+  for (const [file, text] of Object.entries(html)) {
+    const tags = text.match(/<[a-zA-Z][^>]*\s(?:href|src|action|poster|srcset)=[^>]*>/g) || [];
+    for (const tag of tags) {
+      for (const m of tag.matchAll(/\s(href|src|action|poster|srcset)="([^"]*)"/g)) {
+        const [, attr, to] = m;
+        if (to.startsWith('/')) bad.push(`${file}: ${attr}="${to}" starts with a slash`);
+        else if (/^[a-z][a-z0-9+.-]*:/i.test(to)) {
+          const leaves = /^<a\s/.test(tag) && attr === 'href' && to.startsWith('https://') && /\starget="_blank"/.test(tag) && /\srel="noopener noreferrer"/.test(tag);
+          if (!leaves) bad.push(`${file}: ${tag.slice(0, 140)}`);
+        }
+      }
+    }
+  }
+  assert.deepStrictEqual(bad, []);
+});
+
+test('links: every page and file an in-site link names is there', () => {
+  const missing = [];
+  for (const [file, text] of Object.entries(html)) {
+    for (const m of text.matchAll(/\s(?:href|src)="([^"]*)"/g)) {
+      if (/^[a-z][a-z0-9+.-]*:/i.test(m[1])) continue; // a link that leaves the site
+      const to = m[1].split(/[#?]/)[0];
+      if (to && !files.includes(to)) missing.push(`${file}: ${to}`);
+    }
+  }
+  assert.deepStrictEqual([...new Set(missing)], []);
+});
+
+test('the stylesheet and the script ask no other site for anything', () => {
+  const css = fs.readFileSync(path.join(OUT, 'assets/app.css'), 'utf8');
+  for (const m of css.matchAll(/url\(([^)]+)\)/g)) {
+    assert.ok(/^fonts\/[a-z0-9-]+\.woff2$/.test(m[1]), `the stylesheet asks for ${m[1]}`);
+    assert.ok(files.includes('assets/' + m[1]), `${m[1]} is in the folder`);
+  }
+  assert.ok(!/@import|https?:/.test(css), 'no address in the stylesheet');
+  for (const f of files.filter(x => x.endsWith('.js'))) {
+    const js = fs.readFileSync(path.join(OUT, f), 'utf8');
+    for (const word of ['fetch(', 'XMLHttpRequest', 'serviceWorker', 'sendBeacon', 'WebSocket', 'EventSource', 'import(', 'innerHTML', 'insertAdjacentHTML', 'document.write'])
+      assert.ok(!js.includes(word), `${f} uses ${word}`);
+  }
+  const inline = Object.values(html).join('\n').match(/<script(?![^>]*\ssrc=)[^>]*>[\s\S]*?<\/script>/g) || [];
+  for (const s of inline) assert.ok(!/fetch\(|XMLHttpRequest|https?:\/\//.test(s), 'an inline script reaches out');
+});
+
+test('the fonts are our own files: five, with each family\'s licence', () => {
+  const fonts = files.filter(f => f.startsWith('assets/fonts/'));
+  assert.strictEqual(fonts.filter(f => f.endsWith('.woff2')).length, 5);
+  assert.strictEqual(fonts.filter(f => /LICENSE/.test(f)).length, 3);
+});
+
+test('names.js and names-words.js each set one global and nothing else', () => {
+  for (const [file, name] of [['assets/names.js', 'WIW_NAMES'], ['assets/names-words.js', 'WIW_WORDS']]) {
+    const window = {};
+    vm.runInNewContext(fs.readFileSync(path.join(OUT, file), 'utf8'), { window });
+    assert.deepStrictEqual(Object.keys(window), [name]);
+  }
+  const window = {};
+  vm.runInNewContext(fs.readFileSync(path.join(OUT, 'assets/names.js'), 'utf8'), { window });
+  window.WIW_NAMES = JSON.parse(JSON.stringify(window.WIW_NAMES)); // made in another context: bring it into this one
+  const source = JSON.parse(fs.readFileSync(path.join(DATA, 'names.json'), 'utf8')).names;
+  assert.strictEqual(window.WIW_NAMES.names.length, source.length);
+  assert.deepStrictEqual(window.WIW_NAMES.names.filter(n => n.worked).map(n => n.slug).sort(), made.built.slice().sort(), 'a name is worked out only where its page was made');
+});
+
+test('marked names: none is left as a raw mark, and each one that opens a card has its card on the page', () => {
+  for (const [file, text] of Object.entries(html)) {
+    assert.ok(!text.includes('{w:'), `${file} still holds a raw {w: mark`);
+    const ids = new Set([...text.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]));
+    const wanted = new Set([...text.matchAll(/\sdata-card="([^"]+)"/g)].map(m => m[1]));
+    for (const id of wanted) assert.ok(ids.has(id), `${file}: no card with id ${id}`);
+  }
+  // and the other way round: a mark in the data either has a card or is printed as plain words
+  for (const page of pages.filter(p => p.kind === 'skill')) {
+    const text = JSON.stringify(page, (k, v) => (k === 'tree' ? undefined : v));
+    for (const m of text.matchAll(/\{w:([^}|]+)(?:\|([^}]*))?\}/g)) {
+      const name = JSON.parse('"' + m[1] + '"');
+      if (page.words[name]) assert.ok(html[page.slug + '.html'].includes(`data-card="card-${P.slug(name)}"`), `${page.slug}: ${name} opens its card`);
+      else assert.ok(html[page.slug + '.html'].includes(P.esc(m[2] ? JSON.parse('"' + m[2] + '"') : name)), `${page.slug}: ${name} is printed as plain words`);
+    }
+  }
+});
+
+test('the game\'s own words are printed letter for letter', () => {
+  for (const page of pages.filter(p => p.kind === 'skill')) {
+    const text = html[page.slug + '.html'];
+    for (const m of new Set([...text.matchAll(/class="gcard[^"]*" id="card-[^"]+" data-name="([^"]+)"/g)].map(x => x[1]))) {
+      const card = Object.values(page.words).find(c => P.esc(c.name) === m);
+      assert.ok(card, `${page.slug}: the card ${m} is in the page's words`);
+      for (const line of card.lines || []) if (line) assert.ok(text.includes('>' + P.esc(line) + '</p>'), `${page.slug}: "${line}" is printed as the data holds it`);
+    }
+  }
+});
+
+test('no page shows an unfilled token', () => {
+  for (const [file, text] of Object.entries(html)) {
+    const seen = text.replace(/<script[\s\S]*?<\/script>/g, '').match(/\{[A-Za-z_]+\}/g);
+    assert.strictEqual(seen, null, `${file}: ${seen}`);
+  }
+});
+
+test('a skill page prints every level, with tabs that are real links, and every step open before script runs', () => {
+  for (const page of pages.filter(p => p.kind === 'skill')) {
+    const text = html[page.slug + '.html'];
+    for (const L of page.levels) {
+      assert.ok(text.includes(`id="level-${L}"`), `${page.slug}: level ${L} is printed`);
+      assert.ok(text.includes(`href="?level=${L}#level-${L}"`), `${page.slug}: the tab for level ${L} is a link`);
+    }
+    const top = Math.max(...page.levels);
+    for (const s of page.steps) assert.ok(text.includes(`id="step-${s.n}"`), `${page.slug}: step ${s.n} can be linked to`);
+    assert.strictEqual((text.match(/class="step-row" aria-expanded="true"/g) || []).length, page.steps.length * page.levels.length);
+    assert.ok(text.includes(`data-top="${top}"`));
+    assert.ok(!/aria-expanded="false"[^>]*class="step-row"|class="step-row" aria-expanded="false"/.test(text));
+  }
+});
+
+test('every file the site is made of opens by saying what it is', () => {
+  for (const [file, text] of Object.entries(html)) assert.ok(/^<!DOCTYPE html>\n<!-- .{20,} -->\n/.test(text), `${file} opens with a comment`);
+  for (const f of files.filter(x => /\.(js|css)$/.test(x))) assert.ok(fs.readFileSync(path.join(OUT, f), 'utf8').startsWith('/*'), `${f} opens with a comment`);
+  const site = path.join(ROOT, 'site');
+  for (const f of walk(site, '').filter(x => /\.(js|css)$/.test(x))) {
+    const text = fs.readFileSync(path.join(site, f), 'utf8').replace(/^#!.*\n/, '');
+    assert.ok(text.startsWith('/*'), `site/${f} opens with a comment`);
+  }
+});

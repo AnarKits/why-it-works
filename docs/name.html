@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<!-- The one page of Why it works that serves every name that is not worked out yet. Script reads the name after the # in the address. Made by site/build.js from the files in data/. Do not edit it by hand: change the data or the page maker, then run "node site/build.js". -->
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why it works</title>
+<script>document.documentElement.className = 'js' + (window.matchMedia && window.matchMedia('(max-width: 719px)').matches ? ' narrow' : '');</script>
+<link rel="stylesheet" href="assets/app.css">
+<script type="application/json" id="site-words">{"site":"Why it works","worked":"Worked out","notWorked":"Not worked out yet","allOnHome":"All {n}, on the home page","empty":"No skill or unique item is called “{q}”. Search by the name the game gives it, such as Comet.","close":"Close","gamesWords":"The game's own words","noWording":"We do not hold the game’s wording for this one.","matchOne":"1 name matches.","matchMany":"{n} names match.","isNotWorked":"{name} is not worked out yet.","notChecked":"We have not checked these lines against a build, and nothing here says whether {name} is worth using.","noPage":"There is no page at this address.","allSkills":"All skills","allItems":"All unique items","title":"{name}. Why it works","kindItem":"Unique item","clear":"Clear"}</script>
+<script src="assets/names.js" defer></script>
+<script src="assets/names-words.js" defer></script>
+<script src="assets/app.js" defer></script>
+</head>
+<body class="page-name">
+<header class="bar">
+<div class="wrap bar-in">
+<a class="site-name" href="index.html">Why it works</a>
+<form class="search" role="search" action="index.html" method="get">
+<label class="vh" for="q">Find a skill or an item</label>
+<div class="search-box">
+<input id="q" name="q" type="text" placeholder="A skill, or an item you found" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="q-list" aria-autocomplete="list">
+<button type="button" class="search-clear" aria-label="Clear the search" hidden>Clear</button>
+</div>
+<ul class="search-list" id="q-list" role="listbox" aria-label="Find a skill or an item" hidden></ul>
+</form>
+<a class="search-off" href="index.html">Find a skill or an item on the home page</a>
+</div>
+</header>
+<main class="wrap">
+<div class="namepage" id="namepage" data-sofar="So far we have worked out 5 skills.">
+<noscript><p class="lead">With scripts off, this page can’t show a name. Every name is on the home page.</p></noscript>
+<div class="page-head" id="np-head" hidden>
+<p class="back"><a id="np-back" href="index.html#all-skills">All skills</a></p>
+<h1><span id="np-mark"></span><span id="np-name"></span></h1>
+<p class="lead" id="np-kind"></p>
+</div>
+<div class="np-top" id="np-top" hidden>
+<div class="panel"><div class="hatch"><div class="hatch-in"><p class="hatch-say" id="np-say"></p><p class="hatch-what" id="np-what">No steps, no sums and no status for it yet.</p></div></div></div>
+<div class="np-words" id="np-words" hidden><p class="np-have">What we do have is how the game words it.</p><div id="np-card"></div><p class="np-checked" id="np-checked"></p></div>
+</div>
+<section class="panel" id="worked" aria-labelledby="worked-h">
+<header class="panel-head"><h2 id="worked-h">Worked out</h2><span class="panel-note" id="worked-n">5</span></header>
+<p class="panel-line">These have steps, sums and a status.</p>
+<div class="wlist"><div class="wlist-cols" aria-hidden="true"><span></span><span>name</span><span>kind</span><span>status</span></div>
+<ul class="wrows"><li data-slug="boneshatter"><a class="wrow" href="boneshatter.html"><span class="wrow-mark"><svg class="mk t-physical" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 .8 9.2 5 5 9.2.8 5z" fill="currentColor"/></svg></span><span class="wrow-name">Boneshatter</span><span class="wrow-kind">Skill. Area, Attack, Melee, Strike</span><span class="wrow-status">Adds up on paper</span></a></li><li data-slug="comet"><a class="wrow" href="comet.html"><span class="wrow-mark"><svg class="mk t-cold" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 .8 9.2 5 5 9.2.8 5z" fill="currentColor"/></svg></span><span class="wrow-name">Comet</span><span class="wrow-kind">Skill. Area, Cold, Repeatable, Spell</span><span class="wrow-status">Adds up on paper</span></a></li><li data-slug="ice-strike"><a class="wrow" href="ice-strike.html"><span class="wrow-mark"><svg class="mk t-cold" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 .8 9.2 5 5 9.2.8 5z" fill="currentColor"/></svg></span><span class="wrow-name">Ice Strike</span><span class="wrow-kind">Skill. Area, Attack, Cold, Melee, Strike</span><span class="wrow-status">Adds up on paper</span></a></li><li data-slug="lightning-arrow"><a class="wrow" href="lightning-arrow.html"><span class="wrow-mark"><svg class="mk t-lightning" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 .8 9.2 5 5 9.2.8 5z" fill="currentColor"/></svg></span><span class="wrow-name">Lightning Arrow</span><span class="wrow-kind">Skill. Area, Attack, Chaining, Lightning, Projectile, Repeatable</span><span class="wrow-status">Adds up on paper</span></a></li><li data-slug="lightning-spear"><a class="wrow" href="lightning-spear.html"><span class="wrow-mark"><svg class="mk t-lightning" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 .8 9.2 5 5 9.2.8 5z" fill="currentColor"/></svg></span><span class="wrow-name">Lightning Spear</span><span class="wrow-kind">Skill. Area, Attack, Lightning, Projectile, Repeatable</span><span class="wrow-status">Adds up on paper</span></a></li></ul></div>
+</section>
+<p class="np-out"><a class="out" href="https://poe.ninja/poe2/builds" target="_blank" rel="noopener noreferrer">See what people are playing on poe.ninja<span class="vh"> (opens in a new tab)</span></a></p>
+</div>
+</main>
+<footer class="wrap foot">
+<p class="foot-notice">This product isn&#39;t affiliated with or endorsed by Grinding Gear Games in any way.</p>
+<p>The sums are done with Path of Building. Its data is used under the MIT licence.</p>
+<p><a class="out" href="https://github.com/AnarKits/why-it-works" target="_blank" rel="noopener noreferrer">Our files, free to reuse, on GitHub<span class="vh"> (opens in a new tab)</span></a></p>
+</footer>
+</body>
+</html>

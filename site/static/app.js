@@ -1,0 +1,653 @@
+/*
+  app.js: the one script of Why it works.
+
+  It makes the pages easier to use; it never works anything out. Every number, price and
+  address on a page was printed there when the site was made. This script only shows and
+  hides what is printed: the search, the level tabs, the steps that open, the floating
+  wording card, the passive tree's lit path and the reading beside the steps.
+
+  It asks no other site for anything and fetches nothing after the page has loaded. The
+  names come from assets/names.js, a file loaded with the page. Without this script every
+  page still reads from top to bottom with everything open.
+*/
+(function () {
+  'use strict';
+
+  var doc = document;
+  var root = doc.documentElement;
+  var WORDS = {};
+  try { WORDS = JSON.parse(doc.getElementById('site-words').textContent); } catch (e) { WORDS = {}; }
+  var NAMES = (window.WIW_NAMES && window.WIW_NAMES.names) || [];
+  var phone = window.matchMedia('(max-width: 719px)');
+  var wide = window.matchMedia('(min-width: 1080px)');
+
+  function $(sel, from) { return (from || doc).querySelector(sel); }
+  function $$(sel, from) { return Array.prototype.slice.call((from || doc).querySelectorAll(sel)); }
+  function el(tag, cls, text) {
+    var e = doc.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined && text !== null) e.textContent = text;
+    return e;
+  }
+  function fill(template, key, value) { return String(template || '').split('{' + key + '}').join(value); }
+  function onChange(mq, fn) { if (mq.addEventListener) mq.addEventListener('change', fn); else if (mq.addListener) mq.addListener(fn); }
+  // The address is only changed in place. A browser that refuses (some do for a page opened
+  // from a folder) loses nothing but the address.
+  function setAddress(url) { try { history.replaceState(null, '', url); } catch (e) { /* the page still works */ } }
+
+  /* ---------- our own marks, drawn the same as the page maker draws them ---------- */
+
+  var SVG = 'http://www.w3.org/2000/svg';
+  var TYPES = ['fire', 'cold', 'lightning', 'chaos', 'physical'];
+  function markFor(n, size) {
+    var item = n.kind === WORDS.kindItem;
+    var svg = doc.createElementNS(SVG, 'svg');
+    var cls = 'mk';
+    if (item) cls += ' mk-unique'; else if (TYPES.indexOf(n.type) !== -1) cls += ' t-' + n.type;
+    svg.setAttribute('class', cls);
+    svg.setAttribute('width', size || 10);
+    svg.setAttribute('height', size || 10);
+    svg.setAttribute('viewBox', '0 0 10 10');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('focusable', 'false');
+    var shape;
+    if (item) {
+      shape = doc.createElementNS(SVG, 'rect');
+      shape.setAttribute('x', '1.5'); shape.setAttribute('y', '1.5'); shape.setAttribute('width', '7'); shape.setAttribute('height', '7');
+      shape.setAttribute('fill', 'none'); shape.setAttribute('stroke', 'currentColor'); shape.setAttribute('stroke-width', '1.5');
+    } else {
+      shape = doc.createElementNS(SVG, 'path');
+      shape.setAttribute('d', 'M5 .8 9.2 5 5 9.2.8 5z'); shape.setAttribute('fill', 'currentColor');
+    }
+    svg.appendChild(shape);
+    return svg;
+  }
+
+  /* ---------- search ---------- */
+
+  // Capitals, apostrophes, hyphens and accents are ignored on both sides.
+  function norm(s) {
+    s = String(s || '');
+    if (s.normalize) s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    return s.toLowerCase().replace(/['\u2018\u2019`]/g, '').replace(/[-\u2010-\u2015_]/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+  NAMES.forEach(function (n) { n._n = norm(n.name); });
+
+  // Worked-out names first; then names where a word starts with what was typed; then names that
+  // hold it anywhere; A to Z inside each group.
+  function find(typed) {
+    var q = norm(typed);
+    if (!q) return [];
+    var out = [];
+    NAMES.forEach(function (n) {
+      var at = n._n.indexOf(q);
+      if (at === -1) return;
+      var starts = at === 0 || n._n.indexOf(' ' + q) !== -1;
+      out.push({ n: n, rank: n.worked ? 0 : starts ? 1 : 2 });
+    });
+    out.sort(function (a, b) { return a.rank - b.rank || (a.n._n < b.n._n ? -1 : a.n._n > b.n._n ? 1 : 0); });
+    return out.map(function (m) { return m.n; });
+  }
+  function pageOf(n) { return n.worked ? n.slug + '.html' : 'name.html#' + n.slug; }
+
+  function setUpSearch() {
+    var form = $('form.search');
+    var input = $('#q');
+    if (!form || !input) return;
+    var clear = $('.search-clear', form);
+    var home = form.hasAttribute('data-home');
+    function showClear() { if (clear) clear.hidden = !input.value; }
+
+    if (home) {
+      setUpHome(form, input, clear, showClear);
+      return;
+    }
+
+    var list = $('#q-list');
+    var rows = [];
+    var on = -1;
+    function close() {
+      list.hidden = true;
+      list.textContent = '';
+      rows = [];
+      on = -1;
+      input.setAttribute('aria-expanded', 'false');
+      input.removeAttribute('aria-activedescendant');
+    }
+    function mark(i) {
+      rows.forEach(function (li, k) { li.classList.toggle('is-on', k === i); li.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
+      on = i;
+      if (i >= 0) input.setAttribute('aria-activedescendant', rows[i].id); else input.removeAttribute('aria-activedescendant');
+    }
+    function render() {
+      showClear();
+      var typed = input.value;
+      if (!norm(typed)) { close(); return; }
+      var found = find(typed);
+      list.textContent = '';
+      rows = [];
+      on = -1;
+      input.removeAttribute('aria-activedescendant');
+      if (!found.length) {
+        list.appendChild(el('li', 'search-none', fill(WORDS.empty, 'q', typed.trim())));
+      } else {
+        found.slice(0, 8).forEach(function (n, i) {
+          var li = el('li');
+          li.id = 'q-opt-' + i;
+          li.setAttribute('role', 'option');
+          li.setAttribute('aria-selected', 'false');
+          var a = el('a');
+          a.href = pageOf(n);
+          a.tabIndex = -1;
+          var m = el('span', 'sr-mark');
+          m.appendChild(markFor(n));
+          a.appendChild(m);
+          a.appendChild(el('span', 'sr-name', n.name));
+          a.appendChild(el('span', 'sr-kind', n.kind));
+          a.appendChild(el('span', 'sr-state', n.worked ? WORDS.worked : WORDS.notWorked));
+          li.appendChild(a);
+          list.appendChild(li);
+          rows.push(li);
+        });
+        if (found.length > 8) {
+          var more = el('li', 'sr-all');
+          more.id = 'q-opt-all';
+          more.setAttribute('role', 'option');
+          more.setAttribute('aria-selected', 'false');
+          var all = el('a', null, fill(WORDS.allOnHome, 'n', found.length));
+          all.href = 'index.html?q=' + encodeURIComponent(typed.trim());
+          all.tabIndex = -1;
+          more.appendChild(all);
+          list.appendChild(more);
+          rows.push(more);
+        }
+      }
+      list.hidden = false;
+      input.setAttribute('aria-expanded', 'true');
+    }
+    function go(li) {
+      var a = li && $('a', li);
+      if (!a) return;
+      var href = a.getAttribute('href');
+      input.value = '';
+      showClear();
+      close();
+      window.location.href = href;
+    }
+    input.addEventListener('input', render);
+    input.addEventListener('focus', function () { if (input.value) render(); });
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        if (list.hidden) { render(); }
+        if (!rows.length) return;
+        e.preventDefault();
+        var step = e.key === 'ArrowDown' ? 1 : -1;
+        mark(on === -1 ? (step === 1 ? 0 : rows.length - 1) : (on + step + rows.length) % rows.length);
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        if (list.hidden) render();
+        if (rows.length) go(rows[on === -1 ? 0 : on]);
+      } else if (e.key === 'Escape') {
+        input.value = '';
+        showClear();
+        close();
+      }
+    });
+    form.addEventListener('submit', function (e) { e.preventDefault(); });
+    list.addEventListener('click', function (e) {
+      var li = e.target.closest ? e.target.closest('li') : null;
+      if (li && rows.indexOf(li) !== -1) { e.preventDefault(); go(li); }
+    });
+    doc.addEventListener('click', function (e) { if (!form.contains(e.target)) close(); });
+    if (clear) clear.addEventListener('click', function () { input.value = ''; showClear(); close(); input.focus(); });
+    showClear();
+  }
+
+  /* ---------- the home page: its lists narrow as you type ---------- */
+
+  function setUpHome(form, input, clear, showClear) {
+    var match = $('#match');
+    var say = $('#match-say');
+    var matchClear = $('#match-clear');
+    var workedPanel = $('#worked');
+    var workedCount = $('#worked-n');
+    var workedRows = $$('#worked .wrows li');
+    var lists = $$('.az').map(function (panel) {
+      return {
+        panel: panel,
+        count: $('.az-count', panel),
+        total: $$('li', panel).length,
+        jump: $('.az-jump', panel),
+        letters: $$('.az-letter', panel).map(function (d) { return { d: d, n: $('.az-n', d), rows: $$('li', d), total: $$('li', d).length }; }),
+      };
+    });
+    var bySlug = {};
+    NAMES.forEach(function (n) { bySlug[n.slug] = n; });
+
+    function lettersFor(narrow, searching) {
+      lists.forEach(function (l) {
+        l.letters.forEach(function (x) {
+          if (narrow && !searching) x.d.removeAttribute('open'); else x.d.setAttribute('open', '');
+          var s = $('summary', x.d);
+          if (s) { if (narrow) s.removeAttribute('tabindex'); else s.tabIndex = -1; }
+        });
+      });
+    }
+
+    function apply() {
+      showClear();
+      var q = norm(input.value);
+      var shown = 0;
+      function keep(li) {
+        var n = bySlug[li.getAttribute('data-slug')];
+        var yes = !q || (n && n._n.indexOf(q) !== -1);
+        li.hidden = !yes;
+        return yes;
+      }
+      var w = 0;
+      workedRows.forEach(function (li) { if (keep(li)) w++; });
+      if (workedPanel) workedPanel.hidden = !!q && w === 0;
+      if (workedCount) workedCount.textContent = String(w);
+      shown += w;
+      lists.forEach(function (l) {
+        var inList = 0;
+        l.letters.forEach(function (x) {
+          var k = 0;
+          x.rows.forEach(function (li) { if (keep(li)) k++; });
+          x.d.hidden = k === 0;
+          if (x.n) x.n.textContent = String(k);
+          inList += k;
+        });
+        l.panel.hidden = !!q && inList === 0;
+        if (l.count) l.count.textContent = String(inList);
+        if (l.jump) l.jump.hidden = !!q;
+        shown += inList;
+      });
+      lettersFor(phone.matches, !!q);
+      if (!q) {
+        match.hidden = true;
+        say.textContent = '';
+        setAddress(window.location.pathname + window.location.hash);
+      } else {
+        match.hidden = false;
+        say.textContent = shown === 0 ? fill(WORDS.empty, 'q', input.value.trim()) : shown === 1 ? WORDS.matchOne : fill(WORDS.matchMany, 'n', shown);
+        setAddress(window.location.pathname + '?q=' + encodeURIComponent(input.value.trim()));
+      }
+    }
+    function wipe() { input.value = ''; apply(); input.focus(); }
+
+    form.addEventListener('submit', function (e) { e.preventDefault(); });
+    input.addEventListener('input', apply);
+    input.addEventListener('keydown', function (e) { if (e.key === 'Escape') { input.value = ''; apply(); } });
+    if (clear) clear.addEventListener('click', wipe);
+    if (matchClear) matchClear.addEventListener('click', wipe);
+    onChange(phone, function () { lettersFor(phone.matches, !!norm(input.value)); });
+
+    var asked = /[?&]q=([^&#]*)/.exec(window.location.search);
+    if (asked) { try { input.value = decodeURIComponent(asked[1].replace(/\+/g, ' ')); } catch (e) { input.value = ''; } }
+    if (input.value) apply(); else { showClear(); lettersFor(phone.matches, false); }
+  }
+
+  /* ---------- the one page for a name that is not worked out yet ---------- */
+
+  function isPropLine(card, line, index) {
+    if (card.prose || card.kind === 'Skill') return true;
+    if (card.kind === 'Support gem' && index === 0 && /^Supports /.test(line)) return true;
+    return /:/.test(line) || /^Requires\b/.test(line);
+  }
+  // The game's own words, letter for letter: every line goes in as text, never as markup.
+  function cardFor(card) {
+    var band = card.kind === 'Unique item' ? 'unique' : (card.kind === 'Skill' || card.kind === 'Support gem') ? 'gem' : /passive|keystone|jewel socket/i.test(card.kind || '') ? 'passive' : 'plain';
+    var box = el('div', 'gcard gcard-' + band);
+    var head = el('div', 'gcard-band');
+    head.appendChild(el('div', 'gcard-name', card.name));
+    if (card.sub || card.kind) head.appendChild(el('div', 'gcard-kind', card.sub || card.kind));
+    box.appendChild(head);
+    var body = el('div', 'gcard-lines');
+    var lines = (card.lines || []).filter(function (l) { return l !== null && l !== undefined && String(l) !== ''; });
+    if (!lines.length && !card.req) {
+      body.appendChild(el('p', 'gcard-none', WORDS.noWording));
+    } else {
+      if (card.req) {
+        body.appendChild(el('p', 'gl gl-prop', card.req));
+        if (lines.length) body.appendChild(el('div', 'gcard-rule'));
+      }
+      lines.forEach(function (l, i) { body.appendChild(el('p', 'gl' + (isPropLine(card, l, i) ? ' gl-prop' : ''), l)); });
+    }
+    box.appendChild(body);
+    box.appendChild(el('div', 'gcard-foot', WORDS.gamesWords));
+    return box;
+  }
+
+  function setUpNamePage() {
+    var page = $('#namepage');
+    if (!page) return;
+    var cards = window.WIW_WORDS || {};
+    var head = $('#np-head'), top = $('#np-top'), back = $('#np-back'), mark = $('#np-mark'), name = $('#np-name'),
+      kind = $('#np-kind'), say = $('#np-say'), what = $('#np-what'), words = $('#np-words'), cardBox = $('#np-card'), checked = $('#np-checked');
+
+    function show() {
+      var slug = '';
+      try { slug = decodeURIComponent(window.location.hash.replace(/^#/, '')); } catch (e) { slug = ''; }
+      var n = null;
+      NAMES.forEach(function (x) { if (x.slug === slug) n = x; });
+      if (n && n.worked) { window.location.replace(n.slug + '.html'); return; }
+      mark.textContent = '';
+      cardBox.textContent = '';
+      top.hidden = false;
+      if (!n) {
+        head.hidden = true;
+        say.textContent = WORDS.noPage;
+        what.hidden = true;
+        words.hidden = true;
+        doc.title = WORDS.site;
+      } else {
+        var item = n.kind === WORDS.kindItem;
+        head.hidden = false;
+        back.textContent = item ? WORDS.allItems : WORDS.allSkills;
+        back.setAttribute('href', item ? 'index.html#all-items' : 'index.html#all-skills');
+        mark.appendChild(markFor(n, 14));
+        name.textContent = n.name;
+        name.className = item ? 'is-unique' : '';
+        kind.textContent = n.kind + (n.sub ? '. ' + n.sub : '');
+        var sofar = page.getAttribute('data-sofar');
+        say.textContent = fill(WORDS.isNotWorked, 'name', n.name) + (sofar ? ' ' + sofar : '');
+        what.hidden = false;
+        // the game's wording, when we hold it; with none, the card and its two lines are left out
+        words.hidden = !cards[n.slug];
+        if (cards[n.slug]) {
+          cardBox.appendChild(cardFor(cards[n.slug]));
+          checked.textContent = fill(WORDS.notChecked, 'name', n.name);
+        }
+        doc.title = fill(WORDS.title, 'name', n.name);
+      }
+      window.scrollTo(0, 0);
+    }
+    window.addEventListener('hashchange', show);
+    show();
+  }
+
+  /* ---------- the floating wording card ---------- */
+
+  var float = null, floatBody = null, floatFrom = null, floatName = null;
+  function closeFloat(giveBack) {
+    if (!float || !floatFrom) return;
+    var from = floatFrom;
+    floatFrom = null;
+    from.setAttribute('aria-expanded', 'false');
+    if (float.open) float.close();
+    float.classList.remove('is-sheet');
+    if (giveBack) { try { from.focus(); } catch (e) { /* it may be gone */ } }
+  }
+  function openFloat(btn) {
+    var card = doc.getElementById(btn.getAttribute('data-card'));
+    if (!card) return;
+    if (!float) {
+      float = el('dialog', 'float');
+      float.setAttribute('aria-label', WORDS.gamesWords);
+      var bar = el('div', 'float-bar');
+      floatName = el('span');
+      bar.appendChild(floatName);
+      var x = el('button', 'float-close', WORDS.close);
+      x.type = 'button';
+      x.addEventListener('click', function () { closeFloat(true); });
+      bar.appendChild(x);
+      float.appendChild(bar);
+      floatBody = el('div', 'float-body');
+      floatBody.tabIndex = -1;
+      float.appendChild(floatBody);
+      doc.body.appendChild(float);
+      // Escape on a sheet, and a press on the dimmed page behind it
+      float.addEventListener('cancel', function (e) { e.preventDefault(); closeFloat(true); });
+      float.addEventListener('click', function (e) { if (e.target === float && float.classList.contains('is-sheet')) closeFloat(true); });
+    }
+    if (floatFrom) closeFloat(false);
+    var copy = card.cloneNode(true);
+    copy.removeAttribute('id');
+    floatBody.textContent = '';
+    floatBody.appendChild(copy);
+    floatFrom = btn;
+    btn.setAttribute('aria-expanded', 'true');
+    var called = card.getAttribute('data-name') || WORDS.gamesWords;
+    floatName.textContent = called;
+    float.setAttribute('aria-label', called + '. ' + WORDS.gamesWords);
+    float.style.left = '';
+    float.style.top = '';
+    var x = window.pageXOffset, y = window.pageYOffset;
+    if (phone.matches && float.showModal) {
+      float.classList.add('is-sheet');
+      float.showModal();
+    } else {
+      // under the name, kept inside the window; above it when there is no room below
+      float.classList.remove('is-sheet');
+      var r = btn.getBoundingClientRect();
+      float.style.left = (Math.max(12, Math.min(r.left, root.clientWidth - 320 - 12)) + x) + 'px';
+      float.style.top = (r.bottom + 6 + y) + 'px';
+      if (float.show) float.show(); else float.setAttribute('open', '');
+      var h = float.offsetHeight;
+      if (r.bottom + 6 + h > window.innerHeight && r.top - 6 - h > 0) float.style.top = (r.top - 6 - h + y) + 'px';
+    }
+    try { floatBody.focus({ preventScroll: true }); } catch (e) { floatBody.focus(); }
+    window.scrollTo(x, y); // opening a card never moves the page
+  }
+  function setUpCards() {
+    doc.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('.wn[data-card]') : null;
+      if (btn) {
+        e.preventDefault();
+        if (floatFrom === btn) closeFloat(true); else openFloat(btn);
+        return;
+      }
+      if (floatFrom && float && !float.contains(e.target)) closeFloat(false);
+    });
+    doc.addEventListener('keydown', function (e) { if (e.key === 'Escape' && floatFrom) { e.preventDefault(); closeFloat(true); } });
+    onChange(phone, function () { closeFloat(false); });
+  }
+
+  /* ---------- rows that open: the tapes under Staying alive ---------- */
+
+  function setUpOpeners() {
+    $$('.opens').forEach(function (box) {
+      var row = $('.opens-row', box);
+      if (!row) return;
+      row.setAttribute('aria-expanded', 'false');
+      row.addEventListener('click', function () {
+        var open = !box.classList.contains('is-open');
+        box.classList.toggle('is-open', open);
+        row.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    });
+  }
+
+  /* ---------- a skill page: levels, steps, the tree, the reading ---------- */
+
+  function setUpSkill() {
+    var skill = $('.skill');
+    if (!skill) return;
+    var top = skill.getAttribute('data-top');
+    var levels = $$('.level', skill);
+    var tabs = $$('.tab', skill);
+    var shared = {};
+    $$('[data-shared]', skill).forEach(function (d) { if (d.firstElementChild) shared[d.getAttribute('data-shared')] = d.firstElementChild; });
+    var tree = doc.getElementById('tree');
+    var treePoints = doc.getElementById('tree-points');
+    var now = null;        // the level shown
+    var openN = null;      // the number of the open step, or null
+    var lastN = {};        // per level: the step the reading follows
+
+    function levelEl(L) { for (var i = 0; i < levels.length; i++) if (levels[i].getAttribute('data-level') === String(L)) return levels[i]; return null; }
+    function stepEl(n, L) { var lv = levelEl(L || now); return lv ? $('.step[data-n="' + n + '"]', lv) : null; }
+    function address() {
+      setAddress(window.location.pathname + (now !== top ? '?level=' + now : '') + (openN !== null ? '#step-' + openN : ''));
+    }
+
+    // The reading: with nothing opened yet, "Before step 1"; then whichever step was opened last.
+    function putText(node, text) {
+      node.textContent = '';
+      var m = /about [\d,.]+ Exalted/.exec(text);
+      if (!m) { node.textContent = text; return; }
+      node.appendChild(doc.createTextNode(text.slice(0, m.index)));
+      node.appendChild(el('span', 'orb', m[0]));
+      node.appendChild(doc.createTextNode(text.slice(m.index + m[0].length)));
+    }
+    function reading() {
+      var lv = levelEl(now);
+      var box = lv && $('.reading', lv);
+      if (!box) return;
+      var from = null;
+      var n = lastN[now];
+      if (n !== undefined && n !== null) { var li = stepEl(n); if (li) from = li.getAttribute('data-r'); }
+      if (!from) from = box.getAttribute('data-r0');
+      if (!from) return; // nothing printed for "before step 1": the page's last figures stay
+      var r;
+      try { r = JSON.parse(from); } catch (e) { return; }
+      $$('[data-k]', box).forEach(function (node) { var v = r[node.getAttribute('data-k')]; if (v !== undefined && v !== null) putText(node, String(v)); });
+    }
+
+    // The tree: the open step's points lit, the steps before it taken, the steps after it dimmed.
+    function light() {
+      if (!tree) return;
+      var has = false;
+      $$('[data-s]', tree).forEach(function (node) {
+        var s = Number(node.getAttribute('data-s'));
+        var isNow = openN !== null && s === Number(openN);
+        node.classList.toggle('is-now', isNow);
+        node.classList.toggle('is-later', openN !== null && s > Number(openN));
+        if (isNow) has = true;
+      });
+      var on = $('.onstep', tree);
+      if (on) on.classList.toggle('has-step', has);
+    }
+
+    function setOpen(li, open) {
+      li.classList.toggle('is-open', open);
+      var row = $('.step-row', li);
+      if (row) row.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    // One step open at a time. The pressed row stays where it is on the screen.
+    function openStep(n, opts) {
+      var o = opts || {};
+      var li = n === null ? null : stepEl(n);
+      var anchor = o.anchor || (li && $('.step-row', li));
+      var before = anchor ? anchor.getBoundingClientRect().top : 0;
+      $$('.step.is-open', skill).forEach(function (x) { if (x !== li) setOpen(x, false); });
+      if (li) { setOpen(li, true); openN = String(n); lastN[now] = String(n); } else { openN = null; }
+      if (anchor && !o.scroll) window.scrollBy(0, anchor.getBoundingClientRect().top - before);
+      reading();
+      light();
+      if (!o.quiet) address();
+      if (li && o.scroll) {
+        li.scrollIntoView({ block: 'start' });
+        var row = $('.step-row', li);
+        if (row && o.focus) { try { row.focus({ preventScroll: true }); } catch (e) { row.focus(); } }
+      }
+    }
+
+    function place() {
+      var lv = levelEl(now);
+      if (!lv) return;
+      ['ends', 'tree', 'plays'].forEach(function (k) {
+        var slot = $('[data-slot="' + k + '"]', lv);
+        if (slot && shared[k] && shared[k].parentNode !== slot) slot.appendChild(shared[k]);
+      });
+      // Staying alive sits beside the steps on a wide screen, and after them on a narrow one.
+      levels.forEach(function (l) {
+        var alive = $('.alive', l);
+        var slot = $('[data-slot="' + (wide.matches ? 'alive-rail' : 'alive-main') + '"]', l);
+        if (alive && slot && alive.parentNode !== slot) slot.appendChild(alive);
+      });
+      var rail = $('.rail', lv);
+      if (rail) {
+        rail.classList.remove('is-tall');
+        if (wide.matches && rail.offsetHeight > window.innerHeight - 72) rail.classList.add('is-tall');
+      }
+    }
+
+    function setLevel(L, opts) {
+      var o = opts || {};
+      var lv = levelEl(L);
+      if (!lv) return;
+      var keep = openN;
+      $$('.step.is-open', skill).forEach(function (x) { setOpen(x, false); });
+      now = String(L);
+      levels.forEach(function (l) { l.classList.toggle('is-on', l === lv); });
+      tabs.forEach(function (t) { if (t.getAttribute('data-level') === now) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current'); });
+      if (treePoints && lv.getAttribute('data-points')) treePoints.textContent = lv.getAttribute('data-points');
+      place();
+      openN = null;
+      if (keep !== null && stepEl(keep)) { setOpen(stepEl(keep), true); openN = keep; lastN[now] = keep; }
+      reading();
+      light();
+      if (!o.quiet) address();
+    }
+
+    // first arrival: every step closed; the level in the address, or else the highest
+    $$('.step', skill).forEach(function (li) { setOpen(li, false); });
+    var asked = /[?&]level=(\d+)/.exec(window.location.search);
+    setLevel(asked && levelEl(asked[1]) ? asked[1] : top, { quiet: true });
+    var hash = /^#step-(\d+)$/.exec(window.location.hash);
+    if (hash && stepEl(hash[1])) {
+      openStep(hash[1], { quiet: true, scroll: true });
+    } else if (window.location.hash.length > 1) {
+      var target = null;
+      try { target = doc.getElementById(decodeURIComponent(window.location.hash.slice(1))); } catch (e) { target = null; }
+      if (target && target.offsetParent !== null) target.scrollIntoView({ block: 'start' });
+    }
+
+    skill.addEventListener('click', function (e) {
+      if (!e.target.closest) return;
+      var tab = e.target.closest('.tab');
+      if (tab) {
+        e.preventDefault();
+        var y = tab.getBoundingClientRect().top;
+        setLevel(tab.getAttribute('data-level'));
+        window.scrollBy(0, tab.getBoundingClientRect().top - y);
+        return;
+      }
+      var row = e.target.closest('.step-row');
+      if (row) {
+        var li = row.parentNode;
+        if (li.classList.contains('is-open')) openStep(null, { anchor: row }); else openStep(li.getAttribute('data-n'));
+        return;
+      }
+      var toStep = e.target.closest('a[data-step]');
+      if (toStep) {
+        var n = toStep.getAttribute('data-step');
+        if (stepEl(n)) { e.preventDefault(); openStep(n, { scroll: true, focus: true }); }
+        return;
+      }
+      var toTree = e.target.closest('a[data-show-tree]');
+      if (toTree && tree) {
+        e.preventDefault();
+        tree.scrollIntoView({ block: 'start' });
+        return;
+      }
+      var jump = e.target.closest('a[data-jump]');
+      if (jump) {
+        var to = doc.getElementById(jump.getAttribute('data-jump'));
+        if (to) { e.preventDefault(); to.scrollIntoView({ block: 'start' }); }
+      }
+    });
+    onChange(wide, place);
+    window.addEventListener('resize', function () {
+      var lv = levelEl(now), rail = lv && $('.rail', lv);
+      if (!rail) return;
+      rail.classList.remove('is-tall');
+      if (wide.matches && rail.offsetHeight > window.innerHeight - 72) rail.classList.add('is-tall');
+    });
+    window.addEventListener('hashchange', function () {
+      var h = /^#step-(\d+)$/.exec(window.location.hash);
+      if (h && stepEl(h[1]) && openN !== h[1]) openStep(h[1], { quiet: true, scroll: true });
+    });
+  }
+
+  function start() {
+    onChange(phone, function () { root.classList.toggle('narrow', phone.matches); });
+    setUpSearch();
+    setUpOpeners();
+    setUpSkill();
+    setUpCards();
+    setUpNamePage();
+  }
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', start); else start();
+})();
