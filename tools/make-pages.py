@@ -293,12 +293,13 @@ def auto_passive(name, sm, prev, use):
     d = round((now['inc']['value'] - was['inc']['value']) * 100)
     if d > 0:
         first = abs(was['inc']['value'] - 1) < 0.005
-        out.append(f"With the small passives on the way, this adds {d}% to your increases." + (' They are your first, so they count in full.' if first else ''))
+        kind = sm['types'][0].get('type') or ''
+        out.append(f"With the passives on the way, this adds {d}% to your {kind + ' ' if kind else ''}increases." + (' They are your first, so they count in full.' if first else ''))
     mt, pt = sm['types'][0], prev['types'][0]
     dp = round((mt['resist'].get('pen') or 0) - (pt['resist'].get('pen') or 0))
     if dp > 0:
         tot, er = round(mt['resist']['pen']), round(mt['resist']['enemy'])
-        out.append(f"It adds {dp} penetration, {tot} in all against the {er}% the boss resists." + (' That is more than the boss has, so its Resistance stops counting.' if tot > er else ''))
+        out.append(('They also add' if out else 'With the passives on the way it adds') + f" {dp} penetration, {tot} in all against the {er}% the boss resists." + (' That is more than the boss has, so its Resistance stops counting.' if tot > er else ''))
     if 'hitChance' in now and 'hitChance' in was and now['hitChance']['shown'] != was['hitChance']['shown']:
         out.append(f"{round(now['hitChance']['value'] * 100)} in 100 {unit}s land, up from {round(was['hitChance']['value'] * 100)}.")
     if now['time']['value'] < was['time']['value'] - 0.0005 and now['time']['shown'] != was['time']['shown']:
@@ -471,6 +472,14 @@ def make_skill(c):
         base_ctx = {'rows': rows, 'level': lv, 'gem': rows[0].get('gemLevel'), 'mana': n(rows[-1]['pool']), 'life': n(rows[-1]['life']),
                     'points': rows[-1]['points'], 'exBefore': ex_before, 'priceDate': f"{int(pd[2])} {MONTHS[int(pd[1]) - 1]} {pd[0]}",
                     'steps': len(rows), 'class': c['class']}
+        if c.get('alt'):
+            # a second run of the same steps (Comet fed a Fire Infusion): {alt.r1} is its damage after step 1, {alt.x1} how many times the plain figure
+            arows = J('data', 'sums', c['alt'] + '.json')['levels'][str(lv)]['rows']
+            assert len(arows) == len(rows), (c['slug'], 'alt rows')
+            for k, (ar, pr) in enumerate(zip(arows, rows), 1):
+                base_ctx[f'alt.r{k}'] = n(ar['dps'])
+                x = ar['dps'] / pr['dps']
+                base_ctx[f'alt.x{k}'] = f'{x:.1f}'.rstrip('0').rstrip('.') if abs(x - round(x)) < 0.03 else f'{x:.2f}'
         ex_total, prev_sum, out_rows, prev_pts = 0, None, [], 0
         for i, (s, r) in enumerate(zip(steps_c, rows)):
             ctx = {**base_ctx, 'i': i}

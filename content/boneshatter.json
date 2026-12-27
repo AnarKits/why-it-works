@@ -56,7 +56,7 @@
    "short": "Partner skill",
    "adds": "sets off the Shockwave",
    "status": "theory",
-   "why": "Another attack has to fill the enemy’s stun bar first. By its own wording Boneshatter “cannot cause Stun Buildup”. It Heavy Stuns only an enemy that is already {w:Primed for Stun}, and that {w:Heavy Stun} is what sets off its Shockwave.",
+   "why": "Something has to fill the enemy’s stun bar first. Boneshatter Heavy Stuns only an enemy that is already {w:Primed for Stun}, and that {w:Heavy Stun} is what sets off its Shockwave.",
    "catch": "Which attack does that best isn’t worked out yet. The numbers on this page count the strike alone, never the Shockwave.",
    "costs": "A second attack to use before Boneshatter."
   },
@@ -72,7 +72,7 @@
    "name": "Heightened Accuracy I",
    "short": "A little more Mana",
    "why": "Half as much Accuracy again, so {hitChance} in 100 strikes land instead of {prev.hitChance}.",
-   "catch": "Worth less once your gear has Accuracy of its own. One attack now costs {cost} Mana."
+   "catch": "Probably worth less once your gear has Accuracy of its own. One attack now costs {cost} Mana."
   },
   {
    "kind": "support",
@@ -96,12 +96,12 @@
   {
    "kind": "passive",
    "name": "Singular Purpose",
-   "note": "Its Stun Buildup helps the attack you prime with, not Boneshatter."
+   "note": "Its Stun Buildup helps the attack you prime with."
   },
   {
    "kind": "passive",
    "name": "Crushing Verdict",
-   "note": "Its Stun Buildup helps the attack you prime with, not Boneshatter."
+   "note": "Its Stun Buildup helps the attack you prime with."
   },
   {
    "kind": "passive",
@@ -242,7 +242,7 @@
   },
   {
    "symptom": "You keep dying",
-   "fix": "See Staying alive, below. No step here adds Life or Resistances.",
+   "fix": "See Staying alive, below. The steps here add barely any Life and no Resistances.",
    "step": null
   }
  ],
@@ -250,7 +250,7 @@
   "Every number here is a sum, not a test. Nobody has played these steps through for us yet. Open any step to see how its number is made.",
   "The sums are done with Path of Building, a free calculator, for a level {level} {class} with a level {gem} Boneshatter, against a boss with 50% Resistances. The mace is the least the search asks for. The sums count no Accuracy from gear, so once you have some, more of your attacks will land than they say. Your Mana is counted as {mana} in all, part of it from stand-in gear. Orb prices are poe.ninja’s, from {priceDate}.",
   "The calculator ranked what helps most. We picked these steps from its ranking and read them through once. Comet’s page was gone over step by step. This one hasn’t been yet, so treat the order as a first answer.",
-  "For Boneshatter our own sum lands up to 2 in 100 away from the calculator’s figure. Where it does, the step shows the gap as a line of its own, named “Not explained”."
+  "For Boneshatter our own sum lands up to 5 in 100 away from the calculator’s figure. Where it does, the step shows the gap as a line of its own, named “Not explained”."
  ],
  "words": [
   "Boneshatter",

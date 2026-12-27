@@ -59,7 +59,7 @@
    "name": "Cold Attunement",
    "short": "No extra Mana",
    "why": "Adds a quarter of the hit again as Cold damage.",
-   "catch": "It halves Fire and Lightning damage. Ice Strike deals neither, so that costs nothing here. A quarterstaff with Fire or Lightning lines would lose half of them."
+   "catch": "It halves Fire and Lightning damage. That costs you only the Fire or Lightning your quarterstaff carries, which loses half."
   },
   {
    "kind": "support",
@@ -203,17 +203,17 @@
   },
   {
    "symptom": "You run out of Mana",
-   "fix": "Drink a Mana flask between fights. One attack costs {last.cost} Mana by the end, up from {first.cost}, and no step here adds Mana. A fix on the passive tree isn’t worked out yet.",
+   "fix": "Drink a Mana flask between fights. One attack costs {last.cost} Mana by the end, up from {first.cost}. A fix on the passive tree isn’t worked out yet.",
    "step": null
   },
   {
    "symptom": "Nothing freezes any more",
-   "fix": "Take {w:Elemental Focus} out. It stops the skill inflicting Elemental Ailments, and {w:Freeze} and {w:Chill} are two of them.",
+   "fix": "Take {w:Elemental Focus} out. It stops the skill inflicting {w:Elemental Ailments}, and Freeze and {w:Chill} are two of them.",
    "step": 5
   },
   {
    "symptom": "You keep dying",
-   "fix": "See Staying alive, below. No step here adds Life or Resistances.",
+   "fix": "See Staying alive, below. The steps here add barely any Life and no Resistances.",
    "step": null
   }
  ],

@@ -69,7 +69,11 @@ The site is **not public yet**. Switching it on is your decision and takes about
 
 ## Likely errors
 
-FILLED AT THE CHECKPOINT
+1. **The pages open as plain black-on-white text with no layout.** You opened `index.html` from inside the zip without extracting it, so the page cannot find its styles. Right-click the zip, **Extract All**, and open the page from the extracted folder. If it still happens, note which page and which browser.
+2. **After switching hosting on, the address says "404" or "There isn't a GitHub Pages site here".** GitHub needs a minute or two for the first build. Reload the **Settings, Pages** screen until it shows the green "Your site is live" line. If it never does, check that the branch is `main` and the folder is `/docs`, press **Save** again, and copy what the screen says.
+3. **A trade link opens the trade site with an error or no search filled in.** Nobody on the team pressed these links: they are built the same way as the ones you pressed in the first drawing, for the league "Conquerors of Wraeclast". A new league or a change on the trade site breaks them. Note which page and which link, and what the trade site showed.
+4. **"Report on GitHub" opens a sign-in page.** That is GitHub asking for an account; the report is filled in after signing in. With no account, use "Copy this report" beside it.
+5. **`node` "is not recognized" when rebuilding.** Node.js is not installed on that PC. It is only needed to rebuild pages, not to read them. Install the LTS version from nodejs.org, close and reopen the Command Prompt, and try again.
 
 ## How to resume
 

@@ -1,5 +1,6 @@
 {
  "slug": "comet",
+ "alt": "comet-fire",
  "kind": "skill",
  "name": "Comet",
  "class": "Sorceress",
@@ -46,10 +47,9 @@
    "card": "Living Bomb",
    "type": "fire",
    "short": "Partner skill",
-   "adds": "next Comet ×2",
-   "status": "theory",
-   "why": "When Living Bomb goes off it leaves a Fire {w:Infusion} behind, a {w:Remnant} you pick up. Your next Comet uses it to land as ice and fire together: the same damage again as Fire, over a wider area.",
-   "catch": "One Infusion feeds one Comet, and the bomb has to go off first: the enemy dies, or takes enough damage. The doubling comes from the gem’s wording and hasn’t been through the calculator yet.",
+   "adds": "next Comet ×{alt.x1}",
+   "why": "When Living Bomb goes off it leaves a Fire {w:Infusion} behind, a {w:Remnant} you pick up. Your next Comet uses it up to land as ice and fire together. Path of Building gives that Comet the same hit again as Fire, {lo} to {hi}, and counts {alt.r1} damage a second in place of {dps}.",
+   "catch": "One Infusion feeds one Comet, and the bomb has to go off first: the enemy dies, or takes enough damage. The steps below show the Comet without it, so you can check each one alone. After step 11 an Infusion is worth ×{alt.x11}, {alt.r11} in place of {r11.dps}: step 8’s Cold passives lift only the Cold half.",
    "costs": "A second skill to cast before each Comet."
   },
   {
@@ -57,7 +57,7 @@
    "kind": "weapon",
    "name": "Get a staff made for it",
    "short": "Both hands",
-   "why": "Comet lives off its weapon. Since 1.0 a staff’s line reads “more Spell Damage”, which multiplies everything else you gather. Its two extra levels lift Comet’s own hit from {prev.lo} to {prev.hi} up to {lo} to {hi}, and its Cast Speed cuts a cast from {prev.time} seconds to {time}.",
+   "why": "Comet lives off its weapon. A staff’s line reads “more Spell Damage”, which multiplies everything else you gather. Its two extra levels lift Comet’s own hit from {prev.lo} to {prev.hi} up to {lo} to {hi}, and its Cast Speed cuts a cast from {prev.time} seconds to {time}.",
    "catch": "Both hands, so no shield or focus.",
    "costs": "What a staff like this costs changes by the day. The search shows it."
   },
@@ -65,7 +65,7 @@
    "kind": "support",
    "name": "Elemental Penetration",
    "short": "A little more Mana",
-   "why": "The boss shrugs off half your Cold damage. This cuts through 30 of that 50%, so four fifths lands instead of half. Nothing else you can socket adds as much safely.",
+   "why": "The boss shrugs off half your Cold damage. This cuts through 30 of that 50%, so four fifths lands instead of half.",
    "catch": "A cast now costs {cost} Mana, up from {prev.cost}. Against enemies with less Resistance it adds less."
   },
   {
@@ -99,7 +99,7 @@
   {
    "kind": "passive",
    "name": "Breath of Ice",
-   "why": "27 more Cold penetration: 15 from Breath of Ice and 6 from each of two small passives on the way. With Elemental Penetration’s 30 that makes 57, more than the 50% the boss resists, so its Resistance stops counting at all. It also adds 31% to your increases.",
+   "why": "27 more Cold penetration: 15 from Breath of Ice and 6 from each of two small passives on the way. With Elemental Penetration’s 30 that makes 57, more than the 50% the boss resists, so its Resistance stops counting at all. It also adds 31% to your Cold increases.",
    "catch": "Against enemies with less Resistance the penetration is worth less."
   },
   {
@@ -111,7 +111,7 @@
   {
    "kind": "passive",
    "name": "Practiced Signs",
-   "why": "11% Cast Speed. A cast now takes {time} seconds.",
+   "why": "With the small passive on the way, 11% Cast Speed. A cast now takes {time} seconds.",
    "catch": "Faster casts also drain Mana faster."
   },
   {
@@ -245,7 +245,7 @@
      "shape": "passive",
      "type": "fire"
     },
-    "text": "The bomb leaves one behind. You pick it up from any distance, and it lasts 20 seconds."
+    "text": "The bomb leaves one behind, and it lasts 20 seconds once you pick it up. Path of Building’s data says Living Bomb’s can be collected from any distance."
    },
    {
     "name": "Comet",
@@ -272,7 +272,7 @@
   },
   {
    "symptom": "Your own skill is killing you",
-   "fix": "Take out {w:Extraction}, which spends a tenth of your Life on every cast, and Blood Transfusion, which pays for casts with Life.",
+   "fix": "Take out {w:Extraction}, which spends a tenth of your Life on every cast.",
    "step": null
   },
   {
@@ -294,5 +294,5 @@
   "Cold Attunement",
   "Raw Power"
  ],
- "counts": "the Comet’s own hit. The Fire half that a Fire Infusion adds is step 1 and is not in the numbers."
+ "counts": "the Comet’s own hit. The Fire half that a Fire Infusion adds is step 1. Its figures are given there and are not in the other steps’ numbers."
 }

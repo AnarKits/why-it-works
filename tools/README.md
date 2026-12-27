@@ -45,4 +45,8 @@ number). The words for each step live in `content/<slug>.json`, in the same orde
 - Critical hits, chance to hit and attack or cast time are Path of Building's.
 - A sum on a page is shown only if hit × increases × multipliers × what the boss resists, plus other damage types,
   × critical hits × chance to hit ÷ time lands within 1 in 100 of Path of Building's own figure. `make-pages.py`
-  stops if it does not. What is left over is shown as its own line, never hidden.
+  stops if it does not. Where our own links do not reach the figure, the gap is one more link in the sum, named
+  "Not explained", and the 1 in 100 is counted with that link in. Only Boneshatter has one: ×1.037 at level 41 and
+  ×1.042 at level 52, so there our links alone land up to 5 in 100 away.
+- `jobs/comet-fire.json` is Comet's job with its second stat set, "Fire-Infused", chosen (`"part": 2`). The Comet
+  page's first step quotes its figures; the page's own sums are the plain Comet's.

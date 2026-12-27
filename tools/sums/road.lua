@@ -32,7 +32,7 @@ local function skill() wipeTable(build.skillsTab.socketGroupList)
   local t=J.skill.." "..GL.."/0 1" for _,s in ipairs(sup) do t=t.."\n"..s.." 1/0 1" end
   build.skillsTab:PasteSocketGroup(t)
   for _,g in ipairs(J.also or {}) do build.skillsTab:PasteSocketGroup(g) end
-  if PART then for _,g in ipairs(build.skillsTab.socketGroupList) do local gi=g.gemList[1] gi.statSet=gi.statSet or {} gi.statSet.index=PART gi.statSetCalcs=gi.statSetCalcs or {} gi.statSetCalcs.index=PART break end end
+  if PART then for _,g in ipairs(build.skillsTab.socketGroupList) do local gi=g.gemList[1] gi.statSet=gi.statSet or {} gi.statSet.index=PART gi.statSetCalcs=gi.statSetCalcs or {} gi.statSetCalcs.index=PART local ge=gi.grantedEffect or (gi.gemData and gi.gemData.grantedEffect) if ge and ge.id then gi.statSet[ge.id]=PART gi.statSetCalcs[ge.id]=PART end break end end
   build.mainSocketGroup=1 refresh() refresh() end
 local TYPES={"Physical","Lightning","Cold","Fire","Chaos"}
 local ELEM={Lightning=true,Cold=true,Fire=true}

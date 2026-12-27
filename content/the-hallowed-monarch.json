@@ -33,7 +33,7 @@
  ],
  "verdict": {
   "keep": "Keep it if you play attacking minions",
-  "text": "Its skill adds Fire damage to every attack your linked minion makes, and the minion takes much less damage."
+  "text": "Its skill adds Fire damage to your linked minion’s attacks, and the minion takes much less damage."
  },
  "lines": [
   {
@@ -48,7 +48,7 @@
   },
   {
    "text": "+(10-15) to all Attributes",
-   "means": "Helps you meet what gems and gear ask for.",
+   "means": "Not counted here.",
    "read": true
   },
   {
@@ -58,12 +58,12 @@
   },
   {
    "text": "50% increased Light Radius",
-   "means": "Nothing that matters.",
+   "means": "Not counted here.",
    "read": true
   },
   {
    "text": "On Killing a Rare monster, a random Linked Minion gains its Modifiers for 60 seconds",
-   "means": "Kill a rare monster and your linked minion borrows its powers for a minute. Path of Building can’t count this line, so neither can we.",
+   "means": "Kill a rare monster and your linked minion borrows its powers for a minute.",
    "read": false
   }
  ],
@@ -96,22 +96,22 @@
   },
   {
    "name": "Wolf Pack",
-   "text": "Companions that stay with you."
+   "text": "Companions."
   },
   {
    "name": "Skeletal Brute",
-   "text": "Fewer, heavier blows, and it can stun."
+   "text": "Hard-hitting, and it can stun."
   }
  ],
  "withNote": "The minion has to attack, and enemies have to be able to hit it. None of these is worked out yet.",
  "waste": [
   {
    "name": "Skeletal Frost Mage",
-   "text": "Doesn’t attack, and the Fire only counts on attacks. The same goes for Skeletal Storm Mage and Skeletal Cleric."
+   "text": "Doesn’t attack, and Path of Building’s data names the Fire as attack damage."
   },
   {
    "name": "Ravenous Swarm",
-   "text": "The game calls its swarms untargetable, and the link needs a minion that can be damaged."
+   "text": "The game calls its swarms untargetable, and the link targets an ally. Not tried."
   }
  ],
  "build": [
