@@ -6,7 +6,7 @@ A new session starts cold and reads this file first. Update it at every checkpoi
 
 ## Stage
 
-First playable. Updated 27 December 2026, 18:45 UTC. Design is finished and its plan review is done (one round; outcomes in the decision log and in `build-plan.md` under "Plan review"). Every stage after Concept shares one checkpoint, at 5pm US Central (23:00 UTC) the same day. An hourly scheduled task restarts the work after any stop; a one-off wrap-up fires at 22:35 UTC: from then on no new work, only status, snapshot, push, the private preview and the checkpoint summary, and the hourly task is turned off.
+Full build. Updated 27 December 2026, 20:15 UTC. First playable was handed back at 18:55 UTC (decision log). Work stopped at about 19:05 UTC on the usage limit and started again at 20:12 UTC, when the owner wrote "Keep going till 5PM or done with project." Every stage after Concept shares one checkpoint, at 5pm US Central (23:00 UTC) the same day. An hourly scheduled task restarts the work after any stop; a one-off wrap-up fires at 22:35 UTC: from then on no new work, only status, snapshot, push, the private preview and the checkpoint summary, and the hourly task is turned off.
 
 ## Done
 
@@ -58,10 +58,10 @@ Unfinished in the drawing, for Design to settle: staying alive (Life and Resista
 
 ## Next
 
-1. First playable, now: the site builder is making `site/` and `docs/` from `build-plan.md` (thin version first: the skill page, Home with search, `name.html`). When it hands back: run `node site/build.js` and `node --test site/test/`, look at its screenshots, route issue-board rows (row 4 is routed to it).
-2. Full build: the item page for the two items, "I played this" (texts in `writing.md` section 5), `.github/ISSUE_TEMPLATE/played.yml` (answer field required; the `played` label does not exist on GitHub yet: the owner or a later session makes it), "How we work it out" (`writing.md` section 4), `404.html`, tree pan and zoom, the fixed lines from `writing.md` in place of working text.
-3. Polish: reviewer (also runs the tests: no tester is staffed), first-time player, fixes, `release-guide.md`, the retro questions in each job's last brief, a snapshot under `snapshots/`, the private preview.
-4. Open gaps the writer marked in `writing.md` section 9: no contact other than GitHub; no named place to post a copied report; Grinding Gear Games' fan-site rules were not read, so "not connected with" is our own wording.
+1. Full build, now (the site builder's round 2, brief in the decision log's words: the item page for the two items and both on Home, "I played this" with `.github/ISSUE_TEMPLATE/played.yml`, "Ask for this one" with `ask.yml`, "How we work it out", the page foot, `404.html`, the writer's fixed lines, the phone read-out fault, script that is safe in a sandboxed frame). Tree pan and zoom is cut from this round (first in the cut order). When it hands back: run `node site/build.js` and `node --test site/test/`, look at its `r2-` screenshots, commit, push, refresh the private preview.
+2. A researcher is checking every hand-written sentence on the seven pages against the game's own wording in the page data and Path of Building's data. Its findings go to the producer as data builder: cut or soften, never add.
+3. Polish: reviewer (also runs the tests: no tester is staffed) and first-time player at the same time; fixes; `release-guide.md` (begun: Setup and run, Publish steps, How to resume are written); the retro questions in each job's last brief; a snapshot under `snapshots/`; the private preview (exists: https://claude.ai/artifact/G6PTtL3GR2iNT8VvwaaRMX, made from `docs/` by copying it and adding one tag to each page).
+4. Open gaps the writer marked in `writing.md` section 9: no contact other than GitHub; no named place to post a copied report.
 
 ## Decision log
 
@@ -119,6 +119,7 @@ One row per decision. "Owner" is the person the project belongs to. Rows dated "
 | 27 Dec 2026 | Issue board rows 7 to 12 (site builder): the weapon line's unfilled token (fixed in the data); sums that miss when keyed from the shown figures (fixed: a factor shows three decimals only where two would throw the sum off; the rule is now for the shown figures and 205 of 205 pass); two sentences of the contract that did not match the data (corrected); the reading on an attack page starts at step 1 (decided by the producer in the UI designer's place); two column widths (taken as built). Rows 13 and 14 routed to the writer. | Checked facts. | Producer |
 | 27 Dec 2026 | Cut: "I have this" (a tick on each step). It is not in In version one, it adds a second control beside "I played this" that reads like it (the UI designer's own objection), and it needs the browser to keep data. | The owner's complaint about noise; nothing in the concept asks for it. Owner's to overturn. | Producer |
 | 27 Dec 2026 | Refused for version one, site builder's ideas: a print sheet; remembering the chosen level (already cut in the plan review). Accepted: the build refuses a sum that misses (it is a test already; the builder may make the build stop on it). | Scope. | Producer |
+| 27 Dec 2026 | The owner, at about 20:10 UTC: "Keep going till 5PM or done with project." | | Owner |
 
 ## Snapshots
 
