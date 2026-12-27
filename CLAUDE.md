@@ -1,0 +1,23 @@
+# Why it works: notes for Claude Code
+
+A free public website for Path of Exile 2: start from a skill or a found item, get ordered steps with the sum behind each number. Run as a dev-team project (the `dev-team` skill). **Read `status.md` first**: it holds the stage, what is open, what is next and every decision. `concept.md` is the one brief.
+
+## The owner
+
+Strong sense of product and of the game's economy, little coding experience. Explain in plain words, lead with the answer, keep replies short, and do the work instead of handing him steps. He wants critical pushback, not agreement. Call him "the owner" in files: this repository is public.
+
+## Rules that hold
+
+- **Nothing is built that he has not signed off.** The Concept sign-off is never skipped. Results are reported as passed, failed or not tested.
+- **No false numbers.** Every number is a Path of Building sum with the sum shown, dated by game version. Labels: theory, adds up on paper, seen working in game. Nobody on the team can play the game; only the owner or a visitor can.
+- **Check it is Path of Exile 2, and current.** Game data ages fast (see `concept/README.md`, "A mistake worth remembering"). Never state a game fact from memory.
+- **Sources:** Path of Building's open data (MIT) and our own sums. Nothing copied from guide sites. A site that refuses automated readers is not read through a go-between; a page the owner opens himself may be read, and facts are restated in our words with a link. poe.ninja: economy lists only, only through the hourly job in the Rook repository, never from a visitor's device. No automated visit to the trade site: links are pressed by a person.
+- **No Grinding Gear Games art or logos.** Our own marks.
+- **Private stays private:** never the owner's email or anything private in this repository. A contact address must be a mailbox of its own.
+- **No spending without the owner's say.**
+- **`main` is pushed to directly** (the owner's instruction, 27 Dec 2026). Do not open pull requests unless asked.
+
+## Working here
+
+- `concept/drawing/`: the clickable drawing (one self-contained `index.html`, built by `build.py` from `page.html`, `f_*.js` and `data.js`). `concept/sums/`: how the numbers were made. `concept/README.md` explains both.
+- The sister project Rook (AnarKits/Rook, parked) publishes the orb price file this project reads.

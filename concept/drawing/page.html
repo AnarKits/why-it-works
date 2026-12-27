@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why it works concept</title>
+<meta name="claude:search" content="Concept drawing of a Path of Exile 2 build site: start from a skill or a unique item, see its facts at a glance, then what to do in order with what each step adds and costs.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Alegreya:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ground:#1f2120;--field:#282b29;--rule:#3b3f3c;--edge:#7d827c;--text:#e9e4d9;--soft:#b0aca0;--gain:#a3cfb8;--fire:#e08d62;--cold:#86b6e3;--lightning:#e2cf6e;--chaos:#c792d8;--phys:#bdb7aa;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{background:var(--ground);color:var(--text);font:400 19px/1.5 "Alegreya Sans",Candara,"Segoe UI",sans-serif;font-variant-numeric:lining-nums}
+.col{max-width:800px;margin:0 auto;padding:0 22px}body.w .col{max-width:1100px}
+/* our own marks: a gem is a diamond, a support an empty diamond, a passive a ring, an item a box */
+.g{display:inline-block;width:11px;height:11px;flex:none;margin-right:11px;border:1.5px solid var(--soft);vertical-align:1px}
+.g.gem,.g.sup{transform:rotate(45deg);width:10px;height:10px}.g.gem{background:var(--c,var(--soft));border-color:var(--c,var(--soft))}
+.g.pas{border-radius:50%}.g.itm{border-radius:2px}
+h1,h2,.name,.nm{font-family:Alegreya,Georgia,serif;font-weight:500;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,46px)}h2{font-size:26px;margin:54px 0 14px}
+p{max-width:640px}
+a,button{color:inherit;font:inherit}button{background:none;border:0;padding:0;cursor:pointer;text-align:left}
+a{text-decoration-color:var(--edge);text-underline-offset:4px;text-decoration-thickness:1px}a:hover{text-decoration-color:currentColor}
+:focus-visible{outline:2px solid var(--gain);outline-offset:3px;border-radius:2px}
+.soft{color:var(--soft)}.gain{color:var(--gain)}.num{font-variant-numeric:lining-nums tabular-nums}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+header .col{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-block:18px}
+header a{text-decoration:none;color:var(--soft);min-height:44px;display:flex;align-items:center}header a:hover{color:var(--text)}
+main{padding:40px 0 90px;min-height:70vh}
+input[type=search]{width:100%;max-width:640px;display:block;font:inherit;font-size:21px;color:var(--text);background:var(--field);border:1px solid var(--edge);border-radius:3px;padding:13px 16px;margin:24px 0 10px}
+input::placeholder{color:var(--soft);opacity:1}
+.kinds{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:26px}
+.kinds button{min-height:44px;color:var(--soft)}.kinds button:hover{color:var(--text)}
+.kinds [aria-pressed=true]{color:var(--text);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+.back{display:inline-flex;align-items:center;min-height:44px;margin:-18px 0 14px;color:var(--soft)}
+.lead{font-size:21px;margin-top:12px;text-wrap:pretty}
+/* rows: a name with a line under it, and one or two facts to the right */
+.rows{list-style:none;padding:0;margin-top:10px;border-top:1px solid var(--rule)}
+.rows>li{border-bottom:1px solid var(--rule)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 140px 150px 80px;column-gap:22px;align-items:baseline;padding:13px 0;text-decoration:none}
+.row .name{font-size:24px;display:block}.row .sub,.sub{display:block;color:var(--soft)}
+.row .k{color:var(--soft)}.row .l{color:var(--soft);text-align:right}
+a.row:hover .name{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.row.plain{grid-template-columns:minmax(0,1fr) 170px 92px}.row.plain .name{font:inherit;font-size:inherit}.row .s{color:var(--gain)}.row .name .g{vertical-align:3px}
+.more{min-height:44px;margin-top:14px;text-decoration:underline;text-decoration-color:var(--edge);text-underline-offset:4px}
+/* facts at a glance */
+.facts{display:grid;grid-template-columns:max-content minmax(0,1fr);margin-top:28px;border-bottom:1px solid var(--rule)}
+.facts dt,.facts dd{padding:9px 0;border-top:1px solid var(--rule)}.facts dt{color:var(--soft);padding-right:30px}
+/* what goes wrong, and the answer */
+.fixes{display:grid;grid-template-columns:240px minmax(0,1fr);border-bottom:1px solid var(--rule)}
+.fixes dt,.fixes dd{padding:11px 0;border-top:1px solid var(--rule)}.fixes dt{font-weight:500;padding-right:30px}
+/* the steps */
+.heads,.step{display:grid;grid-template-columns:12px 20px minmax(0,1fr) 116px 76px 76px;column-gap:14px;align-items:baseline}.step .g{margin:.5em 0 0;align-self:start}
+.heads{color:var(--soft);font-size:17px;line-height:1.25;padding-bottom:9px;align-items:end}
+.heads span:nth-child(n+4),.step .adds,.step .dmg,.step .mana{text-align:right}.step .adds{font-weight:700;font-size:21px;line-height:1.3}
+.road{list-style:none;padding:0;border-top:1px solid var(--rule)}.road>li{border-bottom:1px solid var(--rule)}
+.step{width:100%;padding:12px 0}.step .n{color:var(--soft)}.step .mana{color:var(--soft)}
+.step:hover .nm{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.step .nm{font:inherit;display:block}
+.done .nm{color:var(--soft)}.done .n{color:var(--gain)}
+.open .step{padding-top:20px}.open .nm{font:500 25px/1.2 Alegreya,Georgia,serif}
+.body{padding:2px 0 26px 60px}.body p+p{margin-top:9px}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:8px 20px;background:var(--text);color:var(--ground);font-weight:700;border-radius:3px;text-decoration:none}.btn:hover{background:#fff}
+.acts a:not(.btn){min-height:44px;display:inline-flex;align-items:center}
+.plain p{margin-top:14px}.plain strong{font-weight:700}
+/* the readout that follows the step you are on */
+.split{display:grid;grid-template-columns:minmax(0,1fr) 250px;column-gap:60px;align-items:start}
+.rail{position:sticky;top:22px;margin-top:6px}
+.read{border:1px solid var(--edge);border-radius:4px;padding:18px 20px 20px}
+.read .big{font:500 42px/1.05 Alegreya,Georgia,serif;margin-top:6px}
+.meter{height:3px;background:var(--rule);margin:14px 0 2px}.meter i{display:block;height:100%;background:var(--gain)}
+.read dt{color:var(--soft);font-size:17px;margin-top:12px}.read dd{margin:0}
+.rail nav{margin-top:20px;display:grid;justify-items:start}.rail nav button{color:var(--soft);min-height:36px}.rail nav button:hover{color:var(--text)}
+.bar{display:none}
+/* what to wear, laid out the way the game lays out your gear */
+.doll{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;grid-template-areas:"weapon helmet offhand" "weapon body offhand" "gloves belt boots" "ring1 amulet ring2"}
+.slot{border:1px solid var(--rule);border-radius:4px;padding:12px 14px 13px;min-height:116px;display:flex;flex-direction:column;gap:1px}
+.slot.known{border-color:var(--edge)}.slot.none{color:var(--soft)}.slot .sl{color:var(--soft);font-size:16px;display:flex;justify-content:space-between;gap:10px}.slot .sl .gain{font-size:18px}
+.slot .sa{margin-top:auto;padding-top:8px}.slot .sa a{min-height:30px}
+.ends{display:grid;grid-template-columns:1fr 1fr;column-gap:44px;margin-bottom:8px}h3{font:500 21px/1.3 Alegreya,Georgia,serif;margin:22px 0 8px}
+.links{list-style:none;margin:0 0 0 4px;padding:0;border-left:1px solid var(--edge)}.links li{padding:5px 0 5px 18px;position:relative;display:flex;align-items:baseline;gap:0 10px;flex-wrap:wrap}.links li::before{content:"";position:absolute;left:0;top:1.05em;width:11px;border-top:1px solid var(--edge)}.links .g{margin-right:10px}.links.flat{border-left:0;margin-left:0}.links.flat li{padding-left:0}.links.flat li::before{display:none}.lk0{margin-bottom:5px}.links+.lk0{margin-top:14px}
+/* an item as it reads in the game, with what each line means beside it */
+.item{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);column-gap:28px}
+.ihead,.iline{background:var(--field);text-align:center;padding:11px 20px;font-family:Alegreya,Georgia,serif;font-size:20px;line-height:1.3}
+.ihead{padding:20px 20px 16px;border-bottom:1px solid var(--edge);border-radius:4px 4px 0 0}.ihead .name{display:block;font-size:26px}.ihead .soft{display:block;font-family:"Alegreya Sans",sans-serif;font-size:17px}
+.iline.last{border-radius:0 0 4px 4px;padding-bottom:18px}
+.inote{align-self:center;color:var(--soft);padding:6px 0}
+/* what an item says, and what that means */
+.says{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);border-bottom:1px solid var(--rule)}
+.says dt,.says dd{padding:11px 0;border-top:1px solid var(--rule)}.says dt{font-family:Alegreya,Georgia,serif;font-size:20px;padding-right:30px}.says dd{color:var(--soft)}
+.note{color:var(--soft);font-size:17px;margin-top:12px}
+footer{color:var(--soft);font-size:17px;padding-bottom:40px}
+/* which level you are */
+.lvl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:26px}.seg{display:inline-flex;border:1px solid var(--edge);border-radius:4px;overflow:hidden}
+.seg button{min-height:44px;padding:0 18px;border-left:1px solid var(--edge)}.seg button:first-child{border-left:0}.seg [aria-pressed=true]{background:var(--text);color:var(--ground);font-weight:700}
+/* a name you can tap for the game's own words */
+button.w{text-decoration:underline dotted var(--edge);text-underline-offset:4px;text-decoration-thickness:1px}button.w:hover{text-decoration-style:solid;text-decoration-color:currentColor}
+.card{background:var(--field);border-radius:4px;padding:14px 18px 15px;text-align:center;font-family:Alegreya,Georgia,serif;font-size:19px;line-height:1.3}
+.card .ck{display:block;font-family:"Alegreya Sans",sans-serif;font-size:15px;color:var(--soft)}.card .cn{display:block;font-size:22px;margin-bottom:8px;padding-bottom:9px;border-bottom:1px solid var(--edge)}
+.card p{max-width:none;margin:0;padding:3px 0}.card p.cl{font-family:"Alegreya Sans",sans-serif;font-size:15px;color:var(--soft);padding-top:9px}.card hr{border:0;border-top:1px solid var(--rule);margin:6px 30px}.card.prose{text-align:left;font-family:inherit;font-size:17px;line-height:1.45}.card.prose p{padding:4px 0}
+.card .cf{display:block;margin-top:9px;font-family:"Alegreya Sans",sans-serif;font-size:14px;color:var(--soft)}
+#pop{position:absolute;z-index:5;width:min(370px,calc(100vw - 24px));border:1px solid var(--edge);border-radius:6px;box-shadow:0 14px 44px rgba(0,0,0,.55);background:var(--field)}#pop .x{position:absolute;top:2px;right:4px;width:40px;height:40px;text-align:center;color:var(--soft);font-size:22px}#pop .card{padding-top:18px}
+/* an open step: our reason on the left, the game's words on the right, the sum underneath */
+.two{display:grid;grid-template-columns:minmax(0,1fr) 250px;column-gap:26px;align-items:start}.two .card{font-size:17px;padding:12px 14px 13px}.two .card .cn{font-size:19px}
+.way{color:var(--soft);font-size:17px;margin-top:9px}
+details.how{margin-top:18px;border-top:1px solid var(--rule)}details.how summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:9px;list-style:none;text-decoration:underline;text-decoration-color:var(--edge);text-underline-offset:4px;text-decoration-thickness:1px}details.how summary::-webkit-details-marker{display:none}details.how summary::before{content:"+";color:var(--soft);width:12px;text-decoration:none;display:inline-block}details.how[open] summary::before{content:"−"}
+.sum{display:grid;grid-template-columns:minmax(44%,1fr) minmax(0,auto);column-gap:0;margin:2px 0 4px}.sum dt,.sum dd{padding:7px 0;border-top:1px solid var(--rule)}.sum dt{color:var(--soft);padding-right:22px}.sum dd{text-align:right}.sum .s2{display:block;color:var(--soft);font-size:16px}.sum .chg{color:var(--gain)}.sum dt.chg::after{content:"this step";font-size:15px;margin-left:.6em;white-space:nowrap}.sum .tot{border-top:1px solid var(--edge);font-weight:700;color:var(--text)}
+/* the order you press things in */
+.rot{list-style:none;padding:0;margin-top:6px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;counter-reset:r}.rot li{counter-increment:r;border:1px solid var(--rule);border-radius:4px;padding:12px 14px 13px}.rot li::before{content:counter(r);display:block;color:var(--soft);font-size:16px}.rot .nm{font-size:21px;display:block}.rot .sub{font-size:17px}
+/* the passive tree, drawn as dots and lines */
+.tree{position:relative;border:1px solid var(--rule);border-radius:4px;background:#191b1a;overflow:hidden}.tree svg{display:block;width:100%;height:560px;touch-action:pan-y;cursor:grab}.tree svg.drag{cursor:grabbing}
+.te{fill:none;stroke:#3a3e3b;stroke-width:1px;vector-effect:non-scaling-stroke}.te.on{stroke:var(--gain);stroke-width:2.5px}.te.soon{stroke:var(--gain);stroke-width:1.5px;stroke-dasharray:3 4;opacity:.7}
+.tn{fill:#565b57}.tn.k1{fill:#191b1a;stroke:#8d928c;stroke-width:1.5px;vector-effect:non-scaling-stroke}.tn.k2{fill:#191b1a;stroke:var(--text);stroke-width:2px;vector-effect:non-scaling-stroke}.tn.k3{fill:none;stroke:#565b57;stroke-width:1px;vector-effect:non-scaling-stroke}
+.tn.on{fill:var(--gain);stroke:var(--gain)}.tn.soon{fill:#191b1a;stroke:var(--gain);stroke-width:1.5px;vector-effect:non-scaling-stroke}.tn.st{fill:none;stroke:var(--text);stroke-width:2px;vector-effect:non-scaling-stroke}.tsel{fill:none;stroke:var(--text);stroke-width:2px;vector-effect:non-scaling-stroke}
+.tl{fill:var(--text);font-family:"Alegreya Sans",sans-serif;paint-order:stroke;stroke:#191b1a;stroke-width:4px;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none}.tl.soon{fill:var(--soft)}.tl.short{display:none}
+.tctl{position:absolute;top:10px;left:10px;display:flex;gap:6px}.tctl button{min-width:40px;height:40px;padding:0 12px;text-align:center;background:var(--field);border:1px solid var(--edge);border-radius:4px}
+.tside{display:grid;grid-template-columns:minmax(0,1fr) 280px;column-gap:26px;align-items:start;margin-top:4px}.tside .card{font-size:17px}.tsteps{list-style:none;padding:0;border-top:1px solid var(--rule)}.tsteps li{border-bottom:1px solid var(--rule)}.tsteps button{width:100%;min-height:44px;display:flex;justify-content:space-between;gap:14px;align-items:baseline;padding:7px 0}.tsteps button:hover .tnm{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}.tsteps [aria-pressed=true] .tnm{font-weight:700}
+.slot .sa a{display:inline-block}
+@media(max-width:1000px){.split{display:block}.rail{display:none}.hasbar{padding-bottom:120px}
+ .bar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:2;background:var(--field);border-top:1px solid var(--edge);padding:7px 22px 10px}
+ .bar p{font-size:15px;color:var(--soft)}.bar div{display:flex;justify-content:space-between;gap:12px;max-width:760px}.bar b{display:block;font-weight:500;font-size:19px;line-height:1.25}.bar div span span{font-size:15px;color:var(--soft)}}
+@media(max-width:760px){.two,.tside{grid-template-columns:minmax(0,1fr)}.two .card,.tside .card{margin-top:14px}.rot{grid-template-columns:1fr}.tree svg{height:430px}.tl.long{display:none}.tl.short{display:inline}}
+@media(max-width:640px){.ends{grid-template-columns:1fr}.seg button{padding:0 13px}body{font-size:18px}main{padding-top:20px}.back{margin-top:-6px}h2{margin-top:44px}.kinds{gap:0 20px}
+ .row,.row.plain{grid-template-columns:minmax(0,1fr) auto;column-gap:14px}.row.plain>span:first-child{grid-column:1}.row.plain .l{grid-column:2;grid-row:1}.row .k{grid-column:1;grid-row:2}.row .l{grid-column:2;grid-row:2}.row .s{grid-column:1/3;grid-row:3}.row>span:first-child{grid-column:1/3}
+ .facts{grid-template-columns:6.8em minmax(0,1fr)}.facts dt{padding-right:14px}.fixes dt,.says dt{padding-right:0}
+ .heads,.step{grid-template-columns:11px 17px minmax(0,1fr) auto;column-gap:9px}
+ .step .g{grid-column:1;grid-row:1}.step .n{grid-column:2;grid-row:1}.heads span:nth-child(4),.step .adds{grid-column:4;grid-row:1}.heads span:nth-child(5),.step .dmg{grid-column:4;grid-row:2}.heads span:nth-child(6),.step .mana{display:none}
+ .step .what{grid-column:3;grid-row:1/3}.doll{grid-template-columns:1fr;grid-template-areas:none}.doll .slot{grid-area:auto!important;min-height:0}.item{grid-template-columns:1fr}.item .inote{background:var(--field);text-align:center;padding:0 20px 12px}.item .inote.h{display:none}.iline.last{border-radius:0;padding-bottom:11px}.item .inote:last-child{border-radius:0 0 4px 4px;padding-bottom:18px}.fixes{grid-template-columns:minmax(0,1fr)}.fixes dt{padding-bottom:0}.fixes dd{border-top:0;padding-top:2px}.body{padding-left:46px}
+ .says{grid-template-columns:minmax(0,1fr)}.says dt{padding-bottom:0}.says dd{border-top:0;padding-top:3px}}
+</style>
+</head>
+<body>
+<header><div class="col"><a href="#">Why it works</a><a href="#how">How we work it out</a></div></header>
+<main><div class="col" id="app"></div></main>
+<footer><div class="col">Concept drawing. Comet and The Hallowed Monarch are worked out; the other names are there to browse. Not made by or connected with Grinding Gear Games.</div></footer>
+<script>
+{
+const app=document.getElementById('app'),KEY='wiw-concept-3',LEAGUE='Conquerors of Wraeclast';
+let st={have:[]},kind='All skills',find='',all=false,open=null;
+try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');if(Array.isArray(s.have))st.have=s.have}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+// name, group, kind, level you get it, what it does, page
+const SKILLS=[
+['Comet','Cold','Cold spell',41,'Call a mass of ice down from the sky.','comet','Adds up on paper'],
+['Volcano','Fire','Fire spell',1,'Raise a volcano that keeps spraying molten rock. Slam it and it sprays again.'],
+['Tornado','Physical','Physical spell',41,'A storm that drags enemies in and soaks up the elements it crosses.'],
+['Spiral Volley','Physical','Bow attack',52,'Spin, and loose a whole volley of arrows in a circle.'],
+['Wolf Pack','Minions','Minions',26,'Run with a pack of wolves.'],
+['Hammer of the Gods','Physical','Mace attack',52,'Earn enough Glory and a giant hammer falls from the sky.'],
+['Eye of Winter','Cold','Cold spell',52,'An eye of ice that flings out shards as it flies.'],
+['Gas Arrow','Chaos','Bow attack',22,'Shoot a cloud of poison gas, then set it alight.'],
+['Lightning Arrow','Lightning','Bow attack',1,'An arrow whose lightning jumps from enemy to enemy.'],
+['Boneshatter','Physical','Mace attack',1,'Stun an enemy hard enough and the blow bursts into a shockwave.'],
+['Flameblast','Fire','Fire spell',52,'Hold it, and the explosion around you keeps growing.'],
+['Ball Lightning','Lightning','Lightning spell',41,'A slow ball that zaps everything near it on the way past.'],
+['Living Bomb','Fire','Fire spell',6,'Plant a seed of fire in an enemy and wait for it to go off.'],
+['Skeletal Reaver','Minions','Minions',31,'Skeletons that fly into a rage when you tell them to.'],
+['Storm Lance','Lightning','Spear attack',14,'Throw a spear that sticks in the ground and shocks whatever comes near.'],
+['Essence Drain','Chaos','Chaos spell',6,'A bolt that eats away at an enemy over time.'],
+['Tempest Bell','Physical','Quarterstaff attack',6,'Build a combo, then drop a giant bell on them.'],
+['Bone Cage','Physical','Physical spell',6,'Ring yourself in bone spikes that pin whatever touches them.'],
+['Firestorm','Fire','Fire spell',41,'Rain fire over an area. Feed it other elements and it changes.'],
+['Raise Zombie','Minions','Minions',14,'Turn a corpse into a short-lived zombie.']];
+const ITEMS=[
+['The Hallowed Monarch','','Unique helmet',54,'Link yourself to a minion, and let it steal the powers of rare monsters.','monarch','From its wording'],
+['Coward’s Legacy','','Unique belt',40,'Counts you as nearly dead, even at full Life.'],
+['Fireflower','','Unique amulet',52,'Burns you each time you set an enemy alight.'],
+['Elevore','','Unique helmet',33,'Uses a charm for you whenever you deflect a hit.'],
+['Threaded Light','','Unique focus',6,'The more Spirit you have, the harder your spells hit.'],
+['Ming’s Heart','','Unique ring',20,'Adds Chaos damage to everything, for a fifth of your Life.'],
+['Thrillsteel','','Unique helmet',27,'Onslaught, all the time.'],
+['Crown of the Victor','','Unique helmet',5,'One more level on every skill.']];
+const T=(id,min)=>({type:'and',filters:[{id,value:{min},disabled:false}],disabled:false});
+const STAFF={status:{option:'available'},stats:[T('explicit.stat_2254480358',2),T('explicit.stat_2974417149',80),T('explicit.stat_2891184298',19)],filters:{type_filters:{filters:{category:{option:'weapon.staff'},rarity:{option:'nonunique'}}},req_filters:{filters:{lvl:{max:65}}}}};
+const U=(name,type)=>({status:{option:'available'},name,stats:[{type:'and',filters:[],disabled:false}],filters:{},type});
+// name, kind, short price, adds, damage a second after it, seconds Mana lasts after it, why, price, search
+const ROAD=[
+['Cast Living Bomb first','Partner skill, from level 6','','next Comet ×2',0,0,'When Living Bomb goes off it leaves a Fire Infusion behind, a remnant you pick up. Your next Comet uses it to land as ice and fire together: the same damage again as Fire, over a wider area.','One Infusion feeds one Comet, and the bomb has to go off first: the enemy dies, or takes enough damage. Planting it takes 0.6 seconds and 46 Mana. The doubling comes from the gem’s wording and hasn’t been through the calculator yet.'],
+['Get a staff made for it','Weapon','Both hands','+189%',285,27,'Comet lives off its weapon. Look for “+2 to Level of all Cold Spell Skills” first, then 80% Spell Damage and 20% Cast Speed. The Cast Speed also cuts a cast from 2.4 seconds to 2.','Both hands, so no shield or focus. What it costs changes by the day; the search shows it.',STAFF],
+['Elemental Penetration','Support gem','A little more Mana','+60%',456,18,'Cuts through 30% of an enemy’s Resistances. Nothing else you can socket adds as much safely.','A cast now costs 138 Mana, up from 115.'],
+['Concentrated Area','Support gem','Half the area','+30%',592,18,'Packs the blast into a smaller space, for 30% more damage.','Half the area, so aim matters more.'],
+['Elemental Focus','Support gem','Third socket','+25%',740,18,'25% more Elemental damage.','No more freezing, burning or shocking from Comet. The third socket needs a Lesser Jeweller’s Orb, which costs next to nothing.'],
+['Chaos Attunement','Support gem','Fourth socket, about 2 Exalted','+20%',888,13,'Adds a fifth of your damage again as Chaos.','A cast now costs 165 Mana. The fourth socket needs a Greater Jeweller’s Orb, about 2 Exalted.'],
+['Elemental Force','Passive','8 points','+34%',1193,14,'20% more Elemental Damage, plus what the small passives on the way there add.','8 passive points along the passive tree from where a Sorceress starts. It also adds 3% to your Resistances.'],
+['All Natural','Passive','10 points','+17%',1398,14,'30% more Elemental Damage, and 5% to your Resistances.','10 more passive points.'],
+['Potent Incantation','Passive','7 points','+19%',1670,14,'25% more Spell Damage.','7 more passive points.'],
+['Practiced Signs','Passive','2 points','+9%',1823,12,'8% Cast Speed. A cast now takes 1.8 seconds.','2 points. Faster casts also drain Mana faster.'],
+['Efficient Casting','Passive','5 points','Mana ×2',1823,24,'Each cast costs 121 Mana, down from 165, and your Mana comes back faster. You can keep casting for twice as long.','5 points that add no damage.'],
+['Considered Casting','Support gem','Fifth socket, about 154 Exalted','+15%',2091,25,'Each Comet hits 35% harder and casts 15% slower.','The fifth socket needs a Perfect Jeweller’s Orb, about 154 Exalted. A cast takes 2.2 seconds again, and costs 140 Mana.']];
+const GET={'Support gem':'You make a support gem from an Uncut Support Gem, and socket it into Comet.','Passive':'You’ll find it on the passive tree.'};
+// after each step: damage a second, seconds a cast, Mana a cast, seconds Mana lasts, passive points spent, Exalted spent on sockets
+const AFTER=[[99,2.4,93,152,0,0],[285,2,115,27,0,0],[456,2,138,18,0,0],[592,2,138,18,0,0],[740,2,138,18,0,0],[888,2,165,13,0,2],[1193,2,165,14,8,2],[1398,2,165,14,18,2],[1670,2,165,14,25,2],[1823,1.8,165,12,27,2],[1823,1.8,121,24,32,2],[2091,2.2,140,25,32,156]];
+const GL={'Weapon':'itm','Support gem':'sup','Passive':'pas'};
+const glyph=r=>r[1].startsWith('Partner')?'<i class="g gem" style="--c:var(--fire)"></i>':`<i class="g ${GL[r[1]]}"></i>`;
+const secs=x=>x>=90?(x/60).toFixed(1)+' minutes':x+' seconds';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const n=x=>x.toLocaleString('en-GB');
+const norm=s=>s.toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9 ]/g,' ').trim();
+const far=(a,b)=>{let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const m=[i];for(let j=1;j<=b.length;j++)m[j]=Math.min(p[j]+1,m[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=m}return p[b.length]};
+function match(q,text){const W=norm(text).split(/ +/);return norm(q).split(/ +/).filter(Boolean).every(x=>W.some(w=>w.includes(x)||(x.length>4&&far(x,w)<=(x.length>7?2:1))))}
+const COL={Fire:'fire',Cold:'cold',Lightning:'lightning',Chaos:'chaos',Physical:'phys'};
+const mark=e=>e[1]?`<i class="g gem"${COL[e[1]]?` style="--c:var(--${COL[e[1]]})"`:''}></i>`:'<i class="g itm"></i>';
+const entry=e=>`<li><a class="row" href="#${e[5]||'later/'+encodeURIComponent(e[0])}"><span><span class="name">${mark(e)}${e[0]}</span><span class="sub">${e[4]}</span></span><span class="k">${e[2]}</span><span class="s">${e[6]||''}</span><span class="l num">level ${e[3]}</span></a></li>`;
+const hay=e=>[e[0],e[1],e[2],e[4]].join(' ');
+const KINDS=['All skills','Fire','Cold','Lightning','Physical','Chaos','Minions','Unique items'];
+function results(){
+ if(norm(find)){const s=SKILLS.filter(e=>match(find,hay(e))),i=ITEMS.filter(e=>match(find,hay(e)));
+  return s.length+i.length?`<ul class="rows" style="margin-top:26px">${i.map(entry).join('')}${s.map(entry).join('')}</ul>`:`<p style="margin-top:26px">Nothing in this drawing matches “${esc(find)}”. Try a skill, an item, or a word such as ice or helmet.</p>`}
+ const L=kind==='Unique items'?ITEMS:SKILLS.filter(e=>kind==='All skills'||e[1]===kind),cut=kind==='All skills'&&!all?7:99;
+ return `<div class="kinds" role="group" aria-label="Show">${KINDS.map(k=>`<button data-kind="${k}" aria-pressed="${k===kind}">${k}</button>`).join('')}</div><ul class="rows">${L.slice(0,cut).map(entry).join('')}</ul>${L.length>cut?'<button class="more" data-all>More skills</button>':''}`}
+const home=()=>`<h1>What do you want to play?</h1><p class="lead">Pick a skill, or type in an item you found. You get the steps that make it work, in order, with what each one adds and what it costs you.</p><input id="find" type="search" autocomplete="off" aria-label="Find a skill or an item" placeholder="A skill, or an item you found" value="${esc(find)}"><p class="soft">Build not working? Look up the skill you’re using.</p><div id="res">${results()}</div>`;
+const facts=a=>`<dl class="facts">${a.map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('')}</dl>`;
+const go=(q,t,c='')=>`<a class="${c}" target="_blank" rel="noopener noreferrer" data-q="${encodeURIComponent(JSON.stringify(q))}">${t}</a>`;
+function comet(){const next=ROAD.findIndex((_,i)=>!st.have.includes(i)),at=open===null?next:open,cur=at>=0?at:next<0?ROAD.length-1:Math.max(0,next-1),A=AFTER[cur];
+ const spent=`${A[4]} passive points${A[5]?`, about ${A[5]} Exalted`:''}`;
+ const WEAR=[['weapon','Weapon','Staff with +2 to Cold spells','Step 2. Nearly triples Comet.','+189%',STAFF,'Find one'],['gloves','Gloves','Doedre’s Tenure','A lot of Spell Damage. Each cast takes 0.1 seconds longer.','+24%',U("Doedre's Tenure",'Stitched Gloves'),'Find it'],['ring1','Ring','Snakepit','Spell Damage and Cast Speed.','+26%',U('Snakepit','Pearl Ring'),'Find it'],['helmet','Helmet','Crown of the Victor','One more level on every skill.','+15%',U('Crown of the Victor','Iron Crown'),'Find it'],['offhand','Off hand','Taken by the staff'],['body','Body armour','Life and Resistances','Not worked out yet.'],['belt','Belt','Life and Resistances','Not worked out yet.'],['boots','Boots','Life and Resistances','Not worked out yet.'],['amulet','Amulet','Life and Resistances','Not worked out yet.'],['ring2','Ring','Life and Resistances','Not worked out yet.']];
+ return `<div class="split"><div><a class="back" href="#">All skills</a><h1><i class="g gem" style="--c:var(--cold);width:16px;height:16px;vertical-align:6px;margin-right:16px"></i>Comet</h1><p class="lead">Call a mass of ice down from the sky.</p>
+ ${facts([['Status','adds up on paper. Nobody has played it yet. Worked out on 27 December for game version 1.0.1'],['Kind','Cold spell that hits an area'],['You get it','at level 41'],['One cast','takes 2.4 seconds, and you can’t move while it casts'],['Damage before','99 a second, with a plain staff'],['Damage after','1,823 a second once the steps below are done, or 2,091 with a costly fifth socket'],['The steps take','a staff, four support gems, 32 passive points and about 2 Exalted in orbs'],['They leave out','staying alive. They add 8% to your Resistances and barely any Life']])}
+ <h2 id="s-fix">If yours isn’t working</h2>
+ <dl class="fixes"><dt>You run out of Mana</dt><dd>Drink a Mana flask: a level 60 one gives back 310 Mana, about two casts, seven times over. Then take Efficient Casting, step 11, which cuts what each cast costs by a quarter.</dd>
+ <dt>You die while casting</dt><dd>A cast holds you still for 2.4 seconds. Cast Speed on your staff and Practiced Signs, step 10, bring that down to 1.8. Life and Resistances aren’t worked out here yet.</dd>
+ <dt>Your own skill is killing you</dt><dd>Take out Extraction, which spends a tenth of your Life on every cast, and Blood Transfusion, which pays for casts with Life: about 49 a second while you keep casting.</dd>
+ <dt>The big blast feels weak</dt><dd>Take out Cold Attunement. It halves Fire damage, and half of that blast is Fire.</dd></dl>
+ <h2 id="s-steps">${next<0?'You’ve done every step':st.have.length?'What to do next':'What to do, in order'}</h2>
+ <div class="heads"><span></span><span></span><span></span><span>adds</span><span>damage</span><span>Mana lasts</span></div>
+ <ol class="road">${ROAD.map((r,i)=>{const had=st.have.includes(i),o=i===at;return `<li class="${o?'open':''} ${had?'done':''}"><button class="step" data-step="${i}" aria-expanded="${o}">${glyph(r)}<span class="n num">${had?'<span aria-hidden="true">✓</span><span class="vh">Done</span>':i+1}</span><span class="what"><span class="nm">${r[0]}</span><span class="sub">${r[1]}${r[2]?'. '+r[2]:''}</span></span><span class="adds gain num">${r[3]}</span><span class="dmg num">${r[4]?n(r[4]):''}</span><span class="mana num">${r[5]?r[5]+' s':''}</span></button>${o?`<div class="body"><p>${r[6]}</p><p class="soft">The price: ${r[7].replace(/^./,c=>c.toLowerCase())}</p>${GET[r[1]]?`<p class="soft">${GET[r[1]]}</p>`:''}<div class="acts"><button class="btn" data-have="${i}">${had?'I don’t have this':'I have this'}</button>${r[8]?go(r[8],'Find a staff like this on the trade site'):''}</div></div>`:''}</li>`}).join('')}</ol>
+ ${next<0?'<p style="margin-top:16px">That’s all twelve: 2,091 damage a second. What this character still needs is Life and Resistances, and those aren’t worked out here yet.</p>':''}<p class="note">Damage is per second, against a boss. Each number counts the steps above it as done. Mana lasts: how long you can cast without stopping before your own Mana runs out, with no flask.</p>
+ <h2 id="s-wear">What you end up with</h2>
+ <div class="ends"><div><h3>In Comet’s sockets</h3><p class="lk0"><i class="g gem" style="--c:var(--cold)"></i>Comet</p><ul class="links">${[['Elemental Penetration','step 3'],['Concentrated Area','step 4'],['Elemental Focus','step 5, third socket'],['Chaos Attunement','step 6, fourth socket'],['Considered Casting','step 12, fifth socket']].map(x=>`<li><span><i class="g sup"></i>${x[0]}</span><span class="soft">${x[1]}</span></li>`).join('')}</ul><p class="lk0"><i class="g gem" style="--c:var(--fire)"></i>Living Bomb</p><p class="soft" style="font-size:17px">What goes in its sockets isn’t worked out yet.</p></div>
+ <div><h3>On your passive tree</h3><ul class="links flat">${[['Elemental Force',8],['All Natural',10],['Potent Incantation',7],['Practiced Signs',2],['Efficient Casting',5]].map(x=>`<li><span><i class="g pas"></i>${x[0]}</span><span class="soft num">${x[1]} points</span></li>`).join('')}</ul><p class="soft" style="font-size:17px;margin-top:8px">32 points in all, counting the small passives on the way to each. Where they sit on the tree isn’t drawn yet.</p></div></div>
+ <h3>What you wear</h3>
+ <div class="doll">${WEAR.map(w=>`<div class="slot ${w[5]?'known':'none'}" style="grid-area:${w[0]}"><span class="sl"><span>${w[1]}</span>${w[4]?`<span class="gain num">${w[4]}</span>`:''}</span><span>${w[2]}</span>${w[3]?`<span class="sub">${w[3]}</span>`:''}${w[5]?`<span class="sa">${go(w[5],w[6]+' on the trade site')}</span>`:''}</div>`).join('')}</div>
+ <p class="note">The three unique items are each counted on top of all twelve steps, against an empty slot. Their prices aren’t in this drawing.</p>
+ <h2 id="s-play">How it plays</h2><div class="plain" style="margin-top:-6px"><p>Plant Living Bomb on the enemy. When it goes off it leaves a Fire Infusion behind, a remnant you can pick up from any distance. Then cast Comet, and it lands as ice and fire together.</p><p>Each Comet takes about two seconds and you can’t move while it casts, so cast when nothing is about to hit you. Aim close to yourself and you jump back as you cast.</p></div>
+ <h2 id="s-sure">How sure are we?</h2><div class="plain" style="margin-top:-6px"><p>Every number here is a sum, not a test. Nobody has played these steps through for us yet.</p><p class="soft">The sums are done with Path of Building, the calculator most players use, for a level 65 Sorceress with a level 14 Comet, 1,860 Life and 640 Mana, against a boss with 50% Resistances. At other levels the order hasn’t been checked. Orb prices are poe.ninja’s, from 27 December.</p><p><a href="https://poe.ninja/poe2/builds" target="_blank" rel="noopener noreferrer">See what people are playing on poe.ninja</a></p></div></div>
+ <aside class="rail"><div class="read"><p class="soft">After step ${cur+1}, ${ROAD[cur][0]}</p><p class="big num">${n(A[0])}</p><p class="soft">damage a second</p><div class="meter"><i style="width:${Math.round(A[0]/2091*100)}%"></i></div><dl><dt>One cast</dt><dd class="num">${A[1]} seconds, ${A[2]} Mana</dd><dt>Mana lasts</dt><dd class="num">${secs(A[3])}</dd><dt>Spent so far</dt><dd class="num">${spent}</dd><dt>Staying alive</dt><dd class="soft">not worked out yet</dd></dl></div>
+ <nav aria-label="On this page">${[['s-fix','If yours isn’t working'],['s-steps','The steps'],['s-wear','What you end up with'],['s-play','How it plays'],['s-sure','How sure are we?']].map(x=>`<button data-goto="${x[0]}">${x[1]}</button>`).join('')}</nav></aside></div>
+ <div class="bar"><p>After step ${cur+1} of 12</p><div><span><b class="num">${n(A[0])}</b><span>damage</span></span><span><b class="num">${A[1]} s</b><span>a cast</span></span><span><b class="num">${A[3]>=90?(A[3]/60).toFixed(1)+' min':A[3]+' s'}</b><span>Mana lasts</span></span><span><b class="num">${A[4]} pts${A[5]?', '+A[5]+' Ex':''}</b><span>spent</span></span></div></div>`}
+const monarch=()=>`<a class="back" href="#" data-items>All unique items</a><h1><i class="g itm" style="width:16px;height:16px;vertical-align:4px;margin-right:16px"></i>The Hallowed Monarch</h1><p class="lead">A helmet for someone who fights beside minions that attack.</p>
+ ${facts([['Kind','Unique helmet'],['You can wear it','at level 54'],['It gives you','a skill of its own, Holyflame Link. Use it on a minion to link the two of you'],['Good for','minions that attack, and that enemies can hit'],['Wasted on','characters without minions, and minions that cast spells'],['Keep or sell','keep it if you play attacking minions, or want to. Otherwise sell it']])}
+ <div class="acts">${go(U('The Hallowed Monarch','Lavish Crown'),'See what it sells for on the trade site','btn')}</div>
+ <h2>What it says, and what that means</h2>
+ <div class="item"><div class="ihead"><span class="name">The Hallowed Monarch</span><span class="soft">Lavish Crown</span><span class="soft">Requires Level 54</span></div><div class="inote h"></div>
+ ${[['Grants Skill: Level (1–20) Holyflame Link','You get a skill that links you to one ally. This is the reason to wear it, and its level is the roll to look at: higher adds more.'],['(150–200)% increased Armour and Energy Shield','Two and a half to three times the plain helmet’s defences.'],['+(10–15) to all Attributes','Helps you meet what gems and gear ask for.'],['+(10–15)% to all Elemental Resistances','Useful on any character.'],['50% increased Light Radius','Nothing that matters.'],['On Killing a Rare monster, a random Linked Minion gains its Modifiers for 60 seconds','Kill a rare monster and your linked minion borrows its powers for a minute.']].map((x,i,a)=>`<div class="iline${i===a.length-1?' last':''}">${x[0]}</div><div class="inote">${x[1]}</div>`).join('')}</div>
+ <h2>How much the link adds</h2><div class="plain" style="margin-top:-6px"><p>At skill level 14, every attack by the linked minion gains 32 to 45 Fire damage, plus 2% of your own Life. With 2,000 Life that is about 78 more on each hit. The minion also takes 48% less damage.</p><p>Holding the link costs you about 3 Mana a second. The skill’s level comes with the helmet, anywhere from 1 to 20: at level 1 it adds 8 to 11, and the minion takes 35% less.</p></div>
+ <h2>Skills to use it with</h2><p>The minion has to attack, and enemies have to be able to hit it. A few minions can’t be touched at all.</p>
+ <ul class="rows" style="margin-top:14px">${[['Skeletal Reaver',31,'Start here. They attack faster as they rage, and the Fire lands on every hit.'],['Skeletal Sniper',1,'Fights from a distance.'],['Skeletal Arsonist',6,'Already deals Fire.'],['Raise Zombie',14,'Short-lived, so you link again often.'],['Wolf Pack',26,'Companions that stay with you.'],['Skeletal Brute',52,'Fewer, heavier blows, and it can stun.']].map(x=>`<li><div class="row plain"><span><span class="name"><i class="g gem"></i>${x[0]}</span><span class="sub">${x[2]}</span></span><span class="k"></span><span class="l num">level ${x[1]}</span></div></li>`).join('')}</ul>
+ <h2>Skills that waste it</h2><div class="plain" style="margin-top:-6px"><p>Skeletal Frost Mages, Storm Mages and Clerics don’t attack, and the Fire only counts on attacks. Ravenous Swarm and Manifest Weapon can’t be hit at all, so they can’t be linked.</p></div>
+ <h2>What to build around it</h2><div class="plain" style="margin-top:-6px"><p>Your own Life. Every 500 Life you add gives the minion 10 more Fire damage on each hit.</p></div>
+ <h2>How sure are we?</h2><div class="plain" style="margin-top:-6px"><p>The numbers come from the skill’s own figures. Nobody has tested the helmet for us yet.</p><p class="soft">Not worked out: how big 78 is next to the minion’s own hit, how many minions you can link at once, and what the borrowed powers are worth. Path of Building, the calculator most players use, can’t count that last one.</p></div>`;
+const how=()=>`<a class="back" href="#">All skills</a><h1>How we work it out</h1><div class="plain" style="font-size:20px">
+ <p><strong>You start with an idea.</strong> A skill that looks fun, or an item that just dropped. The site works the build up from there.</p>
+ <p><strong>The lists are our own.</strong> 290 skills, 485 supports and 505 unique items, taken from the game’s own files and checked two ways. Nothing is copied from a guide or another player’s build.</p>
+ <p><strong>Every step passes three checks.</strong> Does it add damage? Can you still keep casting? Does it cost Life you can’t spare? A step that fails one is left out, and we say so.</p>
+ <p><strong>We show the way there.</strong> poe.ninja shows what people ended up with. We show what to do next, and why.</p></div>`;
+const later=x=>`<a class="back" href="#">All skills</a><h1>${esc(x)}</h1><p class="lead">This one isn’t worked out in the drawing.</p><p style="margin-top:14px"><a href="#comet">Open Comet</a> or <a href="#monarch">The Hallowed Monarch</a> to see a finished page.</p>`;
+async function pack(q){const b=await new Response(new Blob([JSON.stringify(q)]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer();return btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_')}
+const wire=()=>app.querySelectorAll('a[data-q]').forEach(a=>pack(JSON.parse(decodeURIComponent(a.dataset.q))).then(p=>{a.href=`https://www.pathofexile.com/trade2/search/poe2/${encodeURIComponent(LEAGUE)}/${p}`},()=>a.remove()));
+function draw(top){const h=location.hash.slice(1);let x='';try{x=decodeURIComponent(h.slice(6))}catch(e){x='This page'}
+ document.body.classList.toggle('w',h==='comet');document.querySelector('main').classList.toggle('hasbar',h==='comet');app.innerHTML=h==='comet'?comet():h==='monarch'?monarch():h==='how'?how():h.startsWith('later/')?later(x):home();wire();save();if(top)scrollTo(0,0)}
+app.addEventListener('input',e=>{if(e.target.id==='find'){find=e.target.value;document.getElementById('res').innerHTML=results()}});
+app.addEventListener('click',e=>{const b=e.target.closest('button,[data-items]');if(!b)return;const d=b.dataset;
+ if('items' in d){kind='Unique items';find='';return}
+ if(d.goto){const t=document.getElementById(d.goto);t.scrollIntoView();t.tabIndex=-1;t.focus({preventScroll:true});return}
+ if(d.kind){kind=d.kind;document.getElementById('res').innerHTML=results();app.querySelector(`[data-kind="${kind}"]`).focus()}
+ else if('all' in d){all=true;document.getElementById('res').innerHTML=results();app.querySelectorAll('.rows a')[7].focus()}
+ else if(d.step){const i=+d.step;open=b.getAttribute('aria-expanded')==='true'?-1:i;draw();app.querySelector(`[data-step="${i}"]`).focus({preventScroll:true})}
+ else if(d.have){const i=+d.have,had=st.have.includes(i);st.have=had?st.have.filter(x=>x!==i):[...st.have,i];open=had?i:null;draw();const m=app.querySelector('.open .step')||app.querySelector('h2');m.focus&&m.focus({preventScroll:true});const r=m.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)m.scrollIntoView({block:'center'})}});
+addEventListener('hashchange',()=>{open=null;draw(true)});draw();
+}
+</script>
+</body>
+</html>

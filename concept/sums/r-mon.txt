@@ -1,0 +1,31 @@
+FIT 15
+  Ancestral Spirits | tier 0 | Trigger, Duration | can be hurt: true | attacks: true | Ancestral Spirit Turtle, Ancestral Jade Hulk, Ancestral Jadecaster, Ancestral Wa
+  Azmerian Wolf | tier 0 | Companion, Persistent, Physical | can be hurt: true | attacks: true | Azmerian Wolf
+  Cackling Companions | tier 0 | Companion, Persistent, Physical, Pack | can be hurt: true | attacks: true | Cackling Companion
+  Raging Spirits | tier 4 | Minion, Persistent, Fire, Duration, Undead | can be hurt: true | attacks: true | Raging Spirit
+  Raise Zombie | tier 5 | Physical, Duration, Undead | can be hurt: true | attacks: true | Raised Zombie
+  Rhoa Mount | tier 14 | Buff, Companion, Persistent | can be hurt: true | attacks: true | Rhoa Companion
+  Skeletal Arsonist | tier 3 | Persistent, Fire, Detonator, Undead | can be hurt: true | attacks: true | Skeletal Arsonist
+  Skeletal Brute | tier 13 | Warcry, Persistent, Physical, Payoff, Undead | can be hurt: true | attacks: true | Skeletal Brute
+  Skeletal Reaver | tier 9 | Persistent, Physical, Undead | can be hurt: true | attacks: true | Skeletal Reaver
+  Skeletal Sniper | tier 1 | Persistent, Physical, Fire, Chaos, Undead | can be hurt: true | attacks: true | Skeletal Sniper
+  Skeletal Warrior | tier 0 | Persistent, Physical, Undead | can be hurt: true | attacks: true | Skeletal Warrior
+  Summon Infernal Hound | tier 0 | Persistent, Command, Fire | can be hurt: true | attacks: true | Infernal Hound
+  Unearth | tier 1 | Minion, AoE, Physical, Duration, Repeatable, Undead, Bone | can be hurt: true | attacks: true | Bone Crawler
+  Wild Protector | tier 0 | Companion, Persistent, Physical | can be hurt: true | attacks: true | Wild Bear Spirit
+  Wolf Pack | tier 8 | Companion, Persistent, Physical, Pack | can be hurt: true | attacks: true | Wolf Companion
+NOT 13
+  Azmerian Swarms | tier 0 | Minion, Persistent, Physical, Lightning, Cold, Fire, Duration | can be hurt: false | attacks: true | [DNT] Azmerian Wisp Swarm
+  Kelari's Malediction | tier 0 | Persistent, Command, Duration | can be hurt: false | attacks: false | Corpse Beetle
+  Kelari, the Tainted Sands | tier 0 | Persistent, Command, Physical | can be hurt: false | attacks: false | Kelari, the Tainted Sands
+  Manifest Weapon | tier 0 | Companion, Persistent | can be hurt: false | attacks: true | Animated Weapon
+  Navira, the Last Mirage | tier 0 | Persistent, Command, Cold | can be hurt: false | attacks: false | Navira, the Last Mirage
+  Ravenous Swarm | tier 4 | Minion, Persistent, Physical, Chaos, Duration | can be hurt: false | attacks: true | Ravenous Swarm
+  Ruzhan, the Blazing Sword | tier 0 | Persistent, Command, Fire | can be hurt: false | attacks: true | Ruzhan, the Blazing Sword
+  Skeletal Cleric | tier 13 | Persistent, Undead | can be hurt: true | attacks: false | Skeletal Cleric
+  Skeletal Frost Mage | tier 5 | Persistent, Cold, Undead | can be hurt: true | attacks: false | Skeletal Frost Mage
+  Skeletal Storm Mage | tier 11 | Persistent, Lightning, Undead | can be hurt: true | attacks: false | Skeletal Storm Mage
+  Spiralling Conspiracy | tier 0 | Persistent, AoE, Physical, Chaos, Duration | can be hurt: false | attacks: true | Raven Conspiracy
+  Supporting Fire | tier 0 | Persistent | can be hurt: false | attacks: true | Artillery Squad
+  Wardbound Minions | tier 0 | Minion, Cold, Duration | can be hurt: true | attacks: false | Wardbound Caster
+type MinionsAreUndamagable

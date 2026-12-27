@@ -1,0 +1,67 @@
+STAGE 1 bare | dps=98.6 hit=236.7 speed=0.4167 casttime=2.400 mana=93 crit=13.00 critmult=2 critEffect=1.13 life=1710 manaPool=620 regen=34.7
+   Cold {base=335 to 503, convSrc=false, inc=false, more=false, source=Cold, total=335 to 503}
+   Cold out: min=167.5 max=251.5 avg=209.5 effMult=0.5
+   Fire out: min=0 max=0 avg=0 effMult=nil
+   Chaos out: min=0 max=0 avg=0 effMult=nil
+STAGE 2 staff | dps=268.8 hit=500.0 speed=0.5375 casttime=1.860 mana=115 crit=13.00 critmult=2 critEffect=1.13 life=1710 manaPool=620 regen=34.7
+   Cold {base=448 to 672, convSrc=false, inc=false, more=x 1.58, source=Cold, total=708 to 1062}
+   Cold out: min=354 max=531 avg=442.5 effMult=0.5
+   Fire out: min=0 max=0 avg=0 effMult=nil
+   Chaos out: min=0 max=0 avg=0 effMult=nil
+STAGE 3 Elemental Penetration | dps=430.0 hit=800.0 speed=0.5375 casttime=1.860 mana=138 crit=13.00 critmult=2 critEffect=1.13 life=1710 manaPool=620 regen=34.7
+   Cold {base=448 to 672, convSrc=false, inc=false, more=x 1.58, source=Cold, total=708 to 1062}
+   Cold out: min=566.4 max=849.6 avg=708 effMult=0.8
+   Fire out: min=0 max=0 avg=0 effMult=nil
+   Chaos out: min=0 max=0 avg=0 effMult=nil
+STAGE 4 Concentrated Area | dps=558.8 hit=1039.6 speed=0.5375 casttime=1.860 mana=138 crit=13.00 critmult=2 critEffect=1.13 life=1710 manaPool=620 regen=34.7
+   Cold {base=448 to 672, convSrc=false, inc=false, more=x 2.054, source=Cold, total=920 to 1380}
+   Cold out: min=736 max=1104 avg=920 effMult=0.8
+   Fire out: min=0 max=0 avg=0 effMult=nil
+   Chaos out: min=0 max=0 avg=0 effMult=nil
+STAGE 5 Elemental Focus | dps=698.5 hit=1299.5 speed=0.5375 casttime=1.860 mana=138 crit=13.00 critmult=2 critEffect=1.13 life=1710 manaPool=620 regen=34.7
+   Cold {base=448 to 672, convSrc=false, inc=false, more=x 2.5675, source=Cold, total=1150 to 1725}
+   Cold out: min=920 max=1380 avg=1150 effMult=0.8
+   Fire out: min=0 max=0 avg=0 effMult=nil
+   Chaos out: min=0 max=0 avg=0 effMult=nil
+STAGE 6 Chaos Attunement | dps=838.2 hit=1559.4 speed=0.5375 casttime=1.860 mana=165 crit=13.00 critmult=2 critEffect=1.13 life=1710 manaPool=620 regen=34.7
+   Cold {base=448 to 672, convSrc=false, inc=false, more=x 2.5675, source=Cold, total=1150 to 1725}
+   Cold out: min=920 max=1380 avg=1150 effMult=0.8
+   Fire out: min=0 max=0 avg=0 effMult=nil
+   Chaos {base=89.6 to 134.4, convSrc=false, inc=false, more=x 2.054, source=Chaos, total=184 to 276}
+   Chaos out: min=184 max=276 avg=230 effMult=1
+STAGE 7 Elemental Force (8 points) | dps=1355.3 hit=2521.5 speed=0.5375 casttime=1.860 mana=165 crit=13.00 critmult=2 critEffect=1.13 life=1740 manaPool=640 regen=35.8
+   Cold {base=448 to 672, convSrc=false, inc=x 1.68, more=x 2.5675, source=Cold, total=1932 to 2899}
+   Cold out: min=1545.6 max=2319.2 avg=1932.4 effMult=0.8
+   Fire out: min=0 max=0 avg=0 effMult=nil
+   Chaos {base=89.6 to 134.4, convSrc=false, inc=x 1.3, more=x 2.054, source=Chaos, total=239 to 359}
+   Chaos out: min=239 max=359 avg=299 effMult=1
+STAGE 8 Breath of Ice (7 points) | dps=1919.3 hit=3570.8 speed=0.5375 casttime=1.860 mana=165 crit=13.00 critmult=2 critEffect=1.13 life=1780 manaPool=660 regen=37
+   Cold {base=448 to 672, convSrc=false, inc=x 1.99, more=x 2.5675, source=Cold, total=2289 to 3433}
+   Cold out: min=2289 max=3433 avg=2861 effMult=1
+   Fire out: min=0 max=0 avg=0 effMult=nil
+   Chaos {base=89.6 to 134.4, convSrc=false, inc=x 1.3, more=x 2.054, source=Chaos, total=239 to 359}
+   Chaos out: min=239 max=359 avg=299 effMult=1
+STAGE 9 Potent Incantation (5 points) | dps=2476.6 hit=4607.6 speed=0.5375 casttime=1.860 mana=165 crit=13.00 critmult=2 critEffect=1.13 life=1790 manaPool=660 regen=37
+   Cold {base=448 to 672, convSrc=false, inc=x 2.54, more=x 2.5675, source=Cold, total=2922 to 4382}
+   Cold out: min=2922 max=4382 avg=3652 effMult=1
+   Fire out: min=0 max=0 avg=0 effMult=nil
+   Chaos {base=89.6 to 134.4, convSrc=false, inc=x 1.85, more=x 2.054, source=Chaos, total=340 to 511}
+   Chaos out: min=340 max=511 avg=425.5 effMult=1
+STAGE 10 Practiced Signs (2 points) | dps=2687.8 hit=4607.6 speed=0.5833 casttime=1.714 mana=165 crit=13.00 critmult=2 critEffect=1.13 life=1790 manaPool=660 regen=37
+   Cold {base=448 to 672, convSrc=false, inc=x 2.54, more=x 2.5675, source=Cold, total=2922 to 4382}
+   Cold out: min=2922 max=4382 avg=3652 effMult=1
+   Fire out: min=0 max=0 avg=0 effMult=nil
+   Chaos {base=89.6 to 134.4, convSrc=false, inc=x 1.85, more=x 2.054, source=Chaos, total=340 to 511}
+   Chaos out: min=340 max=511 avg=425.5 effMult=1
+STAGE 11 Efficient Casting (5 points) | dps=2687.8 hit=4607.6 speed=0.5833 casttime=1.714 mana=121 crit=13.00 critmult=2 critEffect=1.13 life=1810 manaPool=660 regen=40.9
+   Cold {base=448 to 672, convSrc=false, inc=x 2.54, more=x 2.5675, source=Cold, total=2922 to 4382}
+   Cold out: min=2922 max=4382 avg=3652 effMult=1
+   Fire out: min=0 max=0 avg=0 effMult=nil
+   Chaos {base=89.6 to 134.4, convSrc=false, inc=x 1.85, more=x 2.054, source=Chaos, total=340 to 511}
+   Chaos out: min=340 max=511 avg=425.5 effMult=1
+STAGE 12 Considered Casting | dps=3092.8 hit=6237.6 speed=0.4958 casttime=2.017 mana=140 crit=13.00 critmult=2 critEffect=1.13 life=1810 manaPool=660 regen=40.9
+   Cold {base=448 to 672, convSrc=false, inc=x 2.54, more=x 3.476, source=Cold, total=3955 to 5933}
+   Cold out: min=3955 max=5933 avg=4944 effMult=1
+   Fire out: min=0 max=0 avg=0 effMult=nil
+   Chaos {base=89.6 to 134.4, convSrc=false, inc=x 1.85, more=x 2.7808, source=Chaos, total=461 to 691}
+   Chaos out: min=461 max=691 avg=576 effMult=1
