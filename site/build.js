@@ -6,8 +6,9 @@
   How to test it:                           node --test site/test/
 
   It reads data/names.json, data/names-words.json and every file in data/pages/, and writes
-  the finished site into docs/: one page for each skill file, the home page, the one page for
-  names that are not worked out yet, and the shared files in docs/assets/. It needs nothing
+  the finished site into docs/: one page for each skill file and each unique item's file, the
+  home page, the one page for names that are not worked out yet, "How we work it out", the
+  page shown when an address has no page, and the shared files in docs/assets/. It needs nothing
   but Node: no packages. docs/ is emptied and written afresh each time, so never edit a file
   there by hand.
 
@@ -20,10 +21,16 @@ const fs = require('fs');
 const path = require('path');
 const { skillPage } = require('./templates/skill');
 const { homePage, namePage } = require('./templates/home');
+const { itemPage } = require('./templates/item');
+const { howPage, notFoundPage } = require('./templates/pages');
+const P = require('./templates/parts');
 
 const ROOT = path.join(__dirname, '..');
 const FILE_LIMIT = 250; // the private preview serves a flat folder with fewer files than this
 const RESERVED = new Set(['index', 'name', '404', 'assets', 'how']);
+// Where the site lives on GitHub Pages. Only 404.html uses it: every other page's links are relative.
+const SITE_BASE = '/why-it-works/';
+const MAKERS = { skill: skillPage, item: itemPage };
 
 function readJson(file) {
   let text;
@@ -60,6 +67,31 @@ function dropUnfilled(value, where, warnings) {
   return value;
 }
 
+// Every sum a page prints must come out when a reader keys it in from the figures as shown: within
+// 1 in 100 of its result, or within one point of it. This is a check on the data, not a new number:
+// nothing worked out here is printed. A sum that misses stops the build, so it never reaches a page.
+function sumsThatMiss(value, where, out) {
+  if (Array.isArray(value)) value.forEach((v, i) => sumsThatMiss(v, `${where}[${i}]`, out));
+  else if (value && typeof value === 'object') {
+    if (Array.isArray(value.links) && typeof value.result === 'number') {
+      let total = NaN;
+      for (const l of value.links) {
+        const v = Number(String(l.shown).replace(/,/g, ''));
+        if (l.sign === 'start') total = v;
+        else if (l.sign === '\u00d7') total *= v;
+        else if (l.sign === '+') total += v;
+        else if (l.sign === '\u00f7') total /= v;
+        else if (l.sign === '\u2212') total -= v;
+        else total = NaN;
+      }
+      const gap = Math.abs(total - value.result);
+      if (!(gap <= Math.abs(value.result) * 0.01) && !(gap <= 1)) out.push(`${where}: its figures as shown come to ${Number(total).toFixed(2)}, and its result says ${value.result}`);
+    }
+    for (const k of Object.keys(value)) if (k !== 'tree') sumsThatMiss(value[k], `${where}.${k}`, out);
+  }
+  return out;
+}
+
 function build(opts) {
   const o = opts || {};
   const dataDir = o.dataDir || path.join(ROOT, 'data');
@@ -77,6 +109,8 @@ function build(opts) {
     const page = readJson(path.join(pagesDir, f));
     if (!page.slug || !/^[a-z0-9-]+$/.test(page.slug) || RESERVED.has(page.slug)) throw new Error(`data/pages/${f}: its "slug" must be lower-case letters, digits and hyphens, and not a name the site uses itself.`);
     if (page.slug + '.json' !== f) throw new Error(`data/pages/${f}: its "slug" is "${page.slug}", which does not match the file's name.`);
+    const off = sumsThatMiss(page, `data/pages/${f}`, []);
+    if (off.length) throw new Error(`${off.length} sum${off.length === 1 ? '' : 's'} cannot be keyed through from the figures shown (within 1 in 100 of the result, or within one point). The first: ${off[0]}`);
     return dropUnfilled(page, `data/pages/${f}`, warnings);
   });
 
@@ -88,18 +122,11 @@ function build(opts) {
   for (const f of ['app.css', 'app.js']) fs.copyFileSync(path.join(staticDir, f), path.join(outDir, 'assets', f));
   for (const f of fs.readdirSync(path.join(staticDir, 'fonts'))) fs.copyFileSync(path.join(staticDir, 'fonts', f), path.join(outDir, 'assets', 'fonts', f));
 
-  // the pages
+  // which files become pages: a kind the site has no template for is left out, and said
   const statusOf = new Map();
   for (const page of pages) {
-    if (page.kind === 'skill') {
-      let html;
-      try { html = skillPage(page); } catch (e) { throw new Error(`data/pages/${page.slug}.json: ${e.message}`); }
-      write(path.join(outDir, page.slug + '.html'), html);
-      statusOf.set(page.slug, page.status.label);
-      built.push(page.slug);
-    } else {
-      skipped.push(`${page.slug} (kind "${page.kind}": no template for it yet)`);
-    }
+    if (MAKERS[page.kind]) statusOf.set(page.slug, page.status.label);
+    else skipped.push(`${page.slug} (kind "${page.kind}": no template for it yet)`);
   }
 
   // the names: a name counts as worked out here only if its page was really made
@@ -112,7 +139,16 @@ function build(opts) {
   });
   for (const slug of built) if (!names.some(n => n.slug === slug)) warnings.push(`${slug}.html was made, but data/names.json does not list "${slug}": search will not find it.`);
   const worked = names.filter(n => n.worked).sort((a, b) => (a.kind === b.kind ? a.name.localeCompare(b.name) : a.kind === 'Skill' ? -1 : 1));
-  const site = { names, worked };
+  const site = { names, worked, byName: new Map(names.map(n => [n.name, n])) };
+
+  // the pages
+  for (const page of pages) {
+    if (!MAKERS[page.kind]) continue;
+    let html;
+    try { html = MAKERS[page.kind](page, site); } catch (e) { throw new Error(`data/pages/${page.slug}.json: ${e.message}`); }
+    write(path.join(outDir, page.slug + '.html'), html);
+    built.push(page.slug);
+  }
 
   write(path.join(outDir, 'assets', 'names.js'),
     '/* The list of every name the site knows: the skills a player picks as a gem, and the unique items. Made by site/build.js from data/names.json. It sets one global for the search. */\n' +
@@ -128,6 +164,16 @@ function build(opts) {
 
   write(path.join(outDir, 'index.html'), homePage(site));
   write(path.join(outDir, 'name.html'), namePage(site));
+  // "How we work it out" names how many names there are and how old the data is: all read from the data
+  const dated = pages.find(p => p.pob && p.pob.date) || {};
+  const priced = pages.find(p => p.prices && p.prices.date) || {};
+  write(path.join(outDir, 'how.html'), howPage(site, {
+    names: P.num(names.length),
+    pobDate: dated.pob ? P.date(dated.pob.date) : '',
+    pricesDate: priced.prices ? P.date(priced.prices.date) : '',
+    league: (priced.prices && priced.prices.league) || namesFile.league || '',
+  }));
+  write(path.join(outDir, '404.html'), notFoundPage(site, SITE_BASE));
 
   const files = countFiles(outDir);
   if (files >= FILE_LIMIT) throw new Error(`docs/ holds ${files} files. The limit is fewer than ${FILE_LIMIT}.`);
@@ -137,7 +183,7 @@ function build(opts) {
 if (require.main === module) {
   try {
     const r = build();
-    console.log(`Made ${r.built.length} skill pages (${r.built.join(', ')}), the home page and name.html in ${path.relative(process.cwd(), r.outDir) || '.'}: ${r.files} files.`);
+    console.log(`Made ${r.built.length} pages (${r.built.join(', ')}), the home page, name.html, how.html and 404.html in ${path.relative(process.cwd(), r.outDir) || '.'}: ${r.files} files.`);
     r.skipped.forEach(s => console.log('Left out: ' + s));
     r.warnings.forEach(w => console.log('Check the data: ' + w));
   } catch (e) {

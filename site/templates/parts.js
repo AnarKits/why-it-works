@@ -71,7 +71,56 @@ function statusLine(key, status, except) {
   const byLabel = new Map();
   for (const e of except || []) { if (!byLabel.has(e.label)) byLabel.set(e.label, []); byLabel.get(e.label).push(e.n); }
   const weaker = [...byLabel].map(([label, ns]) => (ns.length === 1 ? W.stepIs(ns[0], statusLabel(label)) : W.stepsAre(ns, statusLabel(label))) + ' ').join('');
-  return `<p class="status"><b>${esc(statusLabel(key))}.</b> ${esc(weaker + rest)}</p>`;
+  return `<p class="status"><b><a href="how.html#how-sure">${esc(statusLabel(key))}</a>.</b> ${esc(weaker + rest)}</p>`;
+}
+
+// The data's own note on how sure a page is, straight after its status line. On a lightly reviewed
+// page its first words link to what that means.
+function statusNote(status) {
+  if (!status || !status.note) return '';
+  const lead = /^Lightly reviewed/.exec(status.note);
+  const text = lead ? `<a href="how.html#lightly-reviewed">${esc(lead[0])}</a>${esc(status.note.slice(lead[0].length))}` : esc(status.note);
+  return `<p class="status status-note">${text}</p>`;
+}
+
+/* ---------- "I played this" ---------- */
+
+const ISSUES_URL = 'https://github.com/AnarKits/why-it-works/issues/new';
+
+// What stands in a step (or on an item page) before script runs: one plain link to GitHub's form,
+// not filled in. Script puts the "I played this" button and its panel in its place.
+// o: {played, n, step, level, version}. An item page gives no n, step or level.
+function playedLink(o) {
+  const data = ['played', 'n', 'step', 'level', 'version'].filter(k => o[k] !== undefined && o[k] !== null)
+    .map(k => ` data-${k}="${esc(o[k])}"`).join('');
+  return `<span class="played"${data}>${outLink(ISSUES_URL + '?template=played.yml', W.PLAYED.onGitHub, 'btn')}</span>`;
+}
+
+// The panel "I played this" opens, printed once in a page. Script copies it into the step that asks.
+function playedTemplate() {
+  const D = W.PLAYED;
+  const words = { open: D.open, opened: D.opened, copied: D.copied, report: D.report,
+    line: D.line('{played}', '{n}', '{step}', '{level}', '{version}'), lineItem: W.playedItemLine('{played}', '{version}') };
+  return `<script type="application/json" id="played-words">${JSON.stringify(words).replace(/</g, '\\u003c')}</script>
+<template id="played-tpl" data-issues="${esc(ISSUES_URL)}">
+<div class="played-panel">
+<h4 class="played-h">${esc(D.head)}</h4>
+<p class="played-line" data-p="line"></p>
+<p class="played-small" data-p="wrong">${esc(D.wrongLevel)}</p>
+<fieldset class="played-q"><legend>${esc(D.legend)}</legend>
+<label class="played-a"><input type="radio" value="worked"><span>${esc(D.worked)}</span></label>
+<label class="played-a"><input type="radio" value="didnt"><span>${esc(D.didnt)}</span></label>
+</fieldset>
+<div class="played-btns">
+<div>${outLink(ISSUES_URL + '?template=played.yml', D.onGitHub, 'btn').replace('<a ', '<a data-p="github" ')}<p class="played-state" role="status" data-p="opened"></p></div>
+<div><button type="button" class="btn" data-p="copy">${esc(D.copy)}</button><p class="played-state" role="status" data-p="copied"></p></div>
+</div>
+<div class="played-box" data-p="box" hidden><p>${esc(D.refused)}</p><textarea readonly rows="8" aria-label="${esc(D.head)}"></textarea></div>
+<p class="played-small">${esc(D.person)}</p>
+<p class="played-small">${esc(D.account)}</p>
+<p class="played-small">${esc(D.noAccount)}</p>
+</div>
+</template>`;
 }
 
 /* ---------- marks: the only pictures on the site ---------- */
@@ -224,6 +273,9 @@ function sumNote(sum, use) {
 // note (a sentence under the sum). The page prints the links as they are; it does no sum itself.
 function tape(sum, opts) {
   const o = opts || {};
+  // what a changed figure is called: by a step on a skill page, by the item on an item page
+  const C = o.item ? { changed: W.itemChanged, was: W.itemWas, isNew: W.itemNew, before: W.itemBefore }
+    : { changed: W.changedByStep, was: W.thisStepWas, isNew: W.thisStepNew, before: W.wasBefore };
   const links = sum.links || [];
   const items = links.map((l, i) => {
     const last = i === links.length - 1;
@@ -234,9 +286,9 @@ function tape(sum, opts) {
     let was = '';
     if (l.changed && l.was !== null && l.was !== undefined) {
       const turn = l.better === false ? 'worse' : 'better';
-      was = `<span class="lk-was"><span class="vh">${esc(W.changedByStep)}. </span>${esc(W.thisStepWas)} <b class="${turn}">${esc(sign + l.was)}</b>, ${esc(W[turn])}</span>`;
+      was = `<span class="lk-was"><span class="vh">${esc(C.changed)}. </span>${esc(C.was)} <b class="${turn}">${esc(sign + l.was)}</b>, ${esc(W[turn])}</span>`;
     } else if (l.changed) {
-      was = `<span class="lk-was"><span class="vh">${esc(W.changedByStep)}. </span>${esc(W.thisStepNew)}</span>`;
+      was = `<span class="lk-was"><span class="vh">${esc(C.changed)}. </span>${esc(C.isNew)}</span>`;
     }
     const signWord = sign && W.signWord[sign] ? `<span class="vh">${esc(W.signWord[sign])} </span>` : '';
     const shown = String(l.shown);
@@ -247,7 +299,7 @@ function tape(sum, opts) {
       (last ? '' : `<span class="lk-run"><span class="vh">${esc(W.runningTotal)} </span>${num(l.total)}</span>`) +
       '</li>';
   });
-  const was = (o.was !== null && o.was !== undefined) ? `<span class="res-was">${esc(W.wasBefore(num(o.was)))}</span>` : '';
+  const was = (o.was !== null && o.was !== undefined) ? `<span class="res-was">${esc(C.before(num(o.was)))}</span>` : '';
   items.push(`<li class="tape-result"><span class="res-name${o.hideName ? ' vh' : ''}">${esc(o.resultName || W.result)}</span>` +
     `<span class="res-val"><span aria-hidden="true">= </span><span class="vh">${esc(W.equals)} </span>${num(sum.result)}</span>${was}</li>`);
   const under = [];
@@ -275,7 +327,9 @@ function outLink(url, label, cls) {
 /* ---------- the page frame ---------- */
 
 const SOURCE_URL = 'https://github.com/AnarKits/why-it-works';
-const NINJA_URL = 'https://poe.ninja/poe2/builds';
+// poe.ninja's page of builds for the CURRENT league (Conquerors of Wraeclast). It must change when the
+// league does. Given by the producer on 27 December 2026 from a search listing; the page itself was not opened.
+const NINJA_URL = 'https://poe.ninja/poe2/builds/conquerorsofwraeclast';
 
 // The fixed words script needs, handed over in the page so that words.js stays their one home.
 const SCRIPT_WORDS = {
@@ -283,12 +337,16 @@ const SCRIPT_WORDS = {
   close: W.close, gamesWords: W.gamesWords, noWording: W.noWording, matchOne: W.namesMatch(1), matchMany: W.namesMatch(2).replace('2', '{n}'),
   isNotWorked: W.isNotWorked('{name}'), notChecked: W.notChecked('{name}'), noPage: W.noPage, allSkills: W.allSkills, allItems: W.allItems,
   title: W.title('{name}'), kindItem: W.kindItem, clear: W.clear,
+  askTitle: W.ASK.title('{name}'), askOpened: W.ASK.opened, titleNoName: W.titleNoName,
 };
 
-// o: {title, bodyClass, main, comment, scripts: [paths], home: true on the home page}
+// o: {title, bodyClass, main, comment, scripts: [paths], home: true on the home page, how: true on
+// "How we work it out", base: what every in-site address starts with ('' everywhere but 404.html)}
 function frame(o) {
+  const base = o.base || '';
   const scripts = ['assets/names.js'].concat(o.scripts || [], ['assets/app.js'])
-    .map(s => `<script src="${esc(s)}" defer></script>`).join('\n');
+    .map(s => `<script src="${esc(base + s)}" defer></script>`).join('\n');
+  const words = Object.assign({ base }, SCRIPT_WORDS);
   return `<!DOCTYPE html>
 <!-- ${o.comment} Made by site/build.js from the files in data/. Do not edit it by hand: change the data or the page maker, then run "node site/build.js". -->
 <html lang="en" class="no-js">
@@ -297,15 +355,15 @@ function frame(o) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(o.title)}</title>
 <script>document.documentElement.className = 'js' + (window.matchMedia && window.matchMedia('(max-width: 719px)').matches ? ' narrow' : '');</script>
-<link rel="stylesheet" href="assets/app.css">
-<script type="application/json" id="site-words">${JSON.stringify(SCRIPT_WORDS).replace(/</g, '\\u003c')}</script>
+<link rel="stylesheet" href="${esc(base)}assets/app.css">
+<script type="application/json" id="site-words">${JSON.stringify(words).replace(/</g, '\\u003c')}</script>
 ${scripts}
 </head>
 <body class="${esc(o.bodyClass)}">
 <header class="bar">
 <div class="wrap bar-in">
-<a class="site-name" href="index.html">${esc(W.site)}</a>
-<form class="search" role="search" action="index.html" method="get"${o.home ? ' data-home="1"' : ''}>
+<a class="site-name" href="${esc(base)}index.html">${esc(W.site)}</a>
+<form class="search" role="search" action="${esc(base)}index.html" method="get"${o.home ? ' data-home="1"' : ''}>
 <label class="vh" for="q">${esc(W.searchName)}</label>
 <div class="search-box">
 <input id="q" name="q" type="text" placeholder="${esc(W.searchGrey)}" autocomplete="off" autocapitalize="off" spellcheck="false"${o.home ? '' : ' role="combobox" aria-expanded="false" aria-controls="q-list" aria-autocomplete="list"'}>
@@ -313,7 +371,8 @@ ${scripts}
 </div>
 ${o.home ? '' : '<ul class="search-list" id="q-list" role="listbox" aria-label="' + esc(W.searchName) + '" hidden></ul>'}
 </form>
-${o.home ? `<p class="search-off">${esc(W.homeNoScript)}</p>` : `<a class="search-off" href="index.html">${esc(W.findOnHome)}</a>`}
+${o.home ? `<p class="search-off">${esc(W.homeNoScript)}</p>` : `<a class="search-off" href="${esc(base)}index.html">${esc(W.findOnHome)}</a>`}
+<a class="bar-how" href="${esc(base)}how.html"${o.how ? ' aria-current="page"' : ''}>${esc(W.HOW.title)}</a>
 </div>
 </header>
 <main class="wrap">
@@ -322,7 +381,7 @@ ${o.main}
 <footer class="wrap foot">
 <p class="foot-notice">${esc(W.footer)}</p>
 <p>${esc(W.credit)}</p>
-<p>${outLink(SOURCE_URL, W.source)}</p>
+<p class="foot-links"><a href="${esc(base)}how.html">${esc(W.HOW.title)}</a> ${outLink(SOURCE_URL, W.source)}</p>
 </footer>
 </body>
 </html>
@@ -330,10 +389,10 @@ ${o.main}
 }
 
 // The rows of the "Worked out" list, as on the home page: each whole row is a link to the page.
-function workedRows(worked) {
+function workedRows(worked, base) {
   return worked.map(w => {
     const item = w.kind === W.kindItem;
-    return `<li data-slug="${esc(w.slug)}"><a class="wrow" href="${esc(w.slug)}.html">` +
+    return `<li data-slug="${esc(w.slug)}"><a class="wrow" href="${esc((base || '') + w.slug)}.html">` +
       `<span class="wrow-mark">${item ? mark('item', { unique: true }) : mark('gem', { type: w.type })}</span>` +
       `<span class="wrow-name${item ? ' is-unique' : ''}">${esc(w.name)}</span>` +
       `<span class="wrow-kind">${esc(w.kind)}${w.sub ? '. ' + esc(w.sub) : ''}</span>` +
@@ -341,16 +400,17 @@ function workedRows(worked) {
   }).join('');
 }
 
-function workedPanel(worked) {
+function workedPanel(worked, base) {
   return `<section class="panel" id="worked" aria-labelledby="worked-h">
 <header class="panel-head"><h2 id="worked-h">${esc(W.worked)}</h2><span class="panel-note" id="worked-n">${worked.length}</span></header>
 <p class="panel-line">${esc(W.workedLine)}</p>
 <div class="wlist"><div class="wlist-cols" aria-hidden="true"><span></span><span>${esc(W.colName)}</span><span>${esc(W.colKind)}</span><span>${esc(W.colStatus)}</span></div>
-<ul class="wrows">${workedRows(worked)}</ul></div>
+<ul class="wrows">${workedRows(worked, base)}</ul></div>
 </section>`;
 }
 
 module.exports = {
   esc, num, dec, lasts, date, spent, slug, statusLabel, statusLine, mark, markForStep, shapeForCard, markedName, rich, plain,
   wordingCard, bandFor, tape, sumNote, notWorkedPanel, outLink, frame, workedRows, workedPanel, SOURCE_URL, NINJA_URL,
+  ISSUES_URL, statusNote, playedLink, playedTemplate,
 };

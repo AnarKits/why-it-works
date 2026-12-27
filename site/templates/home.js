@@ -81,12 +81,13 @@ function namePage(site) {
 <div class="np-top" id="np-top" hidden>
 <div class="panel"><div class="hatch"><div class="hatch-in"><p class="hatch-say" id="np-say"></p><p class="hatch-what" id="np-what">${esc(W.nothingForIt)}</p></div></div></div>
 <div class="np-words" id="np-words" hidden><p class="np-have">${esc(W.whatWeHave)}</p><div id="np-card"></div><p class="np-checked" id="np-checked"></p></div>
+<div class="np-ask" id="np-ask" data-issues="${esc(P.ISSUES_URL)}" hidden><a class="btn" id="np-ask-go" href="${esc(P.ISSUES_URL)}?template=ask.yml" target="_blank" rel="noopener noreferrer">${esc(W.ASK.button)}<span class="vh"> (${esc(W.newTab)})</span></a><p class="played-state" id="np-ask-state" role="status"></p><p class="np-checked">${esc(W.ASK.line)}</p></div>
 </div>
 ${P.workedPanel(site.worked)}
 <p class="np-out">${P.outLink(P.NINJA_URL, W.poeNinja)}</p>
 </div>`;
   return P.frame({
-    title: W.site,
+    title: W.titleNoName,
     bodyClass: 'page-name',
     comment: 'The one page of Why it works that serves every name that is not worked out yet. Script reads the name after the # in the address.',
     main,

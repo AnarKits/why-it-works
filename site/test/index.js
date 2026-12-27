@@ -37,6 +37,8 @@ const htmlFiles = files.filter(f => f.endsWith('.html'));
 const html = Object.fromEntries(htmlFiles.map(f => [f, fs.readFileSync(path.join(OUT, f), 'utf8')]));
 const pageFiles = fs.readdirSync(path.join(DATA, 'pages')).filter(f => f.endsWith('.json')).sort();
 const pages = pageFiles.map(f => JSON.parse(fs.readFileSync(path.join(DATA, 'pages', f), 'utf8')));
+const SITE_BASE = '/why-it-works/'; // where the site lives on GitHub Pages; only 404.html writes it out
+const NOTICE = "This product isn't affiliated with or endorsed by Grinding Gear Games in any way.";
 
 // every sum in a page file, wherever it sits: an object with a list of links and a result
 function sumsIn(value, where, out) {
@@ -63,28 +65,37 @@ function keyThrough(links, field) {
 }
 
 for (const page of pages) {
-  test(`sums: every sum in ${page.slug}.json, keyed through link by link, lands within 1 in 100 of its result`, () => {
+  test(`sums: every sum in ${page.slug}.json, keyed from the figures as shown, lands within 1 in 100 of its result or within one point of it`, () => {
     const sums = sumsIn(page, page.slug, []);
     const off = [];
     for (const { where, sum } of sums) {
-      const got = keyThrough(sum.links, 'value');
+      // what a reader keys in is the figure as the page shows it, with its thousands commas taken out
+      const got = keyThrough(sum.links, 'shown');
       const miss = Math.abs(got - sum.result) / Math.abs(sum.result || 1);
-      if (!(miss <= 0.01)) off.push(`${where}: the links come to ${Number(got).toFixed(2)}, the result says ${sum.result} (${(miss * 100).toFixed(2)} in 100 off)`);
+      if (!(miss <= 0.01) && !(Math.abs(got - sum.result) <= 1)) off.push(`${where}: the links come to ${Number(got).toFixed(2)}, the result says ${sum.result} (${(miss * 100).toFixed(2)} in 100 off)`);
     }
     assert.deepStrictEqual(off, [], `${off.length} of ${sums.length} sums miss`);
   });
 }
 
-test('build: one page for each skill file, and item files are left out without a crash', () => {
-  const skills = pages.filter(p => p.kind === 'skill').map(p => p.slug).sort();
-  const items = pages.filter(p => p.kind !== 'skill').map(p => p.slug);
-  assert.deepStrictEqual(made.built.slice().sort(), skills);
-  for (const s of skills) assert.ok(html[s + '.html'], `${s}.html was made`);
-  for (const s of items) {
-    assert.ok(!html[s + '.html'], `${s}.html is not made yet`);
-    assert.ok(!html['index.html'].includes(`href="${s}.html"`), `${s} is not listed as worked out on the home page`);
+test('build: one page for each skill file and each item file, all listed as worked out on the home page', () => {
+  const all = pages.map(p => p.slug).sort();
+  assert.strictEqual(all.length, 7, 'seven page files');
+  assert.deepStrictEqual(made.built.slice().sort(), all);
+  assert.deepStrictEqual(made.skipped, []);
+  assert.deepStrictEqual(made.warnings, []);
+  const rows = html['index.html'].match(/<a class="wrow" href="[^"]+"/g) || [];
+  assert.strictEqual(rows.length, pages.length, 'one row in "Worked out" for each page');
+  for (const p of pages) {
+    assert.ok(html[p.slug + '.html'], `${p.slug}.html was made`);
+    assert.ok(html['index.html'].includes(`<a class="wrow" href="${p.slug}.html"`), `${p.slug} is listed as worked out on the home page`);
+    assert.ok(!html['index.html'].includes(`href="name.html#${p.slug}"`), `${p.slug} is not also listed as not worked out`);
   }
-  assert.ok(html['index.html'] && html['name.html']);
+  // the home page says which rows are skills and which are unique items
+  const kinds = (html['index.html'].match(/<span class="wrow-kind">[^<]*/g) || []).map(k => k.replace(/^.*>/, ''));
+  assert.strictEqual(kinds.filter(k => k.startsWith('Skill')).length, pages.filter(p => p.kind === 'skill').length);
+  assert.strictEqual(kinds.filter(k => k.startsWith('Unique item')).length, pages.filter(p => p.kind === 'item').length);
+  assert.ok(html['index.html'] && html['name.html'] && html['how.html'] && html['404.html']);
   assert.strictEqual(fs.readFileSync(path.join(OUT, '.nojekyll'), 'utf8'), '');
 });
 
@@ -107,6 +118,8 @@ test('links: nothing in a page starts with "/" or asks another site, except link
     for (const tag of tags) {
       for (const m of tag.matchAll(/\s(href|src|action|poster|srcset)="([^"]*)"/g)) {
         const [, attr, to] = m;
+        if (file === '404.html' && to.startsWith(SITE_BASE)) continue; // checked in its own test below
+        if (file === '404.html' && !/^[a-z][a-z0-9+.-]*:/i.test(to)) bad.push(`404.html: ${attr}="${to}" is not written in full`);
         if (to.startsWith('/')) bad.push(`${file}: ${attr}="${to}" starts with a slash`);
         else if (/^[a-z][a-z0-9+.-]*:/i.test(to)) {
           const leaves = /^<a\s/.test(tag) && attr === 'href' && to.startsWith('https://') && /\starget="_blank"/.test(tag) && /\srel="noopener noreferrer"/.test(tag);
@@ -123,7 +136,8 @@ test('links: every page and file an in-site link names is there', () => {
   for (const [file, text] of Object.entries(html)) {
     for (const m of text.matchAll(/\s(?:href|src)="([^"]*)"/g)) {
       if (/^[a-z][a-z0-9+.-]*:/i.test(m[1])) continue; // a link that leaves the site
-      const to = m[1].split(/[#?]/)[0];
+      let to = m[1].split(/[#?]/)[0];
+      if (file === '404.html' && to.startsWith(SITE_BASE)) to = to.slice(SITE_BASE.length);
       if (to && !files.includes(to)) missing.push(`${file}: ${to}`);
     }
   }
@@ -224,5 +238,128 @@ test('every file the site is made of opens by saying what it is', () => {
   for (const f of walk(site, '').filter(x => /\.(js|css)$/.test(x))) {
     const text = fs.readFileSync(path.join(site, f), 'utf8').replace(/^#!.*\n/, '');
     assert.ok(text.startsWith('/*'), `site/${f} opens with a comment`);
+  }
+});
+
+test('every page carries Grinding Gear Games\' sentence word for word, as a line of its own in its foot, with the way to "How we work it out"', () => {
+  assert.ok(htmlFiles.length >= 11, `${htmlFiles.length} pages`);
+  for (const [file, text] of Object.entries(html)) {
+    const foot = (/<footer[\s\S]*<\/footer>/.exec(text) || [''])[0];
+    assert.ok(foot.includes(`<p class="foot-notice">${P.esc(NOTICE)}</p>`), `${file}: the notice is in the foot, alone in its line`);
+    assert.ok(/href="[^"]*how\.html"/.test(foot), `${file}: the foot links to "How we work it out"`);
+  }
+  assert.ok(html['how.html'].includes('id="how-sure"') && html['how.html'].includes('id="lightly-reviewed"'), 'the two places status lines link to are on how.html');
+});
+
+test('404.html writes every address in full from the site\'s folder, and says so at its top', () => {
+  const text = html['404.html'];
+  assert.ok(/^<!DOCTYPE html>\s*<!--[\s\S]*?\/why-it-works\/[\s\S]*?-->/i.test(text), 'the comment at its top names the folder');
+  const tos = [...text.matchAll(/\s(?:href|src|action)="([^"]*)"/g)].map(m => m[1]);
+  assert.ok(tos.length > 10);
+  for (const to of tos) assert.ok(to.startsWith(SITE_BASE) || to.startsWith('https://'), `"${to}" is written in full`);
+  assert.ok(text.includes('There is no page at this address.'));
+});
+
+test('no page says "I have this": it is cut from version one', () => {
+  for (const [file, text] of Object.entries(html)) assert.ok(!/I have this/i.test(text), file);
+  assert.ok(!/I have this|localStorage|sessionStorage|window\.open|\balert\(|\bconfirm\(|\bprompt\(|pushState/.test(fs.readFileSync(path.join(OUT, 'assets/app.js'), 'utf8')), 'the script keeps nothing on the device and opens no window itself');
+});
+
+test('"I played this": every step and every item page has the plain link to the form, and the panel is printed once', () => {
+  for (const p of pages) {
+    const text = html[p.slug + '.html'];
+    const links = (text.match(/<span class="played"[^>]*><a class="btn" href="https:\/\/github\.com\/AnarKits\/why-it-works\/issues\/new\?template=played\.yml" target="_blank" rel="noopener noreferrer">/g) || []).length;
+    const want = p.kind === 'skill' ? p.steps.length * Object.keys(p.byLevel).length : 1;
+    assert.strictEqual(links, want, `${p.slug}: ${links} report links for ${want} places`);
+    assert.strictEqual((text.match(/<template id="played-tpl"/g) || []).length, 1, `${p.slug}: one panel to copy`);
+    assert.ok(!/<input type="radio"[^>]*\schecked/.test(text), `${p.slug}: no answer is picked for the reader`);
+    assert.ok(!/labels=/.test(text), `${p.slug}: no label is asked for in a link`);
+  }
+});
+
+// A small reader for the two GitHub issue forms: enough YAML for what these files use
+// (keys, quoted words, lists of maps, lists of words in [ ]), and no more.
+function readForm(file) {
+  const text = fs.readFileSync(path.join(ROOT, '.github', 'ISSUE_TEMPLATE', file), 'utf8');
+  assert.ok(text.startsWith('#'), `${file} opens with a comment`);
+  const value = v => {
+    v = v.trim();
+    if (v === '') return undefined;
+    if (v === 'true') return true;
+    if (v === 'false') return false;
+    if (v.startsWith('[')) return JSON.parse(v);
+    if (v.startsWith('"')) return JSON.parse(v);
+    if (/^[a-z][a-z0-9_-]*$/.test(v)) return v; // a bare word, such as a field's type or id
+    assert.fail(`${file}: a value that is not quoted: ${v}`);
+  };
+  const lines = text.split('\n').filter(l => l.trim() && !l.trim().startsWith('#')).map(l => ({ indent: l.length - l.trimStart().length, text: l.trim() }));
+  let i = 0;
+  function block(indent) {
+    if (lines[i].text.startsWith('- ')) {
+      const list = [];
+      while (i < lines.length && lines[i].indent === indent && lines[i].text.startsWith('- ')) {
+        const rest = lines[i].text.slice(2);
+        if (/^[a-z_]+:/.test(rest)) { lines[i] = { indent: indent + 2, text: rest }; list.push(block(indent + 2)); }
+        else { list.push(value(rest)); i++; }
+      }
+      return list;
+    }
+    const map = {};
+    while (i < lines.length && lines[i].indent === indent && !lines[i].text.startsWith('- ')) {
+      const m = /^([a-z_]+):(.*)$/.exec(lines[i].text);
+      assert.ok(m, `${file}: cannot read "${lines[i].text}"`);
+      i++;
+      const v = value(m[2]);
+      map[m[1]] = v !== undefined ? v : block(lines[i].indent);
+    }
+    return map;
+  }
+  const form = block(0);
+  assert.strictEqual(i, lines.length, `${file}: read to its end`);
+  return form;
+}
+
+for (const [file, label, ids] of [['played.yml', 'played', ['played', 'step', 'level', 'version', 'result', 'note']], ['ask.yml', 'asked', ['asked', 'playwith']]]) {
+  test(`.github/ISSUE_TEMPLATE/${file} reads as a GitHub issue form: a name, a description, a body, and an id on each field that takes an answer`, () => {
+    const form = readForm(file);
+    assert.ok(typeof form.name === 'string' && form.name, 'name');
+    assert.ok(typeof form.description === 'string' && form.description, 'description');
+    assert.deepStrictEqual(form.labels, [label]);
+    assert.ok(Array.isArray(form.body) && form.body.length, 'body');
+    const seen = [];
+    for (const field of form.body) {
+      assert.ok(['input', 'textarea', 'dropdown', 'checkboxes', 'markdown'].includes(field.type), `type "${field.type}"`);
+      assert.ok(field.attributes && typeof field.attributes === 'object', 'attributes');
+      if (field.type === 'markdown') { assert.ok(field.attributes.value, 'a markdown block has its words'); continue; }
+      assert.ok(/^[a-z][a-z0-9_-]*$/.test(field.id || ''), `a field that takes an answer has an id: ${JSON.stringify(field.attributes.label)}`);
+      assert.ok(field.attributes.label, 'label');
+      if (field.type === 'dropdown') assert.ok(Array.isArray(field.attributes.options) && field.attributes.options.length >= 2, 'options');
+      seen.push(field.id);
+    }
+    assert.deepStrictEqual(seen, ids, 'the ids the site\'s links fill in');
+    assert.strictEqual(new Set(seen).size, seen.length, 'no id twice');
+  });
+}
+
+test('played.yml asks one thing that must be answered, with the two answers the site offers', () => {
+  const form = readForm('played.yml');
+  const must = form.body.filter(x => x.validations && x.validations.required === true);
+  assert.deepStrictEqual(must.map(x => x.id), ['result']);
+  assert.deepStrictEqual(must[0].attributes.options, ['It worked', "It didn't work"]);
+});
+
+test('the page maker stops, and names the sum, when a sum cannot be keyed through from the figures shown', () => {
+  const data = fs.mkdtempSync(path.join(os.tmpdir(), 'why-it-works-data-'));
+  const out = fs.mkdtempSync(path.join(os.tmpdir(), 'why-it-works-out-'));
+  try {
+    fs.cpSync(DATA, data, { recursive: true });
+    const file = path.join(data, 'pages', 'doedres-tenure.json');
+    const page = JSON.parse(fs.readFileSync(file, 'utf8'));
+    page.sums[0].result = page.sums[0].result * 2;
+    fs.writeFileSync(file, JSON.stringify(page));
+    assert.throws(() => build({ dataDir: data, outDir: out }), /doedres-tenure\.json\.sums\[0\]/);
+  } finally {
+    fs.rmSync(data, { recursive: true, force: true });
+    fs.rmSync(out, { recursive: true, force: true });
   }
 });

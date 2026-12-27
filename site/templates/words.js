@@ -84,8 +84,8 @@ const WORKING = {
   wasBefore: n => `was ${n} before this step`,
   checkUnder: 'Key in one figure at a time. The small number under each is what your calculator shows.',
   changedByStep: 'Changed by this step',
-  better: 'better',
-  worse: 'worse',
+  better: 'now better',
+  worse: 'now worse',
   close: 'Close',
   onThisStep: 'On this step',
   pointsInAll: n => `${n} points in all`,
@@ -109,6 +109,13 @@ const WORKING = {
   onThisPage: 'On this page',
   source: 'Our files, free to reuse, on GitHub',
   step: n => `Step ${n}`,
+  // an item page (glossary rows "What it says, and what that means", "Keep or sell", the three sections; writing.md 3.12)
+  itemSaid: 'What it says, and what that means',
+  keepOrSell: 'Keep or sell',
+  itemWith: 'Skills to use it with',
+  itemWaste: 'Skills that waste it',
+  itemAround: 'What to build around it',
+  notCounted: 'Path of Building does not count this line, so there is no number for it.',
   homeNoScript: 'Pick a name from the lists below.',
   namesMatch: n => `${n} ${n === 1 ? 'name matches' : 'names match'}.`,
   stepsAre: (ns, label) => `Steps ${ns.slice(0, -1).join(', ')} and ${ns[ns.length - 1]} are ${label}.`,
@@ -122,11 +129,25 @@ const WORKING = {
   },
 };
 
-// PLACEHOLDER: the site builder's stand-ins. No file gives these words yet.
+// This group began as the site builder's stand-ins. The writer has since settled all of them
+// (writing.md 3.14 to 3.20 and 8.5 to 8.7, and the glossary), except the five marked PLACEHOLDER below.
 const STAND_IN = {
-  title: name => `${name}. Why it works`,
+  // the browser tab's titles (writing.md 3.20)
+  title: name => `${name}: Why it works`,
+  titleHow: 'How we work it out. Why it works',
+  titleNotFound: 'Page not found. Why it works',
+  titleNoName: 'Not worked out yet. Why it works',
   levelHead: n => `Level ${n}`,
-  thisStepNew: 'this step: added',
+  thisStepNew: 'this step: new',
+  // PLACEHOLDER: "I played this" on an item page. writing.md 5.3 has a step and a level, and an item has neither
+  playedItemLine: (item, version) => `${item}, game version ${version}.`,
+  // PLACEHOLDER: the heading over an item's sums
+  itemSums: 'The sum behind it',
+  // PLACEHOLDER: a changed figure in an item's sum: the writer's lines 3.15 and 3.16 say "this step", and an item is not a step
+  itemChanged: 'Changed by this item',
+  itemWas: 'without it:',
+  itemNew: 'with it: new',
+  itemBefore: n => `was ${n} without it`,
   // on a phone the running total sits at the right of each line, so writing.md 3.7 ("under each") does not fit there
   checkRight: 'Key in one figure at a time. The small number at the right is what your calculator shows.',
   onTheWay: 'On the way',
@@ -138,10 +159,10 @@ const STAND_IN = {
   runningTotal: 'running total',
   equals: 'equals',
 
-  noSum: 'The sum behind this step.',
-  noWording: 'We do not hold the game\u2019s wording for this one.',
+  noSum: 'This step has no sum. It changes none of the numbers on this page.',
+  noWording: 'The data we use holds no lines for it.',
   stepIs: (n, label) => `Step ${n} is ${label}.`,
-  pricesFrom: (source, date, league) => `Orb prices: ${source}, ${date}, ${league} league.`,
+  pricesFrom: (source, date, league) => `Orb prices: ${source}\u2019s figures from ${date}, for the ${league} league.`,
 
   theseCount: counts => `These numbers count ${counts}`,
   treeAlt: skill => `Our drawing of the part of the passive tree that ${skill}\u2019s steps take.`,
@@ -152,4 +173,85 @@ const STAND_IN = {
   itemWord: n => (n === 1 ? 'unique item' : 'unique items'),
 };
 
-module.exports = Object.assign({}, GLOSSARY, WORKING, STAND_IN, { GLOSSARY, WORKING, STAND_IN });
+// "How we work it out": writing.md section 4, copied line for line. **...** marks the words set in weight 600.
+// [n], [date] and [league] are slots the page maker fills from the data.
+const HOW = {
+  title: "How we work it out",
+  opening: "Every number on this site is a sum you can redo. This page says where the sums come from, what they assume and what they leave out.",
+  who: "The team that makes these pages uses AI, and the site\u2019s owner directs it. That is who \u201cwe\u201d means on this site.",
+  sureHead: 'How sure we are',
+  labels: [
+    ["Theory", "It follows from the game\u2019s own wording. There is no sum behind it yet, or the calculator cannot count it."],
+    ["Adds up on paper", "The sum is on the page and lands within 1 in 100 of Path of Building\u2019s own figure. Nobody has played it yet."],
+    ["Seen working in game", "A player did this in the game and told us, and a person read the report."],
+  ],
+  moves: "**What moves a label.** Theory becomes Adds up on paper when the calculator can count the step and our sum of it lands within 1 in 100 of the calculator\u2019s own figure. Adds up on paper becomes Seen working in game only through play: someone does the step in the game and tells us with \u201cI played this\u201d. No sum can earn it. A page carries the label of its sums. A step that is less sure is named beside it: \u201cAdds up on paper. Step 1 is Theory.\u201d",
+  light: "**Lightly reviewed.** One page was gone over step by step. On a page marked \u201cLightly reviewed\u201d the calculator ranked what helps the skill most, we picked the steps from its ranking and read them through once. Its sums pass the same check as any other page\u2019s. What is less sure is the choice of steps and their order: treat it as a first answer.",
+  dated: "**Every label has a date.** A number is worked out for one game version on one day, and the page says which. When the game changes, the sums have to be done again.",
+  fromHead: 'Where the numbers come from',
+  from: [
+    "**The names and the game\u2019s words come from Path of Building\u2019s open data.** Path of Building is the free calculator these sums are done with. Its data is open under the MIT licence. Every skill you can pick as a gem and every unique item in it can be searched here: [n] names. Each one\u2019s wording is shown as the game writes it, never reworded. We used Path of Building as it stood on [date].",
+    "**The calculator ranks, then we write the steps.** For each skill, Path of Building ranks what helps it most: support gems first, then passives for each point they cost, then unique items. We read that ranking and write the steps from it, in the order to take them.",
+    "**Every number is shown as its sum.** Path of Building works the number out. We rebuild it from its parts: the hit, your increases, your multipliers, what the boss lets through, any other damage on top, critical hits, your chance to hit, and how long one cast or attack takes. A sum goes on a page only if those parts land within 1 in 100 of the calculator\u2019s own figure. Where something is left over, it is shown as a line of its own, \u201cNot explained\u201d, and never hidden.",
+    "**Orb prices are poe.ninja\u2019s figures, with their date.** One job on GitHub reads poe.ninja\u2019s economy lists hourly and publishes a price file. Our pages take orb prices from that file when they are made: today\u2019s are from [date], for the [league] league. Your device never asks poe.ninja for anything. A price is always \u201cabout\u201d, because it moves. We price orbs only. What an item costs changes by the day, so the trade search shows it and we do not.",
+    "**Trade links are followed only when you press them.** A trade link opens the official trade site in a new tab, with the search filled in. This site never visits the trade site itself. Nothing leaves a page until you press a link that leaves it.",
+  ],
+  restsHead: 'What every sum rests on',
+  rests: [
+    ["The boss", "Path of Building\u2019s stand-in boss, at your character\u2019s level, with 50% Fire, Cold and Lightning Resistance. It is not a boss we measured in the game."],
+    ["Your level", "One of three levels on each skill page. The skill gem\u2019s level follows it."],
+    ["Your weapon", "A stand-in you could find at that level, not a perfect one: the newest plain base, with each line we ask for one tier below the highest that level can roll, at that tier\u2019s lowest roll. It is the least the page\u2019s trade search asks for."],
+    ["The rest of your gear", "A stand-in: a flat amount of Life and Mana and some Mana Regeneration, and nothing else."],
+    ["Resistances", "None from gear. So the Resistances worked out for you are the campaign\u2019s penalty with nothing to answer it."],
+    ["Accuracy", "None from gear. On an attack page, fewer attacks land in the sums than will for you once your gear has some."],
+    ["Critical hits, chance to hit, cast and attack time", "Path of Building\u2019s own figures."],
+    ["Rounding", "The calculator rounds as it goes, so your own sum can land a few points off."],
+  ],
+  leftOutHead: 'What the numbers leave out',
+  leftOut: [
+    "**Most of staying alive.** Each skill page gives two targets, one for Resistances and one for Life, each with its sum. Armour, Evasion and Energy Shield are not worked out yet.",
+    "**Whatever a page says it leaves out.** Under its steps each page says what its numbers count. Damage is for one enemy, a boss, with the skill used over and over. A second effect that only happens some of the time is named there and not counted.",
+    "**Lines the calculator cannot count.** Where Path of Building does not count a line, we say so beside it and give no number for it.",
+    "**The price of items.** Orbs are priced. Weapons, gear and unique items are not: the trade search shows what they cost today.",
+    "**Play.** A sum is not a test. Until a step is labelled Seen working in game, nobody has told us it holds up in a fight.",
+  ],
+  tellHead: 'Tell us whether a step worked',
+  tell: "Open a step on a skill page and press \u201cI played this\u201d. Say whether it worked, then send the report on GitHub, which needs a free account, or copy it. A person reads each report before a label changes.",
+  freeHead: 'Free and open',
+  free: "Why it works is free. It takes no money and carries no adverts, and uses none of the game\u2019s art or logos. The game\u2019s names and wording belong to Grinding Gear Games.",
+  open: "There is no sign-in. Our own files are open under the MIT licence, for anyone to reuse.",
+};
+
+// "I played this": writing.md section 5.
+const PLAYED = {
+  open: "I played this",
+  head: "Your report",
+  wrongLevel: "Wrong level? Change the level tab at the top of the page.",
+  legend: "How it went in the game",
+  worked: "It worked",
+  didnt: "It didn\u2019t work",
+  onGitHub: "Report on GitHub (free account)",
+  opened: "Opened",
+  copy: "Copy this report",
+  copied: "Copied",
+  person: "A person reads each report before a label changes. Nothing is sent from this page.",
+  account: "GitHub needs a free account. Your report is public there, under your account\u2019s name.",
+  noAccount: "No account? Copy the report and post it where you like. Only GitHub is sure to reach us.",
+  refused: "Your browser would not copy it. Select the text below and copy it yourself.",
+  line: (skill, n, step, level, version) => `${skill}, step ${n}, ${step}, at level ${level}, game version ${version}.`,
+  // the report itself (writing.md 5.1): plain characters only, so that it survives an address and a paste
+  report: { head: 'Why it works: I played this', played: 'Played', step: 'Step', level: 'Level', version: 'Game version', result: 'Result', page: 'Page', note: 'Note', notSaid: 'not said', worked: 'It worked', didnt: "It didn't work" },
+};
+
+// The request on the page of a name that is not worked out (writing.md 2.11 to 2.15), and "Page not found" (section 6).
+const ASK = {
+  button: "Ask for this one on GitHub (free account)",
+  line: "Opens GitHub in a new tab, with the request filled in. It needs a free account and is public under your account\u2019s name. We count these when we choose what to work out next, and can\u2019t say when.",
+  opened: "Opened",
+  title: name => `Asked for: ${name}`,
+};
+const NOT_FOUND = {
+  line: "There is no page at this address.",
+  next: "Search for a skill or an item above, or pick one below.",
+};
+module.exports = Object.assign({}, GLOSSARY, WORKING, STAND_IN, { GLOSSARY, WORKING, STAND_IN, HOW, PLAYED, ASK, NOT_FOUND });

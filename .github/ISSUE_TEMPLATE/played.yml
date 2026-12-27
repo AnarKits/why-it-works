@@ -1,0 +1,46 @@
+# played.yml: the form GitHub shows when a reader presses "Report on GitHub (free account)"
+# under "I played this" on the site. The site's link fills the fields in by their ids
+# (played, step, level, version, result). The words are the writer's (writing.md, 5.2).
+# The label "played" is put on every report made with this form; it must exist in the repository.
+name: "I played this"
+description: "Tell us whether a step worked when you played it."
+labels: ["played"]
+body:
+  - type: input
+    id: played
+    attributes:
+      label: "What you played"
+      description: "The skill, as its page names it."
+  - type: input
+    id: step
+    attributes:
+      label: "Step"
+      description: "The step's number and name."
+  - type: input
+    id: level
+    attributes:
+      label: "Level"
+      description: "Your character's level when you played it."
+  - type: input
+    id: version
+    attributes:
+      label: "Game version"
+  - type: dropdown
+    id: result
+    attributes:
+      label: "How it went in the game"
+      options:
+        - "It worked"
+        - "It didn't work"
+    validations:
+      required: true
+  - type: textarea
+    id: note
+    attributes:
+      label: "Note"
+      description: "Anything that would help: your weapon, what you fought, what happened."
+    validations:
+      required: false
+  - type: markdown
+    attributes:
+      value: "A person reads each report before a label changes. This report is public."

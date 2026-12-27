@@ -103,7 +103,7 @@ function stepItem(page, L, top, step, row, ctx, maxDps) {
     const head = first && row.bare ? W.howMadeAlone(P.num(row.sum.result), page.name) : W.howMade(P.num(row.sum.result));
     sum = `<h4 class="sum-h">${esc(head)}</h4>` + P.tape(row.sum, { was: row.sum.before, check: true, note: P.sumNote(row.sum, page.use) });
   } else {
-    sum = P.notWorkedPanel(W.noSum);
+    sum = `<p class="no-sum">${esc(W.noSum)}</p>`; // nothing is missing here, so it is a plain line
   }
 
   const btns = [];
@@ -133,7 +133,8 @@ function stepItem(page, L, top, step, row, ctx, maxDps) {
 <div class="step-top">${say}${card ? `<div class="step-card">${card}</div>` : ''}</div>
 ${sum}
 ${P.statusLine(step.status, page.status)}
-${btns.length ? `<div class="btns">${btns.join('')}</div>${tradeNote}` : ''}
+<div class="btns">${btns.join('')}${P.playedLink({ played: page.name, n: step.n, step: step.name, level: L, version: page.status.gameVersion })}</div>${tradeNote}
+<div class="played-slot"></div>
 </div>
 </li>`;
 }
@@ -249,7 +250,7 @@ function wearPanel(page, L, ctx) {
 function surePanel(page, L, ctx) {
   const sure = page.byLevel[L].sure || [];
   const body = `<div class="sure">${P.statusLine(page.status.label, page.status, page.status.except)}` +
-    (page.status.review === 'light' && page.status.note ? `<p class="status">${esc(page.status.note)}</p>` : '') +
+    P.statusNote(page.status) +
     sure.map(s => `<p>${P.rich(s, ctx)}</p>`).join('') +
     `<p>${P.outLink(P.NINJA_URL, W.poeNinja)}</p></div>`;
   return panel(`l${L}-sure`, W.sure, body);
@@ -259,7 +260,9 @@ function readingBlock(page, L, top) {
   const rows = page.byLevel[L].rows;
   const of = page.steps.length;
   const last = readingFor(page, L, rows[rows.length - 1], W.afterStep(page.steps[rows.length - 1].n, of));
-  const before = rows[0].bare ? readingFor(page, L, rows[0], W.beforeStep1) : null;
+  // With nothing opened yet: "Before step 1" and the bare skill's figures. An attack page has no bare
+  // skill (its first step is the weapon), so there the reading starts after step 1 (screens.md 2.17).
+  const before = readingFor(page, L, rows[0], rows[0].bare ? W.beforeStep1 : W.afterStep(page.steps[0].n, of));
   const use = page.use === 'cast';
   return `<div class="reading" id="l${L}-reading"${before ? ` data-r0="${esc(JSON.stringify(before))}"` : ''}>
 <p class="rd-head"><span class="long" data-k="t">${esc(last.t)}</span><span class="short" data-k="ts">${esc(last.ts)}</span><span class="rd-level long">${esc(W.levelHead(L).toLowerCase())}</span></p>
@@ -377,7 +380,7 @@ ${onThisPage(page, L, { fixes: !!fixes, ends: !!ends, tree: !!tree, wear: !!wear
 <h1>${P.mark('gem', { type: page.mark && page.mark.type, size: 14 })}<span>${esc(page.name)}</span></h1>
 ${page.lead ? `<p class="lead">${P.rich(page.lead, ctx)}</p>` : ''}
 ${P.statusLine(page.status.label, page.status, page.status.except)}
-${page.status.review === 'light' && page.status.note ? `<p class="status">${esc(page.status.note)}</p>` : ''}
+${P.statusNote(page.status)}
 ${tabs}
 </div>`;
 
@@ -395,7 +398,8 @@ ${sections}
 </div>
 <div class="cards" hidden>
 ${cards}
-</div>`;
+</div>
+${P.playedTemplate()}`;
 
   return P.frame({
     title: W.title(page.name),

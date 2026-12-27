@@ -88,7 +88,9 @@
     out.sort(function (a, b) { return a.rank - b.rank || (a.n._n < b.n._n ? -1 : a.n._n > b.n._n ? 1 : 0); });
     return out.map(function (m) { return m.n; });
   }
-  function pageOf(n) { return n.worked ? n.slug + '.html' : 'name.html#' + n.slug; }
+  // On the page shown for a missing address every link is written in full, so the search's are too.
+  var BASE = WORDS.base || '';
+  function pageOf(n) { return BASE + (n.worked ? n.slug + '.html' : 'name.html#' + n.slug); }
 
   function setUpSearch() {
     var form = $('form.search');
@@ -155,7 +157,7 @@
           more.setAttribute('role', 'option');
           more.setAttribute('aria-selected', 'false');
           var all = el('a', null, fill(WORDS.allOnHome, 'n', found.length));
-          all.href = 'index.html?q=' + encodeURIComponent(typed.trim());
+          all.href = BASE + 'index.html?q=' + encodeURIComponent(typed.trim());
           all.tabIndex = -1;
           more.appendChild(all);
           list.appendChild(more);
@@ -323,6 +325,8 @@
     var page = $('#namepage');
     if (!page) return;
     var cards = window.WIW_WORDS || {};
+    var ask = $('#np-ask'), askGo = $('#np-ask-go'), askState = $('#np-ask-state');
+    if (askGo) askGo.addEventListener('click', function () { askState.textContent = WORDS.askOpened; });
     var head = $('#np-head'), top = $('#np-top'), back = $('#np-back'), mark = $('#np-mark'), name = $('#np-name'),
       kind = $('#np-kind'), say = $('#np-say'), what = $('#np-what'), words = $('#np-words'), cardBox = $('#np-card'), checked = $('#np-checked');
 
@@ -340,7 +344,8 @@
         say.textContent = WORDS.noPage;
         what.hidden = true;
         words.hidden = true;
-        doc.title = WORDS.site;
+        if (ask) ask.hidden = true;
+        doc.title = WORDS.titleNoName || WORDS.site;
       } else {
         var item = n.kind === WORDS.kindItem;
         head.hidden = false;
@@ -358,6 +363,13 @@
         if (cards[n.slug]) {
           cardBox.appendChild(cardFor(cards[n.slug]));
           checked.textContent = fill(WORDS.notChecked, 'name', n.name);
+        }
+        // the request: a plain link to GitHub's form with the name filled in. Nothing is sent from here.
+        if (ask) {
+          ask.hidden = false;
+          askState.textContent = '';
+          askGo.setAttribute('href', ask.getAttribute('data-issues') + '?template=ask.yml&title=' + encodeURIComponent(fill(WORDS.askTitle, 'name', n.name)) +
+            '&asked=' + encodeURIComponent(n.name + ' (' + n.kind + ')'));
         }
         doc.title = fill(WORDS.title, 'name', n.name);
       }
@@ -641,13 +653,130 @@
     });
   }
 
+  /* ---------- "I played this" ---------- */
+
+  // Each step (and an item page) is printed with one plain link to GitHub's form. Here that link
+  // becomes the button "I played this", which opens a small panel: the report, one question with
+  // two answers and no answer picked, a link that opens GitHub with the report filled in, and a
+  // button that copies it. The page sends nothing itself, so it only ever says "Opened" or "Copied".
+  var playedCount = 0;
+  function setUpPlayed() {
+    var tpl = doc.getElementById('played-tpl');
+    if (!tpl || !tpl.content) return;
+    var PW;
+    try { PW = JSON.parse(doc.getElementById('played-words').textContent); } catch (e) { return; }
+    var issues = tpl.getAttribute('data-issues');
+
+    function build(holder, slot) {
+      var d = { played: holder.getAttribute('data-played') || '', n: holder.getAttribute('data-n'), step: holder.getAttribute('data-step'),
+        level: holder.getAttribute('data-level'), version: holder.getAttribute('data-version') || '' };
+      slot.appendChild(tpl.content.cloneNode(true));
+      var panel = slot.lastElementChild;
+      var id = 'played-' + (++playedCount);
+      var q = function (k) { return $('[data-p="' + k + '"]', panel); };
+      var isStep = d.n !== null;
+      var line = isStep ? PW.line : PW.lineItem;
+      ['played', 'n', 'step', 'level', 'version'].forEach(function (k) { line = fill(line, k, d[k] === null ? '' : d[k]); });
+      q('line').textContent = line;
+      if (!isStep) q('wrong').hidden = true;
+      var radios = $$('input[type="radio"]', panel);
+      radios.forEach(function (r) { r.name = id; });
+
+      function result() {
+        var v = null;
+        radios.forEach(function (r) { if (r.checked) v = r.value; });
+        return v === 'worked' ? PW.report.worked : v === 'didnt' ? PW.report.didnt : null;
+      }
+      function stepText() { return d.n + ', ' + d.step; }
+      function title() { return d.played + (isStep ? ', step ' + stepText() : '') + ': ' + (result() || PW.report.notSaid); }
+      function text() {
+        var R = PW.report, out = [R.head, R.played + ': ' + d.played];
+        if (isStep) { out.push(R.step + ': ' + stepText()); out.push(R.level + ': ' + d.level); }
+        out.push(R.version + ': ' + d.version);
+        out.push(R.result + ': ' + (result() || R.notSaid));
+        // the page's address, left out when the site is opened from a folder
+        if (/^https?:$/.test(window.location.protocol)) {
+          out.push(R.page + ': ' + window.location.origin + window.location.pathname + (isStep ? '?level=' + d.level + '#step-' + d.n : ''));
+        }
+        out.push(R.note + ':');
+        return out.join('\n');
+      }
+      function link() {
+        var e = encodeURIComponent;
+        var url = issues + '?template=played.yml&title=' + e(title()) + '&played=' + e(d.played);
+        if (isStep) url += '&step=' + e(stepText()) + '&level=' + e(d.level);
+        url += '&version=' + e(d.version);
+        if (result()) url += '&result=' + e(result());
+        // GitHub turns away a very long address: then the form opens with its title only
+        if (url.length > 1900) url = issues + '?template=played.yml&title=' + e(title().slice(0, 200));
+        q('github').setAttribute('href', url);
+      }
+      radios.forEach(function (r) {
+        r.addEventListener('change', function () { link(); var box = q('box'); if (!box.hidden) $('textarea', box).value = text(); });
+      });
+      link();
+      q('github').addEventListener('click', function () { link(); q('opened').textContent = PW.opened; });
+      q('copy').addEventListener('click', function () {
+        var t = text();
+        function refused() {
+          var box = q('box'), area = $('textarea', box);
+          box.hidden = false;
+          area.value = t;
+          try { area.focus(); area.select(); } catch (e) { /* the text is still there to select by hand */ }
+        }
+        function done() { q('box').hidden = true; q('copied').textContent = PW.copied; }
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, refused);
+          else refused();
+        } catch (e) { refused(); }
+      });
+      return panel;
+    }
+
+    $$('[data-played]').forEach(function (holder) {
+      var scope = holder.closest('.step-body') || holder.closest('.item-played');
+      var slot = scope && $('.played-slot', scope);
+      if (!slot) return;
+      var lv = holder.closest('[data-level]');
+      if (lv && !holder.getAttribute('data-level')) holder.setAttribute('data-level', lv.getAttribute('data-level'));
+      var btn = el('button', 'btn', PW.open);
+      btn.type = 'button';
+      btn.setAttribute('aria-expanded', 'false');
+      holder.textContent = '';
+      holder.appendChild(btn);
+      var panel = null;
+      btn.addEventListener('click', function () {
+        var open = btn.getAttribute('aria-expanded') !== 'true';
+        if (open && !panel) panel = build(holder, slot);
+        if (panel) panel.hidden = !open;
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    });
+  }
+
+  // The read-out fixed to the bottom of a small screen: the page keeps that much room under its
+  // last line, whatever height the read-out takes, so it never sits over the end of the page.
+  function setUpBar() {
+    if (!$('.reading')) return;
+    function measure() {
+      var h = 0;
+      $$('.reading').forEach(function (b) { if (window.getComputedStyle(b).position === 'fixed') h = Math.max(h, b.offsetHeight); });
+      root.style.setProperty('--bar-h', h + 'px');
+    }
+    measure();
+    window.addEventListener('resize', measure);
+    doc.addEventListener('click', function () { window.setTimeout(measure, 0); });
+  }
+
   function start() {
     onChange(phone, function () { root.classList.toggle('narrow', phone.matches); });
+    setUpPlayed();
     setUpSearch();
     setUpOpeners();
     setUpSkill();
     setUpCards();
     setUpNamePage();
+    setUpBar();
   }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', start); else start();
 })();

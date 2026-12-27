@@ -1,0 +1,25 @@
+# ask.yml: the form GitHub shows when a reader presses "Ask for this one on GitHub (free account)"
+# on the page of a name that is not worked out yet. The site's link fills in the name by its id
+# (asked). The words are the writer's (writing.md, 2.16 to 2.20).
+# The label "asked" is put on every request made with this form; it must exist in the repository.
+name: "Ask for a name"
+description: "Ask us to work out a skill or a unique item next."
+labels: ["asked"]
+body:
+  - type: input
+    id: asked
+    attributes:
+      label: "The name you want worked out"
+      description: "As the game writes it, and whether it is a skill or a unique item."
+    validations:
+      required: true
+  - type: input
+    id: playwith
+    attributes:
+      label: "What you play it with"
+      description: "Your class, your weapon, or the skill you use it with. Leave it empty if you like."
+    validations:
+      required: false
+  - type: markdown
+    attributes:
+      value: "We count these when we choose what to work out next, and can't say when. This request is public."
