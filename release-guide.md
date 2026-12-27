@@ -4,11 +4,48 @@ Written by the producer (no release-guide job was staffed), 27 December 2026, fo
 
 ## What was built
 
-FILLED AT THE CHECKPOINT
+"Why it works" is a website for Path of Exile 2 players whose character has stopped working. You look up the skill you use, or a unique item you found, and get what to do next, in order, with the sum behind every number. This is version one, built on 27 December 2026 for game version 1.0.1. It is finished as a set of files and **not public yet** (see Publish steps).
+
+What is in it:
+
+- **A home page** with a search box for 796 names (skills and unique items). Seven are worked out; each of the other 789 opens to the game's own words for it, marked "Not worked out yet", with a button to ask for it.
+- **Five skill pages**: Comet, Lightning Arrow, Ice Strike, Lightning Spear and Boneshatter. Each has its steps in order with what each adds, three level tabs (41, 52, 65), the sum behind every step, a drawing of the passive tree path, the game's own wording on every gem and passive, links that open the official trade site with the search filled in, a first answer for staying alive, "If yours isn't working", and "I played this" on every step.
+- **Two item pages**: Doedre's Tenure (keep or sell, with the sum on Comet and on Lightning Arrow) and The Hallowed Monarch (read from its wording: Path of Building cannot count its last line).
+- **"How we work it out"**: where the numbers come from, what the three labels mean (Theory, Adds up on paper, Seen working in game), what is left out, and that an AI team made it under your direction.
+- **A "page not found" page**, and a foot on every page with Grinding Gear Games' required notice.
+
+How it is made: the numbers are Path of Building's, run by scripts in `tools/`; the sentences are in `content/`; `site/build.js` turns both into the plain pages in `docs/`. The pages never work out a game number themselves.
 
 ## Placeholders and known issues
 
-FILLED AT THE CHECKPOINT
+Nothing on the pages is a stand-in picture: the marks beside names are our own drawings and are final for version one. The gaps are these.
+
+**Not tested by anyone (yours to try, or to accept)**
+
+- Anything in the game. Every step is "Adds up on paper" or "Theory": none is "Seen working in game" until someone plays it and says so.
+- Any trade link pressed. They are packed the same way as the ones you pressed in the first drawing.
+- The GitHub forms behind "Report on GitHub" and "Ask for this one on GitHub", in a signed-in browser.
+- The site on GitHub's hosting (it is off), on Windows, in Firefox or Safari, with a screen reader, and on a real phone (a phone-sized window was used).
+
+**Known limits of version one**
+
+- Seven names are worked out, of 796.
+- Four of the five skill pages are marked "lightly reviewed": their steps came from Path of Building's ranking and were read once. Comet had a second pass.
+- At level 65 the pages assume a level 14 skill gem. A level 15 gem can be used from level 64, so your real figures can be a little higher.
+- Boneshatter: our own sum lands up to 5 in 100 away from the calculator's figure at levels 41 and 52. The page shows the gap as its own line, "Not explained".
+- Staying alive gives a first target only: Resistances at 75%, and Life for four of a boss's hits. The "four hits" is our judgement and is labelled Theory. We have no figure for a boss's Life.
+- The Hallowed Monarch has no sum, and none of the minions it names is worked out.
+- The passive tree drawing cannot be dragged or zoomed. Its passives still open their wording.
+- Orb prices are one day's figures (27 December 2026, the Conquerors of Wraeclast league). The pages say so. Nothing refreshes them yet.
+- A page does not yet warn when the game has moved on from the version it was worked out for.
+- There is no contact route but GitHub, and no place to post a copied report without a GitHub account.
+
+**Open questions only the game can answer**
+
+- Comet: whether a Fire Infusion is reliably there for every cast in a real fight.
+- Ice Strike: whether its hit counts as area damage for Concentrated Area.
+- Boneshatter: which partner attack primes a boss for stun fastest.
+- When the Resistance penalty after each act lands (the Staying alive targets assume the full −60%).
 
 ## Setup and run
 
