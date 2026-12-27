@@ -17,6 +17,17 @@ GAME = '1.0.1'
 WORKED_ON = '2026-12-27'
 GEAR_MOD_NOTE = 'stand-in gear'
 
+PRICES = J('data', 'prices.json')
+ORB = {'lesser': "Lesser Jeweller's Orb", 'greater': "Greater Jeweller's Orb", 'perfect': "Perfect Jeweller's Orb"}
+SOCKET = {'lesser': 'third', 'greater': 'fourth', 'perfect': 'fifth'}
+
+
+def orb_cost(kind):
+    """What the orb for a socket costs, in whole Exalted, from the dated price file. 0 means next to nothing."""
+    v = PRICES['prices'][ORB[kind]]
+    return 0 if v < 0.5 else round(v)
+
+
 PIECES = J('concept', 'lists', 'pieces.json')
 BY = {}
 for x in PIECES:
@@ -249,6 +260,36 @@ def make_sum(r, prev, skill, weapon_word, use, step_names):
     return s
 
 
+def auto_passive(name, sm, prev, use):
+    """What a passive step changed, read straight off the two sums. Used when no sentence was written by hand."""
+    x = card(name)
+    said = '; '.join(x['lines']) if x else ''
+    unit = 'cast' if use == 'cast' else 'attack'
+    now = {l['key']: l for l in sm['links']}
+    was = {l['key']: l for l in prev['links']}
+    bits, catch = [], None
+    d = round((now['inc']['value'] - was['inc']['value']) * 100)
+    if d > 0:
+        first = abs(was['inc']['value'] - 1) < 0.005
+        bits.append(f"{d}% to your increases" + (', your first, so they count in full' if first else ''))
+    mt, pt = sm['types'][0], prev['types'][0]
+    dp = round((mt['resist'].get('pen') or 0) - (pt['resist'].get('pen') or 0))
+    if dp > 0:
+        bits.append(f"{dp} more penetration, {round(mt['resist']['pen'])} in all against the {round(mt['resist']['enemy'])}% the boss resists")
+    if 'hitChance' in now and 'hitChance' in was and now['hitChance']['value'] > was['hitChance']['value'] + 0.004:
+        bits.append(f"{round(now['hitChance']['value'] * 100)} in 100 {unit}s land, up from {round(was['hitChance']['value'] * 100)}")
+    if now['time']['value'] < was['time']['value'] - 0.0005:
+        bits.append(f"one {unit} takes {now['time']['shown']} seconds, down from {was['time']['shown']}")
+    if now['time']['value'] > was['time']['value'] + 0.0005:
+        catch = f"One {unit} takes {now['time']['shown']} seconds, up from {was['time']['shown']}."
+    if abs(now['crit']['value'] - was['crit']['value']) > 0.0005:
+        bits.append(f"critical hits now count for ×{now['crit']['shown']}")
+    why = f"The game’s lines: {said}. " if said else ''
+    if bits:
+        why += 'With the small passives on the way it adds ' + '; '.join(bits) + '.'
+    return why, catch
+
+
 def fill(text, ctx):
     """{time}, {prev.cost}, {first.dps}, {r10.time}, {ratio.lasts}, {level}, {gem}, {mana}: numbers from this level's rows."""
     if not text:
@@ -260,7 +301,7 @@ def fill(text, ctx):
             return m.group(0)
         ref, _, field = key.rpartition('.')
         rows, i = ctx['rows'], ctx['i']
-        if key in ('level', 'gem', 'mana', 'life'):
+        if key in ctx and key not in ('rows', 'i'):
             return str(ctx[key])
         if ref == 'ratio':
             a, b = rows[i][field], rows[i - 1][field]
@@ -269,6 +310,10 @@ def fill(text, ctx):
         if field in ('lo', 'hi'):
             t = max(row['types'], key=lambda t: t['avg'])
             return n(t.get(field, t['rows'][0][field]))
+        if field == 'pen':
+            return str(round(max(row['types'], key=lambda t: t['avg']).get('pen') or 0))
+        if field == 'hitChance':
+            return str(round(row['hitChance']))
         v = row[field]
         return secs(v) if field == 'time' else n(v)
     return re.sub(r'\{([^{}]+)\}', val, text)
@@ -312,29 +357,51 @@ def tree_part(paths, start_id, cls):
 
 
 def alive(level_out, last, cls):
+    """Staying alive: what one boss hit takes, from Path of Building's stand-in boss. Targets, each with its sum."""
     e = level_out['enemy']
-    hit = e['boss']
+    md, hit, lv = e['monsterDamage'], e['boss'], e['level']
+    allow = 1.5 * e['bossShare']
     res = round(last['res']['Fire'])
     life = round(last['life'])
     target = 75
     now = round(hit * (1 - res / 100))
     at = round(hit * (1 - target / 100))
+    minus = lambda v: str(v).replace('-', '−')
+
+    def tape(steps, result):
+        links, run = [], None
+        for key, label, sign, value, shown, detail in steps:
+            run = value if sign == 'start' else run * value
+            links.append({'key': key, 'label': label, 'sign': sign, 'value': value, 'shown': shown, 'detail': detail, 'total': round(run), 'changed': False, 'was': None, 'better': None})
+        links[-1]['total'] = result
+        line = ' × '.join(l['shown'] for l in links) + f' = {n(result)}'
+        return links, line
+    head = [('monster', 'Monster damage', 'start', md, n(md), f'what Path of Building holds for a monster at level {lv}'),
+            ('boss', 'A boss', '×', allow, f'{allow:.2f}', 'Path of Building’s allowance for one hit from a boss: 1.5 × ' + f"{e['bossShare']:.2f}")]
+    l1, o1 = tape(head + [('res', 'Gets past 75%', '×', 0.25, '0.25', 'a quarter of a Fire, Cold or Lightning hit gets past 75% Resistance')], at)
+    l2, o2 = tape(head + [('res', f'At {minus(res)}%', '×', 1 - res / 100, f'{1 - res / 100:.2f}', f'{minus(res)}% Resistance: the campaign’s penalty with nothing on your gear to answer it')], now)
+    l3, o3 = tape(head + [('four', 'Four hits', '×', 4, '4', 'how many hits to live through: a judgement of ours, not a rule of the game')], 4 * hit)
     return {
-        'bossHit': hit,
-        'bossHitFrom': f"Path of Building’s stand-in for a boss at level {e['level']}: monster damage at that level ({n(e['monsterDamage'])}) × 1.5 × {e['bossShare']:.2f}",
-        'resNow': res, 'resTarget': target, 'resNeed': target - res,
-        'takesNow': now, 'takesAtTarget': at,
-        'lifeNow': life, 'lifeTarget': 4 * hit, 'hitsNow': life // now if now else None, 'hitsAtTarget': life // at if at else None,
-        'lifeTargetFrom': 'enough for four of the boss’s hits that Resistances don’t soften, such as a Physical hit. Four is a judgement of ours, not a rule of the game.',
-        'penalty': {'value': -60, 'status': 'theory',
-                    'note': 'By Path of Building’s count the campaign takes 60% off each Resistance by its end. We have not seen in game when each part of that lands.'},
-        'status': 'paper',
+        'bossHit': hit, 'resNow': res, 'resTarget': target, 'resNeed': target - res,
+        'takesNow': now, 'takesAtTarget': at, 'lifeNow': life, 'lifeTarget': 4 * hit,
+        'hitsNow': life // now if now else None, 'hitsAtTarget': life // at if at else None,
+        'targets': [
+            {'label': 'Resistances', 'target': f'{target}% in Fire, Cold and Lightning', 'against': 'the number on your character sheet in game',
+             'why': f'At {target}% a boss’s hit takes {n(at)}. With nothing on your gear it takes {n(now)}.', 'status': 'paper'},
+            {'label': 'Life', 'target': f'{n(4 * hit)} or more', 'against': f'this page’s sums assume {n(life)}',
+             'why': 'Enough for four of the boss’s hits that Resistances don’t soften, such as a Physical hit.', 'status': 'theory'}],
+        'sums': [
+            {'label': f'A boss’s hit at {target}% Resistance takes', 'links': l1, 'oneLine': o1, 'result': at, 'status': 'paper',
+             'note': 'Path of Building’s stand-in for a boss, not a boss we measured in game.'},
+            {'label': 'The same hit with no Resistance on your gear takes', 'links': l2, 'oneLine': o2, 'result': now, 'status': 'theory',
+             'note': 'By Path of Building’s count the campaign takes 60% off each Resistance by its end. We have not seen in game when each part of that lands, so before the end of the campaign this is the worst case.'},
+            {'label': 'Life to aim for', 'links': l3, 'oneLine': o3, 'result': 4 * hit, 'status': 'theory',
+             'note': 'Four hits is our judgement. Armour, Evasion and Energy Shield are not worked out here yet.'}],
         'lines': [
-            f"A boss’s hit at level {e['level']} is about {n(hit)}, by Path of Building’s stand-in.",
-            f"With the {str(res).replace('-', '−')}% Resistance these steps leave you, a Fire, Cold or Lightning hit of that size takes {n(now)}. At {target}% it takes {n(at)}.",
-            f"So Resistances come first: {target}% in Fire, Cold and Lightning, which is about {target - res}% of each across your gear.",
-            f"Then Life: {n(4 * hit)} or more, enough for four hits that Resistances don’t soften. This page’s sums assume {n(life)}."
-        ]}
+            f'Resistances first: {target}% in Fire, Cold and Lightning. That is the most the game allows without special gear.',
+            f'Then Life: {n(4 * hit)} or more at level {lv}.',
+            'Armour, Evasion and Energy Shield are not worked out yet.'],
+        'status': 'paper'}
 
 
 def make_skill(c):
@@ -355,7 +422,7 @@ def make_skill(c):
     for i, s in enumerate(steps_c):
         st = {'n': i + 1, 'id': s.get('id') or slug(s['name']), 'kind': s['kind'], 'name': s['name'],
               'card': s.get('card', s['name'] if s['kind'] in ('support', 'passive', 'partner') else None),
-              'type': s.get('type'), 'status': s.get('status', 'paper'), 'treeStep': None}
+              'type': s.get('type'), 'status': s.get('status', 'paper'), 'optional': bool(s.get('optional')), 'treeStep': None}
         if st['card']:
             words_wanted.add(st['card'])
         if s['kind'] == 'passive' and s['name'] in tsteps:
@@ -374,11 +441,19 @@ def make_skill(c):
         rows = L['rows']
         jl = job['levels'][str(lv)]
         ctx_rows = rows
+        ex_before = sum((orb_cost(x['orb']) if x.get('orb') else x.get('ex', 0)) for x in steps_c if not x.get('optional'))
+        pd = PRICES['made'][:10].split('-')
+        MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+        base_ctx = {'rows': rows, 'level': lv, 'gem': rows[0].get('gemLevel'), 'mana': n(rows[-1]['pool']), 'life': n(rows[-1]['life']),
+                    'points': rows[-1]['points'], 'exBefore': ex_before, 'priceDate': f"{int(pd[2])} {MONTHS[int(pd[1]) - 1]} {pd[0]}",
+                    'steps': len(rows), 'class': c['class']}
         ex_total, prev_sum, out_rows, prev_pts = 0, None, [], 0
         for i, (s, r) in enumerate(zip(steps_c, rows)):
-            ctx = {'rows': ctx_rows, 'i': i, 'level': lv, 'gem': rows[0].get('gemLevel'), 'mana': round(rows[-1]['pool']), 'life': round(rows[-1]['life'])}
+            ctx = {**base_ctx, 'i': i}
             sm = make_sum(r, prev_sum, c['name'], c['weaponWord'], c.get('use', 'attack'), step_names)
-            ex_total += s.get('ex', 0)
+            orb = s.get('orb')
+            ex_step = orb_cost(orb) if orb else s.get('ex', 0)
+            ex_total += ex_step
             pts = r['points'] - prev_pts
             prev_pts = r['points']
             adds = fill(s.get('adds'), ctx)
@@ -387,13 +462,37 @@ def make_skill(c):
                 adds = f"+{round((r['dps'] / prev_dps - 1) * 100)}%"
             costs = fill(s.get('costs'), ctx)
             short = s.get('short')
+            if orb:
+                name = ORB[orb].replace("'", '’')
+                price = f'about {ex_step} Exalted' if ex_step else 'which costs next to nothing'
+                costs = costs or (f"The {SOCKET[orb]} socket needs a {name}, {price}." if ex_step else f"The {SOCKET[orb]} socket needs a {name}, {price}.")
+                short = short or (f"{SOCKET[orb].capitalize()} socket" + (f", about {ex_step} Exalted" if ex_step else ''))
+            elif s['kind'] == 'support' and not costs:
+                costs = f"One of {c['name']}’s first two sockets."
+            way = None
+            why, catch = s.get('why'), s.get('catch')
+            if s['kind'] == 'passive':
+                ts = tsteps.get(s['name'])
+                if ts:
+                    names = [NODE[x]['n'] for x in ts['path'] if NODE[x]['n'] != s['name']]
+                    seen_n = []
+                    for nm in names:
+                        hit = next((q for q in seen_n if q[0] == nm), None)
+                        if hit:
+                            hit[1] += 1
+                        else:
+                            seen_n.append([nm, 1])
+                    way = [{'name': a, 'count': b, 'notable': a in NOTABLE} for a, b in seen_n]
+                if why is None and sm and prev_sum:
+                    why, auto_catch = auto_passive(s['name'], sm, prev_sum, c.get('use', 'attack'))
+                    catch = catch if catch is not None else auto_catch
             if s['kind'] == 'passive':
                 costs = costs or f"{pts} passive points" + (" from where a " + c['class'] + " starts." if not any(x['kind'] == 'passive' for x in steps_c[:i]) else " more.")
                 short = short or f"{pts} points"
             row = {'dps': round(r['dps']), 'adds': adds, 'bare': i == 0 and s['kind'] in ('partner',),
                    'time': round(r['time'], 2), 'cost': round(r['cost']), 'lasts': round(r['lasts']) if r['lasts'] >= 0 else -1,
                    'points': r['points'], 'ex': ex_total, 'costs': costs, 'short': short,
-                   'why': fill(s.get('why'), ctx), 'catch': fill(s.get('catch'), ctx), 'note': fill(s.get('note'), ctx),
+                   'why': fill(why, ctx), 'catch': fill(catch, ctx), 'note': fill(s.get('note'), ctx), 'onTheWay': way,
                    'get': s.get('get') or ({'support': f"You make a support gem from an Uncut Support Gem, and socket it into {c['name']}.", 'passive': 'You’ll find it on the passive tree.'}.get(s['kind'])),
                    'life': round(r['life']), 'res': round(r['res']['Fire']), 'hitChance': round(r['hitChance']),
                    'sum': sm}
@@ -401,7 +500,7 @@ def make_skill(c):
                 assert abs(sm['check'] - r['dps']) <= max(1.0, r['dps'] * 0.01), (c['slug'], lv, i, sm['check'], r['dps'])
                 prev_sum = sm
             out_rows.append(row)
-        ctx = {'rows': rows, 'i': len(rows) - 1, 'level': lv, 'gem': rows[0].get('gemLevel'), 'mana': round(rows[-1]['pool']), 'life': round(rows[-1]['life'])}
+        ctx = {**base_ctx, 'i': len(rows) - 1}
         weapon = None
         if jl.get('search'):
             item = (jl.get('items') or {}).get('Weapon 1', '')
@@ -414,7 +513,11 @@ def make_skill(c):
                              'facts': [[f[0], fill(f[1], {**ctx, 'i': len(rows) - 1})] for f in c.get('facts', [])],
                              'fixes': [{'symptom': f['symptom'], 'fix': fill(f['fix'], ctx), 'step': f.get('step')} for f in c.get('fixes', [])],
                              'sure': [fill(p, ctx) for p in c.get('sure', [])],
-                             'mana': round(rows[-1]['pool']), 'life': round(rows[-1]['life'])}
+                             'mana': round(rows[-1]['pool']), 'life': round(rows[-1]['life']),
+                             'totals': {'points': rows[-1]['points'], 'ex': ex_total, 'dps': round(rows[-1]['dps']),
+                                        'exBeforeOptional': sum((orb_cost(x['orb']) if x.get('orb') else x.get('ex', 0)) for x in steps_c if not x.get('optional')),
+                                        'dpsBeforeOptional': round(next((r2['dps'] for x, r2 in reversed(list(zip(steps_c, rows))) if not x.get('optional')), rows[-1]['dps']))},
+                             'assumes': f"level {lv}, a boss with 50% Resistances"}
 
     sockets = []
     for s in c.get('sockets', []):
@@ -457,6 +560,8 @@ def make_skill(c):
             'levels': levels, 'weaponWord': c['weaponWord'], 'steps': out_steps, 'byLevel': by_level,
             'sockets': sockets, 'gear': gear, 'gearNote': c.get('gearNote'), 'plays': c.get('plays'),
             'tree': tree_part(paths, top['startNode'], c['class']), 'words': words, 'league': LEAGUE,
+            'prices': {'source': PRICES['source'], 'date': PRICES['made'][:10], 'league': PRICES['league']},
+            'counts': c.get('counts'),
             'pob': sums.get('pob')}
 
 
@@ -482,12 +587,31 @@ def make_item(c):
             'sure': c.get('sure', []), 'words': words, 'league': LEAGUE}
 
 
+def add_urls(o):
+    """Every trade search gets its finished address here, so the site never builds one. Packed as the trade site reads it:
+    the search as JSON, gzipped, then base64 with - and _ (the form the concept drawing used, which the owner pressed and saw work)."""
+    import gzip, base64, urllib.parse
+    if isinstance(o, dict):
+        if 'query' in o and 'label' in o:
+            raw = json.dumps(o['query'], separators=(',', ':'), ensure_ascii=False).encode('utf-8')
+            packed = base64.b64encode(gzip.compress(raw, mtime=0)).decode().replace('+', '-').replace('/', '_')
+            o['url'] = f"https://www.pathofexile.com/trade2/search/poe2/{urllib.parse.quote(LEAGUE)}/{packed}"
+            del o['query']
+        for v in o.values():
+            add_urls(v)
+    elif isinstance(o, list):
+        for v in o:
+            add_urls(v)
+
+
 def make_names(worked):
     names, words, seen = [], {}, set()
-    KIND = {'skill': 'Skill', 'support': 'Support gem', 'unique': 'Unique item'}
+    KIND = {'skill': 'Skill', 'unique': 'Unique item'}
     for x in PIECES:
         if x['kind'] not in KIND:
             continue
+        if x['kind'] == 'skill' and not (x.get('tier') or 0) >= 1:
+            continue    # granted by an item or an ascendancy: not a gem a player picks
         sl = slug(x['name'])
         if sl in seen:
             sl = sl + '-' + x['kind']
@@ -500,7 +624,7 @@ def make_names(worked):
             sub = x.get('base')
         else:
             sub = ', '.join(t.replace('_', ' ').title() for t in tags if t not in ('grants_active_skill', 'strength', 'dexterity', 'intelligence', 'support'))
-        names.append({'name': x['name'], 'kind': KIND[x['kind']], 'slug': sl, 'worked': sl in worked and KIND[x['kind']] != 'Support gem', 'type': typ, 'sub': sub or None})
+        names.append({'name': x['name'], 'kind': KIND[x['kind']], 'slug': sl, 'worked': sl in worked, 'type': typ, 'sub': sub or None})
         cd = card(x['name'])
         if cd:
             words[sl] = cd
@@ -521,6 +645,7 @@ def main():
         if want and sl not in want:
             continue
         page = make_skill(c) if c['kind'] == 'skill' else make_item(c)
+        add_urls(page)
         json.dump(page, open(os.path.join(ROOT, 'data', 'pages', c['slug'] + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
         print('wrote data/pages/' + c['slug'] + '.json', os.path.getsize(os.path.join(ROOT, 'data', 'pages', c['slug'] + '.json')))
     names, words = make_names(worked)

@@ -39,135 +39,132 @@ It never computes a game number. If a page needs a number the data does not hold
 
 ## The data contract
 
+Written from the real files on 27 December 2026, after the plan review. `tools/make-pages.py` is the only writer.
+The site reads these and never works out a game number, a price or a trade address of its own. Where this section
+and `screens.md` disagree, this section wins (the list of differences is under "Plan review" below).
+
 ### `data/names.json`
 
-```
-{ "made": "2026-12-27", "gameVersion": "1.0.1",
-  "names": [ { "name": "Comet", "kind": "Skill" | "Support gem" | "Unique item",
-               "slug": "comet", "worked": true | false,
-               "type": "cold" | "fire" | "lightning" | "chaos" | "physical" | null,   // colour of its mark
-               "sub": "Spell, AoE, Cold" } ] ,                                       // the game's own tag line or base type
-  "words": "names-words.json" }
-```
+`{made, gameVersion, league, words: "names-words.json", names: [...]}`. 796 names: the 290 skills a player can
+pick as a gem and the 506 unique items. Support gems are not names of their own (they appear on the pages that
+use them). Each name: `{name, kind: "Skill" | "Unique item", slug, worked, type, sub}`. `type` is `fire`, `cold`,
+`lightning`, `chaos`, `physical` or null (the colour of its mark); `sub` is the skill's tags or the item's base.
+Worked names sort first. Counts shown on Home come from this file, never typed.
 
-`data/names-words.json` maps a slug to a wording card (form below) for every name, worked or not, so the page of
-a name that is not worked out yet can still show the game's own words. It is large: load it only when needed.
+### `data/names-words.json`
+
+`{slug: card}` for every name: the wording card shown on "not worked out yet". About 300 KB, so it is loaded
+only where it is needed.
 
 ### A wording card (the game's own words, never ours)
 
-```
-{ "name": "Breath of Ice", "kind": "Notable passive" | "Skill" | "Support gem" | "Unique item" | "Passive" | "Keystone",
-  "sub": "Requires Level 41" | "Stitched Gloves" | null,       // the line under the name, as the game has it
-  "lines": [ "15% increased Cold Damage", "Damage Penetrates 15% Cold Resistance" ],
-  "groups": [ { "head": "Explosion", "lines": [ ... ] } ],        // only where the game splits its text into parts
-  "flavour": "..." | null }
-```
+`{name, kind, sub, req?, lines: [...]}`. `kind` is what the piece is ("Skill", "Support gem", "Notable passive",
+"Unique item", "Game term"...). Lines are verbatim: never reworded, never trimmed. Every page carries its own
+cards in `words` (`{name: card}`).
+
+In our text a marked name is written `{w:Name}` or `{w:Name|the words shown}`. The site turns each into a
+button that opens the card `words[Name]`. A mark with no card becomes plain text.
 
 ### `data/pages/<slug>.json`, a skill page
 
-```
-{ "slug": "comet", "kind": "skill", "name": "Comet", "class": "Sorceress",
-  "mark": { "shape": "gem", "type": "cold" },
-  "lead": "Call a mass of ice down from the sky.",                 // our one line
-  "status": { "label": "paper" | "theory" | "seen", "workedOn": "2026-12-27", "gameVersion": "1.0.1",
-              "review": "full" | "light",                           // light: less hand checking, the page says so
-              "note": "..." },
-  "facts": [ [ "Kind", "Cold spell that hits an area." ], ... ],   // label, our sentence; may hold {w:"Name"} marks, see Marks
-  "levels": [ 41, 52, 65 ],
-  "weaponWord": "staff",
-  "steps": [ { "n": 1, "id": "living-bomb", "kind": "partner" | "weapon" | "support" | "passive",
-               "name": "Living Bomb", "short": "Partner skill, from level 22",
-               "status": "theory" | "paper",
-               "why": "...", "catch": "..." | null, "get": "..." | null,
-               "card": "Living Bomb" | null,                         // key into "words"
-               "treeStep": 0 | null } ],                            // index into tree.steps, passives only
-  "byLevel": { "41": {
-      "gemLevel": 11,
-      "weapon": { "lines": [ "+2 to Level of all Cold Spell Skills", "44% more Spell Damage", "19% increased Cast Speed" ],
-                  "trade": { "label": "Find a staff like this on the trade site", "query": { ... } } },
-      "rows": [ {                                                   // one for each step, same order
-          "dps": 62, "adds": "+41%" | "next Comet ×2" | null,
-          "time": 2.4, "cost": 67, "lasts": 53,                     // seconds a use, Mana a use, seconds until Mana runs out (-1: never)
-          "points": 0, "ex": 0, "costs": "7 passive points" | null,
-          "life": 1072, "res": -57,
-          "sum": { ...see The sum... } | null } ],
-      "alive": { ...see Staying alive... },
-      "why": { "living-bomb": "text for this level" }               // optional per-level wording that replaces a step's why/catch/get
-  } },
-  "sockets": [ { "skill": "Comet", "type": "cold", "supports": [ { "name": "Elemental Penetration", "note": "step 3" } ] } ],
-  "gear": [ { "slot": "weapon", "label": "Weapon", "text": "Staff with +2 to Cold spells", "sub": "...", "gain": "+34%" | null,
-              "card": "Doedre's Tenure" | null, "trade": { "label": "...", "query": { ... } } | null,
-              "byLevel": true } ],                                  // true: take the trade query from byLevel[..].weapon or gearTrade
-  "plays": { "steps": [ { "name": "Living Bomb", "mark": { "shape": "gem", "type": "fire" }, "text": "..." } ], "note": "..." },
-  "fixes": [ { "symptom": "You run out of Mana", "fix": "...", "step": 11 | null } ],
-  "sure": [ "paragraph", "paragraph" ],                             // How sure are we?
-  "tree": { "start": { "id": 123, "label": "Where a Sorceress starts" },
-            "steps": [ { "step": 7, "name": "Elemental Force", "path": [ ids in the order taken ] } ],
-            "nodes": [ { "id": 1, "x": 0, "y": 0, "t": "Normal" | "Notable" | "Keystone" | "Socket" | "ClassStart" | "AscendClassStart",
-                         "n": "name", "sd": [ "the game's lines" ], "l": [ linked ids ] } ] },   // only the part of the tree near the path
-  "words": { "Living Bomb": { wording card }, ... },               // every name the page marks
-  "league": "Conquerors of Wraeclast" }
-```
+Top level:
 
-**Marks.** Any sentence of ours may hold `{w:Name}` or `{w:Name|shown text}`. It marks a name whose wording card
-opens on a press. `Name` is a key in the page's `words`.
+| Field | What it is |
+| --- | --- |
+| `slug, kind: "skill", name, class, lead, use` | `use` is `"cast"` or `"attack"`: use it for "one cast" / "one attack" |
+| `mark` | `{shape: "gem", type}` |
+| `status` | `{label: "theory" \| "paper" \| "seen", workedOn, gameVersion, review: "full" \| "light", note}`. The page's label is its weakest step's. `review: "light"` must be said on the page (`note` has the sentence). |
+| `levels` | `[41, 52, 65]`; the first tab shown is the highest |
+| `steps[]` | `{n, id, kind: "partner" \| "item" \| "support" \| "passive", name, card, type, status, optional, treeStep}`. `id` is the anchor (`#step-<n>` is fine too). `optional` steps are drawn apart, after the others. `treeStep` indexes `tree.steps`. |
+| `sockets[]` | "What you end up with": `{skill, type, supports: [{name, note}], note}` |
+| `gear[]` | "What you wear": `{slot, label, text, sub, gain, card, trade, byLevel}`. `byLevel: "weapon"` means take text and link from `byLevel[L].weapon`; a slot named in `byLevel[L].gearTrade` takes its link from there. |
+| `gearNote, plays: {steps: [{name, card, mark, text}], note}` | "How it plays" |
+| `tree` | see below; null if the page has no passives |
+| `words` | the cards this page needs |
+| `league, prices: {source, date, league}, pob: {commit, date}, counts` | `counts` finishes the sentence "These numbers count ..." |
+| `byLevel` | one entry per level, below |
 
-**The sum** (one for each row that has a number):
+`byLevel[L]`:
 
-```
-{ "result": 1040,                         // the calculator's own figure: the page shows this, never its own arithmetic
-  "use": "cast" | "attack",
-  "hitLabel": "Comet at level 11 hits for",
-  "types": [ { "type": "Cold", "lo": 289, "hi": 433,              // the skill's hit of this type before anything
-               "inc": 1.6, "incPct": 60, "incParts": [ { "name": "Breath of Ice", "value": 15 } ],
-               "more": 1.87, "moreParts": [ { "name": "your staff", "value": 1.44 }, { "name": "Concentrated Area", "value": 1.3 } ],
-               "resist": { "mult": 1.0, "enemy": 50, "pen": 57, "words": "none of it", "note": "57 penetration against 50%" },
-               "avg": 1082,                                        // what one hit of this type does after all of the above
-               "simple": true } ],                                 // false: the lines do not multiply out to avg; show avg and say so
-  "crit": { "chance": 13, "mult": 2, "effect": 1.13 },
-  "hitChance": 100,                                                // attacks can miss; 100 for spells
-  "time": 2.02, "rate": 0.495,
-  "other": 1.0,                                                    // what is left unexplained; show a line when it is not 1
-  "changed": [ "Cold.more", "time" ],                              // the lines this step changed: light them
-  "status": "paper" }
-```
+| Field | What it is |
+| --- | --- |
+| `gemLevel, gemLevelEnd, mana, life, assumes` | `assumes` is the line under the steps table ("level 65, a boss with 50% Resistances") |
+| `facts[]` | `[label, text]` pairs for the head of the page, already filled with this level's numbers |
+| `rows[]` | one per step, same order as `steps` |
+| `totals` | `{points, ex, dps, exBeforeOptional, dpsBeforeOptional}` |
+| `weapon` | `{lines[], base, trade: {label, url}}` |
+| `gearTrade` | `{slot: {label, url}}` |
+| `alive` | Staying alive, below |
+| `fixes[]` | "If yours isn't working": `{symptom, fix, step}` |
+| `sure[]` | paragraphs for "How sure this is" |
 
-The chain a page shows is: hit, increases, multipliers, what the boss resists (once for each damage type), added
-together, times critical hits, times chance to hit, divided by the time one use takes. `result` is always the
-calculator's number. If a visitor's own arithmetic lands a few points off, the note under the sum says why.
+A row: `{dps, adds, bare, time, cost, lasts, points, ex, short, costs, why, catch, note, get, onTheWay, life,
+res, hitChance, sum}`.
 
-**Staying alive** (one for each level):
+- `dps` is damage a second after this step; `adds` is the text for the "adds" column ("+62%", "Mana ×2",
+  "next Comet ×2"); `bare` is true while the row is the skill with nothing helping it.
+- `lasts` is seconds of use before Mana runs out; `-1` means it never runs out.
+- `short` is the few words for the table row ("8 points", "Fourth socket, about 2 Exalted"). `costs` is the
+  sentence under "Costs"; `catch` under "The catch" (null: leave the heading out); `why` is why it helps;
+  `note` is a smaller aside; `get` says where to find it.
+- `onTheWay` is `[{name, count, notable}]`: the passives taken on the way to this one (null when none).
+- `sum` is null only for a step that changes no number (a partner skill, or a weapon step drawn as the start).
 
-```
-{ "bossHit": 979, "bossHitFrom": "monster damage at level 65 (435) × 1.5 × 0.91",   // Path of Building's stand-in
-  "resNow": -57, "resTarget": 75, "resNeed": 132,
-  "takesNow": 1538, "takesAtTarget": 245,
-  "lifeNow": 1810, "lifeTarget": 1958, "lifeTargetFrom": "twice the boss's hit: a judgement, not a rule of the game",
-  "penalty": { "value": -60, "status": "theory", "note": "..." },
-  "status": "paper", "lines": [ "sentence", "sentence" ] }
-```
+`sum`, for the tape (`screens.md` 2.5). **The page reads only these:** `result`, `before` (the row before; null
+on the first), `status`, `oneLine`, and `links[]`: `{key, label, sign: "start" | "×" | "+" | "÷", value, shown,
+detail, total, changed, was, better}`. `shown` is the figure as printed; `total` is the running total after the
+link; on a changed link `was` is the figure before this step and `better` says which way it moved. The other
+fields in `sum` (`types`, `crit`, `rate`, `other`, `check`, `hitLabel`...) are the workings the links were made
+from: the tests may read them, the page does not.
+
+`alive`: `{bossHit, resNow, resTarget, lifeNow, lifeTarget, hitsNow, hitsAtTarget, targets[], sums[], lines[]}`.
+`targets[]` are the two things to aim for: `{label, target, against, why, status}`. `sums[]` are their tapes:
+`{label, links, oneLine, result, status, note}` (same link shape; none is ever "changed"). `lines[]` is the
+plain-text fallback.
+
+`tree`: `{kinds[], box: [x, y, width, height], start, nodes, edges, steps}`. `box` is the picture's own
+coordinate box (use it as the SVG viewBox). A node is `[x, y, kind index, name, lines[]]`. An edge is
+`[from index, to index, arc]`: `arc` 0 is a straight line; otherwise draw a circular arc of radius `|arc|`
+between the two nodes, the short way round, clockwise on screen when `arc` is positive (SVG:
+`A r r 0 0 1 x y`) and anticlockwise when negative (`A r r 0 0 0 x y`). `steps[]` is
+`{step, name, path: [node indexes]}`: the points a passive step takes, in order, ending on the named passive.
 
 ### `data/pages/<slug>.json`, an item page
 
-```
-{ "slug": "the-hallowed-monarch", "kind": "item", "name": "The Hallowed Monarch", "base": "...",
-  "mark": { "shape": "item" }, "lead": "...", "status": { ... },
-  "card": "The Hallowed Monarch",
-  "lines": [ { "game": "the game's line", "means": "our sentence" } ],       // What it says, and what that means
-  "verdict": { "say": "Keep it" | "Sell it" | sentence, "why": "..." },
-  "useWith": [ { "name": "Comet", "slug": "comet" | null, "worked": true, "gain": "+34%" | null, "why": "...", "sum": { ... } | null } ],
-  "wastes": [ { "name": "...", "why": "..." } ],
-  "around": [ "sentence" ],
-  "trade": { "label": "Find it on the trade site", "query": { ... } },
-  "sure": [ "paragraph" ], "words": { ... }, "league": "..." }
-```
+`{slug, kind: "item", name, mark: {shape: "item"}, base, req, status, lead, lines: [{text, means, read}],
+verdict: {keep, text}, with: [{name, slug, worked, gain, text}], waste: [{name, text}], build: [{text}],
+trade: {label, url}, sums: [...], words, league, pob}`. `lines[].read` is false where Path of Building does not
+count that line: say so beside it. `sums[]` uses the same tape shape as a step.
 
 ### Trade links
 
-`query` is the trade site's own search object. The page maker packs it when it makes the page (gzip, then
-base64 with `-` and `_`, no padding) into `https://www.pathofexile.com/trade2/search/poe2/<league>/<packed>`,
-the form the owner pressed and saw working in the concept drawing (`concept/drawing/f_defs.js` has the packing
-code). No page ever calls the trade site: it is a link the visitor presses.
+Every link is finished in the data: `{label, url}`. The site prints it as a link that opens in a new tab with
+`rel="noopener noreferrer"`, and never fetches it. The packing (the search as JSON, gzipped, base64 with `-` and
+`_`) lives in `tools/make-pages.py` only.
+
+## Plan review, 27 December 2026: what was decided
+
+One round; critiques from the product lead and a builder. Each is in the decision log in `status.md`. The ones
+that change what is built, and that override `screens.md` until its owner has folded them in:
+
+1. **A flat site that opens from a folder.** No `fetch`. `site/build.js` writes `assets/names.js` and
+   `assets/names-words.js` (each sets one global) and draws each tree into its page as SVG. One page serves
+   every name that is not worked out: `name.html#<slug>` (script reads the slug; without script the page says
+   so and lists what is worked out). Fewer than 250 files in all.
+2. **Level tabs.** A skill page prints all three levels; script shows one. The address carries it
+   (`comet.html?level=52#step-7`). Without script the three levels follow one another under their own headings.
+   The level is not remembered between visits.
+3. **"I played this" cannot know whether a report was sent.** Two buttons: "Report on GitHub (free account)",
+   which opens a ready-filled new issue in a new tab, and "Copy this report". The only states are "Opened"
+   and "Copied". No "Sent", no "It didn't send". The page says a person reads each report before a label changes.
+4. **Prices carry their source and date** (`prices`), from the price file Rook publishes. No price is typed.
+5. **Staying alive** opens to its sums (`alive.sums`); the line that rests on the campaign's penalty is labelled
+   theory.
+6. **Kept, against the product lead's cut list:** "How it plays" and "If yours isn't working". Both were in the
+   drawing the owner accepted, and the second answers the visitor he described (arriving frustrated with a
+   build that failed). **Cut:** "Did you mean" on the not-found page; remembering the level.
+7. **Checks added:** every row's links, multiplied through, land within 1 in 100 of `result`; no link inside
+   the site starts with `/`; nothing is requested from another host on load.
 
 ## Pieces and build order
 
@@ -175,24 +172,34 @@ code). No page ever calls the trade site: it is a link the visitor presses.
    bow attack and a melee attack and see whether hit × increases × multipliers × resist × critical hits × chance
    to hit ÷ time gives Path of Building's own number. **Result, 27 December 2026: passed** for Lightning Arrow,
    Ice Strike and Lightning Spear (the product equals the calculator's number, leftover ×1.00) and for Comet at
-   all three levels (12 steps each, matching the drawing's figures). Boneshatter leaves ×1.02 unexplained: its
-   page shows that line. Fallback if a later skill fails: show the calculator's number with the parts we can
-   name and a plain "the rest is not broken down" line; never a made-up factor.
-2. Data builder: `tools/sums/run.sh` and `tools/make-pages.py` write `data/pages/comet.json` to the contract.
-3. Site builder: page maker, shared CSS and JavaScript, the Comet page, home with search, the "not worked out
-   yet" page, "How we work it out", `404.html`. **First playable** is this much, opened in a browser.
-4. Data builder: the other four skills and the two items. Site builder: item page, "I played this", staying alive.
-5. Polish: reviewer, first-time player, fixes, release guide, private preview.
+   all three levels (12 steps each, matching the drawing's figures). Boneshatter leaves up to ×1.02 unexplained:
+   its page shows that as a line of its own. Fallback if a later skill fails: show the calculator's number with
+   the parts we can name and a plain "not explained" line; never a made-up factor.
+2. Data builder: `tools/sums/run.sh` and `tools/make-pages.py` write `data/pages/*.json` to the contract. (Comet
+   done; the other four skills and the two items follow while the site is built.)
+3. Site builder, thin version first, in this order: `site/build.js` and the tokens; the steps table at level 65;
+   the open step with its tape and the wording card; level tabs; the readout; the other panels of the skill
+   page (sockets, gear, tree as a still picture with the step's points lit, how it plays, staying alive, if
+   yours isn't working, how sure); Home with search; `name.html`. **First playable** is this much for Comet,
+   opened in a browser from the folder.
+4. Then: the item page, "I played this", "How we work it out", `404.html`, tree pan and zoom, the other pages
+   as their data lands.
+5. Polish: tester, reviewer, first-time player, fixes, release guide, private preview.
+
+If time runs short, cut in this order: tree pan and zoom; levels 41 and 52 on the four lightly reviewed skills;
+The Hallowed Monarch page.
 
 ## Checks before anything is called done
 
-- `node --test site/test/` passes.
+- `node --test site/test/` passes, including: every row's links multiply through to `result` within 1 in 100.
 - Each worked page opens at 360, 390 and 1280 wide with no script error and no sideways scrolling.
 - No request leaves a page except when the visitor presses a link.
 - No link inside the site starts with `/` (except in `404.html`).
 - Every number on a page is a field of the data file, shown as the glossary says.
+- The site works opened from a folder (no server) and holds fewer than 250 files.
 
 ## Not decided here
 
 - How Life and Resistance targets are reached slot by slot (version one states the target and its sum only).
 - Who checks an "I played this" report before a label changes. Until decided: only the owner's own play.
+- The public address: GitHub's free hosting stays off until the owner switches it on.

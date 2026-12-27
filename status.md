@@ -6,7 +6,7 @@ A new session starts cold and reads this file first. Update it at every checkpoi
 
 ## Stage
 
-Design. Updated 27 December 2026, about noon US Central. The owner signed off the concept by telling the team to "develop this in full" and to "fulfill with your best ideas"; every stage after Concept now shares one checkpoint, at 5pm US Central (23:00 UTC) the same day. An hourly scheduled task restarts the work after any stop; a one-off wrap-up fires at 22:35 UTC.
+First playable. Updated 27 December 2026, 18:30 UTC. Design is finished and its plan review is done (one round; outcomes in the decision log and in `build-plan.md` under "Plan review"). Every stage after Concept shares one checkpoint, at 5pm US Central (23:00 UTC) the same day. An hourly scheduled task restarts the work after any stop; a one-off wrap-up fires at 22:35 UTC: from then on no new work, only status, snapshot, push, the private preview and the checkpoint summary.
 
 ## Done
 
@@ -16,6 +16,10 @@ Design. Updated 27 December 2026, about noon US Central. The owner signed off th
 - Our own list of about 10,600 game pieces, `concept/lists/pieces.json`, made from Path of Building's open data.
 - Earlier research and reviews, `concept/research/`.
 - `concept.md`, completed by the product lead (27 December 2026). Signed off by the owner's instruction to develop in full, the same day.
+- Design, 27 December 2026: `research.md` (researcher), `feel-guide.md` and `glossary.md` (writer), `screens.md` (UI designer), `build-plan.md` (producer as builder).
+- The sums are repeatable: `tools/` (see `tools/README.md`). Comet re-run at levels 41, 52 and 65: same figures as the drawing; our arithmetic lands within 1 in 100 of Path of Building's own figure on every row (the page maker stops if it does not). Not tested in game.
+- Riskiest part, tested: the same sum holds for a bow attack, a spear throw and a melee strike (Lightning Arrow, Lightning Spear, Ice Strike: leftover ×1.00). Boneshatter leaves up to ×1.02, shown as its own line.
+- Sums run for Lightning Arrow, Ice Strike, Lightning Spear and Boneshatter at all three levels (`data/sums/`). Their steps were chosen from a ranking, with lighter hand review than Comet's.
 
 ## Open
 
@@ -23,7 +27,10 @@ Decisions the producer made for the owner, under "fulfill with your best ideas".
 
 - Distance from convention: medium.
 - Licence for our own work: MIT (`LICENSE`). The other real option is GPL-3.0, as Rook has.
-- The five skills and two items worked out: see the decision log once chosen.
+- The five skills: Comet (Sorceress), Lightning Arrow (Ranger), Ice Strike (Monk), Lightning Spear (Huntress), Boneshatter (Warrior). The two items: The Hallowed Monarch and Doedre's Tenure. Concept said the owner picks from ones he can play; he was not here to ask.
+- "I played this" opens a ready-filled GitHub issue (needs a free GitHub account) or copies the report. Only the owner's own play moves a label to "seen working in game" until he says who else may.
+- Staying alive: 75% Resistances, and Life for four boss hits. "Four" is the team's judgement and is labelled so.
+- Kept against the product lead's advice: "How it plays" and "If yours isn't working".
 - The look moves from "quiet page" to "a tool, not an article" (below).
 - The public website (GitHub's free hosting) stays switched OFF. Switching it on is the release, and that is the owner's.
 
@@ -48,11 +55,12 @@ Unfinished in the drawing, for Design to settle: staying alive (Life and Resista
 
 ## Next
 
-1. Design, now: researcher (`research.md`), writer (`feel-guide.md`, `glossary.md`) and UI designer (`screens.md`) at the same time. The producer, working as the data builder, chooses the skills, makes the sums repeatable (`tools/`) and writes `build-plan.md` with the contract for page data.
-2. Plan review, one round, by the jobs that build from the plan. Accepted changes go to each file's owner.
-3. First playable: the site builder makes the generator, the home page with search, and the Comet page from the contract; the reviewer runs what can run.
-4. Full build: the other skill and item pages, staying alive, "I played this", final text.
-5. Polish and release: reviewer, first-time player, fixes, `release-guide.md`, a private preview for the owner, the checkpoint at 5pm.
+1. First playable, now: the site builder makes `site/` and `docs/` from `build-plan.md` (thin version first: Comet at level 65, then the rest of the skill page, Home with search, `name.html`). The producer, as data builder, writes `content/` for the other four skills and the two items and makes their pages.
+2. Full build: the other skill pages, the item pages, "I played this", "How we work it out", `404.html`, `.github/ISSUE_TEMPLATE/played.yml`, final text from the writer where the builder used working text.
+3. Polish: reviewer (also runs the tests: no tester is staffed), first-time player, fixes, `release-guide.md`, the retro questions in each job's last brief.
+4. Wrap-up at 22:35 UTC: snapshot under `snapshots/`, push, private preview, checkpoint summary for the owner, turn off the hourly scheduled task.
+
+The work folder for the sums (Path of Building and LuaJIT, about 1 GB) is temporary: `/tmp/claude-0/s/146388108917/scratchpad`. If it is gone, `tools/setup-work.sh` rebuilds it (not yet run end to end: not tested).
 
 ## Decision log
 
@@ -82,6 +90,17 @@ One row per decision. "Owner" is the person the project belongs to. Rows dated "
 | 27 Dec 2026 | Up to three helpers at once from here on; the producer does the data builder's job itself (the sums), because the know-how sits in this session and a cold helper would have to be taught it. | Developing in full by 5pm needs parallel work. Reported to the owner at the checkpoint. | Producer |
 | 27 Dec 2026 | The look changes to "a tool, not an article" (see Open). Distance from convention: medium. Licence: MIT. Hosting stays off until the owner releases. | The owner: "use screenshot provided to make UI look less AI"; "fulfill with your best ideas". Each is his to overturn. | Producer, for the owner |
 | 27 Dec 2026 | Rook (the overlay) is parked. Its hourly price job on GitHub keeps running; this project reads orb prices from the file it publishes. | | Owner |
+| 27 Dec 2026 | The five skills and the two items (see Open). | Five different classes and weapon kinds whose numbers Path of Building explains cleanly; Doedre's Tenure pairs with Comet so one item page leads into a worked road. Sixteen skills were screened; those whose sum left more than a rounding gap, or that the calculator returned nothing for, were left out. | Producer, for the owner |
+| 27 Dec 2026 | Objection, product lead (Concept): "every number is a Path of Building sum" was already untrue in the drawing. Accepted: the promise reads "every number shows its sum: Path of Building's where it can count it, labelled theory where it cannot". | Checked fact: the Monarch page and Comet's step 1 carry numbers the calculator does not count. | Producer |
+| 27 Dec 2026 | Objection, product lead (Concept): coverage is the weakest part (5 of about 290 skills), and demand is unproven. Held for the owner at the checkpoint. Partly answered: a name that is not worked out still shows the game's own wording for it. | His to weigh. | Producer |
+| 27 Dec 2026 | Objection, researcher: do not put `labels=` in the report link; carry the label in the issue form. And a GitHub-only report loses most players. Accepted both: the form file carries the label; a "Copy this report" button sits beside it. | Checked fact (GitHub's documentation, read by the researcher); not tested by pressing. | Producer |
+| 27 Dec 2026 | Objection, researcher: no table of the campaign's Resistance penalty by level exists that we may rely on. Accepted: the target is stated as 75%, and anything resting on the penalty is labelled theory. | Checked fact. | Producer |
+| 27 Dec 2026 | Objection, writer: a status label on every step, the page showing its weakest; and say where a step's figure differs from its card. Accepted. | Craft principle. | Producer |
+| 27 Dec 2026 | Plan review, builder: one page for every unworked name instead of 1,700 files; no `fetch` (the preview opens from a folder); all three levels printed in a page with the level in the address; missing fields added to the data (optional step, totals, passives on the way, price source and date, the assumption line, sums for staying alive); the contract rewritten from the real file. All accepted. | Checked facts (counted and searched in the data); craft principle for the rest. | Producer |
+| 27 Dec 2026 | Plan review, product lead: a test that every row's links multiply to its result (accepted); "I played this" cannot show "Sent" (accepted: states are "Opened" and "Copied"); orb prices must carry a source and date and not be typed (accepted: read from the price file Rook publishes); the names list held 658 support gems and 293 skills no player picks (accepted: 796 names, counted from the data); the Resistance figures at levels 41 and 52 rest on an unverified penalty (accepted: labelled theory). | Checked facts. | Producer |
+| 27 Dec 2026 | Plan review, product lead: cut "How it plays", "If yours isn't working", the Mana column, "Did you mean" and the remembered level as not in version one. Refused for the first three, accepted for the last two. | The first two were in the drawing the owner accepted, and "If yours isn't working" answers the visitor he described; Mana is a Path of Building figure with a sum. | Producer; the owner can overturn |
+| 27 Dec 2026 | Plan review, product lead: `concept.md` has four success checks, not six; two proposed (a newcomer told "you found Doedre's Tenure" says keep or sell and names a skill within a minute; each Staying alive target opens to a sum). Accepted; the product lead's file is updated in its next brief. | | Producer |
+| 27 Dec 2026 | The UI designer did not take part in the plan review as a reviewer: it was still finishing `screens.md`. The accepted changes that touch its file are listed in `build-plan.md` and sent to it to fold in. | Reported as a skipped step. | Producer |
 
 ## Snapshots
 

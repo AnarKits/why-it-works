@@ -1,96 +1,298 @@
 {
- "slug": "comet", "kind": "skill", "name": "Comet", "class": "Sorceress", "type": "cold", "use": "cast",
- "weaponWord": "staff", "review": "full",
+ "slug": "comet",
+ "kind": "skill",
+ "name": "Comet",
+ "class": "Sorceress",
+ "type": "cold",
+ "use": "cast",
+ "weaponWord": "staff",
+ "review": "full",
  "lead": "Call a mass of ice down from the sky.",
  "facts": [
-  ["Kind", "Cold spell that hits an area. {w:Comet|Read it in the game’s words}"],
-  ["You get it", "at level 41"],
-  ["One cast", "takes {first.time} seconds, and you can’t move while it casts"],
-  ["Damage before", "{first.dps} a second, with Comet at level {gem} and nothing helping it"],
-  ["Damage after", "{r11.dps} a second once the steps below are done, or {last.dps} with a costly fifth socket"],
-  ["The steps take", "a staff, four support gems, 27 passive points and about 2 Exalted in orbs"],
-  ["They leave out", "staying alive. They add 3% to your Resistances and barely any Life"]
+  [
+   "Kind",
+   "Cold spell that hits an area. {w:Comet|Read it in the game’s words}"
+  ],
+  [
+   "You get it",
+   "at level 41"
+  ],
+  [
+   "One cast",
+   "takes {first.time} seconds, and you can’t move while it casts"
+  ],
+  [
+   "Damage before",
+   "{first.dps} a second, with Comet at level {gem} and nothing helping it"
+  ],
+  [
+   "Damage after",
+   "{r11.dps} a second once the steps below are done, or {last.dps} with a costly fifth socket"
+  ],
+  [
+   "The steps take",
+   "a staff, four support gems, {points} passive points and about {exBefore} Exalted in orbs"
+  ],
+  [
+   "They leave out",
+   "staying alive. They add 3% to your Resistances and barely any Life"
+  ]
  ],
  "steps": [
-  {"id": "living-bomb", "kind": "partner", "name": "Cast Living Bomb first", "card": "Living Bomb", "type": "fire",
-   "short": "Partner skill", "adds": "next Comet ×2", "status": "theory",
+  {
+   "id": "living-bomb",
+   "kind": "partner",
+   "name": "Cast Living Bomb first",
+   "card": "Living Bomb",
+   "type": "fire",
+   "short": "Partner skill",
+   "adds": "next Comet ×2",
+   "status": "theory",
    "why": "When Living Bomb goes off it leaves a Fire {w:Infusion} behind, a {w:Remnant} you pick up. Your next Comet uses it to land as ice and fire together: the same damage again as Fire, over a wider area.",
    "catch": "One Infusion feeds one Comet, and the bomb has to go off first: the enemy dies, or takes enough damage. The doubling comes from the gem’s wording and hasn’t been through the calculator yet.",
-   "costs": "A second skill to cast before each Comet."},
-  {"id": "staff", "kind": "weapon", "name": "Get a staff made for it", "short": "Both hands",
+   "costs": "A second skill to cast before each Comet."
+  },
+  {
+   "id": "staff",
+   "kind": "weapon",
+   "name": "Get a staff made for it",
+   "short": "Both hands",
    "why": "Comet lives off its weapon. Since 1.0 a staff’s line reads “more Spell Damage”, which multiplies everything else you gather. Its two extra levels lift Comet’s own hit from {prev.lo} to {prev.hi} up to {lo} to {hi}, and its Cast Speed cuts a cast from {prev.time} seconds to {time}.",
    "catch": "Both hands, so no shield or focus.",
-   "costs": "What a staff like this costs changes by the day. The search shows it."},
-  {"kind": "support", "name": "Elemental Penetration", "short": "A little more Mana",
+   "costs": "What a staff like this costs changes by the day. The search shows it."
+  },
+  {
+   "kind": "support",
+   "name": "Elemental Penetration",
+   "short": "A little more Mana",
    "why": "The boss shrugs off half your Cold damage. This cuts through 30 of that 50%, so four fifths lands instead of half. Nothing else you can socket adds as much safely.",
-   "catch": "A cast now costs {cost} Mana, up from {prev.cost}. Against enemies with less Resistance it adds less.",
-   "costs": "One of Comet’s first two sockets."},
-  {"kind": "support", "name": "Concentrated Area", "short": "Half the area",
+   "catch": "A cast now costs {cost} Mana, up from {prev.cost}. Against enemies with less Resistance it adds less."
+  },
+  {
+   "kind": "support",
+   "name": "Concentrated Area",
+   "short": "Half the area",
    "why": "Packs the blast into a smaller space, for 30% more damage.",
-   "catch": "Half the area, so aim matters more.",
-   "costs": "One of Comet’s first two sockets."},
-  {"kind": "support", "name": "Elemental Focus", "short": "Third socket", "ex": 0,
+   "catch": "Half the area, so aim matters more."
+  },
+  {
+   "kind": "support",
+   "name": "Elemental Focus",
    "why": "25% more Elemental damage.",
    "catch": "No more freezing, burning or shocking from Comet.",
-   "costs": "The third socket needs a Lesser Jeweller’s Orb, which costs next to nothing."},
-  {"kind": "support", "name": "Chaos Attunement", "short": "Fourth socket, about 2 Exalted", "ex": 2,
+   "orb": "lesser"
+  },
+  {
+   "kind": "support",
+   "name": "Chaos Attunement",
    "why": "Adds a fifth of Comet’s damage again as Chaos, which the boss doesn’t resist.",
    "catch": "A cast now costs {cost} Mana.",
-   "costs": "The fourth socket needs a Greater Jeweller’s Orb, about 2 Exalted."},
-  {"kind": "passive", "name": "Elemental Force",
+   "orb": "greater"
+  },
+  {
+   "kind": "passive",
+   "name": "Elemental Force",
    "why": "20% increased Elemental Damage, and 68% increased in all once you count {w:Raw Power} and three small passives on the way. They are your first increases, so they count in full.",
-   "catch": null, "note": "It also adds 3% to your Resistances."},
-  {"kind": "passive", "name": "Breath of Ice",
+   "catch": null,
+   "note": "It also adds 3% to your Resistances."
+  },
+  {
+   "kind": "passive",
+   "name": "Breath of Ice",
    "why": "27 more Cold penetration: 15 from Breath of Ice and 6 from each of two small passives on the way. With Elemental Penetration’s 30 that makes 57, more than the 50% the boss resists, so its Resistance stops counting at all. It also adds 31% to your increases.",
-   "catch": "Against enemies with less Resistance the penetration is worth less."},
-  {"kind": "passive", "name": "Potent Incantation",
+   "catch": "Against enemies with less Resistance the penetration is worth less."
+  },
+  {
+   "kind": "passive",
+   "name": "Potent Incantation",
    "why": "Adds 55% to your increases, counting three small passives on the way. Each new increase joins a bigger pile, so it moves the total less than the first ones did.",
-   "catch": null},
-  {"kind": "passive", "name": "Practiced Signs",
+   "catch": null
+  },
+  {
+   "kind": "passive",
+   "name": "Practiced Signs",
    "why": "11% Cast Speed. A cast now takes {time} seconds.",
-   "catch": "Faster casts also drain Mana faster."},
-  {"kind": "passive", "name": "Efficient Casting", "adds": "Mana ×{ratio.lasts}",
+   "catch": "Faster casts also drain Mana faster."
+  },
+  {
+   "kind": "passive",
+   "name": "Efficient Casting",
+   "adds": "Mana ×{ratio.lasts}",
    "why": "Each cast costs {cost} Mana, down from {prev.cost}, and your Mana comes back faster. You can keep casting for about twice as long.",
-   "catch": "5 points that add no damage."},
-  {"kind": "support", "name": "Considered Casting", "short": "Fifth socket, about 154 Exalted", "ex": 154,
+   "catch": "5 points that add no damage."
+  },
+  {
+   "kind": "support",
+   "name": "Considered Casting",
    "why": "Each Comet hits 35% harder and casts 15% slower.",
    "catch": "A cast takes {time} seconds again, and costs {cost} Mana.",
-   "costs": "The fifth socket needs a Perfect Jeweller’s Orb, about 154 Exalted."}
+   "orb": "perfect",
+   "optional": true
+  }
  ],
  "sockets": [
-  {"skill": "Comet", "type": "cold", "supports": "steps"},
-  {"skill": "Living Bomb", "type": "fire", "supports": [], "note": "What goes in its sockets isn’t worked out yet."}
+  {
+   "skill": "Comet",
+   "type": "cold",
+   "supports": "steps"
+  },
+  {
+   "skill": "Living Bomb",
+   "type": "fire",
+   "supports": [],
+   "note": "What goes in its sockets isn’t worked out yet."
+  }
  ],
  "gear": [
-  {"slot": "weapon", "label": "Weapon", "text": "Staff with +2 to Cold spells", "sub": "Step 2.", "gainFromStep": 2, "trade": "weapon"},
-  {"slot": "gloves", "label": "Gloves", "card": "Doedre's Tenure", "sub": "A lot of Spell Damage. Each cast takes 0.1 seconds longer.", "gain": "+34%", "unique": ["Doedre's Tenure", "Stitched Gloves"]},
-  {"slot": "ring1", "label": "Ring", "card": "Snakepit", "sub": "Spell Damage and Cast Speed.", "gain": "+28%", "unique": ["Snakepit", "Pearl Ring"]},
-  {"slot": "helmet", "label": "Helmet", "card": "Crown of the Victor", "sub": "One more level on every skill.", "gain": "+15%", "unique": ["Crown of the Victor", "Iron Crown"]},
-  {"slot": "offhand", "label": "Off hand", "text": "Taken by the staff"},
-  {"slot": "body", "label": "Body armour", "text": "Life and Resistances", "life": "armour.chest", "linkWord": "body armour"},
-  {"slot": "belt", "label": "Belt", "text": "Life and Resistances", "life": "accessory.belt", "linkWord": "belts"},
-  {"slot": "boots", "label": "Boots", "text": "Life and Resistances", "life": "armour.boots", "linkWord": "boots"},
-  {"slot": "amulet", "label": "Amulet", "text": "Life and Resistances", "life": "accessory.amulet", "linkWord": "amulets"},
-  {"slot": "ring2", "label": "Ring", "text": "Life and Resistances", "life": "accessory.ring", "linkWord": "rings"}
+  {
+   "slot": "weapon",
+   "label": "Weapon",
+   "text": "Staff with +2 to Cold spells",
+   "sub": "Step 2.",
+   "gainFromStep": 2,
+   "trade": "weapon"
+  },
+  {
+   "slot": "gloves",
+   "label": "Gloves",
+   "card": "Doedre's Tenure",
+   "sub": "A lot of Spell Damage. Each cast takes 0.1 seconds longer.",
+   "gain": "+34%",
+   "unique": [
+    "Doedre's Tenure",
+    "Stitched Gloves"
+   ]
+  },
+  {
+   "slot": "ring1",
+   "label": "Ring",
+   "card": "Snakepit",
+   "sub": "Spell Damage and Cast Speed.",
+   "gain": "+28%",
+   "unique": [
+    "Snakepit",
+    "Pearl Ring"
+   ]
+  },
+  {
+   "slot": "helmet",
+   "label": "Helmet",
+   "card": "Crown of the Victor",
+   "sub": "One more level on every skill.",
+   "gain": "+15%",
+   "unique": [
+    "Crown of the Victor",
+    "Iron Crown"
+   ]
+  },
+  {
+   "slot": "offhand",
+   "label": "Off hand",
+   "text": "Taken by the staff"
+  },
+  {
+   "slot": "body",
+   "label": "Body armour",
+   "text": "Life and Resistances",
+   "life": "armour.chest",
+   "linkWord": "body armour"
+  },
+  {
+   "slot": "belt",
+   "label": "Belt",
+   "text": "Life and Resistances",
+   "life": "accessory.belt",
+   "linkWord": "belts"
+  },
+  {
+   "slot": "boots",
+   "label": "Boots",
+   "text": "Life and Resistances",
+   "life": "armour.boots",
+   "linkWord": "boots"
+  },
+  {
+   "slot": "amulet",
+   "label": "Amulet",
+   "text": "Life and Resistances",
+   "life": "accessory.amulet",
+   "linkWord": "amulets"
+  },
+  {
+   "slot": "ring2",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  }
  ],
  "gearNote": "The three unique items are each counted at level 65, on top of all twelve steps, against an empty slot. Their prices aren’t on this page. The other searches ask only for Life and at least one Resistance.",
  "plays": {
   "steps": [
-   {"name": "Living Bomb", "card": "Living Bomb", "mark": {"shape": "gem", "type": "fire"}, "text": "Plant it on the enemy. It goes off once the enemy has taken enough damage, or dies."},
-   {"name": "Fire Infusion", "card": "Infusion", "mark": {"shape": "passive", "type": "fire"}, "text": "The bomb leaves one behind. You pick it up from any distance, and it lasts 20 seconds."},
-   {"name": "Comet", "card": "Comet", "mark": {"shape": "gem", "type": "cold"}, "text": "Cast it, and it lands as ice and fire together."}
+   {
+    "name": "Living Bomb",
+    "card": "Living Bomb",
+    "mark": {
+     "shape": "gem",
+     "type": "fire"
+    },
+    "text": "Plant it on the enemy. It goes off once the enemy has taken enough damage, or dies."
+   },
+   {
+    "name": "Fire Infusion",
+    "card": "Infusion",
+    "mark": {
+     "shape": "passive",
+     "type": "fire"
+    },
+    "text": "The bomb leaves one behind. You pick it up from any distance, and it lasts 20 seconds."
+   },
+   {
+    "name": "Comet",
+    "card": "Comet",
+    "mark": {
+     "shape": "gem",
+     "type": "cold"
+    },
+    "text": "Cast it, and it lands as ice and fire together."
+   }
   ],
   "note": "Each Comet takes about two seconds and you can’t move while it casts, so cast when nothing is about to hit you. Aim close to yourself and you jump back as you cast."
  },
  "fixes": [
-  {"symptom": "You run out of Mana", "fix": "Drink a Mana flask between casts. Then take Efficient Casting, which cuts what each cast costs by about a quarter.", "step": 11},
-  {"symptom": "You die while casting", "fix": "A cast holds you still for {first.time} seconds. Cast Speed on your staff and Practiced Signs bring that down to {r10.time}. Then see Staying alive, below.", "step": 10},
-  {"symptom": "Your own skill is killing you", "fix": "Take out {w:Extraction}, which spends a tenth of your Life on every cast, and Blood Transfusion, which pays for casts with Life.", "step": null},
-  {"symptom": "The big blast feels weak", "fix": "Take out {w:Cold Attunement}. It halves Fire damage, and half of that blast is Fire.", "step": null}
+  {
+   "symptom": "You run out of Mana",
+   "fix": "Drink a Mana flask between casts. Then take Efficient Casting, which cuts what each cast costs by about a quarter.",
+   "step": 11
+  },
+  {
+   "symptom": "You die while casting",
+   "fix": "A cast holds you still for {first.time} seconds. Cast Speed on your staff and Practiced Signs bring that down to {r10.time}. Then see Staying alive, below.",
+   "step": 10
+  },
+  {
+   "symptom": "Your own skill is killing you",
+   "fix": "Take out {w:Extraction}, which spends a tenth of your Life on every cast, and Blood Transfusion, which pays for casts with Life.",
+   "step": null
+  },
+  {
+   "symptom": "The big blast feels weak",
+   "fix": "Take out {w:Cold Attunement}. It halves Fire damage, and half of that blast is Fire.",
+   "step": null
+  }
  ],
  "sure": [
   "Every number here is a sum, not a test. Nobody has played these steps through for us yet. Open any step to see how its number is made.",
-  "The sums are done with Path of Building, a free calculator, for a level {level} Sorceress with a level {gem} Comet, against a boss with 50% Resistances. The staff is the least the search asks for. Mana counts {mana} in all, part of it from stand-in gear. Orb prices are poe.ninja’s, from 27 December 2026."
+  "The sums are done with Path of Building, a free calculator, for a level {level} Sorceress with a level {gem} Comet, against a boss with 50% Resistances. The staff is the least the search asks for. Mana counts {mana} in all, part of it from stand-in gear. Orb prices are poe.ninja’s, from {priceDate}."
  ],
- "words": ["Comet", "Living Bomb", "Infusion", "Remnant", "Extraction", "Cold Attunement", "Raw Power"]
+ "words": [
+  "Comet",
+  "Living Bomb",
+  "Infusion",
+  "Remnant",
+  "Extraction",
+  "Cold Attunement",
+  "Raw Power"
+ ],
+ "counts": "the Comet’s own hit. The Fire half that a Fire Infusion adds is step 1 and is not in the numbers."
 }
