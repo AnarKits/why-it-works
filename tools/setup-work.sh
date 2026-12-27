@@ -1,0 +1,16 @@
+#!/bin/sh
+# Builds the work folder the sums need. usage: tools/setup-work.sh <work folder>
+# Needs: git, make, a C compiler, and network access to github.com. About 1 GB and a few minutes.
+set -e
+W=${1:?usage: tools/setup-work.sh <work folder>}
+mkdir -p "$W" && cd "$W"
+[ -d pob/src ] || git clone https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2 pob/src
+git -C pob/src checkout cce19dded62c037ef570ebbcb7080dc18adb83cb
+[ -x ljsrc/src/luajit ] || { git clone https://github.com/LuaJIT/LuaJIT ljsrc && make -C ljsrc -j4; }
+# lua-utf8, built against the LuaJIT headers above
+if [ ! -f rocks/lib/lua/5.1/lua-utf8.so ]; then
+  git clone https://github.com/starwing/luautf8 luautf8
+  mkdir -p rocks/lib/lua/5.1
+  cc -O2 -fPIC -shared -I ljsrc/src luautf8/lutf8lib.c -o rocks/lib/lua/5.1/lua-utf8.so
+fi
+echo "work folder ready: $W"

@@ -1,0 +1,47 @@
+# Tools: where the numbers come from
+
+Everything in `data/` is made by these scripts. Nothing in `data/` is typed by hand.
+
+| Script | What it does |
+| --- | --- |
+| `sums/road.lua` | Walks one skill's steps in order at one level inside Path of Building and writes how each number is made. |
+| `sums/rank.lua` | Ranks what helps a skill most (supports, then passives for each point, then unique items). A person reads the ranking and writes the steps into `sums/jobs/<slug>.json`. |
+| `sums/weapon.lua` | Makes the stand-in weapon for a level: the newest plain base, each wanted line one tier below the best that can roll at that level, at that tier's lowest roll. |
+| `sums/tree.lua` | Writes the whole passive tree once (`data/tree.json`). |
+| `sums/run.sh` | Runs every job at every level and writes `data/sums/<slug>.json`. |
+| `make-pages.py` | Joins the sums, the hand-written words in `content/` and the game's own wording into `data/pages/<slug>.json`, `data/names.json` and `data/names-words.json`. |
+
+## The work folder
+
+The scripts need Path of Building for Path of Exile 2 and a LuaJIT to run it without its window. That is about 1 GB
+and is not kept in this repository. `WIW_WORK` names the folder that holds it:
+
+```
+<work folder>/pob/src          Path of Building's checkout, at commit cce19dded62c037ef570ebbcb7080dc18adb83cb (24 December 2026)
+<work folder>/ljsrc/src/luajit LuaJIT, built from source
+<work folder>/rocks/lib/lua/5.1/lua-utf8.so   the one Lua library Path of Building needs
+```
+
+`setup-work.sh` builds that folder. Then:
+
+```
+WIW_WORK=<work folder> tools/sums/run.sh        # every job, every level: about a minute a skill
+python3 tools/make-pages.py                     # the page data
+```
+
+## What a job holds
+
+`sums/jobs/<slug>.json`: the class, the skill, and for each level the gem's level, the stand-in gear lines and the
+stand-in weapon. Then the steps in order: `item` (put the weapon on), `support`, `passive`, `partner` (changes no
+number). The words for each step live in `content/<slug>.json`, in the same order.
+
+## What is assumed, for every page
+
+- The enemy is Path of Building's default boss (50% Fire, Cold and Lightning Resistance), at the character's level.
+- Gear other than the weapon is a stand-in: a flat amount of Life and Mana and some Mana Regeneration, nothing else.
+  So Resistances show the campaign's penalty with nothing to answer it, and an attack's chance to hit has no
+  Accuracy from gear.
+- Critical hits, chance to hit and attack or cast time are Path of Building's.
+- A sum on a page is shown only if hit × increases × multipliers × what the boss resists, plus other damage types,
+  × critical hits × chance to hit ÷ time lands within 1 in 100 of Path of Building's own figure. `make-pages.py`
+  stops if it does not. What is left over is shown as its own line, never hidden.

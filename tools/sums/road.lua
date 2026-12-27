@@ -1,0 +1,115 @@
+-- Walks one skill's steps in order at one character level and writes how each number is made.
+-- usage (from Path of Building's src folder): luajit road.lua <job.json> <level> <out.json>
+-- WIW_WORK names the work folder (it holds rocks/ with lua-utf8, see tools/setup-work.sh).
+local S=os.getenv("WIW_WORK") or "."
+package.path="../runtime/lua/?.lua;../runtime/lua/?/init.lua;"..package.path
+package.cpath=S.."/rocks/lib/lua/5.1/?.so;"..package.cpath
+local file,level,outfile=... ; arg={} ; local say=print ; print=function() end
+dofile("HeadlessWrapper.lua")
+local json=require("dkjson")
+local f=assert(io.open(file)) local J=assert(json.decode(f:read("*a"))) f:close()
+local L=assert(J.levels[tostring(level)],"no such level in the job: "..tostring(level))
+newBuild()
+for id,cl in pairs(build.spec.tree.classes) do if cl.name==J.class then build.spec:SelectClass(id) end end
+build.characterLevel=tonumber(level) build.characterLevelAutoMode=false
+build.configTab.input.customMods=table.concat(L.mods or {},"\n")
+build.configTab.input.enemyLevel=tonumber(level)
+for k,v in pairs(J.config or {}) do build.configTab.input[k]=v end
+build.configTab:BuildModList()
+local function refresh() build.buildFlag=true runCallback("OnFrame") end
+local warn={}
+local function equip(slot,raw) build.itemsTab:CreateDisplayItemFromRaw(raw) local it=build.itemsTab.displayItem
+  if not it then warn[#warn+1]="item not understood: "..slot return end
+  build.itemsTab:AddDisplayItem() build.itemsTab.slots[slot]:SetSelItemId(it.id) end
+for slot,raw in pairs(L.start or {}) do equip(slot,raw) end
+-- the gem's level: the job's, or the highest the character can use
+local GL=L.gemLevel
+if not GL then for id,g in pairs(build.data.gems) do if g.name==J.skill and not g.grantedEffect.support then for n,lv in pairs(g.grantedEffect.levels or {}) do if (lv.levelRequirement or 0)<=tonumber(level) and n<=20 and (not GL or n>GL) then GL=n end end end end end
+assert(GL,"no gem level found for "..J.skill)
+if J.part then PART=J.part end
+local sup={}
+local function skill() wipeTable(build.skillsTab.socketGroupList)
+  local t=J.skill.." "..GL.."/0 1" for _,s in ipairs(sup) do t=t.."\n"..s.." 1/0 1" end
+  build.skillsTab:PasteSocketGroup(t)
+  for _,g in ipairs(J.also or {}) do build.skillsTab:PasteSocketGroup(g) end
+  if PART then for _,g in ipairs(build.skillsTab.socketGroupList) do local gi=g.gemList[1] gi.statSet=gi.statSet or {} gi.statSet.index=PART gi.statSetCalcs=gi.statSetCalcs or {} gi.statSetCalcs.index=PART break end end
+  build.mainSocketGroup=1 refresh() refresh() end
+local TYPES={"Physical","Lightning","Cold","Fire","Chaos"}
+local ELEM={Lightning=true,Cold=true,Fire=true}
+local function range(s) if type(s)=="number" then return s,s end s=tostring(s)
+  local a,b=s:match("([%d%.]+) to ([%d%.]+)") if a then return tonumber(a),tonumber(b) end
+  local v=tonumber(s:match("[%d%.]+")) return v,v end
+local function mult(s) if not s then return 1 end if type(s)=="number" then return s end return tonumber(tostring(s):match("[%d%.]+")) or 1 end
+local function srcName(src) src=tostring(src or "")
+  local kind,rest=src:match("^(%a+):(.*)$") if not kind then return src end
+  if kind=="Tree" then local n=build.spec.nodes[tonumber(rest)] return n and n.dn or src,"passive" end
+  if kind=="Skill" then for _,g in pairs(build.data.gems) do if g.grantedEffectId==rest or (g.grantedEffect and g.grantedEffect.id==rest) then return g.name,"gem" end end return rest,"gem" end
+  if kind=="Item" then local nm=rest:match("^%d+:(.-),") or rest:match("^%d+:(.*)$") or rest return nm,"item" end
+  return src,kind:lower() end
+local points,pathsDone=0,{}
+local function stage(step)
+  local o=build.calcsTab.mainOutput local env=build.calcsTab.calcsEnv local bd=env and env.player.breakdown or {}
+  local ms=build.calcsTab.mainEnv.player.mainSkill local cfg=ms.skillCfg
+  local r={step=step.id or step.name,name=step.name,kind=step.kind}
+  r.dps=o.TotalDPS or 0 r.combined=o.CombinedDPS or 0 r.avgHit=o.AverageHit or 0 r.rate=o.Speed or 0 r.time=(o.Speed and o.Speed>0) and 1/o.Speed or 0
+  r.cost=o.ManaCost or 0 r.lifeCost=o.LifeCost or 0 r.spiritCost=o.SpiritCost r.pool=o.Mana or 0 r.regen=o.ManaRegenRecovery or o.ManaRegen or 0
+  local use=r.cost*r.rate-r.regen r.lasts=use>0 and r.pool/use or -1
+  r.points=points
+  r.gemLevel=ms.activeEffect and ms.activeEffect.level or nil
+  r.part=ms.activeEffect and ms.activeEffect.statSet and ms.activeEffect.statSet.label or nil
+  r.parts={} do local ge=ms.activeEffect and ms.activeEffect.grantedEffect if ge and ge.statSets then for i,ss in ipairs(ge.statSets) do r.parts[i]=ss.label or tostring(i) end end end
+  r.life=o.Life or 0 r.es=o.EnergyShield or 0 r.spirit=o.Spirit r.armour=o.Armour or 0 r.evasion=o.Evasion or 0
+  r.res={Fire=o.FireResist,Cold=o.ColdResist,Lightning=o.LightningResist,Chaos=o.ChaosResist}
+  r.maxHit={} for _,t in ipairs(TYPES) do r.maxHit[t]=o[t.."MaximumHitTaken"] end
+  r.bossHit={} for _,t in ipairs(TYPES) do r.bossHit[t]=o[t.."EnemyDamage"] end
+  r.types={}
+  local sumAvg=0
+  -- an attack keeps its figures under the hand that swings
+  local oh,bh=o,bd if o.MainHand and o.MainHand.AverageHit and (o.MainHand.AverageHit or 0)>0 then oh=o.MainHand bh=bd.MainHand or {} r.attack=true end
+  for _,t in ipairs(TYPES) do local avg=oh[t.."HitAverage"] or 0 if avg>0 then
+    local p={type=t,avg=avg,min=oh[t.."Min"],max=oh[t.."Max"],eff=oh[t.."EffMult"] or 1,rows={}}
+    for _,row in ipairs(bh[t] and bh[t].damageTypes or {}) do local lo,hi=range(row.base) local tl,th=range(row.total)
+      p.rows[#p.rows+1]={source=row.source,lo=lo,hi=hi,inc=mult(row.inc),more=mult(row.more),totalLo=tl,totalHi=th,conv=row.convSrc and tostring(row.convSrc) or nil,convMult=row.convMult and tostring(row.convMult) or nil} end
+    do local en=build.calcsTab.mainEnv.enemyDB if en then p.enemyRes=en:Sum("BASE",nil,t.."Resist")+(ELEM[t] and en:Sum("BASE",nil,"ElementalResist") or 0) end
+      p.pen=ms.skillModList:Sum("BASE",cfg,t.."Penetration")+(ELEM[t] and ms.skillModList:Sum("BASE",cfg,"ElementalPenetration") or 0) end
+    -- a plain type: one row of its own kind whose product gives the calculator's figure
+    if #p.rows==1 and p.rows[1].source==t and not p.rows[1].conv then local w=p.rows[1]
+      local mine=(w.lo+w.hi)/2*w.inc*w.more*p.eff if math.abs(mine-avg)<=avg*0.012+0.5 then p.plain=true p.lo=w.lo p.hi=w.hi p.inc=w.inc p.more=w.more end end
+    -- the named pieces behind the multipliers and the increases
+    local names={"Damage",t.."Damage"} if ELEM[t] then names[#names+1]="ElementalDamage" end
+    p.moreParts={} for _,x in ipairs(ms.skillModList:Tabulate("MORE",cfg,unpack(names))) do if x.value~=0 then local nm,k=srcName(x.mod.source) p.moreParts[#p.moreParts+1]={name=nm,kind=k,value=1+x.value/100,stat=x.mod.name} end end
+    local inc={} for _,x in ipairs(ms.skillModList:Tabulate("INC",cfg,unpack(names))) do if x.value~=0 then local nm,k=srcName(x.mod.source) inc[#inc+1]={name=nm,kind=k,value=x.value,stat=x.mod.name} end end
+    p.incParts=inc
+    r.types[#r.types+1]=p sumAvg=sumAvg+avg end end
+  r.crit={chance=oh.CritChance or o.CritChance or 0,mult=oh.CritMultiplier or o.CritMultiplier or 1,effect=oh.CritEffect or o.CritEffect or 1}
+  r.hitChance=oh.HitChance or o.HitChance or 100 if r.attack and (oh.AccuracyHitChance or o.AccuracyHitChance) then r.hitChance=oh.AccuracyHitChance or o.AccuracyHitChance end
+  r.accuracy=oh.Accuracy or o.Accuracy r.repeats=o.Repeats r.dpsMult=o.SkillDPSMultiplier or (ms.skillData and ms.skillData.dpsMultiplier)
+  -- does hit x crit x chance to hit x rate give the calculator's number? what is left over is "other"
+  local mine=sumAvg*r.crit.effect*(r.hitChance/100)*r.rate
+  r.sumAvg=sumAvg r.other=(mine>0 and r.dps>0) and r.dps/mine or 1
+  local sp={} for _,x in ipairs(ms.skillModList:Tabulate("INC",cfg,"Speed")) do if x.value~=0 then local nm,k=srcName(x.mod.source) sp[#sp+1]={name=nm,kind=k,value=x.value} end end
+  for _,x in ipairs(ms.skillModList:Tabulate("MORE",cfg,"Speed")) do if x.value~=0 then local nm,k=srcName(x.mod.source) sp[#sp+1]={name=nm,kind=k,value=x.value,more=true} end end
+  r.speedParts=sp
+  local mo=o.Minion if mo then r.minion={avgHit=mo.AverageHit,rate=mo.Speed,dps=mo.TotalDPS,combined=mo.CombinedDPS,life=mo.Life} end
+  if J.probe then local ks={} for k,v in pairs(o) do if type(v)=="number" and (k:match("MaximumHit") or k:match("EHP") or k:match("Enemy") or k:match("Resist") or k:match("Taken") or k:match("DPS") or k:match("Dot")) and v~=0 then ks[#ks+1]=k.."="..string.format("%.4g",v) end end table.sort(ks) r.probe=ks end
+  return r end
+local rows={} local tree={steps={}}
+skill() local first=true
+for i,st in ipairs(J.steps) do
+  if st.kind=="item" then for _,slot in ipairs(type(st.slot)=="table" and st.slot or {st.slot}) do equip(slot,assert(L.items[st.key or slot],"the job has no item "..tostring(st.key or slot).." at level "..level)) end skill()
+  elseif st.kind=="support" then sup[#sup+1]=st.name skill()
+  elseif st.kind=="passive" then local best for id,nd in pairs(build.spec.nodes) do if nd.dn==st.name and (nd.type=="Notable" or nd.type=="Keystone") and nd.path and not nd.ascendancyName then best=nd end end
+    if best then local ids={} for _,p in ipairs(best.path) do ids[#ids+1]=p.id end points=points+#best.path tree.steps[#tree.steps+1]={step=st.id or st.name,name=st.name,path=ids,lines=best.sd}
+      build.spec:AllocNode(best) refresh() refresh() else warn[#warn+1]="no passive called "..st.name end
+  elseif st.kind=="partner" or st.kind=="note" then -- changes no number
+  else warn[#warn+1]="unknown kind of step: "..tostring(st.kind) end
+  rows[#rows+1]=stage(st) end
+local out={id=J.id,skill=J.skill,class=J.class,level=tonumber(level),gemLevel=GL,rows=rows,warn=warn,treeSteps=tree.steps,
+  pob=(launch and launch.versionNumber) or nil}
+for id,n in pairs(build.spec.nodes) do if n.type=="ClassStart" and n.alloc then out.startNode=n.id end end
+-- Path of Building's stand-in for what an enemy hits for at this level (ConfigOptions.lua): monster damage x 1.5 x a share
+do local md=data.monsterDamageTable[tonumber(level)] out.enemy={level=tonumber(level),monsterDamage=md,
+  ordinary=md and round(md*1.5*data.misc.normalEnemyDPSMult),boss=md and round(md*1.5*data.misc.stdBossDPSMult),pinnacle=md and round(md*1.5*data.misc.pinnacleBossDPSMult),
+  bossShare=data.misc.stdBossDPSMult,pinnacleShare=data.misc.pinnacleBossDPSMult} end
+local fo=assert(io.open(outfile,"w")) fo:write(json.encode(out)) fo:close()
+say(string.format("level %s: %d rows, last %.0f a second, %d warnings",tostring(level),#rows,rows[#rows] and rows[#rows].dps or 0,#warn)) for _,w in ipairs(warn) do say("  ! "..w) end
