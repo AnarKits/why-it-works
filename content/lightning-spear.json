@@ -1,0 +1,239 @@
+{
+ "slug": "lightning-spear",
+ "kind": "skill",
+ "name": "Lightning Spear",
+ "class": "Huntress",
+ "type": "lightning",
+ "use": "attack",
+ "weaponWord": "spear",
+ "review": "light",
+ "statusNote": "Lightly reviewed: the steps come from a ranking and were read through once.",
+ "lead": "Throw your spear. Where it lands it bursts into lightning bolts that strike the enemies around it.",
+ "facts": [
+  [
+   "Kind",
+   "Lightning spear throw. {w:Lightning Spear|Read it in the game’s words}"
+  ],
+  [
+   "One attack",
+   "takes {first.time} seconds"
+  ],
+  [
+   "Damage before",
+   "{first.dps} a second, with the spear in step 1 and nothing else helping"
+  ],
+  [
+   "Damage after",
+   "{r9.dps} a second once the steps below are done, or {last.dps} with a costly fifth socket"
+  ],
+  [
+   "The steps take",
+   "a spear, four support gems, {points} passive points and about {exBefore} Exalted in orbs"
+  ],
+  [
+   "They leave out",
+   "staying alive, and Accuracy from gear: {last.hitChance} in 100 throws land"
+  ]
+ ],
+ "steps": [
+  {
+   "id": "weapon",
+   "kind": "weapon",
+   "name": "Get a spear with Physical Damage",
+   "short": "The start",
+   "adds": "the start",
+   "why": "An attack hits with its weapon’s damage, so the spear’s Physical lines are what every later step multiplies. Lightning Spear turns 80% of that Physical damage into Lightning: with this spear one throw carries {lo} to {hi} Lightning.",
+   "catch": null,
+   "costs": "What a spear like this costs changes by the day. The search shows it.",
+   "get": "The search under “What you wear” finds one for your level."
+  },
+  {
+   "kind": "support",
+   "name": "Elemental Penetration",
+   "short": "A little more Mana",
+   "why": "The boss shrugs off half your Lightning damage. This cuts through 30 of that 50%, so four fifths lands instead of half.",
+   "catch": "One attack now costs {cost} Mana, up from {prev.cost}. Against enemies with less Resistance it adds less."
+  },
+  {
+   "kind": "support",
+   "name": "Lightning Attunement",
+   "short": "No extra Mana",
+   "why": "Adds a quarter of the hit again as Lightning damage.",
+   "catch": "It halves Cold and Fire damage. Lightning Spear deals neither, so here that costs nothing. A spear with Cold or Fire lines would lose half of them."
+  },
+  {
+   "kind": "support",
+   "name": "Chaos Attunement",
+   "why": "Adds a fifth of the hit again as Chaos damage, which this page’s boss doesn’t resist.",
+   "catch": "One attack now costs {cost} Mana, up from {prev.cost}.",
+   "orb": "lesser"
+  },
+  {
+   "kind": "support",
+   "name": "Elemental Armament II",
+   "why": "A quarter more Lightning damage from every hit.",
+   "catch": "It does nothing for the Chaos and Physical parts. One attack now costs {cost} Mana, up from {prev.cost}.",
+   "orb": "greater"
+  },
+  {
+   "kind": "passive",
+   "name": "Careful Aim"
+  },
+  {
+   "kind": "passive",
+   "name": "Heavy Ammunition",
+   "note": "Its Stun Buildup line is not in the numbers."
+  },
+  {
+   "kind": "passive",
+   "name": "Ricochet",
+   "note": "Its second line, a chance to Chain off terrain, is not in the numbers."
+  },
+  {
+   "kind": "passive",
+   "name": "Primal Instinct"
+  },
+  {
+   "kind": "support",
+   "name": "Deliberation",
+   "why": "A fifth more damage from every hit.",
+   "catch": "You move slower while you attack. The game’s line reads “30% more Movement Speed penalty while using Supported Skills”.",
+   "orb": "perfect",
+   "optional": true
+  }
+ ],
+ "sockets": [
+  {
+   "skill": "Lightning Spear",
+   "type": "lightning",
+   "supports": "steps"
+  }
+ ],
+ "gear": [
+  {
+   "slot": "weapon",
+   "label": "Weapon",
+   "text": "Spear with Physical Damage",
+   "sub": "Step {wstep}.",
+   "trade": "weapon"
+  },
+  {
+   "slot": "offhand",
+   "label": "Off hand",
+   "text": "Not worked out yet"
+  },
+  {
+   "slot": "body",
+   "label": "Body armour",
+   "text": "Life and Resistances",
+   "life": "armour.chest",
+   "linkWord": "body armour"
+  },
+  {
+   "slot": "helmet",
+   "label": "Helmet",
+   "text": "Life and Resistances",
+   "life": "armour.helmet",
+   "linkWord": "helmets"
+  },
+  {
+   "slot": "gloves",
+   "label": "Gloves",
+   "text": "Life and Resistances",
+   "life": "armour.gloves",
+   "linkWord": "gloves"
+  },
+  {
+   "slot": "boots",
+   "label": "Boots",
+   "text": "Life and Resistances",
+   "life": "armour.boots",
+   "linkWord": "boots"
+  },
+  {
+   "slot": "belt",
+   "label": "Belt",
+   "text": "Life and Resistances",
+   "life": "accessory.belt",
+   "linkWord": "belts"
+  },
+  {
+   "slot": "amulet",
+   "label": "Amulet",
+   "text": "Life and Resistances",
+   "life": "accessory.amulet",
+   "linkWord": "amulets"
+  },
+  {
+   "slot": "ring1",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  },
+  {
+   "slot": "ring2",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  }
+ ],
+ "gearNote": "Unique items for Lightning Spear aren’t worked out yet. The searches ask only for Life and at least one Resistance. Accuracy on your gear would land more throws: the sums count none.",
+ "plays": {
+  "steps": [
+   {
+    "name": "Lightning Spear",
+    "card": "Lightning Spear",
+    "mark": {
+     "shape": "gem",
+     "type": "lightning"
+    },
+    "text": "Throw it at the middle of a pack. The spear hits one enemy and its bolts strike the others around it."
+   },
+   {
+    "name": "Frenzy Charge",
+    "card": null,
+    "mark": {
+     "shape": "passive",
+     "type": "lightning"
+    },
+    "text": "By the gem’s wording the spear spends one, if you have it, to split into more spears. How to get them isn’t worked out on this page."
+   }
+  ],
+  "note": "The numbers are for the spear on one enemy; in a pack the bolts do more than the page says."
+ },
+ "fixes": [
+  {
+   "symptom": "You miss a lot",
+   "fix": "With no Accuracy on your gear only {first.hitChance} in 100 attacks land. These steps bring that to {last.hitChance}. Accuracy on gear raises it further, and the sums count none.",
+   "step": 6
+  },
+  {
+   "symptom": "You run out of Mana",
+   "fix": "One attack costs {last.cost} Mana by the end, up from {first.cost}, and no step here adds Mana. Drink a Mana flask between fights. A fix on the passive tree isn’t worked out yet.",
+   "step": null
+  },
+  {
+   "symptom": "You get caught while throwing",
+   "fix": "Take {w:Deliberation} out if you have it: it slows you while you throw. Then see Staying alive, below.",
+   "step": 10
+  },
+  {
+   "symptom": "You keep dying",
+   "fix": "No step here adds Life or Resistances. See Staying alive, below.",
+   "step": null
+  }
+ ],
+ "sure": [
+  "Every number here is a sum, not a test. Nobody has played these steps through for us yet. Open any step to see how its number is made.",
+  "The sums are done with Path of Building, a free calculator, for a level {level} {class} with a level {gem} Lightning Spear, against a boss with 50% Resistances. The spear is the least the search asks for. No Accuracy is counted from gear, so more of your attacks will land than the sums say once you have some. Mana counts {mana} in all, part of it from stand-in gear. Orb prices are poe.ninja’s, from {priceDate}.",
+  "These steps were picked from a ranking the calculator made, then read through once by us. Comet’s page was gone over step by step. This one hasn’t been yet, so treat the order as a first answer."
+ ],
+ "words": [
+  "Lightning Spear",
+  "Deliberation",
+  "Accuracy"
+ ],
+ "counts": "the spear’s own hit on one enemy. The lightning bolts it fires at other enemies, and the extra spears a Frenzy Charge gives, are not in the numbers."
+}

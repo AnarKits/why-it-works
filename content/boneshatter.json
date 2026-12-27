@@ -1,0 +1,263 @@
+{
+ "slug": "boneshatter",
+ "kind": "skill",
+ "name": "Boneshatter",
+ "class": "Warrior",
+ "type": "physical",
+ "use": "attack",
+ "weaponWord": "two-handed mace",
+ "review": "light",
+ "statusNote": "Lightly reviewed: the steps come from a ranking and were read through once.",
+ "lead": "A heavy strike that finishes an enemy who is close to being stunned, and sets off a shockwave when it does.",
+ "facts": [
+  [
+   "Kind",
+   "Physical melee attack. {w:Boneshatter|Read it in the game’s words}"
+  ],
+  [
+   "One attack",
+   "takes {first.time} seconds"
+  ],
+  [
+   "Damage before",
+   "{first.dps} a second, with the mace in step 1 and nothing else helping"
+  ],
+  [
+   "Damage after",
+   "{r10.dps} a second once the steps below are done, or {last.dps} with a costly fifth socket"
+  ],
+  [
+   "The steps take",
+   "a two-handed mace, four support gems, {points} passive points and about {exBefore} Exalted in orbs"
+  ],
+  [
+   "They leave out",
+   "staying alive, the Shockwave, and Accuracy from gear: {last.hitChance} in 100 strikes land"
+  ]
+ ],
+ "steps": [
+  {
+   "id": "weapon",
+   "kind": "weapon",
+   "name": "Get a two-handed mace with Physical Damage",
+   "short": "The start",
+   "adds": "the start",
+   "why": "An attack hits with its weapon’s damage, so the mace’s Physical lines are what every later step multiplies. With this mace one strike carries {lo} to {hi} Physical damage.",
+   "catch": "Both hands, so no shield.",
+   "costs": "What a two-handed mace like this costs changes by the day. The search shows it.",
+   "get": "The search under “What you wear” finds one for your level."
+  },
+  {
+   "id": "prime",
+   "kind": "partner",
+   "name": "Build the stun first",
+   "card": "Primed for Stun",
+   "type": "physical",
+   "short": "Partner skill",
+   "adds": "sets off the Shockwave",
+   "status": "theory",
+   "why": "By its own wording Boneshatter “cannot cause Stun Buildup”. It Heavy Stuns only an enemy that is already {w:Primed for Stun}, and that {w:Heavy Stun} is what sets off its Shockwave. So another attack has to fill the enemy’s stun bar first.",
+   "catch": "Which attack does that best isn’t worked out yet. The numbers on this page count the strike alone, never the Shockwave.",
+   "costs": "A second attack to use before Boneshatter."
+  },
+  {
+   "kind": "support",
+   "name": "Brutality II",
+   "short": "A little more Mana",
+   "why": "Adds 30% of the hit again as Physical damage.",
+   "catch": "It halves Elemental damage. Boneshatter deals none, so here that costs nothing. One attack now costs {cost} Mana, up from {prev.cost}."
+  },
+  {
+   "kind": "support",
+   "name": "Heightened Accuracy I",
+   "short": "A little more Mana",
+   "why": "Half as much Accuracy again, so {hitChance} in 100 strikes land instead of {prev.hitChance}.",
+   "catch": "Worth less once your gear has Accuracy of its own. One attack now costs {cost} Mana."
+  },
+  {
+   "kind": "support",
+   "name": "Chaos Attunement",
+   "why": "Adds a fifth of the hit again as Chaos damage, which this page’s boss doesn’t resist.",
+   "catch": "One attack now costs {cost} Mana, up from {prev.cost}.",
+   "orb": "lesser"
+  },
+  {
+   "kind": "support",
+   "name": "Close Combat I",
+   "why": "More damage the closer the enemy stands: 20% more within 1 metre, falling to nothing at 3.5 metres. The sums count 12% more, the calculator’s usual distance.",
+   "catch": "Worth nothing against an enemy you can’t stand next to. One attack now costs {cost} Mana, up from {prev.cost}.",
+   "orb": "greater"
+  },
+  {
+   "kind": "passive",
+   "name": "Smash",
+   "note": "Its second line, 40% increased Melee Damage against Heavy Stunned enemies, is not in the numbers."
+  },
+  {
+   "kind": "passive",
+   "name": "Singular Purpose",
+   "note": "Its Stun Buildup helps the attack you prime with, not Boneshatter."
+  },
+  {
+   "kind": "passive",
+   "name": "Crushing Verdict",
+   "note": "Its Stun Buildup helps the attack you prime with, not Boneshatter."
+  },
+  {
+   "kind": "passive",
+   "name": "Nimble Strength"
+  },
+  {
+   "kind": "support",
+   "name": "Rapid Attacks I",
+   "why": "One strike takes {time} seconds, down from {prev.time}.",
+   "catch": "Mana drains faster: it lasts {lasts} seconds of striking, down from {prev.lasts}.",
+   "orb": "perfect",
+   "optional": true
+  }
+ ],
+ "sockets": [
+  {
+   "skill": "Boneshatter",
+   "type": "physical",
+   "supports": "steps"
+  },
+  {
+   "skill": "An attack that builds stun",
+   "type": "physical",
+   "supports": [],
+   "note": "Which one isn’t worked out yet.",
+   "plain": true
+  }
+ ],
+ "gear": [
+  {
+   "slot": "weapon",
+   "label": "Weapon",
+   "text": "Two-handed mace with Physical Damage",
+   "sub": "Step {wstep}.",
+   "trade": "weapon"
+  },
+  {
+   "slot": "offhand",
+   "label": "Off hand",
+   "text": "Taken by the mace"
+  },
+  {
+   "slot": "body",
+   "label": "Body armour",
+   "text": "Life and Resistances",
+   "life": "armour.chest",
+   "linkWord": "body armour"
+  },
+  {
+   "slot": "helmet",
+   "label": "Helmet",
+   "text": "Life and Resistances",
+   "life": "armour.helmet",
+   "linkWord": "helmets"
+  },
+  {
+   "slot": "gloves",
+   "label": "Gloves",
+   "text": "Life and Resistances",
+   "life": "armour.gloves",
+   "linkWord": "gloves"
+  },
+  {
+   "slot": "boots",
+   "label": "Boots",
+   "text": "Life and Resistances",
+   "life": "armour.boots",
+   "linkWord": "boots"
+  },
+  {
+   "slot": "belt",
+   "label": "Belt",
+   "text": "Life and Resistances",
+   "life": "accessory.belt",
+   "linkWord": "belts"
+  },
+  {
+   "slot": "amulet",
+   "label": "Amulet",
+   "text": "Life and Resistances",
+   "life": "accessory.amulet",
+   "linkWord": "amulets"
+  },
+  {
+   "slot": "ring1",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  },
+  {
+   "slot": "ring2",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  }
+ ],
+ "gearNote": "Unique items for Boneshatter aren’t worked out yet. The searches ask only for Life and at least one Resistance. Accuracy on your gear would land more strikes: the sums count none.",
+ "plays": {
+  "steps": [
+   {
+    "name": "Another attack",
+    "card": "Primed for Stun",
+    "mark": {
+     "shape": "gem",
+     "type": "physical"
+    },
+    "text": "Hit the enemy until it is Primed for Stun."
+   },
+   {
+    "name": "Boneshatter",
+    "card": "Boneshatter",
+    "mark": {
+     "shape": "gem",
+     "type": "physical"
+    },
+    "text": "Strike it. The enemy is Heavy Stunned, and a Shockwave hits everything around it."
+   }
+  ],
+  "note": "The numbers are for the strike alone. The Shockwave is the part that clears a pack, and it isn’t counted."
+ },
+ "fixes": [
+  {
+   "symptom": "No Shockwave ever comes",
+   "fix": "Boneshatter can’t build stun itself. Hit the enemy with another attack until it is {w:Primed for Stun}, then use Boneshatter.",
+   "step": 2
+  },
+  {
+   "symptom": "You miss a lot",
+   "fix": "With no Accuracy on your gear only {first.hitChance} in 100 attacks land. These steps bring that to {last.hitChance}. Accuracy on gear raises it further, and the sums count none.",
+   "step": 4
+  },
+  {
+   "symptom": "You run out of Mana",
+   "fix": "One attack costs {last.cost} Mana by the end, up from {first.cost}, and no step here adds Mana. Drink a Mana flask between fights. A fix on the passive tree isn’t worked out yet.",
+   "step": null
+  },
+  {
+   "symptom": "You keep dying",
+   "fix": "No step here adds Life or Resistances. See Staying alive, below.",
+   "step": null
+  }
+ ],
+ "sure": [
+  "Every number here is a sum, not a test. Nobody has played these steps through for us yet. Open any step to see how its number is made.",
+  "The sums are done with Path of Building, a free calculator, for a level {level} {class} with a level {gem} Boneshatter, against a boss with 50% Resistances. The mace is the least the search asks for. No Accuracy is counted from gear, so more of your attacks will land than the sums say once you have some. Mana counts {mana} in all, part of it from stand-in gear. Orb prices are poe.ninja’s, from {priceDate}.",
+  "These steps were picked from a ranking the calculator made, then read through once by us. Comet’s page was gone over step by step. This one hasn’t been yet, so treat the order as a first answer.",
+  "For Boneshatter our own sum lands up to 2 in 100 away from the calculator’s figure. Where it does, the step shows the gap as a line of its own, marked not explained."
+ ],
+ "words": [
+  "Boneshatter",
+  "Primed for Stun",
+  "Heavy Stun",
+  "Accuracy",
+  "Strike"
+ ],
+ "counts": "the strike itself on one enemy, used over and over. The Shockwave, which only comes when the strike Heavy Stuns an enemy, is not in the numbers."
+}

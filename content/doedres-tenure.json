@@ -1,0 +1,99 @@
+{
+ "slug": "doedres-tenure",
+ "kind": "item",
+ "name": "Doedre's Tenure",
+ "status": "paper",
+ "review": "light",
+ "statusNote": "Worked out for one skill, Comet. Other spells are not worked out yet.",
+ "lead": "Gloves that add a great deal of Spell Damage and make every cast a little longer.",
+ "facts": [
+  [
+   "Kind",
+   "Unique gloves"
+  ],
+  [
+   "You can wear it",
+   "at level 16"
+  ],
+  [
+   "Good for",
+   "slow, hard-hitting spells"
+  ],
+  [
+   "Wasted on",
+   "attacks, and spells you cast very fast"
+  ],
+  [
+   "Keep or sell",
+   "keep it if you cast a slow spell, or want to. Otherwise sell it"
+  ]
+ ],
+ "verdict": {
+  "keep": "Keep it if you cast a slow spell",
+  "text": "On {w:Comet} it adds {gain} at level 65. On an attack it adds nothing."
+ },
+ "lines": [
+  {
+   "text": "+(20-30) to maximum Energy Shield",
+   "means": "A little Energy Shield.",
+   "read": true
+  },
+  {
+   "text": "100% increased Spell Damage",
+   "means": "The reason to wear it. It adds 100% to a spell’s Increases: close to double on a character with few of them, less on one with many.",
+   "read": true
+  },
+  {
+   "text": "+(10-15) to Intelligence",
+   "means": "Helps you meet what gems and gear ask for.",
+   "read": true
+  },
+  {
+   "text": "Spells have +0.1 seconds to Total Cast Time",
+   "means": "The catch. Every spell takes a tenth of a second longer. A slow spell hardly notices; a fast one loses a lot.",
+   "read": true
+  }
+ ],
+ "tapes": [
+  {
+   "job": "doedres-tenure",
+   "skill": "Comet",
+   "use": "cast",
+   "weaponWord": "staff",
+   "label": "On Comet at level 65, after its eleven steps",
+   "status": "paper"
+  }
+ ],
+ "with": [
+  {
+   "name": "Comet",
+   "slug": "comet",
+   "job": "doedres-tenure",
+   "text": "After Comet’s eleven steps the gloves lift it from {before} to {after} a second. One cast goes from {time.before} to {time.after} seconds, which costs little next to what the Spell Damage adds."
+  }
+ ],
+ "waste": [
+  {
+   "name": "Lightning Arrow",
+   "slug": "lightning-arrow",
+   "job": "doedres-tenure-arrow",
+   "text": "{before} a second without the gloves and {after} with them: nothing gained. Spell Damage does nothing for an attack."
+  },
+  {
+   "name": "Spells you cast very fast",
+   "text": "The tenth of a second is added on top of the finished cast time, so Cast Speed can’t shrink it. The gloves stop paying once one cast takes less, in seconds, than a tenth of your Increases figure. Comet’s Increases are ×{inc.before} and its cast takes {time.before} seconds, so it is far on the safe side."
+  }
+ ],
+ "build": [
+  "A slow spell with few Increases of its own gains the most."
+ ],
+ "sure": [
+  "The Comet figures are Path of Building sums for a level 65 Sorceress, with the gloves at their middle rolls and nothing else changed. Nobody has played them for us yet.",
+  "Not worked out: any spell other than Comet."
+ ],
+ "words": [
+  "Doedre's Tenure",
+  "Comet",
+  "Lightning Arrow"
+ ]
+}

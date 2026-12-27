@@ -85,6 +85,10 @@ def card(name):
     x = piece(name, ('passive_normal',))
     if x:
         return {'name': name, 'kind': 'Passive', 'sub': None, 'lines': x['lines']}
+    # a passive our list missed: read it off the tree itself
+    for m in TREE['nodes']:
+        if m['n'] == name and m['t'] in ('Notable', 'Keystone') and m.get('sd'):
+            return {'name': name, 'kind': 'Notable passive' if m['t'] == 'Notable' else 'Keystone', 'sub': None, 'lines': m['sd']}
     return None
 
 
@@ -142,7 +146,7 @@ def parts(lst, weapon_word, step_names, key='value', mult=False):
     for p in lst:
         name, v = p['name'], p['value']
         if p.get('kind') == 'item':
-            name = 'your ' + weapon_word
+            name = name if piece(name, ('unique',)) else 'your ' + weapon_word
         elif p.get('kind') == 'passive' and name not in NOTABLE:
             if mult:
                 out.append({'name': name, 'value': round(v, 3)})
@@ -239,7 +243,7 @@ def make_sum(r, prev, skill, weapon_word, use, step_names):
         run *= s['hitChance'] / 100
         link('hitChance', 'Chance to hit', '×', s['hitChance'] / 100, f"{s['hitChance'] / 100:.2f}", f"{s['hitChance']} in 100 attacks land")
     run /= r['time']
-    link('time', 'Cast time' if use == 'cast' else 'Attack time', '÷', round(r['time'], 3), secs(r['time']), f'seconds a {unit}', better_high=False)
+    link('time', 'Cast time' if use == 'cast' else 'Attack time', '÷', round(r['time'], 3), secs(r['time']), f'seconds for one {unit}', better_high=False)
     if abs(r['other'] - 1) > 0.004:
         run *= r['other']
         link('other', 'Not explained', '×', round(r['other'], 3), f"{r['other']:.2f}", 'Path of Building’s figure differs from the lines above by this much. We can’t name the reason yet.')
@@ -247,7 +251,8 @@ def make_sum(r, prev, skill, weapon_word, use, step_names):
     pl = {l['key']: l for l in (prev or {}).get('links', [])}
     for l in links:
         b = pl.get(l['key'])
-        l['changed'] = bool(prev) and (b is None or abs(b['value'] - l['value']) > 0.0005 * max(1, abs(l['value'])))
+        # lit only when the figure a reader sees has moved; the unexplained line is never lit
+        l['changed'] = bool(prev) and l['key'] != 'other' and (b is None or b['shown'] != l['shown'])
         l['was'] = b['shown'] if (b and l['changed']) else None
         l['better'] = None if not l['changed'] else (True if b is None else ((l['value'] > b['value']) == l['betterHigh']))
         del l['betterHigh']
@@ -271,22 +276,23 @@ def auto_passive(name, sm, prev, use):
     d = round((now['inc']['value'] - was['inc']['value']) * 100)
     if d > 0:
         first = abs(was['inc']['value'] - 1) < 0.005
-        bits.append(f"{d}% to your increases" + (', your first, so they count in full' if first else ''))
+        bits.append(f"{d}% more in your increases" + (', your first, so they count in full' if first else ''))
     mt, pt = sm['types'][0], prev['types'][0]
     dp = round((mt['resist'].get('pen') or 0) - (pt['resist'].get('pen') or 0))
     if dp > 0:
-        bits.append(f"{dp} more penetration, {round(mt['resist']['pen'])} in all against the {round(mt['resist']['enemy'])}% the boss resists")
+        tot, er = round(mt['resist']['pen']), round(mt['resist']['enemy'])
+        bits.append(f"{dp} more penetration, {tot} in all against the {er}% the boss resists" + (', so its Resistance stops counting and the rest is spare' if tot > er else ''))
     if 'hitChance' in now and 'hitChance' in was and now['hitChance']['value'] > was['hitChance']['value'] + 0.004:
         bits.append(f"{round(now['hitChance']['value'] * 100)} in 100 {unit}s land, up from {round(was['hitChance']['value'] * 100)}")
     if now['time']['value'] < was['time']['value'] - 0.0005:
         bits.append(f"one {unit} takes {now['time']['shown']} seconds, down from {was['time']['shown']}")
     if now['time']['value'] > was['time']['value'] + 0.0005:
         catch = f"One {unit} takes {now['time']['shown']} seconds, up from {was['time']['shown']}."
-    if abs(now['crit']['value'] - was['crit']['value']) > 0.0005:
+    if now['crit']['shown'] != was['crit']['shown']:
         bits.append(f"critical hits now count for ×{now['crit']['shown']}")
-    why = f"The game’s lines: {said}. " if said else ''
+    why = ''
     if bits:
-        why += 'With the small passives on the way it adds ' + '; '.join(bits) + '.'
+        why = 'Counting the small passives on the way: ' + '; '.join(bits) + '.'
     return why, catch
 
 
@@ -323,7 +329,8 @@ def marks(text):
     return re.findall(r'\{w:([^|}]+)', text or '')
 
 
-def tree_part(paths, start_id, cls):
+def tree_part(paths, start_id, cls, over=None):
+    over = over or {}
     ids = [i for p in paths for i in p['path']]
     if not ids:
         return None
@@ -336,7 +343,7 @@ def tree_part(paths, start_id, cls):
     order = {m['id']: k for k, m in enumerate(reg)}
     TY = {'Normal': 0, 'Notable': 1, 'Keystone': 2, 'Socket': 3, 'ClassStart': 4}
     R = TREE['radii']
-    nodes = [[m['x'], m['y'], TY[m['t']], m['n'] if m['t'] != 'ClassStart' else f'Where a {cls} starts', m.get('sd') or []] for m in reg]
+    nodes = [[m['x'], m['y'], TY[m['t']], (over[m['id']]['n'] if m['id'] in over else m['n']) if m['t'] != 'ClassStart' else f'Where a {cls} starts', (over[m['id']].get('sd') if m['id'] in over else m.get('sd')) or []] for m in reg]
     edges, seen = [], set()
     for m in reg:
         for o in m['l']:
@@ -387,9 +394,9 @@ def alive(level_out, last, cls):
         'hitsNow': life // now if now else None, 'hitsAtTarget': life // at if at else None,
         'targets': [
             {'label': 'Resistances', 'target': f'{target}% in Fire, Cold and Lightning', 'against': 'the number on your character sheet in game',
-             'why': f'At {target}% a boss’s hit takes {n(at)}. With nothing on your gear it takes {n(now)}.', 'status': 'paper'},
+             'why': f'At {target}% a boss’s hit takes {n(at)}. With nothing on your gear it takes {n(now)}.', 'status': 'paper', 'sums': [0, 1]},
             {'label': 'Life', 'target': f'{n(4 * hit)} or more', 'against': f'this page’s sums assume {n(life)}',
-             'why': 'Enough for four of the boss’s hits that Resistances don’t soften, such as a Physical hit.', 'status': 'theory'}],
+             'why': 'Enough for four of the boss’s hits that Resistances don’t soften, such as a Physical hit.', 'status': 'theory', 'sums': [2]}],
         'sums': [
             {'label': f'A boss’s hit at {target}% Resistance takes', 'links': l1, 'oneLine': o1, 'result': at, 'status': 'paper',
              'note': 'Path of Building’s stand-in for a boss, not a boss we measured in game.'},
@@ -418,6 +425,9 @@ def make_skill(c):
     out_steps, by_level = [], {}
     top = sums['levels'][str(levels[-1])]
     tsteps = {t['name']: t for t in top['treeSteps']}
+    # this class's own version of a passive, where it has one
+    over = {x['id']: x for x in top.get('classNodes') or []}
+    name_of = lambda i: over[i]['n'] if i in over else NODE[i]['n']
     paths = []
     for i, s in enumerate(steps_c):
         st = {'n': i + 1, 'id': s.get('id') or slug(s['name']), 'kind': s['kind'], 'name': s['name'],
@@ -474,7 +484,7 @@ def make_skill(c):
             if s['kind'] == 'passive':
                 ts = tsteps.get(s['name'])
                 if ts:
-                    names = [NODE[x]['n'] for x in ts['path'] if NODE[x]['n'] != s['name']]
+                    names = [name_of(x) for x in ts['path'] if name_of(x) != s['name']]
                     seen_n = []
                     for nm in names:
                         hit = next((q for q in seen_n if q[0] == nm), None)
@@ -482,7 +492,7 @@ def make_skill(c):
                             hit[1] += 1
                         else:
                             seen_n.append([nm, 1])
-                    way = [{'name': a, 'count': b, 'notable': a in NOTABLE} for a, b in seen_n]
+                    way = [{'name': a, 'count': b, 'notable': a in NOTABLE or any(o['n'] == a and NODE[o['id']]['t'] in ('Notable', 'Keystone') for o in over.values())} for a, b in seen_n]
                 if why is None and sm and prev_sum:
                     why, auto_catch = auto_passive(s['name'], sm, prev_sum, c.get('use', 'attack'))
                     catch = catch if catch is not None else auto_catch
@@ -530,7 +540,8 @@ def make_skill(c):
                     sup.append({'name': st['name'], 'note': f"step {st['n']}" + ({3: ', third socket', 4: ', fourth socket', 5: ', fifth socket'}.get(k, ''))})
         for x in sup:
             words_wanted.add(x['name'])
-        words_wanted.add(s['skill'])
+        if not s.get('plain'):
+            words_wanted.add(s['skill'])
         sockets.append({'skill': s['skill'], 'type': s.get('type'), 'supports': sup, 'note': s.get('note')})
     gear = []
     for g in c.get('gear', []):
@@ -550,41 +561,88 @@ def make_skill(c):
     words = {}
     for w in sorted(words_wanted):
         cd = card(w)
+        if w in tsteps and tsteps[w].get('lines'):
+            # the lines this class really gets, straight from the calculator's tree
+            cd = {'name': w, 'kind': 'Notable passive', 'sub': None, 'lines': tsteps[w]['lines']}
         if cd:
             words[w] = cd
         else:
             print('  no wording found for', w)
     return {'slug': c['slug'], 'kind': 'skill', 'name': c['name'], 'class': c['class'],
             'mark': {'shape': 'gem', 'type': c['type']}, 'lead': c['lead'], 'use': c.get('use', 'attack'),
-            'status': {'label': 'paper', 'workedOn': WORKED_ON, 'gameVersion': GAME, 'review': c.get('review', 'light'), 'note': c.get('statusNote')},
+            'status': {'label': 'paper', 'workedOn': WORKED_ON, 'gameVersion': GAME, 'review': c.get('review', 'light'), 'note': c.get('statusNote'),
+                       'except': [{'n': x['n'], 'label': x['status']} for x in out_steps if x['status'] != 'paper']},
             'levels': levels, 'weaponWord': c['weaponWord'], 'steps': out_steps, 'byLevel': by_level,
             'sockets': sockets, 'gear': gear, 'gearNote': c.get('gearNote'), 'plays': c.get('plays'),
-            'tree': tree_part(paths, top['startNode'], c['class']), 'words': words, 'league': LEAGUE,
+            'tree': tree_part(paths, top['startNode'], c['class'], over), 'words': words, 'league': LEAGUE,
             'prices': {'source': PRICES['source'], 'date': PRICES['made'][:10], 'league': PRICES['league']},
             'counts': c.get('counts'),
             'pob': sums.get('pob')}
 
 
 def make_item(c):
+    """An item page. Sums come from a job that puts the item on top of a worked skill's steps: the last two rows are without and with it."""
     words_wanted = {c['name']} | set(c.get('words', []))
-    for k in ('lead',):
-        words_wanted.update(marks(c.get(k)))
-    for u in c.get('useWith', []) + c.get('wastes', []):
-        words_wanted.add(u['name'])
-        words_wanted.update(marks(u.get('why')))
-    for l in c.get('lines', []):
-        words_wanted.update(marks(l.get('means')))
-    for a in c.get('around', []):
-        words_wanted.update(marks(a))
-    words = {w: card(w) for w in sorted(words_wanted) if card(w)}
+    texts = [c.get('lead'), (c.get('verdict') or {}).get('text')] + [f[1] for f in c.get('facts', [])] + [l.get('means') for l in c.get('lines', [])]
+    texts += [u.get('text') for u in c.get('with', []) + c.get('waste', [])] + list(c.get('build', []))
+    for t in texts:
+        words_wanted.update(marks(t))
     x = piece(c['name'], ('unique',))
+    jobs = {}
+
+    def job_rows(job):
+        if job not in jobs:
+            L = J('data', 'sums', job + '.json')['levels']
+            jobs[job] = L[sorted(L, key=int)[-1]]['rows']
+        return jobs[job]
+
+    def fill_item(text, job):
+        if not text or not job:
+            return text
+        rows = job_rows(job)
+        a, b = rows[-2], rows[-1]
+        inc = lambda r: max(r['types'], key=lambda t: t['avg'])['inc'] if r['types'] else 1
+        gain = round((b['dps'] / a['dps'] - 1) * 100) if a['dps'] else 0
+        vals = {'before': n(a['dps']), 'after': n(b['dps']), 'gain': f'+{gain}%', 'time.before': secs(a['time']), 'time.after': secs(b['time']),
+                'inc.before': f"{inc(a):.2f}", 'inc.after': f"{inc(b):.2f}"}
+        return re.sub(r'\{([a-z.]+)\}', lambda m: vals.get(m.group(1), m.group(0)), text)
+    main_job = next((u.get('job') for u in c.get('with', []) if u.get('job')), None)
+    sums = []
+    for t in c.get('tapes', []):
+        rows = job_rows(t['job'])
+        before = make_sum(rows[-2], None, t['skill'], t['weaponWord'], t['use'], [])
+        after = make_sum(rows[-1], before, t['skill'], t['weaponWord'], t['use'], [])
+        assert abs(after['check'] - rows[-1]['dps']) <= max(1.0, rows[-1]['dps'] * 0.01), (c['slug'], after['check'], rows[-1]['dps'])
+        sums.append({'label': t['label'], 'status': t.get('status', 'paper'), 'result': after['result'], 'before': before['result'],
+                     'adds': f"+{round((rows[-1]['dps'] / rows[-2]['dps'] - 1) * 100)}%", 'links': after['links'], 'oneLine': after['oneLine']})
+    worked = {f[:-5] for f in os.listdir(os.path.join(ROOT, 'content')) if f.endswith('.json')}
+
+    def use(u):
+        o = {'name': u['name'], 'slug': u.get('slug'), 'worked': bool(u.get('slug') and u['slug'] in worked), 'text': fill_item(u.get('text'), u.get('job') or main_job), 'gain': None, 'card': u['name'] if card(u['name']) else None}
+        if u.get('job'):
+            r = job_rows(u['job'])
+            o['gain'] = f"+{round((r[-1]['dps'] / r[-2]['dps'] - 1) * 100)}%"
+        if o['card']:
+            words_wanted.add(u['name'])
+        t = piece(u['name'], ('skill',))
+        o['type'] = next((e for e in ELEMENT if e in (t or {}).get('tags', [])), None)
+        return o
+    out_with = [use(u) for u in c.get('with', [])]
+    out_waste = [use(u) for u in c.get('waste', [])]
+    words = {w: card(w) for w in sorted(words_wanted) if card(w)}
+    verdict = c.get('verdict')
+    if verdict:
+        verdict = {'keep': verdict['keep'], 'text': fill_item(verdict['text'], main_job)}
     return {'slug': c['slug'], 'kind': 'item', 'name': c['name'], 'base': x.get('base'), 'slot': x.get('slot'),
+            'req': f"Requires Level {x['level']}" if x.get('level') else None,
             'mark': {'shape': 'item'}, 'lead': c['lead'],
-            'status': {'label': c.get('status', 'theory'), 'workedOn': WORKED_ON, 'gameVersion': GAME, 'review': c.get('review', 'light'), 'note': c.get('statusNote')},
-            'card': c['name'], 'lines': c.get('lines', []), 'verdict': c.get('verdict'), 'useWith': c.get('useWith', []),
-            'wastes': c.get('wastes', []), 'around': c.get('around', []),
-            'trade': {'label': 'Find it on the trade site', 'query': unique_query(c['name'], x.get('base'))},
-            'sure': c.get('sure', []), 'words': words, 'league': LEAGUE}
+            'status': {'label': c.get('status', 'theory'), 'workedOn': WORKED_ON, 'gameVersion': GAME, 'review': c.get('review', 'light'), 'note': c.get('statusNote'), 'except': []},
+            'facts': [[f[0], fill_item(f[1], main_job)] for f in c.get('facts', [])],
+            'card': c['name'], 'lines': c.get('lines', []), 'verdict': verdict,
+            'paras': c.get('paras', []), 'sums': sums,
+            'with': out_with, 'withNote': c.get('withNote'), 'waste': out_waste, 'build': [fill_item(t, main_job) for t in c.get('build', [])],
+            'trade': {'label': 'See what it sells for on the trade site', 'query': unique_query(c['name'], x.get('base'))},
+            'sure': c.get('sure', []), 'words': words, 'league': LEAGUE, 'pob': J('data', 'sums', main_job + '.json').get('pob') if main_job else None}
 
 
 def add_urls(o):
@@ -624,7 +682,14 @@ def make_names(worked):
             sub = x.get('base')
         else:
             sub = ', '.join(t.replace('_', ' ').title() for t in tags if t not in ('grants_active_skill', 'strength', 'dexterity', 'intelligence', 'support'))
-        names.append({'name': x['name'], 'kind': KIND[x['kind']], 'slug': sl, 'worked': sl in worked, 'type': typ, 'sub': sub or None})
+        entry = {'name': x['name'], 'kind': KIND[x['kind']], 'slug': sl, 'worked': sl in worked, 'type': typ, 'sub': sub or None}
+        if sl in worked:
+            pg = J('data', 'pages', sl + '.json')
+            entry['status'] = pg['status']['label']
+            entry['lead'] = pg.get('lead')
+            entry['class'] = pg.get('class')
+            entry['type'] = (pg.get('mark') or {}).get('type') or typ
+        names.append(entry)
         cd = card(x['name'])
         if cd:
             words[sl] = cd

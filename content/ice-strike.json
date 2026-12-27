@@ -1,0 +1,234 @@
+{
+ "slug": "ice-strike",
+ "kind": "skill",
+ "name": "Ice Strike",
+ "class": "Monk",
+ "type": "cold",
+ "use": "attack",
+ "weaponWord": "quarterstaff",
+ "review": "light",
+ "statusNote": "Lightly reviewed: the steps come from a ranking and were read through once.",
+ "lead": "A fast icy strike. Every third one lands slower and harder.",
+ "facts": [
+  [
+   "Kind",
+   "Cold melee attack. {w:Ice Strike|Read it in the game’s words}"
+  ],
+  [
+   "One attack",
+   "takes {first.time} seconds"
+  ],
+  [
+   "Damage before",
+   "{first.dps} a second, with the quarterstaff in step 1 and nothing else helping"
+  ],
+  [
+   "Damage after",
+   "{r9.dps} a second once the steps below are done, or {last.dps} with a costly fifth socket"
+  ],
+  [
+   "The steps take",
+   "a quarterstaff, four support gems, {points} passive points and about {exBefore} Exalted in orbs"
+  ],
+  [
+   "They leave out",
+   "staying alive, and Accuracy from gear: {last.hitChance} in 100 strikes land"
+  ]
+ ],
+ "steps": [
+  {
+   "id": "weapon",
+   "kind": "weapon",
+   "name": "Get a quarterstaff with Physical Damage",
+   "short": "The start",
+   "adds": "the start",
+   "why": "An attack hits with its weapon’s damage, so the quarterstaff’s Physical lines are what every later step multiplies. Ice Strike turns 80% of that Physical damage into Cold: with this quarterstaff one strike carries {lo} to {hi} Cold.",
+   "catch": null,
+   "costs": "What a quarterstaff like this costs changes by the day. The search shows it.",
+   "get": "The search under “What you wear” finds one for your level."
+  },
+  {
+   "kind": "support",
+   "name": "Elemental Penetration",
+   "short": "A little more Mana",
+   "why": "The boss shrugs off half your Cold damage. This cuts through 30 of that 50%, so four fifths lands instead of half.",
+   "catch": "One attack now costs {cost} Mana, up from {prev.cost}. Against enemies with less Resistance it adds less."
+  },
+  {
+   "kind": "support",
+   "name": "Cold Attunement",
+   "short": "No extra Mana",
+   "why": "Adds a quarter of the hit again as Cold damage.",
+   "catch": "It halves Fire and Lightning damage. Ice Strike deals neither, so here that costs nothing. A quarterstaff with Fire or Lightning lines would lose half of them."
+  },
+  {
+   "kind": "support",
+   "name": "Elemental Armament II",
+   "why": "A quarter more Cold damage from every strike.",
+   "catch": "It does nothing for the Physical part. One attack now costs {cost} Mana, up from {prev.cost}.",
+   "orb": "lesser"
+  },
+  {
+   "kind": "support",
+   "name": "Elemental Focus",
+   "why": "Another quarter more Cold damage from every strike.",
+   "catch": "The game’s line reads “Supported Skills cannot inflict Elemental Ailments”. For Ice Strike that means it no longer Chills or Freezes. If you count on freezing things, skip this step.",
+   "orb": "greater"
+  },
+  {
+   "kind": "passive",
+   "name": "Flow State"
+  },
+  {
+   "kind": "passive",
+   "name": "Concussive Attack",
+   "note": "Its Stun Buildup line is not in the numbers."
+  },
+  {
+   "kind": "passive",
+   "name": "Blinding Strike",
+   "note": "Its Stun Buildup and Blind lines are not in the numbers."
+  },
+  {
+   "kind": "passive",
+   "name": "Piercing Ice"
+  },
+  {
+   "kind": "support",
+   "name": "Concentrated Area",
+   "status": "theory",
+   "why": "The game’s line reads “Supported Skills deal 30% more Area Damage”. Ice Strike carries the Area tag, and the calculator counts its strike as area damage.",
+   "catch": "We haven’t seen in game that an ordinary strike counts as area damage, so this step is Theory. It also halves the skill’s area.",
+   "orb": "perfect",
+   "optional": true
+  }
+ ],
+ "sockets": [
+  {
+   "skill": "Ice Strike",
+   "type": "cold",
+   "supports": "steps"
+  }
+ ],
+ "gear": [
+  {
+   "slot": "weapon",
+   "label": "Weapon",
+   "text": "Quarterstaff with Physical Damage",
+   "sub": "Step {wstep}.",
+   "trade": "weapon"
+  },
+  {
+   "slot": "offhand",
+   "label": "Off hand",
+   "text": "Taken by the quarterstaff"
+  },
+  {
+   "slot": "body",
+   "label": "Body armour",
+   "text": "Life and Resistances",
+   "life": "armour.chest",
+   "linkWord": "body armour"
+  },
+  {
+   "slot": "helmet",
+   "label": "Helmet",
+   "text": "Life and Resistances",
+   "life": "armour.helmet",
+   "linkWord": "helmets"
+  },
+  {
+   "slot": "gloves",
+   "label": "Gloves",
+   "text": "Life and Resistances",
+   "life": "armour.gloves",
+   "linkWord": "gloves"
+  },
+  {
+   "slot": "boots",
+   "label": "Boots",
+   "text": "Life and Resistances",
+   "life": "armour.boots",
+   "linkWord": "boots"
+  },
+  {
+   "slot": "belt",
+   "label": "Belt",
+   "text": "Life and Resistances",
+   "life": "accessory.belt",
+   "linkWord": "belts"
+  },
+  {
+   "slot": "amulet",
+   "label": "Amulet",
+   "text": "Life and Resistances",
+   "life": "accessory.amulet",
+   "linkWord": "amulets"
+  },
+  {
+   "slot": "ring1",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  },
+  {
+   "slot": "ring2",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  }
+ ],
+ "gearNote": "Unique items for Ice Strike aren’t worked out yet. The searches ask only for Life and at least one Resistance. Accuracy on your gear would land more strikes: the sums count none.",
+ "plays": {
+  "steps": [
+   {
+    "name": "Ice Strike",
+    "card": "Ice Strike",
+    "mark": {
+     "shape": "gem",
+     "type": "cold"
+    },
+    "text": "Strike three times in quick succession. The third strike is slower and more powerful."
+   }
+  ],
+  "note": "One skill, no set-up. You fight at arm’s length, so Staying alive matters more here than on a page that shoots from range."
+ },
+ "fixes": [
+  {
+   "symptom": "You miss a lot",
+   "fix": "With no Accuracy on your gear only {first.hitChance} in 100 attacks land. These steps bring that to {last.hitChance}. Accuracy on gear raises it further, and the sums count none.",
+   "step": 6
+  },
+  {
+   "symptom": "You run out of Mana",
+   "fix": "One attack costs {last.cost} Mana by the end, up from {first.cost}, and no step here adds Mana. Drink a Mana flask between fights. A fix on the passive tree isn’t worked out yet.",
+   "step": null
+  },
+  {
+   "symptom": "Nothing freezes any more",
+   "fix": "Take {w:Elemental Focus} out. It stops the skill inflicting Elemental Ailments, and {w:Freeze} and {w:Chill} are two of them.",
+   "step": 5
+  },
+  {
+   "symptom": "You keep dying",
+   "fix": "No step here adds Life or Resistances. See Staying alive, below.",
+   "step": null
+  }
+ ],
+ "sure": [
+  "Every number here is a sum, not a test. Nobody has played these steps through for us yet. Open any step to see how its number is made.",
+  "The sums are done with Path of Building, a free calculator, for a level {level} {class} with a level {gem} Ice Strike, against a boss with 50% Resistances. The quarterstaff is the least the search asks for. No Accuracy is counted from gear, so more of your attacks will land than the sums say once you have some. Mana counts {mana} in all, part of it from stand-in gear. Orb prices are poe.ninja’s, from {priceDate}.",
+  "These steps were picked from a ranking the calculator made, then read through once by us. Comet’s page was gone over step by step. This one hasn’t been yet, so treat the order as a first answer."
+ ],
+ "words": [
+  "Ice Strike",
+  "Elemental Focus",
+  "Freeze",
+  "Chill",
+  "Accuracy",
+  "Elemental Ailments"
+ ],
+ "counts": "the ordinary strikes on one enemy. The slower, harder third strike is not in the numbers."
+}

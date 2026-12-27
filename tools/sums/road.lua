@@ -40,9 +40,13 @@ local function range(s) if type(s)=="number" then return s,s end s=tostring(s)
   local a,b=s:match("([%d%.]+) to ([%d%.]+)") if a then return tonumber(a),tonumber(b) end
   local v=tonumber(s:match("[%d%.]+")) return v,v end
 local function mult(s) if not s then return 1 end if type(s)=="number" then return s end return tonumber(tostring(s):match("[%d%.]+")) or 1 end
+local srcMap
 local function srcName(src) src=tostring(src or "")
   local kind,rest=src:match("^(%a+):(.*)$") if not kind then return src end
-  if kind=="Tree" then local n=build.spec.nodes[tonumber(rest)] return n and n.dn or src,"passive" end
+  if kind=="Tree" then local n=build.spec.nodes[tonumber(rest)] if n then return n.dn,"passive" end
+    -- some passives carry their lines under another number (a class's own version of the node): find the node by its own lines
+    if not srcMap then srcMap={} for _,nd in pairs(build.spec.nodes) do if nd.modList then for _,m in ipairs(nd.modList) do if m.source then srcMap[m.source]=nd.dn end end end end end
+    return srcMap[src] or src,"passive" end
   if kind=="Skill" then for _,g in pairs(build.data.gems) do if g.grantedEffectId==rest or (g.grantedEffect and g.grantedEffect.id==rest) then return g.name,"gem" end end return rest,"gem" end
   if kind=="Item" then local nm=rest:match("^%d+:(.-),") or rest:match("^%d+:(.*)$") or rest return nm,"item" end
   return src,kind:lower() end
@@ -101,12 +105,18 @@ for i,st in ipairs(J.steps) do
   elseif st.kind=="passive" then local best for id,nd in pairs(build.spec.nodes) do if nd.dn==st.name and (nd.type=="Notable" or nd.type=="Keystone") and nd.path and not nd.ascendancyName then best=nd end end
     if best then local ids={} for _,p in ipairs(best.path) do ids[#ids+1]=p.id end points=points+#best.path tree.steps[#tree.steps+1]={step=st.id or st.name,name=st.name,path=ids,lines=best.sd}
       build.spec:AllocNode(best) refresh() refresh() else warn[#warn+1]="no passive called "..st.name end
+  elseif st.kind=="unique" then local found -- a unique item from the calculator's own list, at its middle rolls
+    for _,it in pairs(main.uniqueDB.list) do if (it.title or it.name)==st.name then found=it end end
+    if found then local raw=found.raw or (found.BuildRaw and found:BuildRaw()) equip(st.slot,raw) skill() else warn[#warn+1]="no unique item called "..st.name end
   elseif st.kind=="partner" or st.kind=="note" then -- changes no number
   else warn[#warn+1]="unknown kind of step: "..tostring(st.kind) end
   rows[#rows+1]=stage(st) end
 local out={id=J.id,skill=J.skill,class=J.class,level=tonumber(level),gemLevel=GL,rows=rows,warn=warn,treeSteps=tree.steps,
   pob=(launch and launch.versionNumber) or nil}
 for id,n in pairs(build.spec.nodes) do if n.type=="ClassStart" and n.alloc then out.startNode=n.id end end
+-- passives that read differently for this class (the tree holds one version; a class can have its own)
+local cn={} for id,n in pairs(build.spec.nodes) do local b=build.spec.tree.nodes[id] if b and n.dn and (rawget(n,"dn")~=nil or b.dn~=n.dn) and b.dn~=n.dn then cn[#cn+1]={id=id,n=n.dn,sd=n.sd} end end
+out.classNodes=cn
 -- Path of Building's stand-in for what an enemy hits for at this level (ConfigOptions.lua): monster damage x 1.5 x a share
 do local md=data.monsterDamageTable[tonumber(level)] out.enemy={level=tonumber(level),monsterDamage=md,
   ordinary=md and round(md*1.5*data.misc.normalEnemyDPSMult),boss=md and round(md*1.5*data.misc.stdBossDPSMult),pinnacle=md and round(md*1.5*data.misc.pinnacleBossDPSMult),
