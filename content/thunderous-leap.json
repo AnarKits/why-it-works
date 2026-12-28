@@ -52,7 +52,7 @@
    "name": "Elemental Penetration",
    "short": "A little more Mana",
    "why": "The boss shrugs off half your Lightning damage. This cuts through 30 of that 50%, so four fifths lands instead of half.",
-   "catch": "One stab now costs {cost} Mana, up from {prev.cost}. Against enemies with less Resistance it adds less."
+   "catch": "One leap now costs {cost} Mana, up from {prev.cost}. Against enemies with less Resistance it adds less."
   },
   {
    "kind": "support",
@@ -72,7 +72,7 @@
    "kind": "support",
    "name": "Chaos Attunement",
    "why": "Adds a fifth of the hit again as Chaos damage, which this page’s boss doesn’t resist.",
-   "catch": "One stab now costs {cost} Mana, up from {prev.cost}.",
+   "catch": "One leap now costs {cost} Mana, up from {prev.cost}.",
    "orb": "greater"
   },
   {
@@ -123,7 +123,7 @@
    "slot": "offhand",
    "label": "Off hand",
    "text": "Buckler or targe",
-   "sub": "It gives you Parry, which sets off the burst."
+   "sub": "It gives you Parry. An enemy you have Parried takes 50% more Attack Damage for 2 seconds. That isn’t in the numbers."
   },
   {
    "slot": "body",
@@ -209,13 +209,13 @@
  "fixes": [
   {
    "symptom": "You land in trouble",
-   "fix": "One leap takes about {first.time} seconds, and you can’t do much else in the air. Leap out as often as you leap in.",
+   "fix": "One leap takes about 1.7 seconds, and you can’t do much else in the air. Leap out as often as you leap in.",
    "step": null
   },
   {
    "symptom": "You miss a lot",
    "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land. These steps bring that to {last.hitChance}, and Accuracy on gear raises it further. The sums count none.",
-   "step": 9
+   "step": 6
   },
   {
    "symptom": "You run out of Mana",
@@ -240,5 +240,8 @@
   "Accuracy"
  ],
  "counts": "short leaps onto one enemy, over and over. Shock is not in the numbers.",
- "workedOn": "2026-12-28"
+ "workedOn": "2026-12-28",
+ "ownMind": {
+  "Palm of the Dreamer": "The figure is its extra Chaos damage. It takes your other hand."
+ }
 }

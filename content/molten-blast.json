@@ -32,7 +32,7 @@
   ],
   [
    "They leave out",
-   "staying alive, the shrapnel, burning, and Accuracy from gear: {last.hitChance} in 100 throws land"
+   "staying alive, the shrapnel, burning, and Accuracy from gear: {r8.hitChance} in 100 throws land"
   ]
  ],
  "steps": [
@@ -195,7 +195,7 @@
  "fixes": [
   {
    "symptom": "You miss a lot",
-   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land. These steps bring that to {last.hitChance}, and Accuracy on gear raises it further. The sums count none.",
+   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land. Only the costly ninth step helps with that: it makes it {last.hitChance}. Accuracy on gear raises it further. The sums count none.",
    "step": 9
   },
   {

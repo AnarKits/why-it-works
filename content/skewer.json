@@ -8,7 +8,7 @@
  "weaponWord": "two-handed sword",
  "review": "light",
  "statusNote": "Lightly reviewed: the steps come from a ranking and were read through once.",
- "lead": "Dash to a big target and gut it. The tougher the enemy, the more it is worth.",
+ "lead": "Dash to a big target and gut it. Best on bosses: it leaves them with a Weakness.",
  "facts": [
   [
    "Kind",
@@ -43,7 +43,7 @@
    "short": "The start",
    "adds": "the start",
    "why": "An attack hits with its weapon’s damage, so every later step multiplies the two-handed sword’s Physical lines. With this sword one thrust carries {lo} to {hi} Physical damage.",
-   "catch": "Both hands, so no shield.",
+   "catch": "Both hands, so no shield and no Parry. With two one-handed swords Skewer hits with each and leaves a second Weakness. We haven’t worked that out yet.",
    "costs": "What a two-handed sword like this costs changes by the day. The search shows it.",
    "get": "The search under “What you wear” finds one for your level."
   },
@@ -77,7 +77,7 @@
   {
    "kind": "passive",
    "name": "Armed to the Teeth",
-   "note": "Its Critical Hit line is for one-handed weapons only. Its Area line widens the skill and is not in the numbers."
+   "note": "Its Critical Hit line is for one-handed weapons only, and its Area line does nothing for Skewer."
   },
   {
    "kind": "passive",
@@ -98,7 +98,7 @@
    "kind": "support",
    "name": "Rapid Attacks I",
    "why": "You attack 15% faster, before your other speed is counted in.",
-   "catch": "Your Mana goes 15% faster too.",
+   "catch": "Your Mana goes 15% faster too. It adds little if you use Skewer once on each enemy.",
    "orb": "perfect",
    "optional": true
   }
@@ -190,7 +190,7 @@
      "shape": "gem",
      "type": "physical"
     },
-    "text": "Use it once on each tough enemy. If you can, wait until it is {w:Heavy Stun|Heavy Stunned}, because then the wound is twice as big."
+    "text": "Use it once on each tough enemy. If you can, wait until it is {w:Heavy Stun|Heavy Stunned}, because then the marked stretch is twice as long."
    },
    {
     "name": "Engage",
@@ -202,12 +202,12 @@
     "text": "Go back to your main attack after that. This one has its own page."
    }
   ],
-  "note": "Its first hit on an enemy leaves a Weakness worth 8% of that enemy’s Life, or 16% if it was Heavy Stunned. That is why you use it on bosses, and it isn’t in the numbers. The same enemy can’t be given another until it has been Heavy Stunned."
+  "note": "Its first hit marks a stretch of the enemy’s Life bar as a {w:Weaknesses|Weakness}: 8% of its Life, or 16% if it was Heavy Stunned. While its Life is inside that stretch, it takes 20% more damage from you. That isn’t in the numbers. The same enemy can’t be given another until it has been Heavy Stunned."
  },
  "fixes": [
   {
-   "symptom": "The second Skewer does much less",
-   "fix": "The Weakness comes only once, until that enemy is Heavy Stunned. Use Skewer again after a stun.",
+   "symptom": "The second Skewer leaves no Weakness",
+   "fix": "An enemy can’t be given another until it has been Heavy Stunned. The thrust itself hits as hard as before.",
    "step": null
   },
   {
@@ -233,9 +233,10 @@
  ],
  "words": [
   "Skewer",
+  "Weaknesses",
   "Heavy Stun",
   "Accuracy"
  ],
- "counts": "the thrust itself on one enemy, used over and over. The Weakness is not in the numbers.",
+ "counts": "the thrust itself on one enemy, used over and over. The Weakness is not in the numbers. You use Skewer once on each big enemy, so the figures are for comparing the steps, not the damage you’ll do each second.",
  "workedOn": "2026-12-28"
 }

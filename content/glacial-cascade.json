@@ -204,7 +204,7 @@
     "text": "Then step back and put the last spike on the frozen enemy. The line is about 5 metres long, and the spike comes up at the far end."
    }
   ],
-  "note": "On a Frozen enemy the spike uses up the Freeze and hits more than four times as hard. That isn’t in the numbers. They count the spike on an enemy that isn’t Frozen, and leave out the smaller bursts on the way."
+  "note": "On a Frozen enemy the spike uses up the Freeze and hits about four times as hard. That isn’t in the numbers. They count the spike on an enemy that isn’t Frozen, and leave out the smaller bursts on the way."
  },
  "fixes": [
   {
@@ -219,7 +219,7 @@
   },
   {
    "symptom": "You run out of Mana",
-   "fix": "Drink a Mana flask between fights. One attack costs {last.cost} Mana by the end, up from {first.cost}, and no step here adds Mana. You can keep going for {last.lasts} seconds without stopping.",
+   "fix": "Drink a Mana flask between fights. One attack costs {last.cost} Mana by the end, up from {first.cost}, and only step 6 gives a little back. You can keep going for {last.lasts} seconds without stopping.",
    "step": null
   },
   {

@@ -32,7 +32,7 @@
   ],
   [
    "They leave out",
-   "staying alive, Electrocution, and Accuracy from gear: {last.hitChance} in 100 shots land"
+   "staying alive, Electrocution, and Accuracy from gear: {r9.hitChance} in 100 shots land"
   ]
  ],
  "steps": [
@@ -211,8 +211,8 @@
   },
   {
    "symptom": "You miss a lot",
-   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land. These steps bring that to {last.hitChance}, and Accuracy on gear raises it further. The sums count none.",
-   "step": 8
+   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land. The steps bring that to {r9.hitChance}, and the costly tenth one to {last.hitChance}. Accuracy on gear raises it further. The sums count none.",
+   "step": 9
   },
   {
    "symptom": "You run out of Mana",
