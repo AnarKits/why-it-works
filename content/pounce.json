@@ -88,11 +88,12 @@
   {
    "kind": "passive",
    "name": "Primal Spirit",
-   "note": "It works only while you’re Shapeshifted, and this skill Shapeshifts you."
+   "note": "It works only while you’re Shapeshifted, and this skill Shapeshifts you. Its Skill Speed does nothing here, because you wait for the cooldown."
   },
   {
    "kind": "passive",
-   "name": "Personal Touch"
+   "name": "Personal Touch",
+   "note": "Its Immobilisation line is not in the numbers."
   },
   {
    "kind": "support",
@@ -190,7 +191,7 @@
      "shape": "gem",
      "type": "physical"
     },
-    "text": "Leap in with it. The strongest enemy you hit gets Predator’s {w:Mark}: it takes more damage from you for each other enemy close to it, up to 45%."
+    "text": "Leap in with it. The strongest enemy you hit gets Predator’s {w:Mark}: it takes 3% increased damage for you and for each wolf or friend of yours within 6 metres of it, up to 45%."
    },
    {
     "name": "Cross Slash",
@@ -199,15 +200,15 @@
      "shape": "gem",
      "type": "physical"
     },
-    "text": "Then use this from close up. It has its own page."
+    "text": "Then use this from close up. If both gashes hit the marked enemy, it takes an extra blast and the Mark is used up. It has its own page."
    }
   ],
-  "note": "The numbers count the landing. The Mark isn’t in them, and it helps everything else you do for 8 seconds. That and getting there fast are what you use Pounce for."
+  "note": "The numbers count the landing. The Mark isn’t in them. It lasts 8 seconds, or until Cross Slash uses it up. That and getting there fast are what you use Pounce for."
  },
  "fixes": [
   {
    "symptom": "The Mark does little",
-   "fix": "It counts the other enemies within 6 metres of the marked one. Alone, a boss takes almost nothing extra from it.",
+   "fix": "It counts you and whoever fights beside you within 6 metres of the marked enemy: wolves, other Minions, friends. On your own that is only 3%. When a marked enemy dies you get a wolf, so it grows as you go.",
    "step": null
   },
   {

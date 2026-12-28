@@ -396,6 +396,7 @@ const FULL = {
     'These figures come straight from Path of Building, with no sum beside them. You can open the file in Path of Building to look for yourself: its reader sets every attribute pick to Strength, so set those by hand.',
     'No keystones and no ascendancy passives are in it. We tried every keystone within 14 points of the finished tree, and only Resolute Technique raised any skill\u2019s damage. Most keystones do things our sums don\u2019t count. We left out passives that need something you can\u2019t count on, such as a recent kill.',
     f.boss && 'The enemy is a boss, so passives that only work on Rare and Unique enemies count in full. Expect less against packs.',
+    f.strike && 'Some of this counts the strike as area damage, as the calculator does. We haven’t seen that in the game yet.',
     f.after && 'Every Aftershock is counted as hitting the enemy.',
     f.mana && 'Some of these passives take part of each hit from your Mana. We count your Mana as full, so you\u2019re softer right after you\u2019ve spent it.'].filter(Boolean),
 };

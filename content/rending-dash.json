@@ -94,7 +94,7 @@
   {
    "kind": "passive",
    "name": "Unerring Impact",
-   "note": "Its extra Strike range is not in the numbers."
+   "note": "Its extra Strike range does nothing here: Rending Dash isn’t a Strike."
   },
   {
    "kind": "support",
@@ -204,12 +204,12 @@
     "text": "Each kill gives you a Frenzy Charge, and this one spends them. It has its own page."
    }
   ],
-  "note": "The numbers count the dash on an enemy with nothing else on it. If it has lost Life to {w:Bleeding}, the dash takes off nearly half that much again. If it carries {w:Wind Blades}, they all go off at once and hit over four times as hard. Neither is in the numbers."
+  "note": "The numbers count the dash on an enemy with nothing else on it. If it has lost Life to {w:Bleeding}, the dash takes off nearly half that much again. If it carries {w:Wind Blades}, they all go off at once and hit over four times as hard. {w:Slicing Winds} is a skill that puts them there. Neither is in the numbers."
  },
  "fixes": [
   {
    "symptom": "It hits but nothing dies",
-   "fix": "That enemy still has too much Life. An ordinary one dies at once below 35%, a Rare one below 10% and a boss below 5%. Wait until the game lights it up.",
+   "fix": "That enemy still has too much Life. An ordinary one dies at once at 35% or less, a Magic one at 20%, a Rare one at 10% and a boss at 5%. Wait until the game lights it up.",
    "step": null
   },
   {

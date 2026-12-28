@@ -59,7 +59,7 @@
    "kind": "support",
    "name": "Lightning Attunement",
    "why": "Adds a quarter of the hit again as Lightning damage.",
-   "catch": "It halves Cold and Fire damage, so only Cold or Fire lines on your quarterstaff would lose by it."
+   "catch": "It halves Cold and Fire damage, so only Cold or Fire lines on your sword would lose by it."
   },
   {
    "kind": "support",
@@ -82,16 +82,19 @@
   },
   {
    "kind": "passive",
-   "name": "Prolonged Assault"
+   "name": "Prolonged Assault",
+   "note": "Its longer Skill Effect Duration is not in the numbers."
   },
   {
    "kind": "passive",
-   "name": "Locked On"
+   "name": "Locked On",
+   "why": "25% increased damage, but only against Rare and Unique enemies. The boss on this page is one, so it counts in full. It also makes you miss less.",
+   "catch": "Its 25% does nothing against ordinary enemies. The Accuracy still helps."
   },
   {
    "kind": "passive",
    "name": "Unerring Impact",
-   "note": "Its extra Strike range is not in the numbers."
+   "note": "Its extra Strike range does nothing here: Blade Conduit isn’t a Strike."
   },
   {
    "kind": "support",

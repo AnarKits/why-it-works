@@ -320,6 +320,21 @@
       }]
   },{
     "gemLevel":14,
+    "name":"Ethereal Knives",
+    "part":1,
+    "tabs":[{
+        "label":"Standard",
+        "lines":["Attack Damage: 64%","Fires 11 Projectiles","Fires 35% more Projectiles while Dual Wielding, distributed between your weapons","Impales on Hit","100% more Impale Magnitude"],
+        "n":1,
+        "skill":"Ethereal Knives"
+      },{
+        "label":"Stealth",
+        "lines":["Attack Damage: 236%","Fires 11 Projectiles","Fires 35% more Projectiles while Dual Wielding, distributed between your weapons","35% more Projectile Speed","Impales inflicted are Spectral","Does not Hit, but Impales targets as though Hitting"],
+        "n":2,
+        "skill":"Ethereal Knives"
+      }]
+  },{
+    "gemLevel":14,
     "name":"Eviscerate",
     "part":1,
     "tabs":[{
@@ -547,6 +562,26 @@
         "lines":["Attack Damage: 514%","Converts 100% of Physical damage to Fire damage","Impact radius is 1.8 metres"],
         "n":3,
         "skill":"Gas Arrow"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Gas Grenade",
+    "part":3,
+    "tabs":[{
+        "label":"Primary Grenade",
+        "lines":["Attack Damage: 106%","Detonation Time is 2 seconds","Spends a Cooldown use per Projectile fired","Projectiles cannot Fork","Impact radius is 1.8 metres"],
+        "n":1,
+        "skill":"Gas Grenade"
+      },{
+        "label":"Gas Cloud",
+        "lines":["Attack Damage: 457%","Inflicts Necrotic Poison on targets within the cloud as though Hitting them","Gains 25% more Radius per second, up to a maximum of 100%","Projectiles cannot Fork","Cloud radius is 1.8 metres","Cloud Duration is 6 seconds"],
+        "n":2,
+        "skill":"Gas Grenade"
+      },{
+        "label":"Explosion",
+        "lines":["Attack Damage: 479%","Converts 100% of Physical damage to Fire damage","Projectiles cannot Fork"],
+        "n":3,
+        "skill":"Gas Grenade"
       }]
   },{
     "gemLevel":14,
@@ -1155,6 +1190,31 @@
       }]
   },{
     "gemLevel":14,
+    "name":"Storm Lance",
+    "part":1,
+    "tabs":[{
+        "label":"Projectile",
+        "lines":["Attack Damage: 140%","Converts 30% of Physical damage to Lightning damage","Pierces all Targets"],
+        "n":1,
+        "skill":"Storm Lance"
+      },{
+        "label":"Frenzy-Charged",
+        "lines":["Attack Damage: 67%","Converts 100% of Physical damage to Lightning damage","Fires bolts at enemies within a 3 metre radius","Shocked Ground duration is 8 seconds","Lodged spear duration is 1.5 seconds","Fires a bolt every 0.2 seconds"],
+        "n":2,
+        "skill":"Storm Lance"
+      },{
+        "label":"Lodged Spear",
+        "lines":["Attack Damage: 62%","Converts 100% of Physical damage to Lightning damage","Fires bolts at enemies within a 2 metre radius","Limit 3 lodged spears","Lodged spear duration is 6 seconds","Bolts Chain to 5 enemies","Fires a bolt every 0.8 seconds"],
+        "n":3,
+        "skill":"Storm Lance"
+      },{
+        "label":"Detonation",
+        "lines":["Attack Damage: 346%","Converts 100% of Physical damage to Lightning damage","Fires bolts at enemies within a 3 metre radius","Fires 16 bolts"],
+        "n":4,
+        "skill":"Storm Lance"
+      }]
+  },{
+    "gemLevel":14,
     "name":"Storm Wave",
     "part":1,
     "tabs":[{
@@ -1222,6 +1282,16 @@
         "lines":["Attack Damage: 293%","Converts 70% of Physical damage to Lightning damage","Minimum Use Time is 0.7 seconds","100% more chance to Shock","Shockwave radius is 2.5 metres"],
         "n":1,
         "skill":"Thunderous Leap"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Tornado",
+    "part":1,
+    "tabs":[{
+        "label":"Tornado",
+        "lines":["Deals 88.7 Physical damage per second","Modifiers to Spell Damage apply to Debuff's Damage over Time","Tornado radius is 3 metres","Deals 118.3 damage per second of each absorbed Elemental Damage type","Tornado duration is 8 seconds","Limit 1 Tornado"],
+        "n":1,
+        "skill":"Tornado"
       }]
   },{
     "gemLevel":14,

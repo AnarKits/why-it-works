@@ -16,7 +16,7 @@
   ],
   [
    "One flick",
-   "takes {first.time} seconds"
+   "takes {first.useTime} seconds. The twister lives for 3 seconds, and hits the same enemy once a second"
   ],
   [
    "Damage before",
@@ -45,7 +45,8 @@
    "why": "An attack hits with its weapon’s damage, so every later step multiplies the spear’s Physical lines. With this spear one hit from a twister carries {lo} to {hi} Physical damage, before the boss’s Armour takes its share.",
    "catch": null,
    "costs": "What a spear like this costs changes by the day. The search shows it.",
-   "get": "The search under “What you wear” finds one for your level."
+   "get": "The search under “What you wear” finds one for your level.",
+   "note": "Attack Speed on it adds nothing to these numbers, because they count one hit a second."
   },
   {
    "kind": "support",
@@ -87,7 +88,7 @@
   {
    "kind": "passive",
    "name": "Ricochet",
-   "note": "Its chance to Chain off walls is not in the numbers."
+   "note": "Its chance to Chain off walls does nothing for Twister. You take it for the damage."
   },
   {
    "kind": "passive",
@@ -199,10 +200,10 @@
      "shape": "gem",
      "type": "physical"
     },
-    "text": "Then send a twister into the whirlwind. It eats the whirlwind and comes out as more twisters that hit far harder."
+    "text": "Then send a twister into the whirlwind. It eats the whirlwind and comes out as more twisters that hit far harder. Don’t walk into the whirlwind yourself: that sets it off before the twister gets there."
    }
   ],
-  "note": "The numbers count one hit from each twister. A twister lives for 3 seconds and passes through everything, so on an enemy that stays put it can hit again. The extra twisters from a whirlwind aren’t in the numbers either: each stage of the whirlwind adds another twister and 80% more damage."
+  "note": "The numbers count one hit a second, from one twister that stays on the enemy. It lives for 3 seconds, and twisters sent out together can’t hit the same enemy more often than that. Ones you throw one after another may hit side by side, which isn’t counted. The extra twisters from a whirlwind aren’t either: each stage of the whirlwind adds another twister and 80% more damage."
  },
  "fixes": [
   {
@@ -217,7 +218,7 @@
   },
   {
    "symptom": "You run out of Mana",
-   "fix": "Drink a Mana flask between fights. One flick costs {last.cost} Mana by the end, up from {first.cost}, and no step here adds much Mana.",
+   "fix": "You’re throwing them as fast as you can. One flick costs {last.cost} Mana by the end, up from {first.cost}. A new twister every 3 seconds, as these sums count, never empties you. Faster than that, drink a Mana flask between fights.",
    "step": null
   },
   {
@@ -237,6 +238,9 @@
   "Elemental Ground Surfaces",
   "Accuracy"
  ],
- "counts": "one hit from each twister on one enemy, over and over. Whirlwinds and second hits are not in the numbers.",
- "workedOn": "2026-12-28"
+ "counts": "one hit a second on one enemy, however fast you throw. Whirlwinds and overlapping twisters are not in the numbers.",
+ "workedOn": "2026-12-28",
+ "ownMind": {
+  "War Banner": "Plant it and stay near it. For 10 seconds you hit harder and miss less. Its Attack Speed adds nothing to this number, which counts one hit a second. Your attacks have to build up its Glory before you can plant it again. It takes 30 Spirit."
+ }
 }

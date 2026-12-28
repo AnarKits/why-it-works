@@ -1,0 +1,240 @@
+{
+ "slug": "storm-lance",
+ "kind": "skill",
+ "name": "Storm Lance",
+ "class": "Huntress",
+ "type": "physical",
+ "use": "attack",
+ "weaponWord": "spear",
+ "review": "light",
+ "statusNote": "Lightly reviewed: the steps come from a ranking and were read through once.",
+ "lead": "Plant a crackling spear in the ground and let it zap whoever comes near.",
+ "facts": [
+  [
+   "Kind",
+   "Physical and Lightning spear attack, thrown. {w:Storm Lance|Read it in the game’s words}"
+  ],
+  [
+   "One throw",
+   "takes {first.time} seconds"
+  ],
+  [
+   "Damage before",
+   "{first.dps} a second, with the spear in step 1 and nothing else helping"
+  ],
+  [
+   "Damage after",
+   "{r9.dps} a second once every step is done, or {last.dps} with a costly fifth socket"
+  ],
+  [
+   "The steps take",
+   "a spear, four support gems, {points} passive points and about {exBefore} Exalted in orbs"
+  ],
+  [
+   "They leave out",
+   "staying alive, every bolt from a planted spear, and Accuracy from gear: {r9.hitChance} in 100 throws land"
+  ]
+ ],
+ "steps": [
+  {
+   "id": "weapon",
+   "kind": "weapon",
+   "name": "Get a spear with Physical Damage",
+   "short": "The start",
+   "adds": "the start",
+   "why": "An attack hits with its weapon’s damage, so every later step multiplies the spear’s Physical lines. Storm Lance turns 30% of that Physical damage into Lightning: with this spear one throw carries {lo} to {hi} Physical damage, before the boss’s Armour takes its share. The Lightning comes on top.",
+   "catch": null,
+   "costs": "What a spear like this costs changes by the day. The search shows it.",
+   "get": "The search under “What you wear” finds one for your level."
+  },
+  {
+   "kind": "support",
+   "name": "Elemental Penetration",
+   "short": "A little more Mana",
+   "why": "Goes through part of the boss’s Lightning Resistance. Most of the damage is Lightning once Armour has taken its share, so this still adds a lot.",
+   "catch": "It does nothing for the Physical part."
+  },
+  {
+   "kind": "support",
+   "name": "Deliberation",
+   "why": "A fifth more damage. A harder hit also loses less to Armour, so you gain a little more than that.",
+   "catch": "You move slower while you throw. The game’s line reads “30% more Movement Speed penalty while using Supported Skills”."
+  },
+  {
+   "kind": "support",
+   "name": "Chaos Attunement",
+   "why": "Adds a fifth of the hit again as Chaos damage. The boss’s Armour stops much of your Physical damage and none of this, so you gain more than a fifth.",
+   "catch": "One throw now costs {cost} Mana, up from {prev.cost}.",
+   "orb": "lesser"
+  },
+  {
+   "kind": "support",
+   "name": "Lightning Attunement",
+   "why": "Adds a quarter of the hit again as Lightning damage. The boss’s Armour stops much of your Physical damage and none of this, so you gain more than a quarter.",
+   "catch": "It halves Cold and Fire damage, so only Cold or Fire lines on your quarterstaff would lose by it.",
+   "orb": "greater"
+  },
+  {
+   "kind": "passive",
+   "name": "Heavy Ammunition",
+   "note": "Its Stun Buildup line is not in the numbers."
+  },
+  {
+   "kind": "passive",
+   "name": "Careful Aim"
+  },
+  {
+   "kind": "passive",
+   "name": "Ricochet",
+   "note": "Its chance to Chain off walls is not in the numbers."
+  },
+  {
+   "kind": "passive",
+   "name": "Unerring Impact",
+   "note": "The Accuracy on it is for melee weapons, and a spear is one, so it counts for throws too."
+  },
+  {
+   "kind": "support",
+   "name": "Heightened Accuracy I",
+   "why": "Half as much Accuracy again, so {hitChance} in 100 attacks land instead of {prev.hitChance}.",
+   "catch": "Probably worth less once your gear has Accuracy of its own. One attack now costs {cost} Mana.",
+   "orb": "perfect",
+   "optional": true
+  }
+ ],
+ "sockets": [
+  {
+   "skill": "Storm Lance",
+   "type": "physical",
+   "supports": "steps"
+  }
+ ],
+ "gear": [
+  {
+   "slot": "weapon",
+   "label": "Weapon",
+   "text": "Spear with Physical Damage",
+   "sub": "Step {wstep}.",
+   "trade": "weapon"
+  },
+  {
+   "slot": "offhand",
+   "label": "Off hand",
+   "text": "Not worked out yet"
+  },
+  {
+   "slot": "body",
+   "label": "Body armour",
+   "text": "Life and Resistances",
+   "life": "armour.chest",
+   "linkWord": "body armour"
+  },
+  {
+   "slot": "helmet",
+   "label": "Helmet",
+   "text": "Life and Resistances",
+   "life": "armour.helmet",
+   "linkWord": "helmets"
+  },
+  {
+   "slot": "gloves",
+   "label": "Gloves",
+   "text": "Life and Resistances",
+   "life": "armour.gloves",
+   "linkWord": "gloves"
+  },
+  {
+   "slot": "boots",
+   "label": "Boots",
+   "text": "Life and Resistances",
+   "life": "armour.boots",
+   "linkWord": "boots"
+  },
+  {
+   "slot": "belt",
+   "label": "Belt",
+   "text": "Life and Resistances",
+   "life": "accessory.belt",
+   "linkWord": "belts"
+  },
+  {
+   "slot": "amulet",
+   "label": "Amulet",
+   "text": "Life and Resistances",
+   "life": "accessory.amulet",
+   "linkWord": "amulets"
+  },
+  {
+   "slot": "ring1",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  },
+  {
+   "slot": "ring2",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  }
+ ],
+ "gearNote": "The searches ask only for Life and at least one Resistance. Accuracy on your gear would land more attacks: the sums count none.",
+ "plays": {
+  "steps": [
+   {
+    "name": "Storm Lance",
+    "card": "Storm Lance",
+    "mark": {
+     "shape": "gem",
+     "type": "lightning"
+    },
+    "text": "Throw up to three, near where you mean to fight. Each spear stays for 6 seconds and shoots a bolt at anything within 2 metres, a little more than once a second."
+   },
+   {
+    "name": "Lightning Spear",
+    "card": "Lightning Spear",
+    "mark": {
+     "shape": "gem",
+     "type": "lightning"
+    },
+    "text": "Fight between them with this. It has its own page."
+   }
+  ],
+  "note": "The numbers count the spear hitting as you throw it, and nothing after. Each bolt from a spear in the ground hits less than half as hard as the throw. A {w:Detonator Skills|Detonator Skill}, such as Explosive Spear, makes a planted spear fire 16 bolts at once and break."
+ },
+ "fixes": [
+  {
+   "symptom": "The spears zap nothing",
+   "fix": "They reach only 2 metres. Throw them at the enemy’s feet, or stand where a pack has to run past them to get to you.",
+   "step": null
+  },
+  {
+   "symptom": "You miss a lot",
+   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land. The first nine steps bring that to {r9.hitChance}, and the costly tenth to {last.hitChance}. Accuracy on gear raises it further. The sums count none.",
+   "step": 9
+  },
+  {
+   "symptom": "You run out of Mana",
+   "fix": "Drink a Mana flask between fights. One throw costs {last.cost} Mana by the end, up from {first.cost}, and no step here adds Mana. You can keep going for {last.lasts} seconds without stopping.",
+   "step": null
+  },
+  {
+   "symptom": "You keep dying",
+   "fix": "See Staying alive, below. The steps here add barely any Life and no Resistances.",
+   "step": null
+  }
+ ],
+ "sure": [
+  "Every number here is a sum, not a test. Nobody has played these steps through for us yet. Open any step to see how its number is made.",
+  "The sums are done with Path of Building, a free calculator, for a level {level} {class} with a level {gem} Storm Lance, against a boss with 50% Resistances. The spear is the least the search asks for. The sums count no Accuracy from gear, so once you have some, more of your attacks will land than they say. Your Mana is counted as {mana} in all, part of it from stand-in gear. Orb prices are poe.ninja’s, from {priceDate}.",
+  "The calculator ranked what helps most. We picked these steps from its ranking and read them through once. Comet’s page was gone over step by step. This one hasn’t been yet, so treat the order as a first answer."
+ ],
+ "words": [
+  "Storm Lance",
+  "Detonator Skills",
+  "Accuracy"
+ ],
+ "counts": "the thrown spear on one enemy, over and over. The bolts from planted spears are not in the numbers.",
+ "workedOn": "2026-12-28"
+}

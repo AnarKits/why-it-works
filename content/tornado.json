@@ -1,0 +1,224 @@
+{
+ "slug": "tornado",
+ "kind": "skill",
+ "name": "Tornado",
+ "class": "Druid",
+ "type": "physical",
+ "use": "cast",
+ "weaponWord": "staff",
+ "review": "light",
+ "statusNote": "Lightly reviewed: the steps come from a ranking and were read through once.",
+ "lead": "Call down a storm that drags them in and grinds them up.",
+ "facts": [
+  [
+   "Kind",
+   "Physical spell that deals damage over time. {w:Tornado|Read it in the game’s words}"
+  ],
+  [
+   "One cast",
+   "takes {first.time} seconds, and the Tornado stays for {first.duration} seconds"
+  ],
+  [
+   "Damage before",
+   "{first.dps} a second, with the staff in step 1 and nothing else helping"
+  ],
+  [
+   "Damage after",
+   "{r7.dps} a second once every step is done, or {last.dps} if the last step works"
+  ],
+  [
+   "The steps take",
+   "a staff, three support gems, {points} passive points and about {exBefore} Exalted in orbs"
+  ],
+  [
+   "They leave out",
+   "staying alive, and any element the Tornado picks up"
+  ]
+ ],
+ "steps": [
+  {
+   "id": "staff",
+   "kind": "weapon",
+   "name": "Get a staff for Physical spells",
+   "short": "The start",
+   "adds": "the start",
+   "why": "The staff’s line reads “more Spell Damage”, which multiplies everything else, and Tornado’s own text says Spell Damage applies to its damage over time. Two extra levels lift the base to {lo} a second.",
+   "catch": "Both hands, so no shield or focus.",
+   "costs": "What a staff like this costs changes by the day. The search shows it."
+  },
+  {
+   "kind": "support",
+   "name": "Swift Affliction I",
+   "why": "30% more damage while it lasts.",
+   "catch": "The Tornado stays {duration} seconds, down from {prev.duration}, so you cast it again sooner."
+  },
+  {
+   "kind": "support",
+   "name": "Deliberation",
+   "why": "A fifth more damage.",
+   "catch": "You move slower while you cast it."
+  },
+  {
+   "kind": "support",
+   "name": "Acrimony",
+   "why": "A fifth more damage over time. Enemies under it also stop regenerating Life.",
+   "catch": "One cast now costs {cost} Mana, up from {prev.cost}.",
+   "orb": "lesser"
+  },
+  {
+   "kind": "passive",
+   "name": "Guardian of the Wilds",
+   "note": "Its extra damage of a random Element isn’t counted here."
+  },
+  {
+   "kind": "passive",
+   "name": "Harbinger of Disaster"
+  },
+  {
+   "kind": "passive",
+   "name": "Lasting Incantations",
+   "note": "It also makes the Tornado stay longer: {duration} seconds, up from {prev.duration}."
+  },
+  {
+   "kind": "support",
+   "name": "Considered Casting",
+   "why": "35% more damage, by the calculator’s count.",
+   "catch": "This step is Theory. The gem’s own words say it supports spells that Hit, and a Tornado never Hits. Path of Building lets it in all the same. Try it in the socket before you spend anything on it.",
+   "status": "theory",
+   "optional": true,
+   "orb": "greater"
+  }
+ ],
+ "sockets": [
+  {
+   "skill": "Tornado",
+   "type": "physical",
+   "supports": "steps"
+  }
+ ],
+ "gear": [
+  {
+   "slot": "weapon",
+   "label": "Weapon",
+   "text": "Staff with +2 to Physical spells",
+   "sub": "Step {wstep}.",
+   "trade": "weapon"
+  },
+  {
+   "slot": "offhand",
+   "label": "Off hand",
+   "text": "Taken by the staff"
+  },
+  {
+   "slot": "body",
+   "label": "Body armour",
+   "text": "Life and Resistances",
+   "life": "armour.chest",
+   "linkWord": "body armour"
+  },
+  {
+   "slot": "belt",
+   "label": "Belt",
+   "text": "Life and Resistances",
+   "life": "accessory.belt",
+   "linkWord": "belts"
+  },
+  {
+   "slot": "boots",
+   "label": "Boots",
+   "text": "Life and Resistances",
+   "life": "armour.boots",
+   "linkWord": "boots"
+  },
+  {
+   "slot": "amulet",
+   "label": "Amulet",
+   "text": "Life and Resistances",
+   "life": "accessory.amulet",
+   "linkWord": "amulets"
+  },
+  {
+   "slot": "ring2",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  },
+  {
+   "slot": "helmet",
+   "label": "Helmet",
+   "text": "Life and Resistances",
+   "life": "armour.helmet",
+   "linkWord": "helmets"
+  },
+  {
+   "slot": "gloves",
+   "label": "Gloves",
+   "text": "Life and Resistances",
+   "life": "armour.gloves",
+   "linkWord": "gloves"
+  },
+  {
+   "slot": "ring1",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  }
+ ],
+ "gearNote": "The searches ask only for Life and at least one Resistance.",
+ "plays": {
+  "steps": [
+   {
+    "name": "Tornado",
+    "card": "Tornado",
+    "mark": {
+     "shape": "gem",
+     "type": "physical"
+    },
+    "text": "Cast it on the pack, or in front of a boss. It pulls enemies in and hurts everything within 3 metres."
+   },
+   {
+    "name": "Tornado",
+    "card": "Tornado",
+    "mark": {
+     "shape": "gem",
+     "type": "physical"
+    },
+    "text": "You can have only one. Move about and dodge while it works, and cast it again when it fades."
+   }
+  ],
+  "note": "If the storm passes over {w:Elemental Ground Surfaces|burning, freezing or electrified ground}, it takes that element in and deals extra damage of it: a third more than its own damage, for each element. None of that is in the numbers."
+ },
+ "fixes": [
+  {
+   "symptom": "They walk out of it",
+   "fix": "It covers 3 metres around it and doesn’t follow you. Cast it where the enemy will stand, and stay on the far side of it.",
+   "step": null
+  },
+  {
+   "symptom": "Casting it again adds nothing",
+   "fix": "You can have only one Tornado, so a second cast only moves it. One lasts {last.duration} seconds by the end.",
+   "step": null
+  },
+  {
+   "symptom": "You keep dying",
+   "fix": "See Staying alive, below. The steps here add barely any Life and no Resistances.",
+   "step": null
+  }
+ ],
+ "sure": [
+  "Every number here is a sum, not a test. Nobody has played these steps through for us yet. Open any step to see how its number is made.",
+  "The sums are done with Path of Building, a free calculator, for a level {level} Druid with a level {gem} Tornado, against a boss with 50% Resistances, and none to Chaos. The staff is the least the search asks for. Mana counts {mana} in all, part of it from stand-in gear. Orb prices are poe.ninja’s, from {priceDate}.",
+  "The calculator ranked what helps most. We picked these steps from its ranking and read them through once. Comet’s page was gone over step by step. This one hasn’t been yet, so treat the order as a first answer."
+ ],
+ "words": [
+  "Tornado",
+  "Elemental Ground Surfaces"
+ ],
+ "counts": "the damage over time on one enemy that stays inside it. Any element it picks up is not in the numbers.",
+ "workedOn": "2026-12-28",
+ "ownMind": {
+  "Bonemeld": "It gives Unearth one or two more levels, because the game counts Unearth as a Minion skill. We count two."
+ }
+}

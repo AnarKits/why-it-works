@@ -1,0 +1,248 @@
+{
+ "slug": "gas-grenade",
+ "kind": "skill",
+ "name": "Gas Grenade",
+ "class": "Mercenary",
+ "type": "fire",
+ "use": "attack",
+ "weaponWord": "crossbow",
+ "review": "light",
+ "statusNote": "Lightly reviewed: the steps come from a ranking and were read through once.",
+ "lead": "Fill the place with poison gas. Then set it off.",
+ "facts": [
+  [
+   "Kind",
+   "Poison and Fire crossbow attack with a cooldown. {w:Gas Grenade|Read it in the game’s words}"
+  ],
+  [
+   "It needs",
+   "a second skill to set the gas off: a {w:Detonator Skills|Detonator} skill, such as {w:Explosive Grenade}"
+  ],
+  [
+   "One grenade",
+   "is ready every {first.time} seconds, bursts after 2 seconds, and its gas stays for 6"
+  ],
+  [
+   "Damage before",
+   "{first.dps} a second from the blasts, with the crossbow in step 1 and nothing else helping"
+  ],
+  [
+   "Damage after",
+   "{r9.dps} a second once every step is done, or {last.dps} with a costly fifth socket"
+  ],
+  [
+   "The steps take",
+   "a crossbow, four support gems, {points} passive points and about {exBefore} Exalted in orbs"
+  ],
+  [
+   "They leave out",
+   "staying alive, the poison, the skill that sets the gas off, and Accuracy from gear: {last.hitChance} in 100 blasts land"
+  ]
+ ],
+ "steps": [
+  {
+   "id": "weapon",
+   "kind": "weapon",
+   "name": "Get a crossbow with Physical Damage",
+   "short": "The start",
+   "adds": "the start",
+   "why": "An attack hits with its weapon’s damage, so every later step multiplies the crossbow’s Physical lines. When the gas goes off, all of that Physical damage turns into Fire: with this crossbow one blast carries {lo} to {hi} Fire.",
+   "catch": null,
+   "costs": "What a crossbow like this costs changes by the day. The search shows it.",
+   "get": "The search under “What you wear” finds one for your level.",
+   "note": "Attack Speed on it does nothing for this skill, because you wait for the cooldown. It helps your other attacks."
+  },
+  {
+   "kind": "support",
+   "name": "Elemental Penetration",
+   "short": "A little more Mana",
+   "why": "The boss shrugs off half your Fire damage. This cuts through 30 of that 50%, so four fifths lands instead of half.",
+   "catch": "One grenade now costs {cost} Mana, up from {prev.cost}. Against enemies with less Resistance it adds less."
+  },
+  {
+   "kind": "support",
+   "name": "Concentrated Area",
+   "short": "Half the area",
+   "why": "Half the area, for 30% more damage from the blast.",
+   "catch": "The cloud starts smaller. It still grows, so give it a few seconds before you set it off."
+  },
+  {
+   "kind": "support",
+   "name": "Cooldown Recovery I",
+   "why": "A new grenade is ready every {time} seconds instead of every {prev.time}.",
+   "catch": "It makes no single grenade stronger. One grenade now costs {cost} Mana, up from {prev.cost}.",
+   "orb": "lesser"
+  },
+  {
+   "kind": "support",
+   "name": "Fire Attunement",
+   "why": "Adds a quarter of the hit again as Fire damage.",
+   "catch": "It halves Cold and Lightning damage, so only Cold or Lightning lines on your crossbow would lose by it.",
+   "orb": "greater"
+  },
+  {
+   "kind": "passive",
+   "name": "Ricochet",
+   "note": "Its chance to Chain does nothing here: grenades can’t Chain."
+  },
+  {
+   "kind": "passive",
+   "name": "Volatile Catalyst",
+   "why": "With the small passive on the way, a grenade comes back every {time} seconds instead of every {prev.time}. The blast is a little wider too."
+  },
+  {
+   "kind": "passive",
+   "name": "Careful Aim"
+  },
+  {
+   "kind": "passive",
+   "name": "Heavy Ammunition",
+   "note": "Its Stun Buildup line is not in the numbers."
+  },
+  {
+   "kind": "support",
+   "name": "Elemental Armament II",
+   "why": "A quarter more damage from the Fire in every blast.",
+   "catch": "It does nothing for the Physical part. One attack now costs {cost} Mana, up from {prev.cost}.",
+   "orb": "perfect",
+   "optional": true
+  }
+ ],
+ "sockets": [
+  {
+   "skill": "Gas Grenade",
+   "type": "fire",
+   "supports": "steps"
+  }
+ ],
+ "gear": [
+  {
+   "slot": "weapon",
+   "label": "Weapon",
+   "text": "Crossbow with Physical Damage",
+   "sub": "Step {wstep}.",
+   "trade": "weapon"
+  },
+  {
+   "slot": "offhand",
+   "label": "Off hand",
+   "text": "Taken by the crossbow"
+  },
+  {
+   "slot": "body",
+   "label": "Body armour",
+   "text": "Life and Resistances",
+   "life": "armour.chest",
+   "linkWord": "body armour"
+  },
+  {
+   "slot": "helmet",
+   "label": "Helmet",
+   "text": "Life and Resistances",
+   "life": "armour.helmet",
+   "linkWord": "helmets"
+  },
+  {
+   "slot": "gloves",
+   "label": "Gloves",
+   "text": "Life and Resistances",
+   "life": "armour.gloves",
+   "linkWord": "gloves"
+  },
+  {
+   "slot": "boots",
+   "label": "Boots",
+   "text": "Life and Resistances",
+   "life": "armour.boots",
+   "linkWord": "boots"
+  },
+  {
+   "slot": "belt",
+   "label": "Belt",
+   "text": "Life and Resistances",
+   "life": "accessory.belt",
+   "linkWord": "belts"
+  },
+  {
+   "slot": "amulet",
+   "label": "Amulet",
+   "text": "Life and Resistances",
+   "life": "accessory.amulet",
+   "linkWord": "amulets"
+  },
+  {
+   "slot": "ring1",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  },
+  {
+   "slot": "ring2",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  }
+ ],
+ "gearNote": "The searches ask only for Life and at least one Resistance. Accuracy on your gear would land more attacks: the sums count none.",
+ "plays": {
+  "steps": [
+   {
+    "name": "Gas Grenade",
+    "card": "Gas Grenade",
+    "mark": {
+     "shape": "gem",
+     "type": "fire"
+    },
+    "text": "Throw it into the pack and let the cloud grow. It poisons whatever stands in it."
+   },
+   {
+    "name": "Explosive Grenade",
+    "card": "Explosive Grenade",
+    "mark": {
+     "shape": "gem",
+     "type": "fire"
+    },
+    "text": "Then throw this into the gas. It goes off after 3 seconds, and sets off every cloud it reaches. It has its own page."
+   }
+  ],
+  "note": "The numbers count one blast for each grenade: the gas, set off once. You start with four grenades ready, so the first seconds of a fight go better than this page says. The burst and the poison before the blast aren’t in them, and neither is the skill that sets it off."
+ },
+ "fixes": [
+  {
+   "symptom": "The gas never goes off",
+   "fix": "It doesn’t go off by itself. A {w:Detonator Skills|Detonator} skill has to hit the cloud within 6 seconds.",
+   "step": null
+  },
+  {
+   "symptom": "You miss a lot",
+   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land. These steps bring that to {last.hitChance}, and Accuracy on gear raises it further. The sums count none.",
+   "step": 8
+  },
+  {
+   "symptom": "You have no grenades left",
+   "fix": "One comes back every {last.time} seconds by the end. Use another skill in between.",
+   "step": null
+  },
+  {
+   "symptom": "You keep dying",
+   "fix": "See Staying alive, below. The steps here add barely any Life and no Resistances.",
+   "step": null
+  }
+ ],
+ "sure": [
+  "Every number here is a sum, not a test. Nobody has played these steps through for us yet. Open any step to see how its number is made.",
+  "The sums are done with Path of Building, a free calculator, for a level {level} {class} with a level {gem} Gas Grenade, against a boss with 50% Resistances. The crossbow is the least the search asks for. The sums count no Accuracy from gear, so once you have some, more of your attacks will land than they say. Your Mana is counted as {mana} in all, part of it from stand-in gear. Orb prices are poe.ninja’s, from {priceDate}.",
+  "The calculator ranked what helps most. We picked these steps from its ranking and read them through once. Comet’s page was gone over step by step. This one hasn’t been yet, so treat the order as a first answer."
+ ],
+ "words": [
+  "Gas Grenade",
+  "Detonator Skills",
+  "Cooldown Recovery Rate",
+  "Accuracy"
+ ],
+ "counts": "one blast of gas on one enemy each time a grenade is ready. The grenade’s own hit, the poison and the skill that sets it off are not in the numbers.",
+ "workedOn": "2026-12-28",
+ "ready": true
+}

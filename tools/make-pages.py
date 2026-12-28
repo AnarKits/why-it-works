@@ -139,6 +139,12 @@ def card_of(x):
     return None
 
 
+def notable_card(name):
+    """A passive on the tree. Some share their name with a skill gem or a support, so ask for the passive first."""
+    x = piece(name, ('passive_notable', 'passive_keystone'))
+    return {'name': name, 'kind': 'Notable passive', 'sub': None, 'lines': x['lines']} if x and x['kind'] == 'passive_notable' else card(name)
+
+
 def card(name):
     """The game's own words for a name. Never ours."""
     x = piece(name, ('skill',))
@@ -267,7 +273,7 @@ def make_sum(r, prev, skill, weapon_word, use, step_names, other=None, armour=No
                       'inc': round(inc, 4), 'incPct': round((inc - 1) * 100),
                       'incParts': parts(t.get('incParts', []), weapon_word, step_names),
                       'more': round(more, 4), 'moreParts': parts(t.get('moreParts', []), weapon_word, step_names, mult=True),
-                      'resist': resist_words(t, weapon_word), 'avg': round(t['avg'], 1 if t['avg'] >= 4 else 2), 'simple': bool(t.get('plain'))})
+                      'resist': resist_words(t, weapon_word), 'avg': round(t['avg'], 1 if t['avg'] >= 10 else 2), 'simple': bool(t.get('plain'))})
     types.sort(key=lambda t: -t['avg'])
     s = {'result': dv(r['dps']), 'use': use,
          'hitLabel': f"{skill} at level {r.get('gemLevel')} hits for",
@@ -548,8 +554,10 @@ def full_part(c, words, start_id, over):
         for r in rows:
             for x in r['named']:
                 own = next((over[i] for i in over if over[i]['n'] == x), None)  # the wording this class gets, where the tree changes with the class
-                cd = {'name': x, 'kind': 'Notable passive', 'sub': None, 'lines': own['sd']} if own else card(x)
+                cd = {'name': x, 'kind': 'Notable passive', 'sub': None, 'lines': own['sd']} if own else notable_card(x)
                 assert cd, ('no wording for', x)
+                if words.get(x) and words[x]['kind'] != cd['kind']:
+                    print('  two things called', x, 'on', c['slug'])
                 words.setdefault(x, cd)
         if by:
             words[by['name']] = card(by['name'])
@@ -577,7 +585,7 @@ def full_part(c, words, start_id, over):
         if r['name'] == 'Resolute Technique' and a['d'] >= b['d'] * 1.03 or r['name'] == 'Mind Over Matter' and r['points'] <= 3 and a['hit'] >= b['hit'] * 1.05:
             keys.append({'name': r['name'], 'points': r['points'], 'd': [b['d'], a['d']], 'hit': [round(b['hit']), round(a['hit'])], 'chance': round(b['chance'])})
             words[r['name']] = card(r['name']); assert words[r['name']], r['name']
-    return {'level': d['level'], 'points': d['budget'], 'keys': keys, 'gear': gear, 'far': d['far'], 'mana': 'from Mana before Life' in said, 'boss': 'Unique Enem' in said, 'after': 'to cause an Aftershock' in said and d['id'] in ('sunder', 'earthshatter', 'rolling-slam', 'furious-slam', 'volcanic-fissure', 'leap-slam', 'falling-thunder', 'vaulting-impact'), 'now': {'points': d['page']['points'], 'pick': d['page']['pick'], **big(d['page']['figures'])}, 'plans': out}
+    return {'level': d['level'], 'points': d['budget'], 'keys': keys, 'gear': gear, 'far': d['far'], 'mana': 'from Mana before Life' in said, 'boss': 'Unique Enem' in said, 'strike': 'Area Damage' in said and 'strike' in ((piece(c['name'], ('skill',)) or {}).get('tags') or []), 'after': 'to cause an Aftershock' in said and d['id'] in ('sunder', 'earthshatter', 'rolling-slam', 'furious-slam', 'volcanic-fissure', 'leap-slam', 'falling-thunder', 'vaulting-impact'), 'now': {'points': d['page']['points'], 'pick': d['page']['pick'], **big(d['page']['figures'])}, 'plans': out}
 
 
 def alive(level_out, last, cls):

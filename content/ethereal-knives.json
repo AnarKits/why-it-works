@@ -1,0 +1,242 @@
+{
+ "slug": "ethereal-knives",
+ "kind": "skill",
+ "name": "Ethereal Knives",
+ "class": "Shadow",
+ "type": "physical",
+ "use": "attack",
+ "weaponWord": "dagger",
+ "review": "light",
+ "statusNote": "Lightly reviewed: the steps come from a ranking and were read through once.",
+ "lead": "Flip backwards and throw a fan of knives that stick in whoever they hit.",
+ "facts": [
+  [
+   "Kind",
+   "Physical dagger attack, thrown. {w:Ethereal Knives|Read it in the game’s words}"
+  ],
+  [
+   "One throw",
+   "takes {first.time} seconds"
+  ],
+  [
+   "Damage before",
+   "{first.dps} a second, with the dagger in step 1 and nothing else helping"
+  ],
+  [
+   "Damage after",
+   "{r8.dps} a second once every step is done, or {last.dps} with a costly fifth socket"
+  ],
+  [
+   "The steps take",
+   "a dagger, four support gems, {points} passive points and about {exBefore} Exalted in orbs"
+  ],
+  [
+   "They leave out",
+   "staying alive, the other ten knives, the Impales, and Accuracy from gear: {last.hitChance} in 100 knives land"
+  ]
+ ],
+ "steps": [
+  {
+   "id": "weapon",
+   "kind": "weapon",
+   "name": "Get a dagger with Physical Damage",
+   "short": "The start",
+   "adds": "the start",
+   "why": "An attack hits with its weapon’s damage, so every later step multiplies the dagger’s Physical lines. With this dagger one knife carries {lo} to {hi} Physical damage, before the boss’s Armour takes its share.",
+   "catch": null,
+   "costs": "What a dagger like this costs changes by the day. The search shows it.",
+   "get": "The search under “What you wear” finds one for your level."
+  },
+  {
+   "kind": "support",
+   "name": "Brutality II",
+   "why": "Adds 30% of the hit again as Physical damage.",
+   "catch": "It halves Elemental damage. This skill deals none of its own, so only Fire, Cold or Lightning lines on your weapon would lose by it. One attack now costs {cost} Mana, up from {prev.cost}.",
+   "short": "A little more Mana"
+  },
+  {
+   "kind": "support",
+   "name": "Heightened Accuracy I",
+   "why": "Half as much Accuracy again, so {hitChance} in 100 attacks land instead of {prev.hitChance}.",
+   "catch": "Probably worth less once your gear has Accuracy of its own. One attack now costs {cost} Mana."
+  },
+  {
+   "kind": "support",
+   "name": "Chaos Attunement",
+   "why": "Adds a fifth of the hit again as Chaos damage. The boss’s Armour stops much of your Physical damage and none of this, so you gain more than a fifth.",
+   "catch": "One throw now costs {cost} Mana, up from {prev.cost}.",
+   "orb": "lesser"
+  },
+  {
+   "kind": "support",
+   "name": "Deliberation",
+   "why": "A fifth more damage. A harder hit also loses less to Armour, so you gain a little more than that.",
+   "catch": "You move slower while you throw. The game’s line reads “30% more Movement Speed penalty while using Supported Skills”.",
+   "orb": "greater"
+  },
+  {
+   "kind": "passive",
+   "name": "Weak Points",
+   "note": "Only the small passives on the way are counted. Its own lines work for 8 seconds after you Poison something or pull out an {w:Impale}, so it does more once you do."
+  },
+  {
+   "kind": "passive",
+   "name": "Concussive Attack",
+   "note": "Its Stun Buildup line is not in the numbers."
+  },
+  {
+   "kind": "passive",
+   "name": "Blinding Strike",
+   "note": "Its Stun Buildup and Blind lines are not in the numbers."
+  },
+  {
+   "kind": "support",
+   "name": "Rapid Attacks I",
+   "why": "You attack 15% faster, before your other speed is counted in.",
+   "catch": "Your Mana goes 15% faster too.",
+   "orb": "perfect",
+   "optional": true
+  }
+ ],
+ "sockets": [
+  {
+   "skill": "Ethereal Knives",
+   "type": "physical",
+   "supports": "steps"
+  }
+ ],
+ "gear": [
+  {
+   "slot": "weapon",
+   "label": "Weapon",
+   "text": "Dagger with Physical Damage",
+   "sub": "Step {wstep}.",
+   "trade": "weapon"
+  },
+  {
+   "slot": "offhand",
+   "label": "Off hand",
+   "text": "A second dagger like the first",
+   "sub": "The gem’s own text says two daggers throw 35% more knives. We haven’t worked that out yet: this page counts one."
+  },
+  {
+   "slot": "body",
+   "label": "Body armour",
+   "text": "Life and Resistances",
+   "life": "armour.chest",
+   "linkWord": "body armour"
+  },
+  {
+   "slot": "helmet",
+   "label": "Helmet",
+   "text": "Life and Resistances",
+   "life": "armour.helmet",
+   "linkWord": "helmets"
+  },
+  {
+   "slot": "gloves",
+   "label": "Gloves",
+   "text": "Life and Resistances",
+   "life": "armour.gloves",
+   "linkWord": "gloves"
+  },
+  {
+   "slot": "boots",
+   "label": "Boots",
+   "text": "Life and Resistances",
+   "life": "armour.boots",
+   "linkWord": "boots"
+  },
+  {
+   "slot": "belt",
+   "label": "Belt",
+   "text": "Life and Resistances",
+   "life": "accessory.belt",
+   "linkWord": "belts"
+  },
+  {
+   "slot": "amulet",
+   "label": "Amulet",
+   "text": "Life and Resistances",
+   "life": "accessory.amulet",
+   "linkWord": "amulets"
+  },
+  {
+   "slot": "ring1",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  },
+  {
+   "slot": "ring2",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  }
+ ],
+ "gearNote": "The searches ask only for Life and at least one Resistance. Accuracy on your gear would land more attacks: the sums count none.",
+ "plays": {
+  "steps": [
+   {
+    "name": "Ethereal Knives",
+    "card": "Ethereal Knives",
+    "mark": {
+     "shape": "gem",
+     "type": "physical"
+    },
+    "text": "Stay close and throw. The knives fly out in a fan, so the nearer you are, the more of them hit the same enemy. Each one that hits {w:Impale|Impales} it."
+   },
+   {
+    "name": "Cobra Lash",
+    "card": "Cobra Lash",
+    "mark": {
+     "shape": "gem",
+     "type": "physical"
+    },
+    "text": "Then hit it with this. Each hit pulls one Impale out and deals that stored damage on top. It has its own page."
+   }
+  ],
+  "note": "The numbers count one knife of the 11. Several can hit the same enemy, and how many depends on how close you stand, so this page is a floor. The Impales aren’t in the numbers either."
+ },
+ "fixes": [
+  {
+   "symptom": "It hits weakly",
+   "fix": "You are too far away, so most knives go past. You flip backwards as you throw, so start from right next to the enemy.",
+   "step": null
+  },
+  {
+   "symptom": "You miss a lot",
+   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land. These steps bring that to {last.hitChance}, and Accuracy on gear raises it further. The sums count none.",
+   "step": 3
+  },
+  {
+   "symptom": "Nothing pulls the Impales out",
+   "fix": "This skill can’t do it: a hit that Impales never pulls one out. Use another attack for that.",
+   "step": null
+  },
+  {
+   "symptom": "You run out of Mana",
+   "fix": "Drink a Mana flask between fights. One throw costs {last.cost} Mana by the end, up from {first.cost}, and no step here adds Mana. You can keep going for {last.lasts} seconds without stopping.",
+   "step": null
+  },
+  {
+   "symptom": "You keep dying",
+   "fix": "See Staying alive, below. The steps here add barely any Life and no Resistances.",
+   "step": null
+  }
+ ],
+ "sure": [
+  "Every number here is a sum, not a test. Nobody has played these steps through for us yet. Open any step to see how its number is made.",
+  "The sums are done with Path of Building, a free calculator, for a level {level} {class} with a level {gem} Ethereal Knives, against a boss with 50% Resistances. The dagger is the least the search asks for. The sums count no Accuracy from gear, so once you have some, more of your attacks will land than they say. Your Mana is counted as {mana} in all, part of it from stand-in gear. Orb prices are poe.ninja’s, from {priceDate}.",
+  "The calculator ranked what helps most. We picked these steps from its ranking and read them through once. Comet’s page was gone over step by step. This one hasn’t been yet, so treat the order as a first answer."
+ ],
+ "words": [
+  "Ethereal Knives",
+  "Impale",
+  "Accuracy"
+ ],
+ "counts": "one knife of the 11 on one enemy, thrown over and over. The other knives and the Impales are not in the numbers.",
+ "workedOn": "2026-12-28"
+}
