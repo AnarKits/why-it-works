@@ -302,7 +302,7 @@ def make_sum(r, prev, skill, weapon_word, use, step_names, other=None):
         link('hitChance', 'Chance to hit', '×', s['hitChance'] / 100, f"{s['hitChance'] / 100:.2f}", f"{s['hitChance']} in 100 attacks land")
     if not dot:
         run /= r['time']
-        link('time', 'Cast time' if use == 'cast' else 'Attack time', '÷', round(r['time'], 3), secs(r['time']), f'seconds for one {unit}', better_high=False)
+        link('time', 'Cast time' if use == 'cast' else 'Attack time', '÷', round(r['time'], 3), secs(r['time']), f'seconds for one {unit}' + (', the draw included' if r.get('hold') else ''), better_high=False)
     if abs(r['other'] - 1) > 0.004:
         run *= r['other']
         label, detail = other or ('Not explained', 'Path of Building’s figure differs from the lines above by this much. We can’t name the reason yet.')

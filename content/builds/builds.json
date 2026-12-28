@@ -63,7 +63,6 @@
     ]
    },
    "missing": [
-    "Snipe’s own steps",
     "Unique items",
     "Staying alive in maps"
    ],
@@ -326,7 +325,7 @@
    "weapon": "Two daggers, on 42% of them. A bow is on 23%.",
    "older": {
     "kept": false,
-    "text": "We haven’t found out yet whether it was played before 1.0.",
+    "text": "None that we found. Every dagger guide we saw listed for it is for 1.0.",
     "links": []
    },
    "missing": [
@@ -483,7 +482,7 @@
    "weapon": "A crossbow, on 74% of them.",
    "older": {
     "kept": false,
-    "text": "We haven’t found out yet whether it was played before 1.0.",
+    "text": "Not settled. We saw guides listed that pair Oil Grenade with Flameblast on a Gemling, but we haven’t read them or checked which version they are for.",
     "links": []
    },
    "missing": [
@@ -494,6 +493,108 @@
    ],
    "uniques": [],
    "caution": "We’ve seen it reported that the guide site Maxroll dropped its Oil Grenade builds for 1.0. We haven’t checked that with Maxroll. Players were still using it on the date above, so treat it with care."
+  },
+  {
+   "slug": "demon-magus-infernalist",
+   "name": "Demon Magus Infernalist",
+   "cls": "Witch",
+   "asc": "Infernalist",
+   "plural": "Infernalists",
+   "pct": 5,
+   "chars": 6769,
+   "lead": "A demon casts your spells for you, with a swarm of insects at its side.",
+   "parts": [
+    {
+     "name": "Pyromantic Pact",
+     "share": 57,
+     "text": "Your spells cost more Mana and gain extra Fire damage from the Mana you have.",
+     "early": false
+    },
+    {
+     "name": "Demon Magus",
+     "share": 52,
+     "text": "A demon that casts the spells you put in its sockets. You pay the Mana.",
+     "early": false
+    },
+    {
+     "name": "Ravenous Swarm",
+     "share": 33,
+     "text": "Insects that poison enemies and break their Armour.",
+     "early": false
+    }
+   ],
+   "nodes": [
+    {
+     "name": "Vassal of K'Tash",
+     "text": "This is where the Demon Magus comes from.",
+     "share": null
+    }
+   ],
+   "weapon": "Not counted for this build by our source.",
+   "older": {
+    "kept": false,
+    "text": "Not this one. The Demon Magus comes from a passive that isn’t on any earlier version’s tree.",
+    "links": []
+   },
+   "missing": [
+    "The demon’s damage. It hangs on which spells you give it",
+    "Which spells most of them give the demon",
+    "Unique items",
+    "Staying alive in maps"
+   ],
+   "uniques": [],
+   "caution": "MetaRoad says it is harder to put together than most."
+  },
+  {
+   "slug": "dagger-assassin",
+   "name": "Dagger Assassin",
+   "cls": "Shadow",
+   "asc": "Assassin",
+   "plural": "Assassins",
+   "pct": 5,
+   "chars": 5615,
+   "lead": "Vanish, leave a Shade behind, and strike from Stealth.",
+   "parts": [
+    {
+     "name": "Shroud",
+     "share": 64,
+     "text": "A dash into Stealth that leaves a Shade behind.",
+     "early": false
+    },
+    {
+     "name": "Eclipse",
+     "share": 48,
+     "text": "For a while, every attack you make counts as being used from Stealth.",
+     "early": false
+    }
+   ],
+   "nodes": [
+    {
+     "name": "Reaper's Touch",
+     "text": "Killing rare and unique enemies builds up more damage against them.",
+     "share": null
+    },
+    {
+     "name": "Soul Collector",
+     "text": "Kills build a Killstreak.",
+     "share": null
+    }
+   ],
+   "weapon": "Two daggers, on 55% of them.",
+   "older": {
+    "kept": false,
+    "text": "None to look for. The Shadow class was added in 1.0, so nobody could play this before.",
+    "links": []
+   },
+   "missing": [
+    "The damage of any of its skills",
+    "Which attack most of them lead with",
+    "Support gems and passives",
+    "Unique items",
+    "Staying alive in maps"
+   ],
+   "uniques": [],
+   "caution": null
   }
  ]
 }

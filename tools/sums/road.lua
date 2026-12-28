@@ -57,6 +57,10 @@ local function stage(step)
   local r={step=step.id or step.name,name=step.name,kind=step.kind}
   r.dps=o.TotalDPS or 0 r.combined=o.CombinedDPS or 0 r.avgHit=o.AverageHit or 0 r.rate=o.Speed or 0 r.time=(o.Speed and o.Speed>0) and 1/o.Speed or 0
   r.cost=o.ManaCost or 0 r.lifeCost=o.LifeCost or 0 r.spiritCost=o.SpiritCost r.pool=o.Mana or 0 r.regen=o.ManaRegenRecovery or o.ManaRegen or 0
+  -- a skill you hold and release takes longer than one plain attack: the draw is part of every shot
+  local hold=ms.skillData.hitTimeMultiplier if hold and ms.skillTypes[SkillType.Channel] and r.time>0 then r.hold=hold r.time=r.time*hold r.rate=1/r.time end
+  -- a skill you hold pays Mana every second. Counted as held the whole time, so the Mana never lasts longer than it says
+  if r.cost==0 and (o.ManaPerSecondCost or 0)>0 then r.costSecond=o.ManaPerSecondCost r.cost=o.ManaPerSecondCost*r.time end
   local use=r.cost*r.rate-r.regen r.lasts=use>0 and r.pool/use or -1
   r.points=points
   r.gemLevel=ms.activeEffect and ms.activeEffect.level or nil

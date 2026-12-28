@@ -1,0 +1,237 @@
+{
+ "slug": "snipe",
+ "kind": "skill",
+ "name": "Snipe",
+ "class": "Ranger",
+ "type": "cold",
+ "use": "attack",
+ "weaponWord": "bow",
+ "review": "light",
+ "statusNote": "Lightly reviewed: the steps come from a ranking and were read through once.",
+ "lead": "A charged shot that explodes when you let go at the right moment.",
+ "facts": [
+  [
+   "Kind",
+   "Bow attack you hold, then release. {w:Snipe|Read it in the game’s words}"
+  ],
+  [
+   "One shot",
+   "takes {first.time} seconds, the draw included"
+  ],
+  [
+   "Damage before",
+   "{first.dps} a second, with the bow in step 1 and nothing else helping"
+  ],
+  [
+   "Damage after",
+   "{last.dps} a second once every step is done, if you time every release"
+  ],
+  [
+   "The steps take",
+   "a bow, four support gems, {points} passive points and about {exBefore} Exalted in orbs"
+  ],
+  [
+   "They leave out",
+   "staying alive, a Frozen target, and Accuracy from gear: {last.hitChance} in 100 shots land"
+  ]
+ ],
+ "steps": [
+  {
+   "id": "weapon",
+   "kind": "weapon",
+   "name": "Get a bow with Physical Damage",
+   "short": "The start",
+   "adds": "the start",
+   "why": "An attack hits with its weapon’s damage, so every later step multiplies the bow’s Physical lines. Release with Perfect Timing and the arrow explodes: with this bow, one explosion carries {lo} to {hi} Physical.",
+   "catch": "Release too early or too late and there is no explosion.",
+   "costs": "What a bow like this costs changes by the day. The search shows it.",
+   "get": "The search under “What you wear” finds one for your level."
+  },
+  {
+   "kind": "support",
+   "name": "Window of Opportunity I",
+   "why": "35% more damage when you release with Perfect Timing. The bigger hit also gets through more of the boss’s Armour.",
+   "catch": "The moment to let go is 35% shorter, so it’s easier to miss. If you miss it often, put this one in last.",
+   "short": "Harder to time"
+  },
+  {
+   "kind": "support",
+   "name": "Concentrated Area",
+   "why": "30% more damage from the explosion.",
+   "catch": "Half the area. Against one boss that costs you little, against a pack it does.",
+   "short": "Half the area"
+  },
+  {
+   "kind": "support",
+   "name": "Brutality II",
+   "why": "Adds 30% of the hit again as Physical damage.",
+   "catch": "It halves Elemental damage, and against a Frozen enemy the game turns the explosion into Cold. Take it out if you mostly shoot Frozen bosses. One shot now costs about {cost} Mana, up from {prev.cost}.",
+   "orb": "lesser"
+  },
+  {
+   "kind": "support",
+   "name": "Chaos Attunement",
+   "why": "Adds a fifth of the hit again as Chaos damage, which this page’s boss doesn’t resist.",
+   "catch": "One shot now costs about {cost} Mana, up from {prev.cost}.",
+   "orb": "greater"
+  },
+  {
+   "kind": "passive",
+   "name": "Clean Shot",
+   "note": "Its Pierce line is not in the numbers."
+  },
+  {
+   "kind": "passive",
+   "name": "Eagle Eye"
+  },
+  {
+   "kind": "passive",
+   "name": "Heavy Ammunition",
+   "note": "Its Stun Buildup line is not in the numbers."
+  },
+  {
+   "kind": "passive",
+   "name": "Careful Aim"
+  }
+ ],
+ "sockets": [
+  {
+   "skill": "Snipe",
+   "type": "cold",
+   "supports": "steps"
+  }
+ ],
+ "gear": [
+  {
+   "slot": "weapon",
+   "label": "Weapon",
+   "text": "Bow with Physical Damage",
+   "sub": "Step {wstep}.",
+   "trade": "weapon"
+  },
+  {
+   "slot": "offhand",
+   "label": "Off hand",
+   "text": "A quiver. Which one isn’t worked out yet."
+  },
+  {
+   "slot": "body",
+   "label": "Body armour",
+   "text": "Life and Resistances",
+   "life": "armour.chest",
+   "linkWord": "body armour"
+  },
+  {
+   "slot": "helmet",
+   "label": "Helmet",
+   "text": "Life and Resistances",
+   "life": "armour.helmet",
+   "linkWord": "helmets"
+  },
+  {
+   "slot": "gloves",
+   "label": "Gloves",
+   "text": "Life and Resistances",
+   "life": "armour.gloves",
+   "linkWord": "gloves"
+  },
+  {
+   "slot": "boots",
+   "label": "Boots",
+   "text": "Life and Resistances",
+   "life": "armour.boots",
+   "linkWord": "boots"
+  },
+  {
+   "slot": "belt",
+   "label": "Belt",
+   "text": "Life and Resistances",
+   "life": "accessory.belt",
+   "linkWord": "belts"
+  },
+  {
+   "slot": "amulet",
+   "label": "Amulet",
+   "text": "Life and Resistances",
+   "life": "accessory.amulet",
+   "linkWord": "amulets"
+  },
+  {
+   "slot": "ring1",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  },
+  {
+   "slot": "ring2",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  }
+ ],
+ "gearNote": "Unique items for Snipe aren’t worked out yet. The searches ask only for Life and at least one Resistance. Accuracy on your gear would land more attacks: the sums count none.",
+ "plays": {
+  "steps": [
+   {
+    "name": "Ice Shot",
+    "card": "Ice Shot",
+    "mark": {
+     "shape": "gem",
+     "type": "cold"
+    },
+    "text": "Clears the packs, and chills and freezes what lives. It has its own page."
+   },
+   {
+    "name": "Snipe",
+    "card": "Snipe",
+    "mark": {
+     "shape": "gem",
+     "type": "cold"
+    },
+    "text": "Hold, and let go at the moment of Perfect Timing. Save it for bosses and big enemies."
+   }
+  ],
+  "note": "On a Frozen enemy the explosion uses up the Freeze and gets bigger. That isn’t in the numbers."
+ },
+ "fixes": [
+  {
+   "symptom": "It doesn’t explode",
+   "fix": "You’re letting go too early or too late. Only a release with Perfect Timing explodes. Take {w:Window of Opportunity I} out until the timing feels natural.",
+   "step": 2
+  },
+  {
+   "symptom": "You miss a lot",
+   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 shots land. These steps bring that to {last.hitChance}. The sums count none from gear.",
+   "step": 7
+  },
+  {
+   "symptom": "You run out of Mana",
+   "fix": "You pay Mana the whole time you hold. One shot costs about {last.cost} by the end, up from {first.cost}, and no step here adds Mana. Drink a Mana flask between shots.",
+   "step": null
+  },
+  {
+   "symptom": "You keep dying",
+   "fix": "See Staying alive, below. The steps here add barely any Life and no Resistances.",
+   "step": null
+  }
+ ],
+ "sure": [
+  "Every number here is a sum, not a test. Nobody has played these steps through for us yet. Open any step to see how its number is made.",
+  "The sums are done with Path of Building, a free calculator, for a level {level} {class} with a level {gem} Snipe, against a boss with 50% Resistances. The bow is the least the search asks for. The sums count no Accuracy from gear, so once you have some, more of your attacks will land than they say. Your Mana is counted as {mana} in all, part of it from stand-in gear. Orb prices are poe.ninja’s, from {priceDate}.",
+  "The calculator ranked what helps most. We picked these steps from its ranking and read them through once. Comet’s page was gone over step by step. This one hasn’t been yet, so treat the order as a first answer."
+ ],
+ "words": [
+  "Snipe",
+  "Ice Shot",
+  "Accuracy",
+  "Freeze",
+  "Perfect Timing"
+ ],
+ "counts": "the explosion on one enemy, with every release timed right. The arrow’s own hit, a Frozen target and your misses in timing are not in the numbers.",
+ "workedOn": "2026-12-28",
+ "otherFrom": 1,
+ "otherLabel": "The last bit",
+ "otherDetail": "A gap of about 1 in 100 between our lines and Path of Building. We can’t name the reason yet."
+}

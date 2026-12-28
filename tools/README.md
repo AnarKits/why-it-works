@@ -62,5 +62,7 @@ number). The words for each step live in `content/<slug>.json`, in the same orde
 - A name's wording is taken from that thing's own record. Two things can share a name (Briarpatch the boots and
   Briarpatch the skill; three Grand Spectrums), and `make-pages.py` stops if a card's kind or base is not its
   name's.
+- `"measure": "dot"` in a job counts damage over time: what one enemy takes each second while the debuff is on it. No hit, critical hit, chance to hit or cast time goes into the sum, and Mana is paid once each time the debuff runs out. A `partner` step with a `group` (such as Despair) is counted from that step on.
+- A skill you hold and release (Snipe) has the draw in its time, and pays its Mana every second.
 - `jobs/comet-fire.json` is Comet's job with its second stat set, "Fire-Infused", chosen (`"part": 2`). The Comet
   page's first step quotes its figures; the page's own sums are the plain Comet's.
