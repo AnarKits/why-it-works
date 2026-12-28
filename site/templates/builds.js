@@ -76,7 +76,7 @@ function buildPage(b, data, site, pages, jewels) {
     const jewel = j && j.owned.gain > 0 ? `${P.markedName('From Nothing', null, ctx, { mark: '' })} ${esc(B.jewelGain(j.keystone, j.owned.gain))}` : '';
     const names = kind => core.filter(x => x.s.kind === kind).map(x => x.s.name).join(', ');
     return `<div class="build-steps"><h3><a href="${esc(p.slug)}.html">${esc(p.name)}</a></h3>
-<p>${esc(B.fromTo(P.dmg(core[0].r.dps), P.dmg(core[core.length - 1].r.dps), top(p)))}</p>
+<p>${esc((p.burst ? B.fromToBurst : B.fromTo)(P.dmg(core[0].r.dps), P.dmg(core[core.length - 1].r.dps), top(p), p.burst))}</p>
 <dl class="lv"><div><dt>${esc(B.supports)}</dt><dd>${esc(names('support'))}</dd></div><div><dt>${esc(B.passives)}</dt><dd>${esc(names('passive'))}</dd></div>${items ? line(B.uniques, items) : ''}${jewel ? line(B.jewel, jewel) : ''}</dl></div>`;
   }).join('\n');
   const nodes = b.nodes.map(x => li(P.mark('passive'), x, esc([x.text, x.adds ? B.adds(x.adds) : '', x.say || ''].filter(Boolean).join(' ')))).join('\n');

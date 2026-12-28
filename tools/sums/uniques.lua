@@ -36,7 +36,9 @@ refresh() local start=dps()
 if math.abs(start-LAST.dps)>LAST.dps*0.01 then say(string.format("%s: does not match its page: %.1f here, %.1f there",J.id,start,LAST.dps)) os.exit(1) end
 local calc,b0=build.calcsTab:GetMiscCalculator() local bv=b0[KEY] or 0
 if math.abs(bv-start)>start*0.01 then say(J.id..": the calculator's two figures differ") os.exit(1) end
-local function lasts(o) local use=(o.ManaCost or 0)*(o.Speed or 0)-(o.ManaRegenRecovery or 0) return use>0 and (o.Mana or 0)/use or -1 end
+-- with several strikes in one use the Mana is paid once, not once a strike
+local function strikes() return J.perUse and build.calcsTab.mainEnv.player.mainSkill.skillData.averageBurstHits or 1 end
+local function lasts(o) local use=(o.ManaCost or 0)*(o.Speed or 0)/strikes()-(o.ManaRegenRecovery or 0) return use>0 and (o.Mana or 0)/use or -1 end
 local SLOTS={"Weapon 1","Weapon 2","Helmet","Body Armour","Gloves","Boots","Belt","Amulet","Ring 1"}
 local held=build.itemsTab.items[build.itemsTab.slots["Weapon 1"].selItemId]
 local rows,tried,failed={},0,{}
@@ -47,7 +49,7 @@ local at={}
 each(function(it,slot,lv) tried=tried+1 if lv>65 then return end
   local ok,o=pcall(calc,{repSlotName=slot,repItem=it}) if not ok then failed[#failed+1]=(it.title or it.name) return end
   local unread={} for _,set in ipairs({it.implicitModLines,it.explicitModLines}) do for _,m in ipairs(set or {}) do if (not it.CheckModLineVariant or it:CheckModLineVariant(m)) and (m.extra or not m.modList) then unread[#unread+1]=m.line end end end
-  rows[#rows+1]={name=it.title or it.name,base=it.baseName,slot=slot,type=it.type,req=lv,dps=o[KEY] or 0,cost=o.ManaCost,lasts=lasts(o),life=o.Life,time=(o.Speed or 0)>0 and 1/o.Speed or 0,variants=it.variantList and #it.variantList or 1,unread=unread} at[it]=rows[#rows] end)
+  rows[#rows+1]={name=it.title or it.name,base=it.baseName,slot=slot,type=it.type,req=lv,dps=o[KEY] or 0,cost=o.ManaCost,lasts=lasts(o),life=o.Life,time=(o.Speed or 0)>0 and strikes()/o.Speed or 0,variants=it.variantList and #it.variantList or 1,unread=unread} at[it]=rows[#rows] end)
 build.configTab.input.customMods=build.configTab.input.customMods.."\nYour Hits can't be Evaded" build.configTab:BuildModList() refresh() refresh()
 local calc2,b2=build.calcsTab:GetMiscCalculator() local sure=b2[KEY] or 0
 if J.measure~="dot" and sure<bv then say(J.id..": every hit landing did not raise the damage") os.exit(1) end

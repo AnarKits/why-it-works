@@ -60,6 +60,9 @@ local function stage(step)
   r.cost=o.ManaCost or 0 r.lifeCost=o.LifeCost or 0 r.spiritCost=o.SpiritCost r.pool=o.Mana or 0 r.regen=o.ManaRegenRecovery or o.ManaRegen or 0
   -- a skill you hold and release takes longer than one plain attack: the draw is part of every shot
   local hold=ms.skillData.hitTimeMultiplier if hold and ms.skillTypes[SkillType.Channel] and r.time>0 then r.hold=hold r.time=r.time*hold r.rate=1/r.time end
+  -- one use that strikes many times: the calculator's rate counts strikes, but the Mana is paid once and the time is the whole use
+  local strikes=J.perUse and ms.skillData.averageBurstHits if J.perUse and not strikes then warn[#warn+1]="the job counts strikes in a use, and the calculator gives none" end
+  if strikes and strikes>1 and r.time>0 then r.strikes=strikes r.time=r.time*strikes r.rate=1/r.time end
   -- a skill you hold pays Mana every second. Counted as held the whole time, so the Mana never lasts longer than it says
   if r.cost==0 and (o.ManaPerSecondCost or 0)>0 then r.costSecond=o.ManaPerSecondCost r.cost=o.ManaPerSecondCost*r.time end
   local use=r.cost*r.rate-r.regen r.lasts=use>0 and r.pool/use or -1
@@ -94,7 +97,7 @@ local function stage(step)
   r.hitChance=oh.HitChance or o.HitChance or 100 if r.attack and (oh.AccuracyHitChance or o.AccuracyHitChance) then r.hitChance=oh.AccuracyHitChance or o.AccuracyHitChance end
   r.accuracy=oh.Accuracy or o.Accuracy r.repeats=o.Repeats r.dpsMult=o.SkillDPSMultiplier or (ms.skillData and ms.skillData.dpsMultiplier)
   -- does hit x crit x chance to hit x rate give the calculator's number? what is left over is "other"
-  local mine=sumAvg*r.crit.effect*(r.hitChance/100)*r.rate
+  local mine=sumAvg*r.crit.effect*(r.hitChance/100)*r.rate*(r.strikes or 1)
   r.sumAvg=sumAvg r.other=(mine>0 and r.dps>0) and r.dps/mine or 1
   -- a job that measures damage over time: what one enemy takes each second while the debuff is on it. One plain product.
   if J.measure=="dot" then r.types={} r.dps=o.TotalDot or 0 r.rawDps=o.TotalDPS r.duration=o.Duration r.hitChance=100 r.crit={chance=0,mult=1,effect=1} r.dot=true local sum=0

@@ -36,7 +36,9 @@ refresh() local start=dps()
 if math.abs(start-LAST.dps)>LAST.dps*0.01 then say(string.format("%s: does not match its page: %.1f here, %.1f there",J.id,start,LAST.dps)) os.exit(1) end
 local calc,b0=build.calcsTab:GetMiscCalculator() local bv=b0[KEY] or 0
 if math.abs(bv-start)>start*0.01 then say(J.id..": the calculator's two figures differ") os.exit(1) end
-local function lasts(o) local use=(o.ManaCost or 0)*(o.Speed or 0)-(o.ManaRegenRecovery or 0) return use>0 and (o.Mana or 0)/use or -1 end
+-- with several strikes in one use the Mana is paid once, not once a strike
+local function strikes() return J.perUse and build.calcsTab.mainEnv.player.mainSkill.skillData.averageBurstHits or 1 end
+local function lasts(o) local use=(o.ManaCost or 0)*(o.Speed or 0)/strikes()-(o.ManaRegenRecovery or 0) return use>0 and (o.Mana or 0)/use or -1 end
 local id for k,c in pairs(build.spec.curClass.classes) do if c.name==ASC then id=k end end
 if not id then say(J.id..": "..J.class.." has no ascendancy "..tostring(ASC)) os.exit(1) end
 build.spec:SelectAscendClass(id) refresh() refresh()

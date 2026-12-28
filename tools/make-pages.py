@@ -245,7 +245,8 @@ def make_sum(r, prev, skill, weapon_word, use, step_names, other=None, armour=No
          'other': round(r['other'], 3), 'status': 'paper'}
     # our arithmetic, kept beside the calculator's figure so a test can hold the two together
     dot = bool(r.get('dot'))  # damage over time: a figure for each second already, so no critical hits, no chance to hit and no cast time
-    mine = sum(t['avg'] for t in types) * r['other'] if dot else sum(t['avg'] for t in types) * s['crit']['effect'] * s['hitChance'] / 100 / r['time'] * r['other'] if r['time'] else 0
+    strikes = round(r.get('strikes') or 1, 2)  # one use that strikes many times
+    mine = sum(t['avg'] for t in types) * r['other'] if dot else sum(t['avg'] for t in types) * s['crit']['effect'] * s['hitChance'] / 100 / r['time'] * strikes * r['other'] if r['time'] else 0
     s['check'] = round(mine, 1)
     ch = []
     if prev:
@@ -312,7 +313,10 @@ def make_sum(r, prev, skill, weapon_word, use, step_names, other=None, armour=No
         link('hitChance', 'Chance to hit', '×', s['hitChance'] / 100, f"{s['hitChance'] / 100:.2f}", f"{s['hitChance']} in 100 attacks land")
     if not dot:
         run /= r['time']
-        link('time', 'Cast time' if use == 'cast' else 'Attack time', '÷', round(r['time'], 3), secs(r['time']), f'seconds for one {unit}' + (', the draw included' if r.get('hold') else ''), better_high=False)
+        link('time', 'Cast time' if use == 'cast' else 'Attack time', '÷', round(r['time'], 3), secs(r['time']), f'seconds for one use, all {strikes:g} strikes' if strikes > 1 else f'seconds for one {unit}' + (', the draw included' if r.get('hold') else ''), better_high=False)
+    if strikes > 1:
+        run *= strikes
+        link('strikes', 'Strikes in one use', '×', strikes, f'{strikes:g}', f'{strikes:g} strikes when one use spends 3 Frenzy Charges and every strike goes to the same enemy')
     if abs(r['other'] - 1) > 0.004:
         run *= r['other']
         # a critical hit is bigger, so Armour takes a smaller share of it: work that out, and name it only where it fits the gap
@@ -341,7 +345,7 @@ def make_sum(r, prev, skill, weapon_word, use, step_names, other=None, armour=No
     s['links'] = links
     inner = ' × '.join(l['shown'] for l in links if l['key'] in ('hit', 'dot', 'inc', 'more', 'resist'))
     ex = ''.join(' + ' + l['shown'] for l in links if l['key'].startswith('extra:'))
-    tail = ''.join(f" {l['sign']} {l['shown']}" for l in links if l['key'] in ('crit', 'hitChance', 'time', 'other'))
+    tail = ''.join(f" {l['sign']} {l['shown']}" for l in links if l['key'] in ('crit', 'hitChance', 'time', 'strikes', 'other'))
     s['oneLine'] = (f"({inner}{ex})" if ex else inner) + tail + f" = {nd(s['result'])}"
     s['before'] = prev['result'] if prev else None
     return s
@@ -351,6 +355,10 @@ def auto_passive(name, sm, prev, use):
     """What a passive step changed, read straight off the two sums. Used when no sentence was written by hand.
     "increased" lines add together and "more" lines multiply: the words are kept apart here as the glossary keeps them."""
     unit = 'cast' if use == 'cast' else 'attack'
+    if any(l['key'] == 'strikes' for l in sm['links']):
+        out_unit = 'use'
+    else:
+        out_unit = unit
     now = {l['key']: l for l in sm['links']}
     was = {l['key']: l for l in prev['links']}
     out, catch = [], None
@@ -369,9 +377,9 @@ def auto_passive(name, sm, prev, use):
     if 'time' not in now:
         return ' '.join(out), catch
     if now['time']['value'] < was['time']['value'] - 0.0005 and now['time']['shown'] != was['time']['shown']:
-        out.append(f"One {unit} takes {now['time']['shown']} seconds, down from {was['time']['shown']}.")
+        out.append(f"One {out_unit} takes {now['time']['shown']} seconds, down from {was['time']['shown']}.")
     if now['time']['value'] > was['time']['value'] + 0.0005 and now['time']['shown'] != was['time']['shown']:
-        catch = f"One {unit} takes {now['time']['shown']} seconds, up from {was['time']['shown']}."
+        catch = f"One {out_unit} takes {now['time']['shown']} seconds, up from {was['time']['shown']}."
     if now['crit']['shown'] != was['crit']['shown']:
         out.append(f"Critical hits now count for ×{now['crit']['shown']}.")
     return ' '.join(out), catch
@@ -680,7 +688,7 @@ def make_skill(c):
     uniques = tried_on_page(c, words, rows[-1]['dps'])
     return {'slug': c['slug'], 'kind': 'skill', 'name': c['name'], 'class': c['class'],
             'mark': {'shape': 'gem', 'type': c['type']}, 'lead': c['lead'], 'use': c.get('use', 'attack'),
-            'overTime': bool(rows[-1].get('dot')),
+            'overTime': bool(rows[-1].get('dot')), 'burst': round(rows[-1]['strikes']) if rows[-1].get('strikes') else None,
             'status': {'label': 'paper', 'workedOn': c.get('workedOn', WORKED_ON), 'gameVersion': GAME, 'review': c.get('review', 'light'), 'note': c.get('statusNote'),
                        'except': [{'n': x['n'], 'label': x['status']} for x in out_steps if x['status'] != 'paper']},
             'levels': levels, 'weaponWord': c['weaponWord'], 'steps': out_steps, 'byLevel': by_level,

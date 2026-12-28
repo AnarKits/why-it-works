@@ -1,0 +1,247 @@
+{
+ "slug": "eviscerate",
+ "kind": "skill",
+ "name": "Eviscerate",
+ "class": "Duelist",
+ "type": "physical",
+ "use": "attack",
+ "weaponWord": "two-handed sword",
+ "review": "light",
+ "statusNote": "Lightly reviewed: the steps come from a ranking and were read through once.",
+ "lead": "Vanish, and hit nine times in just over a second. Every kill along the way buys you more.",
+ "facts": [
+  [
+   "Kind",
+   "Physical sword attack that spends Frenzy Charges. {w:Eviscerate|Read it in the game’s words}"
+  ],
+  [
+   "One use",
+   "takes {first.time} seconds, for 9 strikes"
+  ],
+  [
+   "Damage before",
+   "{first.dps} a second while the strikes last, with the two-handed sword in step 1 and nothing else helping"
+  ],
+  [
+   "Damage after",
+   "{r9.dps} a second while the strikes last, once every step is done, or {last.dps} with a costly fifth socket"
+  ],
+  [
+   "The steps take",
+   "a two-handed sword, four support gems, {points} passive points and about {exBefore} Exalted in orbs"
+  ],
+  [
+   "They leave out",
+   "staying alive, the time to earn Frenzy Charges, extra strikes from kills, and Accuracy from gear: {last.hitChance} in 100 strikes land"
+  ]
+ ],
+ "steps": [
+  {
+   "id": "weapon",
+   "kind": "weapon",
+   "name": "Get a two-handed sword with Physical Damage",
+   "short": "The start",
+   "adds": "the start",
+   "why": "An attack hits with its weapon’s damage, so every later step multiplies the two-handed sword’s Physical lines. With this sword one strike carries {lo} to {hi} Physical damage, and one use makes 9 of them.",
+   "catch": "Both hands, so no shield.",
+   "costs": "What a two-handed sword like this costs changes by the day. The search shows it.",
+   "get": "The search under “What you wear” finds one for your level."
+  },
+  {
+   "kind": "support",
+   "name": "Brutality II",
+   "why": "Adds 30% of the hit again as Physical damage.",
+   "catch": "It halves Elemental damage. This skill deals none of its own, so only Fire, Cold or Lightning lines on your weapon would lose by it. One use now costs {cost} Mana, up from {prev.cost}.",
+   "short": "A little more Mana"
+  },
+  {
+   "kind": "support",
+   "name": "Heightened Accuracy I",
+   "why": "Half as much Accuracy again, so {hitChance} in 100 attacks land instead of {prev.hitChance}.",
+   "catch": "Probably worth less once your gear has Accuracy of its own. One use now costs {cost} Mana.",
+   "short": "A little more Mana"
+  },
+  {
+   "kind": "support",
+   "name": "Chaos Attunement",
+   "why": "Adds a fifth of the hit again as Chaos damage, which this page’s boss doesn’t resist.",
+   "catch": "One use now costs {cost} Mana, up from {prev.cost}.",
+   "orb": "lesser"
+  },
+  {
+   "kind": "support",
+   "name": "Close Combat I",
+   "why": "More damage the closer the enemy stands: 20% more within 1 metre, falling to nothing at 3.5 metres. The sums count 12% more: the calculator’s figure at its usual distance.",
+   "catch": "Worth nothing against an enemy you can’t stand next to. One use now costs {cost} Mana, up from {prev.cost}.",
+   "orb": "greater"
+  },
+  {
+   "kind": "passive",
+   "name": "Armed to the Teeth",
+   "note": "Its Critical Hit line is for one-handed weapons only. Its Area line widens the skill and is not in the numbers."
+  },
+  {
+   "kind": "passive",
+   "name": "Heavy Weaponry",
+   "note": "Its Stun Buildup line is not in the numbers."
+  },
+  {
+   "kind": "passive",
+   "name": "Overwhelm",
+   "note": "Its Stun Buildup line is not in the numbers."
+  },
+  {
+   "kind": "passive",
+   "name": "Unerring Impact",
+   "note": "Its extra Strike range is not in the numbers."
+  },
+  {
+   "kind": "support",
+   "name": "Rapid Attacks I",
+   "why": "One use is over in {time} seconds, down from {prev.time}.",
+   "catch": "It doesn’t add strikes. Each use is over sooner and does the same damage, so it’s worth less when you’re waiting on Frenzy Charges.",
+   "orb": "perfect",
+   "optional": true
+  }
+ ],
+ "sockets": [
+  {
+   "skill": "Eviscerate",
+   "type": "physical",
+   "supports": "steps"
+  }
+ ],
+ "gear": [
+  {
+   "slot": "weapon",
+   "label": "Weapon",
+   "text": "Two-handed sword with Physical Damage",
+   "sub": "Step {wstep}.",
+   "trade": "weapon"
+  },
+  {
+   "slot": "offhand",
+   "label": "Off hand",
+   "text": "Taken by the two-handed sword"
+  },
+  {
+   "slot": "body",
+   "label": "Body armour",
+   "text": "Life and Resistances",
+   "life": "armour.chest",
+   "linkWord": "body armour"
+  },
+  {
+   "slot": "helmet",
+   "label": "Helmet",
+   "text": "Life and Resistances",
+   "life": "armour.helmet",
+   "linkWord": "helmets"
+  },
+  {
+   "slot": "gloves",
+   "label": "Gloves",
+   "text": "Life and Resistances",
+   "life": "armour.gloves",
+   "linkWord": "gloves"
+  },
+  {
+   "slot": "boots",
+   "label": "Boots",
+   "text": "Life and Resistances",
+   "life": "armour.boots",
+   "linkWord": "boots"
+  },
+  {
+   "slot": "belt",
+   "label": "Belt",
+   "text": "Life and Resistances",
+   "life": "accessory.belt",
+   "linkWord": "belts"
+  },
+  {
+   "slot": "amulet",
+   "label": "Amulet",
+   "text": "Life and Resistances",
+   "life": "accessory.amulet",
+   "linkWord": "amulets"
+  },
+  {
+   "slot": "ring1",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  },
+  {
+   "slot": "ring2",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  }
+ ],
+ "gearNote": "The searches ask only for Life and at least one Resistance. Accuracy on your gear would land more attacks: the sums count none.",
+ "plays": {
+  "steps": [
+   {
+    "name": "Engage",
+    "card": "Engage",
+    "mark": {
+     "shape": "gem",
+     "type": "physical"
+    },
+    "text": "Parry a hit, then stab that enemy with this. Each time gives you a Frenzy Charge. It has its own page."
+   },
+   {
+    "name": "Eviscerate",
+    "card": "Eviscerate",
+    "mark": {
+     "shape": "gem",
+     "type": "physical"
+    },
+    "text": "With 3 charges, use it next to the enemy you want dead. Each charge is worth 3 strikes, and every kill adds more."
+   }
+  ],
+  "note": "Save your charges for something worth them, or for a pack where the kills keep it going. Each strike hits 5% harder than the one before. That is in the numbers. The strikes that kills add are not."
+ },
+ "fixes": [
+  {
+   "symptom": "Nothing happens when you press it",
+   "fix": "It needs at least one Frenzy Charge. Engage gives you one for each stab at an enemy you have Parried.",
+   "step": null
+  },
+  {
+   "symptom": "It ends almost at once",
+   "fix": "With one charge you get 3 strikes instead of 9. Wait for 3 charges, the most you can hold to begin with.",
+   "step": null
+  },
+  {
+   "symptom": "You miss a lot",
+   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land. These steps bring that to {last.hitChance}, and Accuracy on gear raises it further. The sums count none.",
+   "step": 3
+  },
+  {
+   "symptom": "You run out of Mana",
+   "fix": "One use costs {last.cost} Mana by the end, up from {first.cost}. Drink a Mana flask while you build charges again.",
+   "step": null
+  },
+  {
+   "symptom": "You keep dying",
+   "fix": "See Staying alive, below. The steps here add barely any Life and no Resistances.",
+   "step": null
+  }
+ ],
+ "sure": [
+  "Every number here is a sum, not a test. Nobody has played these steps through for us yet. Open any step to see how its number is made.",
+  "The sums are done with Path of Building, a free calculator, for a level {level} {class} with a level {gem} Eviscerate, against a boss with 50% Resistances. The two-handed sword is the least the search asks for. The sums count no Accuracy from gear, so once you have some, more of your attacks will land than they say. Your Mana is counted as {mana} in all, part of it from stand-in gear. Orb prices are poe.ninja’s, from {priceDate}.",
+  "The calculator ranked what helps most. We picked these steps from its ranking and read them through once. Comet’s page was gone over step by step. This one hasn’t been yet, so treat the order as a first answer."
+ ],
+ "words": [
+  "Eviscerate",
+  "Frenzy Charge",
+  "Accuracy"
+ ],
+ "counts": "one use that spends 3 Frenzy Charges, with all 9 strikes on one enemy. The time you need to earn the charges is not in the numbers, and neither are the strikes that kills add. How long the opening movement takes is Path of Building’s own guess.",
+ "workedOn": "2026-12-28"
+}

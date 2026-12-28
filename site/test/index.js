@@ -83,7 +83,7 @@ for (const page of pages) {
 
 test('build: one page for each skill file and each item file, all listed as worked out on the home page', () => {
   const all = pages.map(p => p.slug).sort();
-  assert.strictEqual(all.length, 34, 'thirty-four page files');
+  assert.strictEqual(all.length, 35, 'thirty-five page files');
   assert.deepStrictEqual(made.built.slice().sort(), all);
   assert.deepStrictEqual(made.skipped, []);
   assert.deepStrictEqual(made.warnings, []);
@@ -573,6 +573,16 @@ test('builds: each figure on an ascendancy passive is the sums\u2019 own, and st
     seen++;
   }
   assert.ok(seen >= 10, seen + ' figures');
+});
+
+test('a skill that spends charges says its damage lasts only as long as its strikes', () => {
+  const burst = pages.filter(p => p.burst);
+  assert.ok(burst.length, 'Eviscerate is one');
+  for (const p of burst) {
+    assert.ok(html[p.slug + '.html'].includes(`while the ${p.burst} strikes last`), p.slug);
+    for (const L of Object.keys(p.byLevel)) for (const r of p.byLevel[L].rows) assert.ok(r.sum.links.some(l => l.key === 'strikes'), `${p.slug} ${L}: the strikes have a line in the sum`);
+  }
+  assert.ok(html['build-greatsword-master-at-arms.html'].includes('but only while its 9 strikes last'));
 });
 
 test('no page says "minutes seconds", counts down from -1, or shows a number that failed', () => {
