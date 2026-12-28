@@ -24,11 +24,12 @@ const { skillPage } = require('./templates/skill');
 const { homePage, namePage } = require('./templates/home');
 const { itemPage } = require('./templates/item');
 const { howPage, notFoundPage } = require('./templates/pages');
+const { buildsPage, buildPage, hrefOf } = require('./templates/builds');
 const P = require('./templates/parts');
 
 const ROOT = path.join(__dirname, '..');
 const FILE_LIMIT = 250; // the private preview serves a flat folder with fewer files than this
-const RESERVED = new Set(['index', 'name', '404', 'assets', 'how']);
+const RESERVED = new Set(['index', 'name', '404', 'assets', 'how', 'builds']);
 // Where the site lives on GitHub Pages. Only 404.html uses it: every other page's links are relative.
 const SITE_BASE = '/why-it-works/';
 const MAKERS = { skill: skillPage, item: itemPage };
@@ -180,6 +181,11 @@ function build(opts) {
     '/* The game\'s own words for every name, letter for letter. Made by site/build.js from data/names-words.json. It sets one global, read only by name.html. */\n' +
     'window.WIW_WORDS = ' + JSON.stringify(cards) + ';\n');
 
+  // the builds people play, and a page for each
+  const builds = readJson(path.join(dataDir, 'builds.json'));
+  write(path.join(outDir, 'builds.html'), buildsPage(builds, site));
+  for (const b of builds.builds) write(path.join(outDir, hrefOf(b)), buildPage(b, builds, site, pages));
+
   write(path.join(outDir, 'index.html'), homePage(site));
   write(path.join(outDir, 'name.html'), namePage(site));
   // "How we work it out" names how many names there are and how old the data is: all read from the data
@@ -201,7 +207,7 @@ function build(opts) {
 if (require.main === module) {
   try {
     const r = build();
-    console.log(`Made ${r.built.length} pages (${r.built.join(', ')}), the home page, name.html, how.html and 404.html in ${path.relative(process.cwd(), r.outDir) || '.'}: ${r.files} files.`);
+    console.log(`Made ${r.built.length} pages (${r.built.join(', ')}), the builds, the home page, name.html, how.html and 404.html in ${path.relative(process.cwd(), r.outDir) || '.'}: ${r.files} files.`);
     r.skipped.forEach(s => console.log('Left out: ' + s));
     r.warnings.forEach(w => console.log('Check the data: ' + w));
   } catch (e) {

@@ -99,6 +99,8 @@ main.wrap { padding-top: var(--s4); padding-bottom: var(--s6); }
 /* the way to "How we work it out": in the bar on a wide screen only; a phone has it in the page foot */
 .bar-how { display: none; }
 @media (min-width: 720px) { .bar-how { display: inline-block; margin-left: auto; padding: 9px 0; font: 400 13px/18px var(--sans); color: var(--text-2); white-space: nowrap; } }
+.bar-builds { font: 400 13px/18px var(--sans); color: var(--text-2); white-space: nowrap; padding: 13px 0; }
+@media (min-width: 720px) { .bar-builds { margin-left: auto; } .bar-builds + .bar-how { margin-left: 0; } }
 .search-box { position: relative; }
 .search input { width: 100%; height: 44px; padding: 0 var(--s4); background: var(--well); border: 1px solid var(--edge); border-radius: var(--r1); }
 .search input::placeholder { color: var(--text-3); opacity: 1; }
@@ -187,8 +189,8 @@ main.wrap { padding-top: var(--s4); padding-bottom: var(--s6); }
 .back a { display: inline-block; padding: 13px 0; color: var(--text-2); }
 h1 { display: flex; align-items: baseline; gap: var(--s3); font: 600 20px/26px var(--sans); }
 h1 .mk { align-self: center; }
-.page-skill h1, .page-item h1, .page-name h1 { font: 500 24px/28px "Alegreya SC", Georgia, serif; letter-spacing: .01em; }
-@media (min-width: 700px) { .page-skill h1, .page-item h1, .page-name h1 { font: 500 26px/30px "Alegreya SC", Georgia, serif; } }
+.page-skill h1, .page-item h1, .page-name h1, .page-build h1, .page-builds h1 { font: 500 24px/28px "Alegreya SC", Georgia, serif; letter-spacing: .01em; }
+@media (min-width: 700px) { .page-skill h1, .page-item h1, .page-name h1, .page-build h1, .page-builds h1 { font: 500 26px/30px "Alegreya SC", Georgia, serif; } }
 h1 .is-unique { color: var(--unique-text); }
 .lead { margin-top: var(--s2); }
 .page-head .status { margin-top: var(--s2); }
@@ -805,3 +807,16 @@ h1 .is-unique { color: var(--unique-text); }
   .tl-rows { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--s4); padding: var(--s3) var(--s4); }
   .tl-rows a { min-height: 32px; padding: 5px 0; }
 }
+
+/* the list of builds and the page of each build */
+.home-builds { margin: var(--s2) 0 var(--s4); }
+.home-builds a { display: inline-block; padding: 13px 0; margin: -13px 0; }
+.build-src { font: 400 13px/18px var(--sans); color: var(--text-2); margin-top: var(--s2); max-width: 76ch; }
+.builds .panel, .build .panel { margin-top: var(--s4); }
+.build-steps { padding: var(--s4); }
+.build-steps + .build-steps { border-top: 1px solid var(--line); }
+.build-steps h3 a { display: inline-block; padding: 11px 0; margin: -11px 0; }
+.build-steps .lv { margin-top: var(--s2); }
+.build .suit-text a { display: inline-block; padding: 11px 0; margin: -11px 0; }
+.build-miss { margin: var(--s2) 0 0 var(--s4); }
+.build-miss li + li { margin-top: var(--s1, 4px); }

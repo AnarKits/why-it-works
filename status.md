@@ -6,7 +6,7 @@ A new session starts cold and reads this file first. Update it at every checkpoi
 
 ## Stage
 
-Polish and release, waiting for the owner's sign-off. Updated 27 December 2026, about 21:25 UTC.
+Polish and release, waiting for the owner's sign-off. Updated 28 December 2026.
 
 Everything on version one's list in `concept.md` is built. The reviewer's re-check passed on a frozen build, the last small round after it was checked again, and that build is saved as a snapshot (below). The site is **not released**: GitHub's hosting is off, and switching it on is the owner's (`release-guide.md`, Publish steps).
 
@@ -73,7 +73,7 @@ Every stage after Concept shares one checkpoint, at 5pm US Central (23:00 UTC) o
 1. The owner's sign-off on this checkpoint. Nothing more is built before it.
 2. If he releases: `release-guide.md`, Publish steps (about two minutes, his own GitHub sign-in).
 3. His run of `playtest-checklist.md`; each answer becomes a task, and a failure goes back to the owner of that file.
-4. If he continues: the first things worth doing are the ones under "Waiting on the owner" that he settles, then more names worked out (seven of 797 today), then the held ideas.
+4. If he continues: the first things worth doing are the ones under "Waiting on the owner" that he settles, then more names worked out (twelve of 797 today), then the held ideas.
 5. After any game patch: run the sums again (`tools/README.md`), rebuild, re-check.
 
 ## Decision log
@@ -162,6 +162,7 @@ One row per decision. "Owner" is the person the project belongs to. Rows dated "
 | 27 Dec 2026 | One last small round for the site builder after the re-check: N5 (a shared name shows its base: "Grand Spectrum, Ruby") and a tab icon of our own (the gem's diamond). The reviewer looks at these two changes before the snapshot. Its ideas held for the owner: search that finds passives named inside a step; redrawing the `screens.md` sketches without the cut buttons before a version two. | The skill's rule: a build that changes after the check is checked again. | Producer |
 | 27 Dec 2026 | Reviewer's last look, 21:18 to 21:23 UTC, on commit `410ccd5`: 47 passed, 1 failed (S5, accepted), 10 not tested. The built files differ from the re-checked build only by the icon link, the icon, three base spans on Home, one style rule and two places in the script; every sum was redone again with none wrong. N5 fixed. Two new minor findings, not fixed, listed as known issues: N6 (typing a base such as "ruby" finds nothing) and N7 (on a phone the search list breaks "Grand Spectrum," and its base onto two lines). The build is not changed again: this is the build saved as the snapshot. | Its own report; independent. Stopping here keeps the saved build the one that was checked. | Reviewer; producer |
 | 28 Dec 2026 | Home is browsed by tags instead of A to Z: the game's own skill tags, and for unique items their slot and the terms their lines mention. Built by the producer. The page maker, 37 tests and a browser run at 1280 and 360 wide passed. Not looked at by the independent reviewer, and newer than the saved snapshot. | The owner: "I think the format is a little goofy, you should set it up with tags instead of alphabetical order." | Owner |
+| 28 Dec 2026 | Five more skills worked out (Ice Shot, Sunder, Earthshatter, Charged Slash, Engage; twelve pages now) and a list of eight builds with a page each. The owner asked for a library of builds known from popularity, kept through patches where possible, with the parts each needs; jewels come later. Shares are from one dated, linked page, checked by a helper against the page. "Played before 1.0" rests on guides or lists found, and says when only a title was seen. Eviscerate was run and left out: its rate hangs on Frenzy Charges the sums can't see. Damage over time isn't covered by our sums, so Gas Arrow, Oil Grenade and Essence Drain have no figures. Checked: 44 tests, and every page at 1280 and 360 wide. Not checked: the independent reviewer, a real phone, the game, the new trade links. | The owner's request, 28 December 2026. | Owner; producer |
 
 ## Snapshots
 

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<!-- Oil Grenade Gemling: what the build is made of, and which parts of it are worked out. Made by site/build.js from the files in data/. Do not edit it by hand: change the data or the page maker, then run "node site/build.js". -->
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oil Grenade Gemling: Why it works</title>
+<script>document.documentElement.className = 'js' + (window.matchMedia && window.matchMedia('(max-width: 719px)').matches ? ' narrow' : '');</script>
+<link rel="stylesheet" href="assets/app.css">
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+<script type="application/json" id="site-words">{"base":"","site":"Why it works","worked":"Worked out","notWorked":"Not worked out yet","allOnHome":"All {n}, on the home page","empty":"No skill or unique item is called “{q}”. Search by the name the game gives it, such as Comet.","close":"Close","gamesWords":"The game's own words","noWording":"The data we use holds no lines for it.","matchOne":"1 name matches.","matchMany":"{n} names match.","isNotWorked":"{name} is not worked out yet.","notChecked":"We have not checked these lines against a build, and nothing here says whether {name} is worth using.","noPage":"There is no page at this address.","allSkills":"All skills","allItems":"All unique items","title":"{name}: Why it works","kindItem":"Unique item","clear":"Clear","askTitle":"Asked for: {name}","askOpened":"Opened","titleNoName":"Not worked out yet. Why it works","kindSupport":"Support gem","kindPassive":"Passive","stepOnPage":"Step {n} on {page}’s page","usedOnePre":"{name} is ","usedOneLink":"step {n} on {page}’s page","usedManyPre":"{name} is a step on {n} pages: ","usedEach":"{page} (step {n})","usedAnd":" and ","usedWearPre":"{name} is in ","usedWearLink":"what you wear on {page}’s page"}</script>
+<script src="assets/names.js" defer></script>
+<script src="assets/app.js" defer></script>
+</head>
+<body class="page-build">
+<header class="bar">
+<div class="wrap bar-in">
+<a class="site-name" href="index.html">Why it works</a>
+<form class="search" role="search" action="index.html" method="get">
+<label class="vh" for="q">Find a skill or an item</label>
+<div class="search-box">
+<input id="q" name="q" type="text" maxlength="60" placeholder="A skill, or an item you found" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="q-list" aria-autocomplete="list">
+<button type="button" class="search-clear" aria-label="Clear the search" hidden>Clear</button>
+</div>
+<ul class="search-list" id="q-list" role="listbox" aria-label="Find a skill or an item" hidden></ul>
+</form>
+<a class="search-off" href="index.html">Find a skill or an item on the home page</a>
+<a class="bar-builds" href="builds.html">Builds</a>
+<a class="bar-how" href="how.html">How we work it out</a>
+</div>
+</header>
+<main class="wrap">
+<div class="build">
+<div class="page-head">
+<p class="back"><a href="builds.html">Builds</a></p>
+<h1><svg class="mk t-fire" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 .8 9.2 5 5 9.2.8 5z" fill="currentColor"/></svg><span>Oil Grenade Gemling</span></h1>
+<p class="lead">Cover the ground in oil, then shoot fire into it.</p>
+<p class="status">The parts are counted from what people play. Only the skills with steps below have sums of ours.</p>
+</div>
+<section class="panel facts" id="build-facts" aria-labelledby="build-facts-h">
+<header class="panel-head"><h2 id="build-facts-h">What you need</h2></header>
+<dl class="lv"><div><dt>Class</dt><dd>Mercenary, Gemling Legionnaire</dd></div><div><dt>Weapon</dt><dd>A crossbow, on 74% of them.</dd></div></dl>
+</section>
+<section class="panel" id="build-skills" aria-labelledby="build-skills-h">
+<header class="panel-head"><h2 id="build-skills-h">The skills</h2><span class="panel-note">share of Gemlings using it</span></header>
+<ul class="suits"><li class="suit"><span class="suit-mark"><svg class="mk t-fire" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 .8 9.2 5 5 9.2.8 5z" fill="currentColor"/></svg></span><span class="suit-name"><button type="button" class="wn" data-card="card-oil-grenade" aria-expanded="false" aria-haspopup="dialog"><span class="wn-t">Oil Grenade</span><span class="vh">. Read it in the game&#39;s words</span></button></span><span class="suit-gain">77%</span><span class="suit-text">Covers the ground and the enemies on it in oil. It does little damage itself. <span class="suit-state">Not worked out yet</span></span></li>
+<li class="suit"><span class="suit-mark"><svg class="mk t-fire" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 .8 9.2 5 5 9.2.8 5z" fill="currentColor"/></svg></span><span class="suit-name"><button type="button" class="wn" data-card="card-incendiary-shot" aria-expanded="false" aria-haspopup="dialog"><span class="wn-t">Incendiary Shot</span><span class="vh">. Read it in the game&#39;s words</span></button></span><span class="suit-gain">72%</span><span class="suit-text">Flaming bolts that set enemies alight. <span class="suit-state">Not worked out yet</span></span></li></ul>
+</section>
+
+<section class="panel" id="build-nodes" aria-labelledby="build-nodes-h">
+<header class="panel-head"><h2 id="build-nodes-h">From the Gemling Legionnaire tree</h2></header>
+<ul class="suits"><li class="suit"><span class="suit-mark"><svg class="mk" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><circle cx="5" cy="5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span><span class="suit-name"><button type="button" class="wn" data-card="card-advanced-thaumaturgy" aria-expanded="false" aria-haspopup="dialog"><span class="wn-t">Advanced Thaumaturgy</span><span class="vh">. Read it in the game&#39;s words</span></button></span><span class="suit-gain"></span><span class="suit-text">Gem Quality gives your skills an extra effect.</span></li></ul>
+</section>
+
+<section class="panel" id="build-older" aria-labelledby="build-older-h">
+<header class="panel-head"><h2 id="build-older-h">Did it work before 1.0?</h2></header>
+<div class="sure"><p>We haven’t found out yet whether it was played before 1.0.</p></div>
+</section>
+<section class="panel" id="build-sure" aria-labelledby="build-sure-h">
+<header class="panel-head"><h2 id="build-sure-h">How sure are we?</h2></header>
+<div class="sure"><p>6,775 characters were Gemlings on 26 December 2026, 5% of those counted. The skills above are the ones most of them share, so few will match this list exactly.</p><p><a class="out" href="https://metaroad.gg/poe2/meta/poe2-1-0-league-starter-tier-list" target="_blank" rel="noopener noreferrer">MetaRoad<span class="vh"> (opens in a new tab)</span></a></p><p>We’ve seen it reported that the guide site Maxroll dropped its Oil Grenade builds for 1.0. We haven’t checked that with Maxroll. Players were still using it on the date above, so treat it with care.</p><p>Not worked out yet:</p><ul class="build-miss"><li>The burning oil’s damage. The hits alone say little about this build</li><li>Support gems and passives</li><li>Unique items</li><li>Staying alive in maps</li></ul></div>
+</section>
+</div>
+<div class="cards" hidden>
+<div class="gcard gcard-passive" id="card-advanced-thaumaturgy" data-name="Advanced Thaumaturgy"><div class="gcard-band"><div class="gcard-name">Advanced Thaumaturgy</div><div class="gcard-kind">Gemling Legionnaire</div></div><div class="gcard-lines"><p class="gl">Gem Quality grants Socketed Skills an additional effect</p></div><div class="gcard-foot">The game&#39;s own words</div></div>
+<div class="gcard gcard-gem" id="card-incendiary-shot" data-name="Incendiary Shot"><div class="gcard-band"><div class="gcard-name">Incendiary Shot</div><div class="gcard-kind">Ammunition, Area, Attack, Fire, Merging, Projectile</div></div><div class="gcard-lines"><p class="gl gl-prop">Load your Crossbow with flaming bolts that fragment in flight, damaging and Igniting enemies on hit and in a small cone behind their final target. These fragments can Merge.</p></div><div class="gcard-foot">The game&#39;s own words</div></div>
+<div class="gcard gcard-gem" id="card-oil-grenade" data-name="Oil Grenade"><div class="gcard-band"><div class="gcard-name">Oil Grenade</div><div class="gcard-kind">Area, Attack, Duration, Fire, Grenade, Projectile</div></div><div class="gcard-lines"><p class="gl gl-prop">Fire a bouncing Grenade that bursts in a spray of Oil when the fuse expires or when it impacts an Enemy, dealing minimal damage but covering the ground and nearby enemies in Oil. Oil created this way can be Ignited by Detonator Skills or Ignited Ground.</p></div><div class="gcard-foot">The game&#39;s own words</div></div>
+</div>
+</main>
+<footer class="wrap foot">
+<p class="foot-notice">This product isn&#39;t affiliated with or endorsed by Grinding Gear Games in any way.</p>
+<p>The sums are done with Path of Building. Its data is used under the MIT licence.</p>
+<p class="foot-links"><a href="builds.html">Builds people play</a> <a href="how.html">How we work it out</a> <a class="out" href="https://github.com/AnarKits/why-it-works" target="_blank" rel="noopener noreferrer">Our files, free to reuse, on GitHub<span class="vh"> (opens in a new tab)</span></a></p>
+</footer>
+</body>
+</html>

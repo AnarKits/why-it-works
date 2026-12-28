@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<!-- Ice Shot Deadeye: what the build is made of, and which parts of it are worked out. Made by site/build.js from the files in data/. Do not edit it by hand: change the data or the page maker, then run "node site/build.js". -->
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ice Shot Deadeye: Why it works</title>
+<script>document.documentElement.className = 'js' + (window.matchMedia && window.matchMedia('(max-width: 719px)').matches ? ' narrow' : '');</script>
+<link rel="stylesheet" href="assets/app.css">
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+<script type="application/json" id="site-words">{"base":"","site":"Why it works","worked":"Worked out","notWorked":"Not worked out yet","allOnHome":"All {n}, on the home page","empty":"No skill or unique item is called “{q}”. Search by the name the game gives it, such as Comet.","close":"Close","gamesWords":"The game's own words","noWording":"The data we use holds no lines for it.","matchOne":"1 name matches.","matchMany":"{n} names match.","isNotWorked":"{name} is not worked out yet.","notChecked":"We have not checked these lines against a build, and nothing here says whether {name} is worth using.","noPage":"There is no page at this address.","allSkills":"All skills","allItems":"All unique items","title":"{name}: Why it works","kindItem":"Unique item","clear":"Clear","askTitle":"Asked for: {name}","askOpened":"Opened","titleNoName":"Not worked out yet. Why it works","kindSupport":"Support gem","kindPassive":"Passive","stepOnPage":"Step {n} on {page}’s page","usedOnePre":"{name} is ","usedOneLink":"step {n} on {page}’s page","usedManyPre":"{name} is a step on {n} pages: ","usedEach":"{page} (step {n})","usedAnd":" and ","usedWearPre":"{name} is in ","usedWearLink":"what you wear on {page}’s page"}</script>
+<script src="assets/names.js" defer></script>
+<script src="assets/app.js" defer></script>
+</head>
+<body class="page-build">
+<header class="bar">
+<div class="wrap bar-in">
+<a class="site-name" href="index.html">Why it works</a>
+<form class="search" role="search" action="index.html" method="get">
+<label class="vh" for="q">Find a skill or an item</label>
+<div class="search-box">
+<input id="q" name="q" type="text" maxlength="60" placeholder="A skill, or an item you found" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="q-list" aria-autocomplete="list">
+<button type="button" class="search-clear" aria-label="Clear the search" hidden>Clear</button>
+</div>
+<ul class="search-list" id="q-list" role="listbox" aria-label="Find a skill or an item" hidden></ul>
+</form>
+<a class="search-off" href="index.html">Find a skill or an item on the home page</a>
+<a class="bar-builds" href="builds.html">Builds</a>
+<a class="bar-how" href="how.html">How we work it out</a>
+</div>
+</header>
+<main class="wrap">
+<div class="build">
+<div class="page-head">
+<p class="back"><a href="builds.html">Builds</a></p>
+<h1><svg class="mk t-cold" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 .8 9.2 5 5 9.2.8 5z" fill="currentColor"/></svg><span>Ice Shot Deadeye</span></h1>
+<p class="lead">Shoot ice from range, freeze what survives, and finish it with Snipe.</p>
+<p class="status">The parts are counted from what people play. Only the skills with steps below have sums of ours.</p>
+</div>
+<section class="panel facts" id="build-facts" aria-labelledby="build-facts-h">
+<header class="panel-head"><h2 id="build-facts-h">What you need</h2></header>
+<dl class="lv"><div><dt>Class</dt><dd>Ranger, Deadeye</dd></div><div><dt>Weapon</dt><dd>A bow and a quiver.</dd></div></dl>
+</section>
+<section class="panel" id="build-skills" aria-labelledby="build-skills-h">
+<header class="panel-head"><h2 id="build-skills-h">The skills</h2><span class="panel-note">share of Deadeyes using it</span></header>
+<ul class="suits"><li class="suit"><span class="suit-mark"><svg class="mk t-cold" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 .8 9.2 5 5 9.2.8 5z" fill="currentColor"/></svg></span><span class="suit-name"><button type="button" class="wn" data-card="card-ice-shot" aria-expanded="false" aria-haspopup="dialog"><span class="wn-t">Ice Shot</span><span class="vh">. Read it in the game&#39;s words</span></button></span><span class="suit-gain">72%</span><span class="suit-text">Your main attack: the arrow bursts and sprays shards behind its target. <a href="ice-shot.html">See the steps for Ice Shot</a></span></li>
+<li class="suit"><span class="suit-mark"><svg class="mk t-cold" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 .8 9.2 5 5 9.2.8 5z" fill="currentColor"/></svg></span><span class="suit-name"><button type="button" class="wn" data-card="card-snipe" aria-expanded="false" aria-haspopup="dialog"><span class="wn-t">Snipe</span><span class="vh">. Read it in the game&#39;s words</span></button></span><span class="suit-gain">65%</span><span class="suit-text">For bosses. A charged shot that consumes Freeze for a bigger explosion, so freeze first. <span class="suit-state">Not worked out yet</span></span></li>
+<li class="suit"><span class="suit-mark"><svg class="mk" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 .8 9.2 5 5 9.2.8 5z" fill="currentColor"/></svg></span><span class="suit-name"><button type="button" class="wn" data-card="card-blazing-vortex" aria-expanded="false" aria-haspopup="dialog"><span class="wn-t">Blazing Vortex</span><span class="vh">. Read it in the game&#39;s words</span></button></span><span class="suit-gain">77%</span><span class="suit-text">A fiery whirl on the ground that burns and slows what stands in it. <span class="suit-state">Not worked out yet</span></span></li></ul>
+</section>
+<section class="panel" id="build-steps" aria-labelledby="build-steps-h">
+<header class="panel-head"><h2 id="build-steps-h">Worked out so far</h2></header>
+<div class="build-steps"><h3><a href="ice-shot.html">Ice Shot</a></h3>
+<p>From 164 to 1,064 damage a second at level 65, with this skill alone.</p>
+<dl class="lv"><div><dt>Support gems</dt><dd>Elemental Penetration, Cold Attunement, Elemental Armament II, Chaos Attunement</dd></div><div><dt>Passives</dt><dd>Honed Instincts, Clean Shot, Eagle Eye, Heavy Ammunition</dd></div></dl></div>
+</section>
+<section class="panel" id="build-nodes" aria-labelledby="build-nodes-h">
+<header class="panel-head"><h2 id="build-nodes-h">From the Deadeye tree</h2></header>
+<ul class="suits"><li class="suit"><span class="suit-mark"><svg class="mk" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><circle cx="5" cy="5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span><span class="suit-name"><button type="button" class="wn" data-card="card-endless-munitions" aria-expanded="false" aria-haspopup="dialog"><span class="wn-t">Endless Munitions</span><span class="vh">. Read it in the game&#39;s words</span></button></span><span class="suit-gain"></span><span class="suit-text">One more projectile on every skill. Ice Shot’s own shards can’t be raised: the game’s line reads “Number of Projectiles cannot be modified”.</span></li>
+<li class="suit"><span class="suit-mark"><svg class="mk" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><circle cx="5" cy="5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span><span class="suit-name"><button type="button" class="wn" data-card="card-gathering-winds" aria-expanded="false" aria-haspopup="dialog"><span class="wn-t">Gathering Winds</span><span class="vh">. Read it in the game&#39;s words</span></button></span><span class="suit-gain"></span><span class="suit-text">Gives Tailwind as you use skills.</span></li></ul>
+</section>
+
+<section class="panel" id="build-older" aria-labelledby="build-older-h">
+<header class="panel-head"><h2 id="build-older-h">Did it work before 1.0?</h2></header>
+<div class="sure"><p>Yes. It was on a list of the best endgame builds for 0.5, and the same site calls it still the main Deadeye build in 1.0. It did lose something: Ice Shot’s shards are now 7 at every gem level, where they were 8 to 11 from gem level 9.</p><p><a class="out" href="https://guides-factory.com/guides/poe2-best-builds-endgame-meta" target="_blank" rel="noopener noreferrer">The list, on Guides Factory<span class="vh"> (opens in a new tab)</span></a></p></div>
+</section>
+<section class="panel" id="build-sure" aria-labelledby="build-sure-h">
+<header class="panel-head"><h2 id="build-sure-h">How sure are we?</h2></header>
+<div class="sure"><p>6,429 characters were Deadeyes on 26 December 2026, 5% of those counted. The skills above are the ones most of them share, so few will match this list exactly.</p><p><a class="out" href="https://metaroad.gg/poe2/meta/poe2-1-0-league-starter-tier-list" target="_blank" rel="noopener noreferrer">MetaRoad<span class="vh"> (opens in a new tab)</span></a></p><p>Not worked out yet:</p><ul class="build-miss"><li>Snipe’s own steps</li><li>Unique items</li><li>Staying alive in maps</li></ul></div>
+</section>
+</div>
+<div class="cards" hidden>
+<div class="gcard gcard-gem" id="card-blazing-vortex" data-name="Blazing Vortex"><div class="gcard-band"><div class="gcard-name">Blazing Vortex</div><div class="gcard-kind">Area, Attack, Duration, Physical, Projectile, Repeatable, Wind</div></div><div class="gcard-lines"><p class="gl gl-prop">Fire a skyward shot that whips up a fiery Vortex where it lands, dealing Fire damage over time and Hindering enemies standing in it. Arrows, thrown Spears and Crossbow bolts fired at the Vortex are sucked into it, causing the Vortex to spit out a ring of copied Projectiles. Vortices last for a duration, or until they have copied a number of Projectiles. Copied Projectiles can be copied by other Vortices. Returning Projectile|Projectiles] cannot be copied.</p></div><div class="gcard-foot">The game&#39;s own words</div></div>
+<div class="gcard gcard-passive" id="card-endless-munitions" data-name="Endless Munitions"><div class="gcard-band"><div class="gcard-name">Endless Munitions</div><div class="gcard-kind">Deadeye</div></div><div class="gcard-lines"><p class="gl">Skills fire an additional Projectile</p></div><div class="gcard-foot">The game&#39;s own words</div></div>
+<div class="gcard gcard-passive" id="card-gathering-winds" data-name="Gathering Winds"><div class="gcard-band"><div class="gcard-name">Gathering Winds</div><div class="gcard-kind">Deadeye</div></div><div class="gcard-lines"><p class="gl">Gain Tailwind on Skill use</p></div><div class="gcard-foot">The game&#39;s own words</div></div>
+<div class="gcard gcard-gem" id="card-ice-shot" data-name="Ice Shot"><div class="gcard-band"><div class="gcard-name">Ice Shot</div><div class="gcard-kind">Attack, Cold, Projectile, Repeatable</div></div><div class="gcard-lines"><p class="gl gl-prop">Fire an icy arrow that sprays a cone of ice shards when it hits a target.</p></div><div class="gcard-foot">The game&#39;s own words</div></div>
+<div class="gcard gcard-gem" id="card-snipe" data-name="Snipe"><div class="gcard-band"><div class="gcard-name">Snipe</div><div class="gcard-kind">Area, Attack, Channelling, Cold, Payoff, Projectile, Repeatable</div></div><div class="gcard-lines"><p class="gl gl-prop">Channel to charge up your bow before releasing a powerful shot. Releasing with Perfect Timing causes the arrow to explode on impact and Consume Freeze on directly Hitting. Consuming Freeze enhances the explosion.</p></div><div class="gcard-foot">The game&#39;s own words</div></div>
+</div>
+</main>
+<footer class="wrap foot">
+<p class="foot-notice">This product isn&#39;t affiliated with or endorsed by Grinding Gear Games in any way.</p>
+<p>The sums are done with Path of Building. Its data is used under the MIT licence.</p>
+<p class="foot-links"><a href="builds.html">Builds people play</a> <a href="how.html">How we work it out</a> <a class="out" href="https://github.com/AnarKits/why-it-works" target="_blank" rel="noopener noreferrer">Our files, free to reuse, on GitHub<span class="vh"> (opens in a new tab)</span></a></p>
+</footer>
+</body>
+</html>

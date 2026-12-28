@@ -36,6 +36,14 @@ python3 tools/make-pages.py                     # the page data
 stand-in weapon. Then the steps in order: `item` (put the weapon on), `support`, `passive`, `partner` (changes no
 number). The words for each step live in `content/<slug>.json`, in the same order.
 
+## Starting a new skill
+
+`python3 tools/sums/newjob.py <id> <class> "<skill>" "<weapon kind>" <trade category> "<weapon word>"` writes a job with a stand-in weapon and its first step. Add the steps, run `tools/sums/run.sh <id>`, then write `content/<id>.json`.
+
+## The builds
+
+`content/builds/builds.json` is written by hand from dated, linked counts. `make-pages.py` adds the game's own words and writes `data/builds.json`. Never read poe.ninja's builds pages for it.
+
 ## What is assumed, for every page
 
 - The enemy is Path of Building's default boss (50% Fire, Cold and Lightning Resistance), at the character's level.

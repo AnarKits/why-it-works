@@ -1441,6 +1441,11 @@ Desktop: the same panels in one column, 720 px wide at most.
 
 ---
 
+### Builds (added 28 December 2026)
+
+- `builds.html`: two lists, "Played before 1.0 too" and "Popular now", most played first in each. Reached from the bar, the foot and the home page.
+- `build-<slug>.html`: what you need, the skills with their shares, our steps where a skill is worked out, the ascendancy's passives, a unique item if there is one, whether it was played before 1.0, and what isn't worked out. Every name opens the game's own words.
+
 ## 5. Tasks
 
 **1. "My skill feels weak. What do I do next, and what does it add?"** (Success check 2)

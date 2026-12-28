@@ -37,6 +37,7 @@ const htmlFiles = files.filter(f => f.endsWith('.html'));
 const html = Object.fromEntries(htmlFiles.map(f => [f, fs.readFileSync(path.join(OUT, f), 'utf8')]));
 const pageFiles = fs.readdirSync(path.join(DATA, 'pages')).filter(f => f.endsWith('.json')).sort();
 const pages = pageFiles.map(f => JSON.parse(fs.readFileSync(path.join(DATA, 'pages', f), 'utf8')));
+const BUILDS = JSON.parse(fs.readFileSync(path.join(DATA, 'builds.json'), 'utf8'));
 const SITE_BASE = '/why-it-works/'; // where the site lives on GitHub Pages; only 404.html writes it out
 const NOTICE = "This product isn't affiliated with or endorsed by Grinding Gear Games in any way.";
 
@@ -82,7 +83,7 @@ for (const page of pages) {
 
 test('build: one page for each skill file and each item file, all listed as worked out on the home page', () => {
   const all = pages.map(p => p.slug).sort();
-  assert.strictEqual(all.length, 7, 'seven page files');
+  assert.strictEqual(all.length, 12, 'twelve page files');
   assert.deepStrictEqual(made.built.slice().sort(), all);
   assert.deepStrictEqual(made.skipped, []);
   assert.deepStrictEqual(made.warnings, []);
@@ -433,7 +434,7 @@ test('search order: the name that was typed comes first, then names that start w
   assert.ok(order(data.names, 'arc').includes('The Hallowed Monarch'), 'and still finds The Hallowed Monarch');
   assert.strictEqual(order(data.names, 'comet')[0], 'Comet', '"comet" ranks Comet first');
   assert.strictEqual(order(data.names, 'Lightning')[0], 'Lightning Arrow', 'inside a group a worked name comes first');
-  assert.strictEqual(order(data.names, 'ice')[0], 'Ice Strike');
+  assert.strictEqual(order(data.names, 'ice')[0], 'Ice Shot', 'two worked names: by name');
   const made = [
     { name: 'Zed Arcade', worked: true }, { name: 'Arc', worked: false }, { name: 'Arctic Howl', worked: false },
     { name: 'Monarch', worked: true }, { name: 'Arcane Worked', worked: true }, { name: 'Blue Arc', worked: false },
@@ -463,7 +464,7 @@ test('a damage figure under 100 is shown to one decimal place, always; from 100 
 
 // ---- the two last small things ----
 
-test('every page links the tab icon with a relative link, the file is in the folder, and docs/ holds 25 files', () => {
+test('every page links the tab icon with a relative link, the file is in the folder, and docs/ holds one page for every worked name and every build', () => {
   assert.ok(files.includes('assets/icon.svg'), 'docs/assets/icon.svg is there');
   for (const [file, text] of Object.entries(html)) {
     const want = file === '404.html' ? /<link rel="icon" type="image\/svg\+xml" href="\/why-it-works\/assets\/icon\.svg">/ : /<link rel="icon" type="image\/svg\+xml" href="assets\/icon\.svg">/;
@@ -471,7 +472,7 @@ test('every page links the tab icon with a relative link, the file is in the fol
   }
   const icon = fs.readFileSync(path.join(OUT, 'assets/icon.svg'), 'utf8');
   assert.ok(icon.includes('#f1ead9') && icon.includes('#11100e') && !/<text|href|<image|<script/.test(icon), 'our own mark: two colours, no letters, nothing fetched');
-  assert.strictEqual(files.length, 25, files.length + ' files');
+  assert.strictEqual(files.length, 18 + pages.length + BUILDS.builds.length + 1, files.length + ' files');
 });
 
 test('unique items that share a name show their base after it on the home page; every other row stays as it is', () => {
@@ -498,4 +499,32 @@ test('home is browsed by tag: every tag the game gives a skill can be pressed, e
     for (const n of mine) for (const t of (kind === 'Skill' ? (n.sub || '').split(', ').filter(Boolean) : [n.slot])) assert.ok(chips.has(t), `${n.name}: ${t} can be pressed`);
   }
   assert.ok(!/class="az/.test(page), 'no list by letter is left');
+});
+
+// ---- the builds ----
+
+test('the list of builds holds every build once, most played first in each part, with its dated source', () => {
+  const text = html['builds.html'];
+  const order = [...text.matchAll(/class="wrow" href="build-([a-z0-9-]+)\.html"/g)].map(m => m[1]);
+  assert.deepStrictEqual([...order].sort(), BUILDS.builds.map(b => b.slug).sort());
+  for (const kept of [true, false]) {
+    const chars = order.map(s => BUILDS.builds.find(b => b.slug === s)).filter(b => b.older.kept === kept).map(b => b.chars);
+    assert.deepStrictEqual(chars, [...chars].sort((a, b) => b - a));
+  }
+  assert.ok(text.includes(BUILDS.source.url) && text.includes(BUILDS.source.date));
+  assert.ok(html['index.html'].includes('href="builds.html"'), 'the home page leads to it');
+});
+
+test('each build page names every part, prints the game\'s words for it, links worked skills and says what is missing', () => {
+  for (const b of BUILDS.builds) {
+    const text = html[`build-${b.slug}.html`];
+    for (const x of [...b.parts, ...b.nodes, ...b.uniques]) {
+      assert.ok(text.includes(P.esc(x.name)), `${b.slug}: ${x.name}`);
+      for (const line of b.words[x.name].lines) assert.ok(text.includes(P.esc(line)), `${b.slug}: ${x.name}: ${line}`);
+      const page = pages.find(p => p.kind === 'skill' && p.name === x.name);
+      if (page) assert.ok(text.includes(`href="${page.slug}.html"`), `${b.slug} links ${x.name}`);
+    }
+    assert.ok(b.missing.length && b.missing.every(m => text.includes(P.esc(m))), `${b.slug} says what is not worked out`);
+    assert.ok(text.includes(BUILDS.source.date), `${b.slug} dates its share`);
+  }
 });

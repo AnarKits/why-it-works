@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<!-- Two-sword Master at Arms: what the build is made of, and which parts of it are worked out. Made by site/build.js from the files in data/. Do not edit it by hand: change the data or the page maker, then run "node site/build.js". -->
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two-sword Master at Arms: Why it works</title>
+<script>document.documentElement.className = 'js' + (window.matchMedia && window.matchMedia('(max-width: 719px)').matches ? ' narrow' : '');</script>
+<link rel="stylesheet" href="assets/app.css">
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+<script type="application/json" id="site-words">{"base":"","site":"Why it works","worked":"Worked out","notWorked":"Not worked out yet","allOnHome":"All {n}, on the home page","empty":"No skill or unique item is called “{q}”. Search by the name the game gives it, such as Comet.","close":"Close","gamesWords":"The game's own words","noWording":"The data we use holds no lines for it.","matchOne":"1 name matches.","matchMany":"{n} names match.","isNotWorked":"{name} is not worked out yet.","notChecked":"We have not checked these lines against a build, and nothing here says whether {name} is worth using.","noPage":"There is no page at this address.","allSkills":"All skills","allItems":"All unique items","title":"{name}: Why it works","kindItem":"Unique item","clear":"Clear","askTitle":"Asked for: {name}","askOpened":"Opened","titleNoName":"Not worked out yet. Why it works","kindSupport":"Support gem","kindPassive":"Passive","stepOnPage":"Step {n} on {page}’s page","usedOnePre":"{name} is ","usedOneLink":"step {n} on {page}’s page","usedManyPre":"{name} is a step on {n} pages: ","usedEach":"{page} (step {n})","usedAnd":" and ","usedWearPre":"{name} is in ","usedWearLink":"what you wear on {page}’s page"}</script>
+<script src="assets/names.js" defer></script>
+<script src="assets/app.js" defer></script>
+</head>
+<body class="page-build">
+<header class="bar">
+<div class="wrap bar-in">
+<a class="site-name" href="index.html">Why it works</a>
+<form class="search" role="search" action="index.html" method="get">
+<label class="vh" for="q">Find a skill or an item</label>
+<div class="search-box">
+<input id="q" name="q" type="text" maxlength="60" placeholder="A skill, or an item you found" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="q-list" aria-autocomplete="list">
+<button type="button" class="search-clear" aria-label="Clear the search" hidden>Clear</button>
+</div>
+<ul class="search-list" id="q-list" role="listbox" aria-label="Find a skill or an item" hidden></ul>
+</form>
+<a class="search-off" href="index.html">Find a skill or an item on the home page</a>
+<a class="bar-builds" href="builds.html">Builds</a>
+<a class="bar-how" href="how.html">How we work it out</a>
+</div>
+</header>
+<main class="wrap">
+<div class="build">
+<div class="page-head">
+<p class="back"><a href="builds.html">Builds</a></p>
+<h1><svg class="mk t-physical" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 .8 9.2 5 5 9.2.8 5z" fill="currentColor"/></svg><span>Two-sword Master at Arms</span></h1>
+<p class="lead">Build Frenzy Charges, then spend them teleporting from enemy to enemy with two huge swords.</p>
+<p class="status">The parts are counted from what people play. Only the skills with steps below have sums of ours.</p>
+</div>
+<section class="panel facts" id="build-facts" aria-labelledby="build-facts-h">
+<header class="panel-head"><h2 id="build-facts-h">What you need</h2></header>
+<dl class="lv"><div><dt>Class</dt><dd>Duelist, Master at Arms</dd></div><div><dt>Weapon</dt><dd>Two two-handed swords, on 64% of them.</dd></div></dl>
+</section>
+<section class="panel" id="build-skills" aria-labelledby="build-skills-h">
+<header class="panel-head"><h2 id="build-skills-h">The skills</h2><span class="panel-note">share of Masters at Arms using it</span></header>
+<ul class="suits"><li class="suit"><span class="suit-mark"><svg class="mk t-physical" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 .8 9.2 5 5 9.2.8 5z" fill="currentColor"/></svg></span><span class="suit-name"><button type="button" class="wn" data-card="card-engage" aria-expanded="false" aria-haspopup="dialog"><span class="wn-t">Engage</span><span class="vh">. Read it in the game&#39;s words</span></button></span><span class="suit-gain">84%</span><span class="suit-text">Stab an enemy you have just parried to gain a Frenzy Charge. <a href="engage.html">See the steps for Engage</a></span></li>
+<li class="suit"><span class="suit-mark"><svg class="mk t-physical" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 .8 9.2 5 5 9.2.8 5z" fill="currentColor"/></svg></span><span class="suit-name"><button type="button" class="wn" data-card="card-eviscerate" aria-expanded="false" aria-haspopup="dialog"><span class="wn-t">Eviscerate</span><span class="vh">. Read it in the game&#39;s words</span></button></span><span class="suit-gain">81%</span><span class="suit-text">Spends your Frenzy Charges to teleport between enemies and strike them. <span class="suit-state">Not worked out yet</span></span></li>
+<li class="suit"><span class="suit-mark"><svg class="mk t-physical" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 .8 9.2 5 5 9.2.8 5z" fill="currentColor"/></svg></span><span class="suit-name"><button type="button" class="wn" data-card="card-sandblast" aria-expanded="false" aria-haspopup="dialog"><span class="wn-t">Sandblast</span><span class="vh">. Read it in the game&#39;s words</span></button></span><span class="suit-gain">79%</span><span class="suit-text">Your hits build Glory. At full Glory, a disk of sand circles you and grinds down whatever is near. <span class="suit-state">Not worked out yet</span></span></li>
+<li class="suit"><span class="suit-mark"><svg class="mk" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 .8 9.2 5 5 9.2.8 5z" fill="currentColor"/></svg></span><span class="suit-name"><button type="button" class="wn" data-card="card-blood-of-the-arena" aria-expanded="false" aria-haspopup="dialog"><span class="wn-t">Blood of the Arena</span><span class="vh">. Read it in the game&#39;s words</span></button></span><span class="suit-gain">79%</span><span class="suit-text">Heals you from the blood your Physical hits draw. <span class="suit-state">Not worked out yet</span></span></li>
+<li class="suit"><span class="suit-mark"><svg class="mk t-physical" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 .8 9.2 5 5 9.2.8 5z" fill="currentColor"/></svg></span><span class="suit-name"><button type="button" class="wn" data-card="card-herald-of-blood" aria-expanded="false" aria-haspopup="dialog"><span class="wn-t">Herald of Blood</span><span class="vh">. Read it in the game&#39;s words</span></button></span><span class="suit-gain">61%*</span><span class="suit-text">Enemies with Blood Loss explode when they die. <span class="suit-state">Not worked out yet</span></span></li></ul><p class="panel-foot">* Counted on 14 December 2026, earlier than the rest. <a class="out" href="https://metaroad.gg/poe2/meta/poe2-1-0-ladder-three-days-in" target="_blank" rel="noopener noreferrer">MetaRoad<span class="vh"> (opens in a new tab)</span></a></p>
+</section>
+<section class="panel" id="build-steps" aria-labelledby="build-steps-h">
+<header class="panel-head"><h2 id="build-steps-h">Worked out so far</h2></header>
+<div class="build-steps"><h3><a href="engage.html">Engage</a></h3>
+<p>From 84.4 to 802 damage a second at level 65, with this skill alone.</p>
+<dl class="lv"><div><dt>Support gems</dt><dd>Brutality II, Heightened Accuracy I, Chaos Attunement, Close Combat I</dd></div><div><dt>Passives</dt><dd>Guts and Glory, Armed to the Teeth, Heavy Weaponry</dd></div></dl></div>
+</section>
+<section class="panel" id="build-nodes" aria-labelledby="build-nodes-h">
+<header class="panel-head"><h2 id="build-nodes-h">From the Master at Arms tree</h2></header>
+<ul class="suits"><li class="suit"><span class="suit-mark"><svg class="mk" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><circle cx="5" cy="5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span><span class="suit-name"><button type="button" class="wn" data-card="card-formative-years" aria-expanded="false" aria-haspopup="dialog"><span class="wn-t">Formative Years</span><span class="vh">. Read it in the game&#39;s words</span></button></span><span class="suit-gain"></span><span class="suit-text">Where Blood of the Arena comes from: you pick it from a short list.</span></li>
+<li class="suit"><span class="suit-mark"><svg class="mk" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><circle cx="5" cy="5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span><span class="suit-name"><button type="button" class="wn" data-card="card-manifold-master" aria-expanded="false" aria-haspopup="dialog"><span class="wn-t">Manifold Master</span><span class="vh">. Read it in the game&#39;s words</span></button></span><span class="suit-gain"></span><span class="suit-text">One more Weapon Set, and a free Weapon Mastery for each.</span></li></ul>
+</section>
+
+<section class="panel" id="build-older" aria-labelledby="build-older-h">
+<header class="panel-head"><h2 id="build-older-h">Did it work before 1.0?</h2></header>
+<div class="sure"><p>None to look for. The Duelist class was added in 1.0, so nobody could play this before.</p></div>
+</section>
+<section class="panel" id="build-sure" aria-labelledby="build-sure-h">
+<header class="panel-head"><h2 id="build-sure-h">How sure are we?</h2></header>
+<div class="sure"><p>28,145 characters were Masters at Arms on 26 December 2026, 23% of those counted. The skills above are the ones most of them share, so few will match this list exactly.</p><p><a class="out" href="https://metaroad.gg/poe2/meta/poe2-1-0-league-starter-tier-list" target="_blank" rel="noopener noreferrer">MetaRoad<span class="vh"> (opens in a new tab)</span></a></p><p>Not worked out yet:</p><ul class="build-miss"><li>How a build with two big swords gets its enemies Parried, which Engage needs for its Frenzy Charge</li><li>Eviscerate’s damage. It hangs on how fast you gain Frenzy Charges</li><li>Sandblast’s damage: Path of Building shows none for it</li><li>Unique items</li><li>Staying alive in maps</li></ul></div>
+</section>
+</div>
+<div class="cards" hidden>
+<div class="gcard gcard-gem" id="card-blood-of-the-arena" data-name="Blood of the Arena"><div class="gcard-band"><div class="gcard-name">Blood of the Arena</div><div class="gcard-kind">Buff, Persistent, Physical</div></div><div class="gcard-lines"><p class="gl gl-prop">Your formative years were bathed in blood. Your Physical Hits cause Blood Loss, and Leech Life based on the target&#39;s Blood Loss.</p></div><div class="gcard-foot">The game&#39;s own words</div></div>
+<div class="gcard gcard-gem" id="card-engage" data-name="Engage"><div class="gcard-band"><div class="gcard-name">Engage</div><div class="gcard-kind">Area, Attack, Melee, Payoff, Strike, Sword</div></div><div class="gcard-lines"><p class="gl gl-prop">Stab forward with your weapon, causing Knockback and Stun buildup. Hitting an enemy that has been Parried Consumes the Debuff to cause an explosion around them and grant you a Frenzy Charge. This Skill can be used while using other Skills to interrupt them.</p></div><div class="gcard-foot">The game&#39;s own words</div></div>
+<div class="gcard gcard-gem" id="card-eviscerate" data-name="Eviscerate"><div class="gcard-band"><div class="gcard-name">Eviscerate</div><div class="gcard-kind">Area, Attack, Conditional, Melee, Physical, Strike, Sword</div></div><div class="gcard-lines"><p class="gl gl-prop">Consumes your Frenzy Charges to teleport to enemies around you and Strike them. Killing blows Dismember enemies and prolong the Skill use, causing you to teleport and Strike even more times in a larger area.</p></div><div class="gcard-foot">The game&#39;s own words</div></div>
+<div class="gcard gcard-passive" id="card-formative-years" data-name="Formative Years"><div class="gcard-band"><div class="gcard-name">Formative Years</div><div class="gcard-kind">Master at Arms</div></div><div class="gcard-lines"><p class="gl">Select a clever trick learned in your youth</p><p class="gl">Blackguard Training</p><p class="gl gl-prop">Grants Skill: Blades of the Blackguard</p><p class="gl">Pit Fighter</p><p class="gl gl-prop">Grants Skill: Blood of the Arena</p><p class="gl">Slumborn Cunning</p><p class="gl gl-prop">Grants Skill: Sand of the Dunes</p></div><div class="gcard-foot">The game&#39;s own words</div></div>
+<div class="gcard gcard-gem" id="card-herald-of-blood" data-name="Herald of Blood"><div class="gcard-band"><div class="gcard-name">Herald of Blood</div><div class="gcard-kind">Area, Attack, Buff, Herald, Payoff, Persistent, Physical</div></div><div class="gcard-lines"><p class="gl gl-prop">While active, Bleeding deals increased damage and killing an enemy with Blood Loss will cause a bloody explosion that deals Physical Attack damage to surrounding enemies. This damage is not based on your Weapon, but is partially based on their accumulated Blood Loss.</p></div><div class="gcard-foot">The game&#39;s own words</div></div>
+<div class="gcard gcard-passive" id="card-manifold-master" data-name="Manifold Master"><div class="gcard-band"><div class="gcard-name">Manifold Master</div><div class="gcard-kind">Master at Arms</div></div><div class="gcard-lines"><p class="gl">Gain an additional Weapon Set</p><p class="gl">Select 1 free Weapon Mastery for each Weapon Set</p><p class="gl">Martial Weapons have 20% reduced Attribute Requirements</p><p class="gl">6 Passive Skill Points become Weapon Set Skill Points</p></div><div class="gcard-foot">The game&#39;s own words</div></div>
+<div class="gcard gcard-gem" id="card-sandblast" data-name="Sandblast"><div class="gcard-band"><div class="gcard-name">Sandblast</div><div class="gcard-kind">Area, Attack, Conditional, Duration, Melee, Physical, Strike, Sustained, Sword</div></div><div class="gcard-lines"><p class="gl gl-prop">Build Glory by Hitting enemies with Attacks. When you have maximum Glory, whip up a deadly Sand Disk that remains centred on you for a duration, dealing damage to nearby enemies at an interval. Creating additional Sand Disks while the disk is attached to you extends its duration, up to a maximum extension.</p></div><div class="gcard-foot">The game&#39;s own words</div></div>
+</div>
+</main>
+<footer class="wrap foot">
+<p class="foot-notice">This product isn&#39;t affiliated with or endorsed by Grinding Gear Games in any way.</p>
+<p>The sums are done with Path of Building. Its data is used under the MIT licence.</p>
+<p class="foot-links"><a href="builds.html">Builds people play</a> <a href="how.html">How we work it out</a> <a class="out" href="https://github.com/AnarKits/why-it-works" target="_blank" rel="noopener noreferrer">Our files, free to reuse, on GitHub<span class="vh"> (opens in a new tab)</span></a></p>
+</footer>
+</body>
+</html>

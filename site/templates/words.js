@@ -276,4 +276,36 @@ const NOT_FOUND = {
   line: "There is no page at this address.",
   next: "Search for a skill or an item above, or pick one below.",
 };
-module.exports = Object.assign({}, GLOSSARY, WORKING, STAND_IN, { GLOSSARY, WORKING, STAND_IN, HOW, PLAYED, ASK, NOT_FOUND });
+// The list of builds and the page of each build (writing.md 12).
+const BUILDS = {
+  title: 'Builds',
+  link: 'Builds people play',
+  lead: 'The parts each build needs, for builds people are playing now. Most played first in each list.',
+  source: (date, n) => `Shares count ${n} trade characters on ${date}. They show what people play. They don't prove a build is good.`,
+  share: (pct, asc) => `${pct}% play ${asc}`,
+  keptHead: 'Played before 1.0 too',
+  keptLine: 'We found guides for these from earlier versions, and people still play them.',
+  nowHead: 'Popular now',
+  nowLine: 'Some use classes that came with 1.0, so they have no past to check. The rest we haven’t traced back yet.',
+  jewelsHead: 'Coming later: jewels',
+  jewels: 'Some jewels let you take passives without connecting them to your tree: {w:From Nothing} and {w:Controlled Metamorphosis}. Which builds gain from them isn’t worked out yet.',
+  status: 'The parts are counted from what people play. Only the skills with steps below have sums of ours.',
+  cls: 'Class',
+  weapon: 'Weapon',
+  factsHead: 'What you need',
+  skillsHead: 'The skills',
+  shareNote: plural => `share of ${plural} using it`,
+  toSteps: name => `See the steps for ${name}`,
+  early: date => `* Counted on ${date}, earlier than the rest.`,
+  stepsHead: 'Worked out so far',
+  fromTo: (a, b, level) => `From ${a} to ${b} damage a second at level ${level}, with this skill alone.`,
+  supports: 'Support gems',
+  passives: 'Passives',
+  nodesHead: asc => `From the ${asc} tree`,
+  itemsHead: 'Unique item, if you find it',
+  olderHead: 'Did it work before 1.0?',
+  played: (pct, n, plural, date) => `${n} characters were ${plural} on ${date}, ${pct}% of those counted. The skills above are the ones most of them share, so few will match this list exactly.`,
+  missing: 'Not worked out yet:',
+};
+
+module.exports = Object.assign({}, GLOSSARY, WORKING, STAND_IN, { BUILDS, GLOSSARY, WORKING, STAND_IN, HOW, PLAYED, ASK, NOT_FOUND });

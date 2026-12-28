@@ -227,7 +227,7 @@ Sits last, above the page foot.
 | # | Text | Number from |
 | --- | --- | --- |
 | 4.28 | Why it works is free. It takes no money and carries no adverts, and uses none of the game's art or logos. The game's names and wording belong to Grinding Gear Games. | none |
-| 4.30 | This product isn't affiliated with or endorsed by Grinding Gear Games in any way. | none. Retired from this page 27 December 2026, not shown here: the page foot (7.1) already carries the sentence on this page as on every other, and the first read found it twice. Where it stays, in 7.1, it stays word for word. See 9.1. |
+| 4.30 | This product isn't affiliated with or endorsed by Grinding Gear Games in any way. | none. Retired from this page 27 December 2026, not shown here: the page foot (7.1) already carries the sentence on this page as on every other, and the first read found it twice. Where it stays, in 7.1, it stays word for word. See 10.1. |
 | 4.33 | There is no sign-in. Our own files are open under the MIT licence, for anyone to reuse. | none |
 | 4.29 | Our files, free to reuse, on GitHub | none |
 | 4.31 | See what people are playing on poe.ninja | none |
@@ -324,7 +324,7 @@ On every page, in this order (`screens.md` 2.20).
 
 | # | Text | Limit |
 | --- | --- | --- |
-| 7.1 | This product isn't affiliated with or endorsed by Grinding Gear Games in any way. | 82 characters, exact. Grinding Gear Games' own sentence, word for word: a line of its own, in plain view on every page, never behind a press. No second line of ours says the same thing beside it. See 9.1. |
+| 7.1 | This product isn't affiliated with or endorsed by Grinding Gear Games in any way. | 82 characters, exact. Grinding Gear Games' own sentence, word for word: a line of its own, in plain view on every page, never behind a press. No second line of ours says the same thing beside it. See 10.1. |
 | 7.2 | The sums are done with Path of Building. Its data is used under the MIT licence. | glossary |
 | 7.3 | How we work it out | glossary |
 | 7.4 | Our files, free to reuse, on GitHub | 40 |
@@ -345,14 +345,22 @@ Words a screen reader says and a sighted reader does not see. Assumed limits thr
 
 Rows 3.14 to 3.20 and 8.5 to 8.7 were added on 27 December 2026 for the labels the site builder had to invent (`site/templates/words.js`, STAND_IN). Older numbers are unchanged.
 
-## 9. Not written here, and why
+## 9. Builds
+
+The fixed lines are the `BUILDS` list in `site/templates/words.js`. Each build's own sentences are in `content/builds/builds.json`. Three rules for them:
+
+- A share is a count somebody else published. It is dated, linked and never called proof.
+- "Played before 1.0" rests on guides or lists we found. The sentence says so, and says when we have seen only a title.
+- What isn't worked out is listed on every build page. A figure we don't have is never filled in.
+
+## 10. Not written here, and why
 
 - A store page: there is no store. The README and line 1.1 do that job.
 - Patch notes: nothing is released yet.
 - Sentences on worked pages: `content/*.json` and `tools/make-pages.py`.
 - "After a report" lines from the feel guide's samples ("Your report is sent. Thank you."): retired by the plan review. The page cannot know.
 
-### 9.1 The one sentence that is not ours
+### 10.1 The one sentence that is not ours
 
 Lines 7.1 and 4.30 are not written by us and are never edited. The open question once marked 4-B is closed.
 

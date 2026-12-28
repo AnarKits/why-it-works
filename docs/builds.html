@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<!-- The builds people play, and what each is made of. Made by site/build.js from the files in data/. Do not edit it by hand: change the data or the page maker, then run "node site/build.js". -->
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Builds: Why it works</title>
+<script>document.documentElement.className = 'js' + (window.matchMedia && window.matchMedia('(max-width: 719px)').matches ? ' narrow' : '');</script>
+<link rel="stylesheet" href="assets/app.css">
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+<script type="application/json" id="site-words">{"base":"","site":"Why it works","worked":"Worked out","notWorked":"Not worked out yet","allOnHome":"All {n}, on the home page","empty":"No skill or unique item is called “{q}”. Search by the name the game gives it, such as Comet.","close":"Close","gamesWords":"The game's own words","noWording":"The data we use holds no lines for it.","matchOne":"1 name matches.","matchMany":"{n} names match.","isNotWorked":"{name} is not worked out yet.","notChecked":"We have not checked these lines against a build, and nothing here says whether {name} is worth using.","noPage":"There is no page at this address.","allSkills":"All skills","allItems":"All unique items","title":"{name}: Why it works","kindItem":"Unique item","clear":"Clear","askTitle":"Asked for: {name}","askOpened":"Opened","titleNoName":"Not worked out yet. Why it works","kindSupport":"Support gem","kindPassive":"Passive","stepOnPage":"Step {n} on {page}’s page","usedOnePre":"{name} is ","usedOneLink":"step {n} on {page}’s page","usedManyPre":"{name} is a step on {n} pages: ","usedEach":"{page} (step {n})","usedAnd":" and ","usedWearPre":"{name} is in ","usedWearLink":"what you wear on {page}’s page"}</script>
+<script src="assets/names.js" defer></script>
+<script src="assets/app.js" defer></script>
+</head>
+<body class="page-builds">
+<header class="bar">
+<div class="wrap bar-in">
+<a class="site-name" href="index.html">Why it works</a>
+<form class="search" role="search" action="index.html" method="get">
+<label class="vh" for="q">Find a skill or an item</label>
+<div class="search-box">
+<input id="q" name="q" type="text" maxlength="60" placeholder="A skill, or an item you found" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="q-list" aria-autocomplete="list">
+<button type="button" class="search-clear" aria-label="Clear the search" hidden>Clear</button>
+</div>
+<ul class="search-list" id="q-list" role="listbox" aria-label="Find a skill or an item" hidden></ul>
+</form>
+<a class="search-off" href="index.html">Find a skill or an item on the home page</a>
+<a class="bar-builds" href="builds.html" aria-current="page">Builds</a>
+<a class="bar-how" href="how.html">How we work it out</a>
+</div>
+</header>
+<main class="wrap">
+<div class="builds">
+<div class="page-head"><h1><span>Builds</span></h1>
+<p class="lead">The parts each build needs, for builds people are playing now. Most played first in each list.</p>
+<p class="build-src">Shares count 124,054 trade characters on 26 December 2026. They show what people play. They don&#39;t prove a build is good. <a class="out" href="https://metaroad.gg/poe2/meta/poe2-1-0-league-starter-tier-list" target="_blank" rel="noopener noreferrer">MetaRoad<span class="vh"> (opens in a new tab)</span></a></p></div>
+<section class="panel" id="kept" aria-labelledby="kept-h">
+<header class="panel-head"><h2 id="kept-h">Played before 1.0 too</h2><span class="panel-note">3</span></header>
+<p class="panel-line">We found guides for these from earlier versions, and people still play them.</p>
+<ul class="wrows"><li><a class="wrow" href="build-ice-shot-deadeye.html"><span class="wrow-mark"><svg class="mk t-cold" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 .8 9.2 5 5 9.2.8 5z" fill="currentColor"/></svg></span><span class="wrow-name">Ice Shot Deadeye</span><span class="wrow-kind">Shoot ice from range, freeze what survives, and finish it with Snipe.</span><span class="wrow-status">5% play Deadeye</span></a></li><li><a class="wrow" href="build-sunder-titan.html"><span class="wrow-mark"><svg class="mk t-physical" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 .8 9.2 5 5 9.2.8 5z" fill="currentColor"/></svg></span><span class="wrow-name">Sunder Titan</span><span class="wrow-kind">Slow, heavy slams that send a wave through the whole pack.</span><span class="wrow-status">5% play Titan</span></a></li><li><a class="wrow" href="build-essence-drain-lich.html"><span class="wrow-mark"><svg class="mk t-chaos" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 .8 9.2 5 5 9.2.8 5z" fill="currentColor"/></svg></span><span class="wrow-name">Essence Drain Lich</span><span class="wrow-kind">Rot one enemy, let it die, and the rot spreads to the rest.</span><span class="wrow-status">2% play Lich</span></a></li></ul>
+</section>
+<section class="panel" id="now" aria-labelledby="now-h">
+<header class="panel-head"><h2 id="now-h">Popular now</h2><span class="panel-note">5</span></header>
+<p class="panel-line">Some use classes that came with 1.0, so they have no past to check. The rest we haven’t traced back yet.</p>
+<ul class="wrows"><li><a class="wrow" href="build-greatsword-master-at-arms.html"><span class="wrow-mark"><svg class="mk t-physical" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 .8 9.2 5 5 9.2.8 5z" fill="currentColor"/></svg></span><span class="wrow-name">Two-sword Master at Arms</span><span class="wrow-kind">Build Frenzy Charges, then spend them teleporting from enemy to enemy with two huge swords.</span><span class="wrow-status">23% play Master at Arms</span></a></li><li><a class="wrow" href="build-dagger-chayula.html"><span class="wrow-mark"><svg class="mk" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 .8 9.2 5 5 9.2.8 5z" fill="currentColor"/></svg></span><span class="wrow-name">Dagger Acolyte of Chayula</span><span class="wrow-kind">Two daggers, and enemies that burst into Chaos as they die.</span><span class="wrow-status">13% play Acolyte of Chayula</span></a></li><li><a class="wrow" href="build-gas-arrow-infiltrator.html"><span class="wrow-mark"><svg class="mk t-fire" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 .8 9.2 5 5 9.2.8 5z" fill="currentColor"/></svg></span><span class="wrow-name">Gas Arrow Infiltrator</span><span class="wrow-kind">Fill the ground with poison gas, then set it alight.</span><span class="wrow-status">8% play Infiltrator</span></a></li><li><a class="wrow" href="build-squire-knight.html"><span class="wrow-mark"><svg class="mk" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 .8 9.2 5 5 9.2.8 5z" fill="currentColor"/></svg></span><span class="wrow-name">Squire Knight</span><span class="wrow-kind">A squire fights beside you while you hold the line.</span><span class="wrow-status">7% play Knight</span></a></li><li><a class="wrow" href="build-oil-grenade-gemling.html"><span class="wrow-mark"><svg class="mk t-fire" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 .8 9.2 5 5 9.2.8 5z" fill="currentColor"/></svg></span><span class="wrow-name">Oil Grenade Gemling</span><span class="wrow-kind">Cover the ground in oil, then shoot fire into it.</span><span class="wrow-status">5% play Gemling Legionnaire</span></a></li></ul>
+</section>
+<section class="panel" id="jewels" aria-labelledby="jewels-h">
+<header class="panel-head"><h2 id="jewels-h">Coming later: jewels</h2></header>
+<div class="sure"><p>Some jewels let you take passives without connecting them to your tree: <button type="button" class="wn wn-unique" data-card="card-from-nothing" aria-expanded="false" aria-haspopup="dialog"><svg class="mk mk-unique" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="7" height="7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="wn-t">From Nothing</span><span class="vh">. Read it in the game&#39;s words</span></button> and <button type="button" class="wn wn-unique" data-card="card-controlled-metamorphosis" aria-expanded="false" aria-haspopup="dialog"><svg class="mk mk-unique" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="7" height="7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="wn-t">Controlled Metamorphosis</span><span class="vh">. Read it in the game&#39;s words</span></button>. Which builds gain from them isn’t worked out yet.</p></div>
+</section>
+<p class="np-out"><a class="out" href="https://poe.ninja/poe2/builds/conquerorsofwraeclast" target="_blank" rel="noopener noreferrer">See what people are playing on poe.ninja<span class="vh"> (opens in a new tab)</span></a></p>
+</div>
+<div class="cards" hidden>
+<div class="gcard gcard-unique" id="card-controlled-metamorphosis" data-name="Controlled Metamorphosis"><div class="gcard-band"><div class="gcard-name">Controlled Metamorphosis</div><div class="gcard-kind">Diamond</div></div><div class="gcard-lines"><p class="gl">Only affects Passives in Medium Ring</p><p class="gl">Passives in Radius can be Allocated without being connected to your tree</p><p class="gl">-(20-5)% to all Elemental Resistances</p></div><div class="gcard-foot">The game&#39;s own words</div></div>
+<div class="gcard gcard-unique" id="card-from-nothing" data-name="From Nothing"><div class="gcard-band"><div class="gcard-name">From Nothing</div><div class="gcard-kind">Diamond</div></div><div class="gcard-lines"><p class="gl">Passives in radius of Ancestral Bond can be Allocated without being connected to your tree</p></div><div class="gcard-foot">The game&#39;s own words</div></div>
+</div>
+</main>
+<footer class="wrap foot">
+<p class="foot-notice">This product isn&#39;t affiliated with or endorsed by Grinding Gear Games in any way.</p>
+<p>The sums are done with Path of Building. Its data is used under the MIT licence.</p>
+<p class="foot-links"><a href="builds.html">Builds people play</a> <a href="how.html">How we work it out</a> <a class="out" href="https://github.com/AnarKits/why-it-works" target="_blank" rel="noopener noreferrer">Our files, free to reuse, on GitHub<span class="vh"> (opens in a new tab)</span></a></p>
+</footer>
+</body>
+</html>

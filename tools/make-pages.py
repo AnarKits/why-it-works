@@ -203,7 +203,7 @@ def parts(lst, weapon_word, step_names, key='value', mult=False):
     return out
 
 
-def make_sum(r, prev, skill, weapon_word, use, step_names):
+def make_sum(r, prev, skill, weapon_word, use, step_names, other=None):
     if not r['types']:
         return None
     types = []
@@ -289,7 +289,8 @@ def make_sum(r, prev, skill, weapon_word, use, step_names):
     link('time', 'Cast time' if use == 'cast' else 'Attack time', '÷', round(r['time'], 3), secs(r['time']), f'seconds for one {unit}', better_high=False)
     if abs(r['other'] - 1) > 0.004:
         run *= r['other']
-        link('other', 'Not explained', '×', round(r['other'], 3), fac(r['other']), 'Path of Building’s figure differs from the lines above by this much. We can’t name the reason yet.')
+        label, detail = other or ('Not explained', 'Path of Building’s figure differs from the lines above by this much. We can’t name the reason yet.')
+        link('other', label, '×', round(r['other'], 3), fac(r['other']), detail)
     s['keyed'] = round(keyed[0], 2)
     links[-1]['total'] = s['result']
     pl = {l['key']: l for l in (prev or {}).get('links', [])}
@@ -514,7 +515,8 @@ def make_skill(c):
         ex_total, prev_sum, out_rows, prev_pts = 0, None, [], 0
         for i, (s, r) in enumerate(zip(steps_c, rows)):
             ctx = {**base_ctx, 'i': i}
-            sm = make_sum(r, prev_sum, c['name'], c['weaponWord'], c.get('use', 'attack'), step_names)
+            sm = make_sum(r, prev_sum, c['name'], c['weaponWord'], c.get('use', 'attack'), step_names,
+                          (c['otherLabel'], c['otherDetail']) if c.get('otherFrom') and i + 1 >= c['otherFrom'] else None)
             orb = s.get('orb')
             ex_step = orb_cost(orb) if orb else s.get('ex', 0)
             ex_total += ex_step
@@ -635,7 +637,7 @@ def make_skill(c):
             print('  no wording found for', w)
     return {'slug': c['slug'], 'kind': 'skill', 'name': c['name'], 'class': c['class'],
             'mark': {'shape': 'gem', 'type': c['type']}, 'lead': c['lead'], 'use': c.get('use', 'attack'),
-            'status': {'label': 'paper', 'workedOn': WORKED_ON, 'gameVersion': GAME, 'review': c.get('review', 'light'), 'note': c.get('statusNote'),
+            'status': {'label': 'paper', 'workedOn': c.get('workedOn', WORKED_ON), 'gameVersion': GAME, 'review': c.get('review', 'light'), 'note': c.get('statusNote'),
                        'except': [{'n': x['n'], 'label': x['status']} for x in out_steps if x['status'] != 'paper']},
             'levels': levels, 'weaponWord': c['weaponWord'], 'steps': out_steps, 'byLevel': by_level,
             'sockets': sockets, 'gear': gear, 'gearNote': c.get('gearNote'), 'plays': c.get('plays'),
@@ -796,6 +798,26 @@ def make_names(worked):
     return names, words, also
 
 
+def make_builds():
+    """data/builds.json: the builds people play, as content/builds/builds.json lists them, with the game's own words for each part."""
+    d = J('content', 'builds', 'builds.json')
+    for b in d['builds']:
+        w = {}
+        for x in b['parts'] + b['uniques']:
+            p = piece(x['name'], ('skill', 'unique'))
+            assert p, ('no such skill or item', b['slug'], x['name'])
+            w[x['name']] = card_of(p)
+        for x in b['nodes']:
+            p = next((q for q in BY.get(x['name'], []) if q['kind'] == 'ascendancy' and q['ascendancy'] == b['asc']), None)
+            assert p, ('not a passive of this ascendancy', b['slug'], x['name'])
+            w[x['name']] = {'name': x['name'], 'kind': 'Ascendancy passive', 'sub': b['asc'], 'lines': p['lines']}
+        b['words'] = w
+    d['jewels'] = {k: card(k) for k in ('From Nothing', 'Controlled Metamorphosis')}
+    d['gameVersion'] = GAME
+    json.dump(d, open(os.path.join(ROOT, 'data', 'builds.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    print('builds', len(d['builds']))
+
+
 def main():
     os.makedirs(os.path.join(ROOT, 'data', 'pages'), exist_ok=True)
     want = sys.argv[1:]
@@ -812,6 +834,7 @@ def main():
         add_urls(page)
         json.dump(page, open(os.path.join(ROOT, 'data', 'pages', c['slug'] + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
         print('wrote data/pages/' + c['slug'] + '.json', os.path.getsize(os.path.join(ROOT, 'data', 'pages', c['slug'] + '.json')))
+    make_builds()
     names, words, also = make_names(worked)
     json.dump({'made': WORKED_ON, 'gameVersion': GAME, 'league': LEAGUE, 'names': names, 'also': also, 'words': 'names-words.json'},
               open(os.path.join(ROOT, 'data', 'names.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))

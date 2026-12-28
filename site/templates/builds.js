@@ -1,0 +1,98 @@
+/*
+  builds.js: makes the list of builds (builds.html) and one page for each build (build-<slug>.html)
+  from data/builds.json.
+
+  A build page says what the build is made of: its skills, its ascendancy passives, its weapon.
+  Each share is a count somebody else published, with its date and a link. It shows that people
+  play the build. It never stands in for a sum, and the page says so. Where one of its skills has
+  a page of its own, the page's damage at the highest level is shown and linked.
+*/
+'use strict';
+
+const W = require('./words');
+const P = require('./parts');
+
+const esc = P.esc;
+const B = W.BUILDS;
+
+const panel = (id, head, body, note) => `<section class="panel" id="${id}" aria-labelledby="${id}-h">
+<header class="panel-head"><h2 id="${id}-h">${esc(head)}</h2>${note ? `<span class="panel-note">${esc(note)}</span>` : ''}</header>
+${body}
+</section>`;
+const hrefOf = b => `build-${b.slug}.html`;
+const markOf = (b, site) => { const n = site.byName.get(b.parts[0].name); return P.mark('gem', { type: n && n.type }); };
+
+function row(b, site) {
+  return `<li><a class="wrow" href="${esc(hrefOf(b))}"><span class="wrow-mark">${markOf(b, site)}</span><span class="wrow-name">${esc(b.name)}</span>` +
+    `<span class="wrow-kind">${esc(b.lead)}</span><span class="wrow-status">${esc(B.share(b.pct, b.asc))}</span></a></li>`;
+}
+
+function buildsPage(data, site) {
+  const by = data.builds.slice().sort((a, b) => b.chars - a.chars);
+  const list = (id, head, line, rows) => rows.length ? panel(id, head, `<p class="panel-line">${esc(line)}</p>\n<ul class="wrows">${rows.map(b => row(b, site)).join('')}</ul>`, String(rows.length)) : '';
+  const ctx = { words: data.jewels, types: {}, used: new Set() };
+  const jewels = panel('jewels', B.jewelsHead, `<div class="sure"><p>${P.rich(B.jewels, ctx)}</p></div>`);
+  const cards = [...ctx.used].sort().map(name => P.wordingCard(ctx.words[name], { id: 'card-' + P.slug(name) })).join('\n');
+  const main = `<div class="builds">
+<div class="page-head"><h1><span>${esc(B.title)}</span></h1>
+<p class="lead">${esc(B.lead)}</p>
+<p class="build-src">${esc(B.source(data.source.date, P.num(data.source.chars)))} ${P.outLink(data.source.url, data.source.name)}</p></div>
+${list('kept', B.keptHead, B.keptLine, by.filter(b => b.older.kept))}
+${list('now', B.nowHead, B.nowLine, by.filter(b => !b.older.kept))}
+${jewels}
+<p class="np-out">${P.outLink(P.NINJA_URL, W.poeNinja)}</p>
+</div>
+<div class="cards" hidden>
+${cards}
+</div>`;
+  return P.frame({ title: W.title(B.title), bodyClass: 'page-builds', comment: 'The builds people play, and what each is made of.', main, builds: true });
+}
+
+function buildPage(b, data, site, pages) {
+  const types = {};
+  b.parts.forEach(x => { const n = site.byName.get(x.name); if (n) types[x.name] = n.type; });
+  const ctx = { words: b.words, types, used: new Set() };
+  const early = b.parts.some(x => x.early);
+  const li = (mark, x, text) => `<li class="suit"><span class="suit-mark">${mark}</span><span class="suit-name">${P.markedName(x.name, null, ctx, { mark: '' })}</span>` +
+    `<span class="suit-gain">${x.share ? esc(`${x.share}%${x.early ? '*' : ''}`) : ''}</span><span class="suit-text">${text}</span></li>`;
+  const worked = b.parts.map(x => pages.find(p => p.kind === 'skill' && p.name === x.name)).filter(Boolean);
+  const skills = b.parts.map(x => {
+    const page = worked.find(p => p.name === x.name);
+    const link = page ? `<a href="${esc(page.slug)}.html">${esc(B.toSteps(x.name))}</a>` : `<span class="suit-state">${esc(W.notWorked)}</span>`;
+    return li(P.mark('gem', { type: types[x.name] }), x, `${esc(x.text)} ${link}`);
+  }).join('\n');
+  const facts = [[B.cls, `${b.cls}, ${b.asc}`], [B.weapon, b.weapon]];
+  const top = p => Math.max(...Object.keys(p.byLevel).map(Number));
+  const steps = worked.map(p => {
+    const L = p.byLevel[top(p)];
+    const rows = p.steps.map((s, i) => ({ s, r: L.rows[i] }));
+    const core = rows.filter(x => !x.s.optional);
+    const names = kind => core.filter(x => x.s.kind === kind).map(x => x.s.name).join(', ');
+    return `<div class="build-steps"><h3><a href="${esc(p.slug)}.html">${esc(p.name)}</a></h3>
+<p>${esc(B.fromTo(P.dmg(core[0].r.dps), P.dmg(core[core.length - 1].r.dps), top(p)))}</p>
+<dl class="lv"><div><dt>${esc(B.supports)}</dt><dd>${esc(names('support'))}</dd></div><div><dt>${esc(B.passives)}</dt><dd>${esc(names('passive'))}</dd></div></dl></div>`;
+  }).join('\n');
+  const nodes = b.nodes.map(x => li(P.mark('passive'), x, esc(x.text))).join('\n');
+  const uniques = b.uniques.map(x => li(P.mark('item', { unique: true }), x, esc(x.text))).join('\n');
+  const main = `<div class="build">
+<div class="page-head">
+<p class="back"><a href="builds.html">${esc(B.title)}</a></p>
+<h1>${markOf(b, site)}<span>${esc(b.name)}</span></h1>
+<p class="lead">${esc(b.lead)}</p>
+<p class="status">${esc(B.status)}</p>
+</div>
+${panel('build-facts', B.factsHead, `<dl class="lv">${facts.map(f => `<div><dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd></div>`).join('')}</dl>`).replace('class="panel"', 'class="panel facts"')}
+${panel('build-skills', B.skillsHead, `<ul class="suits">${skills}</ul>${early ? `<p class="panel-foot">${esc(B.early(data.early.date))} ${P.outLink(data.early.url, data.source.name)}</p>` : ''}`, B.shareNote(b.plural))}
+${steps ? panel('build-steps', B.stepsHead, steps) : ''}
+${nodes ? panel('build-nodes', B.nodesHead(b.asc), `<ul class="suits">${nodes}</ul>`) : ''}
+${uniques ? panel('build-items', B.itemsHead, `<ul class="suits">${uniques}</ul>`) : ''}
+${panel('build-older', B.olderHead, `<div class="sure"><p>${esc(b.older.text)}</p>${b.older.links.map(l => `<p>${P.outLink(l[1], l[0])}</p>`).join('')}</div>`)}
+${panel('build-sure', W.sure, `<div class="sure"><p>${esc(B.played(b.pct, P.num(b.chars), b.plural, data.source.date))}</p><p>${P.outLink(data.source.url, data.source.name)}</p>${b.caution ? `<p>${esc(b.caution)}</p>` : ''}<p>${esc(B.missing)}</p><ul class="build-miss">${b.missing.map(m => `<li>${esc(m)}</li>`).join('')}</ul></div>`)}
+</div>
+<div class="cards" hidden>
+${[...ctx.used].sort().map(name => P.wordingCard(ctx.words[name], { id: 'card-' + P.slug(name) })).join('\n')}
+</div>`;
+  return P.frame({ title: W.title(b.name), bodyClass: 'page-build', comment: `${b.name}: what the build is made of, and which parts of it are worked out.`, main });
+}
+
+module.exports = { buildsPage, buildPage, hrefOf };
