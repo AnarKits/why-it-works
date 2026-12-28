@@ -211,12 +211,12 @@
   },
   {
    "symptom": "You miss a lot",
-   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land. The first nine steps bring that to {r9.hitChance}, and the costly tenth to {last.hitChance}. Accuracy on gear raises it further. The sums count none.",
-   "step": 9
+   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land, and the first nine steps don’t change that. The costly tenth brings it to {last.hitChance}. The sums count no Accuracy from gear.",
+   "step": 10
   },
   {
    "symptom": "You run out of Mana",
-   "fix": "Drink a Mana flask between fights. One wingbeat costs {last.cost} Mana by the end, up from {first.cost}, and no step here adds Mana. You can keep going for {last.lasts} seconds without stopping.",
+   "fix": "Drink a Mana flask between fights. One wingbeat costs {last.cost} Mana by the end, up from {first.cost}, and no step here adds much Mana. You can keep going for {last.lasts} seconds without stopping.",
    "step": null
   },
   {

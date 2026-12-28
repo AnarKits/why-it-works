@@ -199,7 +199,7 @@
      "shape": "gem",
      "type": "physical"
     },
-    "text": "Then lunge at the bleeding enemy with this to set off a blast of blood. It isn’t worked out yet."
+    "text": "Let it bleed for a few seconds, then lunge at it with this. The more it has bled, the bigger the blast. It has its own page."
    }
   ],
   "note": "The numbers count the slash with no run-up. A long dash hits up to twice as hard, and Bleeding does its own damage on top. Neither is in them."
@@ -217,7 +217,7 @@
   },
   {
    "symptom": "You run out of Mana",
-   "fix": "Drink a Mana flask between fights. One dash costs {last.cost} Mana by the end, up from {first.cost}, and no step here adds Mana. You can keep going for {last.lasts} seconds without stopping.",
+   "fix": "Drink a Mana flask between fights. One dash costs {last.cost} Mana by the end, up from {first.cost}, and no step here adds much Mana. You can keep going for {last.lasts} seconds without stopping.",
    "step": null
   },
   {

@@ -55,6 +55,21 @@
       }]
   },{
     "gemLevel":14,
+    "name":"Blood Hunt",
+    "part":1,
+    "tabs":[{
+        "label":"Dash",
+        "lines":["Attack Damage: 143%"],
+        "n":1,
+        "skill":"Blood Hunt"
+      },{
+        "label":"Explosion",
+        "lines":["Attack Damage: 285%","Explosion radius is 1.3 metres","Enemies lose Life equal to 25% of Consumed Blood Loss","10% more area of effect per 203 Blood Loss Consumed, up to 500%"],
+        "n":2,
+        "skill":"Blood Hunt"
+      }]
+  },{
+    "gemLevel":14,
     "name":"Bloodied Blade",
     "part":1,
     "tabs":[{
@@ -395,6 +410,16 @@
       }]
   },{
     "gemLevel":14,
+    "name":"Flash Grenade",
+    "part":1,
+    "tabs":[{
+        "label":"Flash Grenade",
+        "lines":["Attack Damage: 266%","Detonation Time is 0.85 seconds","Blinds targets Hit","500% more Stun buildup","Spends a Cooldown use per Projectile fired","Projectiles cannot Fork","Explosion radius is 3.1 metres"],
+        "n":1,
+        "skill":"Flash Grenade"
+      }]
+  },{
+    "gemLevel":14,
     "name":"Freezing Salvo",
     "part":1,
     "tabs":[{
@@ -452,6 +477,16 @@
         "lines":["Attack Damage: 274%","60% more Stun buildup","+0.4 seconds to base attack time if not standing","+0.4 seconds to base use time when Shapeshifting","Shockwave radius is 3 metres","Jagged Ground duration is 4 seconds"],
         "n":2,
         "skill":"Furious Slam"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Fury of the Mountain",
+    "part":1,
+    "tabs":[{
+        "label":"Fury of the Mountain",
+        "lines":["Attack Damage: 118%","Converts 80% of Physical damage to Fire damage","Aftershocks deal 40% less damage","Modifiers to Attack speed also affect this Skill's cost","Gain 3 Rage on Hit","Fissure duration is 12 seconds","Limit 12 Fissures"],
+        "n":1,
+        "skill":"Fury of the Mountain"
       }]
   },{
     "gemLevel":14,
@@ -522,6 +557,21 @@
         "lines":["Attack Damage: 492%","Converts 100% of Physical damage to Cold damage","189% more Magnitude of Chill inflicted","189% more Freeze Buildup","Explosion length is 2.6 metres"],
         "n":2,
         "skill":"Glacial Lance"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Hand of Chayula",
+    "part":1,
+    "tabs":[{
+        "label":"Strike",
+        "lines":["Attack Damage: 156%","Converts 73% of Physical damage to Chaos damage","Can't be Evaded"],
+        "n":1,
+        "skill":"Hand of Chayula"
+      },{
+        "label":"Support",
+        "lines":["100% increased duration of socketed Curses","26% increased Effect of Socketed Marks"],
+        "n":1,
+        "skill":"SupportHandOfChayulaPlayer"
       }]
   },{
     "gemLevel":14,
@@ -662,6 +712,21 @@
         "lines":["Attack Damage: 173%","Number of Projectiles cannot be modified","Converts 100% of Physical damage to Fire damage","Fires 8 Projectiles","Inflicts 200% more Flammability Magnitude","100% more Ignite duration","Ignite inflicted also Breaks Armour equal to 50% of Ignite damage"],
         "n":2,
         "skill":"Molten Blast"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Oil Grenade",
+    "part":1,
+    "tabs":[{
+        "label":"Primary Grenade",
+        "lines":["Attack Damage: 266%","Detonation Time is 1.6 seconds","Spends a Cooldown use per Projectile fired","Projectiles cannot Fork","Oil Slows enemy movement speed by 40%","Oil applies Exposure, lowering Total Elemental Resistances by 30%","Damage and Oil spray radius is 2.4 metres","Oil Duration is 6 seconds"],
+        "n":1,
+        "skill":"Oil Grenade"
+      },{
+        "label":"Oil Ground",
+        "lines":["Detonation Time is 1.6 seconds","Converts 100% of Physical damage to Fire damage","Once Ignited, Oil Ground adds 150% of this Attack's Fire Damage as unscalable Damage to the Ignite","Projectiles cannot Fork","Oil Slows enemy movement speed by 40%","Oil applies Exposure, lowering Total Elemental Resistances by 30%","Oil Ground is 2.4 metres","Oil Ground Duration is 6 seconds"],
+        "n":2,
+        "skill":"Oil Grenade"
       }]
   },{
     "gemLevel":14,
@@ -987,6 +1052,16 @@
         "lines":["Critical Hit Chance: 11.00%","Deals 96 to 144 Cold Damage","Deals 6 to 114 Lightning Damage","Fires 15 Projectiles in a circle","Projectile duration is 2 seconds","+0.5 seconds to Cast Time","Projectiles fired at the same time can Hit the same target no more than once per second"],
         "n":2,
         "skill":"Spark"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Spiral Volley",
+    "part":1,
+    "tabs":[{
+        "label":"Spiral Volley",
+        "lines":["Attack Damage: 154%","Fires 25 Arrows","Chains 2 times per Frenzy Charge Consumed","60% more Damage per Frenzy Charge Consumed","100% more Damage if a Frenzy Charge was Consumed"],
+        "n":1,
+        "skill":"Spiral Volley"
       }]
   },{
     "gemLevel":14,

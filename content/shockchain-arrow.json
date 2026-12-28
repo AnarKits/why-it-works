@@ -58,7 +58,7 @@
    "kind": "support",
    "name": "Lightning Attunement",
    "why": "Adds a quarter of the hit again as Lightning damage.",
-   "catch": "It halves Cold and Fire damage, so only Cold or Fire lines on your quarterstaff would lose by it."
+   "catch": "It halves Cold and Fire damage, so only Cold or Fire lines on your bow would lose by it."
   },
   {
    "kind": "support",
@@ -77,7 +77,8 @@
   {
    "kind": "passive",
    "name": "Clean Shot",
-   "note": "Its Pierce line is not in the numbers."
+   "note": "Its Pierce line is not in the numbers.",
+   "catch": "An arrow that Pierces goes through that enemy and doesn’t jump, so now and then this may cost you a jump. We haven’t seen it in game."
   },
   {
    "kind": "passive",
@@ -210,12 +211,12 @@
   },
   {
    "symptom": "You miss a lot",
-   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land. These steps bring that to {last.hitChance}, and Accuracy on gear raises it further. The sums count none.",
+   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land. These steps bring that to {last.hitChance}, and Accuracy on gear raises it further. The sums count none, and they put the enemy 2 metres away. The further off it is, the more you miss.",
    "step": 8
   },
   {
    "symptom": "You run out of Mana",
-   "fix": "Drink a Mana flask between fights. One shot costs {last.cost} Mana by the end, up from {first.cost}, and no step here adds Mana. You can keep going for {last.lasts} seconds without stopping.",
+   "fix": "Drink a Mana flask between fights. One shot costs {last.cost} Mana by the end, up from {first.cost}, and no step here adds much Mana. You can keep going for {last.lasts} seconds without stopping.",
    "step": null
   },
   {

@@ -16,7 +16,7 @@
   ],
   [
    "One use",
-   "takes {first.time} seconds"
+   "is ready every {first.time} seconds"
   ],
   [
    "Damage before",
@@ -198,7 +198,7 @@
      "shape": "gem",
      "type": "physical"
     },
-    "text": "Then use this from close up, so that the place where the gashes cross is right on the Marked enemy. Hit by both, it takes a third blast."
+    "text": "Then use this from close up, so that the place where the gashes cross is right on the Marked enemy. Hit by both, it takes a third blast. That uses up the Mark, and Pounce takes over 5 seconds to come back, so most uses go without."
    }
   ],
   "note": "The numbers count one gash. Standing where they cross takes both, which is twice as much, and a Marked enemy takes a shockwave worth two more. So this page is a floor."
@@ -206,7 +206,7 @@
  "fixes": [
   {
    "symptom": "It hits weakly",
-   "fix": "One gash is a third of what it can do or less. Stand so the enemy is right in front of you, where the two cross.",
+   "fix": "One gash is half of what it can do, or about a quarter on a Marked enemy. Stand so the enemy is right in front of you, where the two cross.",
    "step": null
   },
   {
@@ -216,8 +216,8 @@
   },
   {
    "symptom": "You miss a lot",
-   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land. The first nine steps bring that to {r9.hitChance}, and the costly tenth to {last.hitChance}. Accuracy on gear raises it further. The sums count none.",
-   "step": 9
+   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land, and the first nine steps don’t change that. The costly tenth brings it to {last.hitChance}. The sums count no Accuracy from gear.",
+   "step": 10
   },
   {
    "symptom": "You keep dying",
@@ -237,5 +237,6 @@
   "Accuracy"
  ],
  "counts": "one gash on one enemy each time it is ready. The second gash and the shockwave are not in the numbers.",
- "workedOn": "2026-12-28"
+ "workedOn": "2026-12-28",
+ "ready": true
 }

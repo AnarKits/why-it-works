@@ -16,7 +16,7 @@
   ],
   [
    "One grenade",
-   "takes {first.time} seconds"
+   "is ready every {first.time} seconds, and goes off 2.5 seconds after you throw it"
   ],
   [
    "Damage before",
@@ -78,12 +78,12 @@
   {
    "kind": "passive",
    "name": "Ricochet",
-   "note": "Its chance to Chain off walls is not in the numbers."
+   "note": "Its chance to Chain does nothing here: grenades can’t Chain."
   },
   {
    "kind": "passive",
    "name": "Volatile Catalyst",
-   "why": "Your grenades come back 10% faster, so there is one every {time} seconds. The blast is a little wider too."
+   "why": "With the small passive on the way, a grenade comes back every {time} seconds instead of every {prev.time}. The blast is a little wider too."
   },
   {
    "kind": "passive",
@@ -237,5 +237,6 @@
   "Accuracy"
  ],
  "counts": "one grenade on one enemy each time one is ready. Electrocuting is not in the numbers.",
- "workedOn": "2026-12-28"
+ "workedOn": "2026-12-28",
+ "ready": true
 }

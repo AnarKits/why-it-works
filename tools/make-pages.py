@@ -52,6 +52,7 @@ def n(v):
     return f'{round(v):,}'
 
 
+READY = {c['name'] for c in (J('content', f) for f in os.listdir(os.path.join(ROOT, 'content')) if f.endswith('.json')) if isinstance(c, dict) and c.get('ready')}
 MISSES = []    # sums whose shown figures, keyed through, miss the shown result by more than 1 in 100
 
 
@@ -351,7 +352,8 @@ def make_sum(r, prev, skill, weapon_word, use, step_names, other=None, armour=No
         link('hitChance', 'Chance to hit', '×', s['hitChance'] / 100, f"{s['hitChance'] / 100:.2f}", f"{s['hitChance']} in 100 attacks land")
     if not dot:
         run /= r['time']
-        link('time', 'Between hits' if r.get('upFor') else 'Cast time' if use == 'cast' else 'Attack time', '÷', round(r['time'], 3), secs(r['time']), f'seconds from one hit to the next. Attack Speed doesn’t change it' if r.get('upFor') else f'seconds for one use, all {strikes:g} strikes' if strikes > 1 else f'seconds for one {unit}' + (', the draw included' if r.get('hold') else ''), better_high=False)
+        ready = skill in READY   # held back by its cooldown, not by how fast you attack
+        link('time', 'Between hits' if r.get('upFor') else 'Until the next' if ready else 'Cast time' if use == 'cast' else 'Attack time', '÷', round(r['time'], 3), secs(r['time']), f'seconds from one hit to the next. Attack Speed doesn’t change it' if r.get('upFor') else f'seconds for one use, all {strikes:g} strikes' if strikes > 1 else 'seconds until it is ready again: the cooldown' if ready else f'seconds for one {unit}' + (', the draw included' if r.get('hold') else ''), better_high=False)
     if strikes > 1:
         run *= strikes
         link('strikes', 'Strikes in one use', '×', strikes, f'{strikes:g}', f'{strikes:g} strikes when one use spends 3 Frenzy Charges and every strike goes to the same enemy')
@@ -741,7 +743,7 @@ def make_skill(c):
                 costs = costs or f"{pts} passive points" + (" from where a " + c['class'] + " starts." if not any(x['kind'] == 'passive' for x in steps_c[:i]) else " more.")
                 short = short or f"{pts} points"
             row = {'dps': dv(r['dps']), 'adds': adds, 'bare': i == 0 and s['kind'] in ('partner',),
-                   'time': round(r.get('useTime') or r['time'], 2), 'cost': round(r['cost']), 'lasts': round(r['lasts']) if r['lasts'] >= 0 else -1,
+                   'time': round(r.get('useTime') or r['time'], 2), 'cost': round(r['cost']), 'lasts': round(r['lasts']) if 0 <= r['lasts'] < 3600 else -1,
                    'points': r['points'], 'ex': ex_total, 'costs': costs, 'short': fill(short, ctx),
                    'why': fill(why, ctx), 'catch': fill(catch, ctx), 'note': fill(s.get('note'), ctx), 'onTheWay': way,
                    'get': s.get('get') or ({'support': f"You make a support gem from an Uncut Support Gem, and socket it into {c['name']}.", 'passive': 'You’ll find it on the passive tree.'}.get(s['kind'])),
@@ -1160,7 +1162,7 @@ TRIED_AT = {'41': 'uniques-41', '52': 'uniques-52', '65': 'uniques'}  # level: f
 
 def tried_sums(level='65'):
     folder = os.path.join(ROOT, 'data', 'sums', TRIED_AT[level])
-    return [J('data', 'sums', TRIED_AT[level], f) for f in sorted(os.listdir(folder))]
+    return [J('data', 'sums', TRIED_AT[level], f) for f in sorted(os.listdir(folder)) if os.path.exists(os.path.join(ROOT, 'content', f))]   # sums can be ready before their page is
 
 
 def tried_shown(name, r):
@@ -1315,6 +1317,8 @@ def make_jewels():
     rows, rings, lasts = [], {}, []
     folder = os.path.join(ROOT, 'data', 'sums', 'jewel')
     for f in sorted(os.listdir(folder)):
+        if not os.path.exists(os.path.join(ROOT, 'content', f)):   # sums can be ready before their page is
+            continue
         d = J('data', 'sums', 'jewel', f)
         page = J('data', 'pages', d['id'] + '.json')
         level = page['byLevel'][str(d['level'])]

@@ -32,7 +32,7 @@
   ],
   [
    "They leave out",
-   "staying alive, the other two darts, and the chunks of ice"
+   "staying alive, the other two darts, which are for other enemies, and the chunks of ice"
   ]
  ],
  "steps": [
@@ -206,7 +206,7 @@
     "text": "Then throw the darts at the chilled enemy. Each one that hits breaks into two chunks of ice, and those hit too."
    }
   ],
-  "note": "The numbers count one dart of the three, on an enemy that isn’t Chilled. Each chunk of ice hits a little harder than a dart, so against a Chilled enemy one dart is worth about three. Whether all three darts hit the same enemy isn’t something we have seen."
+  "note": "The numbers count one dart of the three, on an enemy that isn’t Chilled. Each chunk of ice hits a little harder than a dart, so against a Chilled enemy one dart is worth more than three. The game’s rule is that only one of the three can hit the same enemy, and nothing in this skill’s text says otherwise. The others are for the enemies beside it."
  },
  "fixes": [
   {
@@ -216,7 +216,7 @@
   },
   {
    "symptom": "You run out of Mana",
-   "fix": "Drink a Mana flask between fights. One cast costs {last.cost} Mana by the end, up from {first.cost}, and no step here adds Mana. You can keep going for {last.lasts} seconds without stopping.",
+   "fix": "Drink a Mana flask between fights. One cast costs {last.cost} Mana by the end, up from {first.cost}, and no step here adds much Mana. You can keep going for {last.lasts} seconds without stopping.",
    "step": null
   },
   {
@@ -236,5 +236,8 @@
   "Freeze"
  ],
  "counts": "one dart on one enemy that is not Chilled, cast over and over. The other two darts and the chunks of ice are not in the numbers.",
- "workedOn": "2026-12-28"
+ "workedOn": "2026-12-28",
+ "ownMind": {
+  "Freezing Mark": "Only after you Freeze the enemy you marked. Then you deal extra Cold damage for 10 seconds. Marking another enemy in that time ends it. The Mark costs 56 Mana. Frost Darts can’t Freeze anything, so another Cold skill has to do it."
+ }
 }

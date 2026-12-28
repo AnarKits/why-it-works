@@ -203,12 +203,12 @@
   },
   {
    "symptom": "You miss a lot",
-   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 shots land. These steps bring that to {last.hitChance}. The sums count none from gear.",
+   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 shots land. These steps bring that to {last.hitChance}. The sums count none from gear, and they put the enemy 2 metres away. The further off it is, the more you miss.",
    "step": 7
   },
   {
    "symptom": "You run out of Mana",
-   "fix": "You pay Mana the whole time you hold. One shot costs about {last.cost} by the end, up from {first.cost}, and no step here adds Mana. Drink a Mana flask between shots.",
+   "fix": "You pay Mana the whole time you hold. One shot costs about {last.cost} by the end, up from {first.cost}, and no step here adds much Mana. Drink a Mana flask between shots.",
    "step": null
   },
   {

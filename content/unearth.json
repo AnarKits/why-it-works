@@ -201,7 +201,7 @@
      "shape": "gem",
      "type": "physical"
     },
-    "text": "Then cast it over the bodies. Each {w:Corpses|corpse} becomes a Bone Construct that fights for you for 15 seconds, up to 16 of them. Big bodies make more than one."
+    "text": "Then cast it over the bodies. Each {w:Corpses|corpse} becomes a Bone Construct that fights for you for 15 seconds, up to 16 of them, or 18 once the gem is level 16. Big bodies make more than one."
    }
   ],
   "note": "The numbers count the spikes and nothing else. The Bone Constructs do their own damage, and this page doesn’t have it yet. On a boss there may be no bodies to use, so the spikes are what you can count on there."
@@ -209,7 +209,7 @@
  "fixes": [
   {
    "symptom": "No Minions appear",
-   "fix": "They are made from bodies. Something has to die first, inside the 6 metres the spikes reach.",
+   "fix": "They are made from bodies. Something has to die first, close enough for the spikes to reach it. That is 6 metres, or less once you have Concentrated Area.",
    "step": null
   },
   {
@@ -234,5 +234,8 @@
   "Minions"
  ],
  "counts": "the spikes on one enemy, cast over and over. The Bone Constructs are not in the numbers.",
- "workedOn": "2026-12-28"
+ "workedOn": "2026-12-28",
+ "ownMind": {
+  "Bonemeld": "It gives Unearth one or two more levels, because the game counts Unearth as a Minion skill. We count two."
+ }
 }

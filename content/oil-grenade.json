@@ -1,0 +1,244 @@
+{
+ "slug": "oil-grenade",
+ "kind": "skill",
+ "name": "Oil Grenade",
+ "class": "Mercenary",
+ "type": "physical",
+ "use": "attack",
+ "weaponWord": "crossbow",
+ "review": "light",
+ "statusNote": "Lightly reviewed: the steps come from a ranking and were read through once.",
+ "lead": "Cover them in oil. They slow down, and the next fire you throw catches.",
+ "facts": [
+  [
+   "Kind",
+   "Physical crossbow attack with a cooldown. {w:Oil Grenade|Read it in the game’s words}"
+  ],
+  [
+   "One grenade",
+   "is ready every {first.time} seconds, and bursts when it hits an enemy, or after 1.6 seconds"
+  ],
+  [
+   "Damage before",
+   "{first.dps} a second, with the crossbow in step 1 and nothing else helping"
+  ],
+  [
+   "Damage after",
+   "{r9.dps} a second once every step is done, or {last.dps} with a costly fifth socket"
+  ],
+  [
+   "The steps take",
+   "a crossbow, four support gems, {points} passive points and about {exBefore} Exalted in orbs"
+  ],
+  [
+   "They leave out",
+   "staying alive, everything the oil does, the grenades you start a fight with, and Accuracy from gear: {last.hitChance} in 100 grenades land"
+  ]
+ ],
+ "steps": [
+  {
+   "id": "weapon",
+   "kind": "weapon",
+   "name": "Get a crossbow with Physical Damage",
+   "short": "The start",
+   "adds": "the start",
+   "why": "An attack hits with its weapon’s damage, so every later step multiplies the crossbow’s Physical lines. With this crossbow one grenade carries {lo} to {hi} Physical damage, before the boss’s Armour takes its share.",
+   "catch": null,
+   "costs": "What a crossbow like this costs changes by the day. The search shows it.",
+   "get": "The search under “What you wear” finds one for your level."
+  },
+  {
+   "kind": "support",
+   "name": "Concentrated Area",
+   "short": "Half the area",
+   "why": "Half the area, for 30% more damage from the blast. At higher levels you gain more than that, because a harder hit loses less to Armour.",
+   "catch": "The oil covers half as much ground, and the oil is why you throw it. Swap it out for clearing."
+  },
+  {
+   "kind": "support",
+   "name": "Brutality II",
+   "why": "Adds 30% of the hit again as Physical damage. A harder hit also loses less to Armour, so you gain more than that.",
+   "catch": "It halves Elemental damage. This skill deals none of its own, so only Fire, Cold or Lightning lines on your crossbow would lose by it. One grenade now costs {cost} Mana, up from {prev.cost}.",
+   "short": "A little more Mana"
+  },
+  {
+   "kind": "support",
+   "name": "Cooldown Recovery I",
+   "why": "A new grenade is ready every {time} seconds instead of every {prev.time}.",
+   "catch": "It makes no single grenade stronger. One grenade now costs {cost} Mana, up from {prev.cost}.",
+   "orb": "lesser"
+  },
+  {
+   "kind": "support",
+   "name": "Chaos Attunement",
+   "why": "Adds a fifth of the hit again as Chaos damage. The boss’s Armour stops much of your Physical damage and none of this, so you gain more than a fifth.",
+   "catch": "One grenade now costs {cost} Mana, up from {prev.cost}.",
+   "orb": "greater"
+  },
+  {
+   "kind": "passive",
+   "name": "Ricochet",
+   "note": "Its chance to Chain does nothing here: grenades can’t Chain."
+  },
+  {
+   "kind": "passive",
+   "name": "Volatile Catalyst",
+   "why": "With the small passive on the way, a grenade comes back every {time} seconds instead of every {prev.time}. The blast is a little wider too."
+  },
+  {
+   "kind": "passive",
+   "name": "Careful Aim"
+  },
+  {
+   "kind": "passive",
+   "name": "Heavy Ammunition",
+   "note": "Its Stun Buildup line is not in the numbers."
+  },
+  {
+   "kind": "support",
+   "name": "Deliberation",
+   "why": "A fifth more damage. A harder hit also loses less to Armour, so you gain a little more than that.",
+   "catch": "You move slower while you throw. The game’s line reads “30% more Movement Speed penalty while using Supported Skills”.",
+   "orb": "perfect",
+   "optional": true
+  }
+ ],
+ "sockets": [
+  {
+   "skill": "Oil Grenade",
+   "type": "physical",
+   "supports": "steps"
+  }
+ ],
+ "gear": [
+  {
+   "slot": "weapon",
+   "label": "Weapon",
+   "text": "Crossbow with Physical Damage",
+   "sub": "Step {wstep}.",
+   "trade": "weapon"
+  },
+  {
+   "slot": "offhand",
+   "label": "Off hand",
+   "text": "Taken by the crossbow"
+  },
+  {
+   "slot": "body",
+   "label": "Body armour",
+   "text": "Life and Resistances",
+   "life": "armour.chest",
+   "linkWord": "body armour"
+  },
+  {
+   "slot": "helmet",
+   "label": "Helmet",
+   "text": "Life and Resistances",
+   "life": "armour.helmet",
+   "linkWord": "helmets"
+  },
+  {
+   "slot": "gloves",
+   "label": "Gloves",
+   "text": "Life and Resistances",
+   "life": "armour.gloves",
+   "linkWord": "gloves"
+  },
+  {
+   "slot": "boots",
+   "label": "Boots",
+   "text": "Life and Resistances",
+   "life": "armour.boots",
+   "linkWord": "boots"
+  },
+  {
+   "slot": "belt",
+   "label": "Belt",
+   "text": "Life and Resistances",
+   "life": "accessory.belt",
+   "linkWord": "belts"
+  },
+  {
+   "slot": "amulet",
+   "label": "Amulet",
+   "text": "Life and Resistances",
+   "life": "accessory.amulet",
+   "linkWord": "amulets"
+  },
+  {
+   "slot": "ring1",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  },
+  {
+   "slot": "ring2",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  }
+ ],
+ "gearNote": "The searches ask only for Life and at least one Resistance. Accuracy on your gear would land more attacks: the sums count none.",
+ "plays": {
+  "steps": [
+   {
+    "name": "Oil Grenade",
+    "card": "Oil Grenade",
+    "mark": {
+     "shape": "gem",
+     "type": "physical"
+    },
+    "text": "Throw it first. Everything in the oil moves 40% slower and loses Elemental Resistance, which the game calls {w:Exposure}."
+   },
+   {
+    "name": "Explosive Grenade",
+    "card": "Explosive Grenade",
+    "mark": {
+     "shape": "gem",
+     "type": "fire"
+    },
+    "text": "Then throw this. Its blast sets the oil on fire. It has its own page."
+   }
+  ],
+  "note": "You start with three grenades ready. The numbers count the grenade’s own small hit. The burning oil, and the 30% Resistance it takes off (half of that on a boss), are what it is for, and they aren’t in them."
+ },
+ "fixes": [
+  {
+   "symptom": "The oil doesn’t burn",
+   "fix": "An enemy that is {w:Ignite|Ignited} lights it, and so does burning ground or a Detonator skill such as Explosive Grenade. A Fire hit that sets nothing alight doesn’t.",
+   "step": null
+  },
+  {
+   "symptom": "You miss a lot",
+   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land. These steps bring that to {last.hitChance}, and Accuracy on gear raises it further. The sums count none.",
+   "step": 8
+  },
+  {
+   "symptom": "You have no grenades left",
+   "fix": "One comes back every {last.time} seconds by the end. Use another skill in between.",
+   "step": null
+  },
+  {
+   "symptom": "You keep dying",
+   "fix": "See Staying alive, below. The steps here add barely any Life and no Resistances.",
+   "step": null
+  }
+ ],
+ "sure": [
+  "Every number here is a sum, not a test. Nobody has played these steps through for us yet. Open any step to see how its number is made.",
+  "The sums are done with Path of Building, a free calculator, for a level {level} {class} with a level {gem} Oil Grenade, against a boss with 50% Resistances. The crossbow is the least the search asks for. The sums count no Accuracy from gear, so once you have some, more of your attacks will land than they say. Your Mana is counted as {mana} in all, part of it from stand-in gear. Orb prices are poe.ninja’s, from {priceDate}.",
+  "The calculator ranked what helps most. We picked these steps from its ranking and read them through once. Comet’s page was gone over step by step. This one hasn’t been yet, so treat the order as a first answer."
+ ],
+ "words": [
+  "Oil Grenade",
+  "Oil Ground",
+  "Exposure",
+  "Detonator Skills",
+  "Accuracy"
+ ],
+ "counts": "one grenade’s own hit on one enemy each time one is ready. The oil is not in the numbers.",
+ "workedOn": "2026-12-28",
+ "ready": true
+}

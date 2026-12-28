@@ -1,0 +1,240 @@
+{
+ "slug": "fury-of-the-mountain",
+ "kind": "skill",
+ "name": "Fury of the Mountain",
+ "class": "Druid",
+ "type": "fire",
+ "use": "attack",
+ "weaponWord": "talisman",
+ "review": "light",
+ "statusNote": "Lightly reviewed: the steps come from a ranking and were read through once.",
+ "lead": "Turn into a bear and pound the ground until it cracks and burns.",
+ "facts": [
+  [
+   "Kind",
+   "Fire attack you hold down, used as a Bear. {w:Fury of the Mountain|Read it in the game’s words}"
+  ],
+  [
+   "One pound",
+   "takes {first.time} seconds"
+  ],
+  [
+   "Damage before",
+   "{first.dps} a second, with the talisman in step 1 and nothing else helping"
+  ],
+  [
+   "Damage after",
+   "{r9.dps} a second once every step is done, or {last.dps} with a costly fifth socket"
+  ],
+  [
+   "The steps take",
+   "a talisman, four support gems, {points} passive points and about {exBefore} Exalted in orbs"
+  ],
+  [
+   "They leave out",
+   "staying alive, Rage, cracks that miss, and Accuracy from gear: {r9.hitChance} in 100 hits land"
+  ]
+ ],
+ "steps": [
+  {
+   "id": "weapon",
+   "kind": "weapon",
+   "name": "Get a talisman with Physical Damage",
+   "short": "The start",
+   "adds": "the start",
+   "why": "An attack hits with its weapon’s damage, so every later step multiplies the talisman’s Physical lines. Fury of the Mountain turns 80% of that Physical damage into Fire: with this talisman one pound carries {lo} to {hi} Fire, and the rest stays Physical.",
+   "catch": null,
+   "costs": "What a talisman like this costs changes by the day. The search shows it.",
+   "get": "The search under “What you wear” finds one for your level."
+  },
+  {
+   "kind": "support",
+   "name": "Elemental Penetration",
+   "short": "A little more Mana",
+   "why": "The boss shrugs off half your Fire damage. This cuts through 30 of that 50%, so four fifths lands instead of half.",
+   "catch": "Against enemies with less Resistance it adds less."
+  },
+  {
+   "kind": "support",
+   "name": "Concentrated Area",
+   "why": "Half the area, for 30% more damage.",
+   "catch": "The cracks are narrower, and they already go where they like. Swap it out for clearing.",
+   "short": "Half the area"
+  },
+  {
+   "kind": "support",
+   "name": "Fire Attunement",
+   "why": "Adds a quarter of the hit again as Fire damage.",
+   "catch": "It halves Cold and Lightning damage, so only Cold or Lightning lines on your talisman would lose by it.",
+   "orb": "lesser"
+  },
+  {
+   "kind": "support",
+   "name": "Chaos Attunement",
+   "why": "Adds a fifth of the hit again as Chaos damage, which this page’s boss doesn’t resist.",
+   "catch": "You burn through Mana faster while you pound.",
+   "orb": "greater"
+  },
+  {
+   "kind": "passive",
+   "name": "Guardian of the Wilds",
+   "note": "Its extra damage of a random Element is counted as an average."
+  },
+  {
+   "kind": "passive",
+   "name": "Harbinger of Disaster"
+  },
+  {
+   "kind": "passive",
+   "name": "Primal Spirit",
+   "note": "It works only while you’re Shapeshifted, and this skill Shapeshifts you."
+  },
+  {
+   "kind": "passive",
+   "name": "Personal Touch"
+  },
+  {
+   "kind": "support",
+   "name": "Heightened Accuracy I",
+   "why": "Half as much Accuracy again, so {hitChance} in 100 attacks land instead of {prev.hitChance}.",
+   "catch": "Probably worth less once your gear has Accuracy of its own.",
+   "orb": "perfect",
+   "optional": true
+  }
+ ],
+ "sockets": [
+  {
+   "skill": "Fury of the Mountain",
+   "type": "fire",
+   "supports": "steps"
+  }
+ ],
+ "gear": [
+  {
+   "slot": "weapon",
+   "label": "Weapon",
+   "text": "Talisman with Physical Damage",
+   "sub": "Step {wstep}.",
+   "trade": "weapon"
+  },
+  {
+   "slot": "offhand",
+   "label": "Off hand",
+   "text": "Taken by the talisman"
+  },
+  {
+   "slot": "body",
+   "label": "Body armour",
+   "text": "Life and Resistances",
+   "life": "armour.chest",
+   "linkWord": "body armour"
+  },
+  {
+   "slot": "helmet",
+   "label": "Helmet",
+   "text": "Life and Resistances",
+   "life": "armour.helmet",
+   "linkWord": "helmets"
+  },
+  {
+   "slot": "gloves",
+   "label": "Gloves",
+   "text": "Life and Resistances",
+   "life": "armour.gloves",
+   "linkWord": "gloves"
+  },
+  {
+   "slot": "boots",
+   "label": "Boots",
+   "text": "Life and Resistances",
+   "life": "armour.boots",
+   "linkWord": "boots"
+  },
+  {
+   "slot": "belt",
+   "label": "Belt",
+   "text": "Life and Resistances",
+   "life": "accessory.belt",
+   "linkWord": "belts"
+  },
+  {
+   "slot": "amulet",
+   "label": "Amulet",
+   "text": "Life and Resistances",
+   "life": "accessory.amulet",
+   "linkWord": "amulets"
+  },
+  {
+   "slot": "ring1",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  },
+  {
+   "slot": "ring2",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  }
+ ],
+ "gearNote": "The searches ask only for Life and at least one Resistance. Accuracy on your gear would land more attacks: the sums count none.",
+ "plays": {
+  "steps": [
+   {
+    "name": "Fury of the Mountain",
+    "card": "Fury of the Mountain",
+    "mark": {
+     "shape": "gem",
+     "type": "fire"
+    },
+    "text": "Get close, face the pack and hold the button down. Each pound sends a crack of molten rock out in front of you, and it wanders as it goes. Up to 12 can be open at once."
+   },
+   {
+    "name": "Furious Slam",
+    "card": "Furious Slam",
+    "mark": {
+     "shape": "gem",
+     "type": "physical"
+    },
+    "text": "Your hits give you 3 {w:Rage} at a time, at most twice a second. Spend 10 of it on this for a much bigger slam. It has its own page."
+   }
+  ],
+  "note": "The numbers count one hit on one enemy for each pound. The cracks wander, so on a small enemy some will miss and on a big one you may do better. How often isn’t something we have seen."
+ },
+ "fixes": [
+  {
+   "symptom": "The cracks go past them",
+   "fix": "They travel at random in front of you. Stand right up against the enemy, where they all start.",
+   "step": null
+  },
+  {
+   "symptom": "You miss a lot",
+   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land, and the first nine steps don’t change that. The costly tenth brings it to {last.hitChance}. The sums count no Accuracy from gear.",
+   "step": 10
+  },
+  {
+   "symptom": "You run out of Mana",
+   "fix": "It drinks Mana for as long as you hold it. Stop between packs and it comes back, or drink a Mana flask.",
+   "step": null
+  },
+  {
+   "symptom": "You keep dying",
+   "fix": "See Staying alive, below. The steps here add barely any Life and no Resistances.",
+   "step": null
+  }
+ ],
+ "sure": [
+  "Every number here is a sum, not a test. Nobody has played these steps through for us yet. Open any step to see how its number is made.",
+  "The sums are done with Path of Building, a free calculator, for a level {level} {class} with a level {gem} Fury of the Mountain, against a boss with 50% Resistances. The talisman is the least the search asks for. The sums count no Accuracy from gear, so once you have some, more of your attacks will land than they say. Your Mana is counted as {mana} in all, part of it from stand-in gear. Orb prices are poe.ninja’s, from {priceDate}.",
+  "The calculator ranked what helps most. We picked these steps from its ranking and read them through once. Comet’s page was gone over step by step. This one hasn’t been yet, so treat the order as a first answer."
+ ],
+ "words": [
+  "Fury of the Mountain",
+  "Rage",
+  "Accuracy"
+ ],
+ "counts": "one hit on one enemy for each pound, held down the whole time. The Rage it gives is not in the numbers.",
+ "workedOn": "2026-12-28"
+}
