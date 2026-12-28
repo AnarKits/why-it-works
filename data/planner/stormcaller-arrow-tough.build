@@ -11,65 +11,41 @@
    ]
   },
   {
-   "id": "projectiles22",
+   "id": "dexterity17",
    "level_interval": [
-    3,
+    15,
     100
-   ]
+   ],
+   "additional_text": "Allocate Dexterity"
   },
   {
-   "id": "projectiles8",
+   "id": "dexterity16",
    "level_interval": [
-    8,
+    15,
     100
-   ]
+   ],
+   "additional_text": "Allocate Dexterity"
   },
   {
-   "id": "projectiles14",
+   "id": "dexterity15",
    "level_interval": [
-    8,
+    15,
     100
-   ]
+   ],
+   "additional_text": "Allocate Dexterity"
   },
   {
-   "id": "ranger_huntress_notable2",
+   "id": "dexterity18",
    "level_interval": [
-    8,
+    15,
     100
-   ]
-  },
-  {
-   "id": "projectiles16",
-   "level_interval": [
-    8,
-    100
-   ]
-  },
-  {
-   "id": "projectiles23",
-   "level_interval": [
-    8,
-    100
-   ]
-  },
-  {
-   "id": "projectiles17",
-   "level_interval": [
-    9,
-    100
-   ]
-  },
-  {
-   "id": "ranged6",
-   "level_interval": [
-    10,
-    100
-   ]
+   ],
+   "additional_text": "Allocate Dexterity"
   },
   {
    "id": "dexterity19",
    "level_interval": [
-    16,
+    15,
     100
    ],
    "additional_text": "Allocate Dexterity"
@@ -77,7 +53,7 @@
   {
    "id": "dexterity20",
    "level_interval": [
-    16,
+    15,
     100
    ],
    "additional_text": "Allocate Dexterity"
@@ -85,7 +61,7 @@
   {
    "id": "attributes29",
    "level_interval": [
-    16,
+    15,
     100
    ],
    "additional_text": "Allocate Dexterity"
@@ -93,7 +69,7 @@
   {
    "id": "dexterity34",
    "level_interval": [
-    16,
+    15,
     100
    ],
    "additional_text": "Allocate Dexterity"
@@ -101,7 +77,7 @@
   {
    "id": "attributes36",
    "level_interval": [
-    16,
+    15,
     100
    ],
    "additional_text": "Allocate Dexterity"
@@ -109,7 +85,7 @@
   {
    "id": "dexterity12_",
    "level_interval": [
-    16,
+    15,
     100
    ],
    "additional_text": "Allocate Dexterity"
@@ -117,59 +93,80 @@
   {
    "id": "projectiles24",
    "level_interval": [
-    16,
+    15,
     100
    ]
   },
   {
    "id": "projectiles25",
    "level_interval": [
-    16,
+    15,
     100
    ]
   },
   {
    "id": "projectiles30",
    "level_interval": [
-    16,
+    15,
     100
    ]
   },
   {
    "id": "elemental_attacks6",
    "level_interval": [
-    17,
+    16,
     100
    ]
   },
   {
    "id": "elemental_attacks8",
    "level_interval": [
-    17,
+    16,
     100
    ]
   },
   {
    "id": "evasion17_",
    "level_interval": [
-    19,
+    16,
     100
    ]
   },
   {
    "id": "evasion31",
    "level_interval": [
-    19,
+    16,
     100
    ]
   },
   {
    "id": "dexterity54",
    "level_interval": [
-    33,
+    19,
     100
    ],
    "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "attack6",
+   "level_interval": [
+    19,
+    100
+   ]
+  },
+  {
+   "id": "attack3",
+   "level_interval": [
+    19,
+    100
+   ]
+  },
+  {
+   "id": "attack5",
+   "level_interval": [
+    19,
+    100
+   ]
   },
   {
    "id": "dexterity55",
@@ -291,6 +288,13 @@
   },
   {
    "id": "mana19",
+   "level_interval": [
+    33,
+    100
+   ]
+  },
+  {
+   "id": "ranger_huntress_notable2",
    "level_interval": [
     33,
     100
@@ -444,33 +448,33 @@
    ]
   },
   {
-   "id": "attack6",
-   "level_interval": [
-    51,
-    100
-   ]
-  },
-  {
-   "id": "attack3",
-   "level_interval": [
-    51,
-    100
-   ]
-  },
-  {
-   "id": "attack5",
-   "level_interval": [
-    51,
-    100
-   ]
-  },
-  {
    "id": "dexterity82_",
    "level_interval": [
-    58,
+    52,
     100
    ],
    "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "azmerianimals38",
+   "level_interval": [
+    52,
+    100
+   ]
+  },
+  {
+   "id": "azmerianimals39",
+   "level_interval": [
+    52,
+    100
+   ]
+  },
+  {
+   "id": "azmerianimals42",
+   "level_interval": [
+    52,
+    100
+   ]
   },
   {
    "id": "dexterity81",
@@ -576,77 +580,77 @@
    ]
   },
   {
-   "id": "evasion_and_energy_shield5",
+   "id": "accuracy31",
+   "level_interval": [
+    61,
+    100
+   ]
+  },
+  {
+   "id": "deflect39",
    "level_interval": [
     62,
+    100
+   ]
+  },
+  {
+   "id": "deflect38",
+   "level_interval": [
+    62,
+    100
+   ]
+  },
+  {
+   "id": "deflect41",
+   "level_interval": [
+    62,
+    100
+   ]
+  },
+  {
+   "id": "evasion_and_energy_shield5",
+   "level_interval": [
+    65,
     100
    ]
   },
   {
    "id": "evasion_and_energy_shield8",
    "level_interval": [
-    62,
+    65,
     100
    ]
   },
   {
    "id": "evasion_and_energy_shield22",
    "level_interval": [
-    62,
+    65,
     100
    ]
   },
   {
    "id": "evasion_and_energy_shield11",
    "level_interval": [
-    62,
+    65,
     100
    ]
   },
   {
-   "id": "evasion_and_energy_shield7",
-   "level_interval": [
-    63,
-    100
-   ]
-  },
-  {
-   "id": "accuracy37",
-   "level_interval": [
-    64,
-    100
-   ]
-  },
-  {
-   "id": "evasion_and_energy_shield33",
+   "id": "monkchakra16",
    "level_interval": [
     65,
     100
    ]
   },
   {
-   "id": "evasion_and_energy_shield32",
+   "id": "monkchakra17_",
    "level_interval": [
     65,
     100
    ]
   },
   {
-   "id": "evasion_and_energy_shield31",
-   "level_interval": [
-    65,
-    100
-   ]
-  },
-  {
-   "id": "evasion_and_energy_shield36",
-   "level_interval": [
-    65,
-    100
-   ]
-  },
-  {
-   "id": "evasion_and_energy_shield30",
+   "id": "monkchakra18",
    "level_interval": [
     65,
     100

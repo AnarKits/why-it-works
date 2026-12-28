@@ -80,6 +80,15 @@ What follows is the record up to 27 December.
 
 **The feel direction** is in `feel-guide.md` (Look), with the late change dated there.
 
+**Parked by the owner, 28 December 2026** ("hold off on all that till you feel this tool is ready"). Bring these up when the pages are ready for release, not before:
+
+- A new name: one with punch, not already taken, not tied to Path of Exile, because the site may cover other games later.
+- A grammar pass over the whole site.
+- A typeface that sits closer to the look of the official trade site. Check first which font that is and whether its licence lets us use it; otherwise find an open one like it.
+- An AI built into the site. Settle first who pays for each question and how answers are held to the sums.
+- A patch note summary that shows which values changed after a patch or hotfix. Our own data for two game versions can be compared, which gives exact numbers without reading anyone's site.
+- Take this project's lessons into the dev-team skill, worded for any project. They are gathered under Retro; the owner decides on each.
+
 ## Next
 
 1. The owner's sign-off on this checkpoint. Nothing more is built before it.
@@ -214,6 +223,7 @@ One row per decision. "Owner" is the person the project belongs to. Rows dated "
 | 28 Dec 2026 | The tabs are shown for the skills not worked out as well, at gem level 14. The Skeletal minions have none in the calculator’s data, so they show nothing extra. | A newcomer reads a skill before anyone has worked it out | producer |
 | 28 Dec 2026 | Whirling Assault looked at and left out: the game says a series of strikes, the calculator counts one hit in each use of about 2 seconds, so the figure would be several times too low. Tapping a skill’s name now shows its tabs too. | No false numbers | producer |
 | 28 Dec 2026 | A passive tree builder (`tools/sums/treeplan.py`): it places all 88 points a character has at level 65, not a short list of steps. A fast search proposes trees, Path of Building measures each one, and a second program takes the finished tree one passive at a time and must land on the same figure. Left out: keystones, ascendancy passives, and passives that pay only some of the time. Two trees for each skill (damage and staying alive equal, and a sturdier one), and one with a jewel where it wins. Jewels moved from a note at the foot of the builds list into the trees. Each tree can be downloaded for the game’s own Build Planner, laid out as Grinding Gear Games’ page says; no file has been opened in the game. | The owner asked for an accurate tree builder, and for jewels inside a build’s tree | the owner, producer |
+| 28 Dec 2026 | Checks on the tree builder: a fresh checker reproduced the figures and found five gaps, all closed (what the gear stands for, the enemy’s distance, the sturdier jewel tree, Mana for skills paid by the second, where From Nothing drops). A slip of the producer’s in the Mana fix counted the cost twice for 23 trees; all were made again, and the page script now stops if two programs disagree on how long the Mana lasts. Every keystone within 14 points was tried on each tree: only Resolute Technique raised damage. Each build’s ascendancy passives were measured on its full tree, within the 8 points a player gets. A ranking of ascendancies was tried and dropped: the calculator counts too little of what they do. | Producer |
 
 ## Snapshots
 
@@ -247,3 +257,5 @@ From the retro answers above. The owner decides on each; none has been made, and
 9. **A one-line update brief to the product lead** in the same round a decision changes In, Out or a success check (product lead).
 10. **A fault sent to a builder carries the screenshot's path and the window size** (site builder).
 11. **One producer, one job** (producer; checked fact: the data contract moved under two helpers while the producer was also the data builder and the architect). In Staffing: when the producer covers a builder's or the architect's work, say so at kickoff as a cost, and settle that job's files before briefing anyone who reads them.
+12. **A fix gets the same check as the thing it fixes** (producer; checked fact: a one-line correction to a cost, made on a reviewer's finding, counted another skill's cost twice, and an hour passed before a second calculation showed it). In `jobs/builder.md` and `jobs/reviewer.md`: after a fix, compare the figure with one the project already trusts, on a case the fix was not meant to change.
+13. **An independent look at the method before it is run on everything** (producer; checked fact: the checker found a missing cost and unstated assumptions while 12 of 43 results were done, which cost five reruns instead of 43). In SKILL.md, Full build: when a job will be repeated many times, a fresh reviewer tests the first few before the rest are started.

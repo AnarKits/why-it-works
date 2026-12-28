@@ -59,6 +59,7 @@ ${table}
 ${backdrop(f.plans.map(p => p.tree), 'ft-back')}
 ${body(page, hard, ctx)}
 ${jewel ? '' : `<div class="sure"><p>${P.rich(F.noJewel, ctx)}</p></div>`}
+${f.keys.length ? `<div class="sure">${f.keys.map(k => `<p>${P.rich(F.keys[k.name](Object.assign({}, k, { d: k.d.map(P.dmg), hit: k.hit.map(P.num) })), ctx)}</p>`).join('')}</div>` : ''}
 ${more}
 <details class="q"><summary><span>${esc(F.sureHead)}</span></summary><div class="q-a">${F.sure(Object.assign({ attack: page.use === 'attack' }, f)).concat(F.fileHow).map(x => `<p>${esc(x)}</p>`).join('')}</div></details>
 </section>`;

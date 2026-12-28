@@ -538,7 +538,18 @@ def full_part(c, words, start_id, over):
     if tj and tj['alive'] > tough['alive']:
         out[-1]['better'] = {'name': tj['by']['name'], 'what': tj['by']['what'], 'd': tj['figures']['d']}
         words[tj['by']['name']] = card(tj['by']['name'])
-    return {'level': d['level'], 'points': d['budget'], 'gear': gear, 'far': d['far'], 'mana': 'from Mana before Life' in said, 'boss': 'Unique Enem' in said, 'after': 'to cause an Aftershock' in said and d['id'] in ('sunder', 'earthshatter', 'rolling-slam', 'furious-slam', 'volcanic-fissure', 'leap-slam', 'falling-thunder', 'vaulting-impact'), 'now': {'points': d['page']['points'], 'pick': d['page']['pick'], **big(d['page']['figures'])}, 'plans': out}
+    # the two keystones that move our sums, where they are near enough to be worth the walk
+    keys, kb = [], J('data', 'sums', 'treekeys', c['slug'] + '.json')
+    assert abs(kb['before']['d'] / hard['figures']['d'] - 1) < 1e-9, ('run run-treekeys.sh again', c['slug'])
+    # a second program's count of how long the Mana lasts must agree with the planner's
+    dry = kb['before']['lasts'] if kb['before']['lasts'] >= 0 else 9999
+    assert abs(dry - hard['dry']) <= 0.01 * dry + 0.1, ('the two counts of Mana differ', c['slug'], dry, hard['dry'])
+    for r in kb['rows']:
+        a, b = r['after'], kb['before']
+        if r['name'] == 'Resolute Technique' and a['d'] >= b['d'] * 1.03 or r['name'] == 'Mind Over Matter' and r['points'] <= 3 and a['hit'] >= b['hit'] * 1.05:
+            keys.append({'name': r['name'], 'points': r['points'], 'd': [b['d'], a['d']], 'hit': [round(b['hit']), round(a['hit'])], 'chance': round(b['chance'])})
+            words[r['name']] = card(r['name']); assert words[r['name']], r['name']
+    return {'level': d['level'], 'points': d['budget'], 'keys': keys, 'gear': gear, 'far': d['far'], 'mana': 'from Mana before Life' in said, 'boss': 'Unique Enem' in said, 'after': 'to cause an Aftershock' in said and d['id'] in ('sunder', 'earthshatter', 'rolling-slam', 'furious-slam', 'volcanic-fissure', 'leap-slam', 'falling-thunder', 'vaulting-impact'), 'now': {'points': d['page']['points'], 'pick': d['page']['pick'], **big(d['page']['figures'])}, 'plans': out}
 
 
 def alive(level_out, last, cls):

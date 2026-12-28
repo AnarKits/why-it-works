@@ -4,70 +4,89 @@
  "description": "Ranger. 88 passive points, all you have at level 65: damage and staying alive counted the same, in the order to take them. Worked out with Path of Building, not yet played. No ascendancy passives and no keystones are in it.",
  "passives": [
   {
-   "id": "projectiles15",
-   "level_interval": [
-    2,
-    100
-   ]
-  },
-  {
-   "id": "projectiles22",
-   "level_interval": [
-    3,
-    100
-   ]
-  },
-  {
-   "id": "projectiles8",
-   "level_interval": [
-    8,
-    100
-   ]
-  },
-  {
-   "id": "projectiles14",
-   "level_interval": [
-    8,
-    100
-   ]
-  },
-  {
-   "id": "ranger_huntress_notable2",
-   "level_interval": [
-    8,
-    100
-   ]
-  },
-  {
-   "id": "projectiles16",
-   "level_interval": [
-    8,
-    100
-   ]
-  },
-  {
-   "id": "projectiles23",
-   "level_interval": [
-    8,
-    100
-   ]
-  },
-  {
-   "id": "projectiles17",
-   "level_interval": [
-    9,
-    100
-   ]
-  },
-  {
-   "id": "ranged6",
+   "id": "evasion11",
    "level_interval": [
     10,
     100
    ]
   },
   {
-   "id": "dexterity19",
+   "id": "dexterity25",
+   "level_interval": [
+    10,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "dexterity24_",
+   "level_interval": [
+    10,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "dexterity23_",
+   "level_interval": [
+    10,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "dexterity31",
+   "level_interval": [
+    10,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "ranged1",
+   "level_interval": [
+    10,
+    100
+   ]
+  },
+  {
+   "id": "ranged2",
+   "level_interval": [
+    10,
+    100
+   ]
+  },
+  {
+   "id": "ranged4",
+   "level_interval": [
+    10,
+    100
+   ]
+  },
+  {
+   "id": "ranged31",
+   "level_interval": [
+    10,
+    100
+   ]
+  },
+  {
+   "id": "ranger_huntress_notable1",
+   "level_interval": [
+    11,
+    100
+   ]
+  },
+  {
+   "id": "dexterity22",
+   "level_interval": [
+    16,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "dexterity21",
    "level_interval": [
     16,
     100
@@ -91,9 +110,44 @@
    "additional_text": "Allocate Dexterity"
   },
   {
-   "id": "dexterity34",
+   "id": "attack35",
    "level_interval": [
     16,
+    100
+   ]
+  },
+  {
+   "id": "attack36",
+   "level_interval": [
+    16,
+    100
+   ]
+  },
+  {
+   "id": "elemental54",
+   "level_interval": [
+    16,
+    100
+   ]
+  },
+  {
+   "id": "elemental55",
+   "level_interval": [
+    16,
+    100
+   ]
+  },
+  {
+   "id": "elemental56",
+   "level_interval": [
+    16,
+    100
+   ]
+  },
+  {
+   "id": "dexterity34",
+   "level_interval": [
+    22,
     100
    ],
    "additional_text": "Allocate Dexterity"
@@ -101,7 +155,7 @@
   {
    "id": "attributes36",
    "level_interval": [
-    16,
+    22,
     100
    ],
    "additional_text": "Allocate Dexterity"
@@ -109,7 +163,7 @@
   {
    "id": "dexterity12_",
    "level_interval": [
-    16,
+    22,
     100
    ],
    "additional_text": "Allocate Dexterity"
@@ -117,136 +171,47 @@
   {
    "id": "projectiles24",
    "level_interval": [
-    16,
+    22,
     100
    ]
   },
   {
    "id": "projectiles25",
    "level_interval": [
-    16,
+    22,
     100
    ]
   },
   {
    "id": "projectiles30",
    "level_interval": [
-    16,
+    22,
     100
    ]
   },
   {
    "id": "elemental_attacks6",
    "level_interval": [
-    17,
+    24,
     100
    ]
   },
   {
    "id": "elemental_attacks8",
    "level_interval": [
-    17,
+    24,
     100
    ]
   },
   {
    "id": "elemental_attacks12",
    "level_interval": [
-    28,
+    25,
     100
    ]
   },
   {
-   "id": "attributes73",
-   "level_interval": [
-    28,
-    100
-   ],
-   "additional_text": "Allocate Dexterity"
-  },
-  {
-   "id": "dexterity63",
-   "level_interval": [
-    28,
-    100
-   ],
-   "additional_text": "Allocate Dexterity"
-  },
-  {
-   "id": "attributes43",
-   "level_interval": [
-    28,
-    100
-   ],
-   "additional_text": "Allocate Dexterity"
-  },
-  {
-   "id": "dexterity64",
-   "level_interval": [
-    28,
-    100
-   ],
-   "additional_text": "Allocate Dexterity"
-  },
-  {
-   "id": "attributes47",
-   "level_interval": [
-    28,
-    100
-   ],
-   "additional_text": "Allocate Dexterity"
-  },
-  {
-   "id": "elemental_attacks1",
-   "level_interval": [
-    28,
-    100
-   ]
-  },
-  {
-   "id": "elemental_attacks7",
-   "level_interval": [
-    28,
-    100
-   ]
-  },
-  {
-   "id": "elemental_attacks5",
-   "level_interval": [
-    28,
-    100
-   ]
-  },
-  {
-   "id": "lightning27",
-   "level_interval": [
-    28,
-    100
-   ]
-  },
-  {
-   "id": "lightning35",
-   "level_interval": [
-    28,
-    100
-   ]
-  },
-  {
-   "id": "elemental_attacks4",
-   "level_interval": [
-    33,
-    100
-   ]
-  },
-  {
-   "id": "elemental_attacks3",
-   "level_interval": [
-    33,
-    100
-   ]
-  },
-  {
-   "id": "attributes20-",
+   "id": "dexterity19",
    "level_interval": [
     33,
     100
@@ -254,142 +219,49 @@
    "additional_text": "Allocate Dexterity"
   },
   {
-   "id": "projectiles33",
+   "id": "dexterity36",
    "level_interval": [
     33,
     100
-   ]
+   ],
+   "additional_text": "Allocate Dexterity"
   },
   {
-   "id": "projectiles32",
+   "id": "dexterity38",
    "level_interval": [
     33,
     100
-   ]
+   ],
+   "additional_text": "Allocate Dexterity"
   },
   {
-   "id": "projectiles31",
+   "id": "dexterity39",
    "level_interval": [
     33,
     100
-   ]
+   ],
+   "additional_text": "Allocate Dexterity"
   },
   {
-   "id": "projectiles36",
+   "id": "dexterity40",
    "level_interval": [
     33,
     100
-   ]
+   ],
+   "additional_text": "Allocate Dexterity"
   },
   {
-   "id": "ranged42",
+   "id": "dexterity42",
    "level_interval": [
-    34,
-    100
-   ]
-  },
-  {
-   "id": "ranged41",
-   "level_interval": [
-    34,
-    100
-   ]
-  },
-  {
-   "id": "ranged37",
-   "level_interval": [
-    34,
-    100
-   ]
-  },
-  {
-   "id": "elemental_attacks2",
-   "level_interval": [
-    35,
-    100
-   ]
-  },
-  {
-   "id": "dexterity54",
-   "level_interval": [
-    39,
+    33,
     100
    ],
    "additional_text": "Allocate Dexterity"
   },
   {
-   "id": "attack6",
+   "id": "dexterity41",
    "level_interval": [
-    39,
-    100
-   ]
-  },
-  {
-   "id": "attack3",
-   "level_interval": [
-    39,
-    100
-   ]
-  },
-  {
-   "id": "attack5",
-   "level_interval": [
-    39,
-    100
-   ]
-  },
-  {
-   "id": "dexterity55",
-   "level_interval": [
-    46,
-    100
-   ],
-   "additional_text": "Allocate Dexterity"
-  },
-  {
-   "id": "dexterity52",
-   "level_interval": [
-    46,
-    100
-   ],
-   "additional_text": "Allocate Dexterity"
-  },
-  {
-   "id": "dexterity51",
-   "level_interval": [
-    46,
-    100
-   ],
-   "additional_text": "Allocate Dexterity"
-  },
-  {
-   "id": "attributes10",
-   "level_interval": [
-    46,
-    100
-   ],
-   "additional_text": "Allocate Dexterity"
-  },
-  {
-   "id": "dexterity50",
-   "level_interval": [
-    46,
-    100
-   ],
-   "additional_text": "Allocate Dexterity"
-  },
-  {
-   "id": "attributes34",
-   "level_interval": [
-    46,
-    100
-   ],
-   "additional_text": "Allocate Dexterity"
-  },
-  {
-   "id": "attributes27",
-   "level_interval": [
-    46,
+    33,
     100
    ],
    "additional_text": "Allocate Dexterity"
@@ -397,7 +269,7 @@
   {
    "id": "attributes26",
    "level_interval": [
-    46,
+    33,
     100
    ],
    "additional_text": "Allocate Dexterity"
@@ -405,26 +277,142 @@
   {
    "id": "attack18",
    "level_interval": [
-    46,
+    33,
     100
    ]
   },
   {
    "id": "mana_leech2",
    "level_interval": [
-    46,
+    33,
     100
    ]
   },
   {
    "id": "accuracy30",
    "level_interval": [
+    33,
+    100
+   ]
+  },
+  {
+   "id": "shock8",
+   "level_interval": [
+    33,
+    100
+   ]
+  },
+  {
+   "id": "shock7",
+   "level_interval": [
+    34,
+    100
+   ]
+  },
+  {
+   "id": "ranged6",
+   "level_interval": [
+    37,
+    100
+   ]
+  },
+  {
+   "id": "projectiles17",
+   "level_interval": [
+    37,
+    100
+   ]
+  },
+  {
+   "id": "projectiles23",
+   "level_interval": [
+    37,
+    100
+   ]
+  },
+  {
+   "id": "dexterity11",
+   "level_interval": [
+    41,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "attack13_",
+   "level_interval": [
+    41,
+    100
+   ]
+  },
+  {
+   "id": "attack14",
+   "level_interval": [
+    41,
+    100
+   ]
+  },
+  {
+   "id": "attack16",
+   "level_interval": [
+    41,
+    100
+   ]
+  },
+  {
+   "id": "dexterity10",
+   "level_interval": [
+    46,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "dexterity5",
+   "level_interval": [
+    46,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "dexterity6",
+   "level_interval": [
+    46,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "attack41__",
+   "level_interval": [
     46,
     100
    ]
   },
   {
-   "id": "dexterity48",
+   "id": "attack42",
+   "level_interval": [
+    46,
+    100
+   ]
+  },
+  {
+   "id": "attack43",
+   "level_interval": [
+    46,
+    100
+   ]
+  },
+  {
+   "id": "attack45",
+   "level_interval": [
+    46,
+    100
+   ]
+  },
+  {
+   "id": "attributes28",
    "level_interval": [
     54,
     100
@@ -432,7 +420,7 @@
    "additional_text": "Allocate Dexterity"
   },
   {
-   "id": "attributes11",
+   "id": "intelligence7",
    "level_interval": [
     54,
     100
@@ -440,7 +428,7 @@
    "additional_text": "Allocate Dexterity"
   },
   {
-   "id": "dexterity47",
+   "id": "attributes41",
    "level_interval": [
     54,
     100
@@ -448,7 +436,15 @@
    "additional_text": "Allocate Dexterity"
   },
   {
-   "id": "dexterity46",
+   "id": "intelligence25",
+   "level_interval": [
+    54,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "dexterity9",
    "level_interval": [
     54,
     100
@@ -501,6 +497,28 @@
    ]
   },
   {
+   "id": "accuracy37",
+   "level_interval": [
+    54,
+    100
+   ]
+  },
+  {
+   "id": "accuracy38",
+   "level_interval": [
+    54,
+    100
+   ]
+  },
+  {
+   "id": "dexterity46",
+   "level_interval": [
+    57,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
    "id": "lightning2",
    "level_interval": [
     57,
@@ -515,103 +533,37 @@
    ]
   },
   {
-   "id": "lightning8",
+   "id": "lightning_penetration5",
    "level_interval": [
     57,
+    100
+   ]
+  },
+  {
+   "id": "lightning8",
+   "level_interval": [
+    60,
     100
    ]
   },
   {
    "id": "lightning5",
    "level_interval": [
-    57,
+    60,
     100
    ]
   },
   {
    "id": "lightning33",
    "level_interval": [
-    57,
-    100
-   ]
-  },
-  {
-   "id": "ailments47",
-   "level_interval": [
     60,
     100
    ]
-  },
-  {
-   "id": "ailments46",
-   "level_interval": [
-    60,
-    100
-   ]
-  },
-  {
-   "id": "ailments48",
-   "level_interval": [
-    60,
-    100
-   ]
-  },
-  {
-   "id": "evasion17_",
-   "level_interval": [
-    61,
-    100
-   ]
-  },
-  {
-   "id": "evasion31",
-   "level_interval": [
-    61,
-    100
-   ]
-  },
-  {
-   "id": "bow5",
-   "level_interval": [
-    61,
-    100
-   ]
-  },
-  {
-   "id": "bow8",
-   "level_interval": [
-    61,
-    100
-   ]
-  },
-  {
-   "id": "dexterity9",
-   "level_interval": [
-    65,
-    100
-   ],
-   "additional_text": "Allocate Dexterity"
-  },
-  {
-   "id": "intelligence25",
-   "level_interval": [
-    65,
-    100
-   ],
-   "additional_text": "Allocate Dexterity"
-  },
-  {
-   "id": "attributes41",
-   "level_interval": [
-    65,
-    100
-   ],
-   "additional_text": "Allocate Dexterity"
   },
   {
    "id": "intelligence66",
    "level_interval": [
-    65,
+    61,
     100
    ],
    "additional_text": "Allocate Dexterity"
@@ -619,7 +571,7 @@
   {
    "id": "attributes25",
    "level_interval": [
-    65,
+    61,
     100
    ],
    "additional_text": "Allocate Dexterity"
@@ -627,26 +579,77 @@
   {
    "id": "monkchakra1",
    "level_interval": [
-    65,
+    61,
     100
    ]
   },
   {
    "id": "monkchakra4",
    "level_interval": [
-    65,
+    61,
     100
    ]
   },
   {
    "id": "monkchakra5",
    "level_interval": [
+    61,
+    100
+   ]
+  },
+  {
+   "id": "attack_speed57",
+   "level_interval": [
+    62,
+    100
+   ]
+  },
+  {
+   "id": "attributes76",
+   "level_interval": [
+    65,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "intelligence64",
+   "level_interval": [
+    65,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "attack_speed26",
+   "level_interval": [
     65,
     100
    ]
   },
   {
-   "id": "accuracy37",
+   "id": "attack_speed10",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "attack_speed36",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "attack_speed59",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "attack_speed60_",
    "level_interval": [
     65,
     100

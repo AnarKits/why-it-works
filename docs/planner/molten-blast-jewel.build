@@ -4,183 +4,72 @@
  "description": "Warrior. 88 passive points, all you have at level 65: the tree with one jewel in it, in the order to take them. Worked out with Path of Building, not yet played. No ascendancy passives and no keystones are in it.",
  "passives": [
   {
-   "id": "melee17",
+   "id": "armour6",
    "level_interval": [
-    13,
+    16,
     100
    ]
   },
   {
-   "id": "strength3",
+   "id": "strength26",
    "level_interval": [
-    13,
+    16,
     100
    ],
    "additional_text": "Allocate Strength"
   },
   {
-   "id": "strength18",
+   "id": "strength25",
    "level_interval": [
-    13,
-    100
-   ],
-   "additional_text": "Allocate Strength"
-  },
-  {
-   "id": "strength17",
-   "level_interval": [
-    13,
-    100
-   ],
-   "additional_text": "Allocate Strength"
-  },
-  {
-   "id": "strength20",
-   "level_interval": [
-    13,
-    100
-   ],
-   "additional_text": "Allocate Strength"
-  },
-  {
-   "id": "strength19",
-   "level_interval": [
-    13,
-    100
-   ],
-   "additional_text": "Allocate Strength"
-  },
-  {
-   "id": "strength21",
-   "level_interval": [
-    13,
-    100
-   ],
-   "additional_text": "Allocate Strength"
-  },
-  {
-   "id": "two_handed1",
-   "level_interval": [
-    13,
-    100
-   ]
-  },
-  {
-   "id": "two_handed2",
-   "level_interval": [
-    13,
-    100
-   ]
-  },
-  {
-   "id": "two_handed3",
-   "level_interval": [
-    13,
-    100
-   ]
-  },
-  {
-   "id": "two_handed4",
-   "level_interval": [
-    13,
-    100
-   ]
-  },
-  {
-   "id": "two_handed8",
-   "level_interval": [
-    13,
-    100
-   ]
-  },
-  {
-   "id": "strength58",
-   "level_interval": [
-    15,
+    16,
     100
    ],
    "additional_text": "Allocate Dexterity"
   },
   {
-   "id": "life_costs3",
+   "id": "strength24_",
    "level_interval": [
-    15,
-    100
-   ]
-  },
-  {
-   "id": "strength22",
-   "level_interval": [
-    19,
-    100
-   ],
-   "additional_text": "Allocate Strength"
-  },
-  {
-   "id": "strength42",
-   "level_interval": [
-    19,
+    16,
     100
    ],
    "additional_text": "Allocate Dexterity"
   },
   {
-   "id": "strength41",
+   "id": "strength27",
    "level_interval": [
-    19,
+    16,
     100
    ],
    "additional_text": "Allocate Strength"
   },
   {
-   "id": "strength40_",
+   "id": "strength86",
    "level_interval": [
-    19,
-    100
-   ],
-   "additional_text": "Allocate Dexterity"
-  },
-  {
-   "id": "strength50",
-   "level_interval": [
-    19,
-    100
-   ],
-   "additional_text": "Allocate Dexterity"
-  },
-  {
-   "id": "fire56",
-   "level_interval": [
-    19,
-    100
-   ]
-  },
-  {
-   "id": "fire55",
-   "level_interval": [
-    19,
-    100
-   ]
-  },
-  {
-   "id": "fire57",
-   "level_interval": [
-    19,
-    100
-   ]
-  },
-  {
-   "id": "strength39_",
-   "level_interval": [
-    28,
+    16,
     100
    ],
    "additional_text": "Allocate Strength"
   },
   {
-   "id": "strength38",
+   "id": "strength31",
    "level_interval": [
-    28,
+    16,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "strength32",
+   "level_interval": [
+    16,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "strength35",
+   "level_interval": [
+    16,
     100
    ],
    "additional_text": "Allocate Strength"
@@ -188,7 +77,7 @@
   {
    "id": "strength36",
    "level_interval": [
-    28,
+    16,
     100
    ],
    "additional_text": "Allocate Strength"
@@ -196,49 +85,63 @@
   {
    "id": "two_handed7",
    "level_interval": [
-    28,
+    16,
     100
    ]
   },
   {
    "id": "two_handed5_",
    "level_interval": [
-    28,
+    16,
     100
    ]
   },
   {
    "id": "two_handed6",
    "level_interval": [
-    28,
+    16,
     100
    ]
   },
   {
    "id": "two_handed20",
    "level_interval": [
-    28,
+    16,
     100
    ]
   },
   {
    "id": "two_handed17",
    "level_interval": [
-    28,
+    16,
     100
    ]
   },
   {
    "id": "two_handed18",
    "level_interval": [
-    28,
+    16,
+    100
+   ]
+  },
+  {
+   "id": "area_attacks22",
+   "level_interval": [
+    16,
+    100
+   ]
+  },
+  {
+   "id": "area_attacks28",
+   "level_interval": [
+    16,
     100
    ]
   },
   {
    "id": "strength37",
    "level_interval": [
-    32,
+    19,
     100
    ],
    "additional_text": "Allocate Dexterity"
@@ -246,7 +149,7 @@
   {
    "id": "dexterity30_",
    "level_interval": [
-    32,
+    19,
     100
    ],
    "additional_text": "Allocate Dexterity"
@@ -254,21 +157,21 @@
   {
    "id": "projectiles4__",
    "level_interval": [
-    32,
+    19,
     100
    ]
   },
   {
    "id": "projectiles28_",
    "level_interval": [
-    32,
+    19,
     100
    ]
   },
   {
    "id": "dexterity69",
    "level_interval": [
-    40,
+    30,
     100
    ],
    "additional_text": "Allocate Dexterity"
@@ -276,7 +179,7 @@
   {
    "id": "dexterity70",
    "level_interval": [
-    40,
+    30,
     100
    ],
    "additional_text": "Allocate Strength"
@@ -284,7 +187,7 @@
   {
    "id": "dexterity66",
    "level_interval": [
-    40,
+    30,
     100
    ],
    "additional_text": "Allocate Strength"
@@ -292,15 +195,15 @@
   {
    "id": "dexterity65_",
    "level_interval": [
-    40,
+    30,
     100
    ],
-   "additional_text": "Allocate Strength"
+   "additional_text": "Allocate Dexterity"
   },
   {
    "id": "strength87",
    "level_interval": [
-    40,
+    30,
     100
    ],
    "additional_text": "Allocate Strength"
@@ -308,7 +211,7 @@
   {
    "id": "dexterity64",
    "level_interval": [
-    40,
+    30,
     100
    ],
    "additional_text": "Allocate Strength"
@@ -316,93 +219,106 @@
   {
    "id": "attributes19",
    "level_interval": [
-    40,
+    30,
     100
    ],
    "additional_text": "Allocate Strength"
   },
   {
-   "id": "attributes20-",
+   "id": "projectiles35",
    "level_interval": [
-    40,
-    100
-   ],
-   "additional_text": "Allocate Strength"
-  },
-  {
-   "id": "projectiles33",
-   "level_interval": [
-    40,
+    30,
     100
    ]
   },
   {
-   "id": "projectiles32",
+   "id": "projectiles34",
    "level_interval": [
-    40,
+    30,
     100
    ]
   },
   {
    "id": "projectiles31",
    "level_interval": [
-    40,
+    30,
     100
    ]
   },
   {
    "id": "projectiles36",
    "level_interval": [
-    40,
+    30,
+    100
+   ]
+  },
+  {
+   "id": "projectiles33",
+   "level_interval": [
+    31,
+    100
+   ]
+  },
+  {
+   "id": "projectiles32",
+   "level_interval": [
+    32,
     100
    ]
   },
   {
    "id": "fire_penetration5",
    "level_interval": [
-    43,
+    33,
     100
    ]
   },
   {
    "id": "fire_penetration2",
    "level_interval": [
-    43,
+    33,
     100
    ]
   },
   {
    "id": "fire_penetration22",
    "level_interval": [
-    43,
+    33,
     100
    ]
   },
   {
    "id": "attack7",
    "level_interval": [
-    46,
+    34,
     100
    ]
   },
   {
    "id": "attack10",
    "level_interval": [
-    46,
+    34,
     100
    ]
   },
   {
    "id": "attack11",
    "level_interval": [
-    46,
+    34,
+    100
+   ]
+  },
+  {
+   "id": "ranged15",
+   "level_interval": [
+    35,
     100
    ]
   },
   {
    "id": "attributes43",
    "level_interval": [
-    52,
+    45,
     100
    ],
    "additional_text": "Allocate Dexterity"
@@ -410,7 +326,7 @@
   {
    "id": "dexterity63",
    "level_interval": [
-    52,
+    45,
     100
    ],
    "additional_text": "Allocate Strength"
@@ -418,7 +334,7 @@
   {
    "id": "attributes73",
    "level_interval": [
-    52,
+    45,
     100
    ],
    "additional_text": "Allocate Dexterity"
@@ -426,28 +342,28 @@
   {
    "id": "elemental_attacks12",
    "level_interval": [
-    52,
+    45,
     100
    ]
   },
   {
    "id": "elemental_attacks8",
    "level_interval": [
-    52,
+    45,
     100
    ]
   },
   {
    "id": "elemental_attacks6",
    "level_interval": [
-    52,
+    45,
     100
    ]
   },
   {
    "id": "dexterity12_",
    "level_interval": [
-    52,
+    45,
     100
    ],
    "additional_text": "Allocate Strength"
@@ -455,40 +371,100 @@
   {
    "id": "projectiles24",
    "level_interval": [
-    52,
+    45,
     100
    ]
   },
   {
    "id": "projectiles25",
    "level_interval": [
-    52,
+    45,
     100
    ]
   },
   {
    "id": "projectiles30",
    "level_interval": [
-    52,
+    45,
     100
    ]
   },
   {
-   "id": "projectiles34",
+   "id": "dexterity54",
    "level_interval": [
-    53,
+    46,
     100
-   ]
+   ],
+   "additional_text": "Allocate Dexterity"
   },
   {
-   "id": "attack_speed53",
+   "id": "attack6",
    "level_interval": [
-    54,
+    46,
     100
    ]
   },
   {
-   "id": "attributes37",
+   "id": "attack2",
+   "level_interval": [
+    46,
+    100
+   ]
+  },
+  {
+   "id": "attack5",
+   "level_interval": [
+    46,
+    100
+   ]
+  },
+  {
+   "id": "dexterity55",
+   "level_interval": [
+    50,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "dexterity82_",
+   "level_interval": [
+    50,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "movement_speed5",
+   "level_interval": [
+    50,
+    100
+   ]
+  },
+  {
+   "id": "movement_speed4",
+   "level_interval": [
+    50,
+    100
+   ]
+  },
+  {
+   "id": "movement_speed9",
+   "level_interval": [
+    50,
+    100
+   ]
+  },
+  {
+   "id": "dexterity52",
+   "level_interval": [
+    56,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "dexterity51",
    "level_interval": [
     56,
     100
@@ -496,7 +472,7 @@
    "additional_text": "Allocate Strength"
   },
   {
-   "id": "dexterity75",
+   "id": "attributes10",
    "level_interval": [
     56,
     100
@@ -504,7 +480,7 @@
    "additional_text": "Allocate Strength"
   },
   {
-   "id": "dexterity76",
+   "id": "dexterity50",
    "level_interval": [
     56,
     100
@@ -512,7 +488,23 @@
    "additional_text": "Allocate Dexterity"
   },
   {
-   "id": "attributes8_",
+   "id": "attributes34",
+   "level_interval": [
+    56,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "attributes27",
+   "level_interval": [
+    56,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "attributes26",
    "level_interval": [
     56,
     100
@@ -520,132 +512,145 @@
    "additional_text": "Allocate Dexterity"
   },
   {
-   "id": "boss_slaying2_",
+   "id": "attack18",
    "level_interval": [
     56,
     100
    ]
   },
   {
-   "id": "boss_slaying6",
+   "id": "mana_leech2",
    "level_interval": [
     56,
     100
    ]
   },
   {
-   "id": "boss_slaying7",
+   "id": "accuracy30",
    "level_interval": [
-    57,
+    56,
     100
    ]
   },
   {
-   "id": "attack_speed54",
+   "id": "dexterity48",
    "level_interval": [
-    59,
+    62,
     100
-   ]
+   ],
+   "additional_text": "Allocate Strength"
   },
   {
-   "id": "attack_speed55",
+   "id": "attributes11",
    "level_interval": [
-    59,
+    62,
     100
-   ]
+   ],
+   "additional_text": "Allocate Strength"
   },
   {
-   "id": "life_costs2",
+   "id": "dexterity47",
    "level_interval": [
-    60,
+    62,
     100
-   ]
+   ],
+   "additional_text": "Allocate Strength"
   },
   {
-   "id": "attack_speed9",
+   "id": "dexterity46",
    "level_interval": [
-    61,
+    62,
     100
-   ]
+   ],
+   "additional_text": "Allocate Strength"
   },
   {
-   "id": "dexterity77",
+   "id": "dexterity7",
    "level_interval": [
-    61,
+    62,
     100
    ],
    "additional_text": "Allocate Dexterity"
   },
   {
-   "id": "attack_speed42",
+   "id": "intelligence67",
    "level_interval": [
-    61,
+    62,
     100
-   ]
+   ],
+   "additional_text": "Allocate Dexterity"
   },
   {
-   "id": "life_costs1",
+   "id": "attributes12",
    "level_interval": [
-    61,
+    62,
     100
-   ]
+   ],
+   "additional_text": "Allocate Dexterity"
   },
   {
-   "id": "attack_speed45",
-   "level_interval": [
-    61,
-    100
-   ]
-  },
-  {
-   "id": "attack_speed43",
+   "id": "mana23",
    "level_interval": [
     62,
     100
    ]
   },
   {
-   "id": "companions58",
+   "id": "mana14",
    "level_interval": [
-    63,
+    62,
     100
    ]
   },
   {
-   "id": "reduced_attack_cost4",
+   "id": "mana19",
    "level_interval": [
-    64,
+    62,
     100
    ]
   },
   {
-   "id": "attack_speed35",
-   "level_interval": [
-    65,
-    100
-   ]
-  },
-  {
-   "id": "companions59",
+   "id": "unarmed1",
    "level_interval": [
     65,
     100
    ]
   },
   {
-   "id": "companions54",
+   "id": "unarmed3",
    "level_interval": [
     65,
     100
    ]
   },
   {
-   "id": "jewel_slot1994",
+   "id": "unarmed4_",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "unarmed5",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "jewel_slot2002_",
    "level_interval": [
     65,
     100
    ],
    "additional_text": "The jewel From Nothing goes here (Conduit)"
+  },
+  {
+   "id": "unarmed11",
+   "level_interval": [
+    65,
+    100
+   ]
   },
   {
    "id": "damage_from_mana10",

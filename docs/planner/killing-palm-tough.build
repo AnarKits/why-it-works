@@ -165,7 +165,7 @@
     24,
     100
    ],
-   "additional_text": "Allocate Intelligence"
+   "additional_text": "Allocate Dexterity"
   },
   {
    "id": "intelligence67",
@@ -181,7 +181,7 @@
     24,
     100
    ],
-   "additional_text": "Allocate Strength"
+   "additional_text": "Allocate Intelligence"
   },
   {
    "id": "mana23",
@@ -347,124 +347,116 @@
    ]
   },
   {
+   "id": "attack_speed46",
+   "level_interval": [
+    42,
+    100
+   ]
+  },
+  {
+   "id": "attack_speed37",
+   "level_interval": [
+    42,
+    100
+   ]
+  },
+  {
+   "id": "dexterity44",
+   "level_interval": [
+    46,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "dexterity43",
+   "level_interval": [
+    46,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "attributes75",
+   "level_interval": [
+    46,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "physical5",
+   "level_interval": [
+    46,
+    100
+   ]
+  },
+  {
+   "id": "physical1",
+   "level_interval": [
+    46,
+    100
+   ]
+  },
+  {
+   "id": "physical2",
+   "level_interval": [
+    46,
+    100
+   ]
+  },
+  {
+   "id": "physical32__",
+   "level_interval": [
+    46,
+    100
+   ]
+  },
+  {
+   "id": "evasion_and_energy_shield30",
+   "level_interval": [
+    49,
+    100
+   ]
+  },
+  {
+   "id": "evasion_and_energy_shield36",
+   "level_interval": [
+    49,
+    100
+   ]
+  },
+  {
+   "id": "evasion_and_energy_shield32",
+   "level_interval": [
+    49,
+    100
+   ]
+  },
+  {
+   "id": "evasion_and_energy_shield31",
+   "level_interval": [
+    49,
+    100
+   ]
+  },
+  {
    "id": "evasion_and_energy_shield7",
    "level_interval": [
-    41,
+    50,
     100
    ]
   },
   {
-   "id": "evasion_and_energy_shield1",
-   "level_interval": [
-    45,
-    100
-   ]
-  },
-  {
-   "id": "evasion_and_energy_shield3",
-   "level_interval": [
-    45,
-    100
-   ]
-  },
-  {
-   "id": "evasion_and_energy_shield2",
-   "level_interval": [
-    45,
-    100
-   ]
-  },
-  {
-   "id": "evasion_and_energy_shield4",
-   "level_interval": [
-    45,
-    100
-   ]
-  },
-  {
-   "id": "dexterity5",
-   "level_interval": [
-    47,
-    100
-   ],
-   "additional_text": "Allocate Dexterity"
-  },
-  {
-   "id": "dexterity10",
-   "level_interval": [
-    47,
-    100
-   ],
-   "additional_text": "Allocate Intelligence"
-  },
-  {
-   "id": "dexterity11",
-   "level_interval": [
-    47,
-    100
-   ],
-   "additional_text": "Allocate Dexterity"
-  },
-  {
-   "id": "attack13_",
-   "level_interval": [
-    47,
-    100
-   ]
-  },
-  {
-   "id": "attack14",
-   "level_interval": [
-    47,
-    100
-   ]
-  },
-  {
-   "id": "attack16",
-   "level_interval": [
-    47,
-    100
-   ]
-  },
-  {
-   "id": "dexterity39",
-   "level_interval": [
-    51,
-    100
-   ],
-   "additional_text": "Allocate Intelligence"
-  },
-  {
-   "id": "attack_speed57",
-   "level_interval": [
-    51,
-    100
-   ]
-  },
-  {
-   "id": "attack_speed58",
-   "level_interval": [
-    51,
-    100
-   ]
-  },
-  {
-   "id": "attack_speed60_",
-   "level_interval": [
-    51,
-    100
-   ]
-  },
-  {
-   "id": "dexterity40",
+   "id": "attributes35",
    "level_interval": [
     54,
     100
    ],
-   "additional_text": "Allocate Dexterity"
+   "additional_text": "Allocate Strength"
   },
   {
-   "id": "dexterity42",
+   "id": "attributes22_",
    "level_interval": [
     54,
     100
@@ -509,16 +501,9 @@
    ]
   },
   {
-   "id": "evasion_and_energy_shield24",
+   "id": "physical30",
    "level_interval": [
-    56,
-    100
-   ]
-  },
-  {
-   "id": "evasion_and_energy_shield23",
-   "level_interval": [
-    56,
+    54,
     100
    ]
   },
@@ -568,7 +553,7 @@
     65,
     100
    ],
-   "additional_text": "Allocate Strength"
+   "additional_text": "Allocate Intelligence"
   },
   {
    "id": "intelligence58",
@@ -618,6 +603,20 @@
   },
   {
    "id": "energy_shield36",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield22",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield9",
    "level_interval": [
     65,
     100

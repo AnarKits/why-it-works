@@ -20,47 +20,50 @@
   {
    "id": "melee25",
    "level_interval": [
-    9,
+    4,
     100
    ]
   },
   {
-   "id": "melee44",
+   "id": "strength3",
    "level_interval": [
-    9,
+    10,
     100
-   ]
+   ],
+   "additional_text": "Allocate Strength"
   },
   {
-   "id": "melee46",
+   "id": "strength18",
    "level_interval": [
-    9,
+    10,
     100
-   ]
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "strength17",
+   "level_interval": [
+    10,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
   },
   {
    "id": "marauder_brute_notable1",
    "level_interval": [
-    9,
+    10,
     100
    ]
   },
   {
    "id": "melee54",
    "level_interval": [
-    9,
+    10,
     100
    ]
   },
   {
    "id": "melee55",
-   "level_interval": [
-    9,
-    100
-   ]
-  },
-  {
-   "id": "area_attacks24",
    "level_interval": [
     10,
     100
@@ -69,7 +72,7 @@
   {
    "id": "melee56",
    "level_interval": [
-    11,
+    16,
     100
    ]
   },
@@ -132,9 +135,45 @@
    ]
   },
   {
+   "id": "strength58",
+   "level_interval": [
+    17,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "life_costs3",
+   "level_interval": [
+    17,
+    100
+   ]
+  },
+  {
+   "id": "area_attacks24",
+   "level_interval": [
+    18,
+    100
+   ]
+  },
+  {
+   "id": "area_attacks25_",
+   "level_interval": [
+    19,
+    100
+   ]
+  },
+  {
+   "id": "two_handed13",
+   "level_interval": [
+    20,
+    100
+   ]
+  },
+  {
    "id": "strength15",
    "level_interval": [
-    23,
+    31,
     100
    ],
    "additional_text": "Allocate Dexterity"
@@ -142,7 +181,7 @@
   {
    "id": "attributes32",
    "level_interval": [
-    23,
+    31,
     100
    ],
    "additional_text": "Allocate Dexterity"
@@ -150,7 +189,7 @@
   {
    "id": "attributes48",
    "level_interval": [
-    23,
+    31,
     100
    ],
    "additional_text": "Allocate Strength"
@@ -158,43 +197,15 @@
   {
    "id": "strength68",
    "level_interval": [
-    23,
+    31,
     100
    ],
    "additional_text": "Allocate Dexterity"
   },
   {
-   "id": "slow_attacks2_",
-   "level_interval": [
-    23,
-    100
-   ]
-  },
-  {
-   "id": "slow_attacks3",
-   "level_interval": [
-    23,
-    100
-   ]
-  },
-  {
-   "id": "slow_attacks5",
-   "level_interval": [
-    23,
-    100
-   ]
-  },
-  {
-   "id": "slow_attacks10",
-   "level_interval": [
-    23,
-    100
-   ]
-  },
-  {
    "id": "strength67",
    "level_interval": [
-    29,
+    31,
     100
    ],
    "additional_text": "Allocate Strength"
@@ -202,7 +213,7 @@
   {
    "id": "attributes71",
    "level_interval": [
-    29,
+    31,
     100
    ],
    "additional_text": "Allocate Dexterity"
@@ -210,7 +221,7 @@
   {
    "id": "strength65_",
    "level_interval": [
-    29,
+    31,
     100
    ],
    "additional_text": "Allocate Dexterity"
@@ -218,71 +229,106 @@
   {
    "id": "mace13",
    "level_interval": [
-    29,
+    31,
     100
    ]
   },
   {
    "id": "mace12",
    "level_interval": [
-    29,
+    31,
     100
    ]
   },
   {
    "id": "mace15",
    "level_interval": [
-    29,
+    31,
     100
    ]
   },
   {
    "id": "mace11",
    "level_interval": [
-    30,
+    31,
+    100
+   ]
+  },
+  {
+   "id": "slow_attacks2_",
+   "level_interval": [
+    33,
+    100
+   ]
+  },
+  {
+   "id": "slow_attacks3",
+   "level_interval": [
+    33,
+    100
+   ]
+  },
+  {
+   "id": "slow_attacks5",
+   "level_interval": [
+    33,
+    100
+   ]
+  },
+  {
+   "id": "slow_attacks10",
+   "level_interval": [
+    33,
+    100
+   ]
+  },
+  {
+   "id": "attack_speed53",
+   "level_interval": [
+    34,
+    100
+   ]
+  },
+  {
+   "id": "attack_speed54",
+   "level_interval": [
+    34,
+    100
+   ]
+  },
+  {
+   "id": "attack_speed55",
+   "level_interval": [
+    34,
     100
    ]
   },
   {
    "id": "melee57",
    "level_interval": [
-    31,
+    35,
     100
    ]
   },
   {
    "id": "glory17_",
    "level_interval": [
-    32,
-    100
-   ]
-  },
-  {
-   "id": "area_attacks25_",
-   "level_interval": [
-    33,
-    100
-   ]
-  },
-  {
-   "id": "two_handed13",
-   "level_interval": [
-    33,
+    36,
     100
    ]
   },
   {
    "id": "strength61_",
    "level_interval": [
-    36,
+    42,
     100
    ],
-   "additional_text": "Allocate Strength"
+   "additional_text": "Allocate Dexterity"
   },
   {
    "id": "attributes51",
    "level_interval": [
-    36,
+    42,
     100
    ],
    "additional_text": "Allocate Strength"
@@ -290,7 +336,7 @@
   {
    "id": "attributes81",
    "level_interval": [
-    36,
+    42,
     100
    ],
    "additional_text": "Allocate Dexterity"
@@ -298,61 +344,19 @@
   {
    "id": "slam_area1",
    "level_interval": [
-    36,
+    42,
     100
    ]
   },
   {
    "id": "slam_area4",
    "level_interval": [
-    36,
+    42,
     100
    ]
   },
   {
    "id": "slam_area5",
-   "level_interval": [
-    36,
-    100
-   ]
-  },
-  {
-   "id": "melee47",
-   "level_interval": [
-    42,
-    100
-   ]
-  },
-  {
-   "id": "melee45_",
-   "level_interval": [
-    42,
-    100
-   ]
-  },
-  {
-   "id": "melee48_",
-   "level_interval": [
-    42,
-    100
-   ]
-  },
-  {
-   "id": "melee52",
-   "level_interval": [
-    42,
-    100
-   ]
-  },
-  {
-   "id": "aftershock6_",
-   "level_interval": [
-    42,
-    100
-   ]
-  },
-  {
-   "id": "aftershock2",
    "level_interval": [
     42,
     100
@@ -367,9 +371,37 @@
    "additional_text": "Allocate Strength"
   },
   {
-   "id": "attributes50",
+   "id": "area_attacks8",
    "level_interval": [
     46,
+    100
+   ]
+  },
+  {
+   "id": "area_attacks12",
+   "level_interval": [
+    46,
+    100
+   ]
+  },
+  {
+   "id": "area_attacks6__",
+   "level_interval": [
+    46,
+    100
+   ]
+  },
+  {
+   "id": "area_attacks29",
+   "level_interval": [
+    46,
+    100
+   ]
+  },
+  {
+   "id": "attributes50",
+   "level_interval": [
+    49,
     100
    ],
    "additional_text": "Allocate Strength"
@@ -377,72 +409,71 @@
   {
    "id": "strength54",
    "level_interval": [
-    46,
-    100
-   ],
-   "additional_text": "Allocate Strength"
-  },
-  {
-   "id": "aftershock12",
-   "level_interval": [
-    46,
-    100
-   ]
-  },
-  {
-   "id": "aftershock8",
-   "level_interval": [
-    46,
-    100
-   ]
-  },
-  {
-   "id": "aftershock10",
-   "level_interval": [
-    46,
-    100
-   ]
-  },
-  {
-   "id": "aftershock1",
-   "level_interval": [
-    46,
-    100
-   ]
-  },
-  {
-   "id": "strength45_",
-   "level_interval": [
     49,
     100
    ],
    "additional_text": "Allocate Dexterity"
   },
   {
-   "id": "area_attacks12",
+   "id": "aftershock12",
    "level_interval": [
     49,
     100
    ]
   },
   {
-   "id": "area_attacks6__",
+   "id": "aftershock8",
    "level_interval": [
     49,
     100
    ]
   },
   {
-   "id": "area_attacks29",
+   "id": "aftershock10",
    "level_interval": [
     49,
+    100
+   ]
+  },
+  {
+   "id": "aftershock1",
+   "level_interval": [
+    49,
+    100
+   ]
+  },
+  {
+   "id": "physical26",
+   "level_interval": [
+    53,
+    100
+   ]
+  },
+  {
+   "id": "physical28",
+   "level_interval": [
+    53,
+    100
+   ]
+  },
+  {
+   "id": "physical29",
+   "level_interval": [
+    53,
+    100
+   ]
+  },
+  {
+   "id": "physical37",
+   "level_interval": [
+    53,
     100
    ]
   },
   {
    "id": "attributes16",
    "level_interval": [
-    54,
+    56,
     100
    ],
    "additional_text": "Allocate Strength"
@@ -450,7 +481,7 @@
   {
    "id": "attributes15",
    "level_interval": [
-    54,
+    56,
     100
    ],
    "additional_text": "Allocate Strength"
@@ -458,7 +489,7 @@
   {
    "id": "attributes84",
    "level_interval": [
-    54,
+    56,
     100
    ],
    "additional_text": "Allocate Strength"
@@ -466,7 +497,7 @@
   {
    "id": "strength48",
    "level_interval": [
-    54,
+    56,
     100
    ],
    "additional_text": "Allocate Strength"
@@ -474,167 +505,138 @@
   {
    "id": "melee11",
    "level_interval": [
-    54,
+    56,
     100
    ]
   },
   {
    "id": "melee10",
    "level_interval": [
-    54,
+    56,
     100
    ]
   },
   {
    "id": "melee33",
    "level_interval": [
-    54,
+    56,
     100
    ]
   },
   {
    "id": "melee12",
    "level_interval": [
-    54,
-    100
-   ]
-  },
-  {
-   "id": "warcries9",
-   "level_interval": [
-    58,
-    100
-   ]
-  },
-  {
-   "id": "warcries7_",
-   "level_interval": [
-    58,
-    100
-   ]
-  },
-  {
-   "id": "aftershock7",
-   "level_interval": [
-    58,
-    100
-   ]
-  },
-  {
-   "id": "aftershock5",
-   "level_interval": [
-    58,
-    100
-   ]
-  },
-  {
-   "id": "aftershock3",
-   "level_interval": [
-    58,
-    100
-   ]
-  },
-  {
-   "id": "strength105",
-   "level_interval": [
-    60,
-    100
-   ]
-  },
-  {
-   "id": "strength102",
-   "level_interval": [
-    60,
-    100
-   ]
-  },
-  {
-   "id": "area_attacks9",
-   "level_interval": [
-    61,
-    100
-   ]
-  },
-  {
-   "id": "strength58",
-   "level_interval": [
-    61,
-    100
-   ],
-   "additional_text": "Allocate Intelligence"
-  },
-  {
-   "id": "attack_speed53",
-   "level_interval": [
-    61,
-    100
-   ]
-  },
-  {
-   "id": "attack_speed54",
-   "level_interval": [
-    61,
-    100
-   ]
-  },
-  {
-   "id": "attack_speed55",
-   "level_interval": [
-    61,
-    100
-   ]
-  },
-  {
-   "id": "life_costs3",
-   "level_interval": [
-    62,
-    100
-   ]
-  },
-  {
-   "id": "physical26",
-   "level_interval": [
-    65,
-    100
-   ]
-  },
-  {
-   "id": "physical28",
-   "level_interval": [
-    65,
-    100
-   ]
-  },
-  {
-   "id": "physical29",
-   "level_interval": [
-    65,
-    100
-   ]
-  },
-  {
-   "id": "physical37",
-   "level_interval": [
-    65,
-    100
-   ]
-  },
-  {
-   "id": "slams4",
-   "level_interval": [
-    65,
+    57,
     100
    ]
   },
   {
    "id": "life_costs2",
    "level_interval": [
+    58,
+    100
+   ]
+  },
+  {
+   "id": "melee47",
+   "level_interval": [
+    61,
+    100
+   ]
+  },
+  {
+   "id": "melee45_",
+   "level_interval": [
+    61,
+    100
+   ]
+  },
+  {
+   "id": "melee48_",
+   "level_interval": [
+    61,
+    100
+   ]
+  },
+  {
+   "id": "melee52",
+   "level_interval": [
+    61,
+    100
+   ]
+  },
+  {
+   "id": "aftershock6_",
+   "level_interval": [
+    61,
+    100
+   ]
+  },
+  {
+   "id": "aftershock2",
+   "level_interval": [
+    61,
+    100
+   ]
+  },
+  {
+   "id": "warcries9",
+   "level_interval": [
     65,
     100
    ]
   },
   {
-   "id": "slams1",
+   "id": "warcries7_",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "aftershock7",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "aftershock5",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "aftershock3",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "strength105",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "strength102",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "area_attacks9",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "melee46",
    "level_interval": [
     65,
     100
