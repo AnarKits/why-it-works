@@ -460,6 +460,21 @@
       }]
   },{
     "gemLevel":14,
+    "name":"Poisonburst Arrow",
+    "part":1,
+    "tabs":[{
+        "label":"Arrow",
+        "lines":["Attack Damage: 205%"],
+        "n":1,
+        "skill":"Poisonburst Arrow"
+      },{
+        "label":"Poison Burst",
+        "lines":["Poison inflicted by this Skill is affected by Modifiers to Skill Effect Duration","Does not Hit, but Poisons targets as though Hitting them","Burst radius is 2.1 metres","Poison duration is 4 seconds"],
+        "n":2,
+        "skill":"Poisonburst Arrow"
+      }]
+  },{
+    "gemLevel":14,
     "name":"Rolling Magma",
     "part":1,
     "tabs":[{

@@ -103,11 +103,14 @@ def plain_tabs(x):
 ALL_TABS = {x['name']: plain_tabs(x) for x in [*TABS.values(), *J('data', 'sums', 'tabs-others.json')]}
 
 
+BOTH_PARTS = {'Poisonburst Arrow'}  # its arrow and its burst are counted together (tools/sums/poison.lua)
+
+
 def tabs_of(name):
     """The parts inside a worked skill's own tooltip, in the game's words, and which of them our sums count."""
     x = TABS[name]
     return {'gemLevel': x['gemLevel'], 'rows': [{'label': t['label'] if t['skill'] == name else (t['label'] if t['label'] in t['skill'] else f"{t['label']} ({t['skill']})"),
-             'lines': t['lines'], 'counted': t['skill'] == name and t['n'] == x['part']} for t in x['tabs']]}
+             'lines': t['lines'], 'counted': t['skill'] == name and (t['n'] == x['part'] or name in BOTH_PARTS)} for t in x['tabs']]}
 
 
 def card_of(x):
@@ -355,7 +358,9 @@ def make_sum(r, prev, skill, weapon_word, use, step_names, other=None, armour=No
         link('other', label, '×', round(r['other'], 3), fac(r['other']), detail)
     if r.get('poison'):
         two = r['poisonAtOnce'] >= 2
-        link('poison', 'Poison on top', '+', round(r['poison'], 1), amt(r['poison']), f"What the {'two strongest Poisons do' if two else 'strongest Poison does'} to the boss each second, while you keep attacking. Each lasts {round(r['poisonLasts'], 1):g} seconds, and only {'two count' if two else 'one counts'} at a time. The game’s rule: every second a Poison deals a fifth of the Physical and Chaos damage of the hit that left it, before Armour. Here it is ×{r['poisonMore']:.2f} for stronger Poisons, and the best of your latest stabs, critical hits included, are the ones that count. This is Path of Building’s estimate, and our own check found it a little high: the whole figure is too high by 3% to 9%, most at the first steps.")
+        # how far our own shot-by-shot check fell short of the calculator's estimate, by skill
+        shots, high = {'dagger': ('stabs', '3% to 9%'), 'bow': ('shots', '1% to 7%')}[weapon_word]
+        link('poison', 'Poison on top', '+', round(r['poison'], 1), amt(r['poison']), f"What the {'two strongest Poisons do' if two else 'strongest Poison does'} to the boss each second, while you keep attacking. Each lasts {round(r['poisonLasts'], 1):g} seconds, and only {'two count' if two else 'one counts'} at a time. The game’s rule: every second a Poison deals a fifth of the Physical and Chaos damage of the hit that left it, before Armour. Here it is ×{r['poisonMore']:.2f} for stronger Poisons, and the best of your latest {shots}, critical hits included, are the ones that count. This is Path of Building’s estimate, and our own check found it a little high: the whole figure is too high by {high}, most at the first steps.")
     s['keyed'] = round(keyed[0], 2)
     links[-1]['total'] = s['result']
     pl = {l['key']: l for l in (prev or {}).get('links', [])}

@@ -83,7 +83,7 @@ for (const page of pages) {
 
 test('build: one page for each skill file and each item file, all listed as worked out on the home page', () => {
   const all = pages.map(p => p.slug).sort();
-  assert.strictEqual(all.length, 45, 'forty-five page files');
+  assert.strictEqual(all.length, 46, 'forty-six page files');
   assert.deepStrictEqual(made.built.slice().sort(), all);
   assert.deepStrictEqual(made.skipped, []);
   assert.deepStrictEqual(made.warnings, []);
@@ -717,13 +717,16 @@ test('dagger skills: what a second dagger adds is what the sums say', () => {
   }
 });
 
-test('Viper Strike: the hits and the Poison add up to the figure, and the Poison has a line of its own', () => {
-  const d = JSON.parse(fs.readFileSync(path.join(DATA, 'sums', 'viper-strike.json'), 'utf8'));
-  for (const lv of Object.values(d.levels)) for (const r of lv.rows) {
-    assert.ok(r.poison > 0 && Math.abs(r.hitDps + r.poison - r.dps) < 0.01);
-    assert.ok(!/Low Tolerance/.test(r.name), 'it pays only on a target that is not Poisoned');
+test('skills that Poison: the hits and the Poison add up to the figure, and the Poison has a line of its own', () => {
+  for (const slug of ['viper-strike', 'poisonburst-arrow']) {
+    const d = JSON.parse(fs.readFileSync(path.join(DATA, 'sums', slug + '.json'), 'utf8'));
+    for (const lv of Object.values(d.levels)) for (const r of lv.rows) {
+      assert.ok(r.poison > 0 && r.hitDps > 0 && Math.abs(r.hitDps + r.poison - r.dps) < 0.01, slug);
+      assert.ok(!/Low Tolerance/.test(r.name), 'it pays only on a target that is not Poisoned');
+    }
+    assert.ok(html[slug + '.html'].includes('Poison on top'));
   }
-  assert.ok(html['viper-strike.html'].includes('Poison on top'));
+  assert.ok(!/latest stabs/.test(html['poisonburst-arrow.html']) && /latest stabs/.test(html['viper-strike.html']), 'a bow does not stab');
 });
 
 test('the dagger builds lead to the dagger attacks that are worked out', () => {
@@ -742,17 +745,17 @@ test('thrown and shot skills say how far off the boss stands, and what a longer 
     assert.ok(page.includes(`and ${Math.round(r.hitChance)} from 6 metres`), f);
     assert.ok(page.includes(`From 6 metres the damage is ${Math.round((1 - r.dps / r.way) * 100)}% lower`), f);
   }
-  assert.strictEqual(n, 13);
+  assert.strictEqual(n, 14);
 });
 
 test('every worked skill shows each part of its own tooltip, and says which one the numbers count', () => {
   const all = JSON.parse(fs.readFileSync(path.join(DATA, 'sums', 'tabs.json'), 'utf8'));
-  assert.strictEqual(all.length, 43);
+  assert.strictEqual(all.length, 44);
   for (const x of all) {
     const page = html[x.name.toLowerCase().replace(/ /g, '-') + '.html'];
     const own = page.slice(page.indexOf('class="parts"'));
     assert.strictEqual((own.match(/class="q part"/g) || []).length, x.tabs.length, x.name);
-    assert.strictEqual((own.match(/class="part-counted"/g) || []).length, 1, x.name);
+    assert.strictEqual((own.match(/class="part-counted"/g) || []).length, x.name === 'Poisonburst Arrow' ? 2 : 1, x.name);
     for (const t of x.tabs) for (const l of t.lines) assert.ok(own.includes(P.esc(l)), x.name + ': ' + l);
   }
 });
@@ -777,7 +780,7 @@ const start = id => pages.find(p => p.slug === id).class;
 
 test('full trees: every worked skill has one, it spends no more than its points, and every passive but the jewel\u2019s has a path', () => {
   const linked = (a, b) => treeNodes.get(a).l.includes(b) || treeNodes.get(b).l.includes(a);
-  assert.strictEqual(fs.readdirSync(TREES).length, 43);
+  assert.strictEqual(fs.readdirSync(TREES).length, 44);
   for (const f of fs.readdirSync(TREES)) {
     const d = JSON.parse(fs.readFileSync(path.join(TREES, f), 'utf8'));
     const first = pages.find(p => p.slug === d.id).tree;
@@ -836,8 +839,9 @@ test('builds: the ascendancy passives on the full tree are the sums\u2019 own fi
   for (const b of builds) for (const x of b.onTree) {
     seen++;
     const html = fs.readFileSync(path.join(ROOT, 'docs', `build-${b.slug}.html`), 'utf8');
-    assert.ok(x.points > 0 && x.points <= 8 && x.with >= x.d, x.name);
+    assert.ok(x.points > 0 && x.points <= 8, x.name);
+    assert.strictEqual(x.with < x.d, html.includes('on the full tree, they cost damage'), x.name + ': a loss is called one');
     assert.ok(html.includes(`${x.name} from ${Math.round(x.d).toLocaleString('en-US')} to ${Math.round(x.with).toLocaleString('en-US')}`), x.name);
   }
-  assert.equal(seen, 9);
+  assert.equal(seen, 10);
 });

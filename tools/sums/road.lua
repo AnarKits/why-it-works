@@ -11,6 +11,7 @@ local held=dofile((debug.getinfo(1,"S").source:match("@(.*/)") or "").."mana.lua
 local json=require("dkjson")
 local f=assert(io.open(file)) local J=assert(json.decode(f:read("*a"))) f:close()
 local L=assert(J.levels[tostring(level)],"no such level in the job: "..tostring(level))
+if J.measure=="poison" then dofile((debug.getinfo(1,"S").source:match("@(.*/)") or "").."poison.lua") end -- a second part's Poison put beside the first part's hits
 newBuild()
 for id,cl in pairs(build.spec.tree.classes) do if cl.name==J.class then build.spec:SelectClass(id) end end
 build.characterLevel=tonumber(level) build.characterLevelAutoMode=false

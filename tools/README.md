@@ -63,6 +63,7 @@ number). The words for each step live in `content/<slug>.json`, in the same orde
   Briarpatch the skill; three Grand Spectrums), and `make-pages.py` stops if a card's kind or base is not its
   name's.
 - `"measure": "poison"` in a job counts the hits and the strongest Poison they leave together, each second, while attacking without stopping. Mind passives that pay only on a target with no Poison: the calculator counts them, and a steady fight never does.
+- Poisonburst Arrow is two parts in the calculator, an arrow that hits and a burst that only Poisons. `sums/poison.lua` works out both and adds them. The calculator lets every burst land. The game’s words say it comes on a hit, so only as many bursts are counted as arrows that hit.
 - `"measure": "dot"` in a job counts damage over time: what one enemy takes each second while the debuff is on it. No hit, critical hit, chance to hit or cast time goes into the sum, and Mana is paid once each time the debuff runs out. A `partner` step with a `group` (such as Despair) is counted from that step on.
 - A skill you hold and release (Snipe) has the draw in its time, and pays its Mana every second.
 - `tools/sums/run-jewel.sh <id> ...` works out what the jewels From Nothing and Controlled Metamorphosis are worth to a worked skill, with 4 and with 8 points, and writes `data/sums/jewel/<id>.json`. Run it after the skill's own sums change: `make-pages.py` stops if the two disagree.

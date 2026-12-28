@@ -1,6 +1,6 @@
 # Why it works: notes for Claude Code
 
-A free public website for Path of Exile 2: start from a skill or a found item, get ordered steps with the sum behind each number. Run as a dev-team project (the `dev-team` skill). **Read `status.md` first**: it holds the stage, what is open, what is next and every decision. `concept.md` is the one brief.
+A free public website for Path of Exile 2: start from a skill or a found item, get ordered steps with the sum behind each number. Run as a dev-team project (the `dev-team` skill). `concept.md` is the one brief. `status.md` says the stage and where the earlier decision log is.
 
 ## The owner
 
@@ -8,6 +8,7 @@ Strong sense of product and of the game's economy, little coding experience. Exp
 
 ## Rules that hold
 
+- **No running notes.** Don't add to `status.md` as you go. He wants one summary, when he says he has finished.
 - **Nothing is built that he has not signed off.** The Concept sign-off is never skipped. Results are reported as passed, failed or not tested.
 - **No false numbers.** Every number is a Path of Building sum with the sum shown, dated by game version. Labels: theory, adds up on paper, seen working in game. Nobody on the team can play the game; only the owner or a visitor can.
 - **Check it is Path of Exile 2, and current.** Game data ages fast (see `concept/README.md`, "A mistake worth remembering"). Never state a game fact from memory.

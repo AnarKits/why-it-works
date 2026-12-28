@@ -24,7 +24,7 @@ Every claim carries one of three statuses:
 - [`content/`](content/): the sentences and step lists a page is written from.
 - [`tools/`](tools/): how the numbers are made from Path of Building ([`tools/README.md`](tools/README.md)).
 - [`concept.md`](concept.md), [`build-plan.md`](build-plan.md), [`screens.md`](screens.md), [`feel-guide.md`](feel-guide.md), [`glossary.md`](glossary.md), [`writing.md`](writing.md), [`research.md`](research.md): the brief, the plan, the screens, the voice, the names, the fixed text and the checked facts.
-- [`status.md`](status.md): where the project stands, what is open, and every decision so far.
+- [`status.md`](status.md): the stage, and where the earlier notes are.
 - [`release-guide.md`](release-guide.md): what was built, what is unfinished, and how to switch the website on.
 - [`review.md`](review.md), [`test-report.md`](test-report.md), [`playtest-checklist.md`](playtest-checklist.md), [`first-read.md`](first-read.md): the independent review, what was tested and what was not, the checks only a player can make, and a first-time reader's notes.
 - [`snapshots/`](snapshots/): the last build that was checked, as it stood at the checkpoint.
