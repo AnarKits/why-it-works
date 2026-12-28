@@ -506,7 +506,8 @@ test('every page links the tab icon with a relative link, the file is in the fol
   }
   const icon = fs.readFileSync(path.join(OUT, 'assets/icon.svg'), 'utf8');
   assert.ok(icon.includes('#f1ead9') && icon.includes('#11100e') && !/<text|href|<image|<script/.test(icon), 'our own mark: two colours, no letters, nothing fetched');
-  assert.strictEqual(files.length, 19 + pages.length + BUILDS.builds.length + 1, files.length + ' files');
+  const planner = files.filter(f => f.startsWith('planner/') && f.endsWith('.build')).length; // the trees' own files are counted by their own test
+  assert.strictEqual(files.length - planner, 19 + pages.length + BUILDS.builds.length + 1, files.length + ' files');
 });
 
 test('unique items that share a name show their base after it on the home page; every other row stays as it is', () => {
@@ -766,4 +767,65 @@ test('every skill\u2019s card shows its tabs in the game\u2019s words, with noth
     assert.ok(lines.length, c.name + ': ' + label);
     for (const l of lines) assert.ok(own.get(c.name).has(l) && !/[{}]|\w_\w/.test(l), c.name + ': ' + l);
   }
+});
+
+/* ---------- every point placed ---------- */
+
+const TREES = path.join(DATA, 'sums', 'tree');
+const treeNodes = new Map(JSON.parse(fs.readFileSync(path.join(DATA, 'tree.json'), 'utf8')).nodes.map(n => [n.id, n]));
+const start = id => pages.find(p => p.slug === id).class;
+
+test('full trees: every worked skill has one, it spends no more than its points, and every passive but the jewel\u2019s has a path', () => {
+  const linked = (a, b) => treeNodes.get(a).l.includes(b) || treeNodes.get(b).l.includes(a);
+  assert.strictEqual(fs.readdirSync(TREES).length, 43);
+  for (const f of fs.readdirSync(TREES)) {
+    const d = JSON.parse(fs.readFileSync(path.join(TREES, f), 'utf8'));
+    const first = pages.find(p => p.slug === d.id).tree;
+    assert.ok(first && start(d.id), d.id);
+    for (const p of [...d.plans, d.plans[0].jewel].filter(Boolean)) {
+      const all = p.order.flat();
+      assert.ok(all.length <= d.budget && new Set(all).size === all.length, d.id);
+      assert.deepStrictEqual([...all].sort((a, b) => a - b), [...p.path, ...p.ring].sort((a, b) => a - b), d.id);
+      assert.ok(all.every(i => ['Normal', 'Notable', 'Socket'].includes(treeNodes.get(i).t)), `${d.id}: no keystones and no ascendancy`);
+      assert.ok(p.by ? p.path.includes(p.by.socket) : p.ring.length === 0, `${d.id}: a ringed passive needs the jewel in its socket`);
+      // take them in order: each passive with a path touches one already taken, or the class's start
+      const have = new Set();
+      for (const i of p.order.flat().filter(x => p.path.includes(x))) {
+        const atStart = [...treeNodes.values()].some(n => n.t === 'ClassStart' && linked(i, n.id));
+        assert.ok(atStart || [...have].some(h => linked(i, h)), `${d.id}: ${treeNodes.get(i).n} has no path to it when it is taken`);
+        have.add(i);
+      }
+      const last = p.walk[p.walk.length - 1];
+      assert.ok(Math.abs(last.d / p.figures.d - 1) < 1e-6 && last.points === all.length, `${d.id}: walking the tree ends on its figure`);
+    }
+  }
+});
+
+test('full trees: the page shows the sums\u2019 own figures, and a jewel only where the two together come out ahead', () => {
+  for (const page of pages.filter(p => p.kind === 'skill')) {
+    const d = JSON.parse(fs.readFileSync(path.join(TREES, page.slug + '.json'), 'utf8')), text = html[page.slug + '.html'];
+    const own = text.slice(text.indexOf('id="full"'));
+    for (const p of [...d.plans, d.plans[0].jewel].filter(Boolean)) assert.ok(own.includes(`<td>${P.dmg(p.figures.d)}</td>`), page.slug);
+    const [hard] = d.plans, j = hard.jewel;
+    assert.ok(hard.figures.d > d.page.figures.d, `${page.slug}: all the points do more than a few`);
+    if (j) assert.ok(j.figures.d * j.alive > hard.figures.d * hard.alive * 1.02, page.slug);
+    assert.strictEqual(own.includes(P.esc('with no path to them.')), !!j, page.slug);
+  }
+});
+
+test('full trees: each file for the game\u2019s Build Planner holds the same passives as the page, in the game\u2019s own layout', () => {
+  const files = fs.readdirSync(path.join(DATA, 'planner'));
+  for (const page of pages.filter(p => p.kind === 'skill')) for (const plan of page.full.plans) {
+    assert.ok(files.includes(plan.file) && html[page.slug + '.html'].includes(`href="planner/${plan.file}"`), plan.file);
+    const b = JSON.parse(fs.readFileSync(path.join(DATA, 'planner', plan.file), 'utf8'));
+    assert.deepStrictEqual(Object.keys(b), ['name', 'author', 'description', 'passives', 'skills']);
+    assert.strictEqual(b.passives.length, plan.tree.steps[0].path.length, plan.file);
+    assert.strictEqual(new Set(b.passives.map(x => x.id)).size, b.passives.length);
+    for (const x of b.passives) assert.ok(/^[\w-]+$/.test(x.id) && x.level_interval[0] >= 1 && x.level_interval[0] <= 65 && x.level_interval[1] === 100, plan.file);
+    assert.ok(b.skills.length && b.skills[0].id.startsWith('Metadata/Items/Gem'), plan.file);
+    assert.ok(!/[{}<>]/.test(b.name + b.description + b.passives.map(x => x.additional_text || '').join('')), 'no stray marks the game would read as formatting');
+    const picks = b.passives.filter(x => /^Allocate (Strength|Dexterity|Intelligence)/.test(x.additional_text || '')).length;
+    assert.strictEqual(picks, plan.pick.reduce((s, [, k]) => s + k, 0), plan.file);
+  }
+  assert.strictEqual(files.length, pages.filter(p => p.full).reduce((s, p) => s + p.full.plans.length, 0), 'no file is left over');
 });

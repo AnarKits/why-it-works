@@ -480,7 +480,65 @@ def tree_part(paths, start_id, cls, over=None):
     return {'kinds': ['Passive', 'Notable passive', 'Keystone', 'Jewel socket', f'Where a {cls} starts'],
             'box': [box[0], box[1], box[2] - box[0], box[3] - box[1]], 'start': order[start_id],
             'nodes': nodes, 'edges': edges,
+            'ids': [m['id'] for m in reg],
             'steps': [{'step': p['n'], 'name': p['name'], 'path': [order[i] for i in p['path']]} for p in paths]}
+
+
+def full_part(c, words, start_id, over):
+    """Every point placed: the trees treeplan.py found for this skill, with what the character has after each stretch."""
+    path = os.path.join(ROOT, 'data', 'sums', 'tree', c['slug'] + '.json')
+    if not os.path.exists(path):
+        return None
+    d = J('data', 'sums', 'tree', c['slug'] + '.json')
+    big = lambda r: {'d': r['d'], 'life': round(r['life']), 'es': round(r['es']), 'hit': round(r['mh'][0]), 'ele': round(min(r['mh'][1:4]))}
+
+    def plan(key, end, p):
+        by, name = p.get('by'), lambda i: (over.get(i) or NODE[i])['n']
+        path = [i for w in p['order'] for i in w]
+        tree = tree_part([{'n': 1, 'name': '', 'path': path}], start_id, c['class'], over)
+        ids = {i: k for k, i in enumerate(m for m in tree.pop('ids'))}
+        tree['ring'] = [ids[i] for i in p['ring']]
+        rows, was = [], 0
+        for way, w in zip(p['order'], p['walk']):
+            named = [name(i) for i in way if NODE[i]['t'] == 'Notable' and i not in p['ring']]
+            free = [name(i) for i in way if NODE[i]['t'] == 'Notable' and i in p['ring']]
+            # short stretches with no named passive join the one after them, so the list stays short
+            if rows and not rows[-1]['named'] and not rows[-1]['jewel']:
+                r = rows[-1]
+            else:
+                r = {'from': was + 1, 'named': [], 'free': [], 'small': 0, 'jewel': False}; rows.append(r)
+            r['named'] += named + free; r['free'] += free; r['small'] += len(way) - len(named) - len(free)
+            r['jewel'] = r['jewel'] or bool(by and by['socket'] in way)
+            r['w'] = w
+            r.update(to=w['points'], level=w['level'], d=w['d'], life=round(w['life']), es=round(w['es'])); was = w['points']
+        # a row that adds no damage says what it does add
+        last = {'d': 0, 'es': 0, 'ehp': 0, 'dry': 0}
+        for r in rows:
+            w = r.pop('w')
+            r['else'] = None if w['d'] > last['d'] * 1.005 else 'es' if w['es'] > last['es'] * 1.02 + 1 else 'alive' if w['ehp'] > last['ehp'] * 1.005 else 'mana' if w['dry'] > last['dry'] * 1.02 else 'way'
+            last = w
+        for r in rows:
+            for x in r['named']:
+                own = next((over[i] for i in over if over[i]['n'] == x), None)  # the wording this class gets, where the tree changes with the class
+                cd = {'name': x, 'kind': 'Notable passive', 'sub': None, 'lines': own['sd']} if own else card(x)
+                assert cd, ('no wording for', x)
+                words.setdefault(x, cd)
+        if by:
+            words[by['name']] = card(by['name'])
+        ATTR = ['Strength', 'Dexterity', 'Intelligence']
+        pick = sorted(((sum(1 for v in p['attributes'].values() if v == k + 1), a) for k, a in enumerate(ATTR)), reverse=True)
+        return {'key': key, **big(p['figures']), 'lasts': round(p['dry']) if p['dry'] < 9999 else -1, 'by': by and {'name': by['name'], 'what': by['what']}, 'tree': tree, 'rows': rows,
+                'pick': [[a, k] for k, a in pick if k], 'lack': [[a, k] for a, k in p['lack'].items() if k], 'file': c['slug'] + end + '.build'}
+    hard, tough = d['plans']
+    out = [plan('hard', '', hard)] + ([plan('jewel', '-jewel', hard['jewel'])] if hard['jewel'] else []) + [plan('tough', '-tough', tough)]
+    said = ' '.join(l for p in d['plans'] + [hard['jewel'] or {'path': [], 'ring': []}] for i in p['path'] + p['ring'] for l in (over.get(i) or NODE[i]).get('sd') or [])
+    mods = ' '.join(J('tools', 'sums', 'jobs', c['slug'] + '.json')['levels'][str(d['level'])]['mods'])
+    gear = {k: int(re.search(r'\+?(\d+)' + pat, mods).group(1)) for k, pat in (('life', ' to maximum Life'), ('mana', ' to maximum Mana'), ('regen', '% increased Mana Regeneration'))}
+    tj = tough['jewel']
+    if tj and tj['alive'] > tough['alive']:
+        out[-1]['better'] = {'name': tj['by']['name'], 'what': tj['by']['what'], 'd': tj['figures']['d']}
+        words[tj['by']['name']] = card(tj['by']['name'])
+    return {'level': d['level'], 'points': d['budget'], 'gear': gear, 'far': d['far'], 'mana': 'from Mana before Life' in said, 'boss': 'Unique Enem' in said, 'after': 'to cause an Aftershock' in said and d['id'] in ('sunder', 'earthshatter', 'rolling-slam', 'furious-slam', 'volcanic-fissure', 'leap-slam', 'falling-thunder', 'vaulting-impact'), 'now': {'points': d['page']['points'], 'pick': d['page']['pick'], **big(d['page']['figures'])}, 'plans': out}
 
 
 def alive(level_out, last, cls):
@@ -731,6 +789,9 @@ def make_skill(c):
     helps = helps_of(c, rows[-1]['dps'])
     for x in helps:
         words[x['name']] = card(x['name'])
+    tree, full = tree_part(paths, top['startNode'], c['class'], over), full_part(c, words, top['startNode'], over)
+    if tree:
+        del tree['ids']
     return {'slug': c['slug'], 'kind': 'skill', 'name': c['name'], 'class': c['class'],
             'mark': {'shape': 'gem', 'type': c['type']}, 'lead': c['lead'], 'use': c.get('use', 'attack'),
             'overTime': bool(rows[-1].get('dot')), 'burst': round(rows[-1]['strikes']) if rows[-1].get('strikes') else None,
@@ -738,7 +799,7 @@ def make_skill(c):
                        'except': [{'n': x['n'], 'label': x['status']} for x in out_steps if x['status'] != 'paper']},
             'levels': levels, 'weaponWord': c['weaponWord'], 'steps': out_steps, 'byLevel': by_level,
             'sockets': sockets, 'gear': gear, 'gearNote': c.get('gearNote'), 'uniques': uniques, 'helps': {'level': 65, 'rows': [x for x in helps]}, 'plays': c.get('plays'), 'tabs': tabs_of(c['name']),
-            'tree': tree_part(paths, top['startNode'], c['class'], over), 'words': words, 'league': LEAGUE,
+            'tree': tree, 'full': full, 'words': words, 'league': LEAGUE,
             'prices': {'source': PRICES['source'], 'date': PRICES['made'][:10], 'league': PRICES['league']},
             'counts': c.get('counts'),
             'pob': sums.get('pob')}

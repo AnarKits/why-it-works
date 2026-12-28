@@ -11,6 +11,7 @@
 
 const W = require('./words');
 const P = require('./parts');
+const { fullPanel } = require('./fulltree');
 
 const esc = P.esc;
 const B = W.BUILDS;
@@ -30,25 +31,19 @@ function row(b, site) {
 function buildsPage(data, site) {
   const by = data.builds.slice().sort((a, b) => b.chars - a.chars);
   const list = (id, head, line, rows) => rows.length ? panel(id, head, `<p class="panel-line">${esc(line)}</p>\n<ul class="wrows">${rows.map(b => row(b, site)).join('')}</ul>`, String(rows.length)) : '';
-  const ctx = { words: data.jewels, types: {}, used: new Set() };
-  const jewels = panel('jewels', B.jewelsHead, `<div class="sure"><p>${P.rich(B.jewels, ctx)}</p><p><a href="jewels.html">${esc(B.jewelsLink)}</a></p></div>`);
-  const cards = [...ctx.used].sort().map(name => P.wordingCard(ctx.words[name], { id: 'card-' + P.slug(name) })).join('\n');
   const main = `<div class="builds">
 <div class="page-head"><h1><span>${esc(B.title)}</span></h1>
 <p class="lead">${esc(B.lead)}</p>
 <p class="build-src">${esc(B.source(data.source.date, P.num(data.source.chars)))} ${P.outLink(data.source.url, data.source.name)}</p></div>
 ${list('kept', B.keptHead, B.keptLine, by.filter(b => b.older.kept))}
 ${list('now', B.nowHead, B.nowLine, by.filter(b => !b.older.kept))}
-${jewels}
+<p class="np-out"><a href="jewels.html">${esc(B.jewelsLink)}</a></p>
 <p class="np-out">${P.outLink(P.NINJA_URL, W.poeNinja)}</p>
-</div>
-<div class="cards" hidden>
-${cards}
 </div>`;
   return P.frame({ title: W.title(B.title), bodyClass: 'page-builds', comment: 'The builds people play, and what each is made of.', main, builds: true });
 }
 
-function buildPage(b, data, site, pages, jewels) {
+function buildPage(b, data, site, pages) {
   const types = {};
   b.parts.forEach(x => { const n = site.byName.get(x.name); if (n) types[x.name] = n.type; });
   const ctx = { words: Object.assign({}, data.jewels, b.words), types, used: new Set() };
@@ -74,13 +69,17 @@ function buildPage(b, data, site, pages, jewels) {
       ctx.words[u.name] = p.words[u.name];
       return `<span class="build-item">${P.markedName(u.name, null, ctx, { mark: '' })} ${esc(u.gain)}</span>`;
     }).join('');
-    const j = jewels.rows.find(r => r.slug === p.slug);
-    const jewel = j && j.owned.gain > 0 ? `${P.markedName('From Nothing', null, ctx, { mark: '' })} ${esc(B.jewelGain(j.keystone, j.owned.gain))}` : '';
+    // every point placed: drawn below for the build's first worked skill, a link for the others
+    const F = p.full, best = F && F.plans.find(x => x.by);
+    const tree = F ? `${esc(B.tree(P.dmg(F.plans[0].d), F.points, p.burst))} <a href="${p === worked[0] ? '' : esc(p.slug) + '.html'}#full">${esc(B.seeTree)}</a>` : '';
+    const jewel = best ? `${P.markedName(best.by.name, null, ctx, { mark: '' })} ${esc(B.treeJewel(P.dmg(best.d), P.dmg(F.plans[0].d), P.num(best.hit), P.num(F.plans[0].hit)))}` : '';
     const names = kind => core.filter(x => x.s.kind === kind).map(x => x.s.name).join(', ');
     return `<div class="build-steps"><h3><a href="${esc(p.slug)}.html">${esc(p.name)}</a></h3>
 <p>${esc((p.burst ? B.fromToBurst : B.fromTo)(P.dmg(core[0].r.dps), P.dmg(core[core.length - 1].r.dps), top(p), p.burst))}</p>
-<dl class="lv"><div><dt>${esc(B.supports)}</dt><dd>${esc(names('support'))}</dd></div><div><dt>${esc(B.passives)}</dt><dd>${esc(names('passive'))}</dd></div>${items ? line(B.uniques, items) : ''}${jewel ? line(B.jewel, jewel) : ''}</dl></div>`;
+<dl class="lv"><div><dt>${esc(B.supports)}</dt><dd>${esc(names('support'))}</dd></div><div><dt>${esc(B.passives)}</dt><dd>${esc(names('passive'))}</dd></div>${items ? line(B.uniques, items) : ''}${tree ? line(W.FULL.link, tree) : ''}${jewel ? line(B.jewel, jewel) : ''}</dl></div>`;
   }).join('\n');
+  if (worked[0]) Object.keys(worked[0].words).forEach(k => { ctx.words[k] = ctx.words[k] || worked[0].words[k]; });
+  const full = worked[0] ? fullPanel(worked[0], ctx, { build: true }) : '';
   const nodes = b.nodes.map(x => li(P.mark('passive'), x, esc([x.text, x.adds ? B.adds(x.adds) : '', x.say || ''].filter(Boolean).join(' ')))).join('\n');
   const counted = b.nodes.some(x => x.adds);
   const bare = b.nodes.some(x => !x.adds);
@@ -96,7 +95,8 @@ ${panel('build-facts', B.factsHead, `<dl class="lv">${facts.map(f => `<div><dt>$
 ${panel('build-skills', B.skillsHead, `<ul class="suits">${skills}</ul>${early ? `<p class="panel-foot">${esc(B.early(data.early.date))} ${P.outLink(data.early.url, data.source.name)}</p>` : ''}`, B.shareNote(b.plural))}
 ${b.second ? panel('build-second', b.second.head, `<div class="sure">${b.second.lines.map(t => `<p>${P.rich(t, ctx)}</p>`).join('')}</div>`) : ''}
 ${steps ? panel('build-steps', B.stepsHead, steps) : ''}
-${near.length ? panel('build-near', b.near.head, `<div class="sure"><p>${esc(b.near.text)}</p>${near.map(p => `<p><a href="${esc(p.slug)}.html">${esc(p.name)}</a></p><p class="near-lead">${esc(p.lead)}</p>`).join('')}</div>`) : ''}
+${full}
+${near.length ? panel('build-near', b.near.head, `<div class="sure"><p>${esc(b.near.text)}</p>${near.map(p => `<p><a href="${esc(p.slug)}.html">${esc(p.name)}</a></p><p class="near-lead">${esc(p.lead)}${p.full ? ` ${esc(B.tree(P.dmg(p.full.plans[0].d), p.full.points, p.burst))} <a href="${esc(p.slug)}.html#full">${esc(B.seeTree)}</a>` : ''}</p>`).join('')}</div>`) : ''}
 ${nodes ? panel('build-nodes', B.nodesHead(b.asc), `<ul class="suits">${nodes}</ul>${counted ? `<p class="panel-foot">${esc(bare ? `${B.addsLine} ${B.addsNone}` : B.addsLine)}</p>` : ''}`) : ''}
 ${uniques ? panel('build-items', B.itemsHead, `<ul class="suits">${uniques}</ul>`) : ''}
 ${panel('build-older', B.olderHead, `<div class="sure"><p>${esc(b.older.text)}</p>${b.older.links.map(l => `<p>${P.outLink(l[1], l[0])}</p>`).join('')}</div>`)}

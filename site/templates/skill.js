@@ -14,6 +14,7 @@
 const W = require('./words');
 const P = require('./parts');
 const { treePanel } = require('./tree');
+const { fullPanel } = require('./fulltree');
 
 const esc = P.esc;
 
@@ -300,7 +301,7 @@ function readingBlock(page, L, top) {
 function onThisPage(page, L, has) {
   const tried = page.uniques && page.uniques[L];
   const links = [
-    has.fixes && [`l${L}-fixes`, W.fixes], has.ends && ['ends', W.endsUp], has.tree && ['tree', W.tree],
+    has.fixes && [`l${L}-fixes`, W.fixes], has.ends && ['ends', W.endsUp], has.tree && ['tree', W.tree], page.full && ['full', W.FULL.link],
     has.wear && [`l${L}-wear`, W.wear], page.helps && page.helps.rows.length && Number(L) === page.helps.level && [`l${L}-helps`, W.HELPS.head], tried && [`l${L}-uniques`, W.TRIED.head], has.plays && ['plays', W.plays], [`l${L}-sure`, W.sure],
   ].filter(Boolean);
   return `<nav class="onpage" aria-labelledby="l${L}-onpage-h"><h3 id="l${L}-onpage-h">${esc(W.onThisPage)}</h3><ul>` +
@@ -374,6 +375,7 @@ function skillPage(page) {
 
   const ends = endsPanel(page, ctx);
   const tree = treePanel(page, ctx, W.pointsInAll(P.num((page.byLevel[top].totals || {}).points || 0)));
+  const full = fullPanel(page, ctx);
   const plays = playsPanel(page, ctx);
 
   const sections = levels.map(L => {
@@ -390,6 +392,7 @@ ${fixes}
 <div class="slot" data-slot="alive-main">${alivePanel(page, L, ctx)}</div>
 <div class="slot" data-slot="ends"></div>
 <div class="slot" data-slot="tree"></div>
+<div class="slot" data-slot="full"></div>
 ${wear}
 ${helpsPanel(page, L, ctx)}
 ${uniquesPanel(page, L, ctx)}
@@ -427,6 +430,7 @@ ${sections}
 <div class="shared">
 <div data-shared="ends">${ends}</div>
 <div data-shared="tree">${tree}</div>
+<div data-shared="full">${full}</div>
 <div data-shared="plays">${plays}</div>
 </div>
 </div>

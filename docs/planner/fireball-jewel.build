@@ -1,0 +1,665 @@
+{
+ "name": "Fireball: full tree with From Nothing",
+ "author": "Why it works",
+ "description": "Sorceress. 88 passive points, all you have at level 65: the tree with one jewel in it, in the order to take them. Worked out with Path of Building, not yet played. No ascendancy passives and no keystones are in it.",
+ "passives": [
+  {
+   "id": "spells18",
+   "level_interval": [
+    2,
+    100
+   ]
+  },
+  {
+   "id": "intelligence11",
+   "level_interval": [
+    9,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "intelligence12",
+   "level_interval": [
+    9,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "intelligence13",
+   "level_interval": [
+    9,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "witch_sorceress_notable1",
+   "level_interval": [
+    9,
+    100
+   ]
+  },
+  {
+   "id": "elemental14",
+   "level_interval": [
+    9,
+    100
+   ]
+  },
+  {
+   "id": "cold2",
+   "level_interval": [
+    9,
+    100
+   ]
+  },
+  {
+   "id": "cold34",
+   "level_interval": [
+    9,
+    100
+   ]
+  },
+  {
+   "id": "sorcerer_start2",
+   "level_interval": [
+    10,
+    100
+   ]
+  },
+  {
+   "id": "intelligence14",
+   "level_interval": [
+    16,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "intelligence15",
+   "level_interval": [
+    16,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "intelligence16",
+   "level_interval": [
+    16,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "intelligence17",
+   "level_interval": [
+    16,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "intelligence84",
+   "level_interval": [
+    16,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "mana_regeneration46",
+   "level_interval": [
+    16,
+    100
+   ]
+  },
+  {
+   "id": "mana_regeneration45",
+   "level_interval": [
+    16,
+    100
+   ]
+  },
+  {
+   "id": "mana_regeneration50_",
+   "level_interval": [
+    16,
+    100
+   ]
+  },
+  {
+   "id": "spells1",
+   "level_interval": [
+    16,
+    100
+   ]
+  },
+  {
+   "id": "spells3",
+   "level_interval": [
+    16,
+    100
+   ]
+  },
+  {
+   "id": "spells12",
+   "level_interval": [
+    17,
+    100
+   ]
+  },
+  {
+   "id": "cast_speed10",
+   "level_interval": [
+    19,
+    100
+   ]
+  },
+  {
+   "id": "cast_speed36_",
+   "level_interval": [
+    19,
+    100
+   ]
+  },
+  {
+   "id": "cast_speed15_",
+   "level_interval": [
+    21,
+    100
+   ]
+  },
+  {
+   "id": "witch_sorceress_notable2",
+   "level_interval": [
+    21,
+    100
+   ]
+  },
+  {
+   "id": "intelligence26",
+   "level_interval": [
+    36,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "attributes2",
+   "level_interval": [
+    36,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "intelligence27",
+   "level_interval": [
+    36,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "intelligence37",
+   "level_interval": [
+    36,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "intelligence38",
+   "level_interval": [
+    36,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "intelligence2",
+   "level_interval": [
+    36,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "intelligence49",
+   "level_interval": [
+    36,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "attributes14",
+   "level_interval": [
+    36,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "attributes13",
+   "level_interval": [
+    36,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "attributes83",
+   "level_interval": [
+    36,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "intelligence51",
+   "level_interval": [
+    36,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "intelligence52",
+   "level_interval": [
+    36,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "intelligence53_",
+   "level_interval": [
+    36,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "intelligence54",
+   "level_interval": [
+    36,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "fire13",
+   "level_interval": [
+    36,
+    100
+   ]
+  },
+  {
+   "id": "fire18",
+   "level_interval": [
+    36,
+    100
+   ]
+  },
+  {
+   "id": "fire_penetration10",
+   "level_interval": [
+    36,
+    100
+   ]
+  },
+  {
+   "id": "fire_penetration11_",
+   "level_interval": [
+    36,
+    100
+   ]
+  },
+  {
+   "id": "fire_penetration24",
+   "level_interval": [
+    36,
+    100
+   ]
+  },
+  {
+   "id": "elemental12",
+   "level_interval": [
+    39,
+    100
+   ]
+  },
+  {
+   "id": "elemental11_",
+   "level_interval": [
+    39,
+    100
+   ]
+  },
+  {
+   "id": "elemental39",
+   "level_interval": [
+    39,
+    100
+   ]
+  },
+  {
+   "id": "fire8",
+   "level_interval": [
+    43,
+    100
+   ]
+  },
+  {
+   "id": "fire11_",
+   "level_interval": [
+    43,
+    100
+   ]
+  },
+  {
+   "id": "fire12",
+   "level_interval": [
+    43,
+    100
+   ]
+  },
+  {
+   "id": "fire37",
+   "level_interval": [
+    43,
+    100
+   ]
+  },
+  {
+   "id": "ground16",
+   "level_interval": [
+    46,
+    100
+   ]
+  },
+  {
+   "id": "ground1",
+   "level_interval": [
+    46,
+    100
+   ]
+  },
+  {
+   "id": "ground2",
+   "level_interval": [
+    46,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield9",
+   "level_interval": [
+    46,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield22",
+   "level_interval": [
+    46,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield36",
+   "level_interval": [
+    46,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield42__",
+   "level_interval": [
+    48,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield43",
+   "level_interval": [
+    48,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield38",
+   "level_interval": [
+    48,
+    100
+   ]
+  },
+  {
+   "id": "intelligence41__",
+   "level_interval": [
+    53,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "fire78_",
+   "level_interval": [
+    53,
+    100
+   ]
+  },
+  {
+   "id": "fire77",
+   "level_interval": [
+    53,
+    100
+   ]
+  },
+  {
+   "id": "fire74",
+   "level_interval": [
+    53,
+    100
+   ]
+  },
+  {
+   "id": "fire85",
+   "level_interval": [
+    53,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield23",
+   "level_interval": [
+    54,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield12",
+   "level_interval": [
+    54,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield16",
+   "level_interval": [
+    54,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield24",
+   "level_interval": [
+    54,
+    100
+   ]
+  },
+  {
+   "id": "elemental64",
+   "level_interval": [
+    54,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield27",
+   "level_interval": [
+    55,
+    100
+   ]
+  },
+  {
+   "id": "elemental62_",
+   "level_interval": [
+    56,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield21",
+   "level_interval": [
+    57,
+    100
+   ]
+  },
+  {
+   "id": "elemental63",
+   "level_interval": [
+    58,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield41",
+   "level_interval": [
+    59,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield29",
+   "level_interval": [
+    60,
+    100
+   ]
+  },
+  {
+   "id": "elemental13",
+   "level_interval": [
+    61,
+    100
+   ]
+  },
+  {
+   "id": "elemental38",
+   "level_interval": [
+    61,
+    100
+   ]
+  },
+  {
+   "id": "attributes78",
+   "level_interval": [
+    62,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "orb1",
+   "level_interval": [
+    62,
+    100
+   ]
+  },
+  {
+   "id": "orb3",
+   "level_interval": [
+    62,
+    100
+   ]
+  },
+  {
+   "id": "orb4",
+   "level_interval": [
+    62,
+    100
+   ]
+  },
+  {
+   "id": "mana_regeneration35",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "mana_regeneration37",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "mana_regeneration36_",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "damage_from_mana10",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "jewel_slot1978",
+   "level_interval": [
+    65,
+    100
+   ],
+   "additional_text": "The jewel From Nothing goes here (Primal Hunger)"
+  },
+  {
+   "id": "minion_defence22_",
+   "level_interval": [
+    65,
+    100
+   ],
+   "additional_text": "Needs the jewel From Nothing (Primal Hunger)"
+  },
+  {
+   "id": "ignite_mitigation8",
+   "level_interval": [
+    65,
+    100
+   ],
+   "additional_text": "Needs the jewel From Nothing (Primal Hunger)"
+  }
+ ],
+ "skills": [
+  {
+   "id": "Metadata/Items/Gem/SkillGemFireball",
+   "support_skills": [
+    "Metadata/Items/Gems/SupportGemElementalPenetration",
+    "Metadata/Items/Gems/SupportGemConcentratedEffect",
+    "Metadata/Items/Gems/SupportGemFireInfusion",
+    "Metadata/Items/Gems/SupportGemControlledDestruction",
+    "Metadata/Items/Gem/SupportGemDeliberation"
+   ]
+  },
+  {
+   "id": "Metadata/Items/Gem/SkillGemLivingBombPlayer"
+  }
+ ]
+}

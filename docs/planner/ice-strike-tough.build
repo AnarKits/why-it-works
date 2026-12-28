@@ -1,0 +1,666 @@
+{
+ "name": "Ice Strike: sturdier tree",
+ "author": "Why it works",
+ "description": "Monk. 88 passive points, all you have at level 65: staying alive counted three times over, in the order to take them. Worked out with Path of Building, not yet played. No ascendancy passives and no keystones are in it.",
+ "passives": [
+  {
+   "id": "attack_speed25",
+   "level_interval": [
+    2,
+    100
+   ]
+  },
+  {
+   "id": "intelligence3",
+   "level_interval": [
+    9,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "intelligence4",
+   "level_interval": [
+    9,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "intelligence5",
+   "level_interval": [
+    9,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "shadow_monk_notable1",
+   "level_interval": [
+    9,
+    100
+   ]
+  },
+  {
+   "id": "evasion_and_energy_shield26",
+   "level_interval": [
+    9,
+    100
+   ]
+  },
+  {
+   "id": "evasion_and_energy_shield35_",
+   "level_interval": [
+    9,
+    100
+   ]
+  },
+  {
+   "id": "evasion_and_energy_shield27",
+   "level_interval": [
+    9,
+    100
+   ]
+  },
+  {
+   "id": "intelligence9",
+   "level_interval": [
+    16,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "intelligence10",
+   "level_interval": [
+    16,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "dexterity6",
+   "level_interval": [
+    16,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "attack41__",
+   "level_interval": [
+    16,
+    100
+   ]
+  },
+  {
+   "id": "attack42",
+   "level_interval": [
+    16,
+    100
+   ]
+  },
+  {
+   "id": "attack43",
+   "level_interval": [
+    16,
+    100
+   ]
+  },
+  {
+   "id": "attack45",
+   "level_interval": [
+    16,
+    100
+   ]
+  },
+  {
+   "id": "attributes28",
+   "level_interval": [
+    23,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "intelligence7",
+   "level_interval": [
+    23,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "attributes41",
+   "level_interval": [
+    23,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "intelligence25",
+   "level_interval": [
+    23,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "dexterity9",
+   "level_interval": [
+    23,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "dexterity7",
+   "level_interval": [
+    23,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "intelligence67",
+   "level_interval": [
+    23,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "attributes12",
+   "level_interval": [
+    23,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "mana23",
+   "level_interval": [
+    23,
+    100
+   ]
+  },
+  {
+   "id": "mana14",
+   "level_interval": [
+    23,
+    100
+   ]
+  },
+  {
+   "id": "mana19",
+   "level_interval": [
+    23,
+    100
+   ]
+  },
+  {
+   "id": "intelligence68",
+   "level_interval": [
+    29,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "intelligence69",
+   "level_interval": [
+    29,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "cold65",
+   "level_interval": [
+    29,
+    100
+   ]
+  },
+  {
+   "id": "cold63",
+   "level_interval": [
+    29,
+    100
+   ]
+  },
+  {
+   "id": "cold64__",
+   "level_interval": [
+    29,
+    100
+   ]
+  },
+  {
+   "id": "cold69_",
+   "level_interval": [
+    29,
+    100
+   ]
+  },
+  {
+   "id": "attributes86",
+   "level_interval": [
+    35,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "attributes1",
+   "level_interval": [
+    35,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "intelligence60",
+   "level_interval": [
+    35,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "intelligence59",
+   "level_interval": [
+    35,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "intelligence58",
+   "level_interval": [
+    35,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "intelligence45",
+   "level_interval": [
+    35,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "cold7",
+   "level_interval": [
+    35,
+    100
+   ]
+  },
+  {
+   "id": "cold13",
+   "level_interval": [
+    35,
+    100
+   ]
+  },
+  {
+   "id": "cold12",
+   "level_interval": [
+    35,
+    100
+   ]
+  },
+  {
+   "id": "cold_penetration26",
+   "level_interval": [
+    35,
+    100
+   ]
+  },
+  {
+   "id": "cold38",
+   "level_interval": [
+    36,
+    100
+   ]
+  },
+  {
+   "id": "evasion_and_energy_shield16",
+   "level_interval": [
+    39,
+    100
+   ]
+  },
+  {
+   "id": "evasion_and_energy_shield10",
+   "level_interval": [
+    39,
+    100
+   ]
+  },
+  {
+   "id": "evasion_and_energy_shield9_",
+   "level_interval": [
+    39,
+    100
+   ]
+  },
+  {
+   "id": "evasion_and_energy_shield5",
+   "level_interval": [
+    42,
+    100
+   ]
+  },
+  {
+   "id": "evasion_and_energy_shield8",
+   "level_interval": [
+    42,
+    100
+   ]
+  },
+  {
+   "id": "evasion_and_energy_shield22",
+   "level_interval": [
+    42,
+    100
+   ]
+  },
+  {
+   "id": "evasion_and_energy_shield17",
+   "level_interval": [
+    43,
+    100
+   ]
+  },
+  {
+   "id": "evasion_and_energy_shield11",
+   "level_interval": [
+    44,
+    100
+   ]
+  },
+  {
+   "id": "intelligence54",
+   "level_interval": [
+    46,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "intelligence53_",
+   "level_interval": [
+    46,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "energy_shield24",
+   "level_interval": [
+    46,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield23",
+   "level_interval": [
+    46,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield36",
+   "level_interval": [
+    46,
+    100
+   ]
+  },
+  {
+   "id": "intelligence103",
+   "level_interval": [
+    48,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield44",
+   "level_interval": [
+    48,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield33_",
+   "level_interval": [
+    48,
+    100
+   ]
+  },
+  {
+   "id": "evasion_and_energy_shield7",
+   "level_interval": [
+    49,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield46_",
+   "level_interval": [
+    50,
+    100
+   ]
+  },
+  {
+   "id": "evasion_and_energy_shield1",
+   "level_interval": [
+    54,
+    100
+   ]
+  },
+  {
+   "id": "evasion_and_energy_shield3",
+   "level_interval": [
+    54,
+    100
+   ]
+  },
+  {
+   "id": "evasion_and_energy_shield2",
+   "level_interval": [
+    54,
+    100
+   ]
+  },
+  {
+   "id": "evasion_and_energy_shield4",
+   "level_interval": [
+    54,
+    100
+   ]
+  },
+  {
+   "id": "intelligence52",
+   "level_interval": [
+    56,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "intelligence51",
+   "level_interval": [
+    56,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "cold57",
+   "level_interval": [
+    56,
+    100
+   ]
+  },
+  {
+   "id": "cold56",
+   "level_interval": [
+    56,
+    100
+   ]
+  },
+  {
+   "id": "cold55",
+   "level_interval": [
+    56,
+    100
+   ]
+  },
+  {
+   "id": "cold59",
+   "level_interval": [
+    56,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield9",
+   "level_interval": [
+    57,
+    100
+   ]
+  },
+  {
+   "id": "attributes83",
+   "level_interval": [
+    62,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "attributes13",
+   "level_interval": [
+    62,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "attributes14",
+   "level_interval": [
+    62,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "intelligence49",
+   "level_interval": [
+    62,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "intelligence2",
+   "level_interval": [
+    62,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "energy_shield42__",
+   "level_interval": [
+    62,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield43",
+   "level_interval": [
+    62,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield38",
+   "level_interval": [
+    62,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield41",
+   "level_interval": [
+    62,
+    100
+   ]
+  },
+  {
+   "id": "mana_regeneration35",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "mana_regeneration37",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "mana_regeneration36_",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "damage_from_mana10",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "elemental12",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "elemental11_",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "elemental39",
+   "level_interval": [
+    65,
+    100
+   ]
+  }
+ ],
+ "skills": [
+  {
+   "id": "Metadata/Items/Gems/SkillGemIceStrike",
+   "support_skills": [
+    "Metadata/Items/Gems/SupportGemElementalPenetration",
+    "Metadata/Items/Gems/SupportGemColdInfusion",
+    "Metadata/Items/Gems/SupportGemPrimalArmamentTwo",
+    "Metadata/Items/Gems/SupportGemElementalFocus",
+    "Metadata/Items/Gems/SupportGemConcentratedEffect"
+   ]
+  }
+ ]
+}

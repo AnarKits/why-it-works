@@ -126,6 +126,10 @@ function build(opts) {
   for (const f of ['app.css', 'app.js', 'icon.svg']) fs.copyFileSync(path.join(staticDir, f), path.join(outDir, 'assets', f));
   for (const f of fs.readdirSync(path.join(staticDir, 'fonts'))) fs.copyFileSync(path.join(staticDir, 'fonts', f), path.join(outDir, 'assets', 'fonts', f));
 
+  // each full tree as a file for the game's own Build Planner
+  const planner = path.join(dataDir, 'planner');
+  if (fs.existsSync(planner)) { fs.mkdirSync(path.join(outDir, 'planner')); for (const f of fs.readdirSync(planner)) fs.copyFileSync(path.join(planner, f), path.join(outDir, 'planner', f)); }
+
   // which files become pages: a kind the site has no template for is left out, and said
   const statusOf = new Map();
   for (const page of pages) {
@@ -196,8 +200,8 @@ function build(opts) {
   const builds = readJson(path.join(dataDir, 'builds.json'));
   const jewelRows = readJson(path.join(dataDir, 'jewels.json'));
   write(path.join(outDir, 'builds.html'), buildsPage(builds, site));
-  for (const b of builds.builds) write(path.join(outDir, hrefOf(b)), buildPage(b, builds, site, pages, jewelRows));
-  write(path.join(outDir, 'jewels.html'), jewelsPage(jewelRows));
+  for (const b of builds.builds) write(path.join(outDir, hrefOf(b)), buildPage(b, builds, site, pages));
+  write(path.join(outDir, 'jewels.html'), jewelsPage(jewelRows, pages));
 
   write(path.join(outDir, 'index.html'), homePage(site));
   write(path.join(outDir, 'name.html'), namePage(site));

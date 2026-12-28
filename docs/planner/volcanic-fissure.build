@@ -1,0 +1,661 @@
+{
+ "name": "Volcanic Fissure: full tree",
+ "author": "Why it works",
+ "description": "Warrior. 88 passive points, all you have at level 65: damage and staying alive counted the same, in the order to take them. Worked out with Path of Building, not yet played. No ascendancy passives and no keystones are in it.",
+ "passives": [
+  {
+   "id": "melee17",
+   "level_interval": [
+    2,
+    100
+   ]
+  },
+  {
+   "id": "melee18",
+   "level_interval": [
+    3,
+    100
+   ]
+  },
+  {
+   "id": "strength3",
+   "level_interval": [
+    9,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "strength18",
+   "level_interval": [
+    9,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "strength17",
+   "level_interval": [
+    9,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "marauder_brute_notable1",
+   "level_interval": [
+    9,
+    100
+   ]
+  },
+  {
+   "id": "melee54",
+   "level_interval": [
+    9,
+    100
+   ]
+  },
+  {
+   "id": "melee55",
+   "level_interval": [
+    9,
+    100
+   ]
+  },
+  {
+   "id": "strength16",
+   "level_interval": [
+    13,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "fire27",
+   "level_interval": [
+    13,
+    100
+   ]
+  },
+  {
+   "id": "fire_penetration1",
+   "level_interval": [
+    13,
+    100
+   ]
+  },
+  {
+   "id": "fire33",
+   "level_interval": [
+    13,
+    100
+   ]
+  },
+  {
+   "id": "strength20",
+   "level_interval": [
+    17,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "strength19",
+   "level_interval": [
+    17,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "strength21",
+   "level_interval": [
+    17,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "two_handed1",
+   "level_interval": [
+    17,
+    100
+   ]
+  },
+  {
+   "id": "two_handed2",
+   "level_interval": [
+    17,
+    100
+   ]
+  },
+  {
+   "id": "two_handed3",
+   "level_interval": [
+    17,
+    100
+   ]
+  },
+  {
+   "id": "two_handed4",
+   "level_interval": [
+    17,
+    100
+   ]
+  },
+  {
+   "id": "two_handed8",
+   "level_interval": [
+    17,
+    100
+   ]
+  },
+  {
+   "id": "strength15",
+   "level_interval": [
+    28,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "attributes32",
+   "level_interval": [
+    28,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "attributes48",
+   "level_interval": [
+    28,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "strength68",
+   "level_interval": [
+    28,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "strength67",
+   "level_interval": [
+    28,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "attributes71",
+   "level_interval": [
+    28,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "strength65_",
+   "level_interval": [
+    28,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "mace13",
+   "level_interval": [
+    28,
+    100
+   ]
+  },
+  {
+   "id": "mace12",
+   "level_interval": [
+    28,
+    100
+   ]
+  },
+  {
+   "id": "mace15",
+   "level_interval": [
+    28,
+    100
+   ]
+  },
+  {
+   "id": "mace11",
+   "level_interval": [
+    28,
+    100
+   ]
+  },
+  {
+   "id": "slow_attacks2_",
+   "level_interval": [
+    32,
+    100
+   ]
+  },
+  {
+   "id": "slow_attacks3",
+   "level_interval": [
+    32,
+    100
+   ]
+  },
+  {
+   "id": "slow_attacks5",
+   "level_interval": [
+    32,
+    100
+   ]
+  },
+  {
+   "id": "slow_attacks10",
+   "level_interval": [
+    32,
+    100
+   ]
+  },
+  {
+   "id": "strength58",
+   "level_interval": [
+    33,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "attack_speed53",
+   "level_interval": [
+    33,
+    100
+   ]
+  },
+  {
+   "id": "attack_speed54",
+   "level_interval": [
+    33,
+    100
+   ]
+  },
+  {
+   "id": "attack_speed55",
+   "level_interval": [
+    33,
+    100
+   ]
+  },
+  {
+   "id": "strength61_",
+   "level_interval": [
+    38,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "attributes51",
+   "level_interval": [
+    38,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "attributes81",
+   "level_interval": [
+    38,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "slam_area1",
+   "level_interval": [
+    38,
+    100
+   ]
+  },
+  {
+   "id": "slam_area4",
+   "level_interval": [
+    38,
+    100
+   ]
+  },
+  {
+   "id": "slam_area5",
+   "level_interval": [
+    38,
+    100
+   ]
+  },
+  {
+   "id": "strength59_",
+   "level_interval": [
+    43,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "area_attacks8",
+   "level_interval": [
+    43,
+    100
+   ]
+  },
+  {
+   "id": "area_attacks12",
+   "level_interval": [
+    43,
+    100
+   ]
+  },
+  {
+   "id": "area_attacks6__",
+   "level_interval": [
+    43,
+    100
+   ]
+  },
+  {
+   "id": "area_attacks29",
+   "level_interval": [
+    43,
+    100
+   ]
+  },
+  {
+   "id": "attributes50",
+   "level_interval": [
+    46,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "strength54",
+   "level_interval": [
+    46,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "aftershock12",
+   "level_interval": [
+    46,
+    100
+   ]
+  },
+  {
+   "id": "aftershock8",
+   "level_interval": [
+    46,
+    100
+   ]
+  },
+  {
+   "id": "aftershock10",
+   "level_interval": [
+    46,
+    100
+   ]
+  },
+  {
+   "id": "aftershock1",
+   "level_interval": [
+    46,
+    100
+   ]
+  },
+  {
+   "id": "melee47",
+   "level_interval": [
+    51,
+    100
+   ]
+  },
+  {
+   "id": "melee45_",
+   "level_interval": [
+    51,
+    100
+   ]
+  },
+  {
+   "id": "melee48_",
+   "level_interval": [
+    51,
+    100
+   ]
+  },
+  {
+   "id": "melee52",
+   "level_interval": [
+    51,
+    100
+   ]
+  },
+  {
+   "id": "aftershock6_",
+   "level_interval": [
+    51,
+    100
+   ]
+  },
+  {
+   "id": "aftershock2",
+   "level_interval": [
+    51,
+    100
+   ]
+  },
+  {
+   "id": "attributes16",
+   "level_interval": [
+    55,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "attributes15",
+   "level_interval": [
+    55,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "attributes84",
+   "level_interval": [
+    55,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "strength48",
+   "level_interval": [
+    55,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "melee11",
+   "level_interval": [
+    55,
+    100
+   ]
+  },
+  {
+   "id": "melee10",
+   "level_interval": [
+    55,
+    100
+   ]
+  },
+  {
+   "id": "melee33",
+   "level_interval": [
+    55,
+    100
+   ]
+  },
+  {
+   "id": "melee12",
+   "level_interval": [
+    55,
+    100
+   ]
+  },
+  {
+   "id": "ignite_mitigation1",
+   "level_interval": [
+    59,
+    100
+   ]
+  },
+  {
+   "id": "ignite_mitigation3",
+   "level_interval": [
+    59,
+    100
+   ]
+  },
+  {
+   "id": "fire49_",
+   "level_interval": [
+    59,
+    100
+   ]
+  },
+  {
+   "id": "ignite_mitigation8",
+   "level_interval": [
+    59,
+    100
+   ]
+  },
+  {
+   "id": "warcries9",
+   "level_interval": [
+    61,
+    100
+   ]
+  },
+  {
+   "id": "warcries7_",
+   "level_interval": [
+    61,
+    100
+   ]
+  },
+  {
+   "id": "aftershock7",
+   "level_interval": [
+    61,
+    100
+   ]
+  },
+  {
+   "id": "aftershock5",
+   "level_interval": [
+    61,
+    100
+   ]
+  },
+  {
+   "id": "aftershock3",
+   "level_interval": [
+    61,
+    100
+   ]
+  },
+  {
+   "id": "strength53",
+   "level_interval": [
+    65,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "elemental9",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "fire2",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "fire1_",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "fire30",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "two_handed13",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "strength105",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "strength102",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "glory17_",
+   "level_interval": [
+    65,
+    100
+   ]
+  }
+ ],
+ "skills": [
+  {
+   "id": "Metadata/Items/Gems/SkillGemVolcanicFissure",
+   "support_skills": [
+    "Metadata/Items/Gems/SupportGemElementalPenetration",
+    "Metadata/Items/Gems/SupportGemConcentratedEffect",
+    "Metadata/Items/Gems/SupportGemFireInfusion",
+    "Metadata/Items/Gems/SupportGemChaosInfusion",
+    "Metadata/Items/Gems/SupportGemPrimalArmamentTwo"
+   ]
+  }
+ ]
+}

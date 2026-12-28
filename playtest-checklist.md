@@ -21,6 +21,7 @@ Written by the reviewer for the owner, 27 December 2026. Its figures were checke
 | 7 | In the search at the top type `spark` and press Enter | A page headed "Spark" that says "Spark is not worked out yet." and a card with the game's own words for it | Note which page opened and what it says. Carry on |
 | 8 | Ask someone who has not seen the site: "You found Doedre's Tenure. Keep or sell, and for which skill?" Give them the home page and one minute | They say "keep it if you cast a slow spell" (or "sell" for an attack) and name Comet, inside a minute | Note how long it took and where they got lost |
 | 9 | On Comet, row 7: press **I played this**, choose **It worked**, press **Report on GitHub (free account)** | GitHub's "I played this" form in a new tab with Comet, "7, Elemental Force", 65 and 1.0.1 filled in. Do **not** press GitHub's green button unless you want a real, public report. If you do send one as a test, check it carries the label `played`, then close it | Note which boxes were empty, or what GitHub showed. Carry on |
+| 9b | On Comet, scroll to "Every point placed" and press **Get this tree as a file for the game**. Put the file in Documents, My Games, Path of Exile 2, BuildPlanner, then open the Build Planner in the game | A build named "Comet: full tree", with 88 passives marked on the Sorceress tree and Comet with its supports | Note what the game says. Nobody has opened one of these files in the game yet |
 
 ## Part B. On the phone
 

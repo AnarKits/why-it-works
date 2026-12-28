@@ -862,3 +862,34 @@ h1 .is-unique { color: var(--unique-text); }
 .np-tried > p { padding: 0 var(--s4); }
 .np-tried-say { font-weight: 500; }
 .np-tried-line { color: var(--text-2); margin-top: var(--s1); }
+
+/* every point placed */
+.t-back { position: absolute; width: 0; height: 0; }
+.t-backdrop { --tree-faint: #2a251e; }
+.t-backdrop path { fill: none; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.ft-wrap { overflow-x: auto; border-bottom: 1px solid var(--line); }
+.ft-table { width: 100%; border-collapse: collapse; font: 400 15px/20px var(--sans); font-variant-numeric: tabular-nums; }
+.ft-table th, .ft-table td { padding: var(--s3) var(--s4); text-align: right; font-weight: 400; vertical-align: baseline; }
+.ft-table th[scope="row"] { text-align: left; color: var(--text-2); font-size: 13px; }
+.ft-table thead th { color: var(--text-2); font-size: 13px; line-height: 16px; }
+.ft-table tbody tr { border-top: 1px solid var(--line); }
+.ft-table tr > :nth-child(3) { color: var(--text); font-weight: 600; }
+.ft-table tr > :nth-child(2) { color: var(--text-2); }
+.t-free1 { stroke: var(--text-2); stroke-width: 19px; } .t-free2 { stroke: var(--well); stroke-width: 16px; }
+.ft-order { margin-top: var(--s3); list-style: none; padding: 0; }
+.ft-order li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--s4); padding: var(--s3) 0; border-top: 1px solid var(--line); }
+.ft-when { font: 400 13px/18px var(--sans); color: var(--text-2); }
+.ft-when span::before { content: ", "; }
+.ft-what { grid-column: 1 / -1; grid-row: 2; }
+.ft-what .wn { margin-right: var(--s3); }
+.ft-small { color: var(--text-2); }
+.ft-d { font: 400 13px/18px var(--sans); font-variant-numeric: tabular-nums; }
+.ft-file { padding: var(--s4); }
+.full > .sure + .sure { border-top: 1px solid var(--line); }
+.ft-in .tree-canvas { border-top: 1px solid var(--line); }
+@media (max-width: 719px) { .ft-table th, .ft-table td { padding: var(--s2) var(--s2); } .ft-table th[scope="row"] { padding-left: var(--s4); } }
+@media (min-width: 720px) {
+  .ft-order li { grid-template-columns: 150px minmax(0, 1fr) auto; }
+  .ft-what { grid-column: 2; grid-row: 1; }
+  .ft-d { grid-column: 3; grid-row: 1; }
+}

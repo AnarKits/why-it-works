@@ -11,7 +11,8 @@ const panel = (id, head, body, note) => `<section class="panel" id="${id}" aria-
 ${body}
 </section>`;
 
-function jewelsPage(data) {
+function jewelsPage(data, pages) {
+  const full = pages.filter(p => p.full), ahead = full.filter(p => p.full.plans.some(x => x.by));
   const ctx = { words: data.words, types: {}, used: new Set() };
   const won = data.rows.filter(r => r.owned.gain > 0).length;
   const count = f => data.rows.filter(f).length;
@@ -34,7 +35,7 @@ function jewelsPage(data) {
 <p class="lead">${esc(T.lead)}</p>
 <p class="status">${esc(T.status(data.level))}</p>
 </div>
-${panel('short', T.shortHead, `<div class="sure"><p>${P.rich(T.short(won, data.rows.length), ctx)}</p><p>${esc(T.fresh(walked, Math.min(...walks), Math.max(...walks)))}</p><p>${esc(T.few(count(r => r.more > 0), data.rows.length))}</p><p>${esc(T.other)}</p></div>`)}
+${panel('short', T.shortHead, `<div class="sure"><p>${P.rich(T.short(won, data.rows.length), ctx)}</p><p>${esc(T.fresh(walked, Math.min(...walks), Math.max(...walks)))}</p><p>${esc(T.few(count(r => r.more > 0), data.rows.length))}</p>${ahead.length ? `<p>${esc(T.full(ahead.map(p => p.name), full.length, full[0].full.points))}</p>` : ''}<p>${esc(T.other)}</p></div>`)}
 ${panel('skills', T.rowsHead, `<p class="panel-line">${esc(T.points(points))}</p>\n<ul class="suits">${rows}</ul>\n<p class="panel-foot">${esc(T.costs)}</p>`, T.rowsNote)}
 ${panel('opens', T.opensHead, `<p class="panel-line">${esc(T.opensLine)}</p>\n<details class="q"><summary><span>${esc(T.opensAll(data.rings.length))}</span></summary><div class="q-a"><dl class="lv">${rings}</dl></div></details>`)}
 ${panel('get', T.getHead, `<div class="sure"><p>${esc(T.get)}</p><p>${P.outLink(data.trade.url, data.trade.label)}</p></div>`)}

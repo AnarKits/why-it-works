@@ -33,7 +33,7 @@ function segment(a, b, arc) {
 const dot = n => `M${n[0]} ${n[1]}h0`;
 
 // Where a name goes beside its dot: the first side that runs into nothing else on the path.
-function placeLabels(wanted, view, obstacles) {
+function placeLabels(wanted, view, obstacles, thin) {
   const u = view.h / 560; // tree units to one pixel, at the picture's largest size
   const px = n => [(n[0] - view.x) / u, (n[1] - view.y) / u];
   const left = (view.w - view.side) / 2 / u + 4, right = left + view.side / u - 8;
@@ -54,15 +54,36 @@ function placeLabels(wanted, view, obstacles) {
       if (!best || score < best.score) best = { side, box, score };
       if (score === 0) break;
     }
+    // on a crowded picture a name with no room is left off: its dot still opens its card, and the list has it
+    if (thin && !item.start && best.score >= 3) return null;
     names.push(best.box);
     return Object.assign({}, item, { side: best.side });
-  });
+  }).filter(Boolean);
 }
 
-// page.tree is {kinds, box, start, nodes, edges, steps}. Returns the whole panel, or '' with no tree.
-function treePanel(page, ctx, pointsNote) {
-  const t = page.tree;
-  if (!t || !t.steps || !t.steps.length) return '';
+// The part of the tree that is not on the path, faint.
+function offTree(lines, off) {
+  const out = [`<path class="t-off-e" d="${lines.join('')}"/>`];
+  if (off.small.length) out.push(`<path class="t-off-n" d="${off.small.join('')}"/>`);
+  if (off.notable.length) out.push(`<path class="t-off-o" d="${off.notable.join('')}"/><path class="t-off-i" d="${off.notable.join('')}"/>`);
+  if (off.keystone.length) out.push(`<path class="t-off-k1" d="${off.keystone.join('')}"/><path class="t-off-k2" d="${off.keystone.join('')}"/><path class="t-off-o" d="${off.keystone.join('')}"/><path class="t-off-i" d="${off.keystone.join('')}"/>`);
+  return out.join('');
+}
+
+// Several pictures of one tree share one drawing of what lies behind them: written once, named by its id.
+function backdrop(trees, id) {
+  const lines = new Set(), off = { small: new Set(), notable: new Set(), keystone: new Set() };
+  for (const t of trees) {
+    for (const [a, b, arc] of t.edges) lines.add(segment(t.nodes[a], t.nodes[b], arc));
+    t.nodes.forEach((n, i) => { if (i !== t.start) off[n[2] === NOTABLE ? 'notable' : n[2] === KEYSTONE ? 'keystone' : 'small'].add(dot(n)); });
+  }
+  const drawn = offTree([...lines], { small: [...off.small], notable: [...off.notable], keystone: [...off.keystone] });
+  return `<svg class="t-back" width="0" height="0" aria-hidden="true" focusable="false"><defs><g id="${id}" class="t-backdrop">${drawn}</g></defs></svg>`;
+}
+
+// The picture itself, from {start, nodes, edges, steps}. o.id starts the id of each round button, so two
+// pictures on one page never share one; o.start names the class's first dot; o.alt says what is drawn.
+function picture(t, ctx, o) {
   const N = t.nodes;
   const stepOf = new Map();
   t.steps.forEach(s => s.path.forEach(i => { if (!stepOf.has(i)) stepOf.set(i, s.step); }));
@@ -94,10 +115,8 @@ function treePanel(page, ctx, pointsNote) {
   });
 
   const svg = [];
-  svg.push(`<path class="t-off-e" d="${offLines.join('')}"/>`);
-  if (off.small.length) svg.push(`<path class="t-off-n" d="${off.small.join('')}"/>`);
-  if (off.notable.length) svg.push(`<path class="t-off-o" d="${off.notable.join('')}"/><path class="t-off-i" d="${off.notable.join('')}"/>`);
-  if (off.keystone.length) svg.push(`<path class="t-off-k1" d="${off.keystone.join('')}"/><path class="t-off-k2" d="${off.keystone.join('')}"/><path class="t-off-o" d="${off.keystone.join('')}"/><path class="t-off-i" d="${off.keystone.join('')}"/>`);
+  if (o.back) svg.push(`<use href="#${o.back}"/>`);
+  else svg.push(offTree(offLines, off));
   [...pathLines.keys()].sort((a, b) => a - b).forEach(s => {
     svg.push(`<path class="t-e" data-s="${s}" d="${pathLines.get(s).join('')}"/>`);
   });
@@ -110,14 +129,14 @@ function treePanel(page, ctx, pointsNote) {
 
   // names beside the named passives of the path, and at the start
   const named = pathNodes.filter(i => N[i][2] === NOTABLE || N[i][2] === KEYSTONE);
-  const wanted = [{ node: st, text: page.class ? W.classStart(page.class) : W.youStartHere, start: true, prefer: 'b' }]
+  const wanted = [{ node: st, text: o.start, start: true, prefer: 'b' }]
     .concat(named.map(i => ({ node: N[i], text: N[i][3], step: stepOf.get(i) })));
   // A named passive in the picture opens the same wording card as its name in the list under the
   // picture. The control is a round button over its dot, 28 px across, which a keyboard reaches;
   // the name beside the dot is a second place to press for the same button.
-  const hitId = name => 't-hit-' + P.slug(name);
+  const hitId = name => o.id + P.slug(name);
   const pressable = name => !!ctx.words[name];
-  const labels = placeLabels(wanted, view, [st].concat(pathNodes.map(i => N[i]), samples)).map(l => {
+  const labels = placeLabels(wanted, view, [st].concat(pathNodes.map(i => N[i]), samples), o.thin).map(l => {
     const x = ((l.node[0] - view.x) / view.w * 100).toFixed(2), y = ((l.node[1] - view.y) / view.h * 100).toFixed(2);
     const press = !l.start && pressable(l.text);
     return `<span class="t-label t-${l.side}${l.start ? ' t-label-start' : ''}"${l.step ? ` data-s="${l.step}"` : ''}${press ? ` data-hit="${hitId(l.text)}"` : ''} style="left:${x}%;top:${y}%">${P.esc(l.text)}</span>`;
@@ -128,6 +147,23 @@ function treePanel(page, ctx, pointsNote) {
     const x = ((n[0] - view.x) / view.w * 100).toFixed(2), y = ((n[1] - view.y) / view.h * 100).toFixed(2);
     return `<button type="button" class="wn t-hit" id="${hitId(n[3])}" data-card="card-${P.esc(P.slug(n[3]))}" aria-expanded="false" aria-haspopup="dialog" aria-label="${P.esc(n[3])}. ${P.esc(W.readInWords)}" style="left:${x}%;top:${y}%"></button>`;
   });
+
+  // a passive the jewel opens, with no path to it, is ringed
+  const free = (t.ring || []).map(i => dot(N[i])).join('');
+  if (free) svg.unshift(`<path class="t-free1" d="${free}"/><path class="t-free2" d="${free}"/>`);
+  return `<div class="tree-canvas"><div class="tree-in">
+<svg viewBox="${view.x} ${view.y} ${view.w} ${view.h}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${P.esc(o.alt)}" focusable="false">${svg.join('')}</svg>
+${labels.join('')}
+${hits.join('')}
+</div></div>`;
+}
+
+// page.tree is {kinds, box, start, nodes, edges, steps}. Returns the whole panel, or '' with no tree.
+function treePanel(page, ctx, pointsNote) {
+  const t = page.tree;
+  if (!t || !t.steps || !t.steps.length) return '';
+  const N = t.nodes;
+  const drawn = picture(t, ctx, { id: 't-hit-', start: page.class ? W.classStart(page.class) : W.youStartHere, alt: W.treeAlt(page.name) });
 
   // the list under the picture: how a thumb, a keyboard or a screen reader reaches the names
   const rows = t.steps.map(s => {
@@ -142,14 +178,10 @@ function treePanel(page, ctx, pointsNote) {
 
   return `<section class="panel tree" id="tree" aria-labelledby="tree-h">
 <header class="panel-head"><h3 id="tree-h" tabindex="-1">${P.esc(W.tree)}</h3><span class="panel-note" id="tree-points">${P.esc(pointsNote || '')}</span></header>
-<div class="tree-canvas"><div class="tree-in">
-<svg viewBox="${view.x} ${view.y} ${view.w} ${view.h}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${P.esc(W.treeAlt(page.name))}" focusable="false">${svg.join('')}</svg>
-${labels.join('')}
-${hits.join('')}
-</div></div>
+${drawn}
 <div class="onstep"><p class="onstep-h">${P.esc(W.onThisStep)}</p><ul>${rows.join('')}</ul></div>
 <p class="panel-foot">${P.esc(W.treeLegend)}</p>
 </section>`;
 }
 
-module.exports = { treePanel };
+module.exports = { treePanel, picture, backdrop };
