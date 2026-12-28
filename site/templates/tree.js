@@ -139,7 +139,7 @@ function picture(t, ctx, o) {
   const labels = placeLabels(wanted, view, [st].concat(pathNodes.map(i => N[i]), samples), o.thin).map(l => {
     const x = ((l.node[0] - view.x) / view.w * 100).toFixed(2), y = ((l.node[1] - view.y) / view.h * 100).toFixed(2);
     const press = !l.start && pressable(l.text);
-    return `<span class="t-label t-${l.side}${l.start ? ' t-label-start' : ''}"${l.step ? ` data-s="${l.step}"` : ''}${press ? ` data-hit="${hitId(l.text)}"` : ''} style="left:${x}%;top:${y}%">${P.esc(l.text)}</span>`;
+    return `<span class="t-label t-${l.side}${l.start ? ` t-label-start${x < 22 ? ' t-lo' : x > 78 ? ' t-hi' : ''}` : ''}"${l.step ? ` data-s="${l.step}"` : ''}${press ? ` data-hit="${hitId(l.text)}"` : ''} style="left:${x}%;top:${y}%">${P.esc(l.text)}</span>`;
   });
   const hits = named.filter(i => pressable(N[i][3])).map(i => {
     const n = N[i];

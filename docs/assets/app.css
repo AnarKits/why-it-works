@@ -1050,4 +1050,5 @@ h1 .is-unique { color: var(--unique-text); }
   .bar-tiers, .bar-builds, .bar-calc, .bar-how { display: inline-block; order: 2; padding: 8px 0 10px; font: 400 13px/18px var(--sans); color: var(--text-2); white-space: nowrap; }
 }
 /* the start's name stands above its dot there: the picture is small, and beside it the path runs through the name */
-@media (max-width: 719px) { .t-label-start.t-l { transform: translate(-85%, calc(-100% - 8px)); } .t-label-start.t-r { transform: translate(-15%, calc(-100% - 8px)); } }
+@media (max-width: 719px) { .t-label-start.t-l { transform: translate(-85%, calc(-100% - 8px)); } .t-label-start.t-r { transform: translate(-15%, calc(-100% - 8px)); }
+  .t-label-start.t-b.t-lo { transform: translate(-10px, 12px); } .t-label-start.t-b.t-hi { transform: translate(calc(-100% + 10px), 12px); } .t-label-start.t-a.t-lo { transform: translate(-10px, calc(-100% - 12px)); } .t-label-start.t-a.t-hi { transform: translate(calc(-100% + 10px), calc(-100% - 12px)); } }

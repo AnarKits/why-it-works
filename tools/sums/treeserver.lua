@@ -44,10 +44,11 @@ local function refresh() build.buildFlag=true runCallback("OnFrame") end
 -- a character holds two sets of weapons or more, and the skill counted decides which is out. Here "Weapon 1" is always the one in use
 local function real(slot) local s=build.calcsTab.mainEnv and build.calcsTab.mainEnv.weaponSet or 1 return OWN and slot:match("^Weapon %d$") and weaponSetSlotName(slot,s) or slot end
 local function shown(nm) local s=build.itemsTab.slots[nm] if not s then return nil end if nm:match("^Weapon") then if not OWN then return not nm:match("Swap") and nm or nil end return real(baseWeaponSlotName(nm))==nm and baseWeaponSlotName(nm) or nil end return nm end
-local function equip(slot,raw) slot=real(slot) local old=build.itemsTab.slots[slot].selItemId build.itemsTab:CreateDisplayItemFromRaw(raw) local it=assert(build.itemsTab.displayItem,slot) build.itemsTab:AddDisplayItem(true) build.itemsTab.slots[slot]:SetSelItemId(it.id)
-  -- the piece it replaces goes, unless something else of the character's still uses it, or a copied build would carry every one that was tried
-  local gone=old and old~=it.id and build.itemsTab.items[old] if gone then local used=false for _,s in pairs(build.itemsTab.slots) do if s.selItemId==old then used=true end end
-    for id,set in pairs(build.itemsTab.itemSets) do if id~=build.itemsTab.activeItemSetId then for _,s in pairs(set) do if type(s)=="table" and s.selItemId==old then used=true end end end end if not used then build.itemsTab:DeleteItem(gone,true) end end end
+-- a piece that came off goes, unless something else of the character's still uses it, or a copied build would carry every one that was tried
+local function tidy(old) local gone=build.itemsTab.items[old or 0] if not gone then return end for _,s in pairs(build.itemsTab.slots) do if s.selItemId==old then return end end
+  for id,set in pairs(build.itemsTab.itemSets) do if id~=build.itemsTab.activeItemSetId then for _,s in pairs(set) do if type(s)=="table" and s.selItemId==old then return end end end end build.itemsTab:DeleteItem(gone,true) end
+local function bare1(slot) local s=build.itemsTab.slots[real(slot)] local old=s.selItemId s:SetSelItemId(0) tidy(old) end
+local function equip(slot,raw) slot=real(slot) local old=build.itemsTab.slots[slot].selItemId build.itemsTab:CreateDisplayItemFromRaw(raw) local it=assert(build.itemsTab.displayItem,slot) build.itemsTab:AddDisplayItem(true) build.itemsTab.slots[slot]:SetSelItemId(it.id) tidy(old) end
 for slot,raw in pairs(L.start or {}) do equip(slot,raw) end for slot,raw in pairs(L.items or {}) do equip(slot,raw) end
 -- plain armour of the class's own kind, no rolls on it: without any, passives for Armour, Evasion and Energy Shield would look worthless
 local KIND=({Warrior="Armour",Ranger="Evasion",Huntress="Evasion",Sorceress="Energy Shield",Witch="Energy Shield",Mercenary="Armour/Evasion",Duelist="Armour/Evasion",Monk="Evasion/Energy Shield",Shadow="Evasion/Energy Shield",Druid="Armour/Energy Shield"})[J.class]
@@ -69,12 +70,14 @@ local T={"Physical","Fire","Cold","Lightning","Chaos"}
 local turned={}
 local function node(k) local id,c=tostring(k):match("^(%d+):(%d)$") if not id then return assert(build.spec.nodes[tonumber(k)],k) end
   if not turned[k] then local n=copyTableSafe(build.spec.tree.nodes[tonumber(id)],true,true) build.spec:ReplaceNode(n,n.options[tonumber(c)]) build.spec.tree:ProcessStats(n) n.alloc=false turned[k]=n end return turned[k] end
+-- how far a Resistance is under the usual 75%, or under its own maximum where that is lower
+local function short(o,k) return math.max(0,math.min(75,o[k.."ResistMax"] or 75)-(o[k.."Resist"] or 0)) end
 local function figures(add,wear,drop) local ok,o=pcall(calc,{addNodes=add,removeNodes=drop,repSlotName=wear and real(wear.slot),repItem=wear and wear.item}) if not ok then return {err=tostring(o)} end
   -- a whole character: what the skill hits for and its damage over time, each second. Path of Building's own "combined" figure is damage a hit for some skills
   local boost=o.AncestralEmpowermentDamageEffect or 1 local d=(o[KEY] or 0)*boost local ofMinion if OWN then local m=o.Minion or {} m=(m.TotalDPS or 0)+(m.TotalDotDPS or 0) d=d+(o.TotalDotDPS or 0) if m>d then d,ofMinion=m,true end end
   -- as on the build pages: Path of Building works this one out but leaves it out of the damage
   local r={d=d,minion=ofMinion,boost=boost~=1 and boost or nil,life=o.Life or 0,es=o.EnergyShield or 0,mana=o.Mana or 0,regen=o.ManaRegenRecovery or 0,cost=(o.ManaCost or 0)>0 and o.ManaCost or (o.Speed or 0)>0 and (o.ManaPerSecondCost or 0)/o.Speed or 0,lc=o.LifeCost or 0,lr=o.LifeRegenRecovery or 0,speed=o.Speed or 0,hit=o.MainHand and o.MainHand.AccuracyHitChance or o.HitChance,crit=o.CritChance,
-    ehp=o.TotalEHP or 0,str=o.Str,dex=o.Dex,int=o.Int,rs=o.ReqStr or 0,rd=o.ReqDex or 0,ri=o.ReqInt or 0,walk=o.MovementSpeedMod,miss={Fire=o.MissingFireResist,Cold=o.MissingColdResist,Lightning=o.MissingLightningResist},mh={}}
+    ehp=o.TotalEHP or 0,str=o.Str,dex=o.Dex,int=o.Int,rs=o.ReqStr or 0,rd=o.ReqDex or 0,ri=o.ReqInt or 0,walk=o.MovementSpeedMod,miss={Fire=short(o,"Fire"),Cold=short(o,"Cold"),Lightning=short(o,"Lightning")},mh={}}
   for i,t in ipairs(T) do r.mh[i]=o[t.."MaximumHitTaken"] or 0 end return r end
 -- the pieces a line is tried on: what is worn, or a plain one where the character has none on
 -- genesis_tree tags: Path of Building puts them on every ring and belt, but those lines only come on ones grown on the Genesis Tree
@@ -108,18 +111,27 @@ local function group(names) if OWN then return ownGroup(names) end local g=J.ski
 local function setOf(l) local s={} for _,k in ipairs(l) do s[node(k)]=true end return s end
 local function worn(slot) local s=build.itemsTab.slots[real(slot)] return s and build.itemsTab.items[s.selItemId] end
 local function twoHands(it) return it and it.base.tags and it.base.tags.twohand and it.type~="Bow" end
-local function change(q) local out={gems={},items={}} if q.supports then group(q.supports) end
+-- the skill being counted of a loaded character, by what it is and not by its place: a weapon brings skills of its own, and another weapon puts them in another order
+local cur,numOf,keyOf={}, {}, {}
+local function keys() local out,seen={}, {} for i,g in ipairs(build.skillsTab.socketGroupList) do local l={(g.source or ""):gsub("^Item:%-?%d+:","Item:"),g.slot or "",g.label or ""}
+  for _,x in ipairs(g.gemList) do if not isSupport(x) then local e=data.skills[x.skillId] l[#l+1]=e and e.name or x.nameSpec or "" end end local k=table.concat(l,"|") seen[k]=(seen[k] or 0)+1 k=k.."#"..seen[k] out[i]=k if not numOf[k] then keyOf[#keyOf+1]=k numOf[k]=#keyOf end end return out end
+local function supportsOf(g) local l={} for _,x in ipairs(g and g.gemList or {}) do if isSupport(x) and x.enabled then l[#l+1]=x.gemData.name end end return l end
+local function choose() local ks=keys() for i,k in ipairs(ks) do if k==cur.key then local g=build.skillsTab.socketGroupList[i] if build.mainSocketGroup~=i or cur.g~=g then build.mainSocketGroup=i
+  if cur.g and cur.g~=g then ownGroup(cur.sup) end cur.g=g g.mainActiveSkill=cur.k refresh()
+  local s=cur.p and g.displaySkillList[cur.k] if s then local src=s.activeEffect.srcInstance src.statSet=src.statSet or {} src.statSet.index=cur.p src.statSet[s.activeEffect.grantedEffect.id]=cur.p end refresh() refresh() end return true end end return false end
+local function change(q) local out={gems={},items={}} if q.supports and not OWN then group(q.supports) end
   if q.mods then local keep={} out.lines={} for _,x in ipairs(q.mods) do local l,rest=modLib.parseMod(x) local ok=l and #l>0 and not (rest and rest:match("%S")) out.lines[#out.lines+1]=ok and true or false if ok then keep[#keep+1]=x end end
     if OWN then table.insert(keep,1,ownMods) end build.configTab.input.customMods=table.concat(keep,"\n") build.configTab:BuildModList() end
   local put={} for slot,raw in pairs(q.items or {}) do put[#put+1]={slot,raw} end table.sort(put,function(a,b) return a[1]<b[1] end) out.cleared={}
-  for _,x in ipairs(put) do local slot,raw=x[1],x[2] if raw=="" then build.itemsTab.slots[real(slot)]:SetSelItemId(0) else
+  for _,x in ipairs(put) do local slot,raw=x[1],x[2] if raw=="" then bare1(slot) else
     local ok,it=pcall(function() return new("Item"):Item(raw) end) if not ok or not it or not it.base then out.bad="unread" else
       if slot=="any" then slot=it.base.tags.focus and "Weapon 2" or it:GetPrimarySlot() if slot=="Ring 1" and worn("Ring 1") and not worn("Ring 2") then slot="Ring 2" end end -- a piece just pasted goes where it belongs
       out.req=math.max(out.req or 0,it.requirements and it.requirements.level or 0)
       if it.type=="Jewel" or it.type=="Flask" or it.type=="Charm" then out.bad="kind" elseif not slot or not build.itemsTab.slots[slot] then out.bad="slot" elseif not build.itemsTab:IsItemValidForSlot(it,real(slot)) then out.bad=slot=="Weapon 2" and twoHands(worn("Weapon 1")) and "hands" or "slot" else
-        equip(slot,raw) if slot=="Weapon 1" and worn("Weapon 2") and not build.itemsTab:IsItemValidForSlot(worn("Weapon 2"),real("Weapon 2")) then build.itemsTab.slots[real("Weapon 2")]:SetSelItemId(0) out.cleared[1]="Weapon 2" end -- Path of Building knows who may hold what beside it
+        equip(slot,raw) if slot=="Weapon 1" and worn("Weapon 2") and not build.itemsTab:IsItemValidForSlot(worn("Weapon 2"),real("Weapon 2")) then bare1("Weapon 2") out.cleared[1]="Weapon 2" end -- Path of Building knows who may hold what beside it
         out.items[slot]=it.name end end end end
-  refresh() if q.items or q.mods then refresh() end calc=build.calcsTab:GetMiscCalculator()
+  refresh() if q.items or q.mods then refresh() end
+  if OWN then out.gone=not choose() or nil if q.supports and not out.gone then group(q.supports) cur.sup=q.supports refresh() refresh() end end calc=build.calcsTab:GetMiscCalculator()
   if q.supports then local l=(OWN and mainGroup() or build.skillsTab.socketGroupList[1]).gemList local skip=#l-#q.supports for i,nm in ipairs(q.supports) do local g=l[i+skip] local on=false for _,v in pairs(g and g.supportEffect and g.supportEffect.isSupporting or {}) do on=on or v end if not on then out.gems[#out.gems+1]=nm end end end
   return out end
 -- what each line on the pieces worn is worth: the figures without it. Only Magic and Rare pieces, whose lines could be others
@@ -145,10 +157,11 @@ local function pick(q) local have,log={}, {} local s=setOf(q.set or {})
     if not bn then break end have[i]=bn now=best end
   return {supports=have,now=now,barred=log} end
 -- the character as it came: every skill that can be the main one, and what is worn, taken and socketed
-local function own() local out={class=build.spec.curClassName,asc=build.spec.curAscendClassName,level=build.characterLevel,main=build.mainSocketGroup,part=mainGroup() and mainGroup().mainActiveSkill,skills={},items={},ids={},gems={}}
-  for i,g in ipairs(build.skillsTab.socketGroupList) do if g.enabled then for k,s in ipairs(g.displaySkillList or {}) do local e,src=s.activeEffect.grantedEffect,s.activeEffect.srcInstance local sets=src and e.statSets or {}
-    local at=src and src.statSet and (src.statSet[e.id] or src.statSet.index) or 1 if i==out.main and k==(out.part or 1) and sets[2] then out.hit=at end
-    if sets[2] then for p,x in ipairs(sets) do out.skills[#out.skills+1]={g=i,k=k,p=p,name=e.name,label=x.label,slot=g.slot} end else out.skills[#out.skills+1]={g=i,k=k,name=e.name,slot=g.slot} end end end end
+local function own() local out={class=build.spec.curClassName,asc=build.spec.curAscendClassName,level=build.characterLevel,part=mainGroup() and mainGroup().mainActiveSkill,skills={},items={},ids={},gems={}}
+  local ks=keys() out.main=numOf[ks[build.mainSocketGroup] or ""]
+  for i,g in ipairs(build.skillsTab.socketGroupList) do local n=numOf[ks[i]] if g.enabled then for k,s in ipairs(g.displaySkillList or {}) do local e,src=s.activeEffect.grantedEffect,s.activeEffect.srcInstance local sets=src and e.statSets or {}
+    local at=src and src.statSet and (src.statSet[e.id] or src.statSet.index) or 1 if n==out.main and k==(out.part or 1) and sets[2] then out.hit=at end
+    if sets[2] then for p,x in ipairs(sets) do out.skills[#out.skills+1]={g=n,k=k,p=p,name=e.name,label=x.label,slot=g.slot} end else out.skills[#out.skills+1]={g=n,k=k,name=e.name,slot=g.slot} end end end end
   for key,s in pairs(build.itemsTab.slots) do local it,nm=build.itemsTab.items[s.selItemId],shown(key) if it and it.base and nm then out.items[nm]={name=it.title or it.name,base=it.base.name,rarity=it.rarity,raw=it:BuildRaw()} end end
   for id,n in pairs(build.spec.allocNodes) do if n.type~="ClassStart" and n.type~="AscendClassStart" then if n.ascendancyName then out.ascs=(out.ascs or 0)+1 else out.ids[#out.ids+1]=id end end end table.sort(out.ids)
   for _,g in ipairs(mainGroup() and mainGroup().gemList or {}) do if isSupport(g) and g.enabled then out.gems[#out.gems+1]=g.gemData.name end end return out end
@@ -200,15 +213,16 @@ local function save(l,turn) local sp=build.spec local was=sp:CreateUndoState() l
   sp:RestoreUndoState(was) refresh() refresh() calc=build.calcsTab:GetMiscCalculator() return x end
 local function say(x) io.stdout:write(json.encode(x),"\n") io.stdout:flush() end
 if CHECK then CHECK(json,KEY,read) end
-say({ready=true,worn=WORN,kind=KIND,key=KEY,level=build.characterLevel,own=OWN and own() or nil})
+local OWNED=OWN and own() or nil if OWN then cur={key=keyOf[OWNED.main],k=OWNED.part or 1,p=OWNED.hit,g=mainGroup(),sup=supportsOf(mainGroup())} end
+say({ready=true,worn=WORN,kind=KIND,key=KEY,level=build.characterLevel,own=OWNED})
 for line in io.stdin:lines() do local q=json.decode(line)
   if q.cmd=="eval" then local out={} for i,l in ipairs(q.sets) do out[i]=figures(setOf(l)) end say(out)
   elseif q.cmd=="distance" then build.configTab.input.enemyDistance=q.tenths build.configTab:BuildModList() refresh() refresh() calc=build.calcsTab:GetMiscCalculator() say({ok=true})
   elseif q.cmd=="near" then local s=setOf(q.set) local out={base=figures(s),add={},drop={}}
     for i,k in ipairs(q.add or {}) do local n=node(k) s[n]=true out.add[i]=figures(s) s[n]=nil end
     for i,k in ipairs(q.drop or {}) do local n=node(k) s[n]=nil out.drop[i]=figures(s) s[n]=true end say(out)
-  elseif q.cmd=="change" then local r=change(q) r.now=figures(setOf(q.set or {})) say(r)
-  elseif q.cmd=="main" then build.mainSocketGroup=q.g mainGroup().mainActiveSkill=q.k local s=q.p and mainGroup().displaySkillList[q.k] if s then local src=s.activeEffect.srcInstance src.statSet=src.statSet or {} src.statSet.index=q.p src.statSet[s.activeEffect.grantedEffect.id]=q.p end refresh() refresh() calc=build.calcsTab:GetMiscCalculator() local o=own() o.now=figures({}) say(o)
+  elseif q.cmd=="change" then local r=change(q) r.now=r.gone and {err="gone"} or figures(setOf(q.set or {})) say(r)
+  elseif q.cmd=="main" then cur={key=keyOf[q.g],k=q.k,p=q.p} build.mainSocketGroup=0 if choose() then calc=build.calcsTab:GetMiscCalculator() cur.sup=supportsOf(cur.g) local o=own() o.now=figures({}) say(o) else say({error="gone"}) end
   elseif q.cmd=="pick" then say(pick(q))
   elseif q.cmd=="supports" then local ms=build.calcsTab.mainEnv.player.mainSkill local l={} for _,g in pairs(build.data.gems) do local e=g.grantedEffect if e and e.support and not e.hidden and calcLib.canGrantedEffectSupportActiveSkill(e,ms) then l[#l+1]={g.name,e.description,e.isLineage and 1 or 0} end end table.sort(l,function(a,b) return a[1]<b[1] end) say(l)
   elseif q.cmd=="lines" then say(rolls())

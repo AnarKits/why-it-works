@@ -149,7 +149,7 @@
       boot();
       state(C.mineReading); let hello;
       try { hello = await send({ job: { xml: r.xml }, level: '00' }); } catch (e) {
-        if (!worker) return; const old = /OLDTREE/.test(e.message); if (!old) { at = null; $('c-in').hidden = true; worker.terminate(); worker = null; } return state(old ? C.mineOld : C.mineBad); // an old tree is found before anything is loaded, so what was open stays
+        if (!worker) return; const old = /OLDTREE/.test(e.message); if (!old) { at = null; $('c-skill').value = ''; $('c-in').hidden = true; worker.terminate(); worker = null; } return state(old ? C.mineOld : C.mineBad); // an old tree is found before anything is loaded, so what was open stays
       }
       const o = mind(hello.own); if (!o.skills.length) { at = null; $('c-in').hidden = true; return state(C.mineNone); }
       web = null; const u = $('c-own-skill'); u.textContent = ''; o.skills.forEach(s => u.appendChild(new Option(s.name + (s.label && s.label !== s.name ? ': ' + s.label : ''), pick(s))));
@@ -213,11 +213,12 @@
       pic.appendChild(doc.importNode(new DOMParser().parseFromString(star(b.x.name, now, { size: 280, names: true, white: b.touched ? first : null }), 'text/html').body.firstChild, true));
     }
     const R = C.rows, near = p.dry !== null && q.dry !== null && p.dry < 100 && num(p.dry) === num(q.dry) && Math.abs(p.dry - q.dry) >= 0.05, dry = v => (v.dry === null || v.dry > 600 ? C.noEnd : say(C.seconds, { n: near ? v.dry.toFixed(1) : num(v.dry) })), body = $('c-table'); body.textContent = '';
-    const row = (name, a, c, sa, sc) => { const r = el('tr'); const th = el('th', null, name); th.scope = 'row'; r.appendChild(th); r.appendChild(el('td', null, sa || num(a))); r.appendChild(el('td', 'calc-now', sc || num(c)));
-      r.appendChild(el('td', 'calc-ch ' + way(a, c), Math.abs(c / a - 1) < 0.0005 || !a ? '' : percent(a, c))); body.appendChild(r); };
+    const row = (name, a, c, sa, sc, still) => { const r = el('tr'); const th = el('th', null, name); th.scope = 'row'; r.appendChild(th); r.appendChild(el('td', null, sa || num(a))); r.appendChild(el('td', 'calc-now', sc || num(c)));
+      r.appendChild(el('td', 'calc-ch ' + way(a, c), still || Math.abs(c / a - 1) < 0.0005 || !a ? '' : percent(a, c))); body.appendChild(r); };
     row(R.d, b.start.d, b.now.d); if (b.x.rate.kind !== 'army' && !b.now.minion && b.now.hit > 0 && Math.min(b.now.hit, b.start.hit) < 99.5) row(R.hit, b.start.hit, b.now.hit, num(b.start.hit) + '%', num(b.now.hit) + '%'); row(R.alive, q.alive, p.alive); row(R.phys, q.phys, p.phys); row(R.elem, q.elem, p.elem); row(R.life, b.start.life, b.now.life);
     if (b.start.es || b.now.es) row(R.es, b.start.es, b.now.es);
-    if (b.x.rate.kind !== 'army') row(R.dry, q.dry === null ? 601 : Math.min(q.dry, 601), p.dry === null ? 601 : Math.min(p.dry, 601), dry(q), dry(p));
+    if (b.x.rate.kind !== 'army') row(R.dry, q.dry === null ? 601 : Math.min(q.dry, 601), p.dry === null ? 601 : Math.min(p.dry, 601), dry(q), dry(p), [p, q].some(v => v.dry === null || v.dry > 600)); // no share of a time that never ends
+
     const l = $('c-last'); $('c-dashed').hidden = !b.touched || b.level !== 65 || !!now.skip; l.hidden = !b.last; if (b.last) l.textContent = say(C.last, { d: percent(b.last.d, b.now.d), a: percent(alive(b.last), alive(b.now)) });
     const need = [['str', 'rs'], ['dex', 'rd'], ['int', 'ri']].filter(k => b.now[k[1]] > b.now[k[0]]).map(k => `${num(b.now[k[1]] - b.now[k[0]])} ${C.attributes[k[0]]}`);
     $('c-lack').hidden = !need.length; const worse = [['str', 'rs'], ['dex', 'rd'], ['int', 'ri']].some(k => Math.max(0, b.now[k[1]] - b.now[k[0]]) > Math.max(0, b.start[k[1]] - b.start[k[0]]) + 0.5); $('c-lack').textContent = need.length ? say(worse ? C.lack : C.lackFirst, { list: need.join(', ') }) : ''; $('c-lack').classList.toggle('is-cost', worse);
@@ -436,7 +437,7 @@
       box2.textContent = ''; if (halt) box2.appendChild(el('p', 'calc-say', C.mostStopped));
       const life = x => RATE.plan(b.x, x), was = life(b.now), price = r => { const other = r.k === 'd' ? r.a : r.d, p = life(r.f); return [r.way > 1.0005 && say(C.way, { a: percent(1, r.way) }), other < 0.995 && say(r.k === 'd' ? C.costsAlive : C.costsDamage, { a: percent(1, other).slice(1) }), p.dry !== null && p.dry < 30 && (was.dry === null || p.dry < was.dry * 0.9) && say(C.runsDry, { n: num(p.dry) }), r.kept].filter(Boolean).join(' '); };
       [['d', C.forDamage], ['a', C.forAlive]].forEach(([k, head]) => {
-        const mine = rows.filter(r => r.k === k).sort((x, y) => y.v - x.v); box2.appendChild(el('h3', null, head)); const short = Object.keys(C.elements).filter(e => (b.now.miss || {})[e] > 0);
+        const mine = rows.filter(r => r.k === k).sort((x, y) => y.v - x.v); box2.appendChild(el('h3', null, head)); const short = Object.keys(C.elements).filter(e => (b.now.miss || {})[e] >= 10);
         if (k === 'a' && short.length) box2.appendChild(el('p', 'calc-say is-cost', say(C.resists, { list: short.map(e => say(C.resistBy, { name: C.elements[e], n: num(b.now.miss[e]) })).join(', ') })));
         if (!mine.length) return halt || box2.appendChild(el('p', 'calc-say', C.mostNone));
         const ol = el('ol', 'calc-list'); mine.forEach(r => { const li = el('li'), t = el('div'); t.appendChild(el('b', null, r.name)); t.appendChild(el('span', 'calc-tag', r.tag)); if ((r.words || []).some(l => /^Grants Skill/.test(l))) t.appendChild(el('span', 'calc-tag', C.ascSkill)); else if (r.asks) t.appendChild(el('span', 'calc-tag', C.asks));

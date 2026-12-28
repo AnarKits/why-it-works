@@ -1247,3 +1247,17 @@ test('calculator: a piece put on again and again leaves one copy in the build, a
   const short = e.ask({ cmd: 'change', mods: [], set }).now.miss, full = e.ask({ cmd: 'change', mods: ['+135% to all Elemental Resistances'], set }).now.miss;
   for (const k of ['Fire', 'Cold', 'Lightning']) { assert.ok(short[k] > 0, k); assert.strictEqual(full[k], 0, k); }
 });
+
+test('calculator: another weapon never changes which skill of a loaded character is counted, and a piece taken off leaves the build', async () => {
+  const at = f => path.join(OUT, 'assets', 'calc', f), { start, unpack } = await import(require('url').pathToFileURL(at('engine.mjs'))), near = (a, b, why) => assert.ok(Math.abs(a - b) <= 1e-6 * Math.max(1, Math.abs(b)), `${why}: ${a} for ${b}`);
+  const e = await start({ pack: await unpack(fs.readFileSync(at('engine.bin'))), wasmBinary: fs.readFileSync(at('lua.wasm')) }), xml = fs.readFileSync(path.join(__dirname, 'own-character.xml'), 'utf8'), rare = (base, line) => `Rarity: RARE\nTest\n${base}\nItem Level: 60\nImplicits: 0\n${line}`;
+  const load = x => e.job({ xml: x }, '00').own, main = s => e.ask({ cmd: 'main', g: s.g, k: s.k, p: s.p }).now.d, same = (a, b) => a.name === b.name && a.label === b.label, count = () => e.ask({ cmd: 'save', set: [] }).xml.match(/<Item /g).length;
+  const skills = load(xml).skills, club = rare('Wooden Club', '90% increased Physical Damage'); let tried = 0;
+  for (const s of skills) {
+    const o = load(xml), was = main(s), before = count(), off = { 'Weapon 1': o.items['Weapon 1'].raw, 'Weapon 2': o.items['Weapon 2'] ? o.items['Weapon 2'].raw : '' }, r = e.ask({ cmd: 'change', items: { any: club }, set: [] });
+    if (!r.now.err) { const code = e.ask({ cmd: 'save', set: [] }).xml, got = r.now.d, again = load(code).skills.find(x => same(x, s)); near(got, main(again), s.name + ' with the club'); load(xml); main(s); e.ask({ cmd: 'change', items: { any: club }, set: [] }); tried++; }
+    near(e.ask({ cmd: 'change', items: off, set: [] }).now.d, was, s.name + ' with its own weapon back'); near(main(s), was, s.name + ' chosen again'); assert.strictEqual(count(), before);
+  }
+  assert.ok(tried > 0);
+  const x = CALC.sunder, set = x.sets.hard; e.job(x.job, 65); const first = count(); if (!e.ask({ cmd: 'eval', sets: [set] })[0].err) { e.ask({ cmd: 'change', items: { Belt: rare('Heavy Belt', '+140 to maximum Life') }, set }); assert.strictEqual(count(), first + 1); e.ask({ cmd: 'change', items: { Belt: '' }, set }); assert.strictEqual(count(), first); }
+});
