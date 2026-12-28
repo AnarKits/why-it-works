@@ -35,6 +35,16 @@
       }]
   },{
     "gemLevel":14,
+    "name":"Blade Conduit",
+    "part":1,
+    "tabs":[{
+        "label":"Blade Conduit",
+        "lines":["Attack Damage: 279%","Converts 100% of Physical damage to Lightning damage","Both weapons Hit separately while Dual Wielding","Explosion and Shocked Ground radius are 3 metres","Shocked Ground duration is 4 seconds"],
+        "n":1,
+        "skill":"Blade Conduit"
+      }]
+  },{
+    "gemLevel":14,
     "name":"Blade of Night",
     "part":1,
     "tabs":[{
@@ -420,6 +430,16 @@
       }]
   },{
     "gemLevel":14,
+    "name":"Flicker Strike",
+    "part":1,
+    "tabs":[{
+        "label":"Flicker Strike",
+        "lines":["Attack Damage: 213%","Teleports and Strikes 2 additional times per Power Charge, with 185% more Attack Speed","You cannot gain Power Charges while using this Skill"],
+        "n":1,
+        "skill":"Flicker Strike"
+      }]
+  },{
+    "gemLevel":14,
     "name":"Freezing Salvo",
     "part":1,
     "tabs":[{
@@ -557,6 +577,26 @@
         "lines":["Attack Damage: 492%","Converts 100% of Physical damage to Cold damage","189% more Magnitude of Chill inflicted","189% more Freeze Buildup","Explosion length is 2.6 metres"],
         "n":2,
         "skill":"Glacial Lance"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Haemorrhage",
+    "part":1,
+    "tabs":[{
+        "label":"Normal Strikes",
+        "lines":["Attack Damage: 61%","Hitting a Bleeding target Ruptures Bleeding equal to 200% of Physical Hit damage dealt","+2.5 metres to Melee Strike Range","First Attack Hits separately with both weapons while Dual Wielding","20% less damage while Dual Wielding"],
+        "n":1,
+        "skill":"Haemorrhage"
+      },{
+        "label":"Final Strike",
+        "lines":["Hitting a Bleeding target Ruptures Bleeding equal to 400% of Physical Hit damage dealt","25% less Attack Speed","+4.8 metres to Melee Strike Range","While Dual Wielding, both weapons Hit separately with 20% less damage"],
+        "n":2,
+        "skill":"Haemorrhage"
+      },{
+        "label":"Explosion",
+        "lines":["Attack Damage: 35%","20% less damage while Dual Wielding","Explosion radius is 1.4 metres"],
+        "n":3,
+        "skill":"Haemorrhage"
       }]
   },{
     "gemLevel":14,
@@ -790,6 +830,31 @@
       }]
   },{
     "gemLevel":14,
+    "name":"Pounce",
+    "part":1,
+    "tabs":[{
+        "label":"Pounce",
+        "lines":["Attack Damage: 233%","Minimum Use Time is 0.5 seconds","Impact radius is 2 metres"],
+        "n":1,
+        "skill":"Pounce"
+      },{
+        "label":"Support",
+        "lines":[],
+        "n":1,
+        "skill":"SupportWolfPouncePlayer"
+      },{
+        "label":"Predator's Mark",
+        "lines":["Limit 1 Marked target","Mark duration is 8 seconds","Marked target takes 3% increased damage for each of its enemies within 6 metres of it, up to 45%"],
+        "n":1,
+        "skill":"Predator's Mark"
+      },{
+        "label":"Summon Wolf",
+        "lines":["Limit 6 Summoned Wolves","Summons +1 Wolf if Marked target is Unique"],
+        "n":1,
+        "skill":"Summon Wolf"
+      }]
+  },{
+    "gemLevel":14,
     "name":"Primal Strikes",
     "part":1,
     "tabs":[{
@@ -832,6 +897,16 @@
         "lines":["Attack Damage: 65%","Converts 60% of Physical damage to Fire damage","Maximum 39 Heat"],
         "n":1,
         "skill":"Rapid Shot"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Rending Dash",
+    "part":1,
+    "tabs":[{
+        "label":"Base",
+        "lines":["Attack Damage: 150%","Culling Strike","Hits immediately activate Wind Blades on targets, as though they stored 345% more damage","Killing Blows Dismember targets","Normal and Magic monsters grant 1 Frenzy Charge Rare monsters grant 2 Frenzy Charges Unique monsters grant 3 Frenzy Charges","Consumes the target's Blood Loss to cause it to Lose Life equal to 44% of consumed Blood Loss at a rate of 10% of maximum Life per second","Dash width is 1.2 metres"],
+        "n":1,
+        "skill":"Rending Dash"
       }]
   },{
     "gemLevel":14,
@@ -1147,6 +1222,16 @@
         "lines":["Attack Damage: 293%","Converts 70% of Physical damage to Lightning damage","Minimum Use Time is 0.7 seconds","100% more chance to Shock","Shockwave radius is 2.5 metres"],
         "n":1,
         "skill":"Thunderous Leap"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Twister",
+    "part":1,
+    "tabs":[{
+        "label":"Twister",
+        "lines":["Attack Damage: 139%","Blinds targets Hit","Pierces all Targets","Twister radius is 0.5 metres","Twister duration is 3 seconds","Consumes Whirlwinds to create an additional twister and deal 80% more damage per Whirlwind stage","Elemental twisters Gain 50% of damage as damage of the corresponding Type","Twisters fired at the same time can Hit the same target no more than once per second"],
+        "n":1,
+        "skill":"Twister"
       }]
   },{
     "gemLevel":14,

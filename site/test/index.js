@@ -83,7 +83,7 @@ for (const page of pages) {
 
 test('build: one page for each skill file and each item file, all listed as worked out on the home page', () => {
   const all = pages.map(p => p.slug).sort();
-  assert.strictEqual(all.length, 92, 'undefined-two page files');
+  assert.strictEqual(all.length, 98, 'undefined-eight page files');
   assert.deepStrictEqual(made.built.slice().sort(), all);
   assert.deepStrictEqual(made.skipped, []);
   assert.deepStrictEqual(made.warnings, []);
@@ -598,7 +598,7 @@ test('skills that help: every worked skill was tried with them, the banner raise
   for (const p of pages.filter(p => p.kind === 'skill')) {
     const banner = p.helps.rows.find(r => r.name === 'War Banner');
     if (p.army) assert.ok(!banner, p.slug); // a sceptre’s player has no attacks to build its Glory with
-    else if (p.use === 'attack') assert.ok(banner && banner.gain > (p.upFor ? 30 : 40), p.slug); else assert.ok(!banner, p.slug);
+    else if (p.use === 'attack') assert.ok(banner && banner.gain > (p.ready ? 20 : p.upFor ? 30 : 40), p.slug); else assert.ok(!banner, p.slug);
     for (const r of p.helps.rows) {
       assert.ok(r.gain >= 5 && r.text, `${p.slug}: ${r.name}`);
       assert.ok(!p.steps.some(s => s.name.includes(r.name)), `${p.slug}: ${r.name} is already a step`);
@@ -751,7 +751,7 @@ test('thrown and shot skills say how far off the boss stands, and what a longer 
 
 test('every worked skill shows each part of its own tooltip, and says which one the numbers count', () => {
   const all = JSON.parse(fs.readFileSync(path.join(DATA, 'sums', 'tabs.json'), 'utf8'));
-  assert.strictEqual(all.length, 90);
+  assert.strictEqual(all.length, 96);
   for (const x of all) {
     const page = html[x.name.toLowerCase().replace(/'/g, '').replace(/ /g, '-') + '.html'];
     const own = page.slice(page.indexOf('class="parts"'));
@@ -782,7 +782,7 @@ const start = id => pages.find(p => p.slug === id).class;
 
 test('full trees: every worked skill has one, it spends no more than its points, and every passive but the jewel\u2019s has a path', () => {
   const linked = (a, b) => treeNodes.get(a).l.includes(b) || treeNodes.get(b).l.includes(a);
-  assert.strictEqual(fs.readdirSync(TREES).length, 90);
+  assert.strictEqual(fs.readdirSync(TREES).length, 96);
   for (const f of fs.readdirSync(TREES)) {
     const d = JSON.parse(fs.readFileSync(path.join(TREES, f), 'utf8'));
     const first = pages.find(p => p.slug === d.id).tree;

@@ -280,21 +280,6 @@
       }]
   },{
     "gemLevel":14,
-    "name":"Blood Hunt",
-    "part":1,
-    "tabs":[{
-        "label":"Dash",
-        "lines":["Attack Damage: 143%"],
-        "n":1,
-        "skill":"Blood Hunt"
-      },{
-        "label":"Explosion",
-        "lines":["Attack Damage: 285%","Explosion radius is 1.3 metres","Enemies lose Life equal to 25% of Consumed Blood Loss","10% more area of effect per 203 Blood Loss Consumed, up to 500%"],
-        "n":2,
-        "skill":"Blood Hunt"
-      }]
-  },{
-    "gemLevel":14,
     "name":"Blood Rage",
     "part":1,
     "tabs":[{
@@ -985,16 +970,6 @@
       }]
   },{
     "gemLevel":14,
-    "name":"Flash Grenade",
-    "part":1,
-    "tabs":[{
-        "label":"Flash Grenade",
-        "lines":["Attack Damage: 266%","Detonation Time is 0.85 seconds","Blinds targets Hit","500% more Stun buildup","Spends a Cooldown use per Projectile fired","Projectiles cannot Fork","Explosion radius is 3.1 metres"],
-        "n":1,
-        "skill":"Flash Grenade"
-      }]
-  },{
-    "gemLevel":14,
     "name":"Flicker Strike",
     "part":1,
     "tabs":[{
@@ -1127,16 +1102,6 @@
         "lines":["Attack Damage: 399%","Converts 100% of Physical damage to Cold damage","50% more Freeze Buildup","Ice Crystal has 2315 maximum Life","Explosion radius is 3.4 metres"],
         "n":2,
         "skill":"Frozen Locus"
-      }]
-  },{
-    "gemLevel":14,
-    "name":"Fury of the Mountain",
-    "part":1,
-    "tabs":[{
-        "label":"Fury of the Mountain",
-        "lines":["Attack Damage: 118%","Converts 80% of Physical damage to Fire damage","Aftershocks deal 40% less damage","Modifiers to Attack speed also affect this Skill's cost","Gain 3 Rage on Hit","Fissure duration is 12 seconds","Limit 12 Fissures"],
-        "n":1,
-        "skill":"Fury of the Mountain"
       }]
   },{
     "gemLevel":14,
@@ -1307,21 +1272,6 @@
         "lines":["Attack Damage: 1242%","Requires 20 Glory to use","This skill generates 100% of Monster Power as Glory when you Heavy Stun a target","Can't be Evaded","While Dual Wielding, both weapons Hit separately with 30% less damage","Impact radius is 2.4 metres","Hammerfall delay is 2.5 seconds"],
         "n":1,
         "skill":"Hammer of the Gods"
-      }]
-  },{
-    "gemLevel":14,
-    "name":"Hand of Chayula",
-    "part":1,
-    "tabs":[{
-        "label":"Strike",
-        "lines":["Attack Damage: 156%","Converts 73% of Physical damage to Chaos damage","Can't be Evaded"],
-        "n":1,
-        "skill":"Hand of Chayula"
-      },{
-        "label":"Support",
-        "lines":["100% increased duration of socketed Curses","26% increased Effect of Socketed Marks"],
-        "n":1,
-        "skill":"SupportHandOfChayulaPlayer"
       }]
   },{
     "gemLevel":14,
@@ -1742,21 +1692,6 @@
         "lines":["Attack Damage: 233%","Converts 40% of Physical damage to Lightning damage","Fires 3 Projectiles","Cannot Chain","Oil Slows enemy movement speed by 20%","Oil applies Exposure, lowering Total Elemental Resistances by 30%","Impact radius is 2.1 metres","Oil duration is 6 seconds","Consumes a Power Charge every 1.5 seconds to continue Channelling","You cannot gain Power Charges while using this Skill"],
         "n":3,
         "skill":"Oil Barrage"
-      }]
-  },{
-    "gemLevel":14,
-    "name":"Oil Grenade",
-    "part":1,
-    "tabs":[{
-        "label":"Primary Grenade",
-        "lines":["Attack Damage: 266%","Detonation Time is 1.6 seconds","Spends a Cooldown use per Projectile fired","Projectiles cannot Fork","Oil Slows enemy movement speed by 40%","Oil applies Exposure, lowering Total Elemental Resistances by 30%","Damage and Oil spray radius is 2.4 metres","Oil Duration is 6 seconds"],
-        "n":1,
-        "skill":"Oil Grenade"
-      },{
-        "label":"Oil Ground",
-        "lines":["Detonation Time is 1.6 seconds","Converts 100% of Physical damage to Fire damage","Once Ignited, Oil Ground adds 150% of this Attack's Fire Damage as unscalable Damage to the Ignite","Projectiles cannot Fork","Oil Slows enemy movement speed by 40%","Oil applies Exposure, lowering Total Elemental Resistances by 30%","Oil Ground is 2.4 metres","Oil Ground Duration is 6 seconds"],
-        "n":2,
-        "skill":"Oil Grenade"
       }]
   },{
     "gemLevel":14,
@@ -2432,16 +2367,6 @@
         "lines":["Socketed Skills have 25% less Cast Speed"],
         "n":1,
         "skill":"SupportMetaTotemSpellTotemPlayer"
-      }]
-  },{
-    "gemLevel":14,
-    "name":"Spiral Volley",
-    "part":1,
-    "tabs":[{
-        "label":"Spiral Volley",
-        "lines":["Attack Damage: 154%","Fires 25 Arrows","Chains 2 times per Frenzy Charge Consumed","60% more Damage per Frenzy Charge Consumed","100% more Damage if a Frenzy Charge was Consumed"],
-        "n":1,
-        "skill":"Spiral Volley"
       }]
   },{
     "gemLevel":14,

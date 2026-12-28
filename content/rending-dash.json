@@ -1,0 +1,246 @@
+{
+ "slug": "rending-dash",
+ "kind": "skill",
+ "name": "Rending Dash",
+ "class": "Duelist",
+ "type": "physical",
+ "use": "attack",
+ "weaponWord": "two-handed sword",
+ "review": "light",
+ "statusNote": "Lightly reviewed: the steps come from a ranking and were read through once.",
+ "lead": "Dash straight through them, and finish whoever is nearly dead.",
+ "facts": [
+  [
+   "Kind",
+   "Physical sword attack with a cooldown. It also moves you. {w:Rending Dash|Read it in the game’s words}"
+  ],
+  [
+   "One dash",
+   "is ready every {first.time} seconds"
+  ],
+  [
+   "Damage before",
+   "{first.dps} a second, with the two-handed sword in step 1 and nothing else helping"
+  ],
+  [
+   "Damage after",
+   "{r9.dps} a second once every step is done, or {last.dps} with a costly fifth socket"
+  ],
+  [
+   "The steps take",
+   "a two-handed sword, four support gems, {points} passive points and about {exBefore} Exalted in orbs"
+  ],
+  [
+   "They leave out",
+   "staying alive, Bleeding, Wind Blades, finishing blows, and Accuracy from gear: {r9.hitChance} in 100 dashes land"
+  ]
+ ],
+ "steps": [
+  {
+   "id": "weapon",
+   "kind": "weapon",
+   "name": "Get a two-handed sword with Physical Damage",
+   "short": "The start",
+   "adds": "the start",
+   "why": "An attack hits with its weapon’s damage, so every later step multiplies the two-handed sword’s Physical lines. With this sword one dash carries {lo} to {hi} Physical damage, before the boss’s Armour takes its share.",
+   "catch": "Both hands, so no shield.",
+   "costs": "What a two-handed sword like this costs changes by the day. The search shows it.",
+   "get": "The search under “What you wear” finds one for your level.",
+   "note": "Attack Speed on it does nothing for this skill, because you wait for the cooldown. It helps your other attacks."
+  },
+  {
+   "kind": "support",
+   "name": "Concentrated Area",
+   "why": "Half the area, for 30% more damage from the dash. At higher levels you gain more than that, because a harder hit loses less to Armour.",
+   "catch": "Your dash cuts a thinner line, so line them up first.",
+   "short": "Half the area"
+  },
+  {
+   "kind": "support",
+   "name": "Brutality II",
+   "why": "Adds 30% of the hit again as Physical damage. At higher levels you gain more than that, because a harder hit loses less to Armour.",
+   "catch": "It halves Elemental damage. This skill deals none of its own, so only Fire, Cold or Lightning lines on your weapon would lose by it. One dash now costs {cost} Mana, up from {prev.cost}.",
+   "short": "A little more Mana"
+  },
+  {
+   "kind": "support",
+   "name": "Cooldown Recovery I",
+   "why": "You can use it every {time} seconds instead of every {prev.time}.",
+   "catch": "It makes no single hit stronger. One dash now costs {cost} Mana, up from {prev.cost}.",
+   "orb": "lesser"
+  },
+  {
+   "kind": "support",
+   "name": "Chaos Attunement",
+   "why": "Adds a fifth of the hit again as Chaos damage. The boss’s Armour stops much of your Physical damage and none of this, so you gain more than a fifth.",
+   "catch": "One dash now costs {cost} Mana, up from {prev.cost}.",
+   "orb": "greater"
+  },
+  {
+   "kind": "passive",
+   "name": "Armed to the Teeth",
+   "note": "Its Critical Hit line is for one-handed weapons only. Its Area line widens the dash a little and is not in the numbers."
+  },
+  {
+   "kind": "passive",
+   "name": "Heavy Weaponry",
+   "note": "Its Stun Buildup line is not in the numbers."
+  },
+  {
+   "kind": "passive",
+   "name": "Overwhelm",
+   "note": "Its Stun Buildup line is not in the numbers."
+  },
+  {
+   "kind": "passive",
+   "name": "Unerring Impact",
+   "note": "Its extra Strike range is not in the numbers."
+  },
+  {
+   "kind": "support",
+   "name": "Heightened Accuracy I",
+   "why": "Half as much Accuracy again, so {hitChance} in 100 attacks land instead of {prev.hitChance}.",
+   "catch": "Probably worth less once your gear has Accuracy of its own. One attack now costs {cost} Mana.",
+   "orb": "perfect",
+   "optional": true
+  }
+ ],
+ "sockets": [
+  {
+   "skill": "Rending Dash",
+   "type": "physical",
+   "supports": "steps"
+  }
+ ],
+ "gear": [
+  {
+   "slot": "weapon",
+   "label": "Weapon",
+   "text": "Two-handed sword with Physical Damage",
+   "sub": "Step {wstep}.",
+   "trade": "weapon"
+  },
+  {
+   "slot": "offhand",
+   "label": "Off hand",
+   "text": "Taken by the two-handed sword"
+  },
+  {
+   "slot": "body",
+   "label": "Body armour",
+   "text": "Life and Resistances",
+   "life": "armour.chest",
+   "linkWord": "body armour"
+  },
+  {
+   "slot": "helmet",
+   "label": "Helmet",
+   "text": "Life and Resistances",
+   "life": "armour.helmet",
+   "linkWord": "helmets"
+  },
+  {
+   "slot": "gloves",
+   "label": "Gloves",
+   "text": "Life and Resistances",
+   "life": "armour.gloves",
+   "linkWord": "gloves"
+  },
+  {
+   "slot": "boots",
+   "label": "Boots",
+   "text": "Life and Resistances",
+   "life": "armour.boots",
+   "linkWord": "boots"
+  },
+  {
+   "slot": "belt",
+   "label": "Belt",
+   "text": "Life and Resistances",
+   "life": "accessory.belt",
+   "linkWord": "belts"
+  },
+  {
+   "slot": "amulet",
+   "label": "Amulet",
+   "text": "Life and Resistances",
+   "life": "accessory.amulet",
+   "linkWord": "amulets"
+  },
+  {
+   "slot": "ring1",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  },
+  {
+   "slot": "ring2",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  }
+ ],
+ "gearNote": "The searches ask only for Life and at least one Resistance. Accuracy on your gear would land more attacks: the sums count none.",
+ "plays": {
+  "steps": [
+   {
+    "name": "Rending Dash",
+    "card": "Rending Dash",
+    "mark": {
+     "shape": "gem",
+     "type": "physical"
+    },
+    "text": "Use it to get out, or to end a fight. Enemies you can finish are lit up: dash through them and they die at once."
+   },
+   {
+    "name": "Eviscerate",
+    "card": "Eviscerate",
+    "mark": {
+     "shape": "gem",
+     "type": "physical"
+    },
+    "text": "Each kill gives you a Frenzy Charge, and this one spends them. It has its own page."
+   }
+  ],
+  "note": "The numbers count the dash on an enemy with nothing else on it. If it has lost Life to {w:Bleeding}, the dash takes off nearly half that much again. If it carries {w:Wind Blades}, they all go off at once and hit over four times as hard. Neither is in the numbers."
+ },
+ "fixes": [
+  {
+   "symptom": "It hits but nothing dies",
+   "fix": "That enemy still has too much Life. An ordinary one dies at once below 35%, a Rare one below 10% and a boss below 5%. Wait until the game lights it up.",
+   "step": null
+  },
+  {
+   "symptom": "You miss a lot",
+   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land. The first nine steps bring that to {r9.hitChance}, and the costly tenth to {last.hitChance}. Accuracy on gear raises it further. The sums count none.",
+   "step": 9
+  },
+  {
+   "symptom": "You wait for it",
+   "fix": "It comes back every {first.time} seconds, or {last.time} once you have the steps. Fight with another skill in between.",
+   "step": null
+  },
+  {
+   "symptom": "You keep dying",
+   "fix": "See Staying alive, below. The steps here add barely any Life and no Resistances.",
+   "step": null
+  }
+ ],
+ "sure": [
+  "Every number here is a sum, not a test. Nobody has played these steps through for us yet. Open any step to see how its number is made.",
+  "The sums are done with Path of Building, a free calculator, for a level {level} {class} with a level {gem} Rending Dash, against a boss with 50% Resistances. The two-handed sword is the least the search asks for. The sums count no Accuracy from gear, so once you have some, more of your attacks will land than they say. Your Mana is counted as {mana} in all, part of it from stand-in gear. Orb prices are poe.ninja’s, from {priceDate}.",
+  "The calculator ranked what helps most. We picked these steps from its ranking and read them through once. Comet’s page was gone over step by step. This one hasn’t been yet, so treat the order as a first answer."
+ ],
+ "words": [
+  "Rending Dash",
+  "Culling Strike",
+  "Blood Loss",
+  "Wind Blades",
+  "Accuracy"
+ ],
+ "counts": "one dash through one enemy each time it is ready. Bleeding, Wind Blades and finishing blows are not in the numbers.",
+ "workedOn": "2026-12-28",
+ "ready": true
+}

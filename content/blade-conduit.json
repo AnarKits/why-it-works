@@ -1,0 +1,242 @@
+{
+ "slug": "blade-conduit",
+ "kind": "skill",
+ "name": "Blade Conduit",
+ "class": "Duelist",
+ "type": "lightning",
+ "use": "attack",
+ "weaponWord": "two-handed sword",
+ "review": "light",
+ "statusNote": "Lightly reviewed: the steps come from a ranking and were read through once.",
+ "lead": "Hold up your sword and bring lightning down all around you.",
+ "facts": [
+  [
+   "Kind",
+   "Lightning sword attack with a cooldown. {w:Blade Conduit|Read it in the game’s words}"
+  ],
+  [
+   "One use",
+   "is ready every {first.time} seconds"
+  ],
+  [
+   "Damage before",
+   "{first.dps} a second, with the two-handed sword in step 1 and nothing else helping"
+  ],
+  [
+   "Damage after",
+   "{r9.dps} a second once every step is done, or {last.dps} with a costly fifth socket"
+  ],
+  [
+   "The steps take",
+   "a two-handed sword, four support gems, {points} passive points and about {exBefore} Exalted in orbs"
+  ],
+  [
+   "They leave out",
+   "staying alive, Shocked Ground, and Accuracy from gear: {r9.hitChance} in 100 uses land"
+  ]
+ ],
+ "steps": [
+  {
+   "id": "weapon",
+   "kind": "weapon",
+   "name": "Get a two-handed sword with Physical Damage",
+   "short": "The start",
+   "adds": "the start",
+   "why": "An attack hits with its weapon’s damage, so every later step multiplies the two-handed sword’s Physical lines. Blade Conduit turns all of that Physical damage into Lightning: with this sword one use carries {lo} to {hi}.",
+   "catch": "Both hands, so no shield.",
+   "costs": "What a two-handed sword like this costs changes by the day. The search shows it.",
+   "get": "The search under “What you wear” finds one for your level.",
+   "note": "Attack Speed on it does nothing for this skill, because you wait for the cooldown. It helps your other attacks."
+  },
+  {
+   "kind": "support",
+   "name": "Elemental Penetration",
+   "short": "A little more Mana",
+   "why": "The boss shrugs off half your Lightning damage. This cuts through 30 of that 50%, so four fifths lands instead of half.",
+   "catch": "One attack now costs {cost} Mana, up from {prev.cost}. Against enemies with less Resistance it adds less."
+  },
+  {
+   "kind": "support",
+   "name": "Lightning Attunement",
+   "why": "Adds a quarter of the hit again as Lightning damage.",
+   "catch": "It halves Cold and Fire damage, so only Cold or Fire lines on your quarterstaff would lose by it."
+  },
+  {
+   "kind": "support",
+   "name": "Cooldown Recovery I",
+   "why": "You can use it every {time} seconds instead of every {prev.time}.",
+   "catch": "It makes no single hit stronger. One use now costs {cost} Mana, up from {prev.cost}.",
+   "orb": "lesser"
+  },
+  {
+   "kind": "support",
+   "name": "Chaos Attunement",
+   "why": "Adds a fifth of the hit again as Chaos damage, which this page’s boss doesn’t resist.",
+   "catch": "One use now costs {cost} Mana, up from {prev.cost}.",
+   "orb": "greater"
+  },
+  {
+   "kind": "passive",
+   "name": "Guts and Glory",
+   "note": "Its line for having Killed Recently is not in the numbers."
+  },
+  {
+   "kind": "passive",
+   "name": "Prolonged Assault"
+  },
+  {
+   "kind": "passive",
+   "name": "Locked On"
+  },
+  {
+   "kind": "passive",
+   "name": "Unerring Impact",
+   "note": "Its extra Strike range is not in the numbers."
+  },
+  {
+   "kind": "support",
+   "name": "Heightened Accuracy I",
+   "why": "Half as much Accuracy again, so {hitChance} in 100 attacks land instead of {prev.hitChance}.",
+   "catch": "Probably worth less once your gear has Accuracy of its own. One attack now costs {cost} Mana.",
+   "orb": "perfect",
+   "optional": true
+  }
+ ],
+ "sockets": [
+  {
+   "skill": "Blade Conduit",
+   "type": "lightning",
+   "supports": "steps"
+  }
+ ],
+ "gear": [
+  {
+   "slot": "weapon",
+   "label": "Weapon",
+   "text": "Two-handed sword with Physical Damage",
+   "sub": "Step {wstep}.",
+   "trade": "weapon"
+  },
+  {
+   "slot": "offhand",
+   "label": "Off hand",
+   "text": "Taken by the two-handed sword"
+  },
+  {
+   "slot": "body",
+   "label": "Body armour",
+   "text": "Life and Resistances",
+   "life": "armour.chest",
+   "linkWord": "body armour"
+  },
+  {
+   "slot": "helmet",
+   "label": "Helmet",
+   "text": "Life and Resistances",
+   "life": "armour.helmet",
+   "linkWord": "helmets"
+  },
+  {
+   "slot": "gloves",
+   "label": "Gloves",
+   "text": "Life and Resistances",
+   "life": "armour.gloves",
+   "linkWord": "gloves"
+  },
+  {
+   "slot": "boots",
+   "label": "Boots",
+   "text": "Life and Resistances",
+   "life": "armour.boots",
+   "linkWord": "boots"
+  },
+  {
+   "slot": "belt",
+   "label": "Belt",
+   "text": "Life and Resistances",
+   "life": "accessory.belt",
+   "linkWord": "belts"
+  },
+  {
+   "slot": "amulet",
+   "label": "Amulet",
+   "text": "Life and Resistances",
+   "life": "accessory.amulet",
+   "linkWord": "amulets"
+  },
+  {
+   "slot": "ring1",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  },
+  {
+   "slot": "ring2",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  }
+ ],
+ "gearNote": "The searches ask only for Life and at least one Resistance. Accuracy on your gear would land more attacks: the sums count none.",
+ "plays": {
+  "steps": [
+   {
+    "name": "Blade Conduit",
+    "card": "Blade Conduit",
+    "mark": {
+     "shape": "gem",
+     "type": "lightning"
+    },
+    "text": "Step into the pack and use it. It hits everything within 3 metres and leaves {w:Shocked Ground} for 4 seconds."
+   },
+   {
+    "name": "Charged Slash",
+    "card": "Charged Slash",
+    "mark": {
+     "shape": "gem",
+     "type": "lightning"
+    },
+    "text": "Keep them standing in it and carry on with this. It has its own page."
+   }
+  ],
+  "note": "The numbers count the one hit. What the Shocked Ground adds isn’t in them: whatever stands in it is {w:Shock|Shocked}, so all your other hits do more."
+ },
+ "fixes": [
+  {
+   "symptom": "They walk out of the Shocked Ground",
+   "fix": "It stays where you used it. Fight on top of it, and they come to you.",
+   "step": null
+  },
+  {
+   "symptom": "You miss a lot",
+   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land. The first nine steps bring that to {r9.hitChance}, and the costly tenth to {last.hitChance}. Accuracy on gear raises it further. The sums count none.",
+   "step": 9
+  },
+  {
+   "symptom": "You wait for it",
+   "fix": "It has a cooldown of 6 seconds, and {last.time} seconds by the end. Use it to open, then fight with Charged Slash.",
+   "step": null
+  },
+  {
+   "symptom": "You keep dying",
+   "fix": "See Staying alive, below. The steps here add barely any Life and no Resistances.",
+   "step": null
+  }
+ ],
+ "sure": [
+  "Every number here is a sum, not a test. Nobody has played these steps through for us yet. Open any step to see how its number is made.",
+  "The sums are done with Path of Building, a free calculator, for a level {level} {class} with a level {gem} Blade Conduit, against a boss with 50% Resistances. The two-handed sword is the least the search asks for. The sums count no Accuracy from gear, so once you have some, more of your attacks will land than they say. Your Mana is counted as {mana} in all, part of it from stand-in gear. Orb prices are poe.ninja’s, from {priceDate}.",
+  "The calculator ranked what helps most. We picked these steps from its ranking and read them through once. Comet’s page was gone over step by step. This one hasn’t been yet, so treat the order as a first answer."
+ ],
+ "words": [
+  "Blade Conduit",
+  "Shocked Ground",
+  "Shock",
+  "Accuracy"
+ ],
+ "counts": "one hit on one enemy each time it is ready. Shocked Ground is not in the numbers.",
+ "workedOn": "2026-12-28",
+ "ready": true
+}

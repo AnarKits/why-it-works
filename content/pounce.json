@@ -1,0 +1,242 @@
+{
+ "slug": "pounce",
+ "kind": "skill",
+ "name": "Pounce",
+ "class": "Druid",
+ "type": "physical",
+ "use": "attack",
+ "weaponWord": "talisman",
+ "review": "light",
+ "statusNote": "Lightly reviewed: the steps come from a ranking and were read through once.",
+ "lead": "Turn into a wolf and land on top of them. The strongest one is marked for you.",
+ "facts": [
+  [
+   "Kind",
+   "Physical attack with a cooldown, used as a Werewolf. It also moves you. {w:Pounce|Read it in the game’s words}"
+  ],
+  [
+   "One leap",
+   "is ready every {first.time} seconds"
+  ],
+  [
+   "Damage before",
+   "{first.dps} a second, with the talisman in step 1 and nothing else helping"
+  ],
+  [
+   "Damage after",
+   "{r9.dps} a second once every step is done, or {last.dps} with a costly fifth socket"
+  ],
+  [
+   "The steps take",
+   "a talisman, four support gems, {points} passive points and about {exBefore} Exalted in orbs"
+  ],
+  [
+   "They leave out",
+   "staying alive, the Mark, any wolves with you, and Accuracy from gear: {r9.hitChance} in 100 leaps land"
+  ]
+ ],
+ "steps": [
+  {
+   "id": "weapon",
+   "kind": "weapon",
+   "name": "Get a talisman with Physical Damage",
+   "short": "The start",
+   "adds": "the start",
+   "why": "An attack hits with its weapon’s damage, so every later step multiplies the talisman’s Physical lines. With this talisman one leap carries {lo} to {hi} Physical damage, before the boss’s Armour takes its share.",
+   "catch": null,
+   "costs": "What a talisman like this costs changes by the day. The search shows it.",
+   "get": "The search under “What you wear” finds one for your level.",
+   "note": "Attack Speed on it does nothing for this skill, because you wait for the cooldown. It helps your other attacks."
+  },
+  {
+   "kind": "support",
+   "name": "Concentrated Area",
+   "why": "Half the area, for 30% more damage from the landing. A harder hit also loses less to Armour, so you gain more than that.",
+   "catch": "You hit fewer of the enemies you land among. Swap it out for clearing.",
+   "short": "Half the area"
+  },
+  {
+   "kind": "support",
+   "name": "Brutality II",
+   "why": "Adds 30% of the hit again as Physical damage. A harder hit also loses less to Armour, so you gain more than that.",
+   "catch": "It halves Elemental damage. This skill deals none of its own, so only Fire, Cold or Lightning lines on your weapon would lose by it. One leap now costs {cost} Mana, up from {prev.cost}.",
+   "short": "A little more Mana"
+  },
+  {
+   "kind": "support",
+   "name": "Cooldown Recovery I",
+   "why": "You can use it every {time} seconds instead of every {prev.time}.",
+   "catch": "It makes no single hit stronger. One leap now costs {cost} Mana, up from {prev.cost}.",
+   "orb": "lesser"
+  },
+  {
+   "kind": "support",
+   "name": "Chaos Attunement",
+   "why": "Adds a fifth of the hit again as Chaos damage. The boss’s Armour stops much of your Physical damage and none of this, so you gain more than a fifth.",
+   "catch": "One leap now costs {cost} Mana, up from {prev.cost}.",
+   "orb": "greater"
+  },
+  {
+   "kind": "passive",
+   "name": "Guardian of the Wilds",
+   "note": "Its extra damage of a random Element is counted as an average, and Brutality II halves it."
+  },
+  {
+   "kind": "passive",
+   "name": "Harbinger of Disaster"
+  },
+  {
+   "kind": "passive",
+   "name": "Primal Spirit",
+   "note": "It works only while you’re Shapeshifted, and this skill Shapeshifts you."
+  },
+  {
+   "kind": "passive",
+   "name": "Personal Touch"
+  },
+  {
+   "kind": "support",
+   "name": "Heightened Accuracy I",
+   "why": "Half as much Accuracy again, so {hitChance} in 100 attacks land instead of {prev.hitChance}.",
+   "catch": "Probably worth less once your gear has Accuracy of its own. One attack now costs {cost} Mana.",
+   "orb": "perfect",
+   "optional": true
+  }
+ ],
+ "sockets": [
+  {
+   "skill": "Pounce",
+   "type": "physical",
+   "supports": "steps"
+  }
+ ],
+ "gear": [
+  {
+   "slot": "weapon",
+   "label": "Weapon",
+   "text": "Talisman with Physical Damage",
+   "sub": "Step {wstep}.",
+   "trade": "weapon"
+  },
+  {
+   "slot": "offhand",
+   "label": "Off hand",
+   "text": "Taken by the talisman"
+  },
+  {
+   "slot": "body",
+   "label": "Body armour",
+   "text": "Life and Resistances",
+   "life": "armour.chest",
+   "linkWord": "body armour"
+  },
+  {
+   "slot": "helmet",
+   "label": "Helmet",
+   "text": "Life and Resistances",
+   "life": "armour.helmet",
+   "linkWord": "helmets"
+  },
+  {
+   "slot": "gloves",
+   "label": "Gloves",
+   "text": "Life and Resistances",
+   "life": "armour.gloves",
+   "linkWord": "gloves"
+  },
+  {
+   "slot": "boots",
+   "label": "Boots",
+   "text": "Life and Resistances",
+   "life": "armour.boots",
+   "linkWord": "boots"
+  },
+  {
+   "slot": "belt",
+   "label": "Belt",
+   "text": "Life and Resistances",
+   "life": "accessory.belt",
+   "linkWord": "belts"
+  },
+  {
+   "slot": "amulet",
+   "label": "Amulet",
+   "text": "Life and Resistances",
+   "life": "accessory.amulet",
+   "linkWord": "amulets"
+  },
+  {
+   "slot": "ring1",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  },
+  {
+   "slot": "ring2",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  }
+ ],
+ "gearNote": "The searches ask only for Life and at least one Resistance. Accuracy on your gear would land more attacks: the sums count none.",
+ "plays": {
+  "steps": [
+   {
+    "name": "Pounce",
+    "card": "Pounce",
+    "mark": {
+     "shape": "gem",
+     "type": "physical"
+    },
+    "text": "Leap in with it. The strongest enemy you hit gets Predator’s {w:Mark}: it takes more damage from you for each other enemy close to it, up to 45%."
+   },
+   {
+    "name": "Cross Slash",
+    "card": "Cross Slash",
+    "mark": {
+     "shape": "gem",
+     "type": "physical"
+    },
+    "text": "Then use this from close up. It has its own page."
+   }
+  ],
+  "note": "The numbers count the landing. The Mark isn’t in them, and it helps everything else you do for 8 seconds. That and getting there fast are what you use Pounce for."
+ },
+ "fixes": [
+  {
+   "symptom": "The Mark does little",
+   "fix": "It counts the other enemies within 6 metres of the marked one. Alone, a boss takes almost nothing extra from it.",
+   "step": null
+  },
+  {
+   "symptom": "You miss a lot",
+   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land, and the first nine steps don’t change that. The costly tenth brings it to {last.hitChance}. The sums count no Accuracy from gear.",
+   "step": 10
+  },
+  {
+   "symptom": "You wait for it",
+   "fix": "It comes back every {first.time} seconds, or {last.time} once you have the steps. Fight with other wolf attacks in between.",
+   "step": null
+  },
+  {
+   "symptom": "You keep dying",
+   "fix": "See Staying alive, below. The steps here add barely any Life and no Resistances.",
+   "step": null
+  }
+ ],
+ "sure": [
+  "Every number here is a sum, not a test. Nobody has played these steps through for us yet. Open any step to see how its number is made.",
+  "The sums are done with Path of Building, a free calculator, for a level {level} {class} with a level {gem} Pounce, against a boss with 50% Resistances. The talisman is the least the search asks for. The sums count no Accuracy from gear, so once you have some, more of your attacks will land than they say. Your Mana is counted as {mana} in all, part of it from stand-in gear. Orb prices are poe.ninja’s, from {priceDate}.",
+  "The calculator ranked what helps most. We picked these steps from its ranking and read them through once. Comet’s page was gone over step by step. This one hasn’t been yet, so treat the order as a first answer."
+ ],
+ "words": [
+  "Pounce",
+  "Mark",
+  "Accuracy"
+ ],
+ "counts": "the landing on one enemy each time it is ready. The Mark is not in the numbers.",
+ "workedOn": "2026-12-28",
+ "ready": true
+}
