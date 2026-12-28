@@ -232,7 +232,7 @@ function alivePanel(page, L, ctx) {
 const lineGain = l => (l[3] ? W.WEAR.walk : l[1] > 0 ? W.WEAR.damage(l[1]) : W.WEAR.tough(l[2]));
 const lineRows = list => `<span class="wl">${list.map(l => `<span class="wl-t">${l[0].map(esc).join('<br>')}</span><span class="wl-g">${esc(lineGain(l))}</span>`).join('')}</span>`;
 
-function wearPanel(page, L, ctx, best) {
+function wearPanel(page, L, ctx, best, own) {
   const B = page.byLevel[L];
   if (!page.gear || !page.gear.length) return '';
   let noted = false;
@@ -265,7 +265,7 @@ function wearPanel(page, L, ctx, best) {
   const body = `${intro}<div class="wear-wrap"><table class="wear"><thead><tr><th scope="col">${esc(W.colSlot)}</th><th scope="col">${esc(W.colLookFor)}</th><th scope="col" class="wear-adds">${esc(W.colAdds)}</th><td></td></tr></thead>
 <tbody>${rows}</tbody></table></div>
 ${more}<div class="panel-foot">${noted ? `<p>${esc(W.tradeNote)}</p>` : ''}${page.gearNote ? `<p>${P.rich(page.gearNote, ctx)}</p>` : ''}</div>`;
-  return panel(`l${L}-wear`, W.wear, body, { cls: 'wear-panel' });
+  return panel(own ? own.id : `l${L}-wear`, own ? own.head : W.wear, body, { cls: 'wear-panel' });
 }
 
 // The unique items tried on this skill: the best for each place on the body, counted at one level only.
@@ -470,4 +470,4 @@ ${P.playedTemplate()}`;
   });
 }
 
-module.exports = { skillPage };
+module.exports = { skillPage, wearPanel };

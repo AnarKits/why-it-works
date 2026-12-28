@@ -307,6 +307,7 @@ const NOT_FOUND = {
 };
 // The list of builds and the page of each build (writing.md 12).
 const BUILDS = {
+  wearHead: s => `What to wear for ${s}`,
   title: 'Builds',
   link: 'Builds people play',
   lead: 'The parts each build needs, for builds people are playing now. Most played first in each list.',

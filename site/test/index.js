@@ -963,3 +963,15 @@ test('gear: the lines on each piece are the measured ones, best first, and fit o
     }
   }
 });
+
+test('gear: a build whose tree is drawn also says what to wear for it, line by line', () => {
+  let n = 0;
+  for (const b of BUILDS.builds) {
+    const page = html[`build-${b.slug}.html`], first = pages.find(p => p.kind === 'skill' && b.parts.some(x => x.name === p.name) && page.includes(`What to wear for ${p.name}`));
+    assert.strictEqual(page.includes('id="full"'), page.includes('id="build-wear"'), b.slug);
+    if (!first) continue;
+    n++;
+    assert.ok(page.includes(P.esc(WEAR.skills[first.slug].ring1.top[0][0][0])), b.slug);
+  }
+  assert.ok(n > 2, `${n} builds`);
+});

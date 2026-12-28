@@ -13,6 +13,7 @@ const W = require('./words');
 const P = require('./parts');
 const { fullPanel } = require('./fulltree');
 const { starPanel, badge } = require('./star');
+const { wearPanel } = require('./skill');
 const { rate } = require('../static/rate');
 
 const esc = P.esc;
@@ -103,6 +104,8 @@ function buildPage(b, data, site, pages) {
   }).join('\n');
   if (worked[0]) Object.keys(worked[0].words).forEach(k => { ctx.words[k] = ctx.words[k] || worked[0].words[k]; });
   const full = worked[0] && worked[0].class === b.cls ? fullPanel(worked[0], ctx, { build: true }) : '';
+  // the gear is ranked on the same tree, so it shows only where that tree does
+  const wear = full ? wearPanel(worked[0], '65', ctx, site.wear, { id: 'build-wear', head: B.wearHead(worked[0].name) }) : '';
   const nodes = b.nodes.map(x => li(P.mark('passive'), x, esc([x.text, x.adds ? B.adds(x.adds) : '', x.say || ''].filter(Boolean).join(' ')))).join('\n');
   const counted = b.nodes.some(x => x.adds);
   const bare = b.nodes.some(x => !x.adds);
@@ -120,6 +123,7 @@ ${panel('build-skills', B.skillsHead, `<ul class="suits">${skills}</ul>${early ?
 ${b.second ? panel('build-second', b.second.head, `<div class="sure">${b.second.lines.map(t => `<p>${P.rich(t, ctx)}</p>`).join('')}</div>`) : ''}
 ${steps ? panel('build-steps', B.stepsHead, (b.stepsNote ? `<p class="panel-line">${esc(b.stepsNote)}</p>` : '') + steps) : ''}
 ${full}
+${wear}
 ${near.length ? panel('build-near', b.near.head, `<div class="sure"><p>${esc(b.near.text)}</p>${near.map(p => `<p><a href="${esc(p.slug)}.html">${esc(p.name)}</a></p><p class="near-lead">${esc(p.lead)}${p.full ? ` ${esc(B.tree(P.dmg(p.full.plans[0].d), p.full.points, p.burst, p.given))} <a href="${esc(p.slug)}.html#full">${esc(B.seeTree)}</a>` : ''}</p>`).join('')}</div>`) : ''}
 ${nodes ? panel('build-nodes', B.nodesHead(b.asc), `<ul class="suits">${nodes}</ul>${b.onTree.length ? `<p class="panel-line">${esc(B.onTree(b.onTree.map(x => [x.name, P.dmg(x.d), P.dmg(x.with)]), b.onTree[0].points, b.onTree[0].over, b.nodes.length, b.onTree[0].choice, b.onTree[0].uncounted, b.onTree.every(x => x.with < x.d), mixedTree(b.onTree)))}</p>` : ''}${counted ? `<p class="panel-foot">${esc(bare ? `${B.addsLine} ${B.addsNone}` : B.addsLine)}</p>` : ''}`) : ''}
 ${uniques ? panel('build-items', B.itemsHead, `<ul class="suits">${uniques}</ul>`) : ''}
