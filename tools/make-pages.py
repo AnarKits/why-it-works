@@ -1042,6 +1042,15 @@ def make_builds():
             w[x['name']] = {'name': x['name'], 'kind': 'Ascendancy passive', 'sub': b['asc'], 'lines': p['lines']}
         b['words'] = w
         ascendancy_adds(b, tried_sum)
+        # the same passives together, on the skill's full tree
+        b['onTree'] = []
+        for y in b['parts']:
+            k = re.sub(r'[^a-z0-9]+', '-', y['name'].lower().replace("'", ''))
+            if not b['nodes'] or not os.path.exists(os.path.join(ROOT, 'data', 'sums', 'treeasc', k + '.json')):
+                continue
+            q, full = J('data', 'sums', 'treeasc', k + '.json'), J('data', 'sums', 'tree', k + '.json')['plans'][0]['figures']['d']
+            assert q['ascendancy'] == b['asc'] and abs(q['before']['d'] - full) < 1e-6 * full and sorted(q['names'] + list(q['over'])) == sorted(x['name'] for x in b['nodes']), ('run run-treeasc.sh again', k)
+            b['onTree'].append({'name': y['name'], 'd': full, 'with': q['after']['d'], 'points': q['points'], 'over': list(q['over'])})
         # a part that makes the build's worked skills stronger says by how much
         for y in b['parts']:
             k = re.sub(r'[^a-z0-9]+', '-', y['name'].lower().replace("'", ''))

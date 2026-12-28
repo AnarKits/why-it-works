@@ -829,3 +829,15 @@ test('full trees: each file for the game\u2019s Build Planner holds the same pas
   }
   assert.strictEqual(files.length, pages.filter(p => p.full).reduce((s, p) => s + p.full.plans.length, 0), 'no file is left over');
 });
+
+test('builds: the ascendancy passives on the full tree are the sums\u2019 own figures, for no more than 8 points', () => {
+  const builds = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'builds.json'), 'utf8')).builds;
+  let seen = 0;
+  for (const b of builds) for (const x of b.onTree) {
+    seen++;
+    const html = fs.readFileSync(path.join(ROOT, 'docs', `build-${b.slug}.html`), 'utf8');
+    assert.ok(x.points > 0 && x.points <= 8 && x.with >= x.d, x.name);
+    assert.ok(html.includes(`${x.name} from ${Math.round(x.d).toLocaleString('en-US')} to ${Math.round(x.with).toLocaleString('en-US')}`), x.name);
+  }
+  assert.equal(seen, 9);
+});
