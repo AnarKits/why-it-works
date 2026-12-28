@@ -969,7 +969,11 @@ def make_builds():
         if b.get('second'):
             need, picks, left = attributes(ex['second-sword.eviscerate']['asks'])
             told = {'asks': words_and([f'{q} {n}' for n, q, _ in need]), 'left': str(left)}
-            b['second']['lines'] = [re.sub(r'\{([\w.-]+)\}', lambda m: told.get(m[1]) or f"{ex[m[1].rsplit('.', 1)[0]][m[1].rsplit('.', 1)[1]]:,}", t) for t in b['second']['lines']]
+            for t in b['second']['lines']:
+                for nm in re.findall(r'\{w:([^|}]+)', t):
+                    k = next(x for x in J('data', 'tree.json')['nodes'] if x.get('n') == nm and x.get('t') == 'Keystone')
+                    b['words'][nm] = {'name': nm, 'kind': 'Keystone passive', 'sub': None, 'lines': k['sd']}
+            b['second']['lines'] = [re.sub(r'\{((?!w:)[\w.-]+)\}', lambda m: told.get(m[1]) or f"{ex[m[1].rsplit('.', 1)[0]][m[1].rsplit('.', 1)[1]]:,}", t) for t in b['second']['lines']]
     d['jewels'] = {k: card(k) for k in ('From Nothing', 'Controlled Metamorphosis')}
     d['gameVersion'] = GAME
     json.dump(d, open(os.path.join(ROOT, 'data', 'builds.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))

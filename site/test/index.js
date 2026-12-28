@@ -701,6 +701,7 @@ test('builds: the second big sword and the warcry say what the sums say, and wha
   const evis = extra('eviscerate', 'second-sword');
   assert.ok(two.includes(`${gain(evis)}% to Eviscerate`) && two.includes(`${gain(extra('engage', 'second-sword'))}% to Engage`) && two.includes(`${evis.points} more points`));
   assert.ok(two.includes(`${evis.asks.need.Str} Strength and ${evis.asks.need.Dex} Dexterity`));
+  assert.ok(two.includes('Triple Attribute requirements of Martial Weapons'), 'the passive opens in the game\u2019s own words');
   const titan = html['build-sunder-titan.html'];
   assert.ok(titan.includes(`${gain(extra('sunder', 'infernal-cry'))}% to Sunder`) && titan.includes('Brutality II'));
 });
