@@ -1,0 +1,138 @@
+{
+ "id": "armour-breaker",
+ "class": "Warrior",
+ "skill": "Armour Breaker",
+ "weaponWord": "two-handed mace",
+ "levels": {
+  "41": {
+   "gemLevel": 11,
+   "mods": [
+    "+450 to maximum Life",
+    "+150 to maximum Mana",
+    "40% increased Mana Regeneration Rate"
+   ],
+   "items": {
+    "Weapon 1": "Rarity: RARE\nStand-in Weapon\nLeaden Greathammer\nImplicits: 0\n65% increased Physical Damage\nAdds 7 to 14 Physical Damage\n14% increased Attack Speed"
+   },
+   "base": "Leaden Greathammer",
+   "search": {
+    "category": "weapon.twomace",
+    "rarity": "nonunique",
+    "stats": [
+     [
+      "explicit.stat_1509134228",
+      65.0
+     ],
+     [
+      "explicit.stat_1940865751",
+      10.5
+     ],
+     [
+      "explicit.stat_210067635",
+      14.0
+     ]
+    ]
+   }
+  },
+  "52": {
+   "gemLevel": 13,
+   "mods": [
+    "+650 to maximum Life",
+    "+225 to maximum Mana",
+    "40% increased Mana Regeneration Rate"
+   ],
+   "items": {
+    "Weapon 1": "Rarity: RARE\nStand-in Weapon\nPointed Maul\nImplicits: 0\n85% increased Physical Damage\nAdds 10 to 18 Physical Damage\n17% increased Attack Speed"
+   },
+   "base": "Pointed Maul",
+   "search": {
+    "category": "weapon.twomace",
+    "rarity": "nonunique",
+    "stats": [
+     [
+      "explicit.stat_1509134228",
+      85.0
+     ],
+     [
+      "explicit.stat_1940865751",
+      14.0
+     ],
+     [
+      "explicit.stat_210067635",
+      17.0
+     ]
+    ]
+   }
+  },
+  "65": {
+   "gemLevel": 14,
+   "mods": [
+    "+900 to maximum Life",
+    "+300 to maximum Mana",
+    "40% increased Mana Regeneration Rate"
+   ],
+   "items": {
+    "Weapon 1": "Rarity: RARE\nStand-in Weapon\nGiant Maul\nImplicits: 0\n110% increased Physical Damage\nAdds 21 to 36 Physical Damage\n20% increased Attack Speed"
+   },
+   "base": "Giant Maul",
+   "search": {
+    "category": "weapon.twomace",
+    "rarity": "nonunique",
+    "stats": [
+     [
+      "explicit.stat_1509134228",
+      110.0
+     ],
+     [
+      "explicit.stat_1940865751",
+      28.5
+     ],
+     [
+      "explicit.stat_210067635",
+      20.0
+     ]
+    ]
+   }
+  }
+ },
+ "steps": [
+  {
+   "kind": "item",
+   "slot": "Weapon 1",
+   "name": "A two-handed mace with Physical Damage",
+   "id": "weapon"
+  },
+  {
+   "kind": "support",
+   "name": "Concentrated Area"
+  },
+  {
+   "kind": "support",
+   "name": "Brutality II"
+  },
+  {
+   "kind": "support",
+   "name": "Heightened Accuracy I"
+  },
+  {
+   "kind": "support",
+   "name": "Chaos Attunement"
+  },
+  {
+   "kind": "passive",
+   "name": "Smash"
+  },
+  {
+   "kind": "passive",
+   "name": "Singular Purpose"
+  },
+  {
+   "kind": "passive",
+   "name": "Crushing Verdict"
+  },
+  {
+   "kind": "support",
+   "name": "Rapid Attacks I"
+  }
+ ]
+}

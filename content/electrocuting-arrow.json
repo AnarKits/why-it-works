@@ -1,0 +1,240 @@
+{
+ "slug": "electrocuting-arrow",
+ "kind": "skill",
+ "name": "Electrocuting Arrow",
+ "class": "Ranger",
+ "type": "lightning",
+ "use": "attack",
+ "weaponWord": "bow",
+ "review": "light",
+ "statusNote": "Lightly reviewed: the steps come from a ranking and were read through once.",
+ "lead": "An arrow that sticks a lightning rod in an enemy, so your Lightning can stop it in its tracks.",
+ "facts": [
+  [
+   "Kind",
+   "Lightning bow attack. {w:Electrocuting Arrow|Read it in the game’s words}"
+  ],
+  [
+   "One shot",
+   "takes {first.time} seconds"
+  ],
+  [
+   "Damage before",
+   "{first.dps} a second, with the bow in step 1 and nothing else helping"
+  ],
+  [
+   "Damage after",
+   "{r9.dps} a second once every step is done, or {last.dps} with a costly fifth socket"
+  ],
+  [
+   "The steps take",
+   "a bow, four support gems, {points} passive points and about {exBefore} Exalted in orbs"
+  ],
+  [
+   "They leave out",
+   "staying alive, the rod’s extra damage, Electrocution, and Accuracy from gear: {last.hitChance} in 100 shots land"
+  ]
+ ],
+ "steps": [
+  {
+   "id": "weapon",
+   "kind": "weapon",
+   "name": "Get a bow with Physical Damage",
+   "short": "The start",
+   "adds": "the start",
+   "why": "An attack hits with its weapon’s damage, so every later step multiplies the bow’s Physical lines. Electrocuting Arrow turns 80% of that Physical damage into Lightning: with this bow one shot carries {lo} to {hi} Lightning, and the rest stays Physical.",
+   "catch": null,
+   "costs": "What a bow like this costs changes by the day. The search shows it.",
+   "get": "The search under “What you wear” finds one for your level."
+  },
+  {
+   "kind": "support",
+   "name": "Elemental Penetration",
+   "short": "A little more Mana",
+   "why": "The boss shrugs off half your Lightning damage. This cuts through 30 of that 50%, so four fifths lands instead of half.",
+   "catch": "One shot now costs {cost} Mana, up from {prev.cost}. Against enemies with less Resistance it adds less."
+  },
+  {
+   "kind": "support",
+   "name": "Lightning Attunement",
+   "short": "No extra Mana",
+   "why": "Adds a quarter of the hit again as Lightning damage.",
+   "catch": "It halves Cold and Fire damage, so only Cold or Fire lines on your bow would lose by it."
+  },
+  {
+   "kind": "support",
+   "name": "Elemental Armament II",
+   "why": "A quarter more damage from every shot.",
+   "catch": "One shot now costs {cost} Mana, up from {prev.cost}.",
+   "orb": "lesser"
+  },
+  {
+   "kind": "support",
+   "name": "Deliberation",
+   "why": "A fifth more damage from every hit.",
+   "catch": "You move slower while you attack. The game’s line reads “30% more Movement Speed penalty while using Supported Skills”.",
+   "orb": "greater"
+  },
+  {
+   "kind": "passive",
+   "name": "Clean Shot",
+   "note": "Its Pierce line is not in the numbers."
+  },
+  {
+   "kind": "passive",
+   "name": "Heavy Ammunition",
+   "note": "You shoot a little slower with it, and that is counted. Its Stun Buildup line is not in the numbers."
+  },
+  {
+   "kind": "passive",
+   "name": "Careful Aim"
+  },
+  {
+   "kind": "passive",
+   "name": "Eagle Eye"
+  },
+  {
+   "kind": "support",
+   "name": "Heightened Accuracy I",
+   "why": "Half as much Accuracy again, so {hitChance} in 100 attacks land instead of {prev.hitChance}.",
+   "catch": "Probably worth less once your gear has Accuracy of its own. One attack now costs {cost} Mana.",
+   "optional": true,
+   "orb": "perfect"
+  }
+ ],
+ "sockets": [
+  {
+   "skill": "Electrocuting Arrow",
+   "type": "lightning",
+   "supports": "steps"
+  }
+ ],
+ "gear": [
+  {
+   "slot": "weapon",
+   "label": "Weapon",
+   "text": "Bow with Physical Damage",
+   "sub": "Step {wstep}.",
+   "trade": "weapon"
+  },
+  {
+   "slot": "offhand",
+   "label": "Off hand",
+   "text": "A quiver. Which one isn’t worked out yet."
+  },
+  {
+   "slot": "body",
+   "label": "Body armour",
+   "text": "Life and Resistances",
+   "life": "armour.chest",
+   "linkWord": "body armour"
+  },
+  {
+   "slot": "helmet",
+   "label": "Helmet",
+   "text": "Life and Resistances",
+   "life": "armour.helmet",
+   "linkWord": "helmets"
+  },
+  {
+   "slot": "gloves",
+   "label": "Gloves",
+   "text": "Life and Resistances",
+   "life": "armour.gloves",
+   "linkWord": "gloves"
+  },
+  {
+   "slot": "boots",
+   "label": "Boots",
+   "text": "Life and Resistances",
+   "life": "armour.boots",
+   "linkWord": "boots"
+  },
+  {
+   "slot": "belt",
+   "label": "Belt",
+   "text": "Life and Resistances",
+   "life": "accessory.belt",
+   "linkWord": "belts"
+  },
+  {
+   "slot": "amulet",
+   "label": "Amulet",
+   "text": "Life and Resistances",
+   "life": "accessory.amulet",
+   "linkWord": "amulets"
+  },
+  {
+   "slot": "ring1",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  },
+  {
+   "slot": "ring2",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  }
+ ],
+ "gearNote": "The searches ask only for Life and at least one Resistance. Accuracy on your gear would land more arrows: the sums count none.",
+ "plays": {
+  "steps": [
+   {
+    "name": "Electrocuting Arrow",
+    "card": "Electrocuting Arrow",
+    "mark": {
+     "shape": "gem",
+     "type": "lightning"
+    },
+    "text": "Hit the dangerous one first. The rod stays in it for up to 25 seconds, or until it’s next Electrocuted."
+   },
+   {
+    "name": "Lightning Arrow",
+    "card": "Lightning Arrow",
+    "mark": {
+     "shape": "gem",
+     "type": "lightning"
+    },
+    "text": "Then keep shooting it with Lightning. Every hit now builds towards Electrocuting it. This one has its own page."
+   }
+  ],
+  "note": "An Electrocuted enemy can’t act at all, for 5 seconds by default. Each hit on an enemy with a rod in it also adds a fifth of its damage as Lightning. Neither is in the numbers, so shots after the first hit harder than this page says."
+ },
+ "fixes": [
+  {
+   "symptom": "The enemy never gets Electrocuted",
+   "fix": "Only Lightning damage builds it up, and the rod has to be in that enemy. Keep Lightning hits on the one you shot first.",
+   "step": null
+  },
+  {
+   "symptom": "You miss a lot",
+   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land. These steps bring that to {last.hitChance}, and Accuracy on gear raises it further. The sums count none.",
+   "step": 8
+  },
+  {
+   "symptom": "You run out of Mana",
+   "fix": "Drink a Mana flask between fights. One shot costs {last.cost} Mana by the end, up from {first.cost}, and no step here adds Mana. You can keep going for {last.lasts} seconds without stopping.",
+   "step": null
+  },
+  {
+   "symptom": "You keep dying",
+   "fix": "See Staying alive, below. The steps here add barely any Life and no Resistances.",
+   "step": null
+  }
+ ],
+ "sure": [
+  "Every number here is a sum, not a test. Nobody has played these steps through for us yet. Open any step to see how its number is made.",
+  "The sums are done with Path of Building, a free calculator, for a level {level} {class} with a level {gem} Electrocuting Arrow, against a boss with 50% Resistances. The bow is the least the search asks for. The sums count no Accuracy from gear, so once you have some, more of your attacks will land than they say. Your Mana is counted as {mana} in all, part of it from stand-in gear. Orb prices are poe.ninja’s, from {priceDate}.",
+  "The calculator ranked what helps most. We picked these steps from its ranking and read them through once. Comet’s page was gone over step by step. This one hasn’t been yet, so treat the order as a first answer."
+ ],
+ "words": [
+  "Electrocuting Arrow",
+  "Electrocution",
+  "Accuracy"
+ ],
+ "counts": "one shot hitting one enemy with no rod in it yet. Electrocution is not in the numbers.",
+ "workedOn": "2026-12-28"
+}

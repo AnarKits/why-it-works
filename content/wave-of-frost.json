@@ -1,0 +1,250 @@
+{
+ "slug": "wave-of-frost",
+ "kind": "skill",
+ "name": "Wave of Frost",
+ "class": "Monk",
+ "type": "cold",
+ "use": "attack",
+ "weaponWord": "quarterstaff",
+ "review": "light",
+ "statusNote": "Lightly reviewed: the steps come from a ranking and were read through once.",
+ "lead": "Flip backwards out of danger and send a freezing wave at whatever was chasing you.",
+ "facts": [
+  [
+   "Kind",
+   "Cold quarterstaff attack. {w:Wave of Frost|Read it in the game’s words}"
+  ],
+  [
+   "One wave",
+   "takes {first.time} seconds"
+  ],
+  [
+   "Damage before",
+   "{first.dps} a second, with the quarterstaff in step 1 and nothing else helping"
+  ],
+  [
+   "Damage after",
+   "{r10.dps} a second once every step is done, or {last.dps} with a costly fifth socket"
+  ],
+  [
+   "The steps take",
+   "a quarterstaff, four support gems, {points} passive points and about {exBefore} Exalted in orbs"
+  ],
+  [
+   "They leave out",
+   "staying alive, Freezing, and Accuracy from gear: {last.hitChance} in 100 waves land"
+  ]
+ ],
+ "steps": [
+  {
+   "id": "weapon",
+   "kind": "weapon",
+   "name": "Get a quarterstaff with Physical Damage",
+   "short": "The start",
+   "adds": "the start",
+   "why": "An attack hits with its weapon’s damage, so every later step multiplies the quarterstaff’s Physical lines. Wave of Frost turns 80% of that Physical damage into Cold: with this quarterstaff one wave carries {lo} to {hi} Cold, and the rest stays Physical.",
+   "catch": null,
+   "costs": "What a quarterstaff like this costs changes by the day. The search shows it.",
+   "get": "The search under “What you wear” finds one for your level."
+  },
+  {
+   "kind": "support",
+   "name": "Elemental Penetration",
+   "short": "A little more Mana",
+   "why": "The boss shrugs off half your Cold damage. This cuts through 30 of that 50%, so four fifths lands instead of half.",
+   "catch": "One wave now costs {cost} Mana, up from {prev.cost}. Against enemies with less Resistance it adds less."
+  },
+  {
+   "kind": "support",
+   "name": "Concentrated Area",
+   "short": "Half the area",
+   "why": "Half the area, for 30% more damage from the wave.",
+   "catch": "The wave reaches less of a pack. Swap it out for clearing if enemies at the edges stay unfrozen."
+  },
+  {
+   "kind": "support",
+   "name": "Cold Attunement",
+   "why": "Adds a quarter of the hit again as Cold damage.",
+   "catch": "It halves Fire and Lightning damage, so only Fire or Lightning lines on your quarterstaff would lose by it.",
+   "orb": "lesser"
+  },
+  {
+   "kind": "support",
+   "name": "Elemental Armament II",
+   "why": "A quarter more damage from every wave.",
+   "catch": "One wave now costs {cost} Mana, up from {prev.cost}.",
+   "orb": "greater"
+  },
+  {
+   "kind": "passive",
+   "name": "Flow State",
+   "note": "The way there goes through Flow Like Water, another named passive."
+  },
+  {
+   "kind": "passive",
+   "name": "Concussive Attack",
+   "note": "Its Stun Buildup line is not in the numbers."
+  },
+  {
+   "kind": "passive",
+   "name": "Blinding Strike",
+   "note": "Its Stun Buildup and Blind lines are not in the numbers."
+  },
+  {
+   "kind": "passive",
+   "name": "Essence of the Mountain",
+   "note": "Its Freeze Buildup line helps this skill, but is not in the numbers.",
+   "why": "Adds 5% of the hit again as Cold damage."
+  },
+  {
+   "kind": "passive",
+   "name": "Conservative Casting",
+   "adds": "Mana ×{ratio.lasts}",
+   "why": "Each wave costs {cost} Mana, down from {prev.cost}, and your Mana comes back faster.",
+   "catch": "4 points that add no damage."
+  },
+  {
+   "kind": "support",
+   "name": "Heightened Accuracy I",
+   "why": "Half as much Accuracy again, so {hitChance} in 100 attacks land instead of {prev.hitChance}.",
+   "catch": "Probably worth less once your gear has Accuracy of its own. One attack now costs {cost} Mana.",
+   "optional": true,
+   "orb": "perfect"
+  }
+ ],
+ "sockets": [
+  {
+   "skill": "Wave of Frost",
+   "type": "cold",
+   "supports": "steps"
+  }
+ ],
+ "gear": [
+  {
+   "slot": "weapon",
+   "label": "Weapon",
+   "text": "Quarterstaff with Physical Damage",
+   "sub": "Step {wstep}.",
+   "trade": "weapon"
+  },
+  {
+   "slot": "offhand",
+   "label": "Off hand",
+   "text": "Taken by the quarterstaff"
+  },
+  {
+   "slot": "body",
+   "label": "Body armour",
+   "text": "Life and Resistances",
+   "life": "armour.chest",
+   "linkWord": "body armour"
+  },
+  {
+   "slot": "helmet",
+   "label": "Helmet",
+   "text": "Life and Resistances",
+   "life": "armour.helmet",
+   "linkWord": "helmets"
+  },
+  {
+   "slot": "gloves",
+   "label": "Gloves",
+   "text": "Life and Resistances",
+   "life": "armour.gloves",
+   "linkWord": "gloves"
+  },
+  {
+   "slot": "boots",
+   "label": "Boots",
+   "text": "Life and Resistances",
+   "life": "armour.boots",
+   "linkWord": "boots"
+  },
+  {
+   "slot": "belt",
+   "label": "Belt",
+   "text": "Life and Resistances",
+   "life": "accessory.belt",
+   "linkWord": "belts"
+  },
+  {
+   "slot": "amulet",
+   "label": "Amulet",
+   "text": "Life and Resistances",
+   "life": "accessory.amulet",
+   "linkWord": "amulets"
+  },
+  {
+   "slot": "ring1",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  },
+  {
+   "slot": "ring2",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  }
+ ],
+ "gearNote": "The searches ask only for Life and at least one Resistance. Accuracy on your gear would land more attacks: the sums count none.",
+ "plays": {
+  "steps": [
+   {
+    "name": "Wave of Frost",
+    "card": "Wave of Frost",
+    "mark": {
+     "shape": "gem",
+     "type": "cold"
+    },
+    "text": "Let them come close, then use it. You flip back and the wave goes out in front."
+   },
+   {
+    "name": "Ice Strike",
+    "card": "Ice Strike",
+    "mark": {
+     "shape": "gem",
+     "type": "cold"
+    },
+    "text": "Go back in and hit the frozen ones with this. It has its own page."
+   }
+  ],
+  "note": "You use it to Freeze more than to kill. An enemy that’s nearly frozen, which the game calls {w:Primed for Freeze}, freezes at once when the wave hits it. None of that is in the numbers."
+ },
+ "fixes": [
+  {
+   "symptom": "It doesn’t freeze",
+   "fix": "Hit them with Cold damage first. The wave freezes at once only what is already nearly frozen: 40% of the way for a normal enemy, up to 70% for a boss.",
+   "step": null
+  },
+  {
+   "symptom": "You miss a lot",
+   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land. These steps bring that to {last.hitChance}, and Accuracy on gear raises it further. The sums count none.",
+   "step": 10
+  },
+  {
+   "symptom": "You run out of Mana",
+   "fix": "One wave costs {last.cost} Mana by the end, up from {first.cost}. Use it to Freeze, and fight with something cheaper in between. Used over and over, your Mana lasts {last.lasts} seconds.",
+   "step": 9
+  },
+  {
+   "symptom": "You keep dying",
+   "fix": "See Staying alive, below. The steps here add barely any Life and no Resistances.",
+   "step": null
+  }
+ ],
+ "sure": [
+  "Every number here is a sum, not a test. Nobody has played these steps through for us yet. Open any step to see how its number is made.",
+  "The sums are done with Path of Building, a free calculator, for a level {level} {class} with a level {gem} Wave of Frost, against a boss with 50% Resistances. The quarterstaff is the least the search asks for. The sums count no Accuracy from gear, so once you have some, more of your attacks will land than they say. Your Mana is counted as {mana} in all, part of it from stand-in gear. Orb prices are poe.ninja’s, from {priceDate}.",
+  "The calculator ranked what helps most. We picked these steps from its ranking and read them through once. Comet’s page was gone over step by step. This one hasn’t been yet, so treat the order as a first answer."
+ ],
+ "words": [
+  "Wave of Frost",
+  "Primed for Freeze",
+  "Accuracy"
+ ],
+ "counts": "one wave hitting one enemy once. Freezing is not in the numbers.",
+ "workedOn": "2026-12-28"
+}

@@ -83,7 +83,7 @@ for (const page of pages) {
 
 test('build: one page for each skill file and each item file, all listed as worked out on the home page', () => {
   const all = pages.map(p => p.slug).sort();
-  assert.strictEqual(all.length, 31, 'thirty-one page files');
+  assert.strictEqual(all.length, 34, 'thirty-four page files');
   assert.deepStrictEqual(made.built.slice().sort(), all);
   assert.deepStrictEqual(made.skipped, []);
   assert.deepStrictEqual(made.warnings, []);
@@ -573,6 +573,13 @@ test('builds: each figure on an ascendancy passive is the sums\u2019 own, and st
     seen++;
   }
   assert.ok(seen >= 10, seen + ' figures');
+});
+
+test('no page says "minutes seconds", counts down from -1, or shows a number that failed', () => {
+  for (const [name, text] of Object.entries(html)) {
+    const read = text.replace(/<[^>]*>/g, ' ');
+    assert.ok(!/minutes seconds|from -1\b|\bNaN\b|\bundefined\b|\{[a-z]+[.}]/.test(read.replace(/<script[\s\S]*?<\/script>/g, '')), name + ': ' + (read.match(/.{40}(minutes seconds|from -1\b|\bNaN\b|\bundefined\b|\{[a-z]+[.}]).{20}/) || [''])[0]);
+  }
 });
 
 test('cards: no line of a skill\u2019s wording is the chopped end of a longer one', () => {
