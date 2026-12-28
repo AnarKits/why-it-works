@@ -7,7 +7,7 @@
 const W = require('./words');
 const P = require('./parts');
 
-const esc = P.esc, C = W.CALC;
+const esc = P.esc, C = W.CALC, LEVELS = [41, 52, 65];
 
 function calcPage(calc) {
   const groups = {};
@@ -19,7 +19,7 @@ function calcPage(calc) {
 <div class="page-head"><h1><span>${esc(C.title)}</span></h1>
 <p class="lead">${esc(C.lead)}</p></div>
 <noscript><p class="panel-line">${esc(C.noScript)}</p></noscript>
-<div class="calc-pick"><label for="c-skill">${esc(C.skill)}</label><select id="c-skill"><option value="">${esc(C.choose)}</option>${options}</select></div>
+<div class="calc-pick"><label for="c-skill">${esc(C.skill)}</label><select id="c-skill"><option value="">${esc(C.choose)}</option>${options}</select><label for="c-level">${esc(C.level)}</label><select id="c-level">${LEVELS.map(l => `<option value="${l}"${l === 65 ? ' selected' : ''}>${l}</option>`).join('')}</select></div>
 <p class="calc-state" id="c-state" role="status">${esc(C.first)}</p>
 <div class="calc-in" id="c-in" hidden>
 <div class="calc-out">
@@ -31,7 +31,7 @@ function calcPage(calc) {
 <div class="panel-foot"><p id="c-dashed" hidden>${esc(C.dashed)}</p><p id="c-basis"></p><p><button type="button" class="btn-text" id="c-link">${esc(C.link)}</button> <span id="c-link-say" role="status"></span></p></div></section>
 </div>
 <div class="calc-ctl">
-${panel('c-tree', C.tree, `<div class="calc-opts" id="c-trees" role="group" aria-label="${esc(C.tree)}"></div><p class="panel-line" id="c-points"></p><ul class="calc-worn" id="c-taken"></ul><div class="calc-form"><button type="button" class="btn" id="c-which">${esc(C.nextNode)}</button></div><div class="calc-found" id="c-tree-found" hidden></div>`)}
+${panel('c-tree', C.tree, `<div class="calc-opts" id="c-trees" role="group" aria-label="${esc(C.tree)}"></div><p class="panel-line" id="c-points"></p><ul class="calc-worn" id="c-taken"></ul><div class="calc-form"><button type="button" class="btn" id="c-which" data-back>${esc(C.nextNode)}</button></div><div class="calc-found" id="c-tree-found" hidden></div>`)}
 ${panel('c-gems', C.gems, `<p class="panel-line">${esc(C.gemsLine)}</p><div class="calc-gems" id="c-slots"></div><div class="calc-found" id="c-gem-found" hidden></div>`)}
 ${panel('c-gear', C.gear, `<p class="panel-line">${esc(C.gearLine)}</p><div class="calc-form"><label class="vh" for="c-item">${esc(C.item)}</label><textarea id="c-item" rows="5" placeholder="${esc(C.itemGrey)}" spellcheck="false"></textarea><button type="button" class="btn" id="c-put">${esc(C.put)}</button><p class="calc-say" id="c-item-say" role="status" hidden></p></div><ul class="calc-worn" id="c-worn"></ul>`)}
 ${panel('c-next', C.next, `<p class="panel-line">${esc(C.nextLine)}</p><div class="calc-form"><button type="button" class="btn" id="c-find">${esc(C.find)}</button></div><div class="calc-found" id="c-found" hidden></div>`)}

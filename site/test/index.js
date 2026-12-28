@@ -1124,6 +1124,10 @@ test('calculator: the packed engine gives the site\u2019s own figures, takes cha
     const ring = e.ask({ cmd: 'change', items: { any: 'Item Class: Rings\nRarity: Rare\nGrim Loop\nRuby Ring\n--------\n+60 to maximum Life' }, set });
     assert.strictEqual(ring.items['Ring 1'], 'Grim Loop, Ruby Ring'); assert.ok(ring.now.life > back.life + 50);
     assert.strictEqual(e.ask({ cmd: 'change', items: { any: 'hello' }, set }).bad, 'unread');
+    for (const lv of [41, 52, 65]) { // its page's own steps, at each level the page has
+      e.job(x.job, lv); const page = pages.find(p => p.slug === i).byLevel[lv].rows; near(e.ask({ cmd: 'eval', sets: [x.sets.steps] })[0].d, x.early[lv], `${i} at ${lv}`);
+      assert.ok(Math.abs(page[page.length - 1].dps - x.early[lv]) <= 0.06 * 1 + x.early[lv] * 0.001, `${i} at ${lv}: ${page[page.length - 1].dps} on its page`);
+    }
   }
 });
 

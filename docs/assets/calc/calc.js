@@ -40,9 +40,9 @@
   // ---------- a build in the address: what was changed, packed small. It never leaves the browser unless you share it ----------
   const turnOver = async (bytes, S) => new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(S)).arrayBuffer());
   async function code(b) {
-    if (!b.touched) return ''; const s = { t: b.tree, p: b.taken.map(t => [t.name, t.ids]), g: b.gems, i: {}, l: mods(b) }; Object.keys(b.items).forEach(k => { s.i[k] = b.items[k].raw; });
+    if (!b.touched) return b.level === 65 ? '' : b.level + '.'; const s = { t: b.tree, p: b.taken.map(t => [t.name, t.ids]), g: b.gems, i: {}, l: mods(b) }; Object.keys(b.items).forEach(k => { s.i[k] = b.items[k].raw; });
     const z = await turnOver(new TextEncoder().encode(JSON.stringify(s)), new CompressionStream('deflate'));
-    return btoa(Array.from(z, c => String.fromCharCode(c)).join('')).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    return b.level + '.' + btoa(Array.from(z, c => String.fromCharCode(c)).join('')).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   }
   async function decode(text) {
     if (!text || text.length > 20000) return null;
@@ -50,8 +50,9 @@
       const z = Uint8Array.from(atob(text.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)), s = JSON.parse(new TextDecoder().decode(await turnOver(z, new DecompressionStream('deflate'))));
       const str = (x, n) => typeof x === 'string' && x.length <= n, ids = l => Array.isArray(l) && l.length > 0 && l.length < 40 && l.every(i => /^\d{1,6}(:[123])?$/.test(String(i)));
       if (!C.trees[s.t] || !Array.isArray(s.g) || s.g.length > SLOTS || !s.g.every(g => str(g, 60)) || !Array.isArray(s.l) || s.l.length > 60 || !s.l.every(l => str(l, 160))) return null;
-      if (!Array.isArray(s.p) || s.p.length > 60 || !s.p.every(p => Array.isArray(p) && str(p[0], 60) && ids(p[1])) || !s.i || !Object.keys(s.i).every(k => C.slots[k] && str(s.i[k], 6000))) return null;
-      return s;
+      if (!Array.isArray(s.p) || s.p.length > 60 || !s.p.every(p => Array.isArray(p) && str(p[0], 60) && ids(p[1])) || !s.i || !Object.keys(s.i).every(k => C.slots[k] && k !== 'Ring 3' && str(s.i[k], 6000))) return null;
+      const fam = s.g.filter(Boolean).map(family), all = s.p.flatMap(p => p[1]).map(i => String(i).split(':')[0]);
+      return new Set(fam).size === fam.length && new Set(all).size === all.length ? s : null;
     } catch (e) { return null; }
   }
   const where = () => { const m = /^#?([a-z0-9-]*)(?:~(.*))?$/.exec(location.hash) || []; return { slug: m[1] || '', code: m[2] || '' }; };
@@ -71,41 +72,42 @@
   function place() {
     const f = doc.activeElement; if (!f || !box.contains(f) || f.id === 'c-skill') return () => {};
     const home = f.closest('[id]:not(button):not(select):not(input):not(textarea)'), n = home ? Array.from(home.querySelectorAll('button, select')).indexOf(f) : -1, id = f.id;
-    return () => { if (doc.activeElement && doc.activeElement !== doc.body) return; const list = home ? home.querySelectorAll('button, select') : [], to = (id && $(id)) || list[Math.min(n, list.length - 1)] || (home && home.closest('.panel') && home.closest('.panel').querySelector('button, select, input')); if (to) to.focus({ preventScroll: true }); };
+    return () => { if (doc.activeElement && doc.activeElement !== doc.body) return; const seen = l => Array.from(l || []).filter(x => x.offsetParent), list = seen(home && home.querySelectorAll('button, select')), panel = home && home.closest('.panel'), to = (id && seen([$(id)].filter(Boolean))[0]) || list[Math.min(n, list.length - 1)] || seen(panel && panel.querySelectorAll('[data-back]'))[0] || seen(panel && panel.querySelectorAll('button, select, input'))[0]; if (to) to.focus({ preventScroll: true }); };
   }
   let waitingFor = null; // a skill chosen while something was still running
   async function work(job) {
     if (busy) return; const back = place(); busy = true; halt = false; box.classList.add('is-busy'); lock();
     try { await job(); } catch (e) { if (worker) { state(C.broke); throw e; } } finally {
       busy = false; box.classList.remove('is-busy'); lock(); back();
-      if (waitingFor) { const w = waitingFor; waitingFor = null; choose(w.slug, w.code); }
+      if (waitingFor) { const w = waitingFor; waitingFor = null; choose(w.slug, w.code, w.note); }
     }
   }
   const later = (slug, code) => { if (!skills || !skills[slug]) return; if (busy) { waitingFor = { slug, code }; halt = true; } else choose(slug, code); };
 
-  function choose(slug, packed) {
-    if (!skills || !skills[slug]) return;
+  function choose(slug, packed, note) {
+    if (!skills || !skills[slug]) return; const lv = /^(41|52|65)\.(.*)$/.exec(packed || ''); if (lv) { $('c-level').value = lv[1]; packed = lv[2]; }
     $('c-skill').value = slug;
     boot();
     return work(async () => {
-      const x = skills[slug], page = x.job.steps.filter(s => s.kind === 'support').map(s => s.name), L = x.job.levels['65'];
+      const x = skills[slug], page = x.job.steps.filter(s => s.kind === 'support').map(s => s.name), level = +$('c-level').value || 65, top = level === 65, L = x.job.levels[level];
       if (at) state(say(C.working, { name: x.name }));
-      web = null; const hello = await send({ job: x.job, level: 65 });
+      web = null; const hello = await send({ job: x.job, level });
       if (x.far) await ask({ cmd: 'distance', tenths: FAR });
-      const b = { slug, x, tree: 'hard', taken: [], gems: page.slice(0, SLOTS), items: {}, lines: (L.mods || []).concat(RESIST).map(text => ({ text })) };
+      const b = { slug, x, level, tree: top ? 'hard' : 'steps', taken: [], gems: page.slice(0, SLOTS), items: {}, lines: (L.mods || []).concat(RESIST).map(text => ({ text })) };
       b.own = Object.assign({}, L.start, L.items); Object.keys(hello.worn || {}).forEach(k => { b.own[k] = 'Rarity: NORMAL\n' + hello.worn[k]; });
       b.fits = await ask({ cmd: 'supports' }); if (!Array.isArray(b.fits)) b.fits = [];
       b.now = (await ask({ cmd: 'eval', sets: [setOf(b)] }))[0]; b.start = b.now; b.last = null; b.touched = false;
       at = b; $('c-in').hidden = false; clear(); let bad = false;
-      if (packed) { const s = await decode(packed); bad = !s; if (s) {
+      if (packed) { const s = await decode(packed); bad = !s || !top && s.t !== 'none' && s.t !== 'steps'; if (!bad) {
         try {
           Object.assign(b, { tree: s.t, taken: s.p.map(p => ({ name: p[0], ids: p[1] })), gems: s.g.slice(), lines: s.l.map(text => ({ text })) });
           const r = await settle(b, Object.keys(s.i).length ? { items: s.i } : null); Object.keys(r.items || {}).forEach(k => { b.items[k] = { name: r.items[k], raw: s.i[k] }; });
-          bad = !!r.bad; b.last = null;
-        } catch (e) { bad = true; at = null; }
+          if (b.taken.length) { await needWeb(); const n = b.taken.reduce((k, t) => k + t.ids.length, 0), own = new Set(b.x.sets[b.tree].map(plain)); bad = joined(b).length !== b.taken.length || b.taken.some(t => t.ids.some(i => own.has(plain(i)))) || n > 200; }
+          bad = bad || !!r.bad; b.last = null;
+        } catch (e) { bad = true; }
       } }
-      if (!at) { shown = ''; state(C.badLink); $('c-in').hidden = true; return; }
-      draw(); await address(b); state((bad ? C.badLink + ' ' : '') + say(C.ready, { name: x.name }));
+      if (bad) { waitingFor = { slug, code: top ? '' : level + '.', note: C.badLink }; return; } // never half a build: the skill from the start instead
+      draw(); await address(b); state((note ? note + ' ' : '') + say(C.ready, { name: x.name, n: level }));
     });
   }
   // the lists of finds are for the build as it was: any change puts them away
@@ -116,7 +118,8 @@
   async function settle(b, extra) {
     const was = b.now, r = await ask(Object.assign({ cmd: 'change', supports: b.gems.filter(Boolean), mods: mods(b), set: setOf(b) }, extra));
     if (r.now.err) throw Error(r.now.err);
-    cleared(b, r); b.now = r.now; b.last = was; b.touched = true; b.off = r.gems || []; draw(); await address(b); return r;
+    const gone = cleared(b, r); $('c-item-say').hidden = !gone.length; if (gone.length) { $('c-item-say').textContent = say(C.cleared, { name: gone[0] }); $('c-item-say').className = 'calc-say'; }
+    b.now = r.now; b.last = was; b.touched = true; b.off = r.gems || []; draw(); await address(b); return r;
   }
   // every piece as it was before: your own where you have one on, ours elsewhere
   const pieces = b => { const all = {}; Object.keys(C.slots).forEach(s => { all[s] = b.items[s] ? b.items[s].raw : b.own[s] || ''; }); return all; };
@@ -125,8 +128,8 @@
   // a change that can't be worked out is taken back
   const change = (make, extra) => work(async () => {
     const b = at, kept = { tree: b.tree, taken: b.taken.slice(), gems: b.gems.slice(), lines: b.lines.slice(), items: Object.assign({}, b.items) };
-    make(b); shut();
-    try { await settle(b, extra); state(say(C.ready, { name: b.x.name })); } catch (e) { Object.assign(b, kept); await ask({ cmd: 'change', supports: b.gems.filter(Boolean), mods: mods(b), items: pieces(b), set: setOf(b) }); draw(); state(C.broke); }
+    shut();
+    try { await make(b); await settle(b, extra); state(say(C.ready, { name: b.x.name, n: b.level })); } catch (e) { Object.assign(b, kept); await ask({ cmd: 'change', supports: b.gems.filter(Boolean), mods: mods(b), items: pieces(b), set: setOf(b) }); draw(); state(C.broke); }
   });
 
   // ---------- what it comes to ----------
@@ -137,7 +140,8 @@
     $('c-link-say').textContent = '';
     const b = at, now = rateOf(b, b.now), first = rateOf(b, b.start), p = RATE.plan(b.x, b.now), q = RATE.plan(b.x, b.start);
     const tier = $('c-tier'), pic = $('c-star'); tier.textContent = ''; pic.textContent = '';
-    if (now.skip) pic.appendChild(el('p', 'panel-line', say(C.noTier, { why: now.skip })));
+    if (b.level !== 65) pic.appendChild(el('p', 'panel-line', C.tierAt));
+    else if (now.skip) pic.appendChild(el('p', 'panel-line', say(C.noTier, { why: now.skip })));
     else {
       const t = el('span', 'tier'); t.appendChild(el('b', null, now.tier)); tier.appendChild(t);
       if (now.floor) t.appendChild(el('span', null, 'at least'));
@@ -149,22 +153,22 @@
     row(R.d, b.start.d, b.now.d); row(R.phys, q.phys, p.phys); row(R.elem, q.elem, p.elem); row(R.life, b.start.life, b.now.life);
     if (b.start.es || b.now.es) row(R.es, b.start.es, b.now.es);
     if (b.x.rate.kind !== 'army') row(R.dry, q.dry === null ? 601 : Math.min(q.dry, 601), p.dry === null ? 601 : Math.min(p.dry, 601), dry(q), dry(p));
-    const l = $('c-last'); $('c-dashed').hidden = !b.touched; l.hidden = !b.last; if (b.last) l.textContent = say(C.last, { d: percent(b.last.d, b.now.d), a: percent(alive(b.last), alive(b.now)) });
+    const l = $('c-last'); $('c-dashed').hidden = !b.touched || b.level !== 65 || !!now.skip; l.hidden = !b.last; if (b.last) l.textContent = say(C.last, { d: percent(b.last.d, b.now.d), a: percent(alive(b.last), alive(b.now)) });
     const need = [['str', 'rs'], ['dex', 'rd'], ['int', 'ri']].filter(k => b.now[k[1]] > b.now[k[0]]).map(k => `${num(b.now[k[1]] - b.now[k[0]])} ${C.attributes[k[0]]}`);
     $('c-lack').hidden = !need.length; $('c-lack').textContent = need.length ? say(C.lack, { list: need.join(', ') }) : '';
     $('c-reset').hidden = !b.touched;
-    $('c-basis').textContent = now.skip || now.tier === first.tier ? '' : say(C.moved, { a: first.tier, b: now.tier });
+    $('c-basis').textContent = b.level !== 65 || now.skip || now.tier === first.tier ? '' : say(C.moved, { a: first.tier, b: now.tier });
     const bar = $('c-bar'); bar.hidden = false; bar.textContent = '';
-    if (!now.skip) bar.appendChild(el('b', null, now.tier)); bar.appendChild(el('span', null, `${R.d} ${num(b.now.d)}`)); if (b.touched) bar.appendChild(el('span', way(b.start.d, b.now.d), percent(b.start.d, b.now.d)));
+    if (!now.skip && b.level === 65) bar.appendChild(el('b', null, now.tier)); bar.appendChild(el('span', null, `${R.d} ${num(b.now.d)}`)); if (b.touched) bar.appendChild(el('span', way(b.start.d, b.now.d), percent(b.start.d, b.now.d)));
     drawTree(); drawGems(); drawGear(); drawLines(); lock();
   }
   function drawTree() {
     const g = $('c-trees'); g.textContent = '';
-    Object.keys(C.trees).forEach(k => { const x = button(C.trees[k], () => { if (at.tree !== k) change(b => { b.tree = k; b.taken = []; }); }, 'btn'); x.setAttribute('aria-pressed', at.tree === k ? 'true' : 'false'); g.appendChild(x); });
-    const n = setOf(at).length, over = n - POINTS; $('c-points').textContent = say(over > 0 ? C.pointsOver : C.points, { n, all: POINTS, over });
+    Object.keys(C.trees).filter(k => at.level === 65 || k === 'none' || k === 'steps').forEach(k => { const x = button(C.trees[k], () => { if (at.tree !== k) change(b => { b.tree = k; b.taken = []; }); }, 'btn'); x.setAttribute('aria-pressed', at.tree === k ? 'true' : 'false'); g.appendChild(x); });
+    const n = setOf(at).length, over = n - POINTS; $('c-points').textContent = say(at.level !== 65 ? C.pointsOnly : over > 0 ? C.pointsOver : C.points, { n, all: POINTS, over }) + (at.tree === 'steps' && at.x.picks ? ' ' + say(C.picks, { n: at.x.picks }) : '');
     const u = $('c-taken'); u.textContent = '';
     at.taken.forEach((t, i) => { const li = el('li'); li.appendChild(el('span', null, t.name)); li.appendChild(el('span', 'calc-where', say(t.ids.length === 1 ? C.point : C.cost, { n: t.ids.length })));
-      li.appendChild(button(C.off, () => change(b => { b.taken.splice(i, 1); b.taken = joined(b); }))); u.appendChild(li); });
+      li.appendChild(button(C.off, () => change(async b => { await needWeb(); b.taken.splice(i, 1); b.taken = joined(b); }))); u.appendChild(li); });
   }
 
   // ---------- which passive next ----------
@@ -178,9 +182,10 @@
     while (ring.length) { const out = []; ring.forEach(a => web.get(a).l.forEach(k => { const n = web.get(k); if (!n || n.asc || n.lock || n.t === 'ClassStart' || far.has(k)) return; far.set(k, far.get(a) + 1); from.set(k, a); out.push(k); })); ring = out; }
     return { far, from };
   }
+  const needWeb = async () => { if (!web) web = new Map((await ask({ cmd: 'tree' })).nodes.map(n => [n.id, n])); };
   // what was added stays only while a path still leads to it
   function joined(b) {
-    if (!web) return b.taken; const keep = []; let left = b.taken.slice(), more = true;
+    const keep = []; let left = b.taken.slice(), more = true;
     const has = new Set(b.x.sets[b.tree].map(plain)); web.forEach(n => { if (n.start) has.add(n.id); });
     while (more) { more = false; left = left.filter(t => { if (!web.get(plain(t.ids[0])).l.some(k => has.has(k))) return true; t.ids.forEach(i => has.add(plain(i))); keep.push(t); more = true; return false; }); }
     return b.taken.filter(t => keep.indexOf(t) >= 0);
@@ -188,7 +193,7 @@
   function nextPassive() {
     return work(async () => {
       const b = at, box2 = $('c-tree-found'), tell = progress(box2), set = setOf(b); shut('c-tree-found'); tell(C.nodesFirst);
-      if (!web) web = new Map((await ask({ cmd: 'tree' })).nodes.map(n => [n.id, n]));
+      await needWeb();
       const w = ways(set), ends = []; web.forEach(n => { if ((n.t === 'Notable' || n.t === 'Keystone') && w.far.get(n.id) > 0) ends.push(n); });
       ends.sort((x, y) => w.far.get(x.id) - w.far.get(y.id)); const near = ends.filter((n, i) => w.far.get(n.id) <= 6 || i < 20);
       const turn = (set.map(i => String(i).split(':')[1]).filter(Boolean)[0]) || (b.now.ri > b.now.rs && b.now.ri > b.now.rd ? 3 : b.now.rd > b.now.rs ? 2 : 1), got = [];
@@ -199,6 +204,7 @@
         some.forEach((s, k) => { if (!r[k].err) got.push(Object.assign(s, { d: r[k].d / b.now.d, a: alive(r[k]) / alive(b.now) })); });
       }
       box2.textContent = ''; if (halt) box2.appendChild(el('p', 'calc-say', say(C.stopped, { n: got.length, all: near.length })));
+      if (b.level === 65 && set.length >= POINTS) box2.appendChild(el('p', 'calc-say', say(C.pointsGone, { all: POINTS })));
       [['d', C.forDamage], ['a', C.forAlive]].forEach(([k, head]) => {
         const each = x => (x[k] - 1) / x.ids.length, top = got.filter(x => x[k] > 1.005).sort((x, y) => each(y) - each(x)).slice(0, 5); box2.appendChild(el('h3', null, head));
         if (!top.length) return halt || box2.appendChild(el('p', 'calc-say', C.noNodes));
@@ -272,7 +278,7 @@
       if (r.bad || !slot) return note({ slot: C.noSlot, hands: C.hands, kind: C.noKind }[r.bad] || C.unread, true);
       if (r.now.err || !(r.now.d > 0)) { await undo(); return note(say(C.noUse, { skill: b.x.name }), true); }
       b.last = b.now; b.now = r.now; b.touched = true; const was = b.items[slot], gone = cleared(b, r); b.items[slot] = { name: r.items[slot], raw }; $('c-item').value = ''; shut();
-      note([say(C.putOn, { name: r.items[slot], slot: slotName(slot) }), was && say(C.instead, was), gone.length && say(C.cleared, { name: gone[0] }), r.req > 65 && say(C.tooHigh, { n: r.req })].filter(Boolean).join(' ')); draw(); await address(b);
+      note([say(C.putOn, { name: r.items[slot], slot: slotName(slot) }), was && say(C.instead, was), gone.length && say(C.cleared, { name: gone[0] }), r.req > b.level && say(C.tooHigh, { n: r.req, lv: b.level })].filter(Boolean).join(' ')); draw(); await address(b);
     });
   }
 
@@ -319,8 +325,10 @@
   }
 
   $('c-skill').addEventListener('change', e => later(e.target.value));
+  $('c-level').addEventListener('change', () => { if (at || waitingFor) later((waitingFor || at).slug); });
   $('c-reset').addEventListener('click', () => { if (!busy) choose(at.slug); });
   $('c-put').addEventListener('click', putOn); $('c-add').addEventListener('click', addLine); $('c-find').addEventListener('click', find); $('c-which').addEventListener('click', nextPassive);
+  $('c-line').addEventListener('input', e => { if (!e.target.value && editing) { editing = null; $('c-add').textContent = C.add; } }); // an emptied box edits nothing
   $('c-line').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addLine(); } });
   window.addEventListener('hashchange', () => { if (location.hash !== shown) { const w = where(); later(w.slug, w.code); } });
   $('c-link').addEventListener('click', () => { const say2 = $('c-link-say'); if (busy || !at) return; Promise.resolve().then(() => navigator.clipboard.writeText(location.href)).then(() => { say2.textContent = C.linked; }, () => { say2.textContent = C.linkBar; }); });
