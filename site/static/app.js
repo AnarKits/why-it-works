@@ -539,7 +539,7 @@
           tried.appendChild(ul);
         }
         if (t.mind) p('np-tried-line', t.mind);
-        if (t.on.length) p('np-tried-line', t.weapon ? T.basisWeapon : T.basis);
+        if (t.on.length) p('np-tried-line', t.skill ? T.basisSkill : t.weapon ? T.basisWeapon : T.basis);
         if (unread.length) p('np-tried-line', T.unread + ' ' + unread.join('; ') + '.');
       }
       tried.hidden = false;

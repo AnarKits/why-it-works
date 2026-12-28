@@ -583,6 +583,8 @@ test('skills that help: every worked skill was tried with them, the banner raise
       assert.ok(r.gain >= 5 && r.text, `${p.slug}: ${r.name}`);
       assert.ok(!p.steps.some(s => s.name.includes(r.name)), `${p.slug}: ${r.name} is already a step`);
     }
+    const look = JSON.parse(fs.readFileSync(path.join(DATA, 'uniques-tried.json'), 'utf8')).items;
+    for (const r of p.helps.rows) assert.ok(look[r.name.toLowerCase().replace(/ /g, '-')].on.some(u => u.slug === p.slug && u.gain === r.gain), `${p.slug}: the lookup of ${r.name} disagrees`);
     assert.equal(html[p.slug + '.html'].includes('id="l65-helps"'), p.helps.rows.length > 0, p.slug);
   }
 });

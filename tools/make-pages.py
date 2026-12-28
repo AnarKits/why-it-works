@@ -1014,8 +1014,25 @@ def make_tried(names):
             out[e['slug']] = {'why': 'flask'}
         else:
             out[e['slug']] = {'why': 'kind', 'slot': e.get('slot')}
+    # the second skills tried beside the worked ones answer the same question, so the lookup answers it for them too
+    slug_of, helped = {e['name']: e['slug'] for e in names if e['kind'] == 'Skill'}, {}
+    for d in sums:
+        c2 = J('content', d['id'] + '.json')
+        rows = {r['name'] for r in J('data', 'sums', 'helpers', d['id'] + '.json')['rows']}
+        shown = {h['name']: h['gain'] for h in helps_of(c2, d['plain'])}
+        for x in J('content', 'helpers.json')['skills']:
+            only = x.get('only') or {}
+            if x['name'] not in rows or c2['type'] not in only.get('type', [c2['type']]) or c2['slug'] not in only.get('slug', [c2['slug']]):
+                continue
+            t = helped.setdefault(x['name'], {'n': 0, 'on': [], 'mind': x['text'], 'unread': [], 'skill': True})
+            t['n'] += 1
+            if x['name'] in shown:
+                t['on'].append({'slug': c2['slug'], 'name': c2['name'], 'gain': shown[x['name']]})
+    for name, t in helped.items():
+        t['on'].sort(key=lambda x: (-x['gain'], x['name']))
+        out[slug_of[name]] = t
     json.dump({'level': 65, 'least': TRIED_LEAST, 'skills': len(sums), 'items': out}, open(os.path.join(ROOT, 'data', TRIED_FILE), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-    print('unique items tried', sum('on' in v for v in out.values()), 'of', len(out), '|', sum(bool(v.get('on')) for v in out.values()), 'raise a worked skill')
+    print('unique items tried', sum('on' in v and 'skill' not in v for v in out.values()), 'of', len(out) - len(helped), '|', sum(bool(v.get('on')) and 'skill' not in v for v in out.values()), 'raise a worked skill')
     from collections import Counter
     print('  not tried:', dict(Counter(v['why'] for v in out.values() if 'why' in v)), sorted({v['slot'] or '?' for v in out.values() if v.get('why') == 'kind'}))
 
