@@ -877,6 +877,16 @@ def make_builds():
             p = piece(x['name'], ('skill', 'unique'))
             assert p, ('no such skill or item', b['slug'], x['name'])
             w[x['name']] = card_of(p)
+        for x in b['parts']:
+            p = piece(x['name'], ('skill',))
+            if p.get('tier') != 0:
+                continue
+            # tier 0: no gem of it drops. A passive of this ascendancy or an item gives it.
+            src = [q for q in PIECES if q['kind'] in ('ascendancy', 'unique') and q.get('ascendancy') in (None, b['asc']) and any(l.startswith('Grants Skill') and l.endswith(x['name']) for l in q['lines'])]
+            assert len(src) == 1, ('not a gem, and no one source of it found', b['slug'], x['name'], [q['name'] for q in src])
+            q = src[0]
+            x['from'] = {'name': q['name'], 'item': q['kind'] == 'unique'}
+            w[q['name']] = card_of(q) if q['kind'] == 'unique' else {'name': q['name'], 'kind': 'Ascendancy passive', 'sub': b['asc'], 'lines': q['lines']}
         for x in b['nodes']:
             p = next((q for q in BY.get(x['name'], []) if q['kind'] == 'ascendancy' and q['ascendancy'] == b['asc']), None)
             assert p, ('not a passive of this ascendancy', b['slug'], x['name'])

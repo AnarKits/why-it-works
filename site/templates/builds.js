@@ -59,7 +59,7 @@ function buildPage(b, data, site, pages, jewels) {
   const skills = b.parts.map(x => {
     const page = worked.find(p => p.name === x.name);
     const link = page ? `<a href="${esc(page.slug)}.html">${esc(B.toSteps(x.name))}</a>` : `<span class="suit-state">${esc(W.notWorked)}</span>`;
-    return li(P.mark('gem', { type: types[x.name] }), x, `${esc(x.text)} ${link}`);
+    return li(P.mark('gem', { type: types[x.name] }), x, `${esc(x.text)} ${x.from ? `${esc(B.from(x.from.item, b.asc))} ${P.markedName(x.from.name, null, ctx, { mark: '' })}. ` : ''}${link}`);
   }).join('\n');
   const facts = [[B.cls, `${b.cls}, ${b.asc}`], [B.weapon, b.weapon]];
   const top = p => Math.max(...Object.keys(p.byLevel).map(Number));

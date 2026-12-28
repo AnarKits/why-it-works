@@ -301,6 +301,7 @@ const BUILDS = {
   factsHead: 'What you need',
   skillsHead: 'The skills',
   shareNote: plural => `share of ${plural} using it`,
+  from: (item, asc) => item ? 'It isn’t a gem you can find. It comes with a unique item:' : `It isn’t a gem you can find. It comes from the ${asc} tree:`,
   toSteps: name => `See the steps for ${name}`,
   early: date => `* Counted on ${date}, earlier than the rest.`,
   stepsHead: 'Worked out so far',

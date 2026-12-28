@@ -553,6 +553,7 @@ test('each build page names every part, prints the game\'s words for it, links w
       const page = pages.find(p => p.kind === 'skill' && p.name === x.name);
       if (page) assert.ok(text.includes(`href="${page.slug}.html"`), `${b.slug} links ${x.name}`);
     }
+    for (const x of b.parts.filter(q => q.from)) assert.ok(text.includes(P.esc(x.from.name)), `${b.slug}: ${x.name} is no gem, and the page says where it comes from`);
     assert.ok(b.missing.length && b.missing.every(m => text.includes(P.esc(m))), `${b.slug} says what is not worked out`);
     assert.ok(text.includes(BUILDS.source.date), `${b.slug} dates its share`);
   }
