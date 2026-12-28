@@ -902,7 +902,7 @@ def tried_on_page(c, words, start):
         assert cd and cd['kind'] == 'Unique item', ('no wording for', r['name'])
         words[r['name']] = cd
         out.append({'name': r['name'], 'slot': 'Quiver' if r['type'] == 'Quiver' else place.get(r['slot'], r['slot']), 'gain': f'+{g}%', 'mind': mind[r['name']] or None,
-                    'lasts': [round(d['lasts']), round(r['lasts'])] if d['lasts'] > 0 and r['lasts'] > 0 and r['lasts'] < d['lasts'] * 0.7 else None,
+                    'lasts': [round(d['lasts']) if 0 < d['lasts'] < 90 else None, round(r['lasts'])] if 0 < r['lasts'] <= 60 and (d['lasts'] < 0 or r['lasts'] < d['lasts'] * 0.7) else None,
                     'trade': {'label': 'Find it on the trade site', 'query': unique_query(r['name'], r['base'])}})
         if len(out) == 5:
             break
@@ -929,7 +929,7 @@ def make_tried(names):
             out[e['slug']] = {'why': 'sceptre' if e['name'] in c['leaveOut'] else 'many'}
         elif t:
             on = sorted(t['on'], key=lambda x: (-x['gain'], x['name']))
-            out[e['slug']] = {'n': t['n'], 'on': on, 'mind': (c['mind'].get(e['name']) or None), 'unread': t['unread'], 'weapon': t['slot'] == 'Weapon 1'}
+            out[e['slug']] = {'n': t['n'], 'on': on, 'mind': ((c['mind'][e['name']] if on else c['mind'].get(e['name'])) or None), 'unread': t['unread'], 'weapon': t['slot'] == 'Weapon 1'}
         elif lv and int(lv[1]) > 65:
             out[e['slug']] = {'why': 'level', 'level': int(lv[1])}
         elif 'Jewel' in (e.get('slot') or ''):

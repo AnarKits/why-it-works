@@ -321,7 +321,7 @@ const TRIED = {
   note: 'counted at level 65',
   line: 'Each is tried alone after every step above, in a slot that’s otherwise empty. A weapon replaces the one in the steps. Two together don’t add up to both figures. This is damage only: a plain item with Life and Resistances may keep you alive better.',
   wear: 'We haven’t checked that you have the Strength, Dexterity or Intelligence to wear them.',
-  lasts: (a, b) => `Your Mana lasts ${b} seconds instead of ${a}.`,
+  lasts: (a, b) => `Your Mana lasts ${b} seconds${a ? ` instead of ${a}` : ' with it'}.`,
   none: 'None raises it by a tenth or more.',
   ownHead: 'What it does for the skills we’ve worked out',
   // on the item's own page and on the page of an item that has none; the script fills {n} and the rest

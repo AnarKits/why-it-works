@@ -1,0 +1,241 @@
+{
+ "slug": "stormcaller-arrow",
+ "kind": "skill",
+ "name": "Stormcaller Arrow",
+ "class": "Ranger",
+ "type": "lightning",
+ "use": "attack",
+ "weaponWord": "bow",
+ "review": "light",
+ "statusNote": "Lightly reviewed: the steps come from a ranking and were read through once.",
+ "lead": "An arrow that calls lightning down where it lands.",
+ "facts": [
+  [
+   "Kind",
+   "Lightning bow attack. {w:Stormcaller Arrow|Read it in the game’s words}"
+  ],
+  [
+   "One attack",
+   "takes {first.time} seconds"
+  ],
+  [
+   "Damage before",
+   "{first.dps} a second, with the bow in step 1 and nothing else helping"
+  ],
+  [
+   "Damage after",
+   "{r9.dps} a second once every step is done, or {last.dps} with a costly fifth socket"
+  ],
+  [
+   "The steps take",
+   "a bow, four support gems, {points} passive points and about {exBefore} Exalted in orbs"
+  ],
+  [
+   "They leave out",
+   "staying alive, Shock, the arrow’s own hit, and Accuracy from gear: {last.hitChance} in 100 attacks land"
+  ]
+ ],
+ "steps": [
+  {
+   "id": "weapon",
+   "kind": "weapon",
+   "name": "Get a bow with Physical Damage",
+   "short": "The start",
+   "adds": "the start",
+   "why": "An attack hits with its weapon’s damage, so every later step multiplies the bow’s Physical lines. The lightning bolt turns all of that Physical damage into Lightning: with this bow one bolt carries {lo} to {hi}.",
+   "catch": null,
+   "costs": "What a bow like this costs changes by the day. The search shows it.",
+   "get": "The search under “What you wear” finds one for your level."
+  },
+  {
+   "kind": "support",
+   "name": "Elemental Penetration",
+   "short": "A little more Mana",
+   "why": "The boss shrugs off half your Lightning damage. This cuts through 30 of that 50%, so four fifths lands instead of half.",
+   "catch": "One attack now costs {cost} Mana, up from {prev.cost}. Against enemies with less Resistance it adds less."
+  },
+  {
+   "kind": "support",
+   "name": "Concentrated Area",
+   "short": "Half the area",
+   "why": "Half the area, for 30% more damage from the lightning bolt.",
+   "catch": "The bolt comes 1.5 seconds after the arrow lands, so a smaller area is easier to walk out of."
+  },
+  {
+   "kind": "support",
+   "name": "Lightning Attunement",
+   "short": "No extra Mana",
+   "why": "Adds a quarter of the hit again as Lightning damage.",
+   "catch": "It halves Cold and Fire damage, so only Cold or Fire lines on your bow would lose by it.",
+   "orb": "lesser"
+  },
+  {
+   "kind": "support",
+   "name": "Elemental Armament II",
+   "why": "A quarter more damage from every bolt.",
+   "catch": "One attack now costs {cost} Mana, up from {prev.cost}.",
+   "orb": "greater"
+  },
+  {
+   "kind": "passive",
+   "name": "Clean Shot",
+   "note": "Its Pierce line is not in the numbers."
+  },
+  {
+   "kind": "passive",
+   "name": "Eagle Eye"
+  },
+  {
+   "kind": "passive",
+   "name": "Careful Aim"
+  },
+  {
+   "kind": "passive",
+   "name": "Heavy Ammunition",
+   "note": "You shoot a little slower with it, and that is counted. Its Stun Buildup line is not in the numbers."
+  },
+  {
+   "kind": "support",
+   "name": "Deliberation",
+   "why": "A fifth more damage from every hit.",
+   "catch": "You move slower while you attack. The game’s line reads “30% more Movement Speed penalty while using Supported Skills”.",
+   "orb": "perfect",
+   "optional": true
+  }
+ ],
+ "sockets": [
+  {
+   "skill": "Stormcaller Arrow",
+   "type": "lightning",
+   "supports": "steps"
+  }
+ ],
+ "gear": [
+  {
+   "slot": "weapon",
+   "label": "Weapon",
+   "text": "Bow with Physical Damage",
+   "sub": "Step {wstep}.",
+   "trade": "weapon"
+  },
+  {
+   "slot": "offhand",
+   "label": "Off hand",
+   "text": "A quiver. Which one isn’t worked out yet."
+  },
+  {
+   "slot": "body",
+   "label": "Body armour",
+   "text": "Life and Resistances",
+   "life": "armour.chest",
+   "linkWord": "body armour"
+  },
+  {
+   "slot": "helmet",
+   "label": "Helmet",
+   "text": "Life and Resistances",
+   "life": "armour.helmet",
+   "linkWord": "helmets"
+  },
+  {
+   "slot": "gloves",
+   "label": "Gloves",
+   "text": "Life and Resistances",
+   "life": "armour.gloves",
+   "linkWord": "gloves"
+  },
+  {
+   "slot": "boots",
+   "label": "Boots",
+   "text": "Life and Resistances",
+   "life": "armour.boots",
+   "linkWord": "boots"
+  },
+  {
+   "slot": "belt",
+   "label": "Belt",
+   "text": "Life and Resistances",
+   "life": "accessory.belt",
+   "linkWord": "belts"
+  },
+  {
+   "slot": "amulet",
+   "label": "Amulet",
+   "text": "Life and Resistances",
+   "life": "accessory.amulet",
+   "linkWord": "amulets"
+  },
+  {
+   "slot": "ring1",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  },
+  {
+   "slot": "ring2",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  }
+ ],
+ "gearNote": "The searches ask only for Life and at least one Resistance. Accuracy on your gear would land more arrows: the sums count none.",
+ "plays": {
+  "steps": [
+   {
+    "name": "Stormcaller Arrow",
+    "card": "Stormcaller Arrow",
+    "mark": {
+     "shape": "gem",
+     "type": "lightning"
+    },
+    "text": "Shoot where the pack will be. The lightning strikes the arrow 1.5 seconds later."
+   },
+   {
+    "name": "Lightning Arrow",
+    "card": "Lightning Arrow",
+    "mark": {
+     "shape": "gem",
+     "type": "lightning"
+    },
+    "text": "Then shoot at them with this while they are Shocked. It has its own page."
+   }
+  ],
+  "note": "Its bolt Shocks easily, and a Shock spreads to every enemy near the impact. {w:Shock} makes them take more damage from everything you do. That isn’t in the numbers."
+ },
+ "fixes": [
+  {
+   "symptom": "The lightning hits nothing",
+   "fix": "It strikes 1.5 seconds after the arrow lands. Shoot at enemies that stand still, or a little ahead of ones that walk at you.",
+   "step": null
+  },
+  {
+   "symptom": "You miss a lot",
+   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land. These steps bring that to {last.hitChance}, and Accuracy on gear raises it further. The sums count none.",
+   "step": 8
+  },
+  {
+   "symptom": "You run out of Mana",
+   "fix": "Drink a Mana flask between fights. One attack costs {last.cost} Mana by the end, up from {first.cost}, and no step here adds Mana. You can keep going for {last.lasts} seconds without stopping.",
+   "step": null
+  },
+  {
+   "symptom": "You keep dying",
+   "fix": "See Staying alive, below. The steps here add barely any Life and no Resistances.",
+   "step": null
+  }
+ ],
+ "sure": [
+  "Every number here is a sum, not a test. Nobody has played these steps through for us yet. Open any step to see how its number is made.",
+  "The sums are done with Path of Building, a free calculator, for a level {level} {class} with a level {gem} Stormcaller Arrow, against a boss with 50% Resistances. The bow is the least the search asks for. The sums count no Accuracy from gear, so once you have some, more of your attacks will land than they say. Your Mana is counted as {mana} in all, part of it from stand-in gear. Orb prices are poe.ninja’s, from {priceDate}.",
+  "The calculator ranked what helps most. We picked these steps from its ranking and read them through once. Comet’s page was gone over step by step. This one hasn’t been yet, so treat the order as a first answer."
+ ],
+ "words": [
+  "Stormcaller Arrow",
+  "Shock",
+  "Accuracy"
+ ],
+ "counts": "the lightning bolt on one enemy that is still standing there. The arrow’s own hit and Shock are not in the numbers.",
+ "workedOn": "2026-12-28"
+}

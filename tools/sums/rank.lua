@@ -5,6 +5,7 @@ package.path="../runtime/lua/?.lua;../runtime/lua/?/init.lua;"..package.path
 package.cpath=S.."/rocks/lib/lua/5.1/?.so;"..package.cpath
 local file=... ; arg={} ; local say=print ; print=function() end
 dofile("HeadlessWrapper.lua")
+local pickPart=dofile((debug.getinfo(1,"S").source:match("@(.*/)") or "").."part.lua")
 local json=require("dkjson") local f=assert(io.open(file)) local J=assert(json.decode(f:read("*a"))) f:close()
 local t0=os.clock()
 newBuild()
@@ -20,7 +21,7 @@ local function refresh() build.buildFlag=true runCallback("OnFrame") end
 local group
 local function skill(sup) wipeTable(build.skillsTab.socketGroupList) local t=J.skill.." "..J.gemLevel.."/0 1" for _,s in ipairs(sup) do t=t.."\n"..s.." 1/0 1" end build.skillsTab:PasteSocketGroup(t)
   for _,g in ipairs(J.also or {}) do build.skillsTab:PasteSocketGroup(g) end
-  if J.part then local gi=build.skillsTab.socketGroupList[1].gemList[1] local ge=gi.grantedEffect or (gi.gemData and gi.gemData.grantedEffect) gi.statSet=gi.statSet or {} gi.statSet.index=J.part gi.statSetCalcs=gi.statSetCalcs or {} gi.statSetCalcs.index=J.part if ge then gi.statSet[ge.id]=J.part gi.statSetCalcs[ge.id]=J.part end end
+  if J.part then local gi=build.skillsTab.socketGroupList[1].gemList[1] pickPart(gi,J.part) end
   build.mainSocketGroup=1 refresh() refresh() end
 local KEY=J.key or "TotalDPS"
 local BAN={} for _,b in ipairs(J.ban or {}) do BAN[b]=true end
@@ -45,7 +46,7 @@ for slot=1,(J.given and 0 or J.sockets or 5) do local best
   say(string.format("SUPPORT %d %s (tier %s, family %s) %s=%.1f x%.2f mana=%s speed=%.3f hit=%.0f",slot,best.c.n,tostring(best.c.tier),tostring(best.c.fam),KEY,best.v,best.v/cur,tostring(best.m),best.s or 0,best.h or 0)) cur=best.v end
 table.sort(all,function(a,b) return a[3]>b[3] end) for i=1,math.min(22,#all) do say(string.format("  alone: %s tier %s %+.0f%% mana %s",all[i][1],tostring(all[i][2]),all[i][3]*100,tostring(all[i][4]))) end
 skill(chosen) say(string.format("T %.0fs",os.clock()-t0))
-if J.part then for _,g in ipairs(build.skillsTab.socketGroupList) do local gi=g.gemList[1] gi.statSet=gi.statSet or {} gi.statSet.index=J.part gi.statSetCalcs=gi.statSetCalcs or {} gi.statSetCalcs.index=J.part end refresh() refresh() say(string.format("PART %d damage %.1f",J.part,(num()))) end
+if J.part then for _,g in ipairs(build.skillsTab.socketGroupList) do local gi=g.gemList[1] pickPart(gi,J.part) end refresh() refresh() say(string.format("PART %d damage %.1f",J.part,(num()))) end
 STEPS={}
 for _,nm in ipairs(J.take or {}) do local best for id,n in pairs(build.spec.nodes) do if n.dn==nm and n.type=="Notable" and n.path then best=n end end if best then local before=num() local c=#best.path STEPS[#STEPS+1]={nm,{}} for _,p in ipairs(best.path) do table.insert(STEPS[#STEPS][2],p.id) end build.spec:AllocNode(best) refresh() local v,o=num() say(string.format("TAKE %s %d points damage %.0f x%.2f dry %.1f s cost %s mana, %s life | %s",nm,c,v,v/before,dry(o),tostring(o.ManaCost),tostring(o.LifeCost),table.concat(best.sd or {}," / "))) else say("no "..nm) end end
 if J.dumptree then local out={nodes={},steps=STEPS,radii=build.spec.tree.orbitRadii} for id,n in pairs(build.spec.nodes) do if not n.ascendancyName and n.x and n.type~="Mastery" then local l={} for _,m in ipairs(n.linked or {}) do l[#l+1]=m.id end out.nodes[#out.nodes+1]={id=n.id,x=math.floor(n.x),y=math.floor(n.y),t=n.type,n=n.dn,sd=n.sd,a=n.alloc and 1 or 0,g=n.g,o=n.o,gx=n.group and math.floor(n.group.x),gy=n.group and math.floor(n.group.y),l=l} end end local f=io.open(J.dumptree,"w") f:write(json.encode(out)) f:close() say("TREE "..#out.nodes) end

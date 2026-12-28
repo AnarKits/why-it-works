@@ -6,6 +6,7 @@ package.path="../runtime/lua/?.lua;../runtime/lua/?/init.lua;"..package.path
 package.cpath=S.."/rocks/lib/lua/5.1/?.so;"..package.cpath
 local jobf,sumf,outf=... ; arg={} ; local say=print ; print=function() end
 dofile("HeadlessWrapper.lua")
+local pickPart=dofile((debug.getinfo(1,"S").source:match("@(.*/)") or "").."part.lua")
 local json=require("dkjson") local function read(p) local f=assert(io.open(p)) local d=assert(json.decode(f:read("*a"))) f:close() return d end
 local J,SUM=read(jobf),read(sumf) local lv="65" local L=J.levels[lv] local LAST=SUM.levels[lv].rows[#SUM.levels[lv].rows]
 newBuild()
@@ -23,7 +24,7 @@ for slot,raw in pairs(L.items or {}) do equip(slot,raw) end
 local GL=L.gemLevel local t=J.skill.." "..GL.."/0 1" local also={} for _,g in ipairs(J.also or {}) do also[#also+1]=g end
 for _,st in ipairs(J.steps) do if st.kind=="support" then t=t.."\n"..st.name.." 1/0 1" elseif st.group then also[#also+1]=(st.group:gsub("{gem}",tostring(GL))) end end
 wipeTable(build.skillsTab.socketGroupList) build.skillsTab:PasteSocketGroup(t) for _,g in ipairs(also) do build.skillsTab:PasteSocketGroup(g) end
-local PART=J.part if PART then for _,g in ipairs(build.skillsTab.socketGroupList) do local gi=g.gemList[1] gi.statSet=gi.statSet or {} gi.statSet.index=PART gi.statSetCalcs=gi.statSetCalcs or {} gi.statSetCalcs.index=PART local ge=gi.grantedEffect or (gi.gemData and gi.gemData.grantedEffect) if ge and ge.id then gi.statSet[ge.id]=PART gi.statSetCalcs[ge.id]=PART end break end end
+local PART=J.part if PART then for _,g in ipairs(build.skillsTab.socketGroupList) do local gi=g.gemList[1] pickPart(gi,PART) break end end
 build.mainSocketGroup=1 refresh() refresh()
 local KEY=J.measure=="dot" and "TotalDot" or "TotalDPS"
 local function dps() return build.calcsTab.mainOutput[KEY] or 0 end
