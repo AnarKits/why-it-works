@@ -23,7 +23,7 @@ local function skill(sup) wipeTable(build.skillsTab.socketGroupList) local t=J.s
   for _,g in ipairs(J.also or {}) do build.skillsTab:PasteSocketGroup(g) end
   if J.part then local gi=build.skillsTab.socketGroupList[1].gemList[1] pickPart(gi,J.part) end
   build.mainSocketGroup=1 refresh() refresh() end
-local KEY=J.key or "TotalDPS"
+local KEY=J.key or J.measure=="poison" and dofile((debug.getinfo(1,"S").source:match("@(.*/)") or "").."poison.lua") or "TotalDPS"
 local BAN={} for _,b in ipairs(J.ban or {}) do BAN[b]=true end
 local function dry(o) local use=(o.ManaCost or 0)*(o.Speed or 0)-(o.ManaRegenRecovery or 0) return use>0 and (o.Mana or 0)/use or 9999 end
 local function num() local o=build.calcsTab.mainOutput return o[KEY] or 0,o end

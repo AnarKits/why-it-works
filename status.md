@@ -14,7 +14,7 @@ Every stage after Concept shares one checkpoint, at 5pm US Central (23:00 UTC) o
 
 ## Where it stands, 28 December 2026
 
-- Worked out: 42 skills and 2 unique items, each skill at levels 41, 52 and 65; 13 builds people play, with what each needs and what is still missing; a page on the jewels that change the passive tree.
+- Worked out: 43 skills and 2 unique items, each skill at levels 41, 52 and 65; 13 builds people play, with what each needs and what is still missing; a page on the jewels that change the passive tree.
 - 442 of 507 unique items tried on every worked skill that can use them, at the three levels, at no quality. Skills that help another (banners, curses, marks) counted on every page.
 - All 797 names can be looked up and browsed by tag; the worked-out list can also be narrowed by weapon.
 - Skills passed over, and why, are in the decision log. The usual reason: the calculator would show one steady figure for something that needs a combo, a charge or a wait.
@@ -85,7 +85,7 @@ What follows is the record up to 27 December.
 1. The owner's sign-off on this checkpoint. Nothing more is built before it.
 2. If he releases: `release-guide.md`, Publish steps (about two minutes, his own GitHub sign-in).
 3. His run of `playtest-checklist.md`; each answer becomes a task, and a failure goes back to the owner of that file.
-4. If he continues: the first things worth doing are the ones under "Waiting on the owner" that he settles, then more names worked out (44 of 797 today), then the held ideas.
+4. If he continues: the first things worth doing are the ones under "Waiting on the owner" that he settles, then more names worked out (45 of 797 today), then the held ideas.
 5. After any game patch: run the sums again (`tools/README.md`), rebuild, re-check.
 
 ## Decision log
@@ -207,6 +207,7 @@ One row per decision. "Owner" is the person the project belongs to. Rows dated "
 | 28 Dec 2026 | Builds page: a second big sword (Giant's Blood), Infernal Cry and Price of Power are now worked out (`tools/sums/extras.lua`). | They stood under "not worked out yet"; the first is on the most played build | builder |
 | 28 Dec 2026 | Perfect Strike, Detonating Arrow and Supercharged Slam looked at and left out. | The game's data does not say clearly how long the hold lasts, so a figure could be off by three times | builder |
 | 28 Dec 2026 | Cobra Lash worked out, the first dagger skill and the first Shadow. One dagger is counted, because the calculator shares two between the hands and leaves a remainder; a second dagger was tried on the finished steps and adds 30%, said in the gear table. All Poison is left out and said so. Viper Strike and Shadow Assault wait: Poison needs a form of sum of its own, and the third strike of Shadow Assault is a different hit the calculator does not show. All 156 class versions of passives were compared with the tree data: every one that differs is recorded in the sums. | Daggers are in two of the builds people play, and none was worked out. | Producer |
+| 28 Dec 2026 | Viper Strike worked out, with a new form of sum: the hits plus the strongest Poison on the boss, each second (`tools/sums/poison.lua`). The Poison is a line of its own in every sum. The first figure was checked by hand from the game’s own rule for Poison. Low Tolerance is left out on purpose: the calculator ranked it at +50%, but its line pays only on a target that is not Poisoned, and this one always is. Shadow Assault still waits. | Poison is most of what a dagger does. | Producer |
 
 ## Snapshots
 

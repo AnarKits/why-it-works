@@ -83,7 +83,7 @@ for (const page of pages) {
 
 test('build: one page for each skill file and each item file, all listed as worked out on the home page', () => {
   const all = pages.map(p => p.slug).sort();
-  assert.strictEqual(all.length, 44, 'forty-four page files');
+  assert.strictEqual(all.length, 45, 'forty-five page files');
   assert.deepStrictEqual(made.built.slice().sort(), all);
   assert.deepStrictEqual(made.skipped, []);
   assert.deepStrictEqual(made.warnings, []);
@@ -706,10 +706,21 @@ test('builds: the second big sword and the warcry say what the sums say, and wha
   assert.ok(titan.includes(`${gain(extra('sunder', 'infernal-cry'))}% to Sunder`) && titan.includes('Brutality II'));
 });
 
-test('Cobra Lash: what a second dagger adds is what the sums say', () => {
-  const d = JSON.parse(fs.readFileSync(path.join(DATA, 'sums', 'extras', 'cobra-lash.json'), 'utf8'));
-  const last = JSON.parse(fs.readFileSync(path.join(DATA, 'sums', 'cobra-lash.json'), 'utf8')).levels['65'].rows.slice(-1)[0].dps;
-  assert.ok(Math.abs(d.plain / last - 1) < 0.01, 'run run-extras.sh again');
-  const r = d.rows.find(x => x.id === 'second-dagger');
-  assert.ok(html['cobra-lash.html'].includes(`${Math.round((r.dps / r.way - 1) * 100)}% more damage`));
+test('dagger skills: what a second dagger adds is what the sums say', () => {
+  for (const slug of ['cobra-lash', 'viper-strike']) {
+    const d = JSON.parse(fs.readFileSync(path.join(DATA, 'sums', 'extras', slug + '.json'), 'utf8'));
+    const last = JSON.parse(fs.readFileSync(path.join(DATA, 'sums', slug + '.json'), 'utf8')).levels['65'].rows.slice(-1)[0].dps;
+    assert.ok(Math.abs(d.plain / last - 1) < 0.01, 'run run-extras.sh again: ' + slug);
+    const r = d.rows.find(x => x.id === 'second-dagger');
+    assert.ok(html[slug + '.html'].includes(`${Math.round((r.dps / r.way - 1) * 100)}% more damage`), slug);
+  }
+});
+
+test('Viper Strike: the hits and the Poison add up to the figure, and the Poison has a line of its own', () => {
+  const d = JSON.parse(fs.readFileSync(path.join(DATA, 'sums', 'viper-strike.json'), 'utf8'));
+  for (const lv of Object.values(d.levels)) for (const r of lv.rows) {
+    assert.ok(r.poison > 0 && Math.abs(r.hitDps + r.poison - r.dps) < 0.01);
+    assert.ok(!/Low Tolerance/.test(r.name), 'it pays only on a target that is not Poisoned');
+  }
+  assert.ok(html['viper-strike.html'].includes('Poison on top'));
 });

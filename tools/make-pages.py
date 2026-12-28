@@ -247,6 +247,7 @@ def make_sum(r, prev, skill, weapon_word, use, step_names, other=None, armour=No
     dot = bool(r.get('dot'))  # damage over time: a figure for each second already, so no critical hits, no chance to hit and no cast time
     strikes = round(r.get('strikes') or 1, 2)  # one use that strikes many times
     mine = sum(t['avg'] for t in types) * r['other'] if dot else sum(t['avg'] for t in types) * s['crit']['effect'] * s['hitChance'] / 100 / r['time'] * strikes * r['other'] if r['time'] else 0
+    mine += r.get('poison') or 0
     s['check'] = round(mine, 1)
     ch = []
     if prev:
@@ -332,6 +333,9 @@ def make_sum(r, prev, skill, weapon_word, use, step_names, other=None, armour=No
                 other = (other[0], other[1] + (' The rest is critical hits: they are bigger, so the boss’s Armour takes a smaller share of their Physical damage.' if gap > 1.004 else ''), other[2])
         label, detail = why or (other and other[:2]) or ('Not explained', 'Path of Building’s figure differs from the lines above by this much. We can’t name the reason yet.')
         link('other', label, '×', round(r['other'], 3), fac(r['other']), detail)
+    if r.get('poison'):
+        two = r['poisonAtOnce'] >= 2
+        link('poison', 'Poison on top', '+', round(r['poison'], 1), amt(r['poison']), f"What the {'two strongest Poisons do' if two else 'strongest Poison does'} to the boss each second, while you keep attacking. Each lasts {round(r['poisonLasts'], 1):g} seconds, and only {'two count' if two else 'one counts'} at a time.")
     s['keyed'] = round(keyed[0], 2)
     links[-1]['total'] = s['result']
     pl = {l['key']: l for l in (prev or {}).get('links', [])}
@@ -345,7 +349,7 @@ def make_sum(r, prev, skill, weapon_word, use, step_names, other=None, armour=No
     s['links'] = links
     inner = ' × '.join(l['shown'] for l in links if l['key'] in ('hit', 'dot', 'inc', 'more', 'resist'))
     ex = ''.join(' + ' + l['shown'] for l in links if l['key'].startswith('extra:'))
-    tail = ''.join(f" {l['sign']} {l['shown']}" for l in links if l['key'] in ('crit', 'hitChance', 'time', 'strikes', 'other'))
+    tail = ''.join(f" {l['sign']} {l['shown']}" for l in links if l['key'] in ('crit', 'hitChance', 'time', 'strikes', 'other', 'poison'))
     s['oneLine'] = (f"({inner}{ex})" if ex else inner) + tail + f" = {nd(s['result'])}"
     s['before'] = prev['result'] if prev else None
     return s

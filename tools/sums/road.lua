@@ -100,6 +100,9 @@ local function stage(step)
   -- does hit x crit x chance to hit x rate give the calculator's number? what is left over is "other"
   local mine=sumAvg*r.crit.effect*(r.hitChance/100)*r.rate*(r.strikes or 1)
   r.sumAvg=sumAvg r.other=(mine>0 and r.dps>0) and r.dps/mine or 1
+  -- a job that counts the Poison its hits leave: the strongest one, added to the hits
+  if J.measure=="poison" then r.hitDps=r.dps r.poison=o.PoisonDPS or 0 r.poisonLasts=o.PoisonDuration or (o.MainHand and o.MainHand.PoisonDuration) r.poisonAtOnce=o.PoisonStacksMax or (o.MainHand and o.MainHand.PoisonStacksMax) or 1 r.dps=r.dps+r.poison
+    if r.poison==0 then warn[#warn+1]="the job counts Poison, and the calculator gives none" end end
   -- a job that measures damage over time: what one enemy takes each second while the debuff is on it. One plain product.
   if J.measure=="dot" then r.types={} r.dps=o.TotalDot or 0 r.rawDps=o.TotalDPS r.duration=o.Duration r.hitChance=100 r.crit={chance=0,mult=1,effect=1} r.dot=true local sum=0
     for _,t in ipairs(TYPES) do local base=ms.skillData[t.."Dot"] or 0 local c=ms["dot"..t.."Cfg"] if base>0 and c then
