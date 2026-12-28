@@ -3,6 +3,8 @@
 -- every skill the gem grants: set only on the first, the sums silently count the shot's own hit instead of its blast.
 return function(gi,part)
   if not part then return end
+  -- a skill that charges up: {"part": 1, "stages": 10} counts it released at that stage
+  if type(part)=="table" then gi.skillStageCount=part.stages gi.skillStageCountCalcs=part.stages part=part.part or 1 end
   local d=gi.gemData or {}
   local all={gi.grantedEffect or d.grantedEffect}
   for _,ge in ipairs(d.additionalGrantedEffects or {}) do all[#all+1]=ge end

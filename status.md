@@ -14,7 +14,7 @@ Every stage after Concept shares one checkpoint, at 5pm US Central (23:00 UTC) o
 
 ## Where it stands, 28 December 2026
 
-- Worked out: 40 skills and 2 unique items, each skill at levels 41, 52 and 65; 13 builds people play, with what each needs and what is still missing; a page on the jewels that change the passive tree.
+- Worked out: 41 skills and 2 unique items, each skill at levels 41, 52 and 65; 13 builds people play, with what each needs and what is still missing; a page on the jewels that change the passive tree.
 - 438 of 507 unique items tried on every worked skill that can use them, at the three levels, at no quality. Skills that help another (banners, curses, marks) counted on every page.
 - All 797 names can be looked up and browsed by tag; the worked-out list can also be narrowed by weapon.
 - Skills passed over, and why, are in the decision log. The usual reason: the calculator would show one steady figure for something that needs a combo, a charge or a wait.
@@ -85,7 +85,7 @@ What follows is the record up to 27 December.
 1. The owner's sign-off on this checkpoint. Nothing more is built before it.
 2. If he releases: `release-guide.md`, Publish steps (about two minutes, his own GitHub sign-in).
 3. His run of `playtest-checklist.md`; each answer becomes a task, and a failure goes back to the owner of that file.
-4. If he continues: the first things worth doing are the ones under "Waiting on the owner" that he settles, then more names worked out (42 of 797 today), then the held ideas.
+4. If he continues: the first things worth doing are the ones under "Waiting on the owner" that he settles, then more names worked out (43 of 797 today), then the held ideas.
 5. After any game patch: run the sums again (`tools/README.md`), rebuild, re-check.
 
 ## Decision log
@@ -201,6 +201,8 @@ One row per decision. "Owner" is the person the project belongs to. Rows dated "
 | 28 Dec 2026 | Four more skills worked out: Cyclone, Leap Slam, Rolling Slam, Fangs of Frost. Left out: Explosive Spear (only two spears can wait at once, and the calculator counts every throw) and Rapid Shot (it overheats and stops firing, which the calculator ignores). | Names a newcomer knows, and sums that can be made honestly | builder |
 | 28 Dec 2026 | Three more Monk skills worked out: Vaulting Impact, Wind Blast, Killing Palm. Passed over because one steady figure would be false: Primal Strikes, Rapid Assault, Whirling Slash, Eye of Winter, Flicker Strike, Incinerate, Siphoning Strike, Viper Strike, Earthquake, Haemorrhage, Skewer. | Each of the three is one plain hit; the others need a combo, a charge, fuel or an ailment set up first | builder |
 | 28 Dec 2026 | The worked-out list can be narrowed by what you hold: one tag per weapon, one at a time, kept in the address so it can be shared. | 42 rows is long to read down, and the owner wants lists browsed by tag | builder |
+| 28 Dec 2026 | A second independent check, of the seven newest pages: six findings, all fixed. The game charges Cyclone, Snipe and Flameblast more Mana as they get faster, and the calculator leaves that out: `tools/sums/mana.lua` now adds it (Cyclone's Mana at level 65: 45 seconds, not 116). Killing Palm no longer advises Accuracy it can't use. | Checked against the game's own text; the new times match the checker's own estimate | reviewer |
+| 28 Dec 2026 | Flameblast worked out, counted at all ten stages. The calculator leaves out the 0.6 seconds the release takes, so it is added as 0.06 seconds a stage. | Without it the figure would be about a quarter too high | builder |
 
 ## Snapshots
 

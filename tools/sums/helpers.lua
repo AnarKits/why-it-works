@@ -36,7 +36,8 @@ local calc,b0=build.calcsTab:GetMiscCalculator() local bv=b0[KEY] or 0
 if math.abs(bv-start)>start*0.01 then say(J.id..": the calculator's two figures differ") os.exit(1) end
 -- with several strikes in one use the Mana is paid once, not once a strike
 local function strikes() return J.perUse and build.calcsTab.mainEnv.player.mainSkill.skillData.averageBurstHits or 1 end
-local function lasts(o) local use=(o.ManaCost or 0)*(o.Speed or 0)/strikes()-(o.ManaRegenRecovery or 0) return use>0 and (o.Mana or 0)/use or -1 end
+local held=dofile((debug.getinfo(1,"S").source:match("@(.*/)") or "").."mana.lua")
+local function lasts(o) local use=(o.ManaCost or 0)*(o.Speed or 0)/strikes()+held(o,build.calcsTab.mainEnv.player.mainSkill)-(o.ManaRegenRecovery or 0) return use>0 and (o.Mana or 0)/use or -1 end
 local rows={}
 for _,h in ipairs(HELP) do local beside=h.name==J.skill for _,g in ipairs(also) do if g:find(h.name,1,true) then beside=true end end if not beside then -- not beside itself
   for k,v in pairs(h.config or {}) do build.configTab.input[k]=v end build.configTab:BuildModList()

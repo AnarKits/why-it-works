@@ -32,7 +32,7 @@
   ],
   [
    "They leave out",
-   "staying alive, the burst after a parry, and Accuracy from gear: {last.hitChance} in 100 stabs land"
+   "staying alive, the burst after a parry, how fast it Freezes, and Accuracy from gear: {last.hitChance} in 100 stabs land"
   ]
  ],
  "steps": [
@@ -121,7 +121,8 @@
   {
    "slot": "offhand",
    "label": "Off hand",
-   "text": "Not worked out yet"
+   "text": "Buckler or targe",
+   "sub": "It gives you Parry, which sets off the burst."
   },
   {
    "slot": "body",

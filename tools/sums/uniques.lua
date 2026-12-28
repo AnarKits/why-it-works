@@ -38,7 +38,8 @@ local calc,b0=build.calcsTab:GetMiscCalculator() local bv=b0[KEY] or 0
 if math.abs(bv-start)>start*0.01 then say(J.id..": the calculator's two figures differ") os.exit(1) end
 -- with several strikes in one use the Mana is paid once, not once a strike
 local function strikes() return J.perUse and build.calcsTab.mainEnv.player.mainSkill.skillData.averageBurstHits or 1 end
-local function lasts(o) local use=(o.ManaCost or 0)*(o.Speed or 0)/strikes()-(o.ManaRegenRecovery or 0) return use>0 and (o.Mana or 0)/use or -1 end
+local held=dofile((debug.getinfo(1,"S").source:match("@(.*/)") or "").."mana.lua")
+local function lasts(o) local use=(o.ManaCost or 0)*(o.Speed or 0)/strikes()+held(o,build.calcsTab.mainEnv.player.mainSkill)-(o.ManaRegenRecovery or 0) return use>0 and (o.Mana or 0)/use or -1 end
 local SLOTS={"Weapon 1","Weapon 2","Helmet","Body Armour","Gloves","Boots","Belt","Amulet","Ring 1"}
 local held=build.itemsTab.items[build.itemsTab.slots["Weapon 1"].selItemId]
 -- a weapon of another kind is tried too when the skill works with it: a wand for a spell, a one-handed mace for a mace skill

@@ -7,6 +7,7 @@ package.cpath=S.."/rocks/lib/lua/5.1/?.so;"..package.cpath
 local file,level,outfile=... ; arg={} ; local say=print ; print=function() end
 dofile("HeadlessWrapper.lua")
 local pickPart=dofile((debug.getinfo(1,"S").source:match("@(.*/)") or "").."part.lua")
+local held=dofile((debug.getinfo(1,"S").source:match("@(.*/)") or "").."mana.lua")
 local json=require("dkjson")
 local f=assert(io.open(file)) local J=assert(json.decode(f:read("*a"))) f:close()
 local L=assert(J.levels[tostring(level)],"no such level in the job: "..tostring(level))
@@ -64,7 +65,7 @@ local function stage(step)
   local strikes=J.perUse and ms.skillData.averageBurstHits if J.perUse and not strikes then warn[#warn+1]="the job counts strikes in a use, and the calculator gives none" end
   if strikes and strikes>1 and r.time>0 then r.strikes=strikes r.time=r.time*strikes r.rate=1/r.time end
   -- a skill you hold pays Mana every second. Counted as held the whole time, so the Mana never lasts longer than it says
-  if r.cost==0 and (o.ManaPerSecondCost or 0)>0 then r.costSecond=o.ManaPerSecondCost r.cost=o.ManaPerSecondCost*r.time end
+  if r.cost==0 and (o.ManaPerSecondCost or 0)>0 then r.costSecond,r.costSpeed=held(o,ms) r.cost=r.costSecond*r.time end
   local use=r.cost*r.rate-r.regen r.lasts=use>0 and r.pool/use or -1
   r.points=points
   r.gemLevel=ms.activeEffect and ms.activeEffect.level or nil

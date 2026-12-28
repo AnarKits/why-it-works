@@ -1,0 +1,150 @@
+{
+ "id": "flameblast",
+ "class": "Sorceress",
+ "skill": "Flameblast",
+ "weaponWord": "staff",
+ "part": {
+  "part": 1,
+  "stages": 10
+ },
+ "levels": {
+  "41": {
+   "gemLevel": 11,
+   "mods": [
+    "+450 to maximum Life",
+    "+150 to maximum Mana",
+    "40% increased Mana Regeneration Rate",
+    "Spells have +0.06 seconds to total cast time"
+   ],
+   "items": {
+    "Weapon 1": "Rarity: RARE\nPlain Staff\nChiming Staff\nImplicits: 0\n44% more Spell Damage\n+2 to Level of all Fire Spell Skills\n19% increased Cast Speed"
+   },
+   "search": {
+    "category": "weapon.staff",
+    "rarity": "nonunique",
+    "stats": [
+     [
+      "explicit.stat_591105508",
+      2
+     ],
+     [
+      "explicit.stat_2886964002",
+      44
+     ],
+     [
+      "explicit.stat_2891184298",
+      19
+     ]
+    ]
+   }
+  },
+  "52": {
+   "gemLevel": 13,
+   "mods": [
+    "+650 to maximum Life",
+    "+225 to maximum Mana",
+    "40% increased Mana Regeneration Rate",
+    "Spells have +0.06 seconds to total cast time"
+   ],
+   "items": {
+    "Weapon 1": "Rarity: RARE\nPlain Staff\nChiming Staff\nImplicits: 0\n51% more Spell Damage\n+2 to Level of all Fire Spell Skills\n24% increased Cast Speed"
+   },
+   "search": {
+    "category": "weapon.staff",
+    "rarity": "nonunique",
+    "stats": [
+     [
+      "explicit.stat_591105508",
+      2
+     ],
+     [
+      "explicit.stat_2886964002",
+      51
+     ],
+     [
+      "explicit.stat_2891184298",
+      24
+     ]
+    ]
+   }
+  },
+  "65": {
+   "gemLevel": 14,
+   "mods": [
+    "+900 to maximum Life",
+    "+300 to maximum Mana",
+    "40% increased Mana Regeneration Rate",
+    "Spells have +0.06 seconds to total cast time"
+   ],
+   "items": {
+    "Weapon 1": "Rarity: RARE\nPlain Staff\nChiming Staff\nImplicits: 0\n58% more Spell Damage\n+2 to Level of all Fire Spell Skills\n29% increased Cast Speed"
+   },
+   "search": {
+    "category": "weapon.staff",
+    "rarity": "nonunique",
+    "stats": [
+     [
+      "explicit.stat_591105508",
+      2
+     ],
+     [
+      "explicit.stat_2886964002",
+      58
+     ],
+     [
+      "explicit.stat_2891184298",
+      29
+     ]
+    ]
+   }
+  }
+ },
+ "steps": [
+  {
+   "kind": "item",
+   "slot": "Weapon 1",
+   "name": "A staff made for it",
+   "id": "staff"
+  },
+  {
+   "kind": "support",
+   "name": "Elemental Penetration"
+  },
+  {
+   "kind": "support",
+   "name": "Concentrated Area"
+  },
+  {
+   "kind": "support",
+   "name": "Fire Attunement"
+  },
+  {
+   "kind": "support",
+   "name": "Controlled Destruction"
+  },
+  {
+   "kind": "passive",
+   "name": "Elemental Force"
+  },
+  {
+   "kind": "passive",
+   "name": "Breath of Fire"
+  },
+  {
+   "kind": "passive",
+   "name": "Potent Incantation"
+  },
+  {
+   "kind": "passive",
+   "name": "Practiced Signs"
+  },
+  {
+   "kind": "passive",
+   "name": "Efficient Casting"
+  },
+  {
+   "kind": "support",
+   "name": "Deliberation"
+  }
+ ]
+}

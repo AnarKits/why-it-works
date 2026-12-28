@@ -1,0 +1,241 @@
+{
+ "slug": "flameblast",
+ "kind": "skill",
+ "name": "Flameblast",
+ "class": "Sorceress",
+ "type": "fire",
+ "use": "cast",
+ "weaponWord": "staff",
+ "review": "light",
+ "statusNote": "Lightly reviewed: the steps come from a ranking and were read through once.",
+ "lead": "Hold it, let the fire build around you, then let go.",
+ "facts": [
+  [
+   "Kind",
+   "Fire spell you hold, then release. {w:Flameblast|Read it in the game’s words}"
+  ],
+  [
+   "One full charge",
+   "takes {first.time} seconds, letting go included"
+  ],
+  [
+   "Damage before",
+   "{first.dps} a second, with the staff in step 1 and nothing else helping"
+  ],
+  [
+   "Damage after",
+   "{r10.dps} a second once every step is done, or {last.dps} with a costly fifth socket"
+  ],
+  [
+   "The steps take",
+   "a staff, four support gems, {points} passive points and about {exBefore} Exalted in orbs"
+  ],
+  [
+   "They leave out",
+   "staying alive while you hold it, letting go early, and any burning"
+  ]
+ ],
+ "steps": [
+  {
+   "id": "staff",
+   "kind": "weapon",
+   "name": "Get a staff for Fire spells",
+   "short": "The start",
+   "why": "The staff’s line reads “more Spell Damage”, which multiplies everything else you gather. It also adds two levels to every Fire spell, and its Cast Speed makes the charge build faster: ten stages and the release take {time} seconds.",
+   "catch": "Both hands, so no shield or focus.",
+   "costs": "What a staff like this costs changes by the day. The search shows it.",
+   "adds": "the start"
+  },
+  {
+   "kind": "support",
+   "name": "Elemental Penetration",
+   "short": "A little more Mana",
+   "why": "The boss shrugs off half your Fire damage. This cuts through 30 of that 50%, so four fifths lands instead of half.",
+   "catch": "One full charge now costs {cost} Mana, up from {prev.cost}. Against enemies with less Resistance it adds less."
+  },
+  {
+   "kind": "support",
+   "name": "Concentrated Area",
+   "short": "Half the area",
+   "why": "Packs the blast into a smaller space, for 30% more damage.",
+   "catch": "Half the area. Every stage you hold widens the blast again, so let it charge."
+  },
+  {
+   "kind": "support",
+   "name": "Fire Attunement",
+   "why": "Adds a quarter of the hit again as Fire damage.",
+   "catch": "It halves Cold and Lightning damage. Flameblast deals neither, so that costs nothing here.",
+   "orb": "lesser"
+  },
+  {
+   "kind": "support",
+   "name": "Controlled Destruction",
+   "why": "30% more damage from every hit. Flameblast can no longer land a Critical Hit, so the gain comes to about a fifth here.",
+   "catch": "No more Critical Hits. If your gear is built around them, leave this out.",
+   "orb": "greater"
+  },
+  {
+   "kind": "passive",
+   "name": "Elemental Force",
+   "note": "It also adds 3% to your Resistances."
+  },
+  {
+   "kind": "passive",
+   "name": "Breath of Fire",
+   "why": "27 more Fire penetration: 15 from the passive itself and 6 from each of two small ones on the way. With Elemental Penetration’s 30 that makes 57, more than the 50% the boss resists, so its Resistance stops counting at all. The path also adds to your increases.",
+   "catch": "Against enemies with less Resistance the penetration is worth less."
+  },
+  {
+   "kind": "passive",
+   "name": "Potent Incantation",
+   "note": "Its Low Mana line is not in the numbers."
+  },
+  {
+   "kind": "passive",
+   "name": "Practiced Signs",
+   "why": "A little Cast Speed. A full charge now takes {time} seconds.",
+   "catch": "You pay Mana for every second you hold, and a faster charge drains it faster."
+  },
+  {
+   "kind": "passive",
+   "name": "Efficient Casting",
+   "adds": "Mana ×{ratio.lasts}",
+   "why": "A full charge costs {cost} Mana, down from {prev.cost}, and your Mana comes back faster.",
+   "catch": "5 points that add no damage."
+  },
+  {
+   "kind": "support",
+   "name": "Deliberation",
+   "why": "A fifth more damage.",
+   "catch": "You move slower while you cast. The game’s line reads “30% more Movement Speed penalty while using Supported Skills”.",
+   "orb": "perfect",
+   "optional": true
+  }
+ ],
+ "sockets": [
+  {
+   "skill": "Flameblast",
+   "type": "fire",
+   "supports": "steps"
+  }
+ ],
+ "gear": [
+  {
+   "slot": "weapon",
+   "label": "Weapon",
+   "text": "Staff with +2 to Fire spells",
+   "sub": "Step {wstep}.",
+   "trade": "weapon"
+  },
+  {
+   "slot": "offhand",
+   "label": "Off hand",
+   "text": "Taken by the staff"
+  },
+  {
+   "slot": "body",
+   "label": "Body armour",
+   "text": "Life and Resistances",
+   "life": "armour.chest",
+   "linkWord": "body armour"
+  },
+  {
+   "slot": "belt",
+   "label": "Belt",
+   "text": "Life and Resistances",
+   "life": "accessory.belt",
+   "linkWord": "belts"
+  },
+  {
+   "slot": "boots",
+   "label": "Boots",
+   "text": "Life and Resistances",
+   "life": "armour.boots",
+   "linkWord": "boots"
+  },
+  {
+   "slot": "amulet",
+   "label": "Amulet",
+   "text": "Life and Resistances",
+   "life": "accessory.amulet",
+   "linkWord": "amulets"
+  },
+  {
+   "slot": "ring2",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  },
+  {
+   "slot": "helmet",
+   "label": "Helmet",
+   "text": "Life and Resistances",
+   "life": "armour.helmet",
+   "linkWord": "helmets"
+  },
+  {
+   "slot": "gloves",
+   "label": "Gloves",
+   "text": "Life and Resistances",
+   "life": "armour.gloves",
+   "linkWord": "gloves"
+  },
+  {
+   "slot": "ring1",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  }
+ ],
+ "gearNote": "The searches ask only for Life and at least one Resistance.",
+ "plays": {
+  "steps": [
+   {
+    "name": "Flameblast",
+    "card": "Flameblast",
+    "mark": {
+     "shape": "gem",
+     "type": "fire"
+    },
+    "text": "Start it as they come at you, hold for all ten stages, then release. It goes off around you, not where you point."
+   }
+  ],
+  "note": "Each stage adds 75% more damage to the blast and widens it. Ten stages make it 8.5 times a blast with none. Let go at five and it’s 4.75 times."
+ },
+ "fixes": [
+  {
+   "symptom": "You die while charging",
+   "fix": "You move slowly while you hold it, for {first.time} seconds. Let go early when something big winds up: half a charge is better than none.",
+   "step": null
+  },
+  {
+   "symptom": "It feels weak",
+   "fix": "You’re letting go too soon. The last stages add as much as the first ones, and the blast gets wider too.",
+   "step": null
+  },
+  {
+   "symptom": "You run out of Mana",
+   "fix": "You pay Mana the whole time you hold it. One full charge costs about {last.cost} by the end. Take Efficient Casting, and drink a Mana flask between charges.",
+   "step": 10
+  },
+  {
+   "symptom": "You keep dying",
+   "fix": "See Staying alive, below. The steps here add barely any Life and next to no Resistances.",
+   "step": null
+  }
+ ],
+ "sure": [
+  "Every number here is a sum, not a test. Nobody has played these steps through for us yet. Open any step to see how its number is made.",
+  "The sums are done with Path of Building, a free calculator, for a level {level} Sorceress with a level {gem} Flameblast, against a boss with 50% Resistances, and none to Chaos. The staff is the least the search asks for. Mana counts {mana} in all, part of it from stand-in gear. Orb prices are poe.ninja’s, from {priceDate}. Path of Building leaves out the 0.6 seconds the release takes, so we added it: six hundredths of a second to each stage.",
+  "The calculator ranked what helps most. We picked these steps from its ranking and read them through once. Comet’s page was gone over step by step. This one hasn’t been yet, so treat the order as a first answer."
+ ],
+ "words": [
+  "Flameblast",
+  "Channelling",
+  "Ignite"
+ ],
+ "counts": "one blast on one enemy, let go at all ten stages every time. Early releases and burning are not in the numbers.",
+ "workedOn": "2026-12-28"
+}

@@ -188,7 +188,7 @@
     "text": "Start it a few steps away. The first slam staggers what is in front, and you roll on into the second."
    }
   ],
-  "note": "It carries you forward, so aim it at the far side of a pack."
+  "note": "The second slam deals 50% more damage to an enemy that is already Heavy Stunned. That isn’t in the numbers. It carries you forward, so aim it at the far side of a pack."
  },
  "fixes": [
   {
@@ -222,7 +222,7 @@
   "Heavy Stun",
   "Accuracy"
  ],
- "counts": "the second slam hitting one enemy, with the time of both. The first slam hits for half as much and is not in the numbers.",
+ "counts": "the second slam hitting one enemy, with the time of both. The first slam hits for half as much and is not in the numbers. Nor is the second slam’s 50% more damage against Heavy Stunned enemies.",
  "workedOn": "2026-12-28",
  "otherFrom": 4,
  "otherLabel": "Aftershocks",

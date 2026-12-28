@@ -73,7 +73,7 @@
    "kind": "support",
    "name": "Chaos Attunement",
    "why": "Adds a fifth of the hit again as Chaos damage, which this page’s boss doesn’t resist and Armour doesn’t stop.",
-   "catch": null,
+   "catch": "Spinning now costs a fifth more Mana every second.",
    "orb": "greater"
   },
   {
@@ -104,7 +104,7 @@
    "kind": "support",
    "name": "Rapid Attacks I",
    "why": "You spin 15% faster, before your other speed is counted in.",
-   "catch": "It suits you more in a fight you can stay in than in one you have to leave.",
+   "catch": "You pay Mana by the second, and a faster spin costs more of it. Your Mana now lasts {last.lasts} seconds, down from {prev.lasts}.",
    "orb": "perfect",
    "optional": true
   }
