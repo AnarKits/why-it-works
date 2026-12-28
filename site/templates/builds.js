@@ -92,6 +92,7 @@ function buildPage(b, data, site, pages, jewels) {
 </div>
 ${panel('build-facts', B.factsHead, `<dl class="lv">${facts.map(f => `<div><dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd></div>`).join('')}</dl>`).replace('class="panel"', 'class="panel facts"')}
 ${panel('build-skills', B.skillsHead, `<ul class="suits">${skills}</ul>${early ? `<p class="panel-foot">${esc(B.early(data.early.date))} ${P.outLink(data.early.url, data.source.name)}</p>` : ''}`, B.shareNote(b.plural))}
+${b.second ? panel('build-second', b.second.head, `<div class="sure">${b.second.lines.map(t => `<p>${esc(t)}</p>`).join('')}</div>`) : ''}
 ${steps ? panel('build-steps', B.stepsHead, steps) : ''}
 ${nodes ? panel('build-nodes', B.nodesHead(b.asc), `<ul class="suits">${nodes}</ul>${counted ? `<p class="panel-foot">${esc(bare ? `${B.addsLine} ${B.addsNone}` : B.addsLine)}</p>` : ''}`) : ''}
 ${uniques ? panel('build-items', B.itemsHead, `<ul class="suits">${uniques}</ul>`) : ''}

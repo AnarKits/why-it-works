@@ -632,7 +632,8 @@ def make_skill(c):
                              + [[f[0], fill(f[1], {**ctx, 'i': len(rows) - 1})] for f in c.get('facts', [])]
                              + [x for x in [attributes_fact(L['asks'])] if x]
                              + [['For scale', f"a plain level {lv} monster has {n(MONSTER['life'][str(lv)])} Life in Path of Building’s table, before anything is added for its kind. We have no figure for a boss’s Life"]],
-                             'fixes': [{'symptom': f['symptom'], 'fix': fill(f['fix'], ctx), 'step': f.get('step')} for f in c.get('fixes', [])],
+                             'fixes': [{'symptom': f['symptom'], 'fix': fill(f['fix'], ctx), 'step': f.get('step')} for f in c.get('fixes', [])]
+                             + [{'symptom': 'You can’t equip the weapon or a gem', 'fix': 'The weapon in our sums and the gems ask for ' + x[1], 'step': None} for x in [attributes_fact(L['asks'])] if x],
                              'sure': [fill(p, ctx) for p in c.get('sure', [])],
                              'mana': round(rows[-1]['pool']), 'life': round(rows[-1]['life']),
                              'totals': {'points': rows[-1]['points'], 'ex': ex_total, 'dps': dv(rows[-1]['dps']),
@@ -965,11 +966,10 @@ def make_builds():
                 for x in b['parts'] + b['nodes']:
                     if x['name'] == r['name']:
                         x.setdefault('adds', []).append([y['name'], g])
-        b['weapon'] = re.sub(r'\{([\w.-]+)\.(\w+)\}', lambda m: f"{ex[m[1]][m[2]]:,}", b['weapon'])
-        if 'second-sword.eviscerate' in ex:
+        if b.get('second'):
             need, picks, left = attributes(ex['second-sword.eviscerate']['asks'])
-            b['weapon'] = b['weapon'].replace('{asks}', words_and([f'{q} {n}' for n, q, _ in need])).replace('{left}', str(left))
-        assert '{' not in b['weapon'], b['weapon']
+            told = {'asks': words_and([f'{q} {n}' for n, q, _ in need]), 'left': str(left)}
+            b['second']['lines'] = [re.sub(r'\{([\w.-]+)\}', lambda m: told.get(m[1]) or f"{ex[m[1].rsplit('.', 1)[0]][m[1].rsplit('.', 1)[1]]:,}", t) for t in b['second']['lines']]
     d['jewels'] = {k: card(k) for k in ('From Nothing', 'Controlled Metamorphosis')}
     d['gameVersion'] = GAME
     json.dump(d, open(os.path.join(ROOT, 'data', 'builds.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
