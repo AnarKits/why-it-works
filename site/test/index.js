@@ -83,7 +83,7 @@ for (const page of pages) {
 
 test('build: one page for each skill file and each item file, all listed as worked out on the home page', () => {
   const all = pages.map(p => p.slug).sort();
-  assert.strictEqual(all.length, 43, 'forty-three page files');
+  assert.strictEqual(all.length, 44, 'forty-four page files');
   assert.deepStrictEqual(made.built.slice().sort(), all);
   assert.deepStrictEqual(made.skipped, []);
   assert.deepStrictEqual(made.warnings, []);
@@ -704,4 +704,12 @@ test('builds: the second big sword and the warcry say what the sums say, and wha
   assert.ok(two.includes('Triple Attribute requirements of Martial Weapons'), 'the passive opens in the game\u2019s own words');
   const titan = html['build-sunder-titan.html'];
   assert.ok(titan.includes(`${gain(extra('sunder', 'infernal-cry'))}% to Sunder`) && titan.includes('Brutality II'));
+});
+
+test('Cobra Lash: what a second dagger adds is what the sums say', () => {
+  const d = JSON.parse(fs.readFileSync(path.join(DATA, 'sums', 'extras', 'cobra-lash.json'), 'utf8'));
+  const last = JSON.parse(fs.readFileSync(path.join(DATA, 'sums', 'cobra-lash.json'), 'utf8')).levels['65'].rows.slice(-1)[0].dps;
+  assert.ok(Math.abs(d.plain / last - 1) < 0.01, 'run run-extras.sh again');
+  const r = d.rows.find(x => x.id === 'second-dagger');
+  assert.ok(html['cobra-lash.html'].includes(`${Math.round((r.dps / r.way - 1) * 100)}% more damage`));
 });

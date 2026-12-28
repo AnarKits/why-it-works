@@ -1,7 +1,7 @@
 -- Makes the stand-in weapon for a level: the newest plain base the character can hold, with each wanted line
 -- one tier below the best that can roll at that level, at that tier's lowest roll.
 -- usage (from Path of Building's src folder): luajit weapon.lua "<kind>" <level> [<level> ...]   e.g. "Bow" 41 52 65
--- kinds: Bow, Two Hand Mace, Quarterstaff, Spear, Crossbow, One Hand Mace
+-- kinds: Bow, Two Hand Mace, Quarterstaff, Spear, Crossbow, One Hand Mace, Dagger (a Spear or Dagger keeps its base's own line out of the sums)
 local S=os.getenv("WIW_WORK") or "."
 package.path="../runtime/lua/?.lua;../runtime/lua/?/init.lua;"..package.path
 package.cpath=S.."/rocks/lib/lua/5.1/?.so;"..package.cpath
@@ -13,7 +13,7 @@ local function fits(mod,tags) for i,k in ipairs(mod.weightKey or {}) do if tags[
 local out={}
 for _,lv in ipairs(args) do lv=tonumber(lv)
   local base,bn for name,b in pairs(build.data.itemBases) do local w=b.weapon
-    if b.type==kind and w and w.PhysicalMin and not (b.name or name):match("^Rune") and not name:match("Unique") and not (b.implicit and b.implicit~="" and kind~="Spear") and (b.req and b.req.level or 0)<=lv and not b.hidden then
+    if b.type==kind and w and w.PhysicalMin and not (b.name or name):match("^Rune") and not name:match("Unique") and not (b.implicit and b.implicit~="" and kind~="Spear" and kind~="Dagger") and (b.req and b.req.level or 0)<=lv and not b.hidden then
       if not base or (b.req.level or 0)>(base.req.level or 0) or ((b.req.level or 0)==(base.req.level or 0) and (b.name or name)<bn) then base,bn=b,(b.name or name) end end end
   assert(base,"no base for "..kind.." at "..lv)
   local lines,search={},{}
