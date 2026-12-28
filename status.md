@@ -172,6 +172,8 @@ One row per decision. "Owner" is the person the project belongs to. Rows dated "
 | 28 Dec 2026 | Three more builds (Comet Stormweaver, Gas Arrow Pathfinder, Whirling Assault Martial Artist; 13 now). Spirit Walker and Shaman were left out: our source prints the same count for both, so one of them must be wrong. | Library asked for by the owner; no doubtful counts | producer |
 | 28 Dec 2026 | Three more skills: Storm Wave, Glacial Lance and Rolling Magma, the first Druid skill (21 skills, 23 pages). Each counts one hit on one enemy: the bursting ice, the other bounces and burning are left out and said to be. Controlled Metamorphosis now pays for the walk to a socket on two skills, so that sentence comes from the sums. | A test caught the old sentence | producer |
 | 28 Dec 2026 | Names on the passive tree picture no longer print over each other. | It happened on five of the 21 trees | producer |
+| 28 Dec 2026 | Four more skills: Lunar Assault, Furious Slam, Volcanic Fissure and Ice Nova (25 skills, 27 pages). Volcanic Fissure does not use Aftershock I: its text says Aftershocks deal 40% less, and Path of Building's sum leaves that out. The three pages that do use it are for skills without that line. | No false numbers | producer |
+| 28 Dec 2026 | The home list shows each skill's own sentence and the weapon it wants, in place of its tags. | With 25 skills the tags were noise, and a newcomer picks a skill because it sounds good. The tags still sort the full list below | producer |
 
 ## Snapshots
 

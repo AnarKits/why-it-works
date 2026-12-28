@@ -582,6 +582,8 @@ h1 .is-unique { color: var(--unique-text); }
 .wrows li { border-bottom: 1px solid var(--line); }
 .wrows li:last-child { border-bottom: 0; }
 .wrow { display: grid; grid-template-columns: 16px minmax(0, 1fr); grid-template-areas: "mark name" ". kind" ". status"; column-gap: var(--s3); min-height: 52px; padding: var(--s3) var(--s4); text-decoration: none; }
+/* on a phone the weapon sits beside the name, and the sentence gets the full width */
+.wgroup .wrow { grid-template-columns: 16px minmax(0, 1fr) auto; grid-template-areas: "mark name status" ". kind kind"; align-items: baseline; }
 .wrow:hover { background: var(--raise); }
 .wrow-mark { grid-area: mark; }
 .wrow-name { grid-area: name; font-weight: 500; text-underline-offset: 3px; }
@@ -596,6 +598,7 @@ h1 .is-unique { color: var(--unique-text); }
 .np-out a { display: inline-block; padding: 13px 0; }
 @media (min-width: 720px) {
   .wrow { display: grid; grid-template-columns: 16px minmax(180px, 1fr) minmax(0, 2fr) 160px; grid-template-areas: "mark name kind status"; column-gap: var(--s4); align-items: baseline; }
+  .wgroup .wrow { grid-template-columns: 16px minmax(180px, 1fr) minmax(0, 2fr) 160px; grid-template-areas: "mark name kind status"; }
   .wrow { min-height: 36px; padding: 7px var(--s4); }
   .np-top { grid-template-columns: minmax(0, 1fr) 360px; }
   .np-out a, .foot a { padding: 9px 0; }

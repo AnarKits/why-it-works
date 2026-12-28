@@ -1,0 +1,238 @@
+{
+ "slug": "volcanic-fissure",
+ "kind": "skill",
+ "name": "Volcanic Fissure",
+ "class": "Warrior",
+ "type": "fire",
+ "use": "attack",
+ "weaponWord": "two-handed mace",
+ "review": "light",
+ "statusNote": "Lightly reviewed: the steps come from a ranking and were read through once.",
+ "lead": "Slam the ground and a branching crack of fire runs out through the pack.",
+ "facts": [
+  [
+   "Kind",
+   "Fire slam. {w:Volcanic Fissure|Read it in the game’s words}"
+  ],
+  [
+   "One slam",
+   "takes {first.time} seconds"
+  ],
+  [
+   "Damage before",
+   "{first.dps} a second, with the two-handed mace in step 1 and nothing else helping"
+  ],
+  [
+   "Damage after",
+   "{r9.dps} a second once every step is done, or {last.dps} with a costly fifth socket"
+  ],
+  [
+   "The steps take",
+   "a two-handed mace, four support gems, {points} passive points and about {exBefore} Exalted in orbs"
+  ],
+  [
+   "They leave out",
+   "staying alive, the bursts from a second slam, and Accuracy from gear: {last.hitChance} in 100 slams land"
+  ]
+ ],
+ "steps": [
+  {
+   "id": "weapon",
+   "kind": "weapon",
+   "name": "Get a two-handed mace with Physical Damage",
+   "short": "The start",
+   "adds": "the start",
+   "why": "An attack hits with its weapon’s damage, so every later step multiplies the two-handed mace’s Physical lines. Volcanic Fissure turns 80% of that Physical damage into Fire: with this mace one slam carries {lo} to {hi} Fire, and the rest stays Physical.",
+   "catch": "Both hands, so no shield.",
+   "costs": "What a two-handed mace like this costs changes by the day. The search shows it.",
+   "get": "The search under “What you wear” finds one for your level."
+  },
+  {
+   "kind": "support",
+   "name": "Elemental Penetration",
+   "short": "A little more Mana",
+   "why": "The boss shrugs off half your Fire damage. This cuts through 30 of that 50%, so four fifths lands instead of half.",
+   "catch": "One attack now costs {cost} Mana, up from {prev.cost}. Against enemies with less Resistance it adds less."
+  },
+  {
+   "kind": "support",
+   "name": "Concentrated Area",
+   "short": "Half the area",
+   "why": "Half the area, for 30% more damage.",
+   "catch": "A narrower crack. Swap it out for clearing if slams start to miss enemies at the edges."
+  },
+  {
+   "kind": "support",
+   "name": "Fire Attunement",
+   "why": "Adds a quarter of the hit again as Fire damage.",
+   "catch": "It halves Cold and Lightning damage, so only Cold or Lightning lines on your mace would lose by it.",
+   "orb": "lesser"
+  },
+  {
+   "kind": "support",
+   "name": "Chaos Attunement",
+   "why": "Adds a fifth of the hit again as Chaos damage, which this page’s boss doesn’t resist.",
+   "catch": "One attack now costs {cost} Mana, up from {prev.cost}.",
+   "orb": "greater"
+  },
+  {
+   "kind": "passive",
+   "name": "Smash",
+   "note": "The way there goes through Brutal, another named passive. Smash’s second line, against Heavy Stunned enemies, is not in the numbers."
+  },
+  {
+   "kind": "passive",
+   "name": "Burn Away",
+   "why": "16 more Fire penetration: 10 from the passive itself and 6 from a small one on the way. With Elemental Penetration’s 30 that makes 46, so nearly all of the boss’s 50% stops counting. The path also adds to your increases.",
+   "catch": "Against enemies with less Resistance the penetration is worth less."
+  },
+  {
+   "kind": "passive",
+   "name": "Singular Purpose",
+   "note": "It asks for a two-handed weapon. You slam a little slower with it, and that is counted."
+  },
+  {
+   "kind": "passive",
+   "name": "Strike True"
+  },
+  {
+   "kind": "support",
+   "name": "Elemental Armament II",
+   "why": "25% more Elemental damage from the slam.",
+   "catch": "One slam now costs {cost} Mana, up from {prev.cost}. The Physical part and the added Chaos gain nothing.",
+   "orb": "perfect",
+   "optional": true
+  }
+ ],
+ "sockets": [
+  {
+   "skill": "Volcanic Fissure",
+   "type": "fire",
+   "supports": "steps"
+  }
+ ],
+ "gear": [
+  {
+   "slot": "weapon",
+   "label": "Weapon",
+   "text": "Two-handed mace with Physical Damage",
+   "sub": "Step {wstep}.",
+   "trade": "weapon"
+  },
+  {
+   "slot": "offhand",
+   "label": "Off hand",
+   "text": "Taken by the two-handed mace"
+  },
+  {
+   "slot": "body",
+   "label": "Body armour",
+   "text": "Life and Resistances",
+   "life": "armour.chest",
+   "linkWord": "body armour"
+  },
+  {
+   "slot": "helmet",
+   "label": "Helmet",
+   "text": "Life and Resistances",
+   "life": "armour.helmet",
+   "linkWord": "helmets"
+  },
+  {
+   "slot": "gloves",
+   "label": "Gloves",
+   "text": "Life and Resistances",
+   "life": "armour.gloves",
+   "linkWord": "gloves"
+  },
+  {
+   "slot": "boots",
+   "label": "Boots",
+   "text": "Life and Resistances",
+   "life": "armour.boots",
+   "linkWord": "boots"
+  },
+  {
+   "slot": "belt",
+   "label": "Belt",
+   "text": "Life and Resistances",
+   "life": "accessory.belt",
+   "linkWord": "belts"
+  },
+  {
+   "slot": "amulet",
+   "label": "Amulet",
+   "text": "Life and Resistances",
+   "life": "accessory.amulet",
+   "linkWord": "amulets"
+  },
+  {
+   "slot": "ring1",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  },
+  {
+   "slot": "ring2",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  }
+ ],
+ "gearNote": "Unique items for Volcanic Fissure aren’t worked out yet. The searches ask only for Life and at least one Resistance. Accuracy on your gear would land more attacks: the sums count none.",
+ "plays": {
+  "steps": [
+   {
+    "name": "Volcanic Fissure",
+    "card": "Volcanic Fissure",
+    "mark": {
+     "shape": "gem",
+     "type": "fire"
+    },
+    "text": "Slam towards the enemy. The crack stays on the ground for 12 seconds."
+   },
+   {
+    "name": "Sunder",
+    "card": "Sunder",
+    "mark": {
+     "shape": "gem",
+     "type": "physical"
+    },
+    "text": "Use a different slam on the crack. Fire bursts out along it again."
+   }
+  ],
+  "note": "The bursts from a second slam are the point of this skill, and they aren’t in the numbers. The game text says they deal 40% less than the first. That is also why Aftershock I isn’t a step here: the calculator leaves that 40% out, so its gain would read too high."
+ },
+ "fixes": [
+  {
+   "symptom": "The cracks just sit there",
+   "fix": "Slamming with Volcanic Fissure again doesn’t set them off. It has to be a different slam, such as {w:Sunder}.",
+   "step": null
+  },
+  {
+   "symptom": "You miss a lot",
+   "fix": "Take Strike True, and look for Accuracy on your gear. {first.hitChance} in 100 slams land at the start and {last.hitChance} by the end. The sums count none from gear.",
+   "step": 9
+  },
+  {
+   "symptom": "You keep dying",
+   "fix": "See Staying alive, below. The steps here add barely any Life and no Resistances.",
+   "step": null
+  }
+ ],
+ "sure": [
+  "Every number here is a sum, not a test. Nobody has played these steps through for us yet. Open any step to see how its number is made.",
+  "The sums are done with Path of Building, a free calculator, for a level {level} {class} with a level {gem} Volcanic Fissure, against a boss with 50% Resistances. The two-handed mace is the least the search asks for. The sums count no Accuracy from gear, so once you have some, more of your attacks will land than they say. Your Mana is counted as {mana} in all, part of it from stand-in gear. Orb prices are poe.ninja’s, from {priceDate}.",
+  "The calculator ranked what helps most. We picked these steps from its ranking and read them through once. Comet’s page was gone over step by step. This one hasn’t been yet, so treat the order as a first answer."
+ ],
+ "words": [
+  "Volcanic Fissure",
+  "Sunder",
+  "Aftershock",
+  "Accuracy"
+ ],
+ "counts": "one slam hitting one enemy once. The bursts from a second slam are not in the numbers.",
+ "workedOn": "2026-12-28"
+}

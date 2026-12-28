@@ -1,0 +1,245 @@
+{
+ "slug": "ice-nova",
+ "kind": "skill",
+ "name": "Ice Nova",
+ "class": "Sorceress",
+ "type": "cold",
+ "use": "cast",
+ "weaponWord": "staff",
+ "review": "light",
+ "statusNote": "Lightly reviewed: the steps come from a ranking and were read through once.",
+ "lead": "A ring of ice bursts out around you and throws everything back.",
+ "facts": [
+  [
+   "Kind",
+   "Cold spell that hits all around you. {w:Ice Nova|Read it in the game’s words}"
+  ],
+  [
+   "One cast",
+   "takes {first.time} seconds"
+  ],
+  [
+   "Damage before",
+   "{first.dps} a second, with the staff in step 1 and nothing else helping"
+  ],
+  [
+   "Damage after",
+   "{r10.dps} a second once every step is done, or {last.dps} with a costly fifth socket"
+  ],
+  [
+   "The steps take",
+   "a staff, four support gems, {points} passive points and about {exBefore} Exalted in orbs"
+  ],
+  [
+   "They leave out",
+   "staying alive, Freeze, and the blast with a Cold Infusion"
+  ]
+ ],
+ "steps": [
+  {
+   "id": "staff",
+   "kind": "weapon",
+   "name": "Get a staff for Cold spells",
+   "short": "The start",
+   "adds": "the start",
+   "why": "The staff’s line reads “more Spell Damage”, which multiplies everything else you gather. Its other two lines are two extra levels and Cast Speed. With this staff one cast carries {lo} to {hi} Cold damage.",
+   "catch": "Both hands, so no shield or focus.",
+   "costs": "What a staff like this costs changes by the day. The search shows it."
+  },
+  {
+   "kind": "support",
+   "name": "Elemental Penetration",
+   "short": "A little more Mana",
+   "why": "The boss shrugs off half your Cold damage. This cuts through 30 of that 50%, so four fifths lands instead of half.",
+   "catch": "One cast now costs {cost} Mana, up from {prev.cost}. Against enemies with less Resistance it adds less."
+  },
+  {
+   "kind": "support",
+   "name": "Concentrated Area",
+   "short": "Half the area",
+   "why": "Half the area, for 30% more damage.",
+   "catch": "The ring reaches less far, so enemies must be closer. Swap it out if that gets you killed."
+  },
+  {
+   "kind": "support",
+   "name": "Cold Attunement",
+   "why": "Adds a quarter of the hit again as Cold damage.",
+   "catch": "It halves Fire and Lightning damage. Ice Nova deals neither, so that costs nothing here.",
+   "orb": "lesser"
+  },
+  {
+   "kind": "support",
+   "name": "Chaos Attunement",
+   "why": "Adds a fifth of the hit again as Chaos damage, which this page’s boss doesn’t resist.",
+   "catch": "One cast now costs {cost} Mana, up from {prev.cost}.",
+   "orb": "greater"
+  },
+  {
+   "kind": "passive",
+   "name": "Elemental Force",
+   "note": "It also adds 3% to your Resistances."
+  },
+  {
+   "kind": "passive",
+   "name": "Breath of Ice",
+   "why": "27 more Cold penetration: 15 from the passive itself and 6 from each of two small ones on the way. With Elemental Penetration’s 30 that makes 57, more than the 50% the boss resists, so its Resistance stops counting at all. The path also adds to your increases.",
+   "catch": "Against enemies with less Resistance the penetration is worth less."
+  },
+  {
+   "kind": "passive",
+   "name": "Potent Incantation",
+   "note": "Its Low Mana line is not in the numbers."
+  },
+  {
+   "kind": "passive",
+   "name": "Practiced Signs",
+   "why": "A little Cast Speed. A cast now takes {time} seconds.",
+   "catch": "Faster casts also drain Mana faster."
+  },
+  {
+   "kind": "passive",
+   "name": "Efficient Casting",
+   "adds": "Mana ×{ratio.lasts}",
+   "why": "Each cast costs {cost} Mana, down from {prev.cost}, and your Mana comes back faster. You can keep casting for about twice as long.",
+   "catch": "5 points that add no damage."
+  },
+  {
+   "kind": "support",
+   "name": "Deliberation",
+   "why": "A fifth more damage.",
+   "catch": "You move slower while you cast. The game’s line reads “30% more Movement Speed penalty while using Supported Skills”.",
+   "optional": true,
+   "orb": "perfect"
+  }
+ ],
+ "sockets": [
+  {
+   "skill": "Ice Nova",
+   "type": "cold",
+   "supports": "steps"
+  }
+ ],
+ "gear": [
+  {
+   "slot": "weapon",
+   "label": "Weapon",
+   "text": "Staff with +2 to Cold spells",
+   "sub": "Step {wstep}.",
+   "trade": "weapon"
+  },
+  {
+   "slot": "offhand",
+   "label": "Off hand",
+   "text": "Taken by the staff"
+  },
+  {
+   "slot": "body",
+   "label": "Body armour",
+   "text": "Life and Resistances",
+   "life": "armour.chest",
+   "linkWord": "body armour"
+  },
+  {
+   "slot": "belt",
+   "label": "Belt",
+   "text": "Life and Resistances",
+   "life": "accessory.belt",
+   "linkWord": "belts"
+  },
+  {
+   "slot": "boots",
+   "label": "Boots",
+   "text": "Life and Resistances",
+   "life": "armour.boots",
+   "linkWord": "boots"
+  },
+  {
+   "slot": "amulet",
+   "label": "Amulet",
+   "text": "Life and Resistances",
+   "life": "accessory.amulet",
+   "linkWord": "amulets"
+  },
+  {
+   "slot": "ring2",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  },
+  {
+   "slot": "helmet",
+   "label": "Helmet",
+   "text": "Life and Resistances",
+   "life": "armour.helmet",
+   "linkWord": "helmets"
+  },
+  {
+   "slot": "gloves",
+   "label": "Gloves",
+   "text": "Life and Resistances",
+   "life": "armour.gloves",
+   "linkWord": "gloves"
+  },
+  {
+   "slot": "ring1",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  }
+ ],
+ "gearNote": "Unique items for Ice Nova aren’t worked out yet. The searches ask only for Life and at least one Resistance.",
+ "plays": {
+  "steps": [
+   {
+    "name": "Frostbolt",
+    "card": "Frostbolt",
+    "mark": {
+     "shape": "gem",
+     "type": "cold"
+    },
+    "text": "Fire a slow bolt into the pack."
+   },
+   {
+    "name": "Ice Nova",
+    "card": "Ice Nova",
+    "mark": {
+     "shape": "gem",
+     "type": "cold"
+    },
+    "text": "Cast it near the bolt. The ring bursts from the bolt instead of from you, so you can stay back."
+   }
+  ],
+  "note": "With a Cold Infusion it also makes a much bigger blast, which hits over three times as hard. That isn’t in the numbers. Read {w:Infusion} for what it is."
+ },
+ "fixes": [
+  {
+   "symptom": "You have to stand too close",
+   "fix": "Fire {w:Frostbolt} first, then cast Ice Nova near the bolt. The ring starts from there.",
+   "step": null
+  },
+  {
+   "symptom": "You run out of Mana",
+   "fix": "Drink a Mana flask between casts. Then take Efficient Casting: with it you can keep casting for {last.lasts} seconds without a stop.",
+   "step": 10
+  },
+  {
+   "symptom": "You keep dying",
+   "fix": "See Staying alive, below. The steps here add barely any Life and next to no Resistances.",
+   "step": null
+  }
+ ],
+ "sure": [
+  "Every number here is a sum, not a test. Nobody has played these steps through for us yet. Open any step to see how its number is made.",
+  "The sums are done with Path of Building, a free calculator, for a level {level} Sorceress with a level {gem} Ice Nova, against a boss with 50% Resistances, and none to Chaos. The staff is the least the search asks for. Mana counts {mana} in all, part of it from stand-in gear. Orb prices are poe.ninja’s, from {priceDate}.",
+  "The calculator ranked what helps most. We picked these steps from its ranking and read them through once. Comet’s page was gone over step by step. This one hasn’t been yet, so treat the order as a first answer."
+ ],
+ "words": [
+  "Ice Nova",
+  "Infusion",
+  "Freeze"
+ ],
+ "counts": "one ring hitting one enemy once. The Cold Infusion blast is not in the numbers.",
+ "workedOn": "2026-12-28"
+}

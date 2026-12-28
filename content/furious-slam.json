@@ -1,0 +1,240 @@
+{
+ "slug": "furious-slam",
+ "kind": "skill",
+ "name": "Furious Slam",
+ "class": "Druid",
+ "type": "physical",
+ "use": "attack",
+ "weaponWord": "talisman",
+ "review": "light",
+ "statusNote": "Lightly reviewed: the steps come from a ranking and were read through once.",
+ "lead": "Turn into a bear and bring both paws down.",
+ "facts": [
+  [
+   "Kind",
+   "Physical slam, used as a Bear. {w:Furious Slam|Read it in the game’s words}"
+  ],
+  [
+   "One slam",
+   "takes {first.time} seconds"
+  ],
+  [
+   "Damage before",
+   "{first.dps} a second, with the talisman in step 1 and nothing else helping"
+  ],
+  [
+   "Damage after",
+   "{r10.dps} a second once every step is done, or {last.dps} with a costly fifth socket"
+  ],
+  [
+   "The steps take",
+   "a talisman, four support gems, {points} passive points and about {exBefore} Exalted in orbs"
+  ],
+  [
+   "They leave out",
+   "staying alive, Rage, and Accuracy from gear: {last.hitChance} in 100 slams land"
+  ]
+ ],
+ "steps": [
+  {
+   "id": "weapon",
+   "kind": "weapon",
+   "name": "Get a talisman with Physical Damage",
+   "short": "The start",
+   "adds": "the start",
+   "why": "An attack hits with its weapon’s damage, so every later step multiplies the talisman’s Physical lines. With this talisman one slam carries {lo} to {hi} Physical damage.",
+   "catch": null,
+   "costs": "What a talisman like this costs changes by the day. The search shows it.",
+   "get": "The search under “What you wear” finds one for your level."
+  },
+  {
+   "kind": "support",
+   "name": "Concentrated Area",
+   "why": "Half the area, for 30% more damage from the slam.",
+   "catch": "Half the area is a real loss against a pack. Swap it out for clearing if slams start to miss enemies at the edges.",
+   "short": "Half the area"
+  },
+  {
+   "kind": "support",
+   "name": "Brutality II",
+   "why": "Adds 30% of the hit again as Physical damage.",
+   "catch": "It halves Elemental damage. This skill deals none of its own, so only Fire, Cold or Lightning lines on your weapon would lose by it. One slam now costs {cost} Mana, up from {prev.cost}."
+  },
+  {
+   "kind": "support",
+   "name": "Aftershock I",
+   "why": "One slam in four lands again. The game’s line reads “25% Surpassing chance to cause an Aftershock”, and over many slams that comes to a quarter more damage.",
+   "catch": "It comes by chance, so one fight can see more or fewer than the average.",
+   "orb": "lesser"
+  },
+  {
+   "kind": "support",
+   "name": "Chaos Attunement",
+   "why": "Adds a fifth of the hit again as Chaos damage, which this page’s boss doesn’t resist.",
+   "catch": "One attack now costs {cost} Mana, up from {prev.cost}.",
+   "orb": "greater"
+  },
+  {
+   "kind": "passive",
+   "name": "Guardian of the Wilds",
+   "note": "Its extra damage of a random Element is counted as an average, and Brutality II halves it."
+  },
+  {
+   "kind": "passive",
+   "name": "Harbinger of Disaster"
+  },
+  {
+   "kind": "passive",
+   "name": "Primal Spirit",
+   "note": "It works only while you’re Shapeshifted, and this skill Shapeshifts you."
+  },
+  {
+   "kind": "passive",
+   "name": "Personal Touch"
+  },
+  {
+   "kind": "passive",
+   "name": "Sturdy Mind",
+   "adds": "more Mana",
+   "why": "More Mana, and it comes back faster. You can keep attacking for {lasts} seconds instead of {prev.lasts}.",
+   "catch": "3 points for barely any damage."
+  },
+  {
+   "kind": "support",
+   "name": "Heightened Accuracy I",
+   "why": "Half as much Accuracy again, so {hitChance} in 100 attacks land instead of {prev.hitChance}.",
+   "catch": "Probably worth less once your gear has Accuracy of its own. One attack now costs {cost} Mana.",
+   "orb": "perfect",
+   "optional": true
+  }
+ ],
+ "sockets": [
+  {
+   "skill": "Furious Slam",
+   "type": "physical",
+   "supports": "steps"
+  }
+ ],
+ "gear": [
+  {
+   "slot": "weapon",
+   "label": "Weapon",
+   "text": "Talisman with Physical Damage",
+   "sub": "Step {wstep}.",
+   "trade": "weapon"
+  },
+  {
+   "slot": "offhand",
+   "label": "Off hand",
+   "text": "Taken by the talisman"
+  },
+  {
+   "slot": "body",
+   "label": "Body armour",
+   "text": "Life and Resistances",
+   "life": "armour.chest",
+   "linkWord": "body armour"
+  },
+  {
+   "slot": "helmet",
+   "label": "Helmet",
+   "text": "Life and Resistances",
+   "life": "armour.helmet",
+   "linkWord": "helmets"
+  },
+  {
+   "slot": "gloves",
+   "label": "Gloves",
+   "text": "Life and Resistances",
+   "life": "armour.gloves",
+   "linkWord": "gloves"
+  },
+  {
+   "slot": "boots",
+   "label": "Boots",
+   "text": "Life and Resistances",
+   "life": "armour.boots",
+   "linkWord": "boots"
+  },
+  {
+   "slot": "belt",
+   "label": "Belt",
+   "text": "Life and Resistances",
+   "life": "accessory.belt",
+   "linkWord": "belts"
+  },
+  {
+   "slot": "amulet",
+   "label": "Amulet",
+   "text": "Life and Resistances",
+   "life": "accessory.amulet",
+   "linkWord": "amulets"
+  },
+  {
+   "slot": "ring1",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  },
+  {
+   "slot": "ring2",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  }
+ ],
+ "gearNote": "Unique items for Furious Slam aren’t worked out yet. The searches ask only for Life and at least one Resistance. Accuracy on your gear would land more attacks: the sums count none.",
+ "plays": {
+  "steps": [
+   {
+    "name": "Furious Slam",
+    "card": "Furious Slam",
+    "mark": {
+     "shape": "gem",
+     "type": "physical"
+    },
+    "text": "Slam next to the pack. Stand still first: the first slam takes longer if you were moving."
+   }
+  ],
+  "note": "With 10 {w:Rage} to spend, the slam gets bigger and hits about 1.6 times as hard. That isn’t in the numbers."
+ },
+ "fixes": [
+  {
+   "symptom": "You miss a lot",
+   "fix": "Take Heightened Accuracy I sooner if you can spare a socket: {last.hitChance} in 100 attacks land with it, against {first.hitChance} without. Accuracy on your gear helps too. The sums count none.",
+   "step": null
+  },
+  {
+   "symptom": "The slam feels slow",
+   "fix": "Turning into a bear adds time to the first slam, and so does starting while you move. Stay in bear form and keep slamming.",
+   "step": null
+  },
+  {
+   "symptom": "You run out of Mana",
+   "fix": "Take Sturdy Mind, and carry a Mana flask. With every step done you can slam for {last.lasts} seconds without stopping.",
+   "step": 10
+  },
+  {
+   "symptom": "You keep dying",
+   "fix": "See Staying alive, below. The steps here add barely any Life and no Resistances.",
+   "step": null
+  }
+ ],
+ "sure": [
+  "Every number here is a sum, not a test. Nobody has played these steps through for us yet. Open any step to see how its number is made.",
+  "The sums are done with Path of Building, a free calculator, for a level {level} {class} with a level {gem} Furious Slam, against a boss with 50% Resistances. The talisman is the least the search asks for. The sums count no Accuracy from gear, so once you have some, more of your attacks will land than they say. Your Mana is counted as {mana} in all, part of it from stand-in gear. Orb prices are poe.ninja’s, from {priceDate}.",
+  "The calculator ranked what helps most. We picked these steps from its ranking and read them through once. Comet’s page was gone over step by step. This one hasn’t been yet, so treat the order as a first answer."
+ ],
+ "words": [
+  "Furious Slam",
+  "Rage",
+  "Accuracy"
+ ],
+ "counts": "one slam hitting one enemy once. Rage is not in the numbers.",
+ "workedOn": "2026-12-28",
+ "otherFrom": 4,
+ "otherLabel": "Aftershocks",
+ "otherDetail": "One slam in four lands again, ×1.25 on average."
+}

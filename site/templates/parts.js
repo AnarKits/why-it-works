@@ -409,9 +409,9 @@ function workedRows(worked, base) {
     return `<li data-slug="${esc(w.slug)}"><a class="wrow" href="${esc((base || '') + w.slug)}.html">` +
       `<span class="wrow-mark">${item ? mark('item', { unique: true }) : mark('gem', { type: w.type })}</span>` +
       `<span class="wrow-name${item ? ' is-unique' : ''}">${esc(w.name)}</span>` +
-      `<span class="wrow-kind">${esc((item ? [w.kind, w.sub] : [w.sub]).filter(Boolean).join('. '))}</span>` +
-      // most rows share one status, so only a row that differs says so (the line above the list says the rest)
-      `<span class="wrow-status">${w.status === 'paper' ? '' : esc(statusLabel(w.status))}</span></a></li>`;
+      `<span class="wrow-kind">${esc(w.lead)}</span>` +
+      // what you hold; or the status, on the few rows where it differs (the line above the list says the rest)
+      `<span class="wrow-status">${esc(w.status === 'paper' ? (w.weapon || '').replace(/^./, c => c.toUpperCase()) : statusLabel(w.status))}</span></a></li>`;
   }).join('');
 }
 

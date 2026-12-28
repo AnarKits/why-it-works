@@ -83,7 +83,7 @@ for (const page of pages) {
 
 test('build: one page for each skill file and each item file, all listed as worked out on the home page', () => {
   const all = pages.map(p => p.slug).sort();
-  assert.strictEqual(all.length, 23, 'twenty-three page files');
+  assert.strictEqual(all.length, 27, 'twenty-seven page files');
   assert.deepStrictEqual(made.built.slice().sort(), all);
   assert.deepStrictEqual(made.skipped, []);
   assert.deepStrictEqual(made.warnings, []);
@@ -430,13 +430,22 @@ test('how.html#how-sure is there, and the home page and every status line lead t
 
 // ---- after the review ----
 
+test('the worked-out list: each row says what the skill does, in its page\u2019s own sentence, and what you hold', () => {
+  const rows = new Map([...html['index.html'].matchAll(/<li data-slug="([^"]+)"><a class="wrow".*?<\/li>/gs)].map(m => [m[1], m[0]]));
+  for (const p of pages) {
+    const row = rows.get(p.slug);
+    assert.ok(row.includes(`<span class="wrow-kind">${P.esc(p.lead)}</span>`), `${p.slug}: its sentence`);
+    if (p.weaponWord && p.status.label === 'paper') assert.ok(row.toLowerCase().includes(`<span class="wrow-status">${p.weaponWord}</span>`), `${p.slug}: its weapon`);
+  }
+});
+
 test('search order: the name that was typed comes first, then names that start with it, then a word that starts with it, then the rest; worked names first only inside each group', () => {
   const { data, order } = shipped();
   assert.strictEqual(order(data.names, 'arc')[0], 'Arc', '"arc" ranks Arc first, not a worked name that only holds it');
   assert.ok(order(data.names, 'arc').includes('The Hallowed Monarch'), 'and still finds The Hallowed Monarch');
   assert.strictEqual(order(data.names, 'comet')[0], 'Comet', '"comet" ranks Comet first');
   assert.strictEqual(order(data.names, 'Lightning')[0], 'Lightning Arrow', 'inside a group a worked name comes first');
-  assert.strictEqual(order(data.names, 'ice')[0], 'Ice Shot', 'two worked names: by name');
+  assert.strictEqual(order(data.names, 'ice')[0], 'Ice Nova', 'two worked names: by name');
   const made = [
     { name: 'Zed Arcade', worked: true }, { name: 'Arc', worked: false }, { name: 'Arctic Howl', worked: false },
     { name: 'Monarch', worked: true }, { name: 'Arcane Worked', worked: true }, { name: 'Blue Arc', worked: false },

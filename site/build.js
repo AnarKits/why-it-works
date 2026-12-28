@@ -158,7 +158,8 @@ function build(opts) {
   const also = (namesFile.also || []).map(a => ({ name: a.name, kind: a.kind, slug: a.slug, usedOn: usedOn(a.usedOn) })).filter(a => a.usedOn.length);
   for (const a of also) if (names.some(n => n.slug === a.slug)) throw new Error(`data/names.json: "${a.slug}" is in both "names" and "also".`);
   for (const slug of built) if (!names.some(n => n.slug === slug)) warnings.push(`${slug}.html was made, but data/names.json does not list "${slug}": search will not find it.`);
-  const worked = names.filter(n => n.worked).sort((a, b) => (a.kind === b.kind ? a.name.localeCompare(b.name) : a.kind === 'Skill' ? -1 : 1));
+  const worked = names.filter(n => n.worked).sort((a, b) => (a.kind === b.kind ? a.name.localeCompare(b.name) : a.kind === 'Skill' ? -1 : 1))
+    .map(n => { const p = pages.find(x => x.slug === n.slug); return Object.assign({}, n, { lead: p.lead, weapon: p.weaponWord || null }); }); // only the home list shows these
   const site = { names, worked, byName: new Map(names.map(n => [n.name, n])) };
 
   // the pages
