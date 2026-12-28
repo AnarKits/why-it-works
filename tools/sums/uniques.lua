@@ -1,16 +1,16 @@
--- Tries every unique item a level 65 character can wear on one worked skill, after the skill's finished steps, and writes
+-- Tries every unique item a character of one level (65, 52 or 41) can wear on one worked skill, after the skill's finished steps, and writes
 -- what each does to the damage. Items sit at their middle rolls. Every item is tried twice, the
 -- second time with every hit landing, because the steps count no Accuracy from gear.
 -- The character has the usual 75% to Fire, Cold and Lightning Resistance: some items pay only when yours is far lower. A line the calculator does not read is written down with the item.
--- usage (from Path of Building's src folder): luajit uniques.lua job.json sums.json out.json
+-- usage (from Path of Building's src folder): luajit uniques.lua job.json sums.json out.json [level, 65 if left out]
 local S=os.getenv("WIW_WORK") or "."
 package.path="../runtime/lua/?.lua;../runtime/lua/?/init.lua;"..package.path
 package.cpath=S.."/rocks/lib/lua/5.1/?.so;"..package.cpath
-local jobf,sumf,outf=... ; arg={} ; local say=print ; print=function() end
+local jobf,sumf,outf,level=... ; arg={} ; local say=print ; print=function() end
 dofile("HeadlessWrapper.lua")
 local pickPart=dofile((debug.getinfo(1,"S").source:match("@(.*/)") or "").."part.lua")
 local json=require("dkjson") local function read(p) local f=assert(io.open(p)) local d=assert(json.decode(f:read("*a"))) f:close() return d end
-local J,SUM=read(jobf),read(sumf) local lv="65" local L=J.levels[lv] local LAST=SUM.levels[lv].rows[#SUM.levels[lv].rows]
+local J,SUM=read(jobf),read(sumf) local lv=level or "65" local L=J.levels[lv] local LV=lv local LAST=SUM.levels[lv].rows[#SUM.levels[lv].rows]
 newBuild()
 for id,cl in pairs(build.spec.tree.classes) do if cl.name==J.class then build.spec:SelectClass(id) end end
 build.characterLevel=tonumber(lv) build.characterLevelAutoMode=false
@@ -51,7 +51,7 @@ local function each(fn) for _,it in pairs(main.uniqueDB.list) do if it.base then
   for _,slot in ipairs(SLOTS) do if build.itemsTab:IsItemValidForSlot(it,slot) and not (slot=="Weapon 2" and (it.base.weapon or (held and held.base.tags and held.base.tags.twohand and it.type~="Quiver"))) and not (slot=="Weapon 1" and held and it.type~=held.type and not canHold(it)) then fn(it,slot,lv) break end end end end end
 if b0.LightningResist~=75 or b0.FireResist~=75 or b0.ColdResist~=75 then say(J.id..": resistances are not 75%") os.exit(1) end
 local at={}
-each(function(it,slot,lv) tried=tried+1 if lv>65 then return end
+each(function(it,slot,lv) tried=tried+1 if lv>tonumber(LV) then return end
   local ok,o=pcall(calc,{repSlotName=slot,repItem=it}) if not ok then failed[#failed+1]=(it.title or it.name) return end
   local unread={} for _,set in ipairs({it.implicitModLines,it.explicitModLines}) do for _,m in ipairs(set or {}) do if (not it.CheckModLineVariant or it:CheckModLineVariant(m)) and (m.extra or not m.modList) then unread[#unread+1]=m.line end end end
   rows[#rows+1]={name=it.title or it.name,base=it.baseName,slot=slot,type=it.type,req=lv,dps=o[KEY] or 0,cost=o.ManaCost,lasts=lasts(o),life=o.Life,time=(o.Speed or 0)>0 and strikes()/o.Speed or 0,variants=it.variantList and #it.variantList or 1,unread=unread} at[it]=rows[#rows] end)
@@ -60,5 +60,5 @@ local calc2,b2=build.calcsTab:GetMiscCalculator() local sure=b2[KEY] or 0
 if J.measure~="dot" and sure<bv then say(J.id..": every hit landing did not raise the damage") os.exit(1) end
 each(function(it,slot) if at[it] then local ok,o=pcall(calc2,{repSlotName=slot,repItem=it}) at[it].sure=ok and o[KEY] or 0 end end)
 table.sort(rows,function(a,b) if a.dps~=b.dps then return a.dps>b.dps end return a.name<b.name end)
-local f=assert(io.open(outf,"w")) f:write(json.encode({id=J.id,level=65,plain=bv,sure=sure,lasts=lasts(b0),cost=b0.ManaCost,life=b0.Life,tried=tried,failed=failed,rows=rows})) f:close()
-say(string.format("%s: %d tried, %d wearable at 65, %d failed, best %s %+.0f%%",J.id,tried,#rows,#failed,rows[1] and rows[1].name or "-",rows[1] and (rows[1].dps/bv-1)*100 or 0))
+local f=assert(io.open(outf,"w")) f:write(json.encode({id=J.id,level=tonumber(LV),plain=bv,sure=sure,lasts=lasts(b0),cost=b0.ManaCost,life=b0.Life,tried=tried,failed=failed,rows=rows})) f:close()
+say(string.format("%s: %d tried, %d wearable at %s, %d failed, best %s %+.0f%%",J.id,tried,#rows,LV,#failed,rows[1] and rows[1].name or "-",rows[1] and (rows[1].dps/bv-1)*100 or 0))

@@ -685,7 +685,7 @@ def make_skill(c):
             words[w] = cd
         else:
             print('  no wording found for', w)
-    uniques = tried_on_page(c, words, rows[-1]['dps'])
+    uniques = {L: tried_on_page(c, words, sums['levels'][L]['rows'][-1]['dps'], L) for L in TRIED_AT}
     helps = helps_of(c, rows[-1]['dps'])
     for x in helps:
         words[x['name']] = card(x['name'])
@@ -929,9 +929,12 @@ def tried_gain(r, d):
     return min(round((r['dps'] / d['plain'] - 1) * 100), round((r['sure'] / d['sure'] - 1) * 100))
 
 
-def tried_sums():
-    folder = os.path.join(ROOT, 'data', 'sums', 'uniques')
-    return [J('data', 'sums', 'uniques', f) for f in sorted(os.listdir(folder))]
+TRIED_AT = {'41': 'uniques-41', '52': 'uniques-52', '65': 'uniques'}  # level: folder of data/sums
+
+
+def tried_sums(level='65'):
+    folder = os.path.join(ROOT, 'data', 'sums', TRIED_AT[level])
+    return [J('data', 'sums', TRIED_AT[level], f) for f in sorted(os.listdir(folder))]
 
 
 def tried_shown(name, r):
@@ -939,11 +942,11 @@ def tried_shown(name, r):
     return name not in c['leaveOut'] and r['variants'] < 20
 
 
-def tried_on_page(c, words, start):
+def tried_on_page(c, words, start, level):
     """The unique items a skill page lists: the best for each place on the body, five at most, less the ones its gear table has."""
-    path = os.path.join(ROOT, 'data', 'sums', 'uniques', c['slug'] + '.json')
-    assert os.path.exists(path), ('run run-uniques.sh', c['slug'])
-    d, mind = J('data', 'sums', 'uniques', c['slug'] + '.json'), J('content', TRIED_FILE)['mind']
+    path = os.path.join(ROOT, 'data', 'sums', TRIED_AT[level], c['slug'] + '.json')
+    assert os.path.exists(path), ('run run-uniques.sh', c['slug'], level)
+    d, mind = J('data', 'sums', TRIED_AT[level], c['slug'] + '.json'), J('content', TRIED_FILE)['mind']
     assert abs(start - d['plain']) <= start * 0.01, ('run run-uniques.sh again', c['slug'], start, d['plain'])
     have = {g.get('card') for g in c.get('gear', [])}
     place = {'Weapon 1': 'Weapon', 'Weapon 2': 'Off hand', 'Ring 1': 'Ring', 'Body Armour': 'Body armour'}
@@ -963,7 +966,7 @@ def tried_on_page(c, words, start):
                     'trade': {'label': 'Find it on the trade site', 'query': unique_query(r['name'], r['base'])}})
         if len(out) == 5:
             break
-    return {'level': 65, 'rows': out}
+    return {'level': int(level), 'rows': out}
 
 
 HELPS_LEAST = 5  # a second skill worth less than this is not shown
@@ -988,6 +991,13 @@ def helps_of(c, start):
 def make_tried(names):
     """data/uniques-tried.json: for every unique item, the worked skills it raises, or why it was not tried."""
     c, sums, tried, skill = J('content', TRIED_FILE), tried_sums(), {}, {}
+    lower = {}
+    for lv2 in ('41', '52'):
+        lower[lv2] = {}
+        for d in tried_sums(lv2):
+            for r in d['rows']:
+                if tried_gain(r, d) >= TRIED_LEAST:
+                    lower[lv2].setdefault(r['name'], []).append({'slug': d['id'], 'name': J('content', d['id'] + '.json')['name'], 'gain': tried_gain(r, d)})
     for d in sums:
         skill[d['id']] = J('content', d['id'] + '.json')['name']
         for r in d['rows']:
@@ -1006,8 +1016,19 @@ def make_tried(names):
         elif t:
             on = sorted(t['on'], key=lambda x: (-x['gain'], x['name']))
             out[e['slug']] = {'n': t['n'], 'on': on, 'mind': ((c['mind'][e['name']] if on else c['mind'].get(e['name'])) or None), 'unread': t['unread'], 'weapon': t['slot'] == 'Weapon 1'}
-            # a weapon made for a low level says nothing at level 65 about the level it was made for
-            if not on and t['slot'] == 'Weapon 1' and t['req'] <= 50:
+            # what it did for the same skills at the two lower levels: how many it raises, and the one it raises most
+            low = {}
+            for lv2 in ('41', '52'):
+                up = lower[lv2].get(e['name'])
+                if up:
+                    top = max(up, key=lambda x: (x['gain'], x['name']))
+                    low[lv2] = {'n': len(up), 'top': top}
+                    assert e['name'] in c['mind'], ('content/' + TRIED_FILE + ' says nothing about', e['name'])
+            if low:
+                out[e['slug']]['low'] = low
+                out[e['slug']]['mind'] = c['mind'][e['name']] or None
+            # a weapon made for a low level says nothing at level 41 about the level it was made for
+            if not on and not low and t['slot'] == 'Weapon 1' and t['req'] <= 30:
                 out[e['slug']]['early'] = max(1, t['req'])
         elif lv and int(lv[1]) > 65:
             out[e['slug']] = {'why': 'level', 'level': int(lv[1])}

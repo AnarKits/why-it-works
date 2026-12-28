@@ -85,7 +85,7 @@ function triedPanel(page, site) {
   const have = new Set((page.with || []).filter(e => e.gain).map(e => e.name)); // its own page has the fuller figure
   const on = t.on.filter(u => !have.has(u.name));
   if (!on.length) return '';
-  return panel('tried', T.ownHead, `<ul class="tried-rows">${on.map(u => `<li><a href="${esc(u.slug)}.html">${esc(u.name)}</a><span class="gain">+${esc(u.gain)}%</span></li>`).join('')}</ul><p class="panel-foot">${esc(t.weapon ? T.basisWeapon : T.basis)}</p>`, { cls: 'tried' });
+  return panel('tried', T.ownHead, `<ul class="tried-rows">${on.map(u => `<li><a href="${esc(u.slug)}.html">${esc(u.name)}</a><span class="gain">+${esc(u.gain)}%</span></li>`).join('')}</ul><p class="panel-foot">${esc(T.at65)} ${esc(t.weapon ? T.basisWeapon : T.basis)}</p>`, { cls: 'tried' });
 }
 
 function itemPage(page, site) {

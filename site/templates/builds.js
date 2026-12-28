@@ -68,7 +68,7 @@ function buildPage(b, data, site, pages, jewels) {
     const rows = p.steps.map((s, i) => ({ s, r: L.rows[i] }));
     const core = rows.filter(x => !x.s.optional);
     const line = (head, body) => `<div><dt>${esc(head)}</dt><dd>${body}</dd></div>`;
-    const items = p.uniques.rows.slice(0, 3).map(u => {
+    const items = p.uniques['65'].rows.slice(0, 3).map(u => {
       ctx.words[u.name] = p.words[u.name];
       return `<span class="build-item">${P.markedName(u.name, null, ctx, { mark: '' })} ${esc(u.gain)}</span>`;
     }).join('');

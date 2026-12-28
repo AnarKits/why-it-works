@@ -147,7 +147,7 @@ function build(opts) {
   // what each unique item did for the worked skills
   const tried = readJson(path.join(dataDir, 'uniques-tried.json'));
   for (const [slug, t] of Object.entries(tried.items)) for (const u of t.on || []) if (!statusOf.has(u.slug)) throw new Error(`data/uniques-tried.json: ${slug} names ${u.slug}, which has no page.`);
-  const bestOf = slug => { const t = tried.items[slug]; return t && t.on && t.on.length ? t.on[0].gain : null; };
+  const bestOf = slug => { const t = tried.items[slug]; if (!t || !t.on) return null; const all = t.on.slice(0, 1).concat(Object.values(t.low || {}).map(w => w.top)).map(u => u.gain); return all.length ? Math.max(...all) : null; };
 
   // the names: a name counts as worked out here only if its page was really made
   const names = namesFile.names.map(n => {

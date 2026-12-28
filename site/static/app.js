@@ -526,7 +526,7 @@
       if (t.why) p('np-tried-say', fill(T.why[t.why], 'level', t.level));
       else {
         var unread = t.unread || [];
-        p('np-tried-say', fill(fill(t.on.length > 1 ? (t.on.length === t.n ? T.upAll : T.up) : t.on.length ? T.upOne : unread.length ? T.noUnread : T.no, 'n', t.on.length), 'all', t.n));
+        p('np-tried-say', fill(fill(t.on.length > 1 ? (t.on.length === t.n ? T.upAll : T.up) : t.on.length ? T.upOne : t.low ? T.noLow : unread.length ? T.noUnread : T.no, 'n', t.on.length), 'all', t.n));
         if (t.on.length) {
           var ul = el('ul', 'tried-rows');
           t.on.forEach(function (u) {
@@ -538,8 +538,13 @@
           });
           tried.appendChild(ul);
         }
+        // what it does earlier on the way: one line for each of the two lower levels
+        ['41', '52'].forEach(function (level) {
+          var w = t.low && t.low[level];
+          if (w) p('np-tried-line', fill(fill(fill(fill(w.n > 1 ? T.low : T.lowOne, 'level', level), 'n', w.n), 'skill', w.top.name), 'gain', w.top.gain));
+        });
         if (t.mind) p('np-tried-line', t.mind);
-        if (t.on.length) p('np-tried-line', t.skill ? T.basisSkill : t.weapon ? T.basisWeapon : T.basis);
+        if (t.on.length || t.low) p('np-tried-line', t.skill ? T.basisSkill : t.weapon ? T.basisWeapon : T.basis);
         if (t.early) p('np-tried-line', fill(T.early, 'level', t.early));
         if (unread.length) p('np-tried-line', T.unread + ' ' + unread.join('; ') + '.');
       }

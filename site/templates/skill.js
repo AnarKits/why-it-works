@@ -250,14 +250,14 @@ function wearPanel(page, L, ctx) {
 
 // The unique items tried on this skill: the best for each place on the body, counted at one level only.
 function uniquesPanel(page, L, ctx) {
-  const u = page.uniques, T = W.TRIED;
-  if (!u || Number(L) !== u.level) return '';
+  const u = page.uniques && page.uniques[L], T = W.TRIED;
+  if (!u) return '';
   const rows = u.rows.map(r => `<tr><th scope="row">${esc(r.slot)}</th>` +
     `<td class="wear-look"><span class="wear-text">${P.markedName(r.name, null, ctx)}</span>${[r.mind, r.lasts ? T.lasts(r.lasts[0], r.lasts[1]) : null].filter(Boolean).map(t => `<span class="wear-sub">${esc(t)}</span>`).join('')}</td>` +
     `<td class="wear-adds"><span class="gain">${esc(r.gain)}</span></td><td class="wear-link">${P.outLink(r.trade.url, r.trade.label, 'out trade')}</td></tr>`).join('\n');
   const body = rows ? `<div class="wear-wrap"><table class="wear"><thead><tr><th scope="col">${esc(W.colSlot)}</th><th scope="col">${esc(W.colLookFor)}</th><th scope="col" class="wear-adds">${esc(W.colAdds)}</th><td></td></tr></thead>
 <tbody>${rows}</tbody></table></div><div class="panel-foot"><p>${esc(T.line)}</p><p>${esc(T.wear)}</p></div>` : `<div class="sure"><p>${esc(T.none)}</p></div>`;
-  return panel(`l${L}-uniques`, T.head, body, { cls: 'wear-panel tried-wear', note: T.note });
+  return panel(`l${L}-uniques`, T.head, body, { cls: 'wear-panel tried-wear', note: T.noteAt(u.level) });
 }
 
 // The curses, marks and banners that raise the skill, best first. Counted at one level, like the unique items.
@@ -298,7 +298,7 @@ function readingBlock(page, L, top) {
 }
 
 function onThisPage(page, L, has) {
-  const tried = page.uniques && Number(L) === page.uniques.level;
+  const tried = page.uniques && page.uniques[L];
   const links = [
     has.fixes && [`l${L}-fixes`, W.fixes], has.ends && ['ends', W.endsUp], has.tree && ['tree', W.tree],
     has.wear && [`l${L}-wear`, W.wear], page.helps && page.helps.rows.length && Number(L) === page.helps.level && [`l${L}-helps`, W.HELPS.head], tried && [`l${L}-uniques`, W.TRIED.head], has.plays && ['plays', W.plays], [`l${L}-sure`, W.sure],

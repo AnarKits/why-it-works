@@ -192,14 +192,19 @@ test('unique items: every worked skill was tried with them, and the pages and th
   const names = JSON.parse(fs.readFileSync(path.join(DATA, 'names.json'), 'utf8')).names;
   for (const n of names.filter(x => x.kind === 'Unique item')) assert.ok(tried.items[n.slug], `${n.name} has neither a result nor a reason`);
   for (const p of skills) {
-    const rows = p.uniques.rows;
+    for (const L of ['41', '52']) {
+      const low = p.uniques[L].rows;
+      assert.ok(low.length <= 5 && new Set(low.map(r => r.slot)).size === low.length, `${p.slug}: one item for each slot at level ${L}`);
+      assert.ok(html[p.slug + '.html'].includes(`id="l${L}-uniques"`), `${p.slug} lists the items for level ${L}`);
+      for (const r of low) assert.ok(tried.items[names.find(n => n.name === r.name && n.kind === 'Unique item').slug].low[L].top.gain >= Number(r.gain.slice(1, -1)), `${p.slug}: ${r.name} at level ${L}`);
+    }
+    const rows = p.uniques['65'].rows;
     assert.ok(rows.length <= 5 && new Set(rows.map(r => r.slot)).size === rows.length, `${p.slug}: one item for each slot, five at most`);
     for (const r of rows) {
       const t = tried.items[names.find(n => n.name === r.name && n.kind === 'Unique item').slug];
       assert.ok(t.on.some(u => u.slug === p.slug && `+${u.gain}%` === r.gain), `${p.slug}: ${r.name} says ${r.gain}, and the lookup does not`);
       assert.ok(html[p.slug + '.html'].includes(r.mind ? r.mind.slice(0, 20).replace(/'/g, '&#39;') : r.name.slice(0, 5)), `${p.slug}: ${r.name} has lost its catch`);
     }
-    for (const L of [41, 52]) assert.ok(!html[p.slug + '.html'].includes(`id="l${L}-uniques"`), 'counted at level 65 only');
   }
 });
 
@@ -580,6 +585,7 @@ test('a unique item that gives a skill says so, and a low-level weapon with no g
   assert.deepEqual(look.mjolner.grants, ["Thundergod's Wrath"]);
   assert.ok(!look.bluetongue.grants, 'every sword gives Parry');
   assert.equal(look.trenchtimbre.early, 16);
+  assert.ok(!look['akos-answer'].on.length && look['akos-answer'].low['41'].top.gain > 50, 'an item for the way up shows what it does there');
   assert.ok(look.benevolence.on.some(u => u.slug === 'engage'), 'one-handed swords are tried on sword skills');
   for (const [slug, t] of Object.entries(look)) assert.ok(!(t.early && t.on.length), slug);
 });
