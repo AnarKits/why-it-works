@@ -491,6 +491,23 @@
     return box;
   }
 
+  // the tabs inside the skill's own tooltip, each one opening on its lines
+  function partsFor(card) {
+    var many = card.tabs.length > 1 ? 1 : 0;
+    var box = el('div', 'panel parts-panel');
+    box.appendChild(el('h2', 'parts-h', WORDS.partsHead[many]));
+    box.appendChild(el('p', 'parts-note', WORDS.partsNote[many]));
+    card.tabs.forEach(function (t) {
+      var d = el('details', 'q part'), s = el('summary'), lines = el('div', 'q-a part-lines');
+      s.appendChild(el('span', null, t[0]));
+      d.appendChild(s);
+      t[1].forEach(function (l) { lines.appendChild(el('p', null, l)); });
+      d.appendChild(lines);
+      box.appendChild(d);
+    });
+    return box;
+  }
+
   function setUpNamePage() {
     var page = $('#namepage');
     if (!page) return;
@@ -614,6 +631,7 @@
         words.hidden = !cards[n.slug];
         if (cards[n.slug]) {
           cardBox.appendChild(cardFor(cards[n.slug]));
+          if (cards[n.slug].tabs) cardBox.appendChild(partsFor(cards[n.slug]));
           checked.textContent = fill(WORDS.notChecked, 'name', n.name);
         }
         // the request: a plain link to GitHub's form with the name filled in. Nothing is sent from here.

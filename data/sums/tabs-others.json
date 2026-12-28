@@ -1,0 +1,3506 @@
+[{
+    "gemLevel":14,
+    "name":"Alchemist's Boon",
+    "part":1,
+    "tabs":[{
+        "label":"Alchemist's Boon",
+        "lines":["28% of recovery from your Flasks is also granted to Allies in your Presence","Grants you 0.57 Flask charges per second"],
+        "n":1,
+        "skill":"Alchemist's Boon"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Ancestral Cry",
+    "part":1,
+    "tabs":[{
+        "label":"Warcry",
+        "lines":["Requires 100 Glory to use","This skill generates 100% of Monster Power as Glory when you Ignite a target","Warcry radius is 4 metres","Knocks back and interrupts enemies in a smaller area","Warcry duration is 8 seconds","Consumes all Endurance Charges to increase Warcry duration by 50% per charge","Converts 100% of Physical Damage to Fire damage with Boosted Attacks","Trigger Volcanic Steps every 1.2 metres travelled"],
+        "n":1,
+        "skill":"Ancestral Cry"
+      },{
+        "label":"Volcanic Steps",
+        "lines":["Attack Damage: 160%","Slam radius is 1.2 metres","Converts 100% of Physical damage to Fire damage"],
+        "n":1,
+        "skill":"Volcanic Steps"
+      },{
+        "label":"Volcanic Eruption",
+        "lines":["Attack Damage: 171%","Converts 100% of Physical damage to Fire damage","Impact Radius is 0.8 metres","Fires 3 Molten Projectiles"],
+        "n":1,
+        "skill":"Volcanic Eruption"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Ancestral Warrior Totem",
+    "part":1,
+    "tabs":[{
+        "label":"Ancestral Warrior Totem",
+        "lines":["Totem duration is 8 seconds","Conjures a spirit warrior every 150% of socketed Attack time","Totem has +15% to all Elemental Resistances","Totem has +5% to Chaos Resistance","Cannot have more than 10 Ancestral Warrior Totems"],
+        "n":1,
+        "skill":"Ancestral Warrior Totem"
+      },{
+        "label":"SupportAncestralWarriorTotemPlayer",
+        "lines":[],
+        "n":1,
+        "skill":"SupportAncestralWarriorTotemPlayer"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Arcane Parry",
+    "part":1,
+    "tabs":[{
+        "label":"Buff",
+        "lines":["Fully imbues your Parry in 4 seconds","Modifiers to Cooldown Recovery Rate also apply to Imbuement rate","+4 metres to Parry Range while fully Imbued"],
+        "n":1,
+        "skill":"Arcane Parry"
+      },{
+        "label":"Arcane Wave",
+        "lines":["Attack Damage: 274%","57 to 85 base Physical Damage","Inflicts Parried on Hit","Wave radius is 4 metres","Grants the Arcane Enhancement Buff, causing you to Leech 8% of Physical Attack damage as Mana","Arcane Enhancement duration is 4 seconds"],
+        "n":1,
+        "skill":"Arcane Wave"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Archmage",
+    "part":1,
+    "tabs":[{
+        "label":"Archmage",
+        "lines":["Non-Channelling Spells Gain 4% of Damage as extra Lightning damage for each 100 maximum Mana you have","Non-Channelling Spells cost an additional 6.7% of your maximum Mana"],
+        "n":1,
+        "skill":"Archmage"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Arctic Armour",
+    "part":1,
+    "tabs":[{
+        "label":"Arctic Armour",
+        "lines":["Deals 66 to 99 Cold Damage","300% more Magnitude of Chill inflicted","200% more Freeze Buildup","Gains a Stage every 0.88 seconds, up to a maximum of 4 Stages"],
+        "n":1,
+        "skill":"Arctic Armour"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Arctic Howl",
+    "part":1,
+    "tabs":[{
+        "label":"Arctic Howl",
+        "lines":["Deals 79 to 119 Cold Damage","Cannot cause Freeze Buildup","Knocks Back Enemies","Freeze enemies that are Primed for Freeze","Empowers one Attack per 5 enemy Power in range, counting up to 50 Power","Warcry radius is 5.5 metres","Buff duration is 8 seconds","Buff grants Allies 16 to 24 added Cold damage to Attacks","Empowered Attacks deal 51 to 79 additional Cold damage"],
+        "n":1,
+        "skill":"Arctic Howl"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Armour Piercing Rounds",
+    "part":1,
+    "tabs":[{
+        "label":"Ammunition",
+        "lines":["+18 Bolts loaded per clip"],
+        "n":1,
+        "skill":"Load Armour Piercing Rounds"
+      },{
+        "label":"Projectile",
+        "lines":["Attack Damage: 62%","Hits Break 209 Armour"],
+        "n":1,
+        "skill":"Armour Piercing Rounds"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Artillery Ballista",
+    "part":1,
+    "tabs":[{
+        "label":"Ballista",
+        "lines":["Totem duration is 12 seconds","Limit 1 Totem","Totem has +15% to all Elemental Resistances","Totem has +5% to Chaos Resistance"],
+        "n":1,
+        "skill":"Artillery Ballista"
+      },{
+        "label":"Bolts",
+        "lines":["Attack Damage: 41%","Hits are Pinning","Pins Enemies as though dealing 600% more Damage","Maim on Hit","Bolt impact radius is 2.5 metres","Hits 4 times per salvo Modifiers to number of Projectiles fired instead apply to number of Hits per salvo"],
+        "n":1,
+        "skill":"Ballista Bolt"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Attrition",
+    "part":1,
+    "tabs":[{
+        "label":"Attrition",
+        "lines":["You have Culling Strike against Rare and Unique enemies that have been in your Presence for a total of at least 34 seconds","You deal 1% more Hit damage to Rare and Unique enemies for every 2 seconds they have ever been in your Presence, up to 53%"],
+        "n":1,
+        "skill":"Attrition"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Ball Lightning",
+    "part":1,
+    "tabs":[{
+        "label":"Ball Lightning",
+        "lines":["Deals 3 to 54 Lightning Damage","Hits enemies in range every 0.2 seconds","500% more chance to Shock","Bolts target enemies within 1.8 metres"],
+        "n":1,
+        "skill":"Ball Lightning"
+      },{
+        "label":"Fire-Infused",
+        "lines":["Critical Hit Chance: 7.00%","Fire-Infused explosion radius is 2.6 metres","Creates Ignited Ground every 0.35 seconds","Fire-Infused explosion deals 257 to 385 Fire damage"],
+        "n":2,
+        "skill":"Ball Lightning"
+      },{
+        "label":"Ignited Ground",
+        "lines":["Critical Hit Chance: 7.00%","Ignited Ground radius is 0.9 metres","Ignited Ground duration is 4 seconds","Ignites as though dealing 317 to 475 Fire damage"],
+        "n":3,
+        "skill":"Ball Lightning"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Barkskin",
+    "part":1,
+    "tabs":[{
+        "label":"Barkskin",
+        "lines":["When Hit by an enemy, gain Armour equal to 56% of Energy Shield lost","Buff duration is 6 seconds"],
+        "n":1,
+        "skill":"Barkskin"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Barrage",
+    "part":1,
+    "tabs":[{
+        "label":"Barrage",
+        "lines":["Empowered Attacks Repeat +2 times, and a further +1 time per Frenzy Charge consumed","Repeats deal 50% less Damage","470% of Empowered Skill's attack time is added to this skill's cooldown, to a maximum of 30 seconds"],
+        "n":1,
+        "skill":"Barrage"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Barrier Invocation",
+    "part":1,
+    "tabs":[{
+        "label":"Barrier Invocation",
+        "lines":["When Hit by an Enemy, gain 1 Energy for each 10 Energy Shield lost to damage taken","39% increased Energy gained","Maximum Energy is 500"],
+        "n":1,
+        "skill":"Barrier Invocation"
+      },{
+        "label":"SupportBarrierInvocationPlayer",
+        "lines":["Socketed Spells consume 10 Energy per 0.1 seconds of base cast time when Triggered"],
+        "n":1,
+        "skill":"SupportBarrierInvocationPlayer"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Berserk",
+    "part":1,
+    "tabs":[{
+        "label":"Berserk",
+        "lines":["Lose 0.1% of maximum Life per Rage per second while not losing Rage","Grants 53% increased Rage effect"],
+        "n":1,
+        "skill":"Berserk"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Blade Conduit",
+    "part":1,
+    "tabs":[{
+        "label":"Blade Conduit",
+        "lines":["Attack Damage: 279%","Converts 100% of Physical damage to Lightning damage","Both weapons Hit separately while Dual Wielding","Explosion and Shocked Ground radius are 3 metres","Shocked Ground duration is 4 seconds"],
+        "n":1,
+        "skill":"Blade Conduit"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Blade of Night",
+    "part":1,
+    "tabs":[{
+        "label":"Normal Strikes",
+        "lines":["Attack Damage: 128%","+0.5 metres to Melee Strike Range","30% more attack speed while Dual Wielding"],
+        "n":1,
+        "skill":"Blade of Night"
+      },{
+        "label":"Ambushing",
+        "lines":["40% more Attack Speed","+0.5 metres to Melee Strike Range","While Dual Wielding, both weapons Hit separately with 35% less damage"],
+        "n":2,
+        "skill":"Blade of Night"
+      },{
+        "label":"Grasp of Darkness",
+        "lines":["Attack Damage: 67%","Remnants last for 12 seconds","Explosion radius is 1.8 metres","Engulfed in Darkness duration is 6 seconds"],
+        "n":1,
+        "skill":"Grasp of Darkness"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Blade Plunge",
+    "part":1,
+    "tabs":[{
+        "label":"Blade Plunge",
+        "lines":["Attack Damage: 70%","Creates 3 fissures","Maximum Channelling time is 4 seconds","While Dual Wielding, both weapons Hit separately with 30% less damage Modifiers to Attack speed also affect this Skill's cost","Plunge damage radius is 1.1 metres","Fissure branches do not create a Blade","Triggers Buried Blade at fissure end location"],
+        "n":1,
+        "skill":"Blade Plunge"
+      },{
+        "label":"Explosion",
+        "lines":["Attack Damage: 82%","Explosion radius is 1.4 metres","Primed blade explosions deal 150% more damage","Primed blade explosions have +0.4 metres to radius","Inflicts Bleeding on Hit if used from Blood Stance","Charged Blade explosions Convert 60% of Physical damage to Lightning damage and fire lightning bolts at nearby enemies","While Dual Wielding, both weapons Hit separately with 30% less damage"],
+        "n":2,
+        "skill":"Blade Plunge"
+      },{
+        "label":"Lightning Bolts",
+        "lines":["Attack Damage: 55%","Converts 100% of Physical damage to Lightning damage","While Dual Wielding, both weapons Hit separately with 30% less damage","Zaps targets within 3.5 metre radius","Zaps 5 targets"],
+        "n":3,
+        "skill":"Blade Plunge"
+      },{
+        "label":"Blood Ground",
+        "lines":["Deals 201 Physical damage per second","Maximum Channelling time is 4 seconds","While Dual Wielding, both weapons Hit separately with 30% less damage","Blood Ground radius is 2 metres","Blood Ground duration after Channelling ends is 4 seconds"],
+        "n":4,
+        "skill":"Blade Plunge"
+      },{
+        "label":"Sand Disks",
+        "lines":["Attack Damage: 30%","While Dual Wielding, both weapons Hit separately with 30% less damage","Disks Hit every 0.15 seconds","Disk radius is 1.8 metres","Disk duration is 0.15 seconds","Disks gain up to 100% more area of effect over their base duration"],
+        "n":5,
+        "skill":"Blade Plunge"
+      },{
+        "label":"Eruption",
+        "lines":["Attack Damage: 58%","Eruption radius is 1 metre","Blade duration is 8 seconds","Limit 12 active Blades","Blades charge for 4 seconds when Hit by Lightning beams"],
+        "n":1,
+        "skill":"Buried Blade"
+      },{
+        "label":"Charged Blades",
+        "lines":["Attack Damage: 30%","Converts 100% of Physical damage to Lightning damage","Zaps every 0.8 seconds","Zaps targets within 3.5 metre radius","Zaps 3 targets"],
+        "n":2,
+        "skill":"Buried Blade"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Blade Vortex",
+    "part":1,
+    "tabs":[{
+        "label":"Extraction",
+        "lines":["Attack Damage: 17%","Hits one Impaled target per Attack time to create a blade Removes an Impale from a Corpse instead if no target was Hit","Cannot Impale","30% more attack speed while Dual Wielding Other modifiers to Attack speed also affect this Skill's cost","Extraction radius is 6 metres","Modifiers to number of Impales Extracted also apply to number of Impales removed from Corpses"],
+        "n":1,
+        "skill":"Blade Vortex"
+      },{
+        "label":"Blades",
+        "lines":["Cannot inflict or Extract Impale","Blade radius is 0.7 metres","Blade orbit radius is 1.5 metres","Blades orbit you every 540 seconds","Maximum 50 non-weapon blades","Non-weapon blades disintegrate after 8 Hits","Blades disintegrate 85% slower against Normal and Magic monsters","Blades vanish if you create no blades for 30 seconds"],
+        "n":2,
+        "skill":"Blade Vortex"
+      },{
+        "label":"Enhanced Blades",
+        "lines":["Blades Extracted from Poisoned targets Poison on Hit, with 500% more Magnitude","Spectral blades Gain 50% of damage as Chaos damage","Electrified blades Gain 50% of damage as Lightning damage, and their Lightning damage Contributes to Electrocution Buildup","Blades deal 100% more damage for each additional Impale Extracted to create them"],
+        "n":3,
+        "skill":"Blade Vortex"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Blasphemy",
+    "part":1,
+    "tabs":[{
+        "label":"Buff",
+        "lines":["Reserves 60 Spirit per socketed Curse","Socketed Curse Skills apply in an Aura around you"],
+        "n":1,
+        "skill":"Blasphemy"
+      },{
+        "label":"Curses",
+        "lines":["Supported Curses have 44% less Magnitudes","Socketed Skills have +1 metre to base radius"],
+        "n":1,
+        "skill":"SupportBlasphemyPlayer"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Blink",
+    "part":1,
+    "tabs":[{
+        "label":"Blink",
+        "lines":["Must be active in both Weapon Sets"],
+        "n":1,
+        "skill":"Blink"
+      },{
+        "label":"Blink",
+        "lines":["Teleports 4.6 metres"],
+        "n":1,
+        "skill":"Blink"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Blood Hunt",
+    "part":1,
+    "tabs":[{
+        "label":"Dash",
+        "lines":["Attack Damage: 143%"],
+        "n":1,
+        "skill":"Blood Hunt"
+      },{
+        "label":"Explosion",
+        "lines":["Attack Damage: 285%","Explosion radius is 1.3 metres","Enemies lose Life equal to 25% of Consumed Blood Loss","10% more area of effect per 203 Blood Loss Consumed, up to 500%"],
+        "n":2,
+        "skill":"Blood Hunt"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Blood Rage",
+    "part":1,
+    "tabs":[{
+        "label":"Blood Rage",
+        "lines":["Consumes all Rage on use 5% Surpassing Chance to gain a Frenzy Charge per Rage Consumed"],
+        "n":1,
+        "skill":"Blood Rage"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Bloodhound's Mark",
+    "part":1,
+    "tabs":[{
+        "label":"Mark",
+        "lines":["Limit 1 Marked target","Mark duration is 8 seconds","Marked target receives Heavy Stun buildup equal to 300% of Blood Loss","Activates when Marked enemy is Heavy Stunned Activates when Marked enemy dies if they had at least 5% Heavy Stun buildup from Blood Loss Triggers blood explosion when Activated"],
+        "n":1,
+        "skill":"Bloodhound's Mark"
+      },{
+        "label":"Blood Explosion",
+        "lines":["Attack Damage: 266%","119 to 178 base Physical Damage","Cannot inflict Bleeding","Explosion radius is 2.6 metres","Gains up to 100% more damage and 100% more area of effect based on the percentage of target's Heavy Stun buildup caused by Blood Loss"],
+        "n":1,
+        "skill":"Blood Explosion"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Bloodied Blade",
+    "part":1,
+    "tabs":[{
+        "label":"Strikes",
+        "lines":["Attack Damage: 140%","1% increased Stun Threshold while Channelling","+0.8 metres to Melee Strike Range","Performs an additional main hand Hit while Dual Wielding"],
+        "n":1,
+        "skill":"Bloodied Blade"
+      },{
+        "label":"Explosion",
+        "lines":["Attack Damage: 173%","Inflicts Bleeding","Explosion radius is 1.5 metres"],
+        "n":2,
+        "skill":"Bloodied Blade"
+      },{
+        "label":"Ready Stance",
+        "lines":[],
+        "n":1,
+        "skill":"Ready Stance"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Bone Cage",
+    "part":1,
+    "tabs":[{
+        "label":"Bone Cage",
+        "lines":["Deals 148 to 222 Physical Damage","Hits are Pinning","Pins Enemies as though dealing 50% more Damage","Cage radius is 1.8 metres","Explosion radius is 1 metre","Cage duration is 1.6 seconds"],
+        "n":1,
+        "skill":"Bone Cage"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Bone Offering",
+    "part":1,
+    "tabs":[{
+        "label":"Buff",
+        "lines":["Limit 1 Bone Offering Spike","Spike duration is 8 seconds","Minions take 22% reduced damage from Hits while shielded","Absorbs first Hit dealing over 5% of Minion's maximum life","Damage reduction lingers for 3 seconds after Shield is lost"],
+        "n":1,
+        "skill":"Bone Offering"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Bonestorm",
+    "part":1,
+    "tabs":[{
+        "label":"Projectile",
+        "lines":["Deals 55 to 83 Physical Damage","Impales on Hit","200% more Impale Magnitude","Modifiers to cast speed also affect this skill's cost","Can fire up to 20 Projectiles"],
+        "n":1,
+        "skill":"Bonestorm"
+      },{
+        "label":"Explosion",
+        "lines":["Deals 42 to 63 Physical Damage","Impales on Hit","200% more Impale Magnitude","Modifiers to cast speed also affect this skill's cost","Explosion radius is 0.5 metres","40% more Area of Effect per Power Charge Consumed","+0.7 metres to explosion radius if a Power Charge was Consumed"],
+        "n":2,
+        "skill":"Bonestorm"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Briarpatch",
+    "part":1,
+    "tabs":[{
+        "label":"Briarpatch",
+        "lines":["Modifiers to Thorns damage apply to this Skill's Spell damage","Stores 1% of Physical Attack damage dealt, up to 115","Thorny Ground radius is 3 metres","Limit 1 patch of Thorny Ground","Thorny Ground duration is 6 seconds","Cannot create more than one patch of Thorny Ground every 8 seconds","Overgrown Thorny Ground deals damage 50% more frequently and expires 50% slower"],
+        "n":1,
+        "skill":"Briarpatch"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Cast on Critical",
+    "part":1,
+    "tabs":[{
+        "label":"Cast on Critical",
+        "lines":["Gains 1 Energy per Power of enemies you Critically Hit with Skills, modified by the percentage of the enemy's Ailment Threshold the Critical Hit will deal","39% increased Energy gained","Triggers all Socketed Spells and loses all Energy on reaching maximum Energy"],
+        "n":1,
+        "skill":"Cast on Critical"
+      },{
+        "label":"SupportMetaCastOnCritPlayer",
+        "lines":["Has 10 maximum Energy per 0.1 seconds of base cast time of Socketed Spells","Socketed Skills deal 20% less Damage"],
+        "n":1,
+        "skill":"SupportMetaCastOnCritPlayer"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Cast on Dodge",
+    "part":1,
+    "tabs":[{
+        "label":"Cast on Dodge",
+        "lines":["Gain 2 Energy per metre travelled while dodge rolling","39% increased Energy gained","Triggers all Socketed Spells and loses all Energy on reaching maximum Energy"],
+        "n":1,
+        "skill":"Cast on Dodge"
+      },{
+        "label":"SupportMetaCastOnDodgePlayer",
+        "lines":["Has 10 maximum Energy per 0.1 seconds of base cast time of Socketed Spells"],
+        "n":1,
+        "skill":"SupportMetaCastOnDodgePlayer"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Cast on Elemental Ailment",
+    "part":1,
+    "tabs":[{
+        "label":"Cast on Elemental Ailment",
+        "lines":["Gains 10 Energy per Power of enemies you Freeze with Hits from Skills","Gains 1 Energy per Power of enemies you Ignite with Hits from Skills, modified by the percentage of the enemy's Ailment Threshold the Ignite will deal","Gains 1 Energy per Power of enemies you Shock with Hits from Skills","39% increased Energy gained","Triggers all Socketed Spells and loses all Energy on reaching maximum Energy"],
+        "n":1,
+        "skill":"Cast on Elemental Ailment"
+      },{
+        "label":"SupportMetaCastOnElementalAilmentPlayer",
+        "lines":["Has 10 maximum Energy per 0.1 seconds of base cast time of Socketed Spells"],
+        "n":1,
+        "skill":"SupportMetaCastOnElementalAilmentPlayer"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Cast on Minion Death",
+    "part":1,
+    "tabs":[{
+        "label":"Cast on Minion Death",
+        "lines":["Gains 50 base Energy when a Minion is killed, modified by the Minion's Power","39% increased Energy gained","Triggers all Socketed Spells and loses all Energy on reaching maximum Energy"],
+        "n":1,
+        "skill":"Cast on Minion Death"
+      },{
+        "label":"SupportMetaCastOnMinionDeathPlayer",
+        "lines":["Has 10 maximum Energy per 0.1 seconds of base cast time of Socketed Spells"],
+        "n":1,
+        "skill":"SupportMetaCastOnMinionDeathPlayer"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Charge Regulation",
+    "part":1,
+    "tabs":[{
+        "label":"Charge Regulation",
+        "lines":["27% increased Critical Hit Chance while you have a Power Charge","18% more Armour, Evasion and Energy Shield while you have an Endurance Charge","18% increased Skill Speed while you have a Frenzy Charge","Consumes one of each Charge every 10 seconds"],
+        "n":1,
+        "skill":"Charge Regulation"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Charged Staff",
+    "part":1,
+    "tabs":[{
+        "label":"Buff",
+        "lines":["Buff grants 1 to 12 Added Quarterstaff Attack Lightning damage per Power Charge Consumed, up to your maximum Power Charges","Buff duration is 6 seconds per Power Charge Consumed"],
+        "n":1,
+        "skill":"Charged Staff"
+      },{
+        "label":"Shockwave",
+        "lines":["Attack Damage: 54%","Converts 80% of Physical damage to Lightning damage","Wave length is 5 metres"],
+        "n":1,
+        "skill":"Charged Shockwave"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Cloak of Darkness",
+    "part":1,
+    "tabs":[{
+        "label":"Cloak of Darkness",
+        "lines":["Gain 10 Guard per Darkness consumed","Guard duration is 4 seconds"],
+        "n":1,
+        "skill":"Cloak of Darkness"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Cluster Grenade",
+    "part":1,
+    "tabs":[{
+        "label":"Primary Grenade",
+        "lines":["Attack Damage: 319%","Detonation Time is 2 seconds","Converts 20% of Physical damage to Fire damage","Consumes 5 Heat if possible to Gain 50% of damage as Fire damage","Spends a Cooldown use per Projectile fired","Projectiles cannot Fork","Explosion radius is 2.5 metres"],
+        "n":1,
+        "skill":"Cluster Grenade"
+      },{
+        "label":"Mini Grenades",
+        "lines":["Attack Damage: 186%","Detonation Time is 3 seconds","Number of Projectiles cannot be modified","Converts 40% of Physical damage to Fire damage","Fires 18 Projectiles","Consumes 5 Heat if possible to Gain 50% of damage as Fire damage","Projectiles cannot Fork","Explosion radius is 1.4 metres"],
+        "n":2,
+        "skill":"Cluster Grenade"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Cluster Trap",
+    "part":1,
+    "tabs":[{
+        "label":"Throw",
+        "lines":[],
+        "n":1,
+        "skill":"Cluster Trap"
+      },{
+        "label":"Trap",
+        "lines":["Attack Damage: 125%","Impales 3 times on Hit","200% more Impale Magnitude","Explosion radius is 2.4 metres"],
+        "n":1,
+        "skill":"Cluster Trap"
+      },{
+        "label":"Projectiles",
+        "lines":["Attack Damage: 47%","Detonation Time is 3 seconds","Number of Projectiles cannot be modified","Fires 15 Projectiles","Impales on Hit","200% more Impale Magnitude","Projectiles cannot Fork","Fires Projectiles in a circle","Explosion radius is 1.2 metres"],
+        "n":2,
+        "skill":"Cluster Trap"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Combat Frenzy",
+    "part":1,
+    "tabs":[{
+        "label":"Combat Frenzy",
+        "lines":["Gain a Frenzy Charge when you Freeze, Electrocute or Pin an enemy, no more than once every 6.7 seconds"],
+        "n":1,
+        "skill":"Combat Frenzy"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Concussive Trap",
+    "part":1,
+    "tabs":[{
+        "label":"Throw",
+        "lines":[],
+        "n":1,
+        "skill":"Concussive Trap"
+      },{
+        "label":"Shockwave",
+        "lines":["Attack Damage: 174%","500% more Stun buildup","Knocks Back Enemies","Shockwave radius is 3.2 metres","Consumes Freeze on Hit to cause an icy blast Consumes Ignite on Hit to fire Projectiles","Gas clouds in area gain 50% more area of effect"],
+        "n":1,
+        "skill":"Concussive Trap"
+      },{
+        "label":"Icy Blast",
+        "lines":["Attack Damage: 714%","Converts 100% of Physical damage to Cold damage","Blast radius is 2 metres"],
+        "n":2,
+        "skill":"Concussive Trap"
+      },{
+        "label":"Projectiles",
+        "lines":["Attack Damage: 199%","Converts 100% of Physical damage to Fire damage","Fires 3 Projectiles","Explosion and Ignited Ground radius are 1.5 metres","Ignited Ground duration is 4 seconds"],
+        "n":3,
+        "skill":"Concussive Trap"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Contingency Plan",
+    "part":1,
+    "tabs":[{
+        "label":"Contingency Plan",
+        "lines":["Cooldown does not recover during Buff effect","Buff duration is 6 seconds","Trap Skills throw 2 additional Traps during Buff effect","+4 to Trap Limit during Buff effect","16% increased Trap Cooldown Recovery Rate during Buff effect"],
+        "n":1,
+        "skill":"Contingency Plan"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Convalescence",
+    "part":1,
+    "tabs":[{
+        "label":"Convalescence",
+        "lines":["Must be active in both Weapon Sets"],
+        "n":1,
+        "skill":"Convalescence"
+      },{
+        "label":"Convalescence",
+        "lines":["Cooldown does not recover during Buff effect","Cooldown is 30 seconds","Buff duration is 3.65 seconds"],
+        "n":1,
+        "skill":"Convalescence"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Cross Slash",
+    "part":1,
+    "tabs":[{
+        "label":"Cross Slash",
+        "lines":["Attack Damage: 162%","Gouge length is 4.7 metres","Gouge width is 1.6 metres","Flings Fragments within 7 metres"],
+        "n":1,
+        "skill":"Cross Slash"
+      },{
+        "label":"Shockwave",
+        "lines":["Attack Damage: 346%","Gouge length is 2.4 metres","Gouge width is 1.6 metres","Flings Fragments within 7 metres"],
+        "n":2,
+        "skill":"Cross Slash"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Cull The Weak",
+    "part":1,
+    "tabs":[{
+        "label":"Cull the Weak",
+        "lines":["Attack Damage: 209%","Culling Strike","Can't be Evaded","Normal and Magic monsters grant 1 Frenzy Charge Rare monsters grant 2 Frenzy Charges Unique monsters grant 3 Frenzy Charges","Dashes and Strikes 4 additional Cullable targets"],
+        "n":1,
+        "skill":"Cull the Weak"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Dark Effigy",
+    "part":1,
+    "tabs":[{
+        "label":"Dark Effigy",
+        "lines":["Totem duration is 8 seconds","Limit 1 Totem","Totem has +15% to all Elemental Resistances","Totem has +5% to Chaos Resistance"],
+        "n":1,
+        "skill":"Dark Effigy"
+      },{
+        "label":"Vile Effusion",
+        "lines":["Deals 31 to 58 Chaos Damage","Impact radius is 1.2 metres"],
+        "n":1,
+        "skill":"Vile Effusion"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Defiance Banner",
+    "part":1,
+    "tabs":[{
+        "label":"Defiance Banner",
+        "lines":[],
+        "n":1,
+        "skill":"Defiance Banner"
+      },{
+        "label":"Defiance Banner",
+        "lines":["This skill generates 50% less Glory from Unique Monsters","Requires 100 Glory to use","This skill generates 100% of Monster Power as Glory when you Hit with an Attack","Banner Aura radius is 5.5 metres","Aura grants 30% more Armour and Evasion Rating","Aura grants 30% increased movement speed","Banner duration is 10 seconds"],
+        "n":1,
+        "skill":"Defiance Banner"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Despair",
+    "part":1,
+    "tabs":[{
+        "label":"Despair",
+        "lines":["Curse applies after 1.5 seconds delay","Curse does not apply to enemies above level 72","Curse inflicts -44% to Chaos Resistance","Curse radius is 2.6 metres","Curse duration is 8.6 seconds"],
+        "n":1,
+        "skill":"Despair"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Detonate",
+    "part":1,
+    "tabs":[{
+        "label":"Detonate",
+        "lines":["Has no Sockets","Traps Triggered have 18% more area of effect","Trigger radius is 5.5 metres"],
+        "n":1,
+        "skill":"Detonate"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Detonate Dead",
+    "part":1,
+    "tabs":[{
+        "label":"Detonate Dead",
+        "lines":["Deals 85 to 128 Fire Damage","Deals Physical damage equal to 8.9% of Corpse's maximum Life","Explosion radius is 2.6 metres"],
+        "n":1,
+        "skill":"Detonate Dead"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Detonating Arrow",
+    "part":1,
+    "tabs":[{
+        "label":"Arrow",
+        "lines":["Attack Damage: 132%","Gain 120% of Damage as extra Fire Damage per Stage Maximum 4 Stages","Modifiers to Attack speed also affect this Skill's cost"],
+        "n":1,
+        "skill":"Detonating Arrow"
+      },{
+        "label":"Explosion",
+        "lines":["Modifiers to Attack speed also affect this Skill's cost","Explosion radius is 2.4 metres"],
+        "n":2,
+        "skill":"Detonating Arrow"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Devour",
+    "part":1,
+    "tabs":[{
+        "label":"Devour",
+        "lines":["Attack Damage: 162%","Up to +0.5 seconds to Attack Time based on distance travelled","Impact radius is 1.8 metres","Regenerates 195 life per enemy or Corpse consumed over 1 second","Consumes up to 2 additional Corpses near the target"],
+        "n":1,
+        "skill":"Devour"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Disengage",
+    "part":1,
+    "tabs":[{
+        "label":"Initial Strike",
+        "lines":["Attack Damage: 212%","+2.5 metres to Melee Strike Range","Grants 2 Frenzy Charges on Parried Consumption"],
+        "n":1,
+        "skill":"Disengage"
+      },{
+        "label":"Shockwave",
+        "lines":["Attack Damage: 319%","Shockwave radius is 2 metres"],
+        "n":2,
+        "skill":"Disengage"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Dread Banner",
+    "part":1,
+    "tabs":[{
+        "label":"Dread Banner",
+        "lines":[],
+        "n":1,
+        "skill":"Dread Banner"
+      },{
+        "label":"Dread Banner",
+        "lines":["This skill generates 50% less Glory from Unique Monsters","Requires 100 Glory to use","This skill generates 100% of Monster Power as Glory when you Hit with an Attack","Banner Aura radius is 5.5 metres","Aura grants +4% to all Maximum Elemental Resistances","Aura grants 60% more Elemental Ailment Threshold","Aura grants 0.5 Flask charges per second","Banner duration is 10 seconds"],
+        "n":1,
+        "skill":"Dread Banner"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Duplicity",
+    "part":1,
+    "tabs":[{
+        "label":"Duplicity",
+        "lines":["Attack Damage: 173%","Can Block Damage from enemies within 2 metres","Can Block Projectile Damage from enemies within 3 metres","Shades have 740 maximum Life","Triggers Grasp of Darkness on enemies within 2.5 metre radius"],
+        "n":1,
+        "skill":"Duplicity"
+      },{
+        "label":"Grasp of Darkness",
+        "lines":["Attack Damage: 67%","Remnants last for 12 seconds","Explosion radius is 1.8 metres","Engulfed in Darkness duration is 6 seconds"],
+        "n":1,
+        "skill":"Grasp of Darkness"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Earthquake",
+    "part":1,
+    "tabs":[{
+        "label":"Impact",
+        "lines":["Attack Damage: 93%","While Dual Wielding, both weapons Hit separately with 30% less damage","Impact radius is 1.8 metres","Jagged Ground radius is 1.8 metres","Limit 3 Jagged Ground patches","Creates Jagged Ground with 4 seconds Detonation Time"],
+        "n":1,
+        "skill":"Earthquake"
+      },{
+        "label":"Aftershock",
+        "lines":["Attack Damage: 459%","Detonation Time is 4 seconds","While Dual Wielding, both weapons Hit separately with 30% less damage","Aftershock radius is 2.8 metres"],
+        "n":2,
+        "skill":"Earthquake"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Earthrend",
+    "part":1,
+    "tabs":[{
+        "label":"Fissures",
+        "lines":["Attack Damage: 70%","10% more Attack Speed","Triggers Buried Blade at fissure end location"],
+        "n":1,
+        "skill":"Earthrend"
+      },{
+        "label":"Earthrend",
+        "lines":["Attack Damage: 70%"],
+        "n":2,
+        "skill":"Earthrend"
+      },{
+        "label":"Eruption",
+        "lines":["Attack Damage: 58%","Eruption radius is 1 metre","Blade duration is 8 seconds","Limit 12 active Blades","Blades charge for 4 seconds when Hit by Lightning beams"],
+        "n":1,
+        "skill":"Buried Blade"
+      },{
+        "label":"Charged Blades",
+        "lines":["Attack Damage: 30%","Converts 100% of Physical damage to Lightning damage","Zaps every 0.8 seconds","Zaps targets within 3.5 metre radius","Zaps 3 targets"],
+        "n":2,
+        "skill":"Buried Blade"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Echoing Strikes",
+    "part":1,
+    "tabs":[{
+        "label":"Echoing Strikes",
+        "lines":["Creates 1 afterimage, plus 1 additional afterimage per Frenzy Charge Consumed"],
+        "n":1,
+        "skill":"Echoing Strikes"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Eclipse",
+    "part":1,
+    "tabs":[{
+        "label":"Eclipse",
+        "lines":["Requires 100 Glory to use","Attacks count as being used from Stealth and expending maximum Darkness Shades' durations are paused After the first 3 seconds, drains 7.9 Darkness per second, increasing by 100% each second","80% less Darkness gained while active"],
+        "n":1,
+        "skill":"Eclipse"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Electrocution Trap",
+    "part":1,
+    "tabs":[{
+        "label":"Throw",
+        "lines":[],
+        "n":1,
+        "skill":"Electrocution Trap"
+      },{
+        "label":"Electrocution Trap",
+        "lines":["Attack Damage: 162%","Converts 100% of Physical damage to Lightning damage","Lightning damage from this skill Contributes to Electrocution Buildup","150% more Electrocution buildup","Cannot Shock","Blast radius is 2.4 metres"],
+        "n":1,
+        "skill":"Electrocution Trap"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Elemental Conflux",
+    "part":1,
+    "tabs":[{
+        "label":"Elemental Conflux",
+        "lines":["8 second duration between Element randomisations","Buff grants 53% more damage with the affected Element"],
+        "n":1,
+        "skill":"Elemental Conflux"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Elemental Invocation",
+    "part":1,
+    "tabs":[{
+        "label":"Elemental Invocation",
+        "lines":["Gains 10 Energy per Power of enemies you Freeze with Hits from Skills","Gains 1 Energy per Power of enemies you Ignite with Hits from Skills, modified by the percentage of the enemy's Ailment Threshold the Ignite will deal","Gains 1 Energy per Power of enemies you Shock with Hits from Skills","47% increased Energy gained","Maximum Energy is 500"],
+        "n":1,
+        "skill":"Elemental Invocation"
+      },{
+        "label":"SupportElementalInvocationPlayer",
+        "lines":["Socketed Spells consume 10 Energy per 0.1 seconds of base cast time when Triggered"],
+        "n":1,
+        "skill":"SupportElementalInvocationPlayer"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Elemental Sundering",
+    "part":1,
+    "tabs":[{
+        "label":"Pulse",
+        "lines":["Pulse radius is 5 metres","Consumes up to 20 Ailments"],
+        "n":1,
+        "skill":"Elemental Sundering"
+      },{
+        "label":"Cold",
+        "lines":["Attack Damage: 932%","Converts 100% of Physical damage to Cold damage","Cannot inflict Freeze, Shock or Ignite","Explosion radius is 1.6 metres"],
+        "n":2,
+        "skill":"Elemental Sundering"
+      },{
+        "label":"Fire",
+        "lines":["Attack Damage: 333%","Converts 100% of Physical damage to Fire damage","Cannot inflict Freeze, Shock or Ignite","Explosion radius is 1.6 metres"],
+        "n":3,
+        "skill":"Elemental Sundering"
+      },{
+        "label":"Lightning",
+        "lines":["Attack Damage: 373%","Converts 100% of Physical damage to Lightning damage","Cannot inflict Freeze, Shock or Ignite","Explosion radius is 1.6 metres"],
+        "n":4,
+        "skill":"Elemental Sundering"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Elemental Weakness",
+    "part":1,
+    "tabs":[{
+        "label":"Elemental Weakness",
+        "lines":["Curse applies after 1.5 seconds delay","Curse does not apply to enemies above level 72","Curse radius is 2.6 metres","Curse inflicts -53% to Elemental Resistances","Curse duration is 8.6 seconds"],
+        "n":1,
+        "skill":"Elemental Weakness"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Ember Fusillade",
+    "part":1,
+    "tabs":[{
+        "label":"Projectile",
+        "lines":["5% more Damage for each previous Ember fired in sequence","Hover duration is 1.3 seconds","Can accumulate up to 8 Embers Modifiers to number of Projectiles instead apply to number of Embers accumulated"],
+        "n":1,
+        "skill":"Ember Fusillade"
+      },{
+        "label":"Explosion",
+        "lines":["Deals 88 to 132 Fire Damage","5% more Damage for each previous Ember fired in sequence","Explosion radius is 0.9 metres"],
+        "n":2,
+        "skill":"Ember Fusillade"
+      },{
+        "label":"Beam",
+        "lines":["Deals 7 to 139 Lightning Damage","5% more Damage for each previous Ember fired in sequence","Chains 4 times"],
+        "n":3,
+        "skill":"Ember Fusillade"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Emergency Reload",
+    "part":1,
+    "tabs":[{
+        "label":"Emergency Reload",
+        "lines":["Buff Empowers bolts with 25% more damage","Number of each clip's Empowered bolts is equal to the maximum Ammunition of the clip"],
+        "n":1,
+        "skill":"Emergency Reload"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Enfeeble",
+    "part":1,
+    "tabs":[{
+        "label":"Enfeeble",
+        "lines":["Curse applies after 1.5 seconds delay","Curse does not apply to enemies above level 72","Curse radius is 2.6 metres","Curse makes targets deal 26% less Damage","Curse duration is 8.6 seconds"],
+        "n":1,
+        "skill":"Enfeeble"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Entangle",
+    "part":1,
+    "tabs":[{
+        "label":"Fissures",
+        "lines":["Deals 50 to 75 Physical Damage","Fissure length is 8 metres","Attaches Vines to enemies within 1.5 metres","Limit 7 Fissures","Fissure duration is 8 seconds","Attaches a Vine every 0.1 seconds","Overgrown fissures expire 25% slower"],
+        "n":1,
+        "skill":"Entangle"
+      },{
+        "label":"Vines",
+        "lines":["Deals 12 to 18 Physical Damage","Vines can stretch to a 2 metre length before breaking","Each attached Vine Slows enemy by 15%","Vines remain attached for up to 1 second","Can attach up to 3 Vines to each enemy","Overgrown fissures can attach up to 3 additional Vines"],
+        "n":2,
+        "skill":"Entangle"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Escape Shot",
+    "part":1,
+    "tabs":[{
+        "label":"Escape Shot",
+        "lines":["Attack Damage: 173%","Number of Projectiles cannot be modified","Converts 80% of Physical damage to Cold damage","Minimum Use Time is 0.5 seconds","495% more Magnitude of Chill inflicted","495% more Freeze Buildup","Impact radius is 2.4 metres"],
+        "n":1,
+        "skill":"Escape Shot"
+      },{
+        "label":"Ice Fragments",
+        "lines":["Attack Damage: 160%","Detonation Time is 2.5 seconds","Converts 100% of Physical damage to Cold damage","Fires 10 Projectiles","80% more Projectile Speed","Explosion radius is 2 metres"],
+        "n":1,
+        "skill":"Ice Fragments"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Eternal Rage",
+    "part":1,
+    "tabs":[{
+        "label":"Eternal Rage",
+        "lines":["Must be active in both Weapon Sets","Regenerate 3.5 Rage per second"],
+        "n":1,
+        "skill":"Eternal Rage"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Ethereal Knives",
+    "part":1,
+    "tabs":[{
+        "label":"Standard",
+        "lines":["Attack Damage: 64%","Fires 11 Projectiles","Fires 35% more Projectiles while Dual Wielding, distributed between your weapons","Impales on Hit","100% more Impale Magnitude"],
+        "n":1,
+        "skill":"Ethereal Knives"
+      },{
+        "label":"Stealth",
+        "lines":["Attack Damage: 236%","Fires 11 Projectiles","Fires 35% more Projectiles while Dual Wielding, distributed between your weapons","35% more Projectile Speed","Impales inflicted are Spectral","Does not Hit, but Impales targets as though Hitting"],
+        "n":2,
+        "skill":"Ethereal Knives"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Explosive Grenade",
+    "part":1,
+    "tabs":[{
+        "label":"Explosive Grenade",
+        "lines":["Attack Damage: 572%","Detonation Time is 3 seconds","Converts 80% of Physical damage to Fire damage","Consumes 5 Heat if possible to Gain 50% of damage as Fire damage","Spends a Cooldown use per Projectile fired","Projectiles cannot Fork","Explosion radius is 2.3 metres"],
+        "n":1,
+        "skill":"Explosive Grenade"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Explosive Spear",
+    "part":1,
+    "tabs":[{
+        "label":"Spear",
+        "lines":["Attack Damage: 116%","Detonation Time is 2.5 seconds","Number of Projectiles cannot be modified","Converts 60% of Physical damage to Fire damage","Pierces all Targets","Limit 2 lodged Spears"],
+        "n":1,
+        "skill":"Explosive Spear"
+      },{
+        "label":"Explosion",
+        "lines":["Attack Damage: 336%","Converts 100% of Physical damage to Fire damage","Explosion radius is 2.8 metres"],
+        "n":2,
+        "skill":"Explosive Spear"
+      },{
+        "label":"Frenzy-Charged",
+        "lines":["Attack Damage: 532%","Converts 100% of Physical damage to Fire damage","100% more Ignite Magnitude","Explosion length is 5.3 metres","Explosion width is 1.5 metres","Ignited Ground radius is 2 metres","Ignited Ground duration is 8 seconds","Ignited Ground Ignites targets as though dealing the explosion's damage"],
+        "n":3,
+        "skill":"Explosive Spear"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Eye of Winter",
+    "part":1,
+    "tabs":[{
+        "label":"Eye of Winter",
+        "lines":["Deals 10 to 15 Cold Damage","Fires 20 Shard Projectiles per second","Gains 50% of damage as damage of the corresponding Type when passing over an Elemental Ground Effect or Orb","Each use of this Skill deals 400% more damage with its first Hit against each enemy"],
+        "n":1,
+        "skill":"Eye of Winter"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Feral Invocation",
+    "part":1,
+    "tabs":[{
+        "label":"Feral Invocation",
+        "lines":["39% increased Energy gained","Gains 1 Energy per 20 Mana spent","Maximum Energy is 500"],
+        "n":1,
+        "skill":"Feral Invocation"
+      },{
+        "label":"SupportFeralInvocationPlayer",
+        "lines":["Consumes 10 Energy per 0.1 seconds of Base Skill Attack Time of Socketed Attacks to create a visage which uses that Attack"],
+        "n":1,
+        "skill":"SupportFeralInvocationPlayer"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Ferocious Roar",
+    "part":1,
+    "tabs":[{
+        "label":"Ferocious Roar",
+        "lines":["Empowers one Attack per 8 enemy Power in range, counting up to 64 Power","Warcry radius is 7 metres","Gain 2 Rage per enemy Power in range","Empowered Attacks Break 989 Armour on Hit"],
+        "n":1,
+        "skill":"Ferocious Roar"
+      },{
+        "label":"Socketed Warcry",
+        "lines":["Triggers Socketed Warcry instead of Ferocious Roar's effects","Socketed Skills have 50% increased Area of Effect","Socketed Skills deal 69% increased damage","Attacks Empowered by Socketed Skills deal 69% increased damage"],
+        "n":1,
+        "skill":"SupportFerociousRoarPlayer"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Fire Trap",
+    "part":1,
+    "tabs":[{
+        "label":"Throw",
+        "lines":[],
+        "n":1,
+        "skill":"Fire Trap"
+      },{
+        "label":"Fire Trap",
+        "lines":["Attack Damage: 293%","Converts 100% of Physical damage to Fire damage","Inflicts 300% more Flammability Magnitude","150% more Ignite Magnitude","Explosion radius is 2.4 metres"],
+        "n":1,
+        "skill":"Fire Trap"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Firestorm",
+    "part":1,
+    "tabs":[{
+        "label":"Firestorm",
+        "lines":["Deals 58 to 87 Fire Damage","Can Hit each enemy only once every 0.15 seconds","Impact radius is 1 metre","Storm radius is 3 metres","Storm duration is 6 seconds","One impact every 0.2 seconds","Fire Infusion grants 100% increased bolt frequency","Fire Infusion grants 100% more Damage","Fire Infusion grants +1.5 metres to storm radius","Limit 1 Firestorm"],
+        "n":1,
+        "skill":"Firestorm"
+      },{
+        "label":"Ice Bolts",
+        "lines":["Critical Hit Chance: 12.00%","Deals 50 to 75 Cold Damage","Can Hit each enemy only once every 0.15 seconds","Impact radius is 1.5 metres","One impact every 0.2 seconds"],
+        "n":2,
+        "skill":"Firestorm"
+      },{
+        "label":"Lightning Bolts",
+        "lines":["Critical Hit Chance: 9.00%","Deals 8 to 158 Lightning Damage","Can Hit each enemy only once every 0.15 seconds","Impact radius is 0.7 metres","One impact every 0.2 seconds"],
+        "n":3,
+        "skill":"Firestorm"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Flame Breath",
+    "part":1,
+    "tabs":[{
+        "label":"Flame Breath",
+        "lines":["Attack Damage: 75%","Converts 100% of Physical damage to Fire damage","Ignites from a single use of this Skill Compound","Inflicts 200% more Flammability Magnitude","60% less Ignite Magnitude","Rage cost is ignored for first 4 seconds of Channelling","Cannot gain Rage while using this Skill","Immolation radius is 2 metres","Empowered Flame Breath Gains 50% of damage as Lightning damage","Empowered Flame Breath costs 50% less Rage per second"],
+        "n":1,
+        "skill":"Flame Breath"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Flame Wall",
+    "part":1,
+    "tabs":[{
+        "label":"Wall",
+        "lines":["Wall deals 25.3 Fire Damage per second","Wall duration is 5.8 seconds","Ignites as though dealing 77 to 115 Fire damage","Wall length is 6.3 metres"],
+        "n":1,
+        "skill":"Flame Wall"
+      },{
+        "label":"Projectile Damage",
+        "lines":["Projectiles which pass through the wall deal 16 to 24 Added Fire Damage","Projectiles which pass through the Infused wall deal 2 to 38 Added Lightning Damage","Wall length is 6.3 metres"],
+        "n":2,
+        "skill":"Flame Wall"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Flash Grenade",
+    "part":1,
+    "tabs":[{
+        "label":"Flash Grenade",
+        "lines":["Attack Damage: 266%","Detonation Time is 0.85 seconds","Blinds targets Hit","500% more Stun buildup","Spends a Cooldown use per Projectile fired","Projectiles cannot Fork","Explosion radius is 3.1 metres"],
+        "n":1,
+        "skill":"Flash Grenade"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Flicker Strike",
+    "part":1,
+    "tabs":[{
+        "label":"Flicker Strike",
+        "lines":["Attack Damage: 213%","Teleports and Strikes 2 additional times per Power Charge, with 185% more Attack Speed","You cannot gain Power Charges while using this Skill"],
+        "n":1,
+        "skill":"Flicker Strike"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Forge Hammer",
+    "part":1,
+    "tabs":[{
+        "label":"Impact",
+        "lines":["Attack Damage: 431%","Creates 5 fissures","Converts 30% of Physical damage to Fire damage","While Dual Wielding, both weapons Hit separately with 30% less damage","Impact radius is 1.8 metres","Hammer duration is 12 seconds","Cooldown does not recover while the hammer is lodged"],
+        "n":1,
+        "skill":"Forge Hammer"
+      },{
+        "label":"Fissures",
+        "lines":["Attack Damage: 161%","Creates 5 fissures","Converts 100% of Physical damage to Fire damage","Aftershocks deal 40% less damage","While Dual Wielding, both weapons Hit separately with 30% less damage","Cooldown does not recover during Buff effect","Fissure duration is 8 seconds","Limit 10 Fissures"],
+        "n":2,
+        "skill":"Forge Hammer"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Fortifying Cry",
+    "part":1,
+    "tabs":[{
+        "label":"Fortifying Cry",
+        "lines":["Warcry radius is 4 metres","Guard duration is 4 seconds","Can Trigger Shield Wave once per 5 enemy Power in range, counting up to 50 Power","Grants 55 Guard for every 5 enemy Power in range, counting up to 20 Power"],
+        "n":1,
+        "skill":"Fortifying Cry"
+      },{
+        "label":"Shield Wave",
+        "lines":["Attack Damage: 133%","52 to 78 Base Off Hand Physical Damage","5 to 7 Added Physical Damage per 15 Armour on Shield","This Attack is Triggered by Fortifying Cry and counts as Empowered by it","Shockwave radius is 2 metres","Modifiers to Damage with Warcries affect this Skill"],
+        "n":1,
+        "skill":"Shield Wave"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Fragmentation Rounds",
+    "part":1,
+    "tabs":[{
+        "label":"Ammunition",
+        "lines":["+1 Bolt loaded per clip"],
+        "n":1,
+        "skill":"Load Fragmentation Rounds"
+      },{
+        "label":"Projectile",
+        "lines":["Attack Damage: 50%","Fires 10 fragments per shot","Bolts Pierce 3 Targets"],
+        "n":1,
+        "skill":"Fragmentation Rounds"
+      },{
+        "label":"Vs Frozen",
+        "lines":["Attack Damage: 932%","Converts 100% of Physical damage to Cold damage","Explosion radius is 2 metres","Consumes Freeze on enemies Hit to trigger a secondary explosion at their location Secondary explosions cannot Consume Freeze"],
+        "n":2,
+        "skill":"Fragmentation Rounds"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Freezing Mark",
+    "part":1,
+    "tabs":[{
+        "label":"Mark",
+        "lines":["Limit 1 Marked target","Hits against Marked enemy cause 32% more Freeze buildup","Marked enemy becomes Frozen when Hit while Primed for Freeze","Mark duration is 8 seconds","Buff grants 30% of damage Gained as Cold damage","Buff duration is 10 seconds"],
+        "n":1,
+        "skill":"Freezing Mark"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Freezing Salvo",
+    "part":1,
+    "tabs":[{
+        "label":"Freezing Salvo",
+        "lines":["Attack Damage: 112%","Modifiers to number of Projectiles instead apply to the number of times this skill Repeats","Converts 80% of Physical damage to Cold damage","56% more Magnitude of Chill inflicted","56% more Freeze Buildup","Maximum 10 Seals","Gains a Seal every 0.75 seconds","Impact radius is 1.2 metres"],
+        "n":1,
+        "skill":"Freezing Salvo"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Freezing Trap",
+    "part":1,
+    "tabs":[{
+        "label":"Throw",
+        "lines":[],
+        "n":1,
+        "skill":"Freezing Trap"
+      },{
+        "label":"Primary Explosion",
+        "lines":["Attack Damage: 125%","Converts 100% of Physical damage to Cold damage","300% more Freeze Buildup","Extracts an additional Impale on Hit","Explosion radius is 2 metres","Creates 7 small explosions"],
+        "n":1,
+        "skill":"Freezing Trap"
+      },{
+        "label":"Small Explosions",
+        "lines":["Attack Damage: 23%","Converts 100% of Physical damage to Cold damage","300% more Freeze Buildup","Explosion radius is 1 metre"],
+        "n":2,
+        "skill":"Freezing Trap"
+      },{
+        "label":"Ice Fragments",
+        "lines":["Attack Damage: 105%","Detonation Time is 2.5 seconds","Converts 100% of Physical damage to Cold damage","60% more Projectile Speed","Explosion radius is 1.8 metres"],
+        "n":1,
+        "skill":"Ice Fragments"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Frost Bomb",
+    "part":1,
+    "tabs":[{
+        "label":"Frost Bomb",
+        "lines":["Deals 104 to 156 Cold Damage","Detonation Time is 4 seconds","Chills Enemies as though dealing 300% more damage","Infusion Remnants you create can be collected from any distance","Initially applies 30% Elemental Exposure and 2% Exposure per pulse, up to a maximum of 50%","Pulse and explosion radius are 2.9 metres","Limit 1 Frost Bomb","Exposure duration is 8 seconds","Cannot apply Exposure to enemies of level higher than 72"],
+        "n":1,
+        "skill":"Frost Bomb"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Frost Darts",
+    "part":1,
+    "tabs":[{
+        "label":"Projectile",
+        "lines":["Deals 21 to 32 Cold Damage","Cannot cause Freeze buildup or inflict Chill","Fires 3 Projectiles"],
+        "n":1,
+        "skill":"Frost Darts"
+      },{
+        "label":"Explosion",
+        "lines":["Deals 31 to 47 Cold Damage","Cannot cause Freeze buildup or inflict Chill","Explosion radius is 1.8 metres","Each explosion creates 3 Ice Chunks"],
+        "n":2,
+        "skill":"Frost Darts"
+      },{
+        "label":"Ice Chunk",
+        "lines":["Deals 25 to 38 Cold Damage","Cannot cause Freeze buildup or inflict Chill","Number of Projectiles cannot be modified","Impact radius is 0.8 metres","Each dart creates 2 ice chunks"],
+        "n":3,
+        "skill":"Frost Darts"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Frost Wall",
+    "part":1,
+    "tabs":[{
+        "label":"Frost Wall",
+        "lines":["Deals 88 to 133 Cold Damage","50% more Magnitude of Chill inflicted","50% more Freeze Buildup","80% less damage if destroyed within 0.5 seconds by something other than you","Explosion radius is 2 metres","Ice Crystal duration is 8 seconds","Ice Crystals have 3086 maximum Life","Wall is 4.9 metres long"],
+        "n":1,
+        "skill":"Frost Wall"
+      },{
+        "label":"Lightning-Infused",
+        "lines":["Critical Hit Chance: 9.00%","Deals 11 to 210 Lightning Damage","50% more Magnitude of Chill inflicted","Explosion radius is 2.8 metres"],
+        "n":2,
+        "skill":"Frost Wall"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Frozen Locus",
+    "part":1,
+    "tabs":[{
+        "label":"Crystal",
+        "lines":["Limit 1 Ice Crystal","Ice Crystal duration is 10 seconds","Ice Crystal has 2315 maximum Life"],
+        "n":1,
+        "skill":"Frozen Locus"
+      },{
+        "label":"Explosion",
+        "lines":["Attack Damage: 399%","Converts 100% of Physical damage to Cold damage","50% more Freeze Buildup","Ice Crystal has 2315 maximum Life","Explosion radius is 3.4 metres"],
+        "n":2,
+        "skill":"Frozen Locus"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Fury of the Mountain",
+    "part":1,
+    "tabs":[{
+        "label":"Fury of the Mountain",
+        "lines":["Attack Damage: 118%","Converts 80% of Physical damage to Fire damage","Aftershocks deal 40% less damage","Modifiers to Attack speed also affect this Skill's cost","Gain 3 Rage on Hit","Fissure duration is 12 seconds","Limit 12 Fissures"],
+        "n":1,
+        "skill":"Fury of the Mountain"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Gas Arrow",
+    "part":1,
+    "tabs":[{
+        "label":"Arrow",
+        "lines":["Attack Damage: 70%","Impact radius is 1.8 metres"],
+        "n":1,
+        "skill":"Gas Arrow"
+      },{
+        "label":"Gas Cloud",
+        "lines":["Attack Damage: 457%","Inflicts Necrotic Poison on targets within the cloud as though Hitting them","Gains +20% more Radius per second, up to a maximum of +80%","Cloud radius is 1.8 metres","Cloud duration is 4 seconds"],
+        "n":2,
+        "skill":"Gas Arrow"
+      },{
+        "label":"Explosion",
+        "lines":["Attack Damage: 514%","Converts 100% of Physical damage to Fire damage","Impact radius is 1.8 metres"],
+        "n":3,
+        "skill":"Gas Arrow"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Gas Grenade",
+    "part":1,
+    "tabs":[{
+        "label":"Primary Grenade",
+        "lines":["Attack Damage: 106%","Detonation Time is 2 seconds","Spends a Cooldown use per Projectile fired","Projectiles cannot Fork","Impact radius is 1.8 metres"],
+        "n":1,
+        "skill":"Gas Grenade"
+      },{
+        "label":"Gas Cloud",
+        "lines":["Attack Damage: 457%","Inflicts Necrotic Poison on targets within the cloud as though Hitting them","Gains 25% more Radius per second, up to a maximum of 100%","Projectiles cannot Fork","Cloud radius is 1.8 metres","Cloud Duration is 6 seconds"],
+        "n":2,
+        "skill":"Gas Grenade"
+      },{
+        "label":"Explosion",
+        "lines":["Attack Damage: 479%","Converts 100% of Physical damage to Fire damage","Projectiles cannot Fork"],
+        "n":3,
+        "skill":"Gas Grenade"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Gathering Storm",
+    "part":1,
+    "tabs":[{
+        "label":"Normal Dash",
+        "lines":["Attack Damage: 299%","Converts 20% of Physical damage to Lightning damage","+1 metre to Melee Strike Range","Modifiers to Attack speed also affect this Skill's cost"],
+        "n":1,
+        "skill":"Gathering Storm"
+      },{
+        "label":"Perfect Dash",
+        "lines":["Attack Damage: 698%","Converts 70% of Physical damage to Lightning damage","+1 metre to Melee Strike Range","Modifiers to Attack speed also affect this Skill's cost"],
+        "n":2,
+        "skill":"Gathering Storm"
+      },{
+        "label":"Shockwave",
+        "lines":["Attack Damage: 299%","Converts 100% of Physical damage to Lightning damage","Modifiers to Attack speed also affect this Skill's cost","Shockwave radius is 2.2 metres"],
+        "n":3,
+        "skill":"Gathering Storm"
+      },{
+        "label":"Tempest Shockwave",
+        "lines":["Attack Damage: 598%","Converts 100% of Physical damage to Lightning damage","Modifiers to Attack speed also affect this Skill's cost","Shockwave radius is 3.2 metres Shocked Ground radius is 3.2 metres"],
+        "n":4,
+        "skill":"Gathering Storm"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Ghost Dance",
+    "part":1,
+    "tabs":[{
+        "label":"Ghost Dance",
+        "lines":["Gain a Ghost Shroud every 10.7 seconds","Modifiers to Cooldown Recovery Rate also apply to Ghost Shroud gain frequency","Maximum 3 Ghost Shrouds","When Hit, lose a Ghost Shroud Regenerate Energy Shield equal to 2% of your Evasion Rating per second if you have lost a Ghost Shroud Recently"],
+        "n":1,
+        "skill":"Ghost Dance"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Glacial Bolt",
+    "part":1,
+    "tabs":[{
+        "label":"Ammunition",
+        "lines":["+1 Bolt loaded per clip"],
+        "n":1,
+        "skill":"Load Glacial Bolt"
+      },{
+        "label":"Projectile",
+        "lines":["Converts 60% of Physical damage to Cold damage"],
+        "n":1,
+        "skill":"Glacial Bolt"
+      },{
+        "label":"Wall",
+        "lines":["Attack Damage: 160%","Converts 100% of Physical damage to Cold damage","50% more area of effect if Shattered","80% less damage if destroyed within 0.5 seconds by something other than you","Explosion radius is 1.8 metres","Wall lasts 8 seconds","Ice Crystals have 3086 maximum Life"],
+        "n":2,
+        "skill":"Glacial Bolt"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Glacial Cascade",
+    "part":1,
+    "tabs":[{
+        "label":"Wave",
+        "lines":["Attack Damage: 93%","Converts 80% of Physical damage to Cold damage","Burst radius is 0.6 metres","Wave length is 4.8 metres","Causes 8 Bursts"],
+        "n":1,
+        "skill":"Glacial Cascade"
+      },{
+        "label":"Final Burst",
+        "lines":["Attack Damage: 279%","Converts 100% of Physical damage to Cold damage","Consumes Freeze on enemies to deal 315% more Damage","Cannot Knock Enemies Back","Burst radius is 0.9 metres"],
+        "n":2,
+        "skill":"Glacial Cascade"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Gladiator's Prowess",
+    "part":1,
+    "tabs":[{
+        "label":"Strike",
+        "lines":["Attack Damage: 116%","+0.5 metres to Melee Strike Range","Both weapons Hit separately while Dual Wielding"],
+        "n":1,
+        "skill":"Gladiator's Prowess"
+      },{
+        "label":"Explosion",
+        "lines":["Attack Damage: 160%","Inflicts Bleeding","Explosion radius is 1.5 metres"],
+        "n":2,
+        "skill":"Gladiator's Prowess"
+      },{
+        "label":"Sand Disks",
+        "lines":["Attack Damage: 35%","Sends out 3 Disks","Disks Hit every 0.15 seconds","Disk radius is 0.7 metres","Disk duration is 1.4 seconds","Disks gain up to 150% more area of effect over their base duration"],
+        "n":3,
+        "skill":"Gladiator's Prowess"
+      },{
+        "label":"Ready Stance",
+        "lines":[],
+        "n":1,
+        "skill":"Ready Stance"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Grim Bargain",
+    "part":1,
+    "tabs":[{
+        "label":"Grim Bargain",
+        "lines":["Regenerate 3 Darkness per second if you've dealt a Critical Hit Recently","Skills that consume Darkness count as consuming 16% increased amount of Darkness"],
+        "n":1,
+        "skill":"Grim Bargain"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Grim Feast",
+    "part":1,
+    "tabs":[{
+        "label":"Grim Feast",
+        "lines":["Remnants last for 8 seconds","Remnants store 35% of Minion maximum Life","You can store up to 23034 collected Minion Life"],
+        "n":1,
+        "skill":"Grim Feast"
+      },{
+        "label":"Grim Resurrection",
+        "lines":[],
+        "n":1,
+        "skill":"Grim Resurrection"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Haemorrhage",
+    "part":1,
+    "tabs":[{
+        "label":"Normal Strikes",
+        "lines":["Attack Damage: 61%","Hitting a Bleeding target Ruptures Bleeding equal to 200% of Physical Hit damage dealt","+2.5 metres to Melee Strike Range","First Attack Hits separately with both weapons while Dual Wielding","20% less damage while Dual Wielding"],
+        "n":1,
+        "skill":"Haemorrhage"
+      },{
+        "label":"Final Strike",
+        "lines":["Hitting a Bleeding target Ruptures Bleeding equal to 400% of Physical Hit damage dealt","25% less Attack Speed","+4.8 metres to Melee Strike Range","While Dual Wielding, both weapons Hit separately with 20% less damage"],
+        "n":2,
+        "skill":"Haemorrhage"
+      },{
+        "label":"Explosion",
+        "lines":["Attack Damage: 35%","20% less damage while Dual Wielding","Explosion radius is 1.4 metres"],
+        "n":3,
+        "skill":"Haemorrhage"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Hailstorm Rounds",
+    "part":1,
+    "tabs":[{
+        "label":"Ammunition",
+        "lines":["150% more Reload speed","Can store up to 44 Bolts"],
+        "n":1,
+        "skill":"Load Hailstorm Rounds"
+      },{
+        "label":"Impact",
+        "lines":["Attack Damage: 157%","Converts 80% of Physical damage to Cold damage","139% more Magnitude of Chill inflicted","139% more Freeze Buildup","Can Hit each enemy only once every 0.2 seconds","Impact radius is 1 metre","Rain radius is 4 metres"],
+        "n":1,
+        "skill":"Hailstorm Rounds"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Hammer of the Gods",
+    "part":1,
+    "tabs":[{
+        "label":"Hammer of the Gods",
+        "lines":["Attack Damage: 1242%","Requires 20 Glory to use","This skill generates 100% of Monster Power as Glory when you Heavy Stun a target","Can't be Evaded","While Dual Wielding, both weapons Hit separately with 30% less damage","Impact radius is 2.4 metres","Hammerfall delay is 2.5 seconds"],
+        "n":1,
+        "skill":"Hammer of the Gods"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Hand of Chayula",
+    "part":1,
+    "tabs":[{
+        "label":"Strike",
+        "lines":["Attack Damage: 156%","Converts 73% of Physical damage to Chaos damage","Can't be Evaded"],
+        "n":1,
+        "skill":"Hand of Chayula"
+      },{
+        "label":"Support",
+        "lines":["100% increased duration of socketed Curses","26% increased Effect of Socketed Marks"],
+        "n":1,
+        "skill":"SupportHandOfChayulaPlayer"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Herald of Ash",
+    "part":1,
+    "tabs":[{
+        "label":"Buff",
+        "lines":["Ignite surrounding enemies if Overkill damage is at least 20% of enemy's maximum Life"],
+        "n":1,
+        "skill":"Herald of Ash"
+      },{
+        "label":"Explosion",
+        "lines":["Always Ignites","Explosion radius is 1.2 metres","Ignites as though dealing 43% of Overkill damage as unscalable Fire damage"],
+        "n":2,
+        "skill":"Herald of Ash"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Herald of Blood",
+    "part":1,
+    "tabs":[{
+        "label":"Buff",
+        "lines":["Buff grants 20% increased Magnitude of Bleeding you inflict","Enemies with Blood Loss you kill explode"],
+        "n":1,
+        "skill":"Herald of Blood"
+      },{
+        "label":"Explosion",
+        "lines":["Critical Hit Chance: 5.00%","65 to 97 base Physical Damage","Can't be Evaded","Explosion radius is 1.5 metres","Deals 15% of exploded enemy's Blood Loss as unscalable Physical Attack Damage"],
+        "n":2,
+        "skill":"Herald of Blood"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Herald of Ice",
+    "part":1,
+    "tabs":[{
+        "label":"Buff",
+        "lines":["Enemies you Shatter explode"],
+        "n":1,
+        "skill":"Herald of Ice"
+      },{
+        "label":"Explosion",
+        "lines":["Attack Damage: 186%","Can't be Evaded","Explosion radius is 1.6 metres","100% of Explosion Physical Damage Converted to Cold Damage"],
+        "n":2,
+        "skill":"Herald of Ice"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Herald of Plague",
+    "part":1,
+    "tabs":[{
+        "label":"Herald of Plague",
+        "lines":["23% chance to Hinder enemies on spreading Poison to them","Each Poison affecting enemies you kill is Spread to 4 enemies within 1.7 metres"],
+        "n":1,
+        "skill":"Herald of Plague"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Herald of Thunder",
+    "part":1,
+    "tabs":[{
+        "label":"Buff",
+        "lines":["Lightning Bolts strike the targets of your next 3 Attack Hits after killing a Shocked enemy with Attack damage"],
+        "n":1,
+        "skill":"Herald of Thunder"
+      },{
+        "label":"Bolt",
+        "lines":["Attack Damage: 80%","Can't be Evaded","Bolt impact radius is 1 metre","100% of Bolt Physical Damage Converted to Lightning Damage"],
+        "n":2,
+        "skill":"Herald of Thunder"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Hexblast",
+    "part":1,
+    "tabs":[{
+        "label":"Hexblast",
+        "lines":["Deals 109 to 202 Chaos Damage","Explosion radius is 2 metres","Explodes a Curse on enemies in a 2 metre radius","100% more explosion area of effect if at least 50% of removed Curse duration had expired","Deals 200% more damage if at least 50% of removed Curse duration had expired","Maximum 10 Explosions per cast"],
+        "n":1,
+        "skill":"Hexblast"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Ice Shards",
+    "part":1,
+    "tabs":[{
+        "label":"Ammunition",
+        "lines":["+16 Bolts loaded per clip"],
+        "n":1,
+        "skill":"Load Ice Shards"
+      },{
+        "label":"Projectile",
+        "lines":["Attack Damage: 20%","Converts 60% of Physical damage to Cold damage","Cannot Chain"],
+        "n":1,
+        "skill":"Ice Shards"
+      },{
+        "label":"Shard",
+        "lines":["Attack Damage: 53%","Converts 100% of Physical damage to Cold damage","Chills Enemies as though dealing 330% more damage","Explosion radius is 2.5 metres","Shard duration is 10 seconds","Shards arm after 1.5 seconds","Shards deal up to 400% more damage 2 seconds after arming","Maximum 16 active shards"],
+        "n":2,
+        "skill":"Ice Shards"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Ice-Tipped Arrows",
+    "part":1,
+    "tabs":[{
+        "label":"Ice-Tipped Arrows",
+        "lines":["Empowers 4 Attacks"],
+        "n":1,
+        "skill":"Ice-Tipped Arrows"
+      },{
+        "label":"Ice Fragments",
+        "lines":["Attack Damage: 140%","Detonation Time is 2.5 seconds","Converts 100% of Physical damage to Cold damage","Fires 5 Projectiles","50% more Projectile Speed","Explosion radius is 1.8 metres"],
+        "n":1,
+        "skill":"Ice Fragments"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Incendiary Shot",
+    "part":1,
+    "tabs":[{
+        "label":"Ammunition",
+        "lines":["+1 Bolt loaded per clip"],
+        "n":1,
+        "skill":"Load Incendiary Shot"
+      },{
+        "label":"Projectile",
+        "lines":["Attack Damage: 27%","Ignites you inflict with this skill deal Damage 200% more rapidly","Converts 80% of Physical damage to Fire damage","Inflicts 300% more Flammability Magnitude","Consumes 5 Heat if possible to gain 100% more Ignite Magnitude","Bolts shatter on impact, dealing Damage in a 2 metre cone","Fires 10 fragments per shot","30% more Ignite duration for each Fragment in a single hit"],
+        "n":1,
+        "skill":"Incendiary Shot"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Incinerate",
+    "part":1,
+    "tabs":[{
+        "label":"Incinerate",
+        "lines":["Cone length is 5.8 metres","Ignites from a single use of this Skill Compound if not from Ignited Ground","Deals 85.7 Fire Damage per second","Gains 5 milliseconds of fuel per Mana spent","Can store up to 5 seconds of fuel","Ignites as though dealing 35 to 53 Fire damage, every 0.075 seconds"],
+        "n":1,
+        "skill":"Incinerate"
+      },{
+        "label":"Ignited Ground",
+        "lines":["Ignited Ground duration is 8 seconds","Ignites as though dealing 388 to 582 Fire damage"],
+        "n":2,
+        "skill":"Incinerate"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Infernal Cry",
+    "part":1,
+    "tabs":[{
+        "label":"Infernal Cry",
+        "lines":["Empowers one Attack per 10 enemy Power in range, counting up to 50 Power","Empowered Attacks Gain 43% of damage as extra Fire damage","Warcry radius is 4 metres","Destabilises Enemies for 8 seconds"],
+        "n":1,
+        "skill":"Infernal Cry"
+      },{
+        "label":"Combust",
+        "lines":["Attack Damage: 125%","Converts 100% of Physical damage to Fire damage","Deals 10% more Fire Damage per 1 Power of exploding Corpse","Explosion radius is 1.6 metres"],
+        "n":1,
+        "skill":"Combust"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Intimidate",
+    "part":1,
+    "tabs":[{
+        "label":"Intimidate",
+        "lines":["Empowers one Attack per 10 enemy Power in range, counting up to 50 Power","Intimidates enemies for 8 seconds","Warcry radius is 4 metres","Empowered Attacks Trigger a Shockwave on up to the first 6 enemies Hit"],
+        "n":1,
+        "skill":"Intimidate"
+      },{
+        "label":"Shockwave",
+        "lines":["100% more Stun buildup","Explosion radius is 1.4 metres"],
+        "n":1,
+        "skill":"Shockwave"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Iron Ward",
+    "part":1,
+    "tabs":[{
+        "label":"Iron Ward",
+        "lines":["Stores 360% of mitigated Physical damage, up to 5555"],
+        "n":1,
+        "skill":"Iron Ward"
+      },{
+        "label":"Iron Ward",
+        "lines":["200% more Stun buildup","Nova radius is 6 metres","Stored damage grants up to 200% more Area of Effect"],
+        "n":1,
+        "skill":"Iron Ward"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Jagged Edge",
+    "part":1,
+    "tabs":[{
+        "label":"Jagged Edge",
+        "lines":["Grants 2 to 3 added Physical Damage with Melee Attacks per Shard","Shard duration is 8 seconds","Maximum 15 shards"],
+        "n":1,
+        "skill":"Jagged Edge"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Lightning Conduit",
+    "part":1,
+    "tabs":[{
+        "label":"Lightning Conduit",
+        "lines":["Deals 57 to 170 Lightning Damage","10% more damage with Hits per 5% Shock Effect on Enemy","Cone length is 10 metres","2 additional bolts if a Shocked enemy is in the target area"],
+        "n":1,
+        "skill":"Lightning Conduit"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Lightning Rod",
+    "part":1,
+    "tabs":[{
+        "label":"Lightning Rod",
+        "lines":["Attack Damage: 65%","Converts 100% of Physical damage to Lightning damage","Burst radius is 2 metres","Maximum Arrow duration is 20 seconds","Arrow disappears after being Chained to 8 times","Maximum 10 active Arrows"],
+        "n":1,
+        "skill":"Lightning Rod"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Lightning Warp",
+    "part":1,
+    "tabs":[{
+        "label":"Lightning Warp",
+        "lines":["Deals 23 to 439 Lightning Damage","Explosion and Shocked Ground radius are 3 metres","Shocked Ground duration is 8 seconds","Debuff duration is 6 seconds"],
+        "n":1,
+        "skill":"Lightning Warp"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Lingering Illusion",
+    "part":1,
+    "tabs":[{
+        "label":"Buff",
+        "lines":[],
+        "n":1,
+        "skill":"Lingering Illusion"
+      },{
+        "label":"Illusion",
+        "lines":["Illusions have 1% of your maximum Life","Remnants last for 5 seconds","Illusion duration is 3 seconds","52% chance to create an additional Remnant"],
+        "n":1,
+        "skill":""
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Living Bomb",
+    "part":1,
+    "tabs":[{
+        "label":"Living Bomb",
+        "lines":["Deals 195 to 292 Fire Damage","Infusion Remnants you create can be collected from any distance","Explosion radius is 2.5 metres","Seed duration is 15 seconds","Limit 1 active Seed","Explodes after enemy is dealt damage equal to 200% of its Ailment Threshold"],
+        "n":1,
+        "skill":"Living Bomb"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Lunar Blessing",
+    "part":1,
+    "tabs":[{
+        "label":"Lunar Blessing",
+        "lines":["Knocks back enemies in a 4 metre radius","Buff duration is 5 seconds, plus 0.2 seconds per Rage spent","Buff grants 53% of damage Gained as Cold damage"],
+        "n":1,
+        "skill":"Lunar Blessing"
+      },{
+        "label":"Moonbeam",
+        "lines":["Attack Damage: 162%","Converts 100% of Physical damage to Cold damage","Impact radius is 1.6 metres","Calls down a Moonbeam on the target Hit and up to 4 other targets within 6 metres"],
+        "n":1,
+        "skill":"Moonbeam"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Magma Barrier",
+    "part":1,
+    "tabs":[{
+        "label":"Buff",
+        "lines":["Fully imbues Shield in 4 seconds","Modifiers to Cooldown Recovery Rate also apply to Imbuement rate","Grants 25% increased Block chance"],
+        "n":1,
+        "skill":"Magma Barrier"
+      },{
+        "label":"Magma Spray",
+        "lines":["Attack Damage: 453%","5 to 7 Added Fire damage per 15 Armour on Shield","5 to 7 Added Fire damage per 15 Evasion on Shield","63 to 94 Base Off Hand Fire Damage","Magma Spray radius is 2.8 metres"],
+        "n":1,
+        "skill":"Magma Spray"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Magnetic Salvo",
+    "part":1,
+    "tabs":[{
+        "label":"Impact",
+        "lines":["Attack Damage: 116%","Converts 80% of Physical damage to Lightning damage","Impact radius is 1 metre","Fires up to 8 missiles"],
+        "n":1,
+        "skill":"Magnetic Salvo"
+      },{
+        "label":"Explosion",
+        "lines":["Attack Damage: 186%","Converts 100% of Physical damage to Lightning damage","Fires 8 Arrows","Explosion radius is 2.4 metres"],
+        "n":2,
+        "skill":"Magnetic Salvo"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Mana Remnants",
+    "part":1,
+    "tabs":[{
+        "label":"Mana Remnants",
+        "lines":["Remnants last for 8 seconds","25% chance to spawn a Remnant on killing an enemy affected by an Elemental Ailment","Spawn a Remnant on Critically Hitting a target affected by an Elemental Ailment, no more than once every 2 seconds","Each Remnant grants 186 Mana"],
+        "n":1,
+        "skill":"Mana Remnants"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Mana Tempest",
+    "part":1,
+    "tabs":[{
+        "label":"Mana Tempest",
+        "lines":["Cooldown does not recover during Buff effect","Effects of Mana Tempest linger for 2 seconds after leaving the Tempest","Empowered Spells Gain 66% of damage as Lightning Damage","Empowered Spells Split to 2 additional targets","30% of Mana and Life spent while in the storm is added to this Skill's Mana Cost per Second"],
+        "n":1,
+        "skill":"Mana Tempest"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Mantra of Destruction",
+    "part":1,
+    "tabs":[{
+        "label":"Mantra of Destruction",
+        "lines":["Requires 8 Combo to use","Empowered Attack gains 63% of Damage as Chaos","Purple Flames of Chayula Duration is 20 seconds"],
+        "n":1,
+        "skill":"Mantra of Destruction"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Molten Forge",
+    "part":1,
+    "tabs":[{
+        "label":"Forge Slam",
+        "lines":["Attack Damage: 240%","While Dual Wielding, both weapons Hit separately with 35% less damage","Impact radius is 2.4 metres","Anvil fall delay is 1 second"],
+        "n":1,
+        "skill":"Molten Forge"
+      },{
+        "label":"Anvil",
+        "lines":["Limit 1 Anvil","Anvil is destroyed after 6 Hits","Anvil duration is 10 seconds","Gain 1 Forged in Flame when you Hit the Anvil with a Strike"],
+        "n":1,
+        "skill":"Molten Forge"
+      },{
+        "label":"Shockwave",
+        "lines":["Attack Damage: 124%","Converts 30% of Physical damage to Fire damage","While Dual Wielding, both weapons Hit separately with 35% less damage","Shockwave radius is 2.4 metres","30% more Area of Effect per 0.1 metres of Knockback the triggering Hit would have caused","Shockwave can be triggered once every 0.3 seconds","Gains 50% of Physical Damage as Extra Fire Damage while the Anvil is Ignited"],
+        "n":2,
+        "skill":"Molten Forge"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Mortar Cannon",
+    "part":1,
+    "tabs":[{
+        "label":"Mortar Cannon",
+        "lines":["Totem duration is 12 seconds","Limit 1 Totem","Totem has +15% to all Elemental Resistances","Totem has +5% to Chaos Resistance"],
+        "n":1,
+        "skill":"Mortar Cannon"
+      },{
+        "label":"SupportMortarCannonPlayer",
+        "lines":["Socketed Skills have 200% increased Cooldown Recovery Rate","Socketed Skills have 50% less Mana Cost","Socketed Skills' base Cooldown times are added to Mortar Cannon's Cooldown","Socketed Skills have 50% less Attack speed","Socketed Skills deal 50% less damage"],
+        "n":1,
+        "skill":"SupportMortarCannonPlayer"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Nightmare",
+    "part":1,
+    "tabs":[{
+        "label":"Nightmare",
+        "lines":["Attack Damage: 70%","Generate 10 Glory for each Shade you create","Requires 100 Glory to use","Demon Shade duration is 15 seconds"],
+        "n":1,
+        "skill":"Nightmare"
+      },{
+        "label":"Shade Whip",
+        "lines":["Attack Damage: 116%","30% more attack speed while Dual Wielding"],
+        "n":1,
+        "skill":"Shade Whip"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Null Trap",
+    "part":1,
+    "tabs":[{
+        "label":"Throw",
+        "lines":[],
+        "n":1,
+        "skill":"Null Trap"
+      },{
+        "label":"Null Trap",
+        "lines":["Attack Damage: 312%","Converts 100% of Physical damage to Chaos damage","Explosion radius is 3.2 metres"],
+        "n":1,
+        "skill":"Null Trap"
+      },{
+        "label":"Grasp of Darkness",
+        "lines":["Attack Damage: 67%","Remnants last for 12 seconds","Explosion radius is 1.8 metres","Engulfed in Darkness duration is 6 seconds"],
+        "n":1,
+        "skill":"Grasp of Darkness"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Oil Barrage",
+    "part":1,
+    "tabs":[{
+        "label":"Base",
+        "lines":["Attack Damage: 209%","Fires 3 Projectiles","Modifiers to Attack speed also affect this Skill's cost","Oil Slows enemy movement speed by 20%","Oil applies Exposure, lowering Total Elemental Resistances by 30%","Oil spray radius is 2.1 metres","Oil Duration is 6 seconds","Channelling ends after one group of Projectiles"],
+        "n":1,
+        "skill":"Oil Barrage"
+      },{
+        "label":"Oil Ground",
+        "lines":["Converts 100% of Physical damage to Fire damage","Once Ignited, Oil Ground adds 100% of this Attack's Fire Damage as unscalable Damage to the Ignite","Oil Slows enemy movement speed by 20%","Oil applies Exposure, lowering Total Elemental Resistances by 30%","Oil Ground radius is 2.1 metres","Oil Ground Duration is 6 seconds"],
+        "n":2,
+        "skill":"Oil Barrage"
+      },{
+        "label":"Empowered",
+        "lines":["Attack Damage: 233%","Converts 40% of Physical damage to Lightning damage","Fires 3 Projectiles","Cannot Chain","Oil Slows enemy movement speed by 20%","Oil applies Exposure, lowering Total Elemental Resistances by 30%","Impact radius is 2.1 metres","Oil duration is 6 seconds","Consumes a Power Charge every 1.5 seconds to continue Channelling","You cannot gain Power Charges while using this Skill"],
+        "n":3,
+        "skill":"Oil Barrage"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Oil Grenade",
+    "part":1,
+    "tabs":[{
+        "label":"Primary Grenade",
+        "lines":["Attack Damage: 266%","Detonation Time is 1.6 seconds","Spends a Cooldown use per Projectile fired","Projectiles cannot Fork","Oil Slows enemy movement speed by 40%","Oil applies Exposure, lowering Total Elemental Resistances by 30%","Damage and Oil spray radius is 2.4 metres","Oil Duration is 6 seconds"],
+        "n":1,
+        "skill":"Oil Grenade"
+      },{
+        "label":"Oil Ground",
+        "lines":["Detonation Time is 1.6 seconds","Converts 100% of Physical damage to Fire damage","Once Ignited, Oil Ground adds 150% of this Attack's Fire Damage as unscalable Damage to the Ignite","Projectiles cannot Fork","Oil Slows enemy movement speed by 40%","Oil applies Exposure, lowering Total Elemental Resistances by 30%","Oil Ground is 2.4 metres","Oil Ground Duration is 6 seconds"],
+        "n":2,
+        "skill":"Oil Grenade"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Orb of Storms",
+    "part":1,
+    "tabs":[{
+        "label":"Orb of Storms",
+        "lines":["Deals 6 to 114 Lightning Damage","Fires a bolt every 4 seconds, and when you cast a Spell near the Orb","Infusion Remnants you create can be collected from any distance","Chains 4 times","Orb expires after firing 6 bolts","Orb radius is 3.6 metres","Orb duration is 12 seconds","Limit 1 Orb of Storms"],
+        "n":1,
+        "skill":"Orb of Storms"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Overwhelming Presence",
+    "part":1,
+    "tabs":[{
+        "label":"Overwhelming Presence",
+        "lines":["Enemies in your Presence have 21% less Elemental Ailment Threshold","Enemies in your Presence have 22% less Stun Threshold"],
+        "n":1,
+        "skill":"Overwhelming Presence"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Pain Offering",
+    "part":1,
+    "tabs":[{
+        "label":"Pain Offering",
+        "lines":["Limit 1 Pain Offering Spike","Minion Aura radius is 6 metres","Spike duration is 6 seconds","Aura grants Minions 26% increased Attack and Cast Speed","Aura grants Minions 46% increased damage"],
+        "n":1,
+        "skill":"Pain Offering"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Perfect Strike",
+    "part":1,
+    "tabs":[{
+        "label":"Normal Strikes",
+        "lines":["Attack Damage: 256%","Converts 40% of Physical damage to Fire damage","While Dual Wielding, both weapons Hit separately with 30% less damage Modifiers to Attack speed also affect this Skill's cost"],
+        "n":1,
+        "skill":"Perfect Strike"
+      },{
+        "label":"Perfect Strike",
+        "lines":["Attack Damage: 845%","Converts 80% of Physical damage to Fire damage","+3.5 metres to Melee Strike Range","While Dual Wielding, both weapons Hit separately with 30% less damage Modifiers to Attack speed also affect this Skill's cost"],
+        "n":2,
+        "skill":"Perfect Strike"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Perforate",
+    "part":1,
+    "tabs":[{
+        "label":"Strikes",
+        "lines":["Attack Damage: 105%","+0.5 metres to Melee Strike Range","Second and third Attack Hit separately with both weapons while Dual Wielding","20% less damage while Dual Wielding"],
+        "n":1,
+        "skill":"Perforate"
+      },{
+        "label":"Drill",
+        "lines":["Attack Damage: 37%","400% more Magnitude of Bleeding inflicted","Inflicts Bleeding","20% less damage while Dual Wielding","Drill Length is 3.2 metres","100% more Area of Effect with Two-Handed Weapons","Drill Hits every 0.15 seconds"],
+        "n":2,
+        "skill":"Perforate"
+      },{
+        "label":"Blood Waves",
+        "lines":["Attack Damage: 198%","Inflicts Bleeding","While Dual Wielding, both weapons Hit separately with 20% less damage","Wave radius is 1 metre","Sends out 5 waves in a nova"],
+        "n":3,
+        "skill":"Perforate"
+      },{
+        "label":"Sand Disks",
+        "lines":["Attack Damage: 116%","While Dual Wielding, both weapons Hit separately with 20% less damage","Disks Hit every 0.15 seconds","Disk radius is 0.5 metres","Disk duration is 0.4 seconds","Sends out 1 Disk per side","Disks gain up to 150% more area of effect over their base duration"],
+        "n":4,
+        "skill":"Perforate"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Permafrost Bolts",
+    "part":1,
+    "tabs":[{
+        "label":"Ammunition",
+        "lines":["+1 Bolt loaded per clip"],
+        "n":1,
+        "skill":"Load Permafrost Bolts"
+      },{
+        "label":"Projectile",
+        "lines":["Attack Damage: 38%","Pierces 3 targets","Converts 80% of Physical damage to Cold damage","408% more Magnitude of Chill inflicted","408% more Freeze Buildup","Bolts shatter on impact, dealing Damage in a 2.7 metre cone","Fires 10 fragments per shot"],
+        "n":1,
+        "skill":"Permafrost Bolts"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Pestilent Volley",
+    "part":1,
+    "tabs":[{
+        "label":"Projectiles",
+        "lines":["Attack Damage: 47%","Detonation Time is 0.6 seconds","Fires 6 Projectiles","Cannot Chain","Projectiles are distributed between your weapons while Dual Wielding","Explosion radius is 0.6 metres, +1 metre if lodged in a Poisoned target"],
+        "n":1,
+        "skill":"Pestilent Volley"
+      },{
+        "label":"Gas Cloud",
+        "lines":["Gains 20% more Radius per second, up to a maximum of 80%","Cloud duration is 8 seconds","Spreads strongest Poison on target to enemies in the cloud as Necrotic Poison"],
+        "n":2,
+        "skill":"Pestilent Volley"
+      },{
+        "label":"Gas Explosion",
+        "lines":["Attack Damage: 586%","Converts 100% of Physical damage to Fire damage"],
+        "n":3,
+        "skill":"Pestilent Volley"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Plague Bearer",
+    "part":1,
+    "tabs":[{
+        "label":"Plague Bearer",
+        "lines":["Stores 6% of damage per second of Poisons, up to 5555 Deals unscalable Physical damage equal to the stored Poison"],
+        "n":1,
+        "skill":"Plague Bearer"
+      },{
+        "label":"Plague Bearer",
+        "lines":["100% chance to Poison on Hit","Poison inflicted is Necrotic","80% less Stun buildup","Nova radius is 1.8 metres","Stored Poison grants up to 600% more Area of Effect"],
+        "n":1,
+        "skill":"Plague Bearer"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Plasma Blast",
+    "part":1,
+    "tabs":[{
+        "label":"Ammunition",
+        "lines":["1 Bolt loaded per clip"],
+        "n":1,
+        "skill":"Load Plasma Blast"
+      },{
+        "label":"Projectile",
+        "lines":["Attack Damage: 2210%","Converts 80% of Physical damage to Lightning damage","Pierces all Targets","50% increased Magnitude of Shock inflicted"],
+        "n":1,
+        "skill":"Plasma Blast"
+      },{
+        "label":"Explosion",
+        "lines":["Attack Damage: 799%","Converts 100% of Physical damage to Lightning damage","50% increased Magnitude of Shock inflicted","Explosion radius is 3.2 metres"],
+        "n":2,
+        "skill":"Plasma Blast"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Poison Trap",
+    "part":1,
+    "tabs":[{
+        "label":"Throw",
+        "lines":[],
+        "n":1,
+        "skill":"Poison Trap"
+      },{
+        "label":"Gas Cloud",
+        "lines":["Attack Damage: 457%","Inflicts Necrotic Poison on targets within the cloud as though Hitting them","Gains 10% more Radius per second, up to a maximum of 40%","Cloud radius is 1.6 metres","Cloud duration is 8 seconds"],
+        "n":1,
+        "skill":"Poison Trap"
+      },{
+        "label":"Explosion",
+        "lines":["Attack Damage: 436%","Converts 100% of Physical damage to Fire damage","Inflicts 100% more Flammability Magnitude"],
+        "n":2,
+        "skill":"Poison Trap"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Poisonburst Arrow",
+    "part":1,
+    "tabs":[{
+        "label":"Arrow",
+        "lines":["Attack Damage: 205%"],
+        "n":1,
+        "skill":"Poisonburst Arrow"
+      },{
+        "label":"Poison Burst",
+        "lines":["Poison inflicted by this Skill is affected by Modifiers to Skill Effect Duration","Does not Hit, but Poisons targets as though Hitting them","Burst radius is 2.1 metres","Poison duration is 4 seconds"],
+        "n":2,
+        "skill":"Poisonburst Arrow"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Pounce",
+    "part":1,
+    "tabs":[{
+        "label":"Pounce",
+        "lines":["Attack Damage: 233%","Minimum Use Time is 0.5 seconds","Impact radius is 2 metres"],
+        "n":1,
+        "skill":"Pounce"
+      },{
+        "label":"Support",
+        "lines":[],
+        "n":1,
+        "skill":"SupportWolfPouncePlayer"
+      },{
+        "label":"Predator's Mark",
+        "lines":["Limit 1 Marked target","Mark duration is 8 seconds","Marked target takes 3% increased damage for each of its enemies within 6 metres of it, up to 45%"],
+        "n":1,
+        "skill":"Predator's Mark"
+      },{
+        "label":"Summon Wolf",
+        "lines":["Limit 6 Summoned Wolves","Summons +1 Wolf if Marked target is Unique"],
+        "n":1,
+        "skill":"Summon Wolf"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Primal Strikes",
+    "part":1,
+    "tabs":[{
+        "label":"Normal Strikes",
+        "lines":["Attack Damage: 186%","Converts 40% of Physical damage to Lightning damage","+0.5 metres to Melee Strike Range"],
+        "n":1,
+        "skill":"Primal Strikes"
+      },{
+        "label":"Spirits",
+        "lines":["Attack Damage: 299%","Converts 100% of Physical damage to Lightning damage","Charge length is 8.6 metres","Charge width is 1.8 metres"],
+        "n":2,
+        "skill":"Primal Strikes"
+      },{
+        "label":"Final Strike",
+        "lines":["Attack Damage: 233%","Inflict Elemental Exposure on Hit, lowering Total Elemental Resistances by 50%","35% less Attack Speed","Converts 60% of Physical damage to Lightning damage","+1.8 metres to Melee Strike Range","Consume Shock on Hit"],
+        "n":3,
+        "skill":"Primal Strikes"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Profane Ritual",
+    "part":1,
+    "tabs":[{
+        "label":"Profane Ritual",
+        "lines":["Deals 264 Chaos damage per second","Inflicts 132 Decay per second","Limit 5 active rituals","Modifiers to Spell Damage apply to Debuff's Damage over Time","Ritual radius is 2.2 metres","Ritual duration is 2 seconds"],
+        "n":1,
+        "skill":"Profane Ritual"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Projected Mirage",
+    "part":1,
+    "tabs":[{
+        "label":"Projected Mirage",
+        "lines":[],
+        "n":1,
+        "skill":"Projected Mirage"
+      },{
+        "label":"SupportMirageArcherPlayer",
+        "lines":["Socketed Skills cannot consume Charges"],
+        "n":1,
+        "skill":"SupportMirageArcherPlayer"
+      },{
+        "label":"Mirage",
+        "lines":["Mirage duration is 5.7 seconds"],
+        "n":1,
+        "skill":"Projected Mirage"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Raging Spirits",
+    "part":1,
+    "tabs":[{
+        "label":"Raging Spirits",
+        "lines":["Minions from this skill convert 70% of Physical Damage to Fire Damage","Limit 10 Summoned Raging Spirits","Fire Area Spells summon a Spirit per 1.5 metres of radius Projectiles from Fire Spells summon a Spirit on hit","Maximum 2 Spirits summoned per Spell cast","Spirit duration is 5 seconds"],
+        "n":1,
+        "skill":"Raging Spirits"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Rain of Arrows",
+    "part":1,
+    "tabs":[{
+        "label":"Rain of Arrows",
+        "lines":["Attack Damage: 125%","Fires 36 Arrows","Can Hit each enemy only once every 0.12 seconds","Rain radius is 3.6 metres","Arrow impact radius is 0.7 metres","Maximum 1 arrow rain","One arrow lands every 0.08 seconds","Fires 150% more Arrows if a Frenzy Charge was consumed","Modifiers to Projectile speed apply to arrow landing frequency"],
+        "n":1,
+        "skill":"Rain of Arrows"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Rain of Steel",
+    "part":1,
+    "tabs":[{
+        "label":"Rain of Steel",
+        "lines":["Attack Damage: 249%","Requires 40 Glory to use","This skill generates 200% of Monster Power as Glory when you Heavy Stun a target","Fires 15 Projectiles which Trigger Buried Blade on impact","+5 to Limit for Buried Blade Triggered this way","Storm length is 9 metres","Storm width is 3 metres","Impact radius is 0.8 metres"],
+        "n":1,
+        "skill":"Rain of Steel"
+      },{
+        "label":"Eruption",
+        "lines":["Attack Damage: 58%","Eruption radius is 1 metre","Blade duration is 8 seconds","Limit 17 active Blades","Blades charge for 4 seconds when Hit by Lightning beams"],
+        "n":1,
+        "skill":"Buried Blade"
+      },{
+        "label":"Charged Blades",
+        "lines":["Attack Damage: 30%","Converts 100% of Physical damage to Lightning damage","Zaps every 0.8 seconds","Zaps targets within 3.5 metre radius","Zaps 3 targets"],
+        "n":2,
+        "skill":"Buried Blade"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Raise Zombie",
+    "part":1,
+    "tabs":[{
+        "label":"Minion Info",
+        "lines":["Limit 10 Raised Zombies","Zombie duration is 20 seconds","Empowered Zombies take 30% less damage","Empowered Zombies deal 189% more damage with Hits","Empowered Zombies have 25% more movement speed"],
+        "n":1,
+        "skill":"Raise Zombie"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Rake",
+    "part":1,
+    "tabs":[{
+        "label":"Dash",
+        "lines":["Attack Damage: 125%","+0.2 metres to Melee Strike Range","Deals up to 100% more Damage, based on the distance travelled","Inflicts Bleeding"],
+        "n":1,
+        "skill":"Rake"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Rampage",
+    "part":1,
+    "tabs":[{
+        "label":"Rampage",
+        "lines":["Attack Damage: 213%","+0.5 seconds to base attack time if not standing","Rage cost is ignored for first 2.5 seconds of Channelling","Run speed is affected by movement speed modifiers instead of Attack speed modifiers","Cannot gain Rage while using this Skill","Impact radius is 2.2 metres"],
+        "n":1,
+        "skill":"Rampage"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Rapid Assault",
+    "part":1,
+    "tabs":[{
+        "label":"Normal Strikes",
+        "lines":["Attack Damage: 58%","+0.6 metres to Melee Strike Range"],
+        "n":1,
+        "skill":"Rapid Assault"
+      },{
+        "label":"Final Strike",
+        "lines":["Attack Damage: 233%","Limit 5 Spearheads stuck in each Target","+1.2 metres to Melee Strike Range","Inflicts Bleeding","Knocks Back Enemies","Spearhead duration is 30 seconds"],
+        "n":2,
+        "skill":"Rapid Assault"
+      },{
+        "label":"Explosion",
+        "lines":["Attack Damage: 407%","Inflicts Bleeding","Explosion radius is 2.4 metres"],
+        "n":3,
+        "skill":"Rapid Assault"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Rapid Shot",
+    "part":1,
+    "tabs":[{
+        "label":"Ammunition",
+        "lines":["100 Bolts loaded per clip"],
+        "n":1,
+        "skill":"Load Rapid Shot"
+      },{
+        "label":"Projectile",
+        "lines":["Attack Damage: 65%","Converts 60% of Physical damage to Fire damage","Maximum 39 Heat"],
+        "n":1,
+        "skill":"Rapid Shot"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Ravenous Swarm",
+    "part":1,
+    "tabs":[{
+        "label":"Ravenous Swarm",
+        "lines":["Swarms Attack enemies within 4 metre radius of you","Spawn a new Swarm once every 0.5 seconds","Modifiers to Cooldown Recovery Rate also apply to Swarm spawning frequency","Summons 4 Swarms"],
+        "n":1,
+        "skill":"Ravenous Swarm"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Reaper's Invocation",
+    "part":1,
+    "tabs":[{
+        "label":"Reaper's Invocation",
+        "lines":["39% increased Energy gained","Maximum Energy is 500","Gains 30 Energy per Power of enemies you kill with Melee Attacks"],
+        "n":1,
+        "skill":"Reaper's Invocation"
+      },{
+        "label":"SupportReapersInvocationPlayer",
+        "lines":["Socketed Spells consume 10 Energy per 0.1 seconds of base cast time when Triggered"],
+        "n":1,
+        "skill":"SupportReapersInvocationPlayer"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Rending Dash",
+    "part":1,
+    "tabs":[{
+        "label":"Base",
+        "lines":["Attack Damage: 150%","Culling Strike","Hits immediately activate Wind Blades on targets, as though they stored 345% more damage","Killing Blows Dismember targets","Normal and Magic monsters grant 1 Frenzy Charge Rare monsters grant 2 Frenzy Charges Unique monsters grant 3 Frenzy Charges","Consumes the target's Blood Loss to cause it to Lose Life equal to 44% of consumed Blood Loss at a rate of 10% of maximum Life per second","Dash width is 1.2 metres"],
+        "n":1,
+        "skill":"Rending Dash"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Resonating Shield",
+    "part":1,
+    "tabs":[{
+        "label":"Resonating Shield",
+        "lines":["Attack Damage: 70%","Hits Break 380 Armour","63 to 94 Base Off Hand Physical Damage","5 to 7 Added Physical Damage per 15 Armour on Shield","Cannot be Empowered by Warcries","Modifiers to Attack speed also affect this Skill's cost","Shockwave radius is 2.3 metres"],
+        "n":1,
+        "skill":"Resonating Shield"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Rhoa Mount",
+    "part":1,
+    "tabs":[{
+        "label":"Rhoa Mount",
+        "lines":["100% reduced Movement Speed Penalty from using Skills while mounted"],
+        "n":1,
+        "skill":"Rhoa Mount"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Sacrifice",
+    "part":1,
+    "tabs":[{
+        "label":"Sacrifice",
+        "lines":["Must be active in both Weapon Sets","Skills can use your Undead Reviving Minions in place of Corpses Minions Revive 46% more slowly"],
+        "n":1,
+        "skill":"Sacrifice"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Sand Scour",
+    "part":1,
+    "tabs":[{
+        "label":"Strike",
+        "lines":["Attack Damage: 140%","Blind enemies on Hit","+1.9 metres to Melee Strike Range","While Dual Wielding, both weapons Hit separately with 35% less damage"],
+        "n":1,
+        "skill":"Sand Scour"
+      },{
+        "label":"Sand Disks",
+        "lines":["Attack Damage: 47%","Sends out 3 Disks","Disks Hit every 0.15 seconds","Disk radius is 0.7 metres","Disk duration is 1.4 seconds","Disks gain up to 150% more area of effect over their base duration"],
+        "n":2,
+        "skill":"Sand Scour"
+      },{
+        "label":"Ready Stance",
+        "lines":[],
+        "n":1,
+        "skill":"Ready Stance"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Sandblast",
+    "part":1,
+    "tabs":[{
+        "label":"Base",
+        "lines":["This skill generates 50% less Glory from Unique Monsters","Requires 100 Glory to use","This skill generates 100% of Monster Power as Glory when you Hit with an Attack"],
+        "n":1,
+        "skill":"Sandblast"
+      },{
+        "label":"Sand Disk",
+        "lines":["Attack Damage: 25%","Both weapons Hit separately while Dual Wielding","Disk radius is 3 metres","Disk duration is 10 seconds","Disk Hits every 0.15 seconds","Disk gains 10% more duration per 1.0 metre radius of Sand Disks created during effect, up to 100% more"],
+        "n":2,
+        "skill":"Sandblast"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Savage Fury",
+    "part":1,
+    "tabs":[{
+        "label":"Savage Fury",
+        "lines":["Gain 1 Fury on Attack Hit, no more than once per Skill use","20 maximum Fury"],
+        "n":1,
+        "skill":"Savage Fury"
+      },{
+        "label":"Savage Fury",
+        "lines":["Buff duration is 0.5 seconds per Fury","Buff grants Onslaught and 26% more damage","Buff causes you to lose 3% of maximum Life per second"],
+        "n":1,
+        "skill":"Savage Fury"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Scavenged Plating",
+    "part":1,
+    "tabs":[{
+        "label":"Scavenged Plating",
+        "lines":["Scavenged Plating duration is 8 seconds","4% more Armour per Scavenged Plating","Maximum 10 Scavenged Plating","26 to 39 Thorns per Scavenged Plating"],
+        "n":1,
+        "skill":"Scavenged Plating"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Scrap Collector",
+    "part":1,
+    "tabs":[{
+        "label":"Scrap Collector",
+        "lines":["73% Surpassing Chance to spawn a Scrap Part Remnant when one of your Grenades or Traps Detonates","Scrap Remnants last for 8 seconds","Gain an Ordnance after collecting 4 Scrap Parts","+1 to Maximum Ordnance"],
+        "n":1,
+        "skill":"Scrap Collector"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Seething Metal",
+    "part":1,
+    "tabs":[{
+        "label":"Buff",
+        "lines":["Liquefies a Buried Blade every 2 seconds","Modifiers to Cooldown Recovery Rate also apply to Buried Blade Liquefying frequency","Modifiers to the number of Projectiles instead grant 50% Surpassing chance to gain an additional Floating Sword","Can have up to 8 floating swords"],
+        "n":1,
+        "skill":"Seething Metal"
+      },{
+        "label":"Projectile",
+        "lines":["Attack Damage: 213%","Impact radius is 1 metre","Seething Sword duration is 16 seconds"],
+        "n":1,
+        "skill":"Floating Sword Projectile"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Seismic Cry",
+    "part":1,
+    "tabs":[{
+        "label":"Seismic Cry",
+        "lines":["Deals 95 to 142 Physical Damage","Knocks Back Enemies","Warcry radius is 4 metres","Empowers one Slam per 10 enemy Power in range, counting up to 50 Power"],
+        "n":1,
+        "skill":"Seismic Cry"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Shadow Assault",
+    "part":1,
+    "tabs":[{
+        "label":"Strikes",
+        "lines":["Attack Damage: 93%","First and third Attack Hit separately with both weapons while Dual Wielding","Shades have 740 maximum Life"],
+        "n":1,
+        "skill":"Shadow Assault"
+      },{
+        "label":"Shade Dash",
+        "lines":["Attack Damage: 209%","Both weapons Hit separately while Dual Wielding"],
+        "n":1,
+        "skill":"Shade Dash"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Shadow Extraction",
+    "part":1,
+    "tabs":[{
+        "label":"Shadow Extraction",
+        "lines":["Attack Damage: 140%","Performs an additional main hand Hit while Dual Wielding","Shades have 740 maximum Life"],
+        "n":1,
+        "skill":"Shadow Extraction"
+      },{
+        "label":"Backstab",
+        "lines":["Attack Damage: 279%","While Dual Wielding, both weapons Hit separately with 35% less damage"],
+        "n":1,
+        "skill":"Backstab"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Shard Scavenger",
+    "part":1,
+    "tabs":[{
+        "label":"Shard Scavenger",
+        "lines":["Instantly Reloads your Crossbow and restores one cooldown use for your Grenades upon Consuming Freeze, Shock, Ignite, or Fully Broken Armour Minimum duration between consumptions is 6.35 seconds","Buff duration is 3 seconds"],
+        "n":1,
+        "skill":"Shard Scavenger"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Shattering Palm",
+    "part":1,
+    "tabs":[{
+        "label":"Melee",
+        "lines":["Attack Damage: 81%","Converts 60% of Physical damage to Cold damage","Can't be Evaded","Attaches Shards to enemies within a 3.8 metre radius"],
+        "n":1,
+        "skill":"Shattering Palm"
+      },{
+        "label":"Explosion",
+        "lines":["Attack Damage: 279%","Converts 100% of Physical damage to Cold damage","Explosion radius is 1.6 metres"],
+        "n":1,
+        "skill":"Freezing Explosion"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Shield Charge",
+    "part":1,
+    "tabs":[{
+        "label":"Area of Effect",
+        "lines":["Attack Damage: 70%","52 to 78 Base Off Hand Physical Damage","3 to 5 Added Physical Damage per 15 Armour on Shield","Deals up to an additional +100% more Damage, based on the distance travelled","Run speed is affected by movement speed modifiers instead of Attack speed modifiers","Modifiers to Attack speed also affect this Skill's cost","Impact radius is 2.4 metres"],
+        "n":1,
+        "skill":"Shield Charge"
+      },{
+        "label":"Collision",
+        "lines":["Attack Damage: 174%","52 to 78 Base Off Hand Physical Damage","Knocks Back Enemies","6 to 8 Added Physical Damage per 15 Armour on Shield","50% more Stun buildup","Deals up to an additional +100% more Damage, based on the distance travelled","Run speed is affected by movement speed modifiers instead of Attack speed modifiers","Modifiers to Attack speed also affect this Skill's cost","Impact radius is 2.4 metres"],
+        "n":2,
+        "skill":"Shield Charge"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Shield Wall",
+    "part":1,
+    "tabs":[{
+        "label":"Shield Wall",
+        "lines":["Attack Damage: 162%","63 to 94 Base Off Hand Physical Damage","5 to 7 Added Physical Damage per 15 Armour on Shield","80% less damage if destroyed within 0.5 seconds by something other than you","100% more Damage if destroyed by your Skills","Explosion length is 4 metres","Limit 2 active Earthen Shield Walls","Wall duration is 6 seconds","Wall Segments have 3086 maximum Life"],
+        "n":1,
+        "skill":"Shield Wall"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Shock and Awe",
+    "part":1,
+    "tabs":[{
+        "label":"Shock and Awe",
+        "lines":["Requires 50 Glory to use","This Skill generates 5 Glory when you Shock a target","Buff grants 2 to 31 added Attack Lightning damage","Buff duration is 10 seconds"],
+        "n":1,
+        "skill":"Shock and Awe"
+      },{
+        "label":"Charged Bolts",
+        "lines":["Attack Damage: 70%","Converts 100% of Physical damage to Lightning damage","Cannot Shock","Chains 3 times"],
+        "n":1,
+        "skill":"Charged Bolts"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Shockburst Shards",
+    "part":1,
+    "tabs":[{
+        "label":"Ammunition",
+        "lines":["1 Bolt loaded per clip"],
+        "n":1,
+        "skill":"Load Shockburst Shards"
+      },{
+        "label":"Projectile",
+        "lines":["Attack Damage: 37%","Converts 60% of Physical damage to Lightning damage","Fires 8 Projectiles"],
+        "n":1,
+        "skill":"Shockburst Shards"
+      },{
+        "label":"Pulse",
+        "lines":["Attack Damage: 32%","Converts 100% of Physical damage to Lightning damage","Pulse radius is 1.5 metres","10% more Area of Effect per Merged fragment that generated the pulse"],
+        "n":2,
+        "skill":"Shockburst Shards"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Shockchain Arrow",
+    "part":1,
+    "tabs":[{
+        "label":"Projectile",
+        "lines":["Attack Damage: 163%","Converts 80% of Physical damage to Lightning damage","Cannot Shock","Projectile Chains 3 additional times on first hitting a Shocked or Electrocuted enemy, releasing a Shockwave on each Hit","Arrow duration is 20 seconds","Arrow disappears after being Chained to 8 times","Maximum 10 active Arrows"],
+        "n":1,
+        "skill":"Shockchain Arrow"
+      },{
+        "label":"Shockwave",
+        "lines":["Attack Damage: 349%","Converts 100% of Physical damage to Lightning damage","Cannot Shock","Shockwave radius is 2.5 metres"],
+        "n":2,
+        "skill":"Shockchain Arrow"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Shockwave Totem",
+    "part":1,
+    "tabs":[{
+        "label":"Totem",
+        "lines":["Totem duration is 12 seconds","Limit 1 Totem","Totem has +15% to all Elemental Resistances","Totem has +5% to Chaos Resistance"],
+        "n":1,
+        "skill":"Shockwave Totem"
+      },{
+        "label":"Slam",
+        "lines":["Attack Damage: 54%","Shockwave radius is 3 metres"],
+        "n":1,
+        "skill":"Shockwave Slam"
+      },{
+        "label":"Jagged Ground Eruption",
+        "lines":["Attack Damage: 193%","Shockwave radius is 3 metres"],
+        "n":2,
+        "skill":"Shockwave Slam"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Shroud",
+    "part":1,
+    "tabs":[{
+        "label":"Shroud",
+        "lines":["Attack Damage: 70%","Can't be Evaded","300% more Stun buildup","Shades have 901 maximum Life","Hits and Blinds targets within 2.5 metre radius","Blinds Unique monsters within 8 metre radius","Killing an enemy resets this Skill's Cooldown if it has no uses available and you are not in Stealth"],
+        "n":1,
+        "skill":"Shroud"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Siege Ballista",
+    "part":1,
+    "tabs":[{
+        "label":"Ballista",
+        "lines":["Totem duration is 12 seconds","Limit 1 Totem","Totem has +15% to all Elemental Resistances","Totem has +5% to Chaos Resistance"],
+        "n":1,
+        "skill":"Siege Ballista"
+      },{
+        "label":"Artillery",
+        "lines":["Attack Damage: 68%","Converts 60% of Physical damage to Fire damage","Fires 3 Projectiles","Bolt explosion radius is 0.5 metres"],
+        "n":1,
+        "skill":"Artillery"
+      },{
+        "label":"Explosion",
+        "lines":["Attack Damage: 135%","Converts 100% of Physical damage to Fire damage","Fires 3 Projectiles","Bolt explosion radius is 1.4 metres"],
+        "n":2,
+        "skill":"Artillery"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Siege Cascade",
+    "part":1,
+    "tabs":[{
+        "label":"Ammunition",
+        "lines":["30% less Reload speed","+1 Bolt loaded per clip"],
+        "n":1,
+        "skill":"Load Siege Cascade"
+      },{
+        "label":"Impact",
+        "lines":["100% more damage against Immobilised enemies","Fires Bolts at every Enemy within a 4 metre radius","Bolt explosion radius is 0.4 metres"],
+        "n":1,
+        "skill":"Siege Cascade"
+      },{
+        "label":"Explosion",
+        "lines":["Attack Damage: 374%","100% more damage against Immobilised enemies","Fires Bolts at every Enemy within a 4 metre radius","Bolt explosion radius is 0.8 metres"],
+        "n":2,
+        "skill":"Siege Cascade"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Siphon Elements",
+    "part":1,
+    "tabs":[{
+        "label":"Siphon Elements",
+        "lines":["Remnants can be collected from 26% further away","5% chance per Power to spawn a Cold Remnant on Freezing a target","5% chance to spawn a Fire Remnant on Igniting a non-Ignited target","5% chance to spawn a Lightning Remnant on Shocking a non-Shocked target"],
+        "n":1,
+        "skill":"Siphon Elements"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Siphoning Strike",
+    "part":1,
+    "tabs":[{
+        "label":"Dash",
+        "lines":["Attack Damage: 175%","+0.6 metres to Melee Strike Range","50% more Stun buildup","Knocks Back Enemies"],
+        "n":1,
+        "skill":"Siphoning Strike"
+      },{
+        "label":"Shockwave",
+        "lines":["Attack Damage: 498%","Converts 100% of Physical damage to Lightning damage","50% more Stun buildup","Shockwave radius is 3 metres"],
+        "n":2,
+        "skill":"Siphoning Strike"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Skeletal Arsonist",
+    "part":1,
+    "tabs":[{
+        "label":"Minion Info",
+        "lines":[],
+        "n":1,
+        "skill":"Skeletal Arsonist Minion"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Skeletal Brute",
+    "part":1,
+    "tabs":[{
+        "label":"Minion Info",
+        "lines":[],
+        "n":1,
+        "skill":"Skeletal Brute Minion"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Skeletal Cleric",
+    "part":1,
+    "tabs":[{
+        "label":"Minion Info",
+        "lines":[],
+        "n":1,
+        "skill":"Skeletal Cleric Minion"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Skeletal Frost Mage",
+    "part":1,
+    "tabs":[{
+        "label":"Minion Info",
+        "lines":[],
+        "n":1,
+        "skill":"Skeletal Frost Mage Minion"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Skeletal Reaver",
+    "part":1,
+    "tabs":[{
+        "label":"Minion Info",
+        "lines":[],
+        "n":1,
+        "skill":"Skeletal Reaver Minion"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Skeletal Sniper",
+    "part":1,
+    "tabs":[{
+        "label":"Minion Info",
+        "lines":[],
+        "n":1,
+        "skill":"Skeletal Sniper Minion"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Skeletal Storm Mage",
+    "part":1,
+    "tabs":[{
+        "label":"Minion Info",
+        "lines":[],
+        "n":1,
+        "skill":"Skeletal Storm Mage Minion"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Skewer",
+    "part":1,
+    "tabs":[{
+        "label":"Skewer",
+        "lines":["Attack Damage: 209%","While Dual Wielding, both weapons Hit separately with 30% more damage","Inflicts a Weakness equal to 8% of the target's maximum Life, or 16% if they are Heavy Stunned","Applies Immune to Weakness on Hit Immune to Weakness is removed when the target is Heavy Stunned"],
+        "n":1,
+        "skill":"Skewer"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Slicing Winds",
+    "part":1,
+    "tabs":[{
+        "label":"Buff",
+        "lines":["Hits inflict 1 Wind Blade","Buff duration is 6 seconds per Frenzy Charge consumed","Buff grants 2 to 2 Added Sword Attack Physical damage per Frenzy Charge Consumed, up to your maximum Frenzy Charges"],
+        "n":1,
+        "skill":"Slicing Winds"
+      },{
+        "label":"Shockwave",
+        "lines":["Attack Damage: 54%","Hits inflict 1 Wind Blade","Wave length is 4 metres"],
+        "n":1,
+        "skill":"Wind Wave"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Snap",
+    "part":1,
+    "tabs":[{
+        "label":"Cold",
+        "lines":["Deals 201 to 302 Cold Damage","Enemy explosion radius is 1.6 metres","Frostbolt explosion radius is 3.2 metres"],
+        "n":1,
+        "skill":"Snap"
+      },{
+        "label":"Lightning",
+        "lines":["Critical Hit Chance: 11.00%","Deals 11 to 218 Lightning Damage","Enemy explosion radius is 1.6 metres"],
+        "n":2,
+        "skill":"Snap"
+      },{
+        "label":"Fire",
+        "lines":["Critical Hit Chance: 8.00%","Deals 82 to 123 Fire Damage","Enemy explosion radius is 1.6 metres"],
+        "n":3,
+        "skill":"Snap"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Sniper's Mark",
+    "part":1,
+    "tabs":[{
+        "label":"Sniper's Mark",
+        "lines":["Limit 1 Marked target","Maximum Mark duration is 8 seconds","Next Critical Hit against Marked Enemy has 59% increased Critical Damage Bonus","Normal and Magic monsters grant 1 Frenzy Charge Rare monsters grant 2 Frenzy Charges Unique monsters grant 3 Frenzy Charges"],
+        "n":1,
+        "skill":"Sniper's Mark"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Soul Extraction",
+    "part":1,
+    "tabs":[{
+        "label":"Soul Extraction",
+        "lines":["Modifiers to Spell Damage apply to Debuff's Damage over Time","Cone length is 3.8 metres","Deals 56.7 Chaos damage per second","Deals {0:+} Chaos damage per second if target has Decay","Removes 862.8 Decay from targets per second"],
+        "n":1,
+        "skill":"Soul Extraction"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Soul Offering",
+    "part":1,
+    "tabs":[{
+        "label":"Soul Offering",
+        "lines":["Limit 1 Soul Offering Spike","Spike duration is 6 seconds","Buff grants you 59% increased Spell damage"],
+        "n":1,
+        "skill":"Soul Offering"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Spark",
+    "part":1,
+    "tabs":[{
+        "label":"Base",
+        "lines":["Deals 6 to 106 Lightning Damage","Fires 7 Projectiles","Projectile duration is 2 seconds","Projectiles fired at the same time can Hit the same target no more than once per second"],
+        "n":1,
+        "skill":"Spark"
+      },{
+        "label":"Cold-Infused",
+        "lines":["Critical Hit Chance: 11.00%","Deals 96 to 144 Cold Damage","Deals 6 to 114 Lightning Damage","Fires 15 Projectiles in a circle","Projectile duration is 2 seconds","+0.5 seconds to Cast Time","Projectiles fired at the same time can Hit the same target no more than once per second"],
+        "n":2,
+        "skill":"Spark"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Spear of Solaris",
+    "part":1,
+    "tabs":[{
+        "label":"Impact",
+        "lines":["Attack Damage: 399%","Requires 20 Glory to use","Converts 75% of Physical damage to Fire damage","Can't be Evaded","Impact radius is 2 metres","This Skill generates 1 Glory when you Shock or Ignite a target"],
+        "n":1,
+        "skill":"Spear of Solaris"
+      },{
+        "label":"Pulse",
+        "lines":["Attack Damage: 80%","Ground spear pulses every 0.2 seconds, up to 20 times","Converts 75% of Physical damage to Fire damage","Pulse radius is 2 metres"],
+        "n":2,
+        "skill":"Spear of Solaris"
+      },{
+        "label":"Ignited Ground",
+        "lines":["Attack Damage: 932%","Converts 100% of Physical damage to Fire damage","Ignited Ground radius is 2 metres","Gains Radius over the Ground Spear's lifetime, up to 100% more at the end of the Spear's lifetime"],
+        "n":3,
+        "skill":"Spear of Solaris"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Spearfield",
+    "part":1,
+    "tabs":[{
+        "label":"Spearfield",
+        "lines":["Creates 1 Spear per 0.2 metres of Radius","80% less damage if destroyed within 0.5 seconds by something other than you","Spears emerge within a 6 metre length cone","Spear duration is 10 seconds","Maximum 70 active spears"],
+        "n":1,
+        "skill":"Spearfield"
+      },{
+        "label":"Explosion",
+        "lines":["Attack Damage: 133%","Maim on Hit","80% less damage if destroyed within 0.5 seconds by something other than you","Maims from this Skill Slow an additional 10%","Explosion radius is 0.6 metres"],
+        "n":2,
+        "skill":"Spearfield"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Spell Totem",
+    "part":1,
+    "tabs":[{
+        "label":"Spell Totem",
+        "lines":["Totem duration is 8 seconds","Limit 2 Totems","Totem has +15% to all Elemental Resistances","Totem has +5% to Chaos Resistance","Socketed Skills deal 20% more damage per Power Charge Consumed","20% more Totem life per Endurance Charge Consumed","20% more Totem duration per Endurance Charge Consumed"],
+        "n":1,
+        "skill":"Spell Totem"
+      },{
+        "label":"SupportMetaTotemSpellTotemPlayer",
+        "lines":["Socketed Skills have 25% less Cast Speed"],
+        "n":1,
+        "skill":"SupportMetaTotemSpellTotemPlayer"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Spiral Volley",
+    "part":1,
+    "tabs":[{
+        "label":"Spiral Volley",
+        "lines":["Attack Damage: 154%","Fires 25 Arrows","Chains 2 times per Frenzy Charge Consumed","60% more Damage per Frenzy Charge Consumed","100% more Damage if a Frenzy Charge was Consumed"],
+        "n":1,
+        "skill":"Spiral Volley"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Spirits of Solerai",
+    "part":1,
+    "tabs":[{
+        "label":"Spirits of Solerai",
+        "lines":["Limit 8 Spirits","Spirit duration is 12 seconds","Fire Area Spells summon a Spirit on use Fire Projectile Spells summon a Spirit on first target Hit"],
+        "n":1,
+        "skill":"Spirits of Solerai"
+      },{
+        "label":"Spiritfire",
+        "lines":["Deals 20 to 30 Fire Damage","Inflicts 60% more Flammability Magnitude","Cone length is 1.8 metres"],
+        "n":1,
+        "skill":"Spiritfire"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Staggering Palm",
+    "part":1,
+    "tabs":[{
+        "label":"Staggering Palm",
+        "lines":["Attack Damage: 186%","Can't be Evaded","Buff duration is 7.5 seconds","Dashes and Strikes additional valid targets","Maximum Buff duration is 30 seconds"],
+        "n":1,
+        "skill":"Staggering Palm"
+      },{
+        "label":"Projectile",
+        "lines":["Attack Damage: 133%","Pierces all Targets"],
+        "n":1,
+        "skill":"Projectile"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Stampede",
+    "part":1,
+    "tabs":[{
+        "label":"Footsteps",
+        "lines":["Attack Damage: 93%","Run speed is affected by movement speed modifiers instead of Attack speed modifiers","While Dual Wielding, both weapons Hit separately with 30% less damage","Creates Jagged Ground with base 6 seconds duration","Impact and Jagged Ground radius are 1.2 metres"],
+        "n":1,
+        "skill":"Stampede"
+      },{
+        "label":"Slam",
+        "lines":["Attack Damage: 279%","While Dual Wielding, both weapons Hit separately with 30% less damage","Impact radius is 3.2 metres"],
+        "n":2,
+        "skill":"Stampede"
+      },{
+        "label":"Explosion",
+        "lines":["Attack Damage: 40%","While Dual Wielding, both weapons Hit separately with 30% less damage","Explodes Jagged Ground within 3.2 metre radius of Slam and each patch of Jagged Ground exploded"],
+        "n":3,
+        "skill":"Stampede"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Storm Lance",
+    "part":1,
+    "tabs":[{
+        "label":"Projectile",
+        "lines":["Attack Damage: 140%","Converts 30% of Physical damage to Lightning damage","Pierces all Targets"],
+        "n":1,
+        "skill":"Storm Lance"
+      },{
+        "label":"Frenzy-Charged",
+        "lines":["Attack Damage: 67%","Converts 100% of Physical damage to Lightning damage","Fires bolts at enemies within a 3 metre radius","Shocked Ground duration is 8 seconds","Lodged spear duration is 1.5 seconds","Fires a bolt every 0.2 seconds"],
+        "n":2,
+        "skill":"Storm Lance"
+      },{
+        "label":"Lodged Spear",
+        "lines":["Attack Damage: 62%","Converts 100% of Physical damage to Lightning damage","Fires bolts at enemies within a 2 metre radius","Limit 3 lodged spears","Lodged spear duration is 6 seconds","Bolts Chain to 5 enemies","Fires a bolt every 0.8 seconds"],
+        "n":3,
+        "skill":"Storm Lance"
+      },{
+        "label":"Detonation",
+        "lines":["Attack Damage: 346%","Converts 100% of Physical damage to Lightning damage","Fires bolts at enemies within a 3 metre radius","Fires 16 bolts"],
+        "n":4,
+        "skill":"Storm Lance"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Stormblast Bolts",
+    "part":1,
+    "tabs":[{
+        "label":"Ammunition",
+        "lines":["5 Bolts loaded per clip"],
+        "n":1,
+        "skill":"Load Stormblast Bolts"
+      },{
+        "label":"Impact",
+        "lines":["Attack Damage: 50%","Converts 60% of Physical damage to Lightning damage","Maximum of 30 active Bolts","Impact radius is 0.8 metres","Fires 3 Bolts","Charged Bolt duration is 10 seconds"],
+        "n":1,
+        "skill":"Stormblast Bolts"
+      },{
+        "label":"Explosion",
+        "lines":["Attack Damage: 226%","Converts 100% of Physical damage to Lightning damage","30% more damage when detonated by a Detonator","Maximum of 30 active Bolts","Explosion radius is 1.6 metres"],
+        "n":2,
+        "skill":"Stormblast Bolts"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Supercharged Slam",
+    "part":1,
+    "tabs":[{
+        "label":"Impact",
+        "lines":["Attack Damage: 174%","This Skill's Attack Speed cannot be modified","Impact radius is 1.6 metres","40% more Damage with Hits for each stage","Maximum 3 Stages Channelling ends 1 second after reaching maximum Stages Releases 1 Aftershock per Stage"],
+        "n":1,
+        "skill":"Supercharged Slam"
+      },{
+        "label":"Aftershock",
+        "lines":["This Skill's Attack Speed cannot be modified","Aftershock radius is 2.8 metres","Each successive aftershock gains +0.4 metres to radius, up to 3 metres","40% more damage with Hits for each stage"],
+        "n":2,
+        "skill":"Supercharged Slam"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Tame Beast",
+    "part":1,
+    "tabs":[{
+        "label":"Tame Beast",
+        "lines":["While this Gem is Socketed you can view Monster Categories on Enemies","Wisp duration is 10.6 seconds","Tamed Beast retains up to four monster modifiers when summoned"],
+        "n":1,
+        "skill":"Tame Beast"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Tempest Bell",
+    "part":1,
+    "tabs":[{
+        "label":"Tempest Bell",
+        "lines":["Requires 4 Combo to use","Limit 2 Bells","Bell duration is 6 seconds","Bell is destroyed after 10 Hits","Can be Ancestrally Boosted as though a Strike"],
+        "n":1,
+        "skill":"Tempest Bell"
+      },{
+        "label":"Impact",
+        "lines":["Attack Damage: 266%","Impact radius is 2.1 metres"],
+        "n":2,
+        "skill":"Tempest Bell"
+      },{
+        "label":"Shockwave",
+        "lines":["Attack Damage: 96%","30% more Area of Effect per 0.1 metres of Knockback the triggering Hit would have caused","Gains 30% of Physical Damage as Extra Damage of each Type matching an Elemental Ailment on the Bell","Shockwave radius is 2.6 metres","Shockwave can be triggered once every 0.3 seconds"],
+        "n":3,
+        "skill":"Tempest Bell"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Tempest Flurry",
+    "part":1,
+    "tabs":[{
+        "label":"Normal Strikes",
+        "lines":["Attack Damage: 105%","Converts 60% of Physical damage to Lightning damage","+0.4 metres to Melee Strike Range"],
+        "n":1,
+        "skill":"Tempest Flurry"
+      },{
+        "label":"Third Strike",
+        "lines":["35% less Attack Speed","Converts 60% of Physical damage to Lightning damage","+0.4 metres to Melee Strike Range"],
+        "n":2,
+        "skill":"Tempest Flurry"
+      },{
+        "label":"Fourth Strike",
+        "lines":["Attack Damage: 337%","45% less Attack Speed","Converts 100% of Physical damage to Lightning damage","+0.6 metres to Melee Strike Range","100% more chance to Shock","100% increased Magnitude of Shock inflicted"],
+        "n":3,
+        "skill":"Tempest Flurry"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Temporal Chains",
+    "part":1,
+    "tabs":[{
+        "label":"Temporal Chains",
+        "lines":["Curse applies after 1.5 seconds delay","Curse does not apply to enemies above level 72","Curse radius is 2.6 metres","Curse Slows targets by 53%","Curse duration is 8.6 seconds","Curse makes other effects on targets expire 25% slower"],
+        "n":1,
+        "skill":"Temporal Chains"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Thrashing Vines",
+    "part":1,
+    "tabs":[{
+        "label":"Thrashing Vines",
+        "lines":["Deals 70 to 105 Physical Damage","Overgrown vines deal 50% more damage","Vine length is 2.5 metres","Vine growth area radius is 4 metres","Overgrown vines are 50% larger","Vines grow for 8 second duration","Time between vine growths is 50% of this Skill's Cast Time","Vines grow facing nearby targets, no more than once per 0.5 seconds for each target","Modifiers to Cast Speed also apply to per-target vine facing interval","Limit 1 vine growth area"],
+        "n":1,
+        "skill":"Thrashing Vines"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Thunderous Leap",
+    "part":1,
+    "tabs":[{
+        "label":"Thunderous Leap",
+        "lines":["Attack Damage: 293%","Converts 70% of Physical damage to Lightning damage","Minimum Use Time is 0.7 seconds","100% more chance to Shock","Shockwave radius is 2.5 metres"],
+        "n":1,
+        "skill":"Thunderous Leap"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Thunderstorm",
+    "part":1,
+    "tabs":[{
+        "label":"Thunderstorm",
+        "lines":["Deals 2 to 76 Lightning Damage","Storm radius is 2.3 metres","Impact radius is 0.8 metres","Storm duration is 12 seconds","Hits one target every 0.35 seconds","Can Hit each enemy only once every 0.5 seconds","Cannot Drench enemies above level 72","Drenched lingers on targets for a 2 second duration","Limit 1 Thunderstorm"],
+        "n":1,
+        "skill":"Thunderstorm"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Time of Need",
+    "part":1,
+    "tabs":[{
+        "label":"Time of Need",
+        "lines":["8.7 seconds between Blessings","Modifiers to Cooldown Recovery Rate also apply to Blessing frequency","Blessing recovers 301 Life and removes Curses and Elemental Ailments"],
+        "n":1,
+        "skill":"Time of Need"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Tornado",
+    "part":1,
+    "tabs":[{
+        "label":"Tornado",
+        "lines":["Deals 88.7 Physical damage per second","Modifiers to Spell Damage apply to Debuff's Damage over Time","Tornado radius is 3 metres","Deals 118.3 damage per second of each absorbed Elemental Damage type","Tornado duration is 8 seconds","Limit 1 Tornado"],
+        "n":1,
+        "skill":"Tornado"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Tornado Shot",
+    "part":1,
+    "tabs":[{
+        "label":"Impact",
+        "lines":["Attack Damage: 116%","Impact radius is 1 metre"],
+        "n":1,
+        "skill":"Tornado Shot"
+      },{
+        "label":"Tornado",
+        "lines":["Deals 84.5 Physical damage per second","Modifiers to Projectile Damage apply to this Skill's Damage Over Time effect","Tornado spits out 3 copies of Projectiles fired into it","Limit 1 Tornado","Maximum Tornado duration is 15 seconds","Tornado disappears after being Hit 7 times","Copied Projectiles deal 47% less damage","Copied Projectiles have a maximum travel distance of 6 metres"],
+        "n":2,
+        "skill":"Tornado Shot"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Toxic Domain",
+    "part":1,
+    "tabs":[{
+        "label":"Toxic Domain",
+        "lines":["Attack Damage: 233%","Toxic Bloom Radius is 3 metres Plant skills used within the domain are Overgrown","Toxic Bloom duration is 8 seconds","Each enemy can have up to 1 Pustule attached","Regenerate 56.47 life per second","Skill costs are increased by 25%","Projectile Hits attach a Pustule"],
+        "n":1,
+        "skill":"Toxic Domain"
+      },{
+        "label":"Toxic Pustule",
+        "lines":["Attack Damage: 95%","100% chance to Poison on Hit","Pustule Detonation radius is 1.6 metres","Pustule Detonates after 15 seconds","Overgrown Pustules gain bonuses as though target is taking 41.3 additional Poison damage per second","Pustules Detonate 1% faster per 4.2 damage target has taken from Poison","Poison damage taken adds up to 1.5 metres to explosion radius","Poison damage taken grants up to 300% more damage","Pustules have maximum bonus to damage and radius once target has taken 2470 total damage from Poison"],
+        "n":1,
+        "skill":"Toxic Pustule"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Toxic Growth",
+    "part":1,
+    "tabs":[{
+        "label":"Pustules",
+        "lines":["Attack Damage: 47%","Detonation Time is 15 seconds","Fires 4 Pustules","Limit 12 pustules"],
+        "n":1,
+        "skill":"Toxic Growth"
+      },{
+        "label":"Explosion",
+        "lines":["Attack Damage: 72%","100% chance to Poison on Hit","Explosion radius is 0.8 metres","Overgrown Pustules count as taking 41.3 additional Poison damage per second","Pustules Detonate 1% faster per 0.84 damage taken from Poison","Poison damage taken adds up to 1.5 metres to explosion radius","Poison damage taken grants up to 300% more damage","Pustules have maximum bonus to damage and radius after taking 494 total damage from Poison"],
+        "n":2,
+        "skill":"Toxic Growth"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Trail of Caltrops",
+    "part":1,
+    "tabs":[{
+        "label":"Trail of Caltrops",
+        "lines":["Scatters 3 caltrops when you dodge or use a Travel Skill"],
+        "n":1,
+        "skill":"Trail of Caltrops"
+      },{
+        "label":"Caltrops",
+        "lines":["Attack Damage: 93%","96 to 144 base Physical Damage","Increases and reductions to Thorns Damage apply to Hit Damage with this skill","Maim on Hit","Caltrop radius is 0.5 metres","Caltrop duration is 8 seconds"],
+        "n":1,
+        "skill":"Caltrops"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Trinity",
+    "part":1,
+    "tabs":[{
+        "label":"Trinity",
+        "lines":["3% more Elemental Damage per 30 Affinity of any type","On dealing Elemental Damage with a Hit, gain 10 Affinity of the highest Elemental Damage type and lose 3 Affinity of the other types"],
+        "n":1,
+        "skill":"Trinity"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Twister",
+    "part":1,
+    "tabs":[{
+        "label":"Twister",
+        "lines":["Attack Damage: 139%","Blinds targets Hit","Pierces all Targets","Twister radius is 0.5 metres","Twister duration is 3 seconds","Consumes Whirlwinds to create an additional twister and deal 80% more damage per Whirlwind stage","Elemental twisters Gain 50% of damage as damage of the corresponding Type","Twisters fired at the same time can Hit the same target no more than once per second"],
+        "n":1,
+        "skill":"Twister"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Unearth",
+    "part":1,
+    "tabs":[{
+        "label":"Unearth",
+        "lines":["Deals 53 to 79 Physical Damage","Limit 16 Bone Constructs","Cone length is 6 metres","Bone Construct duration is 15 seconds","Reviving Minions can only create one Bone Construct per death"],
+        "n":1,
+        "skill":"Unearth"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Vine Arrow",
+    "part":1,
+    "tabs":[{
+        "label":"Impact",
+        "lines":["Attack Damage: 163%","Limit 2 Plants","Impact radius is 0.8 metres"],
+        "n":1,
+        "skill":"Vine Arrow"
+      },{
+        "label":"Vines",
+        "lines":["Deals 109.8 Chaos damage per second","50% more damage when Overgrown","Vines attach to enemies within a 2.4 metre radius","Vines Slow enemy movement speed by 40%","Plant duration is 12 seconds","Poisoning the plant causes it to deal additional Chaos Damage per second equal to 61% of Poison Damage per second","50% more area of effect when Overgrown"],
+        "n":2,
+        "skill":"Vine Arrow"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Viper's Bite",
+    "part":1,
+    "tabs":[{
+        "label":"Strike",
+        "lines":["Attack Damage: 233%","While Dual Wielding, both weapons Hit separately with 35% less damage","Inflicting Necrotic Poison with total predicted damage of at least 10% of target's Ailment Threshold lures a serpent"],
+        "n":1,
+        "skill":"Viper's Bite"
+      },{
+        "label":"Serpent",
+        "lines":["Attack Damage: 163%","Hits inflict Poison","Poison inflicted is Necrotic","50% more Magnitude of Poison inflicted","While Dual Wielding, both weapons Hit separately with 35% less damage","Bite radius is 1.8 metres","Serpent gains 5% more area of effect for each enemy it has killed in this area, up to 50%"],
+        "n":2,
+        "skill":"Viper's Bite"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Volcano",
+    "part":1,
+    "tabs":[{
+        "label":"Eruption",
+        "lines":["Deals 57 to 85 Fire Damage","Modifiers to cast speed also affect this skill's cost","Fires Projectiles every 0.5 seconds","Channelling ends when reaching 4 Stages","Eruption radius is 1.2 metres","Volcano duration is 8 seconds","Limit 2 Volcanoes","150% more Eruption damage per additional Stage"],
+        "n":1,
+        "skill":"Volcano"
+      },{
+        "label":"Projectiles",
+        "lines":["Deals 45 to 67 Fire Damage","Fires 4 Projectiles","Impact radius is 0.6 metres","Fires Projectiles every 0.5 seconds, or when Slammed","Initial eruption fires 4 additional Projectiles per additional Stage","Volcano is destroyed after 10 Slams"],
+        "n":2,
+        "skill":"Volcano"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Voltaic Grenade",
+    "part":1,
+    "tabs":[{
+        "label":"Voltaic Grenade",
+        "lines":["Attack Damage: 213%","Detonation Time is 2.5 seconds","Spends a Cooldown use per Projectile fired","Projectiles cannot Fork","Explosion radius is 2.3 metres","Converts 80% of Physical Damage to Lightning Damage","Lightning damage from Hits with this skill Contributes to Electrocution Buildup","280% more Electrocution buildup from Hits with this skill","Electrocution buildup Debuff duration is 6 seconds"],
+        "n":1,
+        "skill":"Voltaic Grenade"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Voltaic Mark",
+    "part":1,
+    "tabs":[{
+        "label":"Mark",
+        "lines":["Limit 1 Marked target","Marked enemy becomes Electrocuted when Hit while Primed for Electrocution","Buff duration is 10 seconds","Mark duration is 8 seconds","Buff grants 30% of damage Gained as Lightning damage","Hits against Marked enemy cause 32% increased Electrocute buildup"],
+        "n":1,
+        "skill":"Voltaic Mark"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Vulnerability",
+    "part":1,
+    "tabs":[{
+        "label":"Vulnerability",
+        "lines":["Curse applies after 1.5 seconds delay","Curse does not apply to enemies above level 72","Curse radius is 2.6 metres","Curse inflicts -4752 to Total Armour","Curse duration is 8.6 seconds"],
+        "n":1,
+        "skill":"Vulnerability"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Walking Calamity",
+    "part":1,
+    "tabs":[{
+        "label":"Walking Calamity",
+        "lines":["Attack Damage: 0%","Requires 50 Glory to use","+0.3 seconds to base attack time if not standing","Trigger a Meteor every 0.15 seconds","A large Meteor falls every 15 Meteors","Meteors fall in 8 metre radius","Meteors Trigger 50% more frequently for each additional enemy in radius, up to 200%","Large meteors can target a single enemy only once every 2 seconds","Buff duration is 10 seconds","Buff grants 5 Rage regenerated per second","Buff grants 30% of damage Gained as Fire damage"],
+        "n":1,
+        "skill":"Walking Calamity"
+      },{
+        "label":"Small Meteor",
+        "lines":["Attack Damage: 160%","Converts 100% of Physical damage to Fire damage","Impact radius is 0.8 metres"],
+        "n":1,
+        "skill":"Meteors"
+      },{
+        "label":"Large Meteor",
+        "lines":["Attack Damage: 399%","Converts 100% of Physical damage to Fire damage","Impact radius is 1.4 metres","Ignited Ground duration is 5 seconds"],
+        "n":2,
+        "skill":"Meteors"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"War Banner",
+    "part":1,
+    "tabs":[{
+        "label":"War Banner",
+        "lines":[],
+        "n":1,
+        "skill":"War Banner"
+      },{
+        "label":"War Banner",
+        "lines":["This skill generates 50% less Glory from Unique Monsters","Requires 100 Glory to use","This skill generates 100% of Monster Power as Glory when you Hit with an Attack","Banner Aura radius is 5.5 metres","Aura grants 25% more Attack damage","Aura grants 50% increased Accuracy Rating","Aura grants 25% increased Attack Speed","Banner duration is 10 seconds"],
+        "n":1,
+        "skill":"War Banner"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Weaver's Trap",
+    "part":1,
+    "tabs":[{
+        "label":"Throw",
+        "lines":["This Skill's base cost is equal to 70% of the base costs of Socketed Skills"],
+        "n":1,
+        "skill":"Weaver's Trap"
+      },{
+        "label":"SupportWeaverTrapPlayer",
+        "lines":["Socketed Skills have 4% increased Cooldown Recovery Rate"],
+        "n":1,
+        "skill":"SupportWeaverTrapPlayer"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Whirling Assault",
+    "part":1,
+    "tabs":[{
+        "label":"Whirling Assault",
+        "lines":["Attack Damage: 106%","+1.4 metres to Melee Strike Range"],
+        "n":1,
+        "skill":"Whirling Assault"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Whirling Blades",
+    "part":1,
+    "tabs":[{
+        "label":"Dash",
+        "lines":["Attack Damage: 68%","Fires 20 Projectiles","Fires an additional Projectile per Darkness expended when Ambushing","Fires 35% more Projectiles while Dual Wielding, distributed between your weapons","Impales on Hit","200% more Impale Magnitude"],
+        "n":1,
+        "skill":"Whirling Blades"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Whirling Slash",
+    "part":1,
+    "tabs":[{
+        "label":"Melee",
+        "lines":["Attack Damage: 163%","Knocks Back Enemies"],
+        "n":1,
+        "skill":"Whirling Slash"
+      },{
+        "label":"Whirlwind",
+        "lines":["Attack Damage: 150%","Knocks Back Enemies","Slows enemy movement speed by 30%","Maximum 3 stages","Collapse deals 150% more damage per additional stage","10% more Knockback distance per stage","Whirlwind radius is 1.8 metres","+0.3m to Radius per additional stage","Elemental Whirlwinds Gain 50% of damage as damage of the corresponding Type"],
+        "n":2,
+        "skill":"Whirling Slash"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Whirlwind Lance",
+    "part":1,
+    "tabs":[{
+        "label":"Spear",
+        "lines":["Attack Damage: 256%"],
+        "n":1,
+        "skill":"Whirlwind Lance"
+      },{
+        "label":"Whirlwind",
+        "lines":["Attack Damage: 150%","Knocks Back Enemies","Slows enemy movement speed by 30%","Maximum 3 stages","Collapse deals 150% more damage per additional stage","10% more Knockback distance per stage","Whirlwind radius is 1.8 metres","Whirlwind duration is 15 seconds","+0.3m to Radius per additional stage","Limit 6 Whirlwinds","Elemental Whirlwinds Gain 50% of damage as damage of the corresponding Type"],
+        "n":2,
+        "skill":"Whirlwind Lance"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Whispers of the Damned",
+    "part":1,
+    "tabs":[{
+        "label":"Whispers of the Damned",
+        "lines":["Warcry radius is 6 metres","Links enemies' fates for 7.4 second duration","Chaos damage taken by a linked target causes other linked targets to lose Life equal to 25% of damage taken","10% less life loss per linked target, up to 50%","Empowers one Attack per 10 enemy Power in range, counting up to 50 Power","Empowered Attacks Gain 43% of damage as extra Chaos damage"],
+        "n":1,
+        "skill":"Whispers of the Damned"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Wind Dancer",
+    "part":1,
+    "tabs":[{
+        "label":"Buff",
+        "lines":["3 maximum stages","Gain a stage every 1.24 seconds","10% more Evasion Rating per stage Lose all stages when Hit by an Enemy to Trigger Gale Force"],
+        "n":1,
+        "skill":"Wind Dancer"
+      },{
+        "label":"Gale Force",
+        "lines":["Attack Damage: 53%","Knocks Back Enemies","Explosion radius is 1.6 metres","100% more area of effect per stage lost","50% more damage per stage lost","25% more Knockback distance per stage lost"],
+        "n":1,
+        "skill":"Gale Force"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Wind Serpent's Fury",
+    "part":1,
+    "tabs":[{
+        "label":"Thrust",
+        "lines":["Attack Damage: 411%","200% more Knockback Distance against Unique Enemies","Knocks Back Enemies","Thrust length is 10 metres","Thrust width is 1.7 metres","Requires 1 Frenzy Charge to use"],
+        "n":1,
+        "skill":"Wind Serpent's Fury"
+      },{
+        "label":"Serpent",
+        "lines":["Attack Damage: 274%","200% more Knockback Distance against Unique Enemies","Knocks Back Enemies","Requires 1 Frenzy Charge to use this Skill","Serpent length is 10 metres","Serpent width is 1.7 metres"],
+        "n":2,
+        "skill":"Wind Serpent's Fury"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Wing Blast",
+    "part":1,
+    "tabs":[{
+        "label":"Wing Blast",
+        "lines":["Attack Damage: 198%","Cannot cause Stun Buildup","Knocks Back Enemies","Blast length is 6 metres","15% Surpassing chance to grant a Power Charge on Heavy Stun, modified by Monster Power"],
+        "n":1,
+        "skill":"Wing Blast"
+      },{
+        "label":"Shockwave",
+        "lines":["Attack Damage: 454%","Cannot cause Stun Buildup","Shockwave radius is 2 metres","50% more damage with Hits for Shockwaves originating from a Unique enemy"],
+        "n":2,
+        "skill":"Wing Blast"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Withering Presence",
+    "part":1,
+    "tabs":[{
+        "label":"Withering Presence",
+        "lines":["Withered duration is 6 seconds","Withers enemies in your Presence every 1.54 seconds"],
+        "n":1,
+        "skill":"Withering Presence"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Wolf Pack",
+    "part":1,
+    "tabs":[{
+        "label":"Minion Info",
+        "lines":["Summons 5 Wolves"],
+        "n":1,
+        "skill":"Wolf Pack"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Worldcutter",
+    "part":1,
+    "tabs":[{
+        "label":"Strike",
+        "lines":["Attack Damage: 229%","+1.3 metres to Melee Strike Range","Maximum 3 Stages Channelling ends 1 second after reaching maximum Stages","150% more Damage per additional Stage"],
+        "n":1,
+        "skill":"Worldcutter"
+      },{
+        "label":"Blood-Enhanced",
+        "lines":["Deals 66.2 Physical damage per second","+1.3 metres to Melee Strike Range","150% more damage per additional stage","Blood Ground duration is 8 seconds"],
+        "n":2,
+        "skill":"Worldcutter"
+      },{
+        "label":"Sand-Enhanced",
+        "lines":["Attack Damage: 28%","+1.3 metres to Melee Strike Range","150% more damage per additional stage","Sandstorm duration is 1.2 seconds","Sandstorm hits every 0.15 seconds"],
+        "n":3,
+        "skill":"Worldcutter"
+      }]
+  }]

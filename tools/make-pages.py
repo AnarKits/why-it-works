@@ -90,6 +90,7 @@ def piece(name, kinds):
     return None
 
 
+INSIDE = 'What it does to the skills you put in it'
 TABS = {x['name']: x for x in J('data', 'sums', 'tabs.json')}
 
 
@@ -1216,6 +1217,16 @@ def main():
     make_tried(names)
     json.dump({'made': WORKED_ON, 'gameVersion': GAME, 'league': LEAGUE, 'names': names, 'also': also, 'words': 'names-words.json'},
               open(os.path.join(ROOT, 'data', 'names.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    # the tabs inside the tooltip of every skill that is not worked out. The calculator's own names for hidden parts, and lines it could not write, are not the game's words.
+    for x in J('data', 'sums', 'tabs-others.json'):
+        sl = next(n['slug'] for n in names if n['name'] == x['name'] and n['kind'] == 'Skill')
+        rows = []
+        for t in x['tabs']:
+            lines = [l for l in t['lines'] if '{' not in l]
+            if lines:
+                rows.append([INSIDE if re.match(r'Support\w+Player$', t['label']) else t['label'], lines])
+        if sl not in worked and rows:
+            words[sl]['tabs'] = rows
     json.dump(words, open(os.path.join(ROOT, 'data', 'names-words.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     # every wording card belongs to the name it is filed under
     for e in names:

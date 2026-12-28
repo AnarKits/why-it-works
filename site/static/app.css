@@ -391,6 +391,8 @@ h1 .is-unique { color: var(--unique-text); }
 .parts-h { padding: var(--s4) var(--s4) 0; font: 600 15px/22px var(--sans); }
 .parts-note { padding: 0 var(--s4) var(--s3); font: 400 13px/18px var(--sans); color: var(--text-2); }
 .part { border-top: 1px solid var(--line); }
+.parts-panel { max-width: 360px; margin-top: var(--s3); }
+@media (max-width: 719px) { .parts-panel { max-width: none; } }
 .part-counted { margin-left: var(--s2); font: 400 13px/18px var(--sans); color: var(--text-2); }
 .part-lines { font-family: var(--serif); }
 .part-lines p + p { margin-top: var(--s1, 4px); }

@@ -11,7 +11,8 @@ local out={}
 for i=2,#args do
   local name,lv,part=args[i]:match("^(.-)=(%d+)=(%d+)$") lv=tonumber(lv) part=tonumber(part)
   wipeTable(build.skillsTab.socketGroupList) build.skillsTab:PasteSocketGroup(name.." "..lv.."/0 1") build.buildFlag=true runCallback("OnFrame")
-  local gi=assert(build.skillsTab.socketGroupList[1],name).gemList[1] local d=assert(gi.gemData,name)
+  local group=build.skillsTab.socketGroupList[1] local gi=group and group.gemList[1] local d=gi and gi.gemData
+  if not d then say("no gem called "..name) else
   -- a crossbow gem holds two skills: the one that loads the bolts and the one that shoots them
   local all={gi.grantedEffect or d.grantedEffect} for _,ge in ipairs(d.additionalGrantedEffects or {}) do all[#all+1]=ge end
   local tabs={}
@@ -24,6 +25,6 @@ for i=2,#args do
     for _,l in ipairs((build.data.describeStats(calcLib.buildSkillInstanceStats({level=lv,quality=0},ge,ss),ss.statDescriptionScope))) do lines[#lines+1]=(StripEscapes(l):gsub("%s*\n%s*"," ")) end
     tabs[#tabs+1]={skill=ge.name,label=ss.label,n=n,lines=lines}
   end end
-  out[#out+1]={name=name,gemLevel=lv,part=part,tabs=tabs}
+  out[#out+1]={name=name,gemLevel=lv,part=part,tabs=tabs} end
 end
 local f=assert(io.open(args[1],"w")) f:write(json.encode(out,{indent=true})) f:close() say("tabs of "..#out.." skills")

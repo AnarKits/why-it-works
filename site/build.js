@@ -184,7 +184,7 @@ function build(opts) {
   const cards = {};
   for (const n of names.concat(also)) {
     const c = words[n.slug];
-    if (c) cards[n.slug] = { name: c.name, kind: c.kind, sub: c.sub || null, req: c.req || null, lines: c.lines || [], prose: !!c.prose };
+    if (c) cards[n.slug] = { name: c.name, kind: c.kind, sub: c.sub || null, req: c.req || null, lines: c.lines || [], prose: !!c.prose, tabs: c.tabs };
   }
   write(path.join(outDir, 'assets', 'names-words.js'),
     '/* The game\'s own words for every name, letter for letter. Made by site/build.js from data/names-words.json. It sets one global, read only by name.html. */\n' +
