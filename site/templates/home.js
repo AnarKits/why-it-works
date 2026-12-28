@@ -53,7 +53,7 @@ function homePage(site) {
 <p class="lead home-line">${esc(W.homeLine)}</p>
 <p class="home-so-far">${esc(W.soFarOf(P.num(site.worked.length), P.num(site.names.length), P.num(Object.values(site.tried).filter(t => t.on && !t.skill).length)))}</p>
 <p class="match" id="match" hidden><span id="match-say" aria-live="polite"></span> <button type="button" class="btn-text" id="match-clear" aria-label="${esc(W.clearSearch)}">${esc(W.clear)}</button></p>
-<p class="home-builds"><a href="builds.html">${esc(W.BUILDS.link)}</a></p>
+<p class="home-builds"><a href="builds.html">${esc(W.BUILDS.link)}</a> <a href="calculator.html">${esc(W.CALC.home)}</a></p>
 ${P.workedPanel(site.worked, '', true)}
 ${nameList('all-skills', W.allSkills, site.names.filter(n => n.kind === W.kindSkill))}
 ${nameList('all-items', W.allItems, site.names.filter(n => n.kind === W.kindItem))}

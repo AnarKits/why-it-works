@@ -7,7 +7,7 @@
 --   {"cmd":"lines"}                    every line that can roll on each piece at this level, one tier below the best, at its lowest roll
 --   {"cmd":"wear","set":[ids],"slot":"Belt","raws":[item text,...]}  the figures for the set with that piece swapped for each of these
 --   {"cmd":"change","supports":[names],"items":{slot: item text, or "" for nothing},"mods":[lines],"set":[ids]}  the same build with other support gems, other lines (all of them) or
---                                      other gear from here on (slot "any": wherever the piece goes): its figures, the gems it can't use, and whether a piece couldn't be read
+--                                      other gear from here on (slot "any": wherever the piece goes): its figures, the gems it can't use, and whether a piece couldn't be read (bad), what had to come off for it (cleared), and the level it asks for (req)
 --   {"cmd":"pick","pool":[names],"slots":4,"set":[ids],"minion":true}  the supports that add the most, chosen one at a time
 --   {"cmd":"supports"}                 every support gem this skill can use
 --   {"cmd":"near","set":[ids],"add":[ids],"drop":[ids]}  the figures for the set, and with each one added or dropped alone
@@ -21,12 +21,13 @@ local pickPart=dofile(here.."part.lua")
 local json=require("dkjson") local function read(p) local f=assert(io.open(p)) local d=assert(json.decode(f:read("*a"))) f:close() return d end
 local J=read(jobf) local L=J.levels[lv]
 newBuild()
+build.itemsTab.CopyAnointsAndAugments=function() end -- a piece put on keeps its own runes and enchantments, never those of the piece before it
 for id,cl in pairs(build.spec.tree.classes) do if cl.name==J.class then build.spec:SelectClass(id) end end
 build.characterLevel=tonumber(os.getenv("WIW_LEVEL") or lv) build.characterLevelAutoMode=false
 build.configTab.input.customMods=table.concat(L.mods or {},"\n").."\n+135% to all Elemental Resistances" build.configTab.input.enemyLevel=build.characterLevel
 for k,v in pairs(J.config or {}) do build.configTab.input[k]=v end build.configTab:BuildModList()
 local function refresh() build.buildFlag=true runCallback("OnFrame") end
-local function equip(slot,raw) build.itemsTab:CreateDisplayItemFromRaw(raw) local it=assert(build.itemsTab.displayItem,slot) build.itemsTab:AddDisplayItem() build.itemsTab.slots[slot]:SetSelItemId(it.id) end
+local function equip(slot,raw) build.itemsTab:CreateDisplayItemFromRaw(raw) local it=assert(build.itemsTab.displayItem,slot) build.itemsTab:AddDisplayItem(true) build.itemsTab.slots[slot]:SetSelItemId(it.id) end
 for slot,raw in pairs(L.start or {}) do equip(slot,raw) end for slot,raw in pairs(L.items or {}) do equip(slot,raw) end
 -- plain armour of the class's own kind, no rolls on it: without any, passives for Armour, Evasion and Energy Shield would look worthless
 local KIND=({Warrior="Armour",Ranger="Evasion",Huntress="Evasion",Sorceress="Energy Shield",Witch="Energy Shield",Mercenary="Armour/Evasion",Duelist="Armour/Evasion",Monk="Evasion/Energy Shield",Shadow="Evasion/Energy Shield",Druid="Armour/Energy Shield"})[J.class]
@@ -74,14 +75,19 @@ local function group(names) local g=J.skill.." "..GL.."/0 1" for _,s in ipairs(n
   for _,x in ipairs(also) do build.skillsTab:PasteSocketGroup(x) end
   if J.part then pickPart(build.skillsTab.socketGroupList[1].gemList[1],J.part) end build.mainSocketGroup=1 end
 local function setOf(l) local s={} for _,k in ipairs(l) do s[node(k)]=true end return s end
+local function worn(slot) local s=build.itemsTab.slots[slot] return s and build.itemsTab.items[s.selItemId] end
+local function twoHands(it) return it and it.base.tags and it.base.tags.twohand and it.type~="Bow" end
 local function change(q) local out={gems={},items={}} if q.supports then group(q.supports) end
   if q.mods then local keep={} out.lines={} for _,x in ipairs(q.mods) do local l,rest=modLib.parseMod(x) local ok=l and #l>0 and not (rest and rest:match("%S")) out.lines[#out.lines+1]=ok and true or false if ok then keep[#keep+1]=x end end
     build.configTab.input.customMods=table.concat(keep,"\n") build.configTab:BuildModList() end
-  local put={} for slot,raw in pairs(q.items or {}) do put[#put+1]={slot,raw} end
+  local put={} for slot,raw in pairs(q.items or {}) do put[#put+1]={slot,raw} end table.sort(put,function(a,b) return a[1]<b[1] end) out.cleared={}
   for _,x in ipairs(put) do local slot,raw=x[1],x[2] if raw=="" then build.itemsTab.slots[slot]:SetSelItemId(0) else
     local ok,it=pcall(function() return new("Item"):Item(raw) end) if not ok or not it or not it.base then out.bad="unread" else
-      if slot=="any" then slot=it:GetPrimarySlot() end -- a piece just pasted goes where it belongs
-      if not slot or not build.itemsTab.slots[slot] or not build.itemsTab:IsItemValidForSlot(it,slot) then out.bad="slot" else equip(slot,raw) out.items[slot]=it.name end end end end
+      if slot=="any" then slot=it.base.tags.focus and "Weapon 2" or it:GetPrimarySlot() if slot=="Ring 1" and worn("Ring 1") and not worn("Ring 2") then slot="Ring 2" end end -- a piece just pasted goes where it belongs
+      out.req=it.requirements and it.requirements.level
+      if it.type=="Jewel" or it.type=="Flask" or it.type=="Charm" then out.bad="kind" elseif slot=="Weapon 2" and twoHands(worn("Weapon 1")) then out.bad="hands" elseif not slot or not build.itemsTab.slots[slot] or not build.itemsTab:IsItemValidForSlot(it,slot) then out.bad="slot" else
+        if slot=="Weapon 1" and (twoHands(it) or it.type=="Bow" and worn("Weapon 2") and worn("Weapon 2").type~="Quiver") and worn("Weapon 2") then build.itemsTab.slots["Weapon 2"]:SetSelItemId(0) out.cleared[1]="Weapon 2" end
+        equip(slot,raw) out.items[slot]=it.name end end end end
   refresh() if q.items or q.mods then refresh() end calc=build.calcsTab:GetMiscCalculator()
   if q.supports then local l=build.skillsTab.socketGroupList[1].gemList for i,nm in ipairs(q.supports) do local g=l[i+1] local on=false for _,v in pairs(g and g.supportEffect and g.supportEffect.isSupporting or {}) do on=on or v end if not on then out.gems[#out.gems+1]=nm end end end
   return out end

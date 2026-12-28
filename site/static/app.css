@@ -1014,7 +1014,7 @@ h1 .is-unique { color: var(--unique-text); }
 .calc-ch { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .calc-list .btn-text { padding: 0; min-height: 0; }
 .calc-sure { max-width: 68ch; padding: var(--s4) 0; font: 400 13px/18px var(--sans); color: var(--text-2); }
-.is-busy .calc-ctl button:not(.calc-stop), .is-busy .calc-ctl select, .is-busy #c-reset { opacity: .5; pointer-events: none; }
+.calc :disabled { opacity: .5; cursor: default; }
 .page-calc .rated .panel-head .btn-text { padding: 0; min-height: 0; font-size: 13px; }
 .calc-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; display: flex; gap: var(--s4); align-items: baseline; padding: var(--s3) var(--s4); background: var(--raise); border-top: 1px solid var(--edge); font: 500 13px/20px var(--sans); }
 .calc-bar b { font: 600 18px/20px var(--sans); }
@@ -1025,3 +1025,4 @@ h1 .is-unique { color: var(--unique-text); }
   .calc-bar { display: none; } .page-calc .foot { padding-bottom: 0; }
 }
 .calc-ctl .panel + .panel { margin-top: var(--s4); }
+.home-builds { display: flex; flex-wrap: wrap; column-gap: var(--s5); row-gap: var(--s3); }

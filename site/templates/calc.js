@@ -28,10 +28,10 @@ function calcPage(calc) {
 <table class="calc-t"><thead><tr><th scope="col"><span class="vh">${esc(C.what)}</span></th><th scope="col">${esc(C.start)}</th><th scope="col">${esc(C.now)}</th><th scope="col"><span class="vh">${esc(C.change)}</span></th></tr></thead><tbody id="c-table"></tbody></table>
 <p class="calc-last" id="c-last" role="status" hidden></p>
 <p class="calc-last is-cost" id="c-lack" hidden></p>
-<div class="panel-foot"><p id="c-dashed" hidden>${esc(C.dashed)}</p><p id="c-basis"></p></div></section>
+<div class="panel-foot"><p id="c-dashed" hidden>${esc(C.dashed)}</p><p id="c-basis"></p><p><button type="button" class="btn-text" id="c-link">${esc(C.link)}</button> <span id="c-link-say" role="status"></span></p></div></section>
 </div>
 <div class="calc-ctl">
-${panel('c-tree', C.tree, `<div class="calc-opts" id="c-trees" role="group" aria-label="${esc(C.tree)}"></div>`)}
+${panel('c-tree', C.tree, `<div class="calc-opts" id="c-trees" role="group" aria-label="${esc(C.tree)}"></div><p class="panel-line" id="c-points"></p><ul class="calc-worn" id="c-taken"></ul><div class="calc-form"><button type="button" class="btn" id="c-which">${esc(C.nextNode)}</button></div><div class="calc-found" id="c-tree-found" hidden></div>`)}
 ${panel('c-gems', C.gems, `<p class="panel-line">${esc(C.gemsLine)}</p><div class="calc-gems" id="c-slots"></div><div class="calc-found" id="c-gem-found" hidden></div>`)}
 ${panel('c-gear', C.gear, `<p class="panel-line">${esc(C.gearLine)}</p><div class="calc-form"><label class="vh" for="c-item">${esc(C.item)}</label><textarea id="c-item" rows="5" placeholder="${esc(C.itemGrey)}" spellcheck="false"></textarea><button type="button" class="btn" id="c-put">${esc(C.put)}</button><p class="calc-say" id="c-item-say" role="status" hidden></p></div><ul class="calc-worn" id="c-worn"></ul>`)}
 ${panel('c-next', C.next, `<p class="panel-line">${esc(C.nextLine)}</p><div class="calc-form"><button type="button" class="btn" id="c-find">${esc(C.find)}</button></div><div class="calc-found" id="c-found" hidden></div>`)}

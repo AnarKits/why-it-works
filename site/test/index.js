@@ -1103,7 +1103,7 @@ test('calculator: nothing pasted into it is read as page code, and nothing leave
     assert.ok(!/https?:\/\/|XMLHttpRequest|sendBeacon|WebSocket|document\.write|insertAdjacentHTML/.test(t), f);
     assert.ok(!/innerHTML/.test(t), f);
     // the page and its worker may ask for files: only the calculator's own
-    for (const m of t.matchAll(/(?:fetch|get)\(([^)]*)/g)) assert.ok(/^'(assets\/calc\/|engine\.bin|lua\.wasm)|^url(, say)?$|^m\.id$|^'content-length'$/.test(m[1]), `${f} asks for ${m[1]}`);
+    for (const m of t.matchAll(/(?:\bfetch|(?<!\.)\bget)\(([^)]*)/g)) assert.ok(/^'(assets\/calc\/|engine\.bin|lua\.wasm)|^url(, say)?$|^m\.id$|^'content-length'$/.test(m[1]), `${f} asks for ${m[1]}`);
   }
   assert.match(fs.readFileSync(path.join(OUT, 'assets/calc/LICENCES.txt'), 'utf8'), /Copyright \(c\) 2016 David Gowor[\s\S]*Lua\.org[\s\S]*Xavier Wang/);
 });
@@ -1125,4 +1125,35 @@ test('calculator: the packed engine gives the site\u2019s own figures, takes cha
     assert.strictEqual(ring.items['Ring 1'], 'Grim Loop, Ruby Ring'); assert.ok(ring.now.life > back.life + 50);
     assert.strictEqual(e.ask({ cmd: 'change', items: { any: 'hello' }, set }).bad, 'unread');
   }
+});
+
+test('calculator: what the page asks of the passive tree holds for every kind of start', async () => {
+  const at = f => path.join(OUT, 'assets', 'calc', f), { start, unpack } = await import(require('url').pathToFileURL(at('engine.mjs')));
+  const e = await start({ pack: await unpack(fs.readFileSync(at('engine.bin'))), wasmBinary: fs.readFileSync(at('lua.wasm')) });
+  for (const i of ['sunder', 'arc']) {
+    e.job(CALC[i].job, 65); const nodes = new Map(e.ask({ cmd: 'tree' }).nodes.map(n => [n.id, n])), first = [...nodes.values()].filter(n => n.start);
+    assert.strictEqual(first.length, 1, i);
+    const set = CALC[i].sets.hard, has = new Set(set.map(x => +String(x).split(':')[0])), next = [...has].flatMap(k => nodes.get(k).l).find(k => nodes.has(k) && !has.has(k) && nodes.get(k).t === 'Normal' && !nodes.get(k).attr);
+    assert.strictEqual(has.size, 88); assert.ok(next, i);
+    const r = e.ask({ cmd: 'eval', sets: [set, set.concat(next)] }); assert.ok(r[0].d > 0 && r[1].d > 0 && !r[1].err, i);
+  }
+});
+
+test('calculator: a pasted piece counts once, brings nothing of the piece before it, and leaves nothing behind', async () => {
+  const at = f => path.join(OUT, 'assets', 'calc', f), { start, unpack } = await import(require('url').pathToFileURL(at('engine.mjs')));
+  const e = await start({ pack: await unpack(fs.readFileSync(at('engine.bin'))), wasmBinary: fs.readFileSync(at('lua.wasm')) });
+  const piece = (name, base, ...l) => `Rarity: Rare\n${name}\n${base}\n--------\n${l.join('\n')}`;
+  const open = i => { const x = CALC[i], L = x.job.levels['65']; e.job(x.job, 65); const put = items => e.ask({ cmd: 'change', items, set: x.sets.hard }); return { put, own: Object.assign({}, L.start, L.items)['Weapon 1'], first: put({}).now }; };
+  const same = (a, b, why) => { for (const k of ['d', 'life', 'es', 'ehp', 'mana']) assert.ok(Math.abs(a[k] - b[k]) <= 1e-6 * (Math.abs(b[k]) + 1), `${why}: ${k} ${a[k]} for ${b[k]}`); };
+  const m = open('skeletal-storm-mage'); // its own sceptre again is no second sceptre
+  same(m.put({ any: m.own }).now, m.first, 'the same sceptre'); m.put({ any: 'Rarity: Normal\nRattling Sceptre' }); same(m.put({ 'Weapon 1': m.own }).now, m.first, 'sceptre back');
+  const s = open('sunder');
+  const a = s.put({ any: piece('A', 'Iron Ring', '+50 to maximum Life') }), b = s.put({ any: piece('B', 'Iron Ring', '+20 to maximum Life') });
+  assert.deepStrictEqual([Object.keys(a.items)[0], Object.keys(b.items)[0]], ['Ring 1', 'Ring 2']);
+  s.put({ 'Ring 1': '' }); same(s.put({ 'Ring 2': '' }).now, s.first, 'rings off');
+  s.put({ any: piece('Rune', 'Giant Maul', 'Sockets: S', 'Rune: Iron Rune', '{rune}40% increased Physical Damage') }); same(s.put({ 'Weapon 1': s.own }).now, s.first, 'a rune stays with its maul');
+  const wall = piece('Wall', 'Splintered Tower Shield', '+70 to maximum Life');
+  assert.strictEqual(s.put({ any: wall }).bad, 'hands'); s.put({ any: piece('Club', 'Wooden Club', '10% increased Physical Damage') }); assert.strictEqual(s.put({ any: wall }).items['Weapon 2'], 'Wall, Splintered Tower Shield');
+  const big = s.put({ 'Weapon 1': s.own }); assert.deepStrictEqual(big.cleared, ['Weapon 2']); same(big.now, s.first, 'both hands');
+  assert.strictEqual(s.put({ any: piece('J', 'Ruby', '10% increased Fire Damage') }).bad, 'kind');
 });
