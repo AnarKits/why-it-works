@@ -83,7 +83,7 @@ for (const page of pages) {
 
 test('build: one page for each skill file and each item file, all listed as worked out on the home page', () => {
   const all = pages.map(p => p.slug).sort();
-  assert.strictEqual(all.length, 39, 'thirty-nine page files');
+  assert.strictEqual(all.length, 42, 'forty-two page files');
   assert.deepStrictEqual(made.built.slice().sort(), all);
   assert.deepStrictEqual(made.skipped, []);
   assert.deepStrictEqual(made.warnings, []);

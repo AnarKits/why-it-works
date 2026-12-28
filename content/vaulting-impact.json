@@ -1,0 +1,236 @@
+{
+ "slug": "vaulting-impact",
+ "kind": "skill",
+ "name": "Vaulting Impact",
+ "class": "Monk",
+ "type": "physical",
+ "use": "attack",
+ "weaponWord": "quarterstaff",
+ "review": "light",
+ "statusNote": "Lightly reviewed: the steps come from a ranking and were read through once.",
+ "lead": "Leap forward and slam your staff down on whatever is there.",
+ "facts": [
+  [
+   "Kind",
+   "Physical quarterstaff slam that also moves you. {w:Vaulting Impact|Read it in the game’s words}"
+  ],
+  [
+   "One leap",
+   "takes {first.time} seconds"
+  ],
+  [
+   "Damage before",
+   "{first.dps} a second, with the quarterstaff in step 1 and nothing else helping"
+  ],
+  [
+   "Damage after",
+   "{r9.dps} a second once every step is done, or {last.dps} with a costly fifth socket"
+  ],
+  [
+   "The steps take",
+   "a quarterstaff, four support gems, {points} passive points and about {exBefore} Exalted in orbs"
+  ],
+  [
+   "They leave out",
+   "staying alive, the extra damage on Dazed enemies, and Accuracy from gear: {last.hitChance} in 100 landings hit"
+  ]
+ ],
+ "steps": [
+  {
+   "id": "weapon",
+   "kind": "weapon",
+   "name": "Get a quarterstaff with Physical Damage",
+   "short": "The start",
+   "adds": "the start",
+   "why": "An attack hits with its weapon’s damage, so every later step multiplies the quarterstaff’s Physical lines. With this quarterstaff one landing carries {lo} to {hi} Physical damage, before the boss’s Armour takes its cut.",
+   "catch": null,
+   "costs": "What a quarterstaff like this costs changes by the day. The search shows it.",
+   "get": "The search under “What you wear” finds one for your level."
+  },
+  {
+   "kind": "support",
+   "name": "Concentrated Area",
+   "why": "Half the area, for 30% more damage. A harder hit also loses less to Armour, so you gain more than that.",
+   "catch": "You have to stand closer to what you hit.",
+   "short": "Half the area"
+  },
+  {
+   "kind": "support",
+   "name": "Brutality II",
+   "why": "Adds 30% of the hit again as Physical damage.",
+   "catch": "It halves Elemental damage. This skill deals none of its own, so only Fire, Cold or Lightning lines on your weapon would lose by it. One attack now costs {cost} Mana, up from {prev.cost}."
+  },
+  {
+   "kind": "support",
+   "name": "Aftershock I",
+   "why": "One slam in four lands again. The game’s line reads “25% Surpassing chance to cause an Aftershock”, and over many slams that comes to a quarter more damage.",
+   "catch": "It comes by chance, so one fight can see more or fewer than the average.",
+   "orb": "lesser"
+  },
+  {
+   "kind": "support",
+   "name": "Chaos Attunement",
+   "why": "Adds a fifth of the hit again as Chaos damage, which this page’s boss doesn’t resist.",
+   "catch": "One attack now costs {cost} Mana, up from {prev.cost}.",
+   "orb": "greater"
+  },
+  {
+   "kind": "passive",
+   "name": "Flow Like Water",
+   "note": "You attack a little faster with it, and that is counted."
+  },
+  {
+   "kind": "passive",
+   "name": "Concussive Attack",
+   "note": "Its Stun Buildup line is not in the numbers."
+  },
+  {
+   "kind": "passive",
+   "name": "Blinding Strike",
+   "note": "Its Stun Buildup and Blind lines are not in the numbers."
+  },
+  {
+   "kind": "passive",
+   "name": "Honed Blade",
+   "why": "50% increased damage, but only against Rare and Unique enemies. The boss on this page is one, so it counts in full.",
+   "catch": "It does nothing against ordinary enemies. If packs are your trouble, take this one last."
+  },
+  {
+   "kind": "support",
+   "name": "Heightened Accuracy I",
+   "why": "Half as much Accuracy again, so {hitChance} in 100 attacks land instead of {prev.hitChance}.",
+   "catch": "Probably worth less once your gear has Accuracy of its own. One attack now costs {cost} Mana.",
+   "optional": true,
+   "orb": "perfect"
+  }
+ ],
+ "sockets": [
+  {
+   "skill": "Vaulting Impact",
+   "type": "physical",
+   "supports": "steps"
+  }
+ ],
+ "gear": [
+  {
+   "slot": "weapon",
+   "label": "Weapon",
+   "text": "Quarterstaff with Physical Damage",
+   "sub": "Step {wstep}.",
+   "trade": "weapon"
+  },
+  {
+   "slot": "offhand",
+   "label": "Off hand",
+   "text": "Taken by the quarterstaff"
+  },
+  {
+   "slot": "body",
+   "label": "Body armour",
+   "text": "Life and Resistances",
+   "life": "armour.chest",
+   "linkWord": "body armour"
+  },
+  {
+   "slot": "helmet",
+   "label": "Helmet",
+   "text": "Life and Resistances",
+   "life": "armour.helmet",
+   "linkWord": "helmets"
+  },
+  {
+   "slot": "gloves",
+   "label": "Gloves",
+   "text": "Life and Resistances",
+   "life": "armour.gloves",
+   "linkWord": "gloves"
+  },
+  {
+   "slot": "boots",
+   "label": "Boots",
+   "text": "Life and Resistances",
+   "life": "armour.boots",
+   "linkWord": "boots"
+  },
+  {
+   "slot": "belt",
+   "label": "Belt",
+   "text": "Life and Resistances",
+   "life": "accessory.belt",
+   "linkWord": "belts"
+  },
+  {
+   "slot": "amulet",
+   "label": "Amulet",
+   "text": "Life and Resistances",
+   "life": "accessory.amulet",
+   "linkWord": "amulets"
+  },
+  {
+   "slot": "ring1",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  },
+  {
+   "slot": "ring2",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  }
+ ],
+ "gearNote": "The searches ask only for Life and at least one Resistance. Accuracy on your gear would land more attacks: the sums count none.",
+ "plays": {
+  "steps": [
+   {
+    "name": "Vaulting Impact",
+    "card": "Vaulting Impact",
+    "mark": {
+     "shape": "gem",
+     "type": "physical"
+    },
+    "text": "Leap at them. If they are {w:Daze|Dazed}, the landing makes your next hits on them hurt more."
+   }
+  ],
+  "note": "It wants Dazed enemies. Wind Blast Dazes everything it hits, so use that first. The extra damage on Dazed enemies isn’t in the numbers."
+ },
+ "fixes": [
+  {
+   "symptom": "It’s slow",
+   "fix": "One leap takes {first.time} seconds before any steps. Use it to open a fight, and attack with something quicker in between.",
+   "step": null
+  },
+  {
+   "symptom": "You miss a lot",
+   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land. These steps bring that to {last.hitChance}, and Accuracy on gear raises it further. The sums count none.",
+   "step": 10
+  },
+  {
+   "symptom": "You run out of Mana",
+   "fix": "Drink a Mana flask between fights. One leap costs {last.cost} Mana by the end, up from {first.cost}, and no step here adds Mana. You can keep going for {last.lasts} seconds without stopping.",
+   "step": null
+  },
+  {
+   "symptom": "You keep dying",
+   "fix": "See Staying alive, below. The steps here add barely any Life and no Resistances.",
+   "step": null
+  }
+ ],
+ "sure": [
+  "Every number here is a sum, not a test. Nobody has played these steps through for us yet. Open any step to see how its number is made.",
+  "The sums are done with Path of Building, a free calculator, for a level {level} {class} with a level {gem} Vaulting Impact, against a boss with 50% Resistances. The quarterstaff is the least the search asks for. The sums count no Accuracy from gear, so once you have some, more of your attacks will land than they say. Your Mana is counted as {mana} in all, part of it from stand-in gear. Orb prices are poe.ninja’s, from {priceDate}.",
+  "The calculator ranked what helps most. We picked these steps from its ranking and read them through once. Comet’s page was gone over step by step. This one hasn’t been yet, so treat the order as a first answer."
+ ],
+ "words": [
+  "Vaulting Impact",
+  "Daze",
+  "Accuracy"
+ ],
+ "counts": "one leap after another onto one enemy that isn’t Dazed.",
+ "workedOn": "2026-12-28",
+ "otherFrom": 4,
+ "otherLabel": "Aftershocks",
+ "otherDetail": "One slam in four lands again, ×1.25 on average."
+}
