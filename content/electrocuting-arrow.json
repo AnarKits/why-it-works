@@ -32,7 +32,7 @@
   ],
   [
    "They leave out",
-   "staying alive, the rod’s extra damage, Electrocution, and Accuracy from gear: {last.hitChance} in 100 shots land"
+   "staying alive, Electrocution, and Accuracy from gear: {last.hitChance} in 100 shots land"
   ]
  ],
  "steps": [
@@ -42,7 +42,7 @@
    "name": "Get a bow with Physical Damage",
    "short": "The start",
    "adds": "the start",
-   "why": "An attack hits with its weapon’s damage, so every later step multiplies the bow’s Physical lines. Electrocuting Arrow turns 80% of that Physical damage into Lightning: with this bow one shot carries {lo} to {hi} Lightning, and the rest stays Physical.",
+   "why": "An attack hits with its weapon’s damage, so every later step multiplies the bow’s Physical lines. Electrocuting Arrow turns 80% of that Physical damage into Lightning: with this bow one shot carries {lo} to {hi} Lightning, and the rest stays Physical. A fifth of the hit is added again as Lightning once the rod is in the enemy, and that is in the figure.",
    "catch": null,
    "costs": "What a bow like this costs changes by the day. The search shows it.",
    "get": "The search under “What you wear” finds one for your level."
@@ -201,7 +201,7 @@
     "text": "Then keep shooting it with Lightning. Every hit now builds towards Electrocuting it. This one has its own page."
    }
   ],
-  "note": "An Electrocuted enemy can’t act at all, for 5 seconds by default. Each hit on an enemy with a rod in it also adds a fifth of its damage as Lightning. Neither is in the numbers, so shots after the first hit harder than this page says."
+  "note": "An Electrocuted enemy can’t act at all, for 5 seconds by default. That isn’t in the numbers. Each hit on an enemy with a rod in it also adds a fifth of its damage as Lightning. That is in the numbers, so your first shot on each enemy, before the rod is in, hits for less."
  },
  "fixes": [
   {
@@ -235,6 +235,6 @@
   "Electrocution",
   "Accuracy"
  ],
- "counts": "one shot hitting one enemy with no rod in it yet. Electrocution is not in the numbers.",
+ "counts": "one shot hitting one enemy that already has a rod in it, so every shot after the first. Electrocution is not in the numbers.",
  "workedOn": "2026-12-28"
 }

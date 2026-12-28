@@ -50,6 +50,8 @@ local rows,tried,failed={},0,{}
 local function each(fn) for _,it in pairs(main.uniqueDB.list) do if it.base then local lv=it.requirements and it.requirements.level or 0
   for _,slot in ipairs(SLOTS) do if build.itemsTab:IsItemValidForSlot(it,slot) and not (slot=="Weapon 2" and (it.base.weapon or (held and held.base.tags and held.base.tags.twohand and it.type~="Quiver"))) and not (slot=="Weapon 1" and held and it.type~=held.type and not canHold(it)) then fn(it,slot,lv) break end end end end end
 if b0.LightningResist~=75 or b0.FireResist~=75 or b0.ColdResist~=75 then say(J.id..": resistances are not 75%") os.exit(1) end
+-- Path of Building lists its unique items at 20% quality. The plain weapon in the steps has none, so neither do these.
+for _,it in pairs(main.uniqueDB.list) do if it.base and it.quality and it.quality>0 then it.quality=0 it:BuildAndParseRaw() assert((it.quality or 0)==0,"quality is still on") end end
 local at={}
 each(function(it,slot,lv) tried=tried+1 if lv>tonumber(LV) then return end
   local ok,o=pcall(calc,{repSlotName=slot,repItem=it}) if not ok then failed[#failed+1]=(it.title or it.name) return end
