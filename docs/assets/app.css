@@ -1027,4 +1027,4 @@ h1 .is-unique { color: var(--unique-text); }
 .calc-ctl .panel + .panel { margin-top: var(--s4); }
 .home-builds { display: flex; flex-wrap: wrap; column-gap: var(--s5); row-gap: var(--s3); }
 .calc-pick #c-level { flex: 0 0 76px; }
-@media (max-width: 719px) { .calc-pick { flex-wrap: wrap; } .calc-pick #c-skill { flex: 1 1 200px; } }
+@media (max-width: 719px) { .calc-pick { flex-wrap: wrap; } .calc-pick #c-skill { flex: 1 1 calc(100% - 60px); } }
