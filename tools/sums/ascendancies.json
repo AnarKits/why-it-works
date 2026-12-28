@@ -1,0 +1,61 @@
+{
+ "ice-shot": {
+  "ascendancy": "Deadeye",
+  "with": {
+   "Gathering Winds": {
+    "config": {
+     "multiplierTailwind": 10
+    },
+    "say": "That is with all 10 stacks of Tailwind. A Hit on you takes them all away."
+   }
+  }
+ },
+ "snipe": {
+  "ascendancy": "Deadeye",
+  "with": {
+   "Gathering Winds": {
+    "config": {
+     "multiplierTailwind": 10
+    },
+    "say": "That is with all 10 stacks of Tailwind. A Hit on you takes them all away."
+   }
+  }
+ },
+ "sunder": {
+  "ascendancy": "Titan"
+ },
+ "earthshatter": {
+  "ascendancy": "Titan"
+ },
+ "contagion": {
+  "ascendancy": "Lich",
+  "with": {
+   "Eldritch Empowerment": {
+    "config": {
+     "eldritchEmpowermentSacrifice": true
+    },
+    "say": "That is while you have Energy Shield to spend."
+   }
+  }
+ },
+ "essence-drain": {
+  "ascendancy": "Lich",
+  "with": {
+   "Eldritch Empowerment": {
+    "config": {
+     "eldritchEmpowermentSacrifice": true
+    },
+    "say": "That is while you have Energy Shield to spend."
+   }
+  }
+ },
+ "engage": {
+  "ascendancy": "Master at Arms"
+ },
+ "charged-slash": {
+  "ascendancy": "Knight"
+ },
+ "comet": {
+  "ascendancy": "Stormweaver"
+ }
+}

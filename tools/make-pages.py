@@ -843,9 +843,34 @@ def make_names(worked):
     return names, words, also
 
 
+ADDS_LEAST = 3  # percent: under this a passive's share of the damage is not worth a line
+
+
+def ascendancy_adds(b, sums):
+    """What each ascendancy passive of a build adds to its worked skills, in whole percent, less what the passives on the way add."""
+    worked = [(x['name'], re.sub(r'[^a-z0-9]+', '-', x['name'].lower().replace("'", ''))) for x in b['parts']]
+    worked = [(n, k) for n, k in worked if os.path.exists(os.path.join(ROOT, 'content', k + '.json'))]
+    shown = {x['name']: x for x in b['nodes']}
+    for name, k in worked:
+        d = sums.get(k)
+        assert d and d['ascendancy'] == b['asc'], ('put it in ascendancies.json and run run-ascendancy.sh', b['slug'], k)
+        last = J('data', 'sums', k + '.json')['levels']['65']['rows'][-1]['dps']
+        assert abs(d['plain'] - last) <= last * 0.01, ('run run-ascendancy.sh again', k)
+        for r in d['rows']:
+            g = round((r['dps'] / r['way'] - 1) * 100)
+            if g < ADDS_LEAST:
+                continue
+            assert r['name'] in shown, ('adds to a worked skill and is not on the build', b['slug'], r['name'], g)
+            x = shown[r['name']]
+            x.setdefault('adds', []).append([name, g])
+            if r.get('with'):
+                x['say'] = r['with']['say']
+
+
 def make_builds():
     """data/builds.json: the builds people play, as content/builds/builds.json lists them, with the game's own words for each part."""
     d = J('content', 'builds', 'builds.json')
+    tried_sum = {q['id']: q for q in (J('data', 'sums', 'ascendancy', f) for f in sorted(os.listdir(os.path.join(ROOT, 'data', 'sums', 'ascendancy'))))}
     for b in d['builds']:
         w = {}
         for x in b['parts'] + b['uniques']:
@@ -857,6 +882,7 @@ def make_builds():
             assert p, ('not a passive of this ascendancy', b['slug'], x['name'])
             w[x['name']] = {'name': x['name'], 'kind': 'Ascendancy passive', 'sub': b['asc'], 'lines': p['lines']}
         b['words'] = w
+        ascendancy_adds(b, tried_sum)
     d['jewels'] = {k: card(k) for k in ('From Nothing', 'Controlled Metamorphosis')}
     d['gameVersion'] = GAME
     json.dump(d, open(os.path.join(ROOT, 'data', 'builds.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))

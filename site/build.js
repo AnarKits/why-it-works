@@ -194,9 +194,10 @@ function build(opts) {
 
   // the builds people play, and a page for each
   const builds = readJson(path.join(dataDir, 'builds.json'));
+  const jewelRows = readJson(path.join(dataDir, 'jewels.json'));
   write(path.join(outDir, 'builds.html'), buildsPage(builds, site));
-  for (const b of builds.builds) write(path.join(outDir, hrefOf(b)), buildPage(b, builds, site, pages));
-  write(path.join(outDir, 'jewels.html'), jewelsPage(readJson(path.join(dataDir, 'jewels.json'))));
+  for (const b of builds.builds) write(path.join(outDir, hrefOf(b)), buildPage(b, builds, site, pages, jewelRows));
+  write(path.join(outDir, 'jewels.html'), jewelsPage(jewelRows));
 
   write(path.join(outDir, 'index.html'), homePage(site));
   write(path.join(outDir, 'name.html'), namePage(site));

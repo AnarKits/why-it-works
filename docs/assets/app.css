@@ -825,6 +825,7 @@ h1 .is-unique { color: var(--unique-text); }
 .build-steps + .build-steps { border-top: 1px solid var(--line); }
 .build-steps h3 a { display: inline-block; padding: 11px 0; margin: -11px 0; }
 .build-steps .lv { margin-top: var(--s2); }
+.build-item { display: inline-block; margin-right: var(--s4); white-space: nowrap; }
 .build .suit-text a { display: inline-block; padding: 11px 0; margin: -11px 0; }
 .build-miss { margin: var(--s2) 0 0 var(--s4); }
 .build-miss li + li { margin-top: var(--s1, 4px); }

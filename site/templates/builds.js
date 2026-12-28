@@ -48,10 +48,10 @@ ${cards}
   return P.frame({ title: W.title(B.title), bodyClass: 'page-builds', comment: 'The builds people play, and what each is made of.', main, builds: true });
 }
 
-function buildPage(b, data, site, pages) {
+function buildPage(b, data, site, pages, jewels) {
   const types = {};
   b.parts.forEach(x => { const n = site.byName.get(x.name); if (n) types[x.name] = n.type; });
-  const ctx = { words: b.words, types, used: new Set() };
+  const ctx = { words: Object.assign({}, data.jewels, b.words), types, used: new Set() };
   const early = b.parts.some(x => x.early);
   const li = (mark, x, text) => `<li class="suit"><span class="suit-mark">${mark}</span><span class="suit-name">${P.markedName(x.name, null, ctx, { mark: '' })}</span>` +
     `<span class="suit-gain">${x.share ? esc(`${x.share}%${x.early ? '*' : ''}`) : ''}</span><span class="suit-text">${text}</span></li>`;
@@ -67,24 +67,33 @@ function buildPage(b, data, site, pages) {
     const L = p.byLevel[top(p)];
     const rows = p.steps.map((s, i) => ({ s, r: L.rows[i] }));
     const core = rows.filter(x => !x.s.optional);
+    const line = (head, body) => `<div><dt>${esc(head)}</dt><dd>${body}</dd></div>`;
+    const items = p.uniques.rows.slice(0, 3).map(u => {
+      ctx.words[u.name] = p.words[u.name];
+      return `<span class="build-item">${P.markedName(u.name, null, ctx, { mark: '' })} ${esc(u.gain)}</span>`;
+    }).join('');
+    const j = jewels.rows.find(r => r.slug === p.slug);
+    const jewel = j && j.owned.gain > 0 ? `${P.markedName('From Nothing', null, ctx, { mark: '' })} ${esc(B.jewelGain(j.keystone, j.owned.gain))}` : '';
     const names = kind => core.filter(x => x.s.kind === kind).map(x => x.s.name).join(', ');
     return `<div class="build-steps"><h3><a href="${esc(p.slug)}.html">${esc(p.name)}</a></h3>
 <p>${esc(B.fromTo(P.dmg(core[0].r.dps), P.dmg(core[core.length - 1].r.dps), top(p)))}</p>
-<dl class="lv"><div><dt>${esc(B.supports)}</dt><dd>${esc(names('support'))}</dd></div><div><dt>${esc(B.passives)}</dt><dd>${esc(names('passive'))}</dd></div></dl></div>`;
+<dl class="lv"><div><dt>${esc(B.supports)}</dt><dd>${esc(names('support'))}</dd></div><div><dt>${esc(B.passives)}</dt><dd>${esc(names('passive'))}</dd></div>${items ? line(B.uniques, items) : ''}${jewel ? line(B.jewel, jewel) : ''}</dl></div>`;
   }).join('\n');
-  const nodes = b.nodes.map(x => li(P.mark('passive'), x, esc(x.text))).join('\n');
+  const nodes = b.nodes.map(x => li(P.mark('passive'), x, esc([x.text, x.adds ? B.adds(x.adds) : '', x.say || ''].filter(Boolean).join(' ')))).join('\n');
+  const counted = b.nodes.some(x => x.adds);
+  const bare = b.nodes.some(x => !x.adds);
   const uniques = b.uniques.map(x => li(P.mark('item', { unique: true }), x, esc(x.text))).join('\n');
   const main = `<div class="build">
 <div class="page-head">
 <p class="back"><a href="builds.html">${esc(B.title)}</a></p>
 <h1>${markOf(b, site)}<span>${esc(b.name)}</span></h1>
 <p class="lead">${esc(b.lead)}</p>
-<p class="status">${esc(B.status)}</p>
+<p class="status">${esc(worked.length ? B.status : B.statusNone)}</p>
 </div>
 ${panel('build-facts', B.factsHead, `<dl class="lv">${facts.map(f => `<div><dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd></div>`).join('')}</dl>`).replace('class="panel"', 'class="panel facts"')}
 ${panel('build-skills', B.skillsHead, `<ul class="suits">${skills}</ul>${early ? `<p class="panel-foot">${esc(B.early(data.early.date))} ${P.outLink(data.early.url, data.source.name)}</p>` : ''}`, B.shareNote(b.plural))}
 ${steps ? panel('build-steps', B.stepsHead, steps) : ''}
-${nodes ? panel('build-nodes', B.nodesHead(b.asc), `<ul class="suits">${nodes}</ul>`) : ''}
+${nodes ? panel('build-nodes', B.nodesHead(b.asc), `<ul class="suits">${nodes}</ul>${counted ? `<p class="panel-foot">${esc(bare ? `${B.addsLine} ${B.addsNone}` : B.addsLine)}</p>` : ''}`) : ''}
 ${uniques ? panel('build-items', B.itemsHead, `<ul class="suits">${uniques}</ul>`) : ''}
 ${panel('build-older', B.olderHead, `<div class="sure"><p>${esc(b.older.text)}</p>${b.older.links.map(l => `<p>${P.outLink(l[1], l[0])}</p>`).join('')}</div>`)}
 ${panel('build-sure', W.sure, `<div class="sure"><p>${esc(B.played(b.pct, P.num(b.chars), b.plural, data.source.date))}</p><p>${P.outLink(data.source.url, data.source.name)}</p>${b.caution ? `<p>${esc(b.caution)}</p>` : ''}<p>${esc(B.missing)}</p><ul class="build-miss">${b.missing.map(m => `<li>${esc(m)}</li>`).join('')}</ul></div>`)}

@@ -558,6 +558,22 @@ test('each build page names every part, prints the game\'s words for it, links w
   }
 });
 
+test('builds: each figure on an ascendancy passive is the sums\u2019 own, and stands on the skill\u2019s finished steps', () => {
+  let seen = 0;
+  for (const b of BUILDS.builds) for (const n of b.nodes) for (const [skill, gain] of n.adds || []) {
+    const page = pages.find(p => p.kind === 'skill' && p.name === skill);
+    const d = JSON.parse(fs.readFileSync(path.join(DATA, 'sums', 'ascendancy', page.slug + '.json'), 'utf8'));
+    const rows = page.byLevel['65'].rows;
+    assert.ok(Math.abs(d.plain / rows[rows.length - 1].dps - 1) < 0.01, `${b.slug}: ${skill} has changed since`);
+    assert.strictEqual(d.ascendancy, b.asc);
+    const r = d.rows.find(x => x.name === n.name);
+    assert.strictEqual(gain, Math.round((r.dps / r.way - 1) * 100), `${b.slug}: ${n.name}`);
+    if (r.with) assert.ok(html[`build-${b.slug}.html`].includes(P.esc(r.with.say)), `${n.name} says what it takes as true`);
+    seen++;
+  }
+  assert.ok(seen >= 10, seen + ' figures');
+});
+
 test('cards: no line of a skill\u2019s wording is the chopped end of a longer one', () => {
   const words = JSON.parse(fs.readFileSync(path.join(DATA, 'names-words.json'), 'utf8'));
   const list = words.words || words;
