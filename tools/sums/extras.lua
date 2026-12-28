@@ -1,5 +1,6 @@
 -- What a thing most players of a build use adds to one worked skill, after the skill's finished steps: a second weapon, a
 -- passive far off on the tree, a warcry. What is tried, and what is taken as true, is in extras.json:
+--   distance: how far off the boss stands, ten to a metre (every other sum has it at two metres)
 --   node: a passive, taken with the way to it from the finished steps     copy: the page's own weapon in the other hand as well
 --   mods: a line of the game's, written as the calculator reads it        {gem} in one is replaced from "byGem" by the gem's level
 -- usage (from Path of Building's src folder): luajit extras.lua job.json sums.json out.json extras.json
@@ -51,10 +52,12 @@ for _,T in ipairs(TRIES) do
   local old=build.configTab.input.customMods
   if T.mods then local m=table.concat(T.mods,"\n") if T.byGem then m=m:gsub("{gem}",tostring(assert(T.byGem[tostring(GL)],"no figure for this gem level"))) end build.configTab.input.customMods=old.."\n"..m build.configTab:BuildModList() end
   if T.copy then equip("Weapon 2",L.items["Weapon 1"]) end
+  if T.distance then build.configTab.input.enemyDistance=T.distance build.configTab:BuildModList() end
   refresh() refresh() local o=build.calcsTab.mainOutput
   local free=0 for _,n in pairs(build.spec.allocNodes) do if n.isAttribute then free=free+1 end end
-  rows[#rows+1]={id=T.id,name=T.name,points=points,way=way,dps=dps(),lasts=lasts(o),asks={need={Str=o.ReqStr,Dex=o.ReqDex,Int=o.ReqInt},have={Str=o.Str,Dex=o.Dex,Int=o.Int},picks=free}}
+  rows[#rows+1]={id=T.id,name=T.name,points=points,way=way,dps=dps(),lasts=lasts(o),hitChance=(o.MainHand and (o.MainHand.AccuracyHitChance or o.MainHand.HitChance)) or o.HitChance,asks={need={Str=o.ReqStr,Dex=o.ReqDex,Int=o.ReqInt},have={Str=o.Str,Dex=o.Dex,Int=o.Int},picks=free}}
   build.configTab.input.customMods=old build.configTab:BuildModList()
+  if T.distance then build.configTab.input.enemyDistance=nil build.configTab:BuildModList() end
   if T.copy then build.itemsTab.slots["Weapon 2"]:SetSelItemId(0) end
   for i=#allocd,1,-1 do if allocd[i].alloc then build.spec:DeallocNode(allocd[i]) end end refresh() refresh()
   assert(math.abs(dps()-start)<=start*0.001,"the character did not go back to the finished steps after "..T.name) end

@@ -728,3 +728,18 @@ test('Viper Strike: the hits and the Poison add up to the figure, and the Poison
 test('the dagger builds lead to the dagger attacks that are worked out', () => {
   for (const slug of ['dagger-chayula', 'dagger-assassin']) for (const to of ['viper-strike.html', 'cobra-lash.html']) assert.ok(html[`build-${slug}.html`].includes(`href="${to}"`), slug + ' to ' + to);
 });
+
+test('thrown and shot skills say how far off the boss stands, and what a longer shot costs', () => {
+  const dir = path.join(DATA, 'sums', 'extras');
+  let n = 0;
+  for (const f of fs.readdirSync(dir)) {
+    const d = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+    const r = d.rows.find(x => x.id === 'six-metres');
+    if (!r) continue;
+    n++;
+    const page = html[f.replace('.json', '.html')];
+    assert.ok(page.includes(`and ${Math.round(r.hitChance)} from 6 metres`), f);
+    assert.ok(page.includes(`From 6 metres the damage is ${Math.round((1 - r.dps / r.way) * 100)}% lower`), f);
+  }
+  assert.strictEqual(n, 13);
+});

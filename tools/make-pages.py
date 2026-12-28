@@ -335,7 +335,7 @@ def make_sum(r, prev, skill, weapon_word, use, step_names, other=None, armour=No
         link('other', label, '×', round(r['other'], 3), fac(r['other']), detail)
     if r.get('poison'):
         two = r['poisonAtOnce'] >= 2
-        link('poison', 'Poison on top', '+', round(r['poison'], 1), amt(r['poison']), f"What the {'two strongest Poisons do' if two else 'strongest Poison does'} to the boss each second, while you keep attacking. Each lasts {round(r['poisonLasts'], 1):g} seconds, and only {'two count' if two else 'one counts'} at a time. The game’s rule: every second a Poison deals a fifth of the Physical and Chaos damage of the hit that left it, before Armour. Here it is ×{r['poisonMore']:.2f} for stronger Poisons, and the best of your latest stabs, critical hits included, are the ones that count.")
+        link('poison', 'Poison on top', '+', round(r['poison'], 1), amt(r['poison']), f"What the {'two strongest Poisons do' if two else 'strongest Poison does'} to the boss each second, while you keep attacking. Each lasts {round(r['poisonLasts'], 1):g} seconds, and only {'two count' if two else 'one counts'} at a time. The game’s rule: every second a Poison deals a fifth of the Physical and Chaos damage of the hit that left it, before Armour. Here it is ×{r['poisonMore']:.2f} for stronger Poisons, and the best of your latest stabs, critical hits included, are the ones that count. This is Path of Building’s estimate, and our own check found it a little high: the whole figure is too high by 3% to 9%, most at the first steps.")
     s['keyed'] = round(keyed[0], 2)
     links[-1]['total'] = s['result']
     pl = {l['key']: l for l in (prev or {}).get('links', [])}
@@ -511,6 +511,21 @@ def alive(level_out, last, cls):
         'status': 'paper'}
 
 
+def far_off(c, last):
+    """A thrown or shot skill lands less often the further off the enemy stands; every sum has the boss at two metres. Says so on the page."""
+    f = os.path.join(ROOT, 'data', 'sums', 'extras', c['slug'] + '.json')
+    q = J('data', 'sums', 'extras', c['slug'] + '.json') if os.path.exists(f) else {'rows': []}
+    r = next((x for x in q['rows'] if x['id'] == 'six-metres'), None)
+    if not r:
+        return None
+    assert abs(q['plain'] - last['dps']) <= last['dps'] * 0.01, ('run run-extras.sh again', c['slug'])
+    miss = next(x for x in c['fixes'] if x['symptom'] == 'You miss a lot')
+    miss['fix'] = (f"Stand closer first: it costs nothing. Aim is at its best within 2 metres and gets worse the further off the enemy is. With every step done at level 65, {round(last['hitChance'])} in 100 land that close, and {round(r['hitChance'])} from 6 metres. "
+                   + miss['fix'])
+    c['counts'] = c['counts'].rstrip() + f" The boss stands 2 metres away. From 6 metres the damage is {round((1 - r['dps'] / r['way']) * 100)}% lower, because more attacks miss."
+    return r
+
+
 def make_skill(c):
     sums = J('data', 'sums', c['slug'] + '.json')
     job = J('tools', 'sums', 'jobs', c['slug'] + '.json')
@@ -543,6 +558,7 @@ def make_skill(c):
             words_wanted.update(marks(s.get(k)))
     for f in c.get('facts', []):
         words_wanted.update(marks(f[1]))
+    far = far_off(c, sums['levels']['65']['rows'][-1]) if c['kind'] == 'skill' else None
     for f in c.get('fixes', []):
         words_wanted.update(marks(f['fix']))
 

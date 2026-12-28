@@ -8,7 +8,7 @@
  "weaponWord": "dagger",
  "review": "light",
  "statusNote": "Lightly reviewed: the steps come from a ranking and were read through once.",
- "lead": "Throw a snake of a blade that jumps between poisoned enemies.",
+ "lead": "Throw a snake of a blade that jumps on from a poisoned enemy to others.",
  "facts": [
   [
    "Kind",
@@ -81,7 +81,7 @@
   {
    "kind": "passive",
    "name": "Weak Points",
-   "note": "Only the small passives on the way are counted. Its own lines need a Poison or another damaging Ailment on the enemy, or an Impale pulled out, so it does more once you Poison."
+   "note": "Only the small passives on the way are counted. Its own lines work for 8 seconds after you Poison something or pull out an Impale, so it does more once you do."
   },
   {
    "kind": "passive",

@@ -92,7 +92,7 @@
    "kind": "passive",
    "name": "Honed Blade",
    "why": "50% increased damage, but only against Rare and Unique enemies. The boss on this page is one, so it counts in full.",
-   "catch": "It does nothing against ordinary enemies. If packs are your trouble, take this one last."
+   "catch": "Its 50% does nothing against ordinary enemies. If packs are your trouble, take this one last."
   },
   {
    "kind": "passive",
@@ -128,7 +128,7 @@
    "slot": "offhand",
    "label": "Off hand",
    "text": "A second dagger like the first",
-   "sub": "One more of your Poisons then works at the same time, but each stab hits less hard. We tried it on the finished steps: 20% more damage. The rest of this page counts one."
+   "sub": "Each stab then hits with both daggers, 30% weaker each, and one more of your Poisons works at the same time. We tried it on the finished steps: 20% more damage. The rest of this page counts one."
   },
   {
    "slot": "body",
@@ -197,7 +197,7 @@
      "shape": "gem",
      "type": "chaos"
     },
-    "text": "Keep stabbing one enemy. New Poisons take over from old ones, and when you stop, the last one runs out within about three seconds."
+    "text": "Keep stabbing one enemy. A stronger Poison takes over from a weaker one, and when you stop, the last one runs out within about three seconds."
    },
    {
     "name": "Cobra Lash",
@@ -236,6 +236,7 @@
  "sure": [
   "Every number here is a sum, not a test. Nobody has played these steps through for us yet. Open any step to see how its number is made.",
   "The sums are done with Path of Building, a free calculator, for a level {level} {class} with a level {gem} Viper Strike, against a boss with 50% Resistances. The dagger is the least the search asks for. The sums count no Accuracy from gear, so once you have some, more of your attacks will land than they say. Your Mana is counted as {mana} in all, part of it from stand-in gear. Orb prices are poe.ninja’s, from {priceDate}.",
+  "The Poison is Path of Building’s estimate. We worked it out a second way, stab by stab, and came out lower: the damage on this page is too high by 3% to 9%, most at the first steps.",
   "The calculator ranked what helps most. We picked these steps from its ranking and read them through once. Comet’s page was gone over step by step. This one hasn’t been yet, so treat the order as a first answer."
  ],
  "words": [
