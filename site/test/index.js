@@ -1261,3 +1261,23 @@ test('calculator: another weapon never changes which skill of a loaded character
   assert.ok(tried > 0);
   const x = CALC.sunder, set = x.sets.hard; e.job(x.job, 65); const first = count(); if (!e.ask({ cmd: 'eval', sets: [set] })[0].err) { e.ask({ cmd: 'change', items: { Belt: rare('Heavy Belt', '+140 to maximum Life') }, set }); assert.strictEqual(count(), first + 1); e.ask({ cmd: 'change', items: { Belt: '' }, set }); assert.strictEqual(count(), first); }
 });
+
+test('calculator: a loaded character keeps both weapon sets, what is set up on a skill a piece grants, and its own lines beside yours', async () => {
+  const at = f => path.join(OUT, 'assets', 'calc', f), { start, unpack } = await import(require('url').pathToFileURL(at('engine.mjs'))), near = (a, b, why) => assert.ok(Math.abs(a - b) <= 1e-6 * Math.max(1, Math.abs(b)), `${why}: ${a} for ${b}`);
+  const e = await start({ pack: await unpack(fs.readFileSync(at('engine.bin'))), wasmBinary: fs.readFileSync(at('lua.wasm')) }), base = fs.readFileSync(path.join(__dirname, 'own-character.xml'), 'utf8'), gems = o => (Array.isArray(o.gems) ? o.gems : []);
+  const load = xml => e.job({ xml }, '00').own, main = s => e.ask({ cmd: 'main', g: s.g, k: s.k, p: s.p }), put = (items, more) => e.ask(Object.assign({ cmd: 'change', items, set: [] }, more)), save = () => e.ask({ cmd: 'save', set: [] }).xml;
+  const rare = (name, b, ...l) => `Rarity: RARE\n${name}\n${b}\nItem Level: 60\nImplicits: 0\n${l.join('\n')}`, worn = o => Object.fromEntries(['Weapon 1', 'Weapon 2', 'Helmet', 'Body Armour', 'Gloves', 'Boots', 'Amulet', 'Ring 1', 'Ring 2', 'Belt'].map(k => [k, o.items[k] ? o.items[k].raw : '']));
+  const slots = x => { const id = /<Items[^>]*activeItemSet="(\d+)"/.exec(x)[1], set = x.split(`<ItemSet`).slice(1).find(p => p.includes(` id="${id}"`)); return (set.match(/<Slot\b[^>]*>/g) || []).filter(s => /Weapon/.test(s) && !/itemId="0"/.test(s)).map(s => /name="([^"]*)"/.exec(s)[1] + /itemId="(\d+)"/.exec(s)[1]).sort().join(); };
+  // a second mace in the other set: a weapon the skill can't use is refused, and what was there comes back
+  const other = '<Item id="77">\nRarity: RARE\nOther Mace\nWooden Club\nItem Level: 60\nImplicits: 0\n90% increased Physical Damage\n</Item>\n', two = base.replace('<ItemSet', other + '<ItemSet').replace(/(<Slot\b[^>]*name="Weapon 1 Swap"[^>]*itemId=")0"|(<Slot\b[^>]*itemId=")0("[^>]*name="Weapon 1 Swap")/, (m, a, b, c) => (a ? a + '77"' : b + '77' + c)); assert.ok(/77"[^>]*name="Weapon 1 Swap"|name="Weapon 1 Swap"[^>]*77"/.test(two), 'the made-up character has a second mace');
+  let o = load(two); const s = o.skills.find(x => x.name === 'Sunder'), was = main(s), before = slots(save()); assert.ok(/Weapon 1 Swap77/.test(before));
+  const wand = put({ any: rare('Try', 'Withered Wand', '50% increased Spell Damage') }); assert.strictEqual(wand.now.err, 'gone'); near(put(worn(was), { supports: gems(was), mods: [] }).now.d, was.now.d, 'the first mace back'); assert.strictEqual(slots(save()), before);
+  // lines of its own, and yours beside them
+  o = load(base); main(s); const life = put({}, { mods: ['+500 to maximum Life'] }).now.life; assert.ok(life > o.level && life > was.now.life + 499); const again = load(save()); near(main(again.skills.find(x => x.name === 'Sunder')).now.life, life, 'the copy counts the line');
+  assert.ok(put({}, { mods: ['+700 to maximum Life'] }).now.life > life + 699, 'a second line on top of it'); near(put({}, { mods: [] }).now.life, life, 'and off again');
+  // a wand that grants a skill, with a support set up on it
+  o = load(base); const g = put({ any: rare('Giver', 'Withered Wand', 'Grants Skill: Level 10 Fireball') }); const f = load(save()); const fb = f.skills.find(x => x.name === 'Fireball'); assert.ok(g && fb, 'the wand grants it'); main(fb); put({}, { supports: ['Elemental Penetration'] });
+  o = load(save()); const fs2 = o.skills.find(x => x.name === 'Fireball'), first = main(fs2); assert.deepStrictEqual(gems(first), ['Elemental Penetration']);
+  put({ any: rare('A', 'Wooden Club', '10% increased Attack Speed') }); put({ any: rare('B', 'Crude Bow', '10% increased Attack Speed') }); near(put(worn(first)).now.d, first.now.d, 'the same wand back'); assert.deepStrictEqual(gems(main(fs2)), ['Elemental Penetration']);
+  assert.ok(!put({ any: rare('Other Giver', 'Withered Wand', 'Grants Skill: Level 10 Fireball') }).now.err, 'another piece that grants it');
+});

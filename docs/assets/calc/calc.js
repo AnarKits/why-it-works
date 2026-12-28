@@ -32,7 +32,7 @@
     worker.onerror = fail;
     state(say(C.loading, { n: 0 }));
   }
-  function fail() { state(C.failed); $('c-in').hidden = true; if (worker) worker.terminate(); worker = null; waiting.forEach(w => w[1](Error('stopped'))); waiting.clear(); }
+  function fail() { state(C.failed); $('c-in').hidden = $('c-bar').hidden = true; if (worker) worker.terminate(); worker = null; waiting.forEach(w => w[1](Error('stopped'))); waiting.clear(); }
   const send = m => new Promise((yes, no) => { m.id = next++; waiting.set(m.id, [yes, no]); worker.postMessage(m); });
   const ask = q => send({ ask: q });
   const state = t => { $('c-state').textContent = t; };
@@ -149,9 +149,9 @@
       boot();
       state(C.mineReading); let hello;
       try { hello = await send({ job: { xml: r.xml }, level: '00' }); } catch (e) {
-        if (!worker) return; const old = /OLDTREE/.test(e.message); if (!old) { at = null; $('c-skill').value = ''; $('c-in').hidden = true; worker.terminate(); worker = null; } return state(old ? C.mineOld : C.mineBad); // an old tree is found before anything is loaded, so what was open stays
+        if (!worker) return; const old = /OLDTREE/.test(e.message); if (!old) { at = null; $('c-skill').value = ''; $('c-in').hidden = $('c-bar').hidden = true; worker.terminate(); worker = null; } return state(old ? C.mineOld : C.mineBad); // an old tree is found before anything is loaded, so what was open stays
       }
-      const o = mind(hello.own); if (!o.skills.length) { at = null; $('c-in').hidden = true; return state(C.mineNone); }
+      const o = mind(hello.own); if (!o.skills.length) { at = null; $('c-in').hidden = $('c-bar').hidden = true; return state(C.mineNone); }
       web = null; const u = $('c-own-skill'); u.textContent = ''; o.skills.forEach(s => u.appendChild(new Option(s.name + (s.label && s.label !== s.name ? ': ' + s.label : ''), pick(s))));
       const b = { mine: true, slug: '', tree: 'own', level: o.level, x: { name: '', sets: {}, rate: { kind: 'hit' }, time: 1, speed: 1 } };
       const its = await ask({ cmd: 'mineasc' }); b.ascs0 = list(its.on); b.fixed = !!its.fixed; // its own ascendancy passives, each free to change if they could be told apart
@@ -215,7 +215,7 @@
     const R = C.rows, near = p.dry !== null && q.dry !== null && p.dry < 100 && num(p.dry) === num(q.dry) && Math.abs(p.dry - q.dry) >= 0.05, dry = v => (v.dry === null || v.dry > 600 ? C.noEnd : say(C.seconds, { n: near ? v.dry.toFixed(1) : num(v.dry) })), body = $('c-table'); body.textContent = '';
     const row = (name, a, c, sa, sc, still) => { const r = el('tr'); const th = el('th', null, name); th.scope = 'row'; r.appendChild(th); r.appendChild(el('td', null, sa || num(a))); r.appendChild(el('td', 'calc-now', sc || num(c)));
       r.appendChild(el('td', 'calc-ch ' + way(a, c), still || Math.abs(c / a - 1) < 0.0005 || !a ? '' : percent(a, c))); body.appendChild(r); };
-    row(R.d, b.start.d, b.now.d); if (b.x.rate.kind !== 'army' && !b.now.minion && b.now.hit > 0 && Math.min(b.now.hit, b.start.hit) < 99.5) row(R.hit, b.start.hit, b.now.hit, num(b.start.hit) + '%', num(b.now.hit) + '%'); row(R.alive, q.alive, p.alive); row(R.phys, q.phys, p.phys); row(R.elem, q.elem, p.elem); row(R.life, b.start.life, b.now.life);
+    row(R.d, b.start.d, b.now.d); if (b.x.rate.kind !== 'army' && !b.now.minion && b.now.hit > 0 && Math.min(b.now.hit, b.start.hit || 100) < 99.5) row(R.hit, b.start.hit || 0, b.now.hit, b.start.hit ? num(b.start.hit) + '%' : '–', num(b.now.hit) + '%'); row(R.alive, q.alive, p.alive); row(R.phys, q.phys, p.phys); row(R.elem, q.elem, p.elem); row(R.life, b.start.life, b.now.life);
     if (b.start.es || b.now.es) row(R.es, b.start.es, b.now.es);
     if (b.x.rate.kind !== 'army') row(R.dry, q.dry === null ? 601 : Math.min(q.dry, 601), p.dry === null ? 601 : Math.min(p.dry, 601), dry(q), dry(p), [p, q].some(v => v.dry === null || v.dry > 600)); // no share of a time that never ends
 
@@ -395,7 +395,7 @@
       try { r = await ask({ cmd: 'change', items: { any: raw }, set: setOf(b) }); } catch (e) { await undo(); return note(C.unread, true); }
       const slot = Object.keys(r.items || {})[0];
       if (r.bad || !slot) return note({ slot: C.noSlot, hands: C.hands, kind: C.noKind }[r.bad] || C.unread, true);
-      if (r.now.err || !(r.now.d > 0)) { await undo(); return note(say(C.noUse, { skill: b.x.name }), true); }
+      if (r.now.err || b.now.d > 0 && !(r.now.d > 0)) { await undo(); return note(say(C.noUse, { skill: b.x.name }), true); }
       b.last = b.now; b.now = r.now; b.touched = true; const was = b.items[slot], gone = cleared(b, r); delete b.bare[slot]; b.items[slot] = { name: r.items[slot], raw }; $('c-item').value = ''; shut();
       note([say(C.putOn, { name: r.items[slot], slot: slotName(slot) }), was && say(C.instead, was), gone.length && say(C.cleared, { name: gone[0] }), r.req > b.level && say(C.tooHigh, { n: r.req, lv: b.level })].filter(Boolean).join(' ')); state(ready(b)); draw(); await address(b);
     });
