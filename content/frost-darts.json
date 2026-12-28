@@ -1,0 +1,240 @@
+{
+ "slug": "frost-darts",
+ "kind": "skill",
+ "name": "Frost Darts",
+ "class": "Sorceress",
+ "type": "cold",
+ "use": "cast",
+ "weaponWord": "staff",
+ "review": "light",
+ "statusNote": "Lightly reviewed: the steps come from a ranking and were read through once.",
+ "lead": "Three darts of ice. On something already cold they burst into more ice.",
+ "facts": [
+  [
+   "Kind",
+   "Cold spell. {w:Frost Darts|Read it in the game’s words}"
+  ],
+  [
+   "One cast",
+   "takes {first.time} seconds"
+  ],
+  [
+   "Damage before",
+   "{first.dps} a second, with the staff in step 1 and nothing else helping"
+  ],
+  [
+   "Damage after",
+   "{r9.dps} a second once every step is done, or {last.dps} with a costly fifth socket"
+  ],
+  [
+   "The steps take",
+   "a staff, four support gems, {points} passive points and about {exBefore} Exalted in orbs"
+  ],
+  [
+   "They leave out",
+   "staying alive, the other two darts, and the chunks of ice"
+  ]
+ ],
+ "steps": [
+  {
+   "id": "staff",
+   "kind": "weapon",
+   "name": "Get a staff for Cold spells",
+   "short": "The start",
+   "adds": "the start",
+   "why": "The staff’s line reads “more Spell Damage”, which multiplies everything else you gather. Its other two lines are two extra levels and Cast Speed. With this staff one dart carries {lo} to {hi} Cold damage.",
+   "catch": "Both hands, so no shield or focus.",
+   "costs": "What a staff like this costs changes by the day. The search shows it."
+  },
+  {
+   "kind": "support",
+   "name": "Elemental Penetration",
+   "short": "A little more Mana",
+   "why": "The boss shrugs off half your Cold damage. This cuts through 30 of that 50%, so four fifths lands instead of half.",
+   "catch": "A cast now costs {cost} Mana, up from {prev.cost}. Against enemies with less Resistance it adds less."
+  },
+  {
+   "kind": "support",
+   "name": "Cold Attunement",
+   "why": "Adds a quarter of the hit again as Cold damage.",
+   "catch": "It halves Fire and Lightning damage. This skill deals neither, so that costs nothing here."
+  },
+  {
+   "kind": "support",
+   "name": "Deliberation",
+   "why": "A fifth more damage.",
+   "catch": "You move slower while you cast. The game’s line reads “30% more Movement Speed penalty while using Supported Skills”.",
+   "orb": "lesser"
+  },
+  {
+   "kind": "support",
+   "name": "Controlled Destruction",
+   "why": "30% more damage from every hit. The darts can no longer land a Critical Hit, so the gain comes to about a sixth here.",
+   "catch": "No more Critical Hits. If your gear is built around them, leave this out.",
+   "orb": "greater"
+  },
+  {
+   "kind": "passive",
+   "name": "Elemental Force",
+   "why": "20% increased Elemental Damage, and 68% increased in all once you count {w:Raw Power} and the three small passives on the way that add damage. The three Strength ones are only the road. They are your first increases, so they count in full.",
+   "catch": null,
+   "note": "It also adds 3% to your Resistances."
+  },
+  {
+   "kind": "passive",
+   "name": "Breath of Ice",
+   "why": "27 more Cold penetration: 15 from Breath of Ice and 6 from each of two small passives on the way. With Elemental Penetration’s 30 that makes 57, more than the 50% the boss resists, so its Resistance stops counting at all. It also adds 31% to your Cold increases.",
+   "catch": "Against enemies with less Resistance the penetration is worth less."
+  },
+  {
+   "kind": "passive",
+   "name": "Potent Incantation",
+   "why": "Adds 55% to your increases, counting the three Spell Damage passives on the way. Each new increase joins a bigger pile, so it moves the total less than the first ones did.",
+   "catch": null
+  },
+  {
+   "kind": "passive",
+   "name": "Practiced Signs",
+   "why": "With the small passive on the way, 11% Cast Speed. A cast now takes {time} seconds.",
+   "catch": "Faster casts also drain Mana faster."
+  },
+  {
+   "kind": "support",
+   "name": "Considered Casting",
+   "why": "Each cast hits 35% harder, but you cast 15% slower.",
+   "catch": "A cast takes {time} seconds, and costs {cost} Mana.",
+   "orb": "perfect",
+   "optional": true
+  }
+ ],
+ "sockets": [
+  {
+   "skill": "Frost Darts",
+   "type": "cold",
+   "supports": "steps"
+  }
+ ],
+ "gear": [
+  {
+   "slot": "weapon",
+   "label": "Weapon",
+   "text": "Staff with +2 to Cold spells",
+   "sub": "Step {wstep}.",
+   "trade": "weapon"
+  },
+  {
+   "slot": "offhand",
+   "label": "Off hand",
+   "text": "Taken by the staff"
+  },
+  {
+   "slot": "body",
+   "label": "Body armour",
+   "text": "Life and Resistances",
+   "life": "armour.chest",
+   "linkWord": "body armour"
+  },
+  {
+   "slot": "belt",
+   "label": "Belt",
+   "text": "Life and Resistances",
+   "life": "accessory.belt",
+   "linkWord": "belts"
+  },
+  {
+   "slot": "boots",
+   "label": "Boots",
+   "text": "Life and Resistances",
+   "life": "armour.boots",
+   "linkWord": "boots"
+  },
+  {
+   "slot": "amulet",
+   "label": "Amulet",
+   "text": "Life and Resistances",
+   "life": "accessory.amulet",
+   "linkWord": "amulets"
+  },
+  {
+   "slot": "ring2",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  },
+  {
+   "slot": "helmet",
+   "label": "Helmet",
+   "text": "Life and Resistances",
+   "life": "armour.helmet",
+   "linkWord": "helmets"
+  },
+  {
+   "slot": "gloves",
+   "label": "Gloves",
+   "text": "Life and Resistances",
+   "life": "armour.gloves",
+   "linkWord": "gloves"
+  },
+  {
+   "slot": "ring1",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  }
+ ],
+ "gearNote": "The searches ask only for Life and at least one Resistance.",
+ "plays": {
+  "steps": [
+   {
+    "name": "Frostbolt",
+    "card": "Frostbolt",
+    "mark": {
+     "shape": "gem",
+     "type": "cold"
+    },
+    "text": "{w:Chill} them first with this. It has its own page."
+   },
+   {
+    "name": "Frost Darts",
+    "card": "Frost Darts",
+    "mark": {
+     "shape": "gem",
+     "type": "cold"
+    },
+    "text": "Then throw the darts at the chilled enemy. Each one that hits breaks into two chunks of ice, and those hit too."
+   }
+  ],
+  "note": "The numbers count one dart of the three, on an enemy that isn’t Chilled. Each chunk of ice hits a little harder than a dart, so against a Chilled enemy one dart is worth about three. Whether all three darts hit the same enemy isn’t something we have seen."
+ },
+ "fixes": [
+  {
+   "symptom": "No ice breaks off",
+   "fix": "The darts can’t Chill anything themselves. Chill the enemy with something else first.",
+   "step": null
+  },
+  {
+   "symptom": "You run out of Mana",
+   "fix": "Drink a Mana flask between fights. One cast costs {last.cost} Mana by the end, up from {first.cost}, and no step here adds Mana. You can keep going for {last.lasts} seconds without stopping.",
+   "step": null
+  },
+  {
+   "symptom": "You keep dying",
+   "fix": "See Staying alive, below. The steps here add barely any Life and next to no Resistances.",
+   "step": null
+  }
+ ],
+ "sure": [
+  "Every number here is a sum, not a test. Nobody has played these steps through for us yet. Open any step to see how its number is made.",
+  "The sums are done with Path of Building, a free calculator, for a level {level} Sorceress with a level {gem} Frost Darts, against a boss with 50% Resistances, and none to Chaos. The staff is the least the search asks for. Mana counts {mana} in all, part of it from stand-in gear. Orb prices are poe.ninja’s, from {priceDate}.",
+  "The calculator ranked what helps most. We picked these steps from its ranking and read them through once. Comet’s page was gone over step by step. This one hasn’t been yet, so treat the order as a first answer."
+ ],
+ "words": [
+  "Frost Darts",
+  "Chill",
+  "Freeze"
+ ],
+ "counts": "one dart on one enemy that is not Chilled, cast over and over. The other two darts and the chunks of ice are not in the numbers.",
+ "workedOn": "2026-12-28"
+}

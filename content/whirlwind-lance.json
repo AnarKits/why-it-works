@@ -1,0 +1,241 @@
+{
+ "slug": "whirlwind-lance",
+ "kind": "skill",
+ "name": "Whirlwind Lance",
+ "class": "Huntress",
+ "type": "physical",
+ "use": "attack",
+ "weaponWord": "spear",
+ "review": "light",
+ "statusNote": "Lightly reviewed: the steps come from a ranking and were read through once.",
+ "lead": "Throw a spear so hard that it leaves a whirlwind where it lands.",
+ "facts": [
+  [
+   "Kind",
+   "Physical spear attack, thrown. {w:Whirlwind Lance|Read it in the game’s words}"
+  ],
+  [
+   "One throw",
+   "takes {first.time} seconds"
+  ],
+  [
+   "Damage before",
+   "{first.dps} a second, with the spear in step 1 and nothing else helping"
+  ],
+  [
+   "Damage after",
+   "{r9.dps} a second once every step is done, or {last.dps} with a costly fifth socket"
+  ],
+  [
+   "The steps take",
+   "a spear, four support gems, {points} passive points and about {exBefore} Exalted in orbs"
+  ],
+  [
+   "They leave out",
+   "staying alive, the whirlwind, and Accuracy from gear: {r9.hitChance} in 100 throws land"
+  ]
+ ],
+ "steps": [
+  {
+   "id": "weapon",
+   "kind": "weapon",
+   "name": "Get a spear with Physical Damage",
+   "short": "The start",
+   "adds": "the start",
+   "why": "An attack hits with its weapon’s damage, so every later step multiplies the spear’s Physical lines. With this spear one throw carries {lo} to {hi} Physical damage, before the boss’s Armour takes its share.",
+   "catch": null,
+   "costs": "What a spear like this costs changes by the day. The search shows it.",
+   "get": "The search under “What you wear” finds one for your level."
+  },
+  {
+   "kind": "support",
+   "name": "Brutality II",
+   "why": "Adds 30% of the hit again as Physical damage. A harder hit also loses less to Armour, so you gain more than that.",
+   "catch": "It halves Elemental damage. This skill deals none of its own, so only Fire, Cold or Lightning lines on your weapon would lose by it. One attack now costs {cost} Mana, up from {prev.cost}.",
+   "short": "A little more Mana"
+  },
+  {
+   "kind": "support",
+   "name": "Deliberation",
+   "why": "A fifth more damage. A harder hit also loses less to Armour, so you gain a little more than that.",
+   "catch": "You move slower while you throw. The game’s line reads “30% more Movement Speed penalty while using Supported Skills”."
+  },
+  {
+   "kind": "support",
+   "name": "Chaos Attunement",
+   "why": "Adds a fifth of the hit again as Chaos damage. The boss’s Armour stops much of your Physical damage and none of this, so you gain more than a fifth.",
+   "catch": "One throw now costs {cost} Mana, up from {prev.cost}.",
+   "orb": "lesser"
+  },
+  {
+   "kind": "support",
+   "name": "Heavy Projectiles II",
+   "why": "15% more damage from the spear.",
+   "catch": "The spear flies 30% slower, so a far or moving target is easier to miss.",
+   "orb": "greater"
+  },
+  {
+   "kind": "passive",
+   "name": "Heavy Ammunition",
+   "note": "Its Stun Buildup line is not in the numbers."
+  },
+  {
+   "kind": "passive",
+   "name": "Careful Aim"
+  },
+  {
+   "kind": "passive",
+   "name": "Ricochet",
+   "note": "Its chance to Chain off walls is not in the numbers."
+  },
+  {
+   "kind": "passive",
+   "name": "Unerring Impact",
+   "note": "The Accuracy on it is for melee weapons, and a spear is one, so it counts for throws too."
+  },
+  {
+   "kind": "support",
+   "name": "Heightened Accuracy I",
+   "why": "Half as much Accuracy again, so {hitChance} in 100 attacks land instead of {prev.hitChance}.",
+   "catch": "Probably worth less once your gear has Accuracy of its own. One attack now costs {cost} Mana.",
+   "orb": "perfect",
+   "optional": true
+  }
+ ],
+ "sockets": [
+  {
+   "skill": "Whirlwind Lance",
+   "type": "physical",
+   "supports": "steps"
+  }
+ ],
+ "gear": [
+  {
+   "slot": "weapon",
+   "label": "Weapon",
+   "text": "Spear with Physical Damage",
+   "sub": "Step {wstep}.",
+   "trade": "weapon"
+  },
+  {
+   "slot": "offhand",
+   "label": "Off hand",
+   "text": "Not worked out yet"
+  },
+  {
+   "slot": "body",
+   "label": "Body armour",
+   "text": "Life and Resistances",
+   "life": "armour.chest",
+   "linkWord": "body armour"
+  },
+  {
+   "slot": "helmet",
+   "label": "Helmet",
+   "text": "Life and Resistances",
+   "life": "armour.helmet",
+   "linkWord": "helmets"
+  },
+  {
+   "slot": "gloves",
+   "label": "Gloves",
+   "text": "Life and Resistances",
+   "life": "armour.gloves",
+   "linkWord": "gloves"
+  },
+  {
+   "slot": "boots",
+   "label": "Boots",
+   "text": "Life and Resistances",
+   "life": "armour.boots",
+   "linkWord": "boots"
+  },
+  {
+   "slot": "belt",
+   "label": "Belt",
+   "text": "Life and Resistances",
+   "life": "accessory.belt",
+   "linkWord": "belts"
+  },
+  {
+   "slot": "amulet",
+   "label": "Amulet",
+   "text": "Life and Resistances",
+   "life": "accessory.amulet",
+   "linkWord": "amulets"
+  },
+  {
+   "slot": "ring1",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  },
+  {
+   "slot": "ring2",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  }
+ ],
+ "gearNote": "The searches ask only for Life and at least one Resistance. Accuracy on your gear would land more attacks: the sums count none.",
+ "plays": {
+  "steps": [
+   {
+    "name": "Whirlwind Lance",
+    "card": "Whirlwind Lance",
+    "mark": {
+     "shape": "gem",
+     "type": "physical"
+    },
+    "text": "Throw it at a group. The spear hits, and a whirlwind stays there for 15 seconds. It {w:Slow|Slows} and {w:Blind|Blinds} whatever stands in it."
+   },
+   {
+    "name": "Whirlwind Lance",
+    "card": "Whirlwind Lance",
+    "mark": {
+     "shape": "gem",
+     "type": "physical"
+    },
+    "text": "When you want the whirlwind’s damage, walk into it. It collapses, hits, and throws them back."
+   }
+  ],
+  "note": "The numbers count the thrown spear alone. The whirlwind’s collapse isn’t in them. It hits harder the bigger the whirlwind has grown."
+ },
+ "fixes": [
+  {
+   "symptom": "The whirlwind does no damage",
+   "fix": "It only slows and blinds until you step into it. That sets off the hit.",
+   "step": null
+  },
+  {
+   "symptom": "You miss a lot",
+   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land. The first nine steps bring that to {r9.hitChance}, and the costly tenth to {last.hitChance}. Accuracy on gear raises it further. The sums count none.",
+   "step": 9
+  },
+  {
+   "symptom": "You run out of Mana",
+   "fix": "Drink a Mana flask between fights. One throw costs {last.cost} Mana by the end, up from {first.cost}, and no step here adds Mana. You can keep going for {last.lasts} seconds without stopping.",
+   "step": null
+  },
+  {
+   "symptom": "You keep dying",
+   "fix": "See Staying alive, below. The steps here add barely any Life and no Resistances.",
+   "step": null
+  }
+ ],
+ "sure": [
+  "Every number here is a sum, not a test. Nobody has played these steps through for us yet. Open any step to see how its number is made.",
+  "The sums are done with Path of Building, a free calculator, for a level {level} {class} with a level {gem} Whirlwind Lance, against a boss with 50% Resistances. The spear is the least the search asks for. The sums count no Accuracy from gear, so once you have some, more of your attacks will land than they say. Your Mana is counted as {mana} in all, part of it from stand-in gear. Orb prices are poe.ninja’s, from {priceDate}.",
+  "The calculator ranked what helps most. We picked these steps from its ranking and read them through once. Comet’s page was gone over step by step. This one hasn’t been yet, so treat the order as a first answer."
+ ],
+ "words": [
+  "Whirlwind Lance",
+  "Slow",
+  "Blind",
+  "Accuracy"
+ ],
+ "counts": "the spear on one enemy, thrown over and over. The whirlwind is not in the numbers.",
+ "workedOn": "2026-12-28"
+}

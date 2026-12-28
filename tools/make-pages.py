@@ -1167,6 +1167,17 @@ def tried_shown(name, r):
     return r['variants'] < 20
 
 
+def own_note(c, name):
+    """What to mind about an item where the usual note is about something this skill doesn't have (Minions, projectiles)."""
+    special = J('content', TRIED_FILE)['mindFor']
+    tags = piece(c['name'], ('skill',)).get('tags', [])
+    if 'minion' not in tags and name in special['noMinions']:
+        return special['noMinions'][name]
+    if 'projectile' not in tags and name in special['noProjectiles']:
+        return special['noProjectiles'][name]
+    return None
+
+
 def tried_on_page(c, words, start, level):
     """The unique items a skill page lists: the best for each place on the body, five at most, less the ones its gear table has."""
     path = os.path.join(ROOT, 'data', 'sums', TRIED_AT[level], c['slug'] + '.json')
@@ -1186,7 +1197,7 @@ def tried_on_page(c, words, start, level):
         cd = card(r['name'])
         assert cd and cd['kind'] == 'Unique item', ('no wording for', r['name'])
         words[r['name']] = cd
-        out.append({'name': r['name'], 'slot': 'Quiver' if r['type'] == 'Quiver' else place.get(r['slot'], r['slot']), 'gain': f'+{g}%', 'mind': (c.get('ownMind') or {}).get(r['name'], mind[r['name']]) or None,
+        out.append({'name': r['name'], 'slot': 'Quiver' if r['type'] == 'Quiver' else place.get(r['slot'], r['slot']), 'gain': f'+{g}%', 'mind': (c.get('ownMind') or {}).get(r['name'], own_note(c, r['name']) or mind[r['name']]) or None,
                     'lasts': [round(d['lasts']) if 0 < d['lasts'] < 90 else None, round(r['lasts'])] if 0 < r['lasts'] <= 60 and (d['lasts'] < 0 or r['lasts'] < d['lasts'] * 0.7) else None,
                     'trade': {'label': 'Find it on the trade site', 'query': unique_query(r['name'], r['base'])}})
         if len(out) == 5:

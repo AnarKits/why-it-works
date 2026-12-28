@@ -50,7 +50,7 @@
   {
    "kind": "support",
    "name": "Brutality II",
-   "why": "Adds 30% of the hit again as Physical damage. A harder hit also loses less to Armour, so you gain more than that.",
+   "why": "Adds 30% of the hit again as Physical damage. At higher levels you gain more than that, because a harder hit loses less to Armour.",
    "catch": "It halves Elemental damage. This skill deals none of its own, so only Fire, Cold or Lightning lines on your weapon would lose by it. One attack now costs {cost} Mana, up from {prev.cost}.",
    "short": "A little more Mana"
   },
@@ -93,7 +93,7 @@
    "kind": "passive",
    "name": "Honed Blade",
    "why": "50% increased damage, but only against Rare and Unique enemies. The boss on this page is one, so it counts in full.",
-   "catch": "Its 50% does nothing against ordinary enemies. If packs are your trouble, take this one last."
+   "catch": "Its 50% does nothing against ordinary enemies. If packs are your trouble, leave it until bosses are."
   },
   {
    "kind": "support",
@@ -240,8 +240,5 @@
   "Accuracy"
  ],
  "counts": "the stab itself on one enemy, with one dagger. The snake, Poison and a second dagger are not in the numbers.",
- "workedOn": "2026-12-28",
- "ownMind": {
-  "Palm of the Dreamer": "The figure is its extra Chaos damage. It takes your other hand."
- }
+ "workedOn": "2026-12-28"
 }

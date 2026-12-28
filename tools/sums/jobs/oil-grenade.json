@@ -1,0 +1,143 @@
+{
+ "id": "oil-grenade",
+ "class": "Mercenary",
+ "skill": "Oil Grenade",
+ "weaponWord": "crossbow",
+ "levels": {
+  "41": {
+   "gemLevel": 11,
+   "mods": [
+    "+450 to maximum Life",
+    "+150 to maximum Mana",
+    "40% increased Mana Regeneration Rate"
+   ],
+   "items": {
+    "Weapon 1": "Rarity: RARE\nStand-in Weapon\nConstruct Crossbow\nImplicits: 0\n65% increased Physical Damage\nAdds 7 to 14 Physical Damage\n14% increased Attack Speed"
+   },
+   "base": "Construct Crossbow",
+   "search": {
+    "category": "weapon.crossbow",
+    "rarity": "nonunique",
+    "stats": [
+     [
+      "explicit.stat_1509134228",
+      65.0
+     ],
+     [
+      "explicit.stat_1940865751",
+      10.5
+     ],
+     [
+      "explicit.stat_210067635",
+      14.0
+     ]
+    ]
+   }
+  },
+  "52": {
+   "gemLevel": 13,
+   "mods": [
+    "+650 to maximum Life",
+    "+225 to maximum Mana",
+    "40% increased Mana Regeneration Rate"
+   ],
+   "items": {
+    "Weapon 1": "Rarity: RARE\nStand-in Weapon\nPainted Crossbow\nImplicits: 0\n85% increased Physical Damage\nAdds 10 to 18 Physical Damage\n14% increased Attack Speed"
+   },
+   "base": "Painted Crossbow",
+   "search": {
+    "category": "weapon.crossbow",
+    "rarity": "nonunique",
+    "stats": [
+     [
+      "explicit.stat_1509134228",
+      85.0
+     ],
+     [
+      "explicit.stat_1940865751",
+      14.0
+     ],
+     [
+      "explicit.stat_210067635",
+      14.0
+     ]
+    ]
+   }
+  },
+  "65": {
+   "gemLevel": 14,
+   "mods": [
+    "+900 to maximum Life",
+    "+300 to maximum Mana",
+    "40% increased Mana Regeneration Rate"
+   ],
+   "items": {
+    "Weapon 1": "Rarity: RARE\nStand-in Weapon\nPainted Crossbow\nImplicits: 0\n110% increased Physical Damage\nAdds 21 to 36 Physical Damage\n14% increased Attack Speed"
+   },
+   "base": "Painted Crossbow",
+   "search": {
+    "category": "weapon.crossbow",
+    "rarity": "nonunique",
+    "stats": [
+     [
+      "explicit.stat_1509134228",
+      110.0
+     ],
+     [
+      "explicit.stat_1940865751",
+      28.5
+     ],
+     [
+      "explicit.stat_210067635",
+      14.0
+     ]
+    ]
+   }
+  }
+ },
+ "part": 1,
+ "steps": [
+  {
+   "kind": "item",
+   "slot": "Weapon 1",
+   "name": "A crossbow with Physical Damage",
+   "id": "weapon"
+  },
+  {
+   "kind": "support",
+   "name": "Concentrated Area"
+  },
+  {
+   "kind": "support",
+   "name": "Brutality II"
+  },
+  {
+   "kind": "support",
+   "name": "Cooldown Recovery I"
+  },
+  {
+   "kind": "support",
+   "name": "Chaos Attunement"
+  },
+  {
+   "kind": "passive",
+   "name": "Ricochet"
+  },
+  {
+   "kind": "passive",
+   "name": "Volatile Catalyst"
+  },
+  {
+   "kind": "passive",
+   "name": "Careful Aim"
+  },
+  {
+   "kind": "passive",
+   "name": "Heavy Ammunition"
+  },
+  {
+   "kind": "support",
+   "name": "Deliberation"
+  }
+ ]
+}

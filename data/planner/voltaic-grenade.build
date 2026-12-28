@@ -1,0 +1,656 @@
+{
+ "name": "Voltaic Grenade: full tree",
+ "author": "Why it works",
+ "description": "Mercenary. 88 passive points, all you have at level 65: damage and staying alive counted the same, in the order to take them. Worked out with Path of Building, not yet played. No ascendancy passives and no keystones are in it.",
+ "passives": [
+  {
+   "id": "projectiles18",
+   "level_interval": [
+    2,
+    100
+   ]
+  },
+  {
+   "id": "projectiles19",
+   "level_interval": [
+    6,
+    100
+   ]
+  },
+  {
+   "id": "projectiles20",
+   "level_interval": [
+    6,
+    100
+   ]
+  },
+  {
+   "id": "projectiles21_",
+   "level_interval": [
+    6,
+    100
+   ]
+  },
+  {
+   "id": "duelist_mercenary_notable2",
+   "level_interval": [
+    6,
+    100
+   ]
+  },
+  {
+   "id": "projectiles7",
+   "level_interval": [
+    9,
+    100
+   ]
+  },
+  {
+   "id": "projectiles6__",
+   "level_interval": [
+    9,
+    100
+   ]
+  },
+  {
+   "id": "projectiles28_",
+   "level_interval": [
+    9,
+    100
+   ]
+  },
+  {
+   "id": "projectiles4__",
+   "level_interval": [
+    10,
+    100
+   ]
+  },
+  {
+   "id": "dexterity30_",
+   "level_interval": [
+    16,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "strength37",
+   "level_interval": [
+    16,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "attributes30_",
+   "level_interval": [
+    16,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "dexterity13",
+   "level_interval": [
+    16,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "grenades8",
+   "level_interval": [
+    16,
+    100
+   ]
+  },
+  {
+   "id": "grenades2",
+   "level_interval": [
+    16,
+    100
+   ]
+  },
+  {
+   "id": "grenades6",
+   "level_interval": [
+    16,
+    100
+   ]
+  },
+  {
+   "id": "grenades7",
+   "level_interval": [
+    16,
+    100
+   ]
+  },
+  {
+   "id": "attributes42",
+   "level_interval": [
+    20,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "dexterity73",
+   "level_interval": [
+    20,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "attack34",
+   "level_interval": [
+    20,
+    100
+   ]
+  },
+  {
+   "id": "attack31",
+   "level_interval": [
+    20,
+    100
+   ]
+  },
+  {
+   "id": "attack32_",
+   "level_interval": [
+    20,
+    100
+   ]
+  },
+  {
+   "id": "attack33_",
+   "level_interval": [
+    20,
+    100
+   ]
+  },
+  {
+   "id": "cooldowns2",
+   "level_interval": [
+    22,
+    100
+   ]
+  },
+  {
+   "id": "cooldowns20",
+   "level_interval": [
+    22,
+    100
+   ]
+  },
+  {
+   "id": "strength82",
+   "level_interval": [
+    29,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "dexterity79",
+   "level_interval": [
+    29,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "strength81",
+   "level_interval": [
+    29,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "dexterity77",
+   "level_interval": [
+    29,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "crossbow1",
+   "level_interval": [
+    29,
+    100
+   ]
+  },
+  {
+   "id": "crossbow9",
+   "level_interval": [
+    29,
+    100
+   ]
+  },
+  {
+   "id": "crossbow10",
+   "level_interval": [
+    29,
+    100
+   ]
+  },
+  {
+   "id": "attributes8_",
+   "level_interval": [
+    33,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "lightning24",
+   "level_interval": [
+    33,
+    100
+   ]
+  },
+  {
+   "id": "lightning25",
+   "level_interval": [
+    33,
+    100
+   ]
+  },
+  {
+   "id": "lightning26_",
+   "level_interval": [
+    33,
+    100
+   ]
+  },
+  {
+   "id": "lightning35",
+   "level_interval": [
+    33,
+    100
+   ]
+  },
+  {
+   "id": "boss_slaying2_",
+   "level_interval": [
+    33,
+    100
+   ]
+  },
+  {
+   "id": "boss_slaying6",
+   "level_interval": [
+    33,
+    100
+   ]
+  },
+  {
+   "id": "boss_slaying7",
+   "level_interval": [
+    33,
+    100
+   ]
+  },
+  {
+   "id": "crossbow2",
+   "level_interval": [
+    34,
+    100
+   ]
+  },
+  {
+   "id": "crossbow3",
+   "level_interval": [
+    35,
+    100
+   ]
+  },
+  {
+   "id": "strength36",
+   "level_interval": [
+    41,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "two_handed7",
+   "level_interval": [
+    41,
+    100
+   ]
+  },
+  {
+   "id": "two_handed5_",
+   "level_interval": [
+    41,
+    100
+   ]
+  },
+  {
+   "id": "two_handed6",
+   "level_interval": [
+    41,
+    100
+   ]
+  },
+  {
+   "id": "two_handed20",
+   "level_interval": [
+    41,
+    100
+   ]
+  },
+  {
+   "id": "two_handed15",
+   "level_interval": [
+    41,
+    100
+   ]
+  },
+  {
+   "id": "two_handed17",
+   "level_interval": [
+    43,
+    100
+   ]
+  },
+  {
+   "id": "two_handed18",
+   "level_interval": [
+    43,
+    100
+   ]
+  },
+  {
+   "id": "strength83",
+   "level_interval": [
+    46,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "attributes7",
+   "level_interval": [
+    46,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "grenades19",
+   "level_interval": [
+    46,
+    100
+   ]
+  },
+  {
+   "id": "grenades25",
+   "level_interval": [
+    46,
+    100
+   ]
+  },
+  {
+   "id": "grenades20",
+   "level_interval": [
+    46,
+    100
+   ]
+  },
+  {
+   "id": "grenades21",
+   "level_interval": [
+    46,
+    100
+   ]
+  },
+  {
+   "id": "lightning_penetration14",
+   "level_interval": [
+    48,
+    100
+   ]
+  },
+  {
+   "id": "lightning_penetration16",
+   "level_interval": [
+    48,
+    100
+   ]
+  },
+  {
+   "id": "lightning_penetration28",
+   "level_interval": [
+    48,
+    100
+   ]
+  },
+  {
+   "id": "ranged43",
+   "level_interval": [
+    49,
+    100
+   ]
+  },
+  {
+   "id": "ranged29_",
+   "level_interval": [
+    50,
+    100
+   ]
+  },
+  {
+   "id": "lightning27",
+   "level_interval": [
+    61,
+    100
+   ]
+  },
+  {
+   "id": "elemental_attacks5",
+   "level_interval": [
+    61,
+    100
+   ]
+  },
+  {
+   "id": "elemental_attacks7",
+   "level_interval": [
+    61,
+    100
+   ]
+  },
+  {
+   "id": "elemental_attacks1",
+   "level_interval": [
+    61,
+    100
+   ]
+  },
+  {
+   "id": "attributes47",
+   "level_interval": [
+    61,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "dexterity64",
+   "level_interval": [
+    61,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "attributes43",
+   "level_interval": [
+    61,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "dexterity63",
+   "level_interval": [
+    61,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "attributes73",
+   "level_interval": [
+    61,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "elemental_attacks12",
+   "level_interval": [
+    61,
+    100
+   ]
+  },
+  {
+   "id": "elemental_attacks8",
+   "level_interval": [
+    61,
+    100
+   ]
+  },
+  {
+   "id": "elemental_attacks6",
+   "level_interval": [
+    61,
+    100
+   ]
+  },
+  {
+   "id": "dexterity12_",
+   "level_interval": [
+    61,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "projectiles26",
+   "level_interval": [
+    61,
+    100
+   ]
+  },
+  {
+   "id": "projectiles27",
+   "level_interval": [
+    61,
+    100
+   ]
+  },
+  {
+   "id": "projectiles29",
+   "level_interval": [
+    61,
+    100
+   ]
+  },
+  {
+   "id": "ranged42",
+   "level_interval": [
+    61,
+    100
+   ]
+  },
+  {
+   "id": "ranged41",
+   "level_interval": [
+    61,
+    100
+   ]
+  },
+  {
+   "id": "ranged37",
+   "level_interval": [
+    61,
+    100
+   ]
+  },
+  {
+   "id": "dexterity54",
+   "level_interval": [
+    65,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "attack6",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "attack2",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "attack5",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "armour_and_evasion19",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "evasion25",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "evasion36",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "evasion35",
+   "level_interval": [
+    65,
+    100
+   ]
+  }
+ ],
+ "skills": [
+  {
+   "id": "Metadata/Items/Gems/SkillGemVoltaicGrenade",
+   "support_skills": [
+    "Metadata/Items/Gems/SupportGemElementalPenetration",
+    "Metadata/Items/Gems/SupportGemConcentratedEffect",
+    "Metadata/Items/Gems/SupportGemIngenuity",
+    "Metadata/Items/Gems/SupportGemChaosInfusion",
+    "Metadata/Items/Gems/SupportGemLightningInfusion"
+   ]
+  }
+ ]
+}

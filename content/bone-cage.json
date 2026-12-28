@@ -99,7 +99,7 @@
   {
    "kind": "support",
    "name": "Considered Casting",
-   "why": "Each cast hits 35% harder and takes 15% longer.",
+   "why": "Each cast hits 35% harder, but you cast 15% slower.",
    "catch": "A cast takes {time} seconds, and costs {cost} Mana.",
    "orb": "perfect",
    "optional": true
@@ -219,7 +219,7 @@
   },
   {
    "symptom": "You keep dying",
-   "fix": "See Staying alive, below. The steps here add barely any Life and next to no Resistances.",
+   "fix": "See Staying alive, below. The steps here add barely any Life and no Resistances.",
    "step": null
   }
  ],

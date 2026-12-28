@@ -155,6 +155,21 @@
       }]
   },{
     "gemLevel":14,
+    "name":"Cross Slash",
+    "part":1,
+    "tabs":[{
+        "label":"Cross Slash",
+        "lines":["Attack Damage: 162%","Gouge length is 4.7 metres","Gouge width is 1.6 metres","Flings Fragments within 7 metres"],
+        "n":1,
+        "skill":"Cross Slash"
+      },{
+        "label":"Shockwave",
+        "lines":["Attack Damage: 346%","Gouge length is 2.4 metres","Gouge width is 1.6 metres","Flings Fragments within 7 metres"],
+        "n":2,
+        "skill":"Cross Slash"
+      }]
+  },{
+    "gemLevel":14,
     "name":"Cull The Weak",
     "part":1,
     "tabs":[{
@@ -387,6 +402,26 @@
         "lines":["Attack Damage: 112%","Modifiers to number of Projectiles instead apply to the number of times this skill Repeats","Converts 80% of Physical damage to Cold damage","56% more Magnitude of Chill inflicted","56% more Freeze Buildup","Maximum 10 Seals","Gains a Seal every 0.75 seconds","Impact radius is 1.2 metres"],
         "n":1,
         "skill":"Freezing Salvo"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Frost Darts",
+    "part":1,
+    "tabs":[{
+        "label":"Projectile",
+        "lines":["Deals 21 to 32 Cold Damage","Cannot cause Freeze buildup or inflict Chill","Fires 3 Projectiles"],
+        "n":1,
+        "skill":"Frost Darts"
+      },{
+        "label":"Explosion",
+        "lines":["Deals 31 to 47 Cold Damage","Cannot cause Freeze buildup or inflict Chill","Explosion radius is 1.8 metres","Each explosion creates 3 Ice Chunks"],
+        "n":2,
+        "skill":"Frost Darts"
+      },{
+        "label":"Ice Chunk",
+        "lines":["Deals 25 to 38 Cold Damage","Cannot cause Freeze buildup or inflict Chill","Number of Projectiles cannot be modified","Impact radius is 0.8 metres","Each dart creates 2 ice chunks"],
+        "n":3,
+        "skill":"Frost Darts"
       }]
   },{
     "gemLevel":14,
@@ -710,6 +745,16 @@
       }]
   },{
     "gemLevel":14,
+    "name":"Rake",
+    "part":1,
+    "tabs":[{
+        "label":"Dash",
+        "lines":["Attack Damage: 125%","+0.2 metres to Melee Strike Range","Deals up to 100% more Damage, based on the distance travelled","Inflicts Bleeding"],
+        "n":1,
+        "skill":"Rake"
+      }]
+  },{
+    "gemLevel":14,
     "name":"Rapid Shot",
     "part":1,
     "tabs":[{
@@ -817,6 +862,21 @@
         "lines":["Attack Damage: 279%","While Dual Wielding, both weapons Hit separately with 35% less damage"],
         "n":1,
         "skill":"Backstab"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Shockchain Arrow",
+    "part":1,
+    "tabs":[{
+        "label":"Projectile",
+        "lines":["Attack Damage: 163%","Converts 80% of Physical damage to Lightning damage","Cannot Shock","Projectile Chains 3 additional times on first hitting a Shocked or Electrocuted enemy, releasing a Shockwave on each Hit","Arrow duration is 20 seconds","Arrow disappears after being Chained to 8 times","Maximum 10 active Arrows"],
+        "n":1,
+        "skill":"Shockchain Arrow"
+      },{
+        "label":"Shockwave",
+        "lines":["Attack Damage: 349%","Converts 100% of Physical damage to Lightning damage","Cannot Shock","Shockwave radius is 2.5 metres"],
+        "n":2,
+        "skill":"Shockchain Arrow"
       }]
   },{
     "gemLevel":14,
@@ -1015,6 +1075,16 @@
       }]
   },{
     "gemLevel":14,
+    "name":"Unearth",
+    "part":1,
+    "tabs":[{
+        "label":"Unearth",
+        "lines":["Deals 53 to 79 Physical Damage","Limit 16 Bone Constructs","Cone length is 6 metres","Bone Construct duration is 15 seconds","Reviving Minions can only create one Bone Construct per death"],
+        "n":1,
+        "skill":"Unearth"
+      }]
+  },{
+    "gemLevel":14,
     "name":"Vaulting Impact",
     "part":1,
     "tabs":[{
@@ -1070,6 +1140,16 @@
       }]
   },{
     "gemLevel":14,
+    "name":"Voltaic Grenade",
+    "part":1,
+    "tabs":[{
+        "label":"Voltaic Grenade",
+        "lines":["Attack Damage: 213%","Detonation Time is 2.5 seconds","Spends a Cooldown use per Projectile fired","Projectiles cannot Fork","Explosion radius is 2.3 metres","Converts 80% of Physical Damage to Lightning Damage","Lightning damage from Hits with this skill Contributes to Electrocution Buildup","280% more Electrocution buildup from Hits with this skill","Electrocution buildup Debuff duration is 6 seconds"],
+        "n":1,
+        "skill":"Voltaic Grenade"
+      }]
+  },{
+    "gemLevel":14,
     "name":"Wave of Frost",
     "part":1,
     "tabs":[{
@@ -1095,6 +1175,21 @@
       }]
   },{
     "gemLevel":14,
+    "name":"Whirlwind Lance",
+    "part":1,
+    "tabs":[{
+        "label":"Spear",
+        "lines":["Attack Damage: 256%"],
+        "n":1,
+        "skill":"Whirlwind Lance"
+      },{
+        "label":"Whirlwind",
+        "lines":["Attack Damage: 150%","Knocks Back Enemies","Slows enemy movement speed by 30%","Maximum 3 stages","Collapse deals 150% more damage per additional stage","10% more Knockback distance per stage","Whirlwind radius is 1.8 metres","Whirlwind duration is 15 seconds","+0.3m to Radius per additional stage","Limit 6 Whirlwinds","Elemental Whirlwinds Gain 50% of damage as damage of the corresponding Type"],
+        "n":2,
+        "skill":"Whirlwind Lance"
+      }]
+  },{
+    "gemLevel":14,
     "name":"Wind Blast",
     "part":1,
     "tabs":[{
@@ -1102,5 +1197,20 @@
         "lines":["Attack Damage: 221%","150% more Stun buildup","Knocks Back Enemies","Cone length is 6 metres","Dazes on Hit"],
         "n":1,
         "skill":"Wind Blast"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Wing Blast",
+    "part":1,
+    "tabs":[{
+        "label":"Wing Blast",
+        "lines":["Attack Damage: 198%","Cannot cause Stun Buildup","Knocks Back Enemies","Blast length is 6 metres","15% Surpassing chance to grant a Power Charge on Heavy Stun, modified by Monster Power"],
+        "n":1,
+        "skill":"Wing Blast"
+      },{
+        "label":"Shockwave",
+        "lines":["Attack Damage: 454%","Cannot cause Stun Buildup","Shockwave radius is 2 metres","50% more damage with Hits for Shockwaves originating from a Unique enemy"],
+        "n":2,
+        "skill":"Wing Blast"
       }]
   }]

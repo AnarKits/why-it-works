@@ -93,7 +93,7 @@
    "kind": "passive",
    "name": "Honed Blade",
    "why": "50% increased damage, but only against Rare and Unique enemies. The boss on this page is one, so it counts in full.",
-   "catch": "Its 50% does nothing against ordinary enemies. If packs are your trouble, take this one last."
+   "catch": "Its 50% does nothing against ordinary enemies. If packs are your trouble, leave it until bosses are."
   },
   {
    "kind": "support",
@@ -192,7 +192,7 @@
      "shape": "gem",
      "type": "physical"
     },
-    "text": "Open with this: what it cuts is marked with Darkness. It has its own page."
+    "text": "Open with this. What it cuts is Engulfed in Darkness for 6 seconds. It has its own page."
    },
    {
     "name": "Shadow Extraction",
@@ -201,7 +201,7 @@
      "shape": "gem",
      "type": "physical"
     },
-    "text": "Then spin through the same enemies. Each marked one gives you a {w:Shade}, and the Shade stabs it in the back."
+    "text": "Then spin through the same enemies. Each one that is Engulfed gives you a {w:Shade}, up to 3 at a time, and the Shade stabs it in the back."
    }
   ],
   "note": "The numbers count one cut a use. The game says each target is hit twice, but the calculator counts one, so against one enemy the true figure should be near double. The Shade’s stab hits twice as hard as a cut and isn’t in them either."
@@ -209,7 +209,7 @@
  "fixes": [
   {
    "symptom": "No Shade comes out",
-   "fix": "Only an enemy marked with Darkness gives you one. Mark it first.",
+   "fix": "Only an enemy that is Engulfed in Darkness gives you one, and that lasts 6 seconds. Hit it with Blade of Night first.",
    "step": null
   },
   {
@@ -239,8 +239,5 @@
   "Accuracy"
  ],
  "counts": "one cut on one enemy for each use, with one dagger. The second cut, the Shade and a second dagger are not in the numbers.",
- "workedOn": "2026-12-28",
- "ownMind": {
-  "Palm of the Dreamer": "The figure is its extra Chaos damage. It takes your other hand."
- }
+ "workedOn": "2026-12-28"
 }

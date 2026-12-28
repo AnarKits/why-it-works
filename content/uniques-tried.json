@@ -1,5 +1,13 @@
 {
  "about": "What to know before wearing each unique item that raises a worked skill by a tenth or more. Our own words, written from the item's text. An empty string means the item has no catch in its text.",
+ "mindFor": {
+  "noMinions": {
+   "Palm of the Dreamer": "The figure is its extra Chaos damage. It takes your other hand."
+  },
+  "noProjectiles": {
+   "Snakepit": "The figure is its Spell Damage and Cast Speed. Its lines about projectiles do nothing for this skill."
+  }
+ },
  "mind": {
   "Palm of the Dreamer": "It gives no Spirit at all, unlike a plain sceptre, so you can have far fewer Minions.",
   "Guiding Palm of the Eye": "It gives half the Spirit of a plain sceptre, so you can have fewer Minions.",
@@ -172,7 +180,7 @@
   "Rondel de Ezo": "It takes your other hand.",
   "Skysliver": "It has no Physical Damage. Each hit is either its lowest or its highest, with nothing in between.",
   "Redemption": "It can’t load or fire bolts, so grenades are all you can use with it. Its Explosive Fervour isn’t in the figure.",
-  "Temporalis": "The gain is from cooldowns 1 to 2 seconds shorter, so grenades come back sooner.",
+  "Temporalis": "The gain is from cooldowns 1 to 2 seconds shorter, so this skill is ready sooner.",
   "Kitoko's Current": "You attack and cast 10 to 15% slower.",
   "Screamcatcher": "You deal no Elemental damage while you hold it. This skill deals none, so that costs nothing here."
  }

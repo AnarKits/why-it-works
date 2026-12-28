@@ -50,8 +50,8 @@
   {
    "kind": "support",
    "name": "Lightning Attunement",
-   "why": "Adds a quarter of the hit again as Lightning damage, to the strike and to the blast. The boss’s Armour stops much of your Physical damage and none of this, so you gain more than a quarter.",
-   "catch": "It halves Cold and Fire damage, so only Cold or Fire lines on your quarterstaff would lose by it."
+   "why": "Adds a quarter of the hit again as Lightning damage, to the strike and to the blast. The boss resists half of it, but its Armour stops even more of your Physical damage at this point, so you gain more than a quarter.",
+   "catch": "It halves Cold and Fire damage, so only Cold or Fire lines on your quarterstaff would lose by it. It won’t Shock for you: this skill can’t Shock."
   },
   {
    "kind": "support",
@@ -92,7 +92,7 @@
    "kind": "passive",
    "name": "Honed Blade",
    "why": "50% increased damage, but only against Rare and Unique enemies. The boss on this page is one, so it counts in full.",
-   "catch": "Its 50% does nothing against ordinary enemies. If packs are your trouble, take this one last."
+   "catch": "Its 50% does nothing against ordinary enemies. If packs are your trouble, leave it until bosses are."
   },
   {
    "kind": "support",
@@ -190,7 +190,7 @@
      "shape": "gem",
      "type": "lightning"
     },
-    "text": "{w:Shock} them first. The bolt from its fourth use does that easily. It has its own page."
+    "text": "{w:Shock} them first. The bolt from its fourth use has twice the usual chance to. It has its own page."
    },
    {
     "name": "Siphoning Strike",
