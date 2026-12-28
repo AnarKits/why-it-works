@@ -110,30 +110,8 @@
   },
   "Belt": {
    "base": "Fine Belt",
-   "tried": 34,
+   "tried": 19,
    "lines": [
-    {
-     "t": [
-      "+1 to Level of all Minion Skills"
-     ],
-     "kind": "Suffix",
-     "d": 1.1497,
-     "alive": 1.0,
-     "walk": 0.0,
-     "mana": 1.0,
-     "regen": 1.0
-    },
-    {
-     "t": [
-      "+52 to maximum Energy Shield"
-     ],
-     "kind": "Prefix",
-     "d": 1.0,
-     "alive": 1.0655,
-     "walk": 0.0,
-     "mana": 1.0,
-     "regen": 1.0
-    },
     {
      "t": [
       "+140 to maximum Life"
@@ -141,17 +119,6 @@
      "kind": "Prefix",
      "d": 1.0,
      "alive": 1.0573,
-     "walk": 0.0,
-     "mana": 1.0,
-     "regen": 1.0
-    },
-    {
-     "t": [
-      "7% of Damage is taken from Mana before Life"
-     ],
-     "kind": "Prefix",
-     "d": 1.0,
-     "alive": 1.0519,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -499,52 +466,8 @@
   },
   "Ring 1": {
    "base": "Biostatic Ring",
-   "tried": 45,
+   "tried": 30,
    "lines": [
-    {
-     "t": [
-      "Minions deal 19% increased Damage"
-     ],
-     "kind": "Prefix",
-     "d": 1.0382,
-     "alive": 1.0,
-     "walk": 0.0,
-     "mana": 1.0,
-     "regen": 1.0
-    },
-    {
-     "t": [
-      "Minions have 3% increased Attack and Cast Speed"
-     ],
-     "kind": "Suffix",
-     "d": 1.0246,
-     "alive": 1.0,
-     "walk": 0.0,
-     "mana": 1.0,
-     "regen": 1.0
-    },
-    {
-     "t": [
-      "Minions have 21% increased Critical Hit Chance"
-     ],
-     "kind": "Suffix",
-     "d": 1.0108,
-     "alive": 1.0,
-     "walk": 0.0,
-     "mana": 1.0,
-     "regen": 1.0
-    },
-    {
-     "t": [
-      "Minions have 16% increased Critical Damage Bonus"
-     ],
-     "kind": "Suffix",
-     "d": 1.0085,
-     "alive": 1.0,
-     "walk": 0.0,
-     "mana": 1.0,
-     "regen": 1.0
-    },
     {
      "t": [
       "+100 to maximum Life"

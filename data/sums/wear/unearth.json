@@ -154,30 +154,8 @@
   },
   "Belt": {
    "base": "Fine Belt",
-   "tried": 34,
+   "tried": 19,
    "lines": [
-    {
-     "t": [
-      "+1 to Level of all Minion Skills"
-     ],
-     "kind": "Suffix",
-     "d": 1.1749,
-     "alive": 1.0,
-     "walk": 0.0,
-     "mana": 1.0,
-     "regen": 1.0
-    },
-    {
-     "t": [
-      "+52 to maximum Energy Shield"
-     ],
-     "kind": "Prefix",
-     "d": 1.0,
-     "alive": 1.0645,
-     "walk": 0.0,
-     "mana": 1.0,
-     "regen": 1.0
-    },
     {
      "t": [
       "+140 to maximum Life"
@@ -185,17 +163,6 @@
      "kind": "Prefix",
      "d": 1.0,
      "alive": 1.0456,
-     "walk": 0.0,
-     "mana": 1.0,
-     "regen": 1.0
-    },
-    {
-     "t": [
-      "7% of Damage is taken from Mana before Life"
-     ],
-     "kind": "Prefix",
-     "d": 1.0,
-     "alive": 1.0362,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -553,58 +520,14 @@
   },
   "Ring 1": {
    "base": "Biostatic Ring",
-   "tried": 45,
+   "tried": 30,
    "lines": [
-    {
-     "t": [
-      "+1 to Level of all Spell Skills"
-     ],
-     "kind": "Suffix",
-     "d": 1.1749,
-     "alive": 1.0,
-     "walk": 0.0,
-     "mana": 1.0,
-     "regen": 1.0
-    },
     {
      "t": [
       "17% increased Cast Speed"
      ],
      "kind": "Suffix",
      "d": 1.1069,
-     "alive": 1.0,
-     "walk": 0.0,
-     "mana": 1.0,
-     "regen": 1.0
-    },
-    {
-     "t": [
-      "22% increased Spell Damage"
-     ],
-     "kind": "Prefix",
-     "d": 1.0545,
-     "alive": 1.0,
-     "walk": 0.0,
-     "mana": 1.0,
-     "regen": 1.0
-    },
-    {
-     "t": [
-      "13% increased Critical Hit Chance for Spells"
-     ],
-     "kind": "Suffix",
-     "d": 1.0333,
-     "alive": 1.0,
-     "walk": 0.0,
-     "mana": 1.0,
-     "regen": 1.0
-    },
-    {
-     "t": [
-      "14% increased Critical Spell Damage Bonus"
-     ],
-     "kind": "Suffix",
-     "d": 1.0209,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,

@@ -132,19 +132,8 @@
   },
   "Belt": {
    "base": "Fine Belt",
-   "tried": 34,
+   "tried": 19,
    "lines": [
-    {
-     "t": [
-      "7% of Damage is taken from Mana before Life"
-     ],
-     "kind": "Prefix",
-     "d": 1.0,
-     "alive": 1.0617,
-     "walk": 0.0,
-     "mana": 1.0,
-     "regen": 1.0
-    },
     {
      "t": [
       "+140 to maximum Life"
@@ -152,17 +141,6 @@
      "kind": "Prefix",
      "d": 1.0,
      "alive": 1.0568,
-     "walk": 0.0,
-     "mana": 1.0,
-     "regen": 1.0
-    },
-    {
-     "t": [
-      "+52 to maximum Energy Shield"
-     ],
-     "kind": "Prefix",
-     "d": 1.0,
-     "alive": 1.0427,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -487,36 +465,14 @@
   },
   "Ring 1": {
    "base": "Biostatic Ring",
-   "tried": 45,
+   "tried": 30,
    "lines": [
-    {
-     "t": [
-      "+1 to Level of all Spell Skills"
-     ],
-     "kind": "Suffix",
-     "d": 1.1335,
-     "alive": 1.0,
-     "walk": 0.0,
-     "mana": 1.0,
-     "regen": 1.0
-    },
     {
      "t": [
       "17% increased Cast Speed"
      ],
      "kind": "Suffix",
      "d": 1.1318,
-     "alive": 1.0,
-     "walk": 0.0,
-     "mana": 1.0,
-     "regen": 1.0
-    },
-    {
-     "t": [
-      "22% increased Spell Damage"
-     ],
-     "kind": "Prefix",
-     "d": 1.0446,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,

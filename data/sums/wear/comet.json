@@ -143,30 +143,8 @@
   },
   "Belt": {
    "base": "Fine Belt",
-   "tried": 34,
+   "tried": 19,
    "lines": [
-    {
-     "t": [
-      "+52 to maximum Energy Shield"
-     ],
-     "kind": "Prefix",
-     "d": 1.0,
-     "alive": 1.0533,
-     "walk": 0.0,
-     "mana": 1.0,
-     "regen": 1.0
-    },
-    {
-     "t": [
-      "7% of Damage is taken from Mana before Life"
-     ],
-     "kind": "Prefix",
-     "d": 1.0,
-     "alive": 1.051,
-     "walk": 0.0,
-     "mana": 1.0,
-     "regen": 1.0
-    },
     {
      "t": [
       "+140 to maximum Life"
@@ -520,19 +498,8 @@
   },
   "Ring 1": {
    "base": "Biostatic Ring",
-   "tried": 45,
+   "tried": 30,
    "lines": [
-    {
-     "t": [
-      "+1 to Level of all Spell Skills"
-     ],
-     "kind": "Suffix",
-     "d": 1.1517,
-     "alive": 1.0,
-     "walk": 0.0,
-     "mana": 1.0,
-     "regen": 1.0
-    },
     {
      "t": [
       "17% increased Cast Speed"
@@ -546,43 +513,10 @@
     },
     {
      "t": [
-      "22% increased Spell Damage"
-     ],
-     "kind": "Prefix",
-     "d": 1.045,
-     "alive": 1.0,
-     "walk": 0.0,
-     "mana": 1.0,
-     "regen": 1.0
-    },
-    {
-     "t": [
       "24% increased Cold Damage"
      ],
      "kind": "Prefix",
      "d": 1.041,
-     "alive": 1.0,
-     "walk": 0.0,
-     "mana": 1.0,
-     "regen": 1.0
-    },
-    {
-     "t": [
-      "14% increased Critical Spell Damage Bonus"
-     ],
-     "kind": "Suffix",
-     "d": 1.0161,
-     "alive": 1.0,
-     "walk": 0.0,
-     "mana": 1.0,
-     "regen": 1.0
-    },
-    {
-     "t": [
-      "13% increased Critical Hit Chance for Spells"
-     ],
-     "kind": "Suffix",
-     "d": 1.015,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,

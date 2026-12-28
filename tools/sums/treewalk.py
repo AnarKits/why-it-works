@@ -61,6 +61,8 @@ def work(sid):
     own = [r['d'] for r in pob.evals([[f'{i}:{c}' if i in ANY else i for i in steps] for c in (1, 2, 3)])]
     c = min(range(3), key=lambda k: abs(own[k] / d['page']['figures']['d'] - 1)); assert abs(own[c] / d['page']['figures']['d'] - 1) < 1e-9, (sid, 'steps')
     d['page']['pick'] = ATTR[c + 1]
+    row = json.load(open(f'{ROOT}/data/sums/{sid}.json'))['levels'][str(d['level'])]['rows'][-1]
+    pace = lambda r: min(r['speed'], 1 / row['duration']) if row.get('dot') and row.get('duration') else r['speed']
     plans = [('', d['plans'][0]), ('-jewel', d['plans'][0]['jewel']), ('-tough', d['plans'][1])]
     for end, p in plans:
         if not p: continue
@@ -69,7 +71,7 @@ def work(sid):
         for way in p['order']: have = have + way; sets.append(ask(have))
         rs = pob.evals(sets)
         assert abs(rs[-1]['d'] / p['figures']['d'] - 1) < 1e-9, (sid, end)
-        p['walk'] = [{'points': len(s), 'level': level_for(len(s)), 'd': r['d'], 'life': r['life'], 'es': r['es'], 'ehp': r['ehp'], 'dry': r['mana'] / max(r['cost'] * r['speed'] - r['regen'], 1e-9)} for s, r in zip(sets, rs)]
+        p['walk'] = [{'points': len(s), 'level': level_for(len(s)), 'd': r['d'], 'life': r['life'], 'es': r['es'], 'ehp': r['ehp'], 'dry': r['mana'] / max(r['cost'] * pace(r) - r['regen'], 1e-9)} for s, r in zip(sets, rs)]
         what = {'': 'damage and staying alive counted the same', '-tough': 'staying alive counted three times over', '-jewel': 'the tree with one jewel in it'}[end]
         title = f"{page['name']}: {dict([('', 'full tree'), ('-tough', 'sturdier tree'), ('-jewel', 'full tree with ' + (p['by'] or {}).get('name', ''))])[end]}"
         says = (f"{page['class']}. {len(have)} passive points, all you have at level {d['level']}: {what}, in the order to take them. "

@@ -1,5 +1,5 @@
 {
- "_": "What a score needs that the calculator can’t tell us. reach: how many of a pack of six one use hits, read by us from the game’s text. needs: what you must do besides pressing the button for the figure to be true. floor: a real part of the skill’s damage is not counted, so its tier is a least. skip: why a skill has no tier.",
+ "_": "What a score needs that the calculator can’t tell us. reach: how many of a pack of six one use hits, read by us from the game’s text, and for Minions from Path of Building’s data. A plain strike or one shot counts 1, a slash in front 2, a line through the pack 3, a cone or a wave in front 4. needs: what you must do besides pressing the button for the figure to be true. carries: it moves you, along with it, to the enemy or back from it. floor: a real part of the skill’s damage is not counted, so its tier is a least. skip: why a skill has no tier.",
  "skills": {
   "arc": {
    "reach": 6,
@@ -48,28 +48,31 @@
    "skip": "Only a small part of its damage is counted, so a tier would be wrong. We count one gash of the two, and no shockwave."
   },
   "cull-the-weak": {
-   "reach": 2
+   "reach": 1,
+   "carries": "to"
   },
   "cyclone": {
-   "reach": 4
+   "reach": 4,
+   "carries": "along"
   },
   "earthrend": {
-   "reach": 2
+   "reach": 2,
+   "floor": true
   },
   "earthshatter": {
    "reach": 3
   },
   "electrocuting-arrow": {},
   "engage": {
-   "reach": 2,
+   "reach": 1,
    "floor": true
   },
-  "escape-shot": {},
+  "escape-shot": {
+   "carries": "back",
+   "floor": true
+  },
   "essence-drain": {
-   "reach": 4,
-   "needs": [
-    "Contagion on the pack first"
-   ]
+   "reach": 4
   },
   "ethereal-knives": {
    "skip": "Only a small part of its damage is counted, so a tier would be wrong. We count one knife of the 11."
@@ -79,9 +82,11 @@
   },
   "explosive-grenade": {},
   "explosive-shot": {},
-  "falling-thunder": {},
+  "falling-thunder": {
+   "reach": 4
+  },
   "fangs-of-frost": {
-   "reach": 2,
+   "reach": 1,
    "floor": true
   },
   "fireball": {
@@ -118,19 +123,14 @@
    "reach": 2
   },
   "gas-arrow": {
-   "reach": 2,
-   "needs": [
-    "Another skill to set the gas off"
-   ]
+   "reach": 3
   },
   "gas-grenade": {
-   "reach": 3,
-   "needs": [
-    "Another skill to set the gas off"
-   ]
+   "reach": 3
   },
   "glacial-cascade": {
-   "reach": 3
+   "reach": 3,
+   "floor": true
   },
   "glacial-lance": {
    "reach": 3
@@ -139,7 +139,8 @@
    "skip": "Only a small part of its damage is counted, so a tier would be wrong. We count no Bleeding and not the last slash."
   },
   "hand-of-chayula": {
-   "reach": 1
+   "reach": 1,
+   "carries": "to"
   },
   "high-velocity-rounds": {
    "reach": 3
@@ -149,12 +150,16 @@
    "reach": 3
   },
   "ice-strike": {
-   "reach": 2
+   "reach": 1,
+   "floor": true
   },
   "killing-palm": {
-   "reach": 2
+   "reach": 1,
+   "carries": "to"
   },
-  "leap-slam": {},
+  "leap-slam": {
+   "carries": "along"
+  },
   "lightning-arrow": {
    "reach": 4
   },
@@ -171,7 +176,7 @@
    "skip": "Its real damage is the burning oil, and the calculator counts only a sliver of that."
   },
   "perforate": {
-   "reach": 2,
+   "reach": 1,
    "floor": true
   },
   "plasma-blast": {
@@ -205,7 +210,8 @@
    "reach": 2
   },
   "sand-scour": {
-   "reach": 3
+   "reach": 2,
+   "carries": "back"
   },
   "sandblast": {
    "skip": "You have to fill its Glory first, so it’s up only part of the time."
@@ -221,37 +227,23 @@
   },
   "siphoning-strike": {
    "reach": 1,
+   "carries": "to",
    "floor": true
   },
   "skeletal-arsonist": {
-   "reach": 4,
-   "needs": [
-    "A Minion that dies takes a while to come back"
-   ]
+   "reach": 2
   },
   "skeletal-brute": {
-   "reach": 2,
-   "needs": [
-    "A Minion that dies takes a while to come back"
-   ]
+   "reach": 1
   },
   "skeletal-frost-mage": {
-   "reach": 3,
-   "needs": [
-    "A Minion that dies takes a while to come back"
-   ]
+   "reach": 1
   },
   "skeletal-sniper": {
-   "reach": 3,
-   "needs": [
-    "A Minion that dies takes a while to come back"
-   ]
+   "reach": 1
   },
   "skeletal-storm-mage": {
-   "reach": 3,
-   "needs": [
-    "A Minion that dies takes a while to come back"
-   ]
+   "reach": 3
   },
   "skewer": {
    "skip": "You use it once on each big enemy to weaken it. It isn’t meant to be your damage."
@@ -268,12 +260,15 @@
    "skip": "Only a small part of its damage is counted, so a tier would be wrong. We count one arrow of the 25."
   },
   "staggering-palm": {
-   "reach": 2
+   "reach": 1,
+   "carries": "to"
   },
   "storm-lance": {
    "skip": "Only a small part of its damage is counted, so a tier would be wrong. The bolts from planted spears aren’t in."
   },
-  "storm-wave": {},
+  "storm-wave": {
+   "reach": 3
+  },
   "stormcaller-arrow": {
    "reach": 2
   },
@@ -281,10 +276,12 @@
    "reach": 4
   },
   "tempest-flurry": {
-   "reach": 2,
+   "reach": 1,
    "floor": true
   },
-  "thunderous-leap": {},
+  "thunderous-leap": {
+   "carries": "along"
+  },
   "tornado": {},
   "twister": {
    "skip": "Only a small part of its damage is counted, so a tier would be wrong. The whirlwind that feeds it isn’t in."
@@ -292,13 +289,16 @@
   "unearth": {
    "skip": "Only a small part of its damage is counted, so a tier would be wrong. The Bone Constructs aren’t in."
   },
-  "vaulting-impact": {},
+  "vaulting-impact": {
+   "carries": "along"
+  },
   "viper-strike": {
    "reach": 1,
    "floor": true
   },
   "vipers-bite": {
    "reach": 1,
+   "carries": "to",
    "floor": true
   },
   "volcanic-fissure": {
@@ -307,15 +307,23 @@
   "voltaic-grenade": {
    "skip": "It’s for stopping enemies, not your main damage."
   },
-  "wave-of-frost": {},
+  "wave-of-frost": {
+   "reach": 4,
+   "carries": "back"
+  },
   "whirling-slash": {
-   "reach": 3
+   "reach": 3,
+   "floor": true
   },
   "whirlwind-lance": {
    "skip": "Only a small part of its damage is counted, so a tier would be wrong. The whirlwind isn’t in."
   },
-  "wind-blast": {},
+  "wind-blast": {
+   "reach": 4
+  },
   "wing-blast": {
+   "reach": 4,
+   "carries": "back",
    "floor": true
   }
  },

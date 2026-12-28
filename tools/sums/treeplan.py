@@ -102,8 +102,11 @@ class Plan:
         self.V = {i for i in self.V if d.get(i, 999) <= a.points or any(i in r for k, r in self.rings.items() if k[0] == 'From Nothing')}
         self.rings = {k: {i for i in r if i in self.V} for k, r in self.rings.items()}
         self.choice = 1; self.best = None; self.log = []; self.mix = {}; self.last = {}; self.lasts = 0
+        self.holds = 0
         page = json.load(open(os.path.join(ROOT, 'data', 'sums', a.skill + '.json')))['levels'][str(a.level)]
         self.steps = [i for s in page['treeSteps'] for i in s['path']]
+        # damage over time: you use it again when it runs out, not as fast as you can
+        self.holds = (page['rows'][-1].get('duration') or 0) if page['rows'][-1].get('dot') else 0
         # first: do we get the page's own figure for the page's own passives? (with one of the three attributes, as the page has it)
         own = [self.pob.evals([[f'{i}:{c}' if i in self.attr else i for i in self.steps]])[0]['d'] / page['rows'][-1]['dps'] for c in (1, 2, 3)]
         assert min(abs(x - 1) for x in own) < .005, f'does not match its page: {own}'
@@ -116,7 +119,7 @@ class Plan:
 
     def dry(self, r):
         """Seconds of attacking or casting without a stop before Mana runs out."""
-        use = r['cost'] * r['speed'] - r['regen']
+        use = r['cost'] * (min(r['speed'], 1 / self.holds) if self.holds else r['speed']) - r['regen']
         return r['mana'] / use if use > 0 else 9999
 
     def alive(self, r):

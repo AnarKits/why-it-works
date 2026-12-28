@@ -957,3 +957,5 @@ h1 .is-unique { color: var(--unique-text); }
 .panel-line p + p { margin-top: var(--s2); }
 .panel-line b { font-weight: 600; color: var(--text); }
 .page-build .wear-wrap { max-width: 900px; }
+.rated-good { display: block; margin-top: 4px; font: 500 13px/18px var(--sans); color: var(--text-2); }
+.tcard-good { color: var(--text); font-weight: 500; }

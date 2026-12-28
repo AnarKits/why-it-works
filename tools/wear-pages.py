@@ -18,6 +18,7 @@ def picks(lines, slot):
     for l in lines:
         if l['walk'] > 0: take(l)
     if slot != 'weapon': room['Prefix'] -= 1  # kept for Life or the like
+    if slot not in ('weapon', 'offhand'): room['Suffix'] = 1  # the other two are for Resistances
     for l in lines:
         if l['d'] >= 1.015 and len([g for g in got if g['d'] > 1]) < (5 if slot == 'weapon' else 3): take(l)
     if slot != 'weapon': room['Prefix'] += 1

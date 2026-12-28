@@ -8,7 +8,9 @@ CHECK=function(json,KEY,read) local ALL=read(planf) local P=ALL.plans[1] local s
   local function refresh() build.buildFlag=true runCallback("OnFrame") end
   if P.far then build.configTab.input.enemyDistance=61 build.configTab:BuildModList() end
   for _,way in ipairs(P.order) do for _,i in ipairs(way) do spec.attributeIndex=P.attributes[tostring(i)] or 1 spec:AllocNode(spec.nodes[i]) end end refresh() refresh()
-  local function fig(o) local cost=((o.ManaCost or 0)>0 and o.ManaCost*(o.Speed or 0) or o.ManaPerSecondCost or 0)-(o.ManaRegenRecovery or 0)
+  local row do local f=assert(io.open(here.."../../data/sums/"..id..".json")) local d=json.decode(f:read("*a")) f:close() local r=d.levels["65"].rows row=r[#r] end
+  local function pace(o) return row.dot and row.duration and math.min(o.Speed or 0,1/row.duration) or o.Speed or 0 end -- damage over time is used again when it runs out
+  local function fig(o) local cost=((o.ManaCost or 0)>0 and o.ManaCost*pace(o) or o.ManaPerSecondCost or 0)-(o.ManaRegenRecovery or 0)
     return {d=o[KEY] or 0,hit=o.PhysicalMaximumHitTaken,fire=o.FireMaximumHitTaken,ehp=o.TotalEHP,lasts=cost>0 and (o.Mana or 0)/cost or -1,chance=o.HitChance or 100} end
   local calc,b0=build.calcsTab:GetMiscCalculator() local out={id=id,before=fig(b0),rows={}}
   if math.abs(out.before.d/P.figures.d-1)>1e-9 then io.stdout:write(id..": not the tree's own figure\n") os.exit(1) end

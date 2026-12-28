@@ -9,11 +9,12 @@
   'use strict';
   // Life of an ordinary monster at level 65 (Path of Building's table), and how much more the bigger ones have (the game's own rarity lines)
   const LIFE = 6555, MAGIC = 2.48, RARE = 8, BOSS = 29;
-  const BOSS_HIT = 979; // Path of Building's stand-in boss, one Physical hit at level 65
   const PACK = 6, WALK = 2, FETCH = 1, RARES = 8 / 45; // ours: monsters in a pack, seconds of walking between packs, seconds your Minions take to reach one, Rare monsters for each pack
-  const ENDS = { map: [2.6, 14], boss: [8, 180], alive: [10, 2], step: [0.25, 2.5] }; // [scores 10, scores 0]
+  const ENDS = { map: [2.6, 14], boss: [8, 180], alive: [9800, 1950], step: [0.25, 2.5] }; // [scores 10, scores 0]
   const TIERS = [['S+', 8.5, 7.5], ['S', 7.5, 6], ['A', 6.5, 4], ['B', 5.8, 3], ['C', 5, 2], ['D', 4, 1], ['E', 0, 0]]; // [tier, average, least]
   const AXES = ['map', 'boss', 'alive', 'move', 'ease'];
+  const CARRY = { along: 6, to: 5, back: 5 }; // Moving starts here when the skill itself moves you
+  const GOOD = [['boss', 8], ['map', 7.5]]; // below tier A, a score this high still earns a mention
   const clamp = v => Math.max(0, Math.min(10, v));
   const between = (v, [best, worst]) => clamp(10 * Math.log(v / worst) / Math.log(best / worst));
 
@@ -26,7 +27,7 @@
 
   function one(e, p) {
     const over = e.kind === 'dot' || e.kind === 'army' || e.kind === 'own';
-    const each = e.cooldown > 1 ? e.cooldown : p.each;
+    const each = e.cooldown > 1 ? p.wait || e.cooldown : p.each;
     // a pack: five ordinary monsters and one Magic. Damage beyond what kills a monster is wasted.
     const uses = life => over ? life / (p.d * each) : Math.max(1, life / (p.d * each));
     const life = ((PACK - 1) * uses(LIFE) + uses(LIFE * MAGIC)) / PACK;
@@ -37,27 +38,27 @@
     const perPack = WALK + (e.kind === 'army' ? FETCH : 0) + pack * (0.5 + 0.5 * stuck) + RARES * RARE * LIFE / p.d;
     // a short stop between steps is not the same as standing still for three seconds
     const quick = between(e.kind === 'dot' || e.kind === 'own' || e.cooldown > 1 ? Math.min(1, p.each) : each, ENDS.step) / 10;
-    const free = 1 + 9 * (1 - stuck + stuck * 0.55 * quick);
-    const boss = fight(BOSS * LIFE, p.d, p), hits = p.alive / BOSS_HIT;
+    const free = 3 + 7 * (1 - stuck + stuck * quick / 3);
+    const boss = fight(BOSS * LIFE, p.d, p);
     const dry = p.dry && p.dry < boss;
     const s = {
-      map: between(perPack, ENDS.map), boss: between(boss, ENDS.boss), alive: between(hits, ENDS.alive),
-      move: clamp(e.leaps ? Math.max(7, free) : free),
-      ease: clamp(10 - 2.5 * e.needs.length - (e.cooldown > 1 ? 2.5 : 0) - (dry ? 2 : 0)),
+      map: between(perPack, ENDS.map), boss: between(boss, ENDS.boss), alive: between(p.alive, ENDS.alive),
+      move: clamp(Math.max(CARRY[e.carries] || 0, free)),
+      ease: clamp(10 - 2 * e.also.length - 2.5 * e.needs.length - (e.cooldown > 1 ? 1.5 : 0) - (dry ? 2 : 0)),
     };
     AXES.forEach(k => { s[k] = Math.round(s[k] * 10) / 10; });
     const avg = AXES.reduce((a, k) => a + s[k], 0) / AXES.length, least = Math.min(...AXES.map(k => s[k]));
-    return { key: p.key, scores: s, avg: Math.round(avg * 10) / 10, least, tier: TIERS.find(t => avg >= t[1] && least >= t[2])[0], perPack, boss, hits, stuck, dry: !!dry };
+    return { key: p.key, scores: s, avg: Math.round(avg * 10) / 10, least, tier: TIERS.find(t => avg >= t[1] && least >= t[2])[0], perPack, boss, each, phys: p.phys, elem: p.elem, stuck, dry: !!dry };
   }
 
   function rate(e) {
     if (e.skip) return { skip: e.skip };
     const at = t => TIERS.findIndex(x => x[0] === t);
-    const best = e.plans.map(p => one(e, p)).sort((a, b) => at(a.tier) - at(b.tier) || b.avg - a.avg)[0];
+    const both = e.plans.map(p => one(e, p)).sort((a, b) => at(a.tier) - at(b.tier) || b.avg - a.avg), best = both[0];
     // the same tree with a plain white weapon in hand
     const plan = e.plans.find(p => p.key === best.key), white = e.kept ? one(e, Object.assign({}, plan, { d: plan.d * e.kept })) : null;
     const next = TIERS[at(best.tier) - 1] || null;
-    return Object.assign({ floor: e.floor, kept: e.kept, white, next: next && { tier: next[0], avg: next[1], least: next[2], low: AXES.filter(k => best.scores[k] < next[2]), short: best.avg < next[1] } }, best);
+    return Object.assign({ floor: e.floor, other: both[1] || null, good: GOOD.filter(g => best.scores[g[0]] >= g[1] && at(best.tier) > 2).map(g => g[0]), kept: e.kept, white, next: next && { tier: next[0], avg: next[1], least: next[2], low: AXES.filter(k => best.scores[k] < next[2]), short: best.avg < next[1] } }, best);
   }
-  return { rate, one, AXES, TIERS, ENDS, LIFE, MAGIC, RARE, BOSS, BOSS_HIT, PACK, WALK, FETCH };
+  return { rate, one, AXES, TIERS, ENDS, LIFE, MAGIC, RARE, BOSS, CARRY, GOOD, PACK, WALK, FETCH };
 });

@@ -19,7 +19,7 @@ const ring = (share, R, c) => AXES.map((k, i) => at(i, R * share, c).map(v => v.
 // o.size: the drawing's width. o.names: the points are named, with their score. o.white: a second outline
 function star(name, r, o) {
   const pad = o.names ? 58 : 3, R = o.size / 2 - pad, c = o.size / 2;
-  const label = T.alt(name, r.tier, AXES.map(k => [T.axes[k], num(r.scores[k])]));
+  const label = T.alt(name, r.tier, AXES.map(k => [T.axes[k], num(r.scores[k])]), o.white && AXES.map(k => [T.axes[k], num(o.white.scores[k])]));
   const spokes = AXES.map((k, i) => { const [x, y] = at(i, R, c); return `<line x1="${c}" y1="${c}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"/>`; }).join('');
   const names = o.names ? AXES.map((k, i) => {
     const [x, y] = at(i, R + 12, c), side = Math.abs(x - c) < 4 ? 'middle' : x > c ? 'start' : 'end';
@@ -43,11 +43,11 @@ function starPanel(name, e, o) {
   if (r.skip) return `${head(`<span class="panel-note">${esc(T.none)}</span>`)}\n<div class="sure"><p>${esc(r.skip)}</p></div>\n</section>`;
   const n = r.next, low = n ? n.low.map(k => T.axes[k]) : [];
   return `${head(`<span class="panel-note"><a href="how.html#how-tiers">${esc(T.how)}</a></span>`)}
-<div class="rated-top"><p class="rated-tier">${badge(r)}</p>${star(name, r, { size: 280, names: true, white: r.white })}</div>
+<div class="rated-top"><p class="rated-tier">${badge(r)}${r.good.map(g => `<span class="rated-good">${esc(T.good[g])}</span>`).join('')}</p>${star(name, r, { size: 280, names: true, white: r.white })}</div>
 <dl class="rated-why">${AXES.map(k => `<div><dt>${esc(T.axes[k])}</dt><dd>${esc(T.text[k](r, e))}</dd></div>`).join('')}</dl>
-<div class="panel-foot">${x.line ? `<p>${esc(x.line)}</p>` : ''}${r.floor ? `<p>${esc(T.floor)}</p>` : ''}${n ? `<p>${esc(T.next(n) + T.low(n, low))}</p>` : ''}
+<div class="panel-foot">${x.line ? `<p>${esc(x.line)}</p>` : ''}${r.floor ? `<p>${esc(T.floor)}</p>` : ''}${n ? `<p>${esc(T.next(n, r.avg) + T.low(n, low))}</p>` : ''}
 ${r.kept ? `<p><b>${esc(T.gear(r.kept))}.</b> ${esc(T.gearLine(r.kept, r.white.tier, r.tier))}</p>` : ''}
-<p>${esc(T.basis)}</p></div>
+<p>${esc(r.other ? `${T.trees(r.key, r.tier, r.other.tier)} ` : '')}${esc(T.basis)}</p></div>
 </section>`;
 }
 
@@ -56,7 +56,7 @@ function tiersPage(data, pages) {
   const rated = all.filter(x => !x.r.skip).sort((a, b) => b.r.avg - a.r.avg || a.p.name.localeCompare(b.p.name));
   const card = ({ p, r }) => `<li class="tcard"${AXES.map(k => ` data-${k}="${r.scores[k]}"`).join('')}><a href="${esc(p.slug)}.html#rated">${star(p.name, r, { size: 84 })}` +
     `<span class="tcard-t"><span class="tcard-name">${P.mark('gem', { type: p.mark && p.mark.type })} ${esc(p.name)}</span><span class="tcard-sub">${esc(`${p.class}, ${p.weaponWord || ''}`.replace(/, $/, ''))}</span>` +
-    `<span class="tcard-sub">${esc(r.kept ? T.gear(r.kept) : '')}</span></span><span class="tcard-s">${r.floor ? `<span>${esc(T.atLeast)}</span>` : ''}</span></a></li>`;
+    `<span class="tcard-sub">${esc(r.kept ? T.gear(r.kept) : '')}</span>${r.good.map(g => `<span class="tcard-sub tcard-good">${esc(T.good[g])}</span>`).join('')}</span><span class="tcard-s">${r.floor ? `<span>${esc(T.orBetter(r.tier))}</span>` : ''}</span></a></li>`;
   const tiers = RATE.TIERS.map(([t]) => {
     const list = rated.filter(x => x.r.tier === t), id = 'tier-' + (t === 'S+' ? 's-plus' : t.toLowerCase());
     return `<section class="panel tl-tier" id="${id}" aria-labelledby="${id}-h"><header class="panel-head"><h2 class="tl-letter" id="${id}-h">${esc(t)}</h2><span class="panel-note">${esc(t === 'E' || !list.length ? '' : T.asks(t))}</span></header>

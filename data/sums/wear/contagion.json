@@ -23,7 +23,7 @@
       "29% increased Spell Damage"
      ],
      "kind": "Prefix",
-     "d": 1.0518,
+     "d": 1.0492,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -35,7 +35,7 @@
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.0533,
+     "alive": 1.0542,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -46,7 +46,7 @@
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.0416,
+     "alive": 1.0393,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -57,7 +57,7 @@
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.037,
+     "alive": 1.0386,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -68,7 +68,7 @@
      ],
      "kind": "Suffix",
      "d": 1.0,
-     "alive": 1.0163,
+     "alive": 1.0165,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -79,7 +79,7 @@
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.0162,
+     "alive": 1.0148,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -90,7 +90,7 @@
      ],
      "kind": "Suffix",
      "d": 1.0,
-     "alive": 1.0142,
+     "alive": 1.0138,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -101,46 +101,24 @@
      ],
      "kind": "Suffix",
      "d": 1.0,
-     "alive": 1.0092,
+     "alive": 1.0089,
      "walk": 0.0,
-     "mana": 1.033,
-     "regen": 1.034
+     "mana": 1.035,
+     "regen": 1.036
     }
    ]
   },
   "Belt": {
    "base": "Fine Belt",
-   "tried": 34,
+   "tried": 19,
    "lines": [
-    {
-     "t": [
-      "+52 to maximum Energy Shield"
-     ],
-     "kind": "Prefix",
-     "d": 1.0,
-     "alive": 1.0533,
-     "walk": 0.0,
-     "mana": 1.0,
-     "regen": 1.0
-    },
-    {
-     "t": [
-      "7% of Damage is taken from Mana before Life"
-     ],
-     "kind": "Prefix",
-     "d": 1.0,
-     "alive": 1.0502,
-     "walk": 0.0,
-     "mana": 1.0,
-     "regen": 1.0
-    },
     {
      "t": [
       "+140 to maximum Life"
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.0484,
+     "alive": 1.0459,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -151,7 +129,7 @@
      ],
      "kind": "Suffix",
      "d": 1.0,
-     "alive": 1.0163,
+     "alive": 1.0165,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -162,7 +140,7 @@
      ],
      "kind": "Suffix",
      "d": 1.0,
-     "alive": 1.0142,
+     "alive": 1.0138,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -190,7 +168,7 @@
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.121,
+     "alive": 1.1247,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -202,7 +180,7 @@
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.0689,
+     "alive": 1.0675,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -213,7 +191,7 @@
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.0625,
+     "alive": 1.0616,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -225,7 +203,7 @@
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.0555,
+     "alive": 1.0571,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -236,7 +214,7 @@
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.0484,
+     "alive": 1.0459,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -247,7 +225,7 @@
      ],
      "kind": "Suffix",
      "d": 1.0,
-     "alive": 1.0163,
+     "alive": 1.0165,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -264,7 +242,7 @@
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.0552,
+     "alive": 1.0558,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -275,7 +253,7 @@
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.043,
+     "alive": 1.0459,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -286,7 +264,7 @@
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.0416,
+     "alive": 1.0393,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -298,7 +276,7 @@
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.0184,
+     "alive": 1.0204,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -309,7 +287,7 @@
      ],
      "kind": "Suffix",
      "d": 1.0,
-     "alive": 1.0163,
+     "alive": 1.0165,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -337,18 +315,7 @@
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.043,
-     "walk": 0.0,
-     "mana": 1.0,
-     "regen": 1.0
-    },
-    {
-     "t": [
-      "+120 to maximum Life"
-     ],
-     "kind": "Prefix",
-     "d": 1.0,
-     "alive": 1.0416,
+     "alive": 1.0459,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -359,7 +326,18 @@
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.0368,
+     "alive": 1.0405,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "+120 to maximum Life"
+     ],
+     "kind": "Prefix",
+     "d": 1.0,
+     "alive": 1.0393,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -371,7 +349,7 @@
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.0208,
+     "alive": 1.0218,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -382,7 +360,7 @@
      ],
      "kind": "Suffix",
      "d": 1.0,
-     "alive": 1.0163,
+     "alive": 1.0165,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -399,7 +377,7 @@
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.0719,
+     "alive": 1.0708,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -410,7 +388,7 @@
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.0492,
+     "alive": 1.0508,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -421,7 +399,7 @@
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.0484,
+     "alive": 1.0459,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -433,7 +411,7 @@
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.033,
+     "alive": 1.0354,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -445,7 +423,7 @@
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.0246,
+     "alive": 1.0271,
      "walk": 0.0,
      "mana": 1.025,
      "regen": 1.026
@@ -456,7 +434,7 @@
      ],
      "kind": "Suffix",
      "d": 1.0,
-     "alive": 1.0163,
+     "alive": 1.0165,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -465,36 +443,14 @@
   },
   "Ring 1": {
    "base": "Biostatic Ring",
-   "tried": 45,
+   "tried": 30,
    "lines": [
-    {
-     "t": [
-      "+1 to Level of all Spell Skills"
-     ],
-     "kind": "Suffix",
-     "d": 1.1613,
-     "alive": 1.0,
-     "walk": 0.0,
-     "mana": 1.0,
-     "regen": 1.0
-    },
     {
      "t": [
       "24% increased Chaos Damage"
      ],
      "kind": "Prefix",
-     "d": 1.0429,
-     "alive": 1.0,
-     "walk": 0.0,
-     "mana": 1.0,
-     "regen": 1.0
-    },
-    {
-     "t": [
-      "22% increased Spell Damage"
-     ],
-     "kind": "Prefix",
-     "d": 1.0393,
+     "d": 1.0407,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -506,7 +462,7 @@
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.0346,
+     "alive": 1.0329,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -517,7 +473,7 @@
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.0209,
+     "alive": 1.021,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -528,7 +484,7 @@
      ],
      "kind": "Suffix",
      "d": 1.0,
-     "alive": 1.0163,
+     "alive": 1.0165,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -539,7 +495,7 @@
      ],
      "kind": "Suffix",
      "d": 1.0,
-     "alive": 1.0142,
+     "alive": 1.0138,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -550,10 +506,10 @@
      ],
      "kind": "Suffix",
      "d": 1.0,
-     "alive": 1.0046,
+     "alive": 1.0055,
      "walk": 0.0,
-     "mana": 1.019,
-     "regen": 1.019
+     "mana": 1.02,
+     "regen": 1.021
     }
    ]
   },
@@ -605,7 +561,7 @@
      "d": 1.2595,
      "alive": 1.0,
      "walk": 0.0,
-     "mana": 1.08,
+     "mana": 1.081,
      "regen": 1.081
     },
     {

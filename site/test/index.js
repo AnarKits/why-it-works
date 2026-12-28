@@ -937,6 +937,44 @@ test('tiers: every score rests on the skill\u2019s own full tree, and one with n
   }
 });
 
+test('tiers: a skill that can reach every enemy in a pack never maps worse than one that cannot, and moving follows the skill', () => {
+  for (const [slug, e] of rated) {
+    const p = e.plans[0], a = RATE.one(e, p);
+    assert.ok(RATE.one(Object.assign({}, e, { reach: 6 }), p).scores.map >= a.scores.map, slug);
+    assert.ok(a.scores.move >= 3, `${slug}: rooted scores 3, not less`);
+    if (e.carries) assert.ok(a.scores.move >= RATE.CARRY[e.carries], slug);
+    if (a.dry) assert.ok(p.dry < 60, `${slug}: called dry at ${p.dry} seconds`);
+  }
+});
+
+test('tiers: Mana for damage over time is paid when it runs out, not on every cast you could make', () => {
+  let n = 0;
+  for (const slug of Object.keys(RATINGS.skills)) {
+    const sums = JSON.parse(fs.readFileSync(path.join(DATA, 'sums', slug + '.json'), 'utf8')).levels['65'].rows, row = sums[sums.length - 1];
+    if (!row.dot || !row.duration) continue;
+    n++;
+    for (const plan of JSON.parse(fs.readFileSync(path.join(DATA, 'sums', 'tree', slug + '.json'), 'utf8')).plans) {
+      const f = plan.figures, use = f.cost * Math.min(f.speed, 1 / row.duration) - f.regen, dry = use > 0 ? f.mana / use : 9999;
+      assert.ok(Math.abs(plan.dry - dry) <= 0.01 * dry + 0.1, `${slug}: ${plan.dry} against ${dry}`);
+    }
+  }
+  assert.ok(n >= 3);
+});
+
+test('tiers: a skill below A that is strong at one thing says so on its card and its page', () => {
+  const say = { boss: 'Good for bosses', map: 'Good for maps' };
+  let n = 0;
+  for (const [slug, , r] of rated) for (const g of r.good) { n++; assert.ok(html[slug + '.html'].includes(say[g]), slug); }
+  assert.ok(n > 0 && html['tiers.html'].includes(say.boss));
+  for (const [slug, , r] of rated) if (['S+', 'S', 'A'].includes(r.tier)) assert.strictEqual(r.good.length, 0, slug);
+});
+
+test('gear: no line that only comes from the Genesis Tree', () => {
+  // the calculator lists these for every ring and belt, but they only come on ones grown on that tree
+  const ring = /Level of all|Critical|increased Spell Damage$|Energy Shield Recharge/, belt = /taken from Mana before Life|maximum Energy Shield$/;
+  for (const [slug, w] of Object.entries(WEAR.skills)) for (const [slot, only] of [['ring1', ring], ['belt', belt]]) for (const l of w[slot].top.concat(w[slot].rest || [])) assert.ok(!only.test(l[0][0]), `${slug}: ${slot} ${l[0][0]}`);
+});
+
 test('tiers: each build is rated on a skill it uses, or says why it has no tier', () => {
   for (const b of BUILDS.builds) {
     const x = RATINGS.builds[b.slug], page = html[`build-${b.slug}.html`];
@@ -955,7 +993,7 @@ test('gear: the lines on each piece are the measured ones, best first, and fit o
     for (const [slot, x] of Object.entries(w)) {
       const kinds = x.top.map(l => from.find(f => f.t.join() === l[0].join()));
       assert.ok(kinds.every(Boolean), `${p.slug}: ${slot}`);
-      for (const k of ['Prefix', 'Suffix']) assert.ok(kinds.filter(f => f.kind === k).length <= 3, `${p.slug}: ${slot} asks for more than three ${k}es`);
+      for (const [k, most] of [['Prefix', 3], ['Suffix', slot === 'weapon' || slot === 'offhand' ? 3 : 1]]) assert.ok(kinds.filter(f => f.kind === k).length <= most, `${p.slug}: ${slot} asks for more than ${most} ${k}es`);
       const dmg = x.top.filter(l => l[1] > 0).map(l => l[1]);
       assert.deepStrictEqual(dmg, dmg.slice().sort((a, b) => b - a), `${p.slug}: ${slot}`);
       assert.ok(x.top.every(l => l[1] > 0 || l[2] > 0 || l[3]), `${p.slug}: ${slot} shows a line worth nothing`);
@@ -990,4 +1028,8 @@ test('gear: at the ranked level each search asks for the lines on the page, by t
     n++;
   }
   assert.ok(n > 400, `${n} searches`);
+});
+
+test('no page shows a broken character code to its reader', () => {
+  for (const [f, t] of Object.entries(html)) assert.ok(!/&amp;(#\d|amp;|quot;|lt;|gt;)|isnsee|(^|[^&])#39;/.test(t), f);
 });

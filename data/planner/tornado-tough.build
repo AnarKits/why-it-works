@@ -4,16 +4,30 @@
  "description": "Druid. 88 passive points, all you have at level 65: staying alive counted three times over, in the order to take them. Worked out with Path of Building, not yet played. No ascendancy passives and no keystones are in it.",
  "passives": [
   {
+   "id": "placeholder2",
+   "level_interval": [
+    2,
+    100
+   ]
+  },
+  {
+   "id": "area_attacks5_",
+   "level_interval": [
+    3,
+    100
+   ]
+  },
+  {
    "id": "placeholder1",
    "level_interval": [
-    12,
+    18,
     100
    ]
   },
   {
    "id": "intelligence31",
    "level_interval": [
-    12,
+    18,
     100
    ],
    "additional_text": "Allocate Strength"
@@ -21,7 +35,7 @@
   {
    "id": "intelligence30",
    "level_interval": [
-    12,
+    18,
     100
    ],
    "additional_text": "Allocate Strength"
@@ -29,88 +43,15 @@
   {
    "id": "intelligence29",
    "level_interval": [
-    12,
+    18,
     100
    ],
    "additional_text": "Allocate Strength"
-  },
-  {
-   "id": "intelligence32",
-   "level_interval": [
-    12,
-    100
-   ],
-   "additional_text": "Allocate Dexterity"
-  },
-  {
-   "id": "intelligence33_",
-   "level_interval": [
-    12,
-    100
-   ],
-   "additional_text": "Allocate Strength"
-  },
-  {
-   "id": "intelligence34",
-   "level_interval": [
-    12,
-    100
-   ],
-   "additional_text": "Allocate Strength"
-  },
-  {
-   "id": "spells6",
-   "level_interval": [
-    12,
-    100
-   ]
-  },
-  {
-   "id": "spells4",
-   "level_interval": [
-    12,
-    100
-   ]
-  },
-  {
-   "id": "spells31",
-   "level_interval": [
-    12,
-    100
-   ]
-  },
-  {
-   "id": "spells9",
-   "level_interval": [
-    12,
-    100
-   ]
-  },
-  {
-   "id": "templar_druid_notable2",
-   "level_interval": [
-    13,
-    100
-   ]
-  },
-  {
-   "id": "minion_offence1",
-   "level_interval": [
-    15,
-    100
-   ]
-  },
-  {
-   "id": "minion_offence13",
-   "level_interval": [
-    15,
-    100
-   ]
   },
   {
    "id": "strength95",
    "level_interval": [
-    21,
+    18,
     100
    ],
    "additional_text": "Allocate Strength"
@@ -118,7 +59,7 @@
   {
    "id": "attributes2",
    "level_interval": [
-    21,
+    18,
     100
    ],
    "additional_text": "Allocate Intelligence"
@@ -126,7 +67,7 @@
   {
    "id": "intelligence27",
    "level_interval": [
-    21,
+    18,
     100
    ],
    "additional_text": "Allocate Strength"
@@ -134,7 +75,7 @@
   {
    "id": "intelligence37",
    "level_interval": [
-    21,
+    18,
     100
    ],
    "additional_text": "Allocate Strength"
@@ -142,7 +83,7 @@
   {
    "id": "intelligence38",
    "level_interval": [
-    21,
+    18,
     100
    ],
    "additional_text": "Allocate Strength"
@@ -150,43 +91,15 @@
   {
    "id": "intelligence2",
    "level_interval": [
-    21,
+    18,
     100
    ],
    "additional_text": "Allocate Strength"
   },
   {
-   "id": "mana_regeneration35",
-   "level_interval": [
-    21,
-    100
-   ]
-  },
-  {
-   "id": "mana_regeneration37",
-   "level_interval": [
-    21,
-    100
-   ]
-  },
-  {
-   "id": "mana_regeneration36_",
-   "level_interval": [
-    21,
-    100
-   ]
-  },
-  {
-   "id": "damage_from_mana10",
-   "level_interval": [
-    21,
-    100
-   ]
-  },
-  {
    "id": "intelligence49",
    "level_interval": [
-    30,
+    18,
     100
    ],
    "additional_text": "Allocate Intelligence"
@@ -194,7 +107,7 @@
   {
    "id": "attributes14",
    "level_interval": [
-    30,
+    18,
     100
    ],
    "additional_text": "Allocate Strength"
@@ -202,7 +115,7 @@
   {
    "id": "attributes13",
    "level_interval": [
-    30,
+    18,
     100
    ],
    "additional_text": "Allocate Strength"
@@ -210,7 +123,7 @@
   {
    "id": "attributes83",
    "level_interval": [
-    30,
+    18,
     100
    ],
    "additional_text": "Allocate Strength"
@@ -218,7 +131,7 @@
   {
    "id": "intelligence51",
    "level_interval": [
-    30,
+    18,
     100
    ],
    "additional_text": "Allocate Strength"
@@ -226,35 +139,63 @@
   {
    "id": "physical14",
    "level_interval": [
-    30,
+    18,
     100
    ]
   },
   {
    "id": "physical19",
    "level_interval": [
-    30,
+    18,
     100
    ]
   },
   {
    "id": "physical16",
    "level_interval": [
-    30,
+    18,
     100
    ]
   },
   {
    "id": "physical35",
    "level_interval": [
-    30,
+    18,
+    100
+   ]
+  },
+  {
+   "id": "mana_regeneration35",
+   "level_interval": [
+    22,
+    100
+   ]
+  },
+  {
+   "id": "mana_regeneration37",
+   "level_interval": [
+    22,
+    100
+   ]
+  },
+  {
+   "id": "mana_regeneration36_",
+   "level_interval": [
+    22,
+    100
+   ]
+  },
+  {
+   "id": "damage_from_mana10",
+   "level_interval": [
+    22,
     100
    ]
   },
   {
    "id": "intelligence52",
    "level_interval": [
-    41,
+    33,
     100
    ],
    "additional_text": "Allocate Strength"
@@ -262,7 +203,7 @@
   {
    "id": "intelligence53_",
    "level_interval": [
-    41,
+    33,
     100
    ],
    "additional_text": "Allocate Strength"
@@ -270,7 +211,7 @@
   {
    "id": "intelligence54",
    "level_interval": [
-    41,
+    33,
     100
    ],
    "additional_text": "Allocate Strength"
@@ -278,7 +219,7 @@
   {
    "id": "intelligence45",
    "level_interval": [
-    41,
+    33,
     100
    ],
    "additional_text": "Allocate Strength"
@@ -286,7 +227,7 @@
   {
    "id": "intelligence58",
    "level_interval": [
-    41,
+    33,
     100
    ],
    "additional_text": "Allocate Strength"
@@ -294,7 +235,7 @@
   {
    "id": "intelligence59",
    "level_interval": [
-    41,
+    33,
     100
    ],
    "additional_text": "Allocate Strength"
@@ -302,15 +243,15 @@
   {
    "id": "intelligence60",
    "level_interval": [
-    41,
+    33,
     100
    ],
-   "additional_text": "Allocate Strength"
+   "additional_text": "Allocate Dexterity"
   },
   {
    "id": "attributes1",
    "level_interval": [
-    41,
+    33,
     100
    ],
    "additional_text": "Allocate Intelligence"
@@ -318,7 +259,7 @@
   {
    "id": "attributes86",
    "level_interval": [
-    41,
+    33,
     100
    ],
    "additional_text": "Allocate Strength"
@@ -326,7 +267,7 @@
   {
    "id": "intelligence69",
    "level_interval": [
-    41,
+    33,
     100
    ],
    "additional_text": "Allocate Strength"
@@ -334,7 +275,7 @@
   {
    "id": "intelligence68",
    "level_interval": [
-    41,
+    33,
     100
    ],
    "additional_text": "Allocate Strength"
@@ -342,7 +283,7 @@
   {
    "id": "attributes12",
    "level_interval": [
-    41,
+    33,
     100
    ],
    "additional_text": "Allocate Strength"
@@ -350,63 +291,63 @@
   {
    "id": "mana23",
    "level_interval": [
-    41,
+    33,
     100
    ]
   },
   {
    "id": "mana14",
    "level_interval": [
-    41,
+    33,
     100
    ]
   },
   {
    "id": "mana19",
    "level_interval": [
-    41,
+    33,
     100
    ]
   },
   {
    "id": "physical_witch5_",
    "level_interval": [
-    42,
+    34,
     100
    ]
   },
   {
    "id": "physical_witch7",
    "level_interval": [
-    43,
+    35,
     100
    ]
   },
   {
    "id": "projectile_spells1",
    "level_interval": [
-    46,
+    38,
     100
    ]
   },
   {
    "id": "projectile_spells3",
    "level_interval": [
-    46,
+    38,
     100
    ]
   },
   {
    "id": "projectile_spells9",
    "level_interval": [
-    46,
+    38,
     100
    ]
   },
   {
    "id": "attributes24",
    "level_interval": [
-    47,
+    43,
     100
    ],
    "additional_text": "Allocate Strength"
@@ -414,168 +355,211 @@
   {
    "id": "physical22",
    "level_interval": [
-    47,
+    43,
     100
    ]
   },
   {
    "id": "physical23_",
    "level_interval": [
-    47,
+    43,
     100
    ]
   },
   {
    "id": "physical25",
    "level_interval": [
-    47,
+    43,
     100
    ]
   },
   {
    "id": "physical36",
    "level_interval": [
-    47,
-    100
-   ]
-  },
-  {
-   "id": "cold7",
-   "level_interval": [
-    51,
-    100
-   ]
-  },
-  {
-   "id": "cold13",
-   "level_interval": [
-    51,
-    100
-   ]
-  },
-  {
-   "id": "cold10",
-   "level_interval": [
-    51,
-    100
-   ]
-  },
-  {
-   "id": "cold38",
-   "level_interval": [
-    51,
+    43,
     100
    ]
   },
   {
    "id": "projectile_spells2",
    "level_interval": [
-    53,
+    45,
     100
    ]
   },
   {
    "id": "projectile_spells8",
    "level_interval": [
-    53,
+    45,
+    100
+   ]
+  },
+  {
+   "id": "cold7",
+   "level_interval": [
+    46,
+    100
+   ]
+  },
+  {
+   "id": "cold13",
+   "level_interval": [
+    46,
+    100
+   ]
+  },
+  {
+   "id": "cold10",
+   "level_interval": [
+    46,
+    100
+   ]
+  },
+  {
+   "id": "cold38",
+   "level_interval": [
+    46,
     100
    ]
   },
   {
    "id": "energy_shield42__",
    "level_interval": [
-    54,
+    48,
     100
    ]
   },
   {
    "id": "energy_shield43",
    "level_interval": [
-    54,
+    48,
     100
    ]
   },
   {
    "id": "energy_shield38",
    "level_interval": [
-    54,
+    48,
     100
    ]
   },
   {
    "id": "energy_shield9",
    "level_interval": [
-    55,
+    51,
     100
    ]
   },
   {
    "id": "energy_shield22",
    "level_interval": [
-    55,
+    51,
     100
    ]
   },
   {
    "id": "energy_shield36",
    "level_interval": [
-    55,
+    51,
     100
    ]
   },
   {
    "id": "intelligence102",
    "level_interval": [
-    58,
+    54,
     100
    ]
   },
   {
    "id": "energy_shield46_",
    "level_interval": [
-    58,
+    54,
     100
    ]
   },
   {
    "id": "energy_shield33_",
    "level_interval": [
-    58,
+    54,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield23",
+   "level_interval": [
+    54,
     100
    ]
   },
   {
    "id": "energy_shield_and_armour30",
    "level_interval": [
-    61,
+    55,
     100
    ]
   },
   {
    "id": "energy_shield_and_armour31",
    "level_interval": [
-    61,
+    55,
     100
    ]
   },
   {
    "id": "energy_shield_and_armour33",
    "level_interval": [
-    61,
+    55,
     100
    ]
   },
   {
    "id": "energy_shield_and_armour35",
    "level_interval": [
-    61,
+    55,
     100
    ]
   },
   {
+   "id": "energy_shield44",
+   "level_interval": [
+    56,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield24",
+   "level_interval": [
+    57,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield41",
+   "level_interval": [
+    58,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield29",
+   "level_interval": [
+    59,
+    100
+   ]
+  },
+  {
+   "id": "intelligence39",
+   "level_interval": [
+    62,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
    "id": "intelligence40",
    "level_interval": [
-    64,
+    62,
     100
    ],
    "additional_text": "Allocate Strength"
@@ -583,68 +567,83 @@
   {
    "id": "energy_shield_and_armour20",
    "level_interval": [
-    64,
+    62,
     100
    ]
   },
   {
    "id": "energy_shield_and_armour19",
    "level_interval": [
-    64,
+    62,
     100
    ]
   },
   {
    "id": "energy_shield_and_armour18",
    "level_interval": [
-    64,
+    62,
     100
    ]
   },
   {
    "id": "energy_shield_and_armour17",
    "level_interval": [
-    64,
+    62,
     100
    ]
   },
   {
    "id": "energy_shield_and_armour14",
    "level_interval": [
+    62,
+    100
+   ]
+  },
+  {
+   "id": "templar_druid_notable2",
+   "level_interval": [
     64,
     100
    ]
   },
   {
-   "id": "energy_shield41",
+   "id": "energy_shield_and_armour3",
+   "level_interval": [
+    64,
+    100
+   ]
+  },
+  {
+   "id": "spells10",
    "level_interval": [
     65,
     100
    ]
   },
   {
-   "id": "energy_shield29",
+   "id": "intelligence33_",
+   "level_interval": [
+    65,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "minion_offence1",
    "level_interval": [
     65,
     100
    ]
   },
   {
-   "id": "energy_shield23",
+   "id": "minion_offence13",
    "level_interval": [
     65,
     100
    ]
   },
   {
-   "id": "energy_shield44",
-   "level_interval": [
-    65,
-    100
-   ]
-  },
-  {
-   "id": "energy_shield24",
+   "id": "minion_offence4",
    "level_interval": [
     65,
     100

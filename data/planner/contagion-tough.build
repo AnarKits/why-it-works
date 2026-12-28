@@ -13,7 +13,7 @@
   {
    "id": "spells15",
    "level_interval": [
-    6,
+    3,
     100
    ]
   },
@@ -170,21 +170,21 @@
   {
    "id": "sorcerer_start3",
    "level_interval": [
-    33,
+    29,
     100
    ]
   },
   {
    "id": "elemental15",
    "level_interval": [
-    33,
+    29,
     100
    ]
   },
   {
    "id": "intelligence15",
    "level_interval": [
-    33,
+    29,
     100
    ],
    "additional_text": "Allocate Strength"
@@ -192,114 +192,15 @@
   {
    "id": "intelligence16",
    "level_interval": [
-    33,
+    29,
     100
    ],
    "additional_text": "Allocate Strength"
   },
   {
-   "id": "intelligence6",
+   "id": "intelligence17",
    "level_interval": [
-    33,
-    100
-   ],
-   "additional_text": "Allocate Intelligence"
-  },
-  {
-   "id": "attributes21",
-   "level_interval": [
-    33,
-    100
-   ],
-   "additional_text": "Allocate Strength"
-  },
-  {
-   "id": "attributes57",
-   "level_interval": [
-    33,
-    100
-   ],
-   "additional_text": "Allocate Intelligence"
-  },
-  {
-   "id": "intelligence57",
-   "level_interval": [
-    33,
-    100
-   ],
-   "additional_text": "Allocate Intelligence"
-  },
-  {
-   "id": "intelligence56",
-   "level_interval": [
-    33,
-    100
-   ],
-   "additional_text": "Allocate Strength"
-  },
-  {
-   "id": "intelligence45",
-   "level_interval": [
-    33,
-    100
-   ],
-   "additional_text": "Allocate Strength"
-  },
-  {
-   "id": "intelligence54",
-   "level_interval": [
-    33,
-    100
-   ],
-   "additional_text": "Allocate Strength"
-  },
-  {
-   "id": "intelligence53_",
-   "level_interval": [
-    33,
-    100
-   ],
-   "additional_text": "Allocate Strength"
-  },
-  {
-   "id": "energy_shield24",
-   "level_interval": [
-    33,
-    100
-   ]
-  },
-  {
-   "id": "energy_shield23",
-   "level_interval": [
-    33,
-    100
-   ]
-  },
-  {
-   "id": "energy_shield36",
-   "level_interval": [
-    33,
-    100
-   ]
-  },
-  {
-   "id": "energy_shield22",
-   "level_interval": [
-    33,
-    100
-   ]
-  },
-  {
-   "id": "energy_shield9",
-   "level_interval": [
-    33,
-    100
-   ]
-  },
-  {
-   "id": "intelligence86",
-   "level_interval": [
-    38,
+    29,
     100
    ],
    "additional_text": "Allocate Strength"
@@ -307,7 +208,7 @@
   {
    "id": "intelligence84",
    "level_interval": [
-    38,
+    29,
     100
    ],
    "additional_text": "Allocate Intelligence"
@@ -315,28 +216,148 @@
   {
    "id": "energy_shield12",
    "level_interval": [
-    38,
+    29,
     100
    ]
   },
   {
    "id": "energy_shield16",
    "level_interval": [
-    38,
+    29,
     100
    ]
   },
   {
    "id": "energy_shield35",
    "level_interval": [
-    38,
+    29,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield7",
+   "level_interval": [
+    32,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield13",
+   "level_interval": [
+    32,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield34_",
+   "level_interval": [
+    32,
+    100
+   ]
+  },
+  {
+   "id": "intelligence6",
+   "level_interval": [
+    41,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "attributes21",
+   "level_interval": [
+    41,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "attributes57",
+   "level_interval": [
+    41,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "intelligence57",
+   "level_interval": [
+    41,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "intelligence56",
+   "level_interval": [
+    41,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "intelligence45",
+   "level_interval": [
+    41,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "intelligence54",
+   "level_interval": [
+    41,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "intelligence53_",
+   "level_interval": [
+    41,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "energy_shield24",
+   "level_interval": [
+    41,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield23",
+   "level_interval": [
+    41,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield36",
+   "level_interval": [
+    41,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield22",
+   "level_interval": [
+    41,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield9",
+   "level_interval": [
+    41,
     100
    ]
   },
   {
    "id": "intelligence58",
    "level_interval": [
-    44,
+    46,
     100
    ],
    "additional_text": "Allocate Strength"
@@ -344,7 +365,7 @@
   {
    "id": "intelligence59",
    "level_interval": [
-    44,
+    46,
     100
    ],
    "additional_text": "Allocate Strength"
@@ -352,47 +373,26 @@
   {
    "id": "intelligence102",
    "level_interval": [
-    44,
+    46,
     100
    ]
   },
   {
    "id": "energy_shield46_",
    "level_interval": [
-    44,
+    46,
     100
    ]
   },
   {
    "id": "energy_shield33_",
    "level_interval": [
-    44,
+    46,
     100
    ]
   },
   {
    "id": "energy_shield44",
-   "level_interval": [
-    44,
-    100
-   ]
-  },
-  {
-   "id": "energy_shield7",
-   "level_interval": [
-    46,
-    100
-   ]
-  },
-  {
-   "id": "energy_shield13",
-   "level_interval": [
-    46,
-    100
-   ]
-  },
-  {
-   "id": "energy_shield34_",
    "level_interval": [
     46,
     100

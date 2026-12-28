@@ -40,7 +40,10 @@
    "moving": 9,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [
+    "Orb of Storms"
+   ],
    "needs": [],
    "floor": true,
    "skip": null,
@@ -53,7 +56,10 @@
      "each": 0.738,
      "mana": 836,
      "regen": 51.8,
-     "dry": 27.1
+     "dry": 27.1,
+     "wait": null,
+     "phys": 3899,
+     "elem": 13926
     },
     {
      "key": "tough",
@@ -62,7 +68,10 @@
      "each": 0.853,
      "mana": 756,
      "regen": 49.6,
-     "dry": 34.5
+     "dry": 34.5,
+     "wait": null,
+     "phys": 5033,
+     "elem": 17975
     }
    ]
   },
@@ -75,7 +84,10 @@
    "moving": 0,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [
+    "Sunder"
+   ],
    "needs": [],
    "floor": false,
    "skip": null,
@@ -88,7 +100,10 @@
      "each": 0.728,
      "mana": 634,
      "regen": 38,
-     "dry": 86.8
+     "dry": 86.8,
+     "wait": null,
+     "phys": 2490,
+     "elem": 8476
     },
     {
      "key": "tough",
@@ -97,7 +112,10 @@
      "each": 0.793,
      "mana": 634,
      "regen": 38,
-     "dry": 175.5
+     "dry": 175.5,
+     "wait": null,
+     "phys": 2582,
+     "elem": 8519
     }
    ]
   },
@@ -110,7 +128,10 @@
    "moving": 9,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [
+    "High Velocity Rounds"
+   ],
    "needs": [],
    "floor": false,
    "skip": null,
@@ -123,7 +144,10 @@
      "each": 0.099,
      "mana": 644,
      "regen": 42.5,
-     "dry": 78.4
+     "dry": 78.4,
+     "wait": null,
+     "phys": 2486,
+     "elem": 8637
     },
     {
      "key": "tough",
@@ -132,7 +156,10 @@
      "each": 0.104,
      "mana": 644,
      "regen": 42.5,
-     "dry": 119.7
+     "dry": 119.7,
+     "wait": null,
+     "phys": 2601,
+     "elem": 8896
     }
    ]
   },
@@ -145,7 +172,10 @@
    "moving": 50,
    "cooldown": 4.62,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [
+    "Charged Slash"
+   ],
    "needs": [],
    "floor": false,
    "skip": "It’s for shocking the ground, not your main damage.",
@@ -158,7 +188,10 @@
      "each": 3.96,
      "mana": 634,
      "regen": 35.5,
-     "dry": 162.8
+     "dry": 162.8,
+     "wait": 3.96,
+     "phys": 2341,
+     "elem": 7815
     },
     {
      "key": "tough",
@@ -167,7 +200,10 @@
      "each": 3.96,
      "mana": 634,
      "regen": 38,
-     "dry": 454.8
+     "dry": 454.8,
+     "wait": 3.96,
+     "phys": 2704,
+     "elem": 8896
     }
    ]
   },
@@ -180,7 +216,10 @@
    "moving": 0,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [
+    "Shadow Assault"
+   ],
    "needs": [],
    "floor": false,
    "skip": "Only a small part of its damage is counted, so a tier would be wrong. We count one dagger, and not Grasp of Darkness.",
@@ -193,7 +232,10 @@
      "each": 0.416,
      "mana": 732,
      "regen": 43.9,
-     "dry": 17.2
+     "dry": 17.2,
+     "wait": null,
+     "phys": 2489,
+     "elem": 8890
     },
     {
      "key": "tough",
@@ -202,7 +244,10 @@
      "each": 0.484,
      "mana": 728,
      "regen": 43.7,
-     "dry": 17.7
+     "dry": 17.7,
+     "wait": null,
+     "phys": 3585,
+     "elem": 12804
     }
    ]
   },
@@ -215,7 +260,10 @@
    "moving": 0,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": true,
+   "carries": null,
+   "also": [
+    "Rake"
+   ],
    "needs": [],
    "floor": false,
    "skip": "Only a small part of its damage is counted, so a tier would be wrong. The blast of blood isn’t in.",
@@ -228,7 +276,10 @@
      "each": 0.525,
      "mana": 634,
      "regen": 38,
-     "dry": 20.7
+     "dry": 20.7,
+     "wait": null,
+     "phys": 2342,
+     "elem": 8365
     },
     {
      "key": "tough",
@@ -237,7 +288,10 @@
      "each": 0.596,
      "mana": 634,
      "regen": 38,
-     "dry": 20.6
+     "dry": 20.6,
+     "wait": null,
+     "phys": 2483,
+     "elem": 8867
     }
    ]
   },
@@ -250,7 +304,10 @@
    "moving": 0,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [
+    "Engage"
+   ],
    "needs": [],
    "floor": false,
    "skip": "Only a small part of its damage is counted, so a tier would be wrong. The second cut and the burst aren’t in.",
@@ -263,7 +320,10 @@
      "each": 1.013,
      "mana": 634,
      "regen": 38,
-     "dry": 26.2
+     "dry": 26.2,
+     "wait": null,
+     "phys": 2486,
+     "elem": 8637
     },
     {
      "key": "tough",
@@ -272,7 +332,10 @@
      "each": 1.164,
      "mana": 634,
      "regen": 38,
-     "dry": 26.6
+     "dry": 26.6,
+     "wait": null,
+     "phys": 2607,
+     "elem": 8896
     }
    ]
   },
@@ -285,7 +348,10 @@
    "moving": 9,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [
+    "Frostbolt"
+   ],
    "needs": [],
    "floor": false,
    "skip": null,
@@ -298,7 +364,10 @@
      "each": 0.781,
      "mana": 840,
      "regen": 70.6,
-     "dry": 26.4
+     "dry": 26.4,
+     "wait": null,
+     "phys": 3275,
+     "elem": 11697
     },
     {
      "key": "tough",
@@ -307,7 +376,10 @@
      "each": 0.909,
      "mana": 756,
      "regen": 63.2,
-     "dry": 30.5
+     "dry": 30.5,
+     "wait": null,
+     "phys": 5039,
+     "elem": 17995
     }
    ]
   },
@@ -320,7 +392,10 @@
    "moving": 0,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [
+    "Another attack"
+   ],
    "needs": [],
    "floor": true,
    "skip": null,
@@ -333,7 +408,10 @@
      "each": 1.035,
      "mana": 634,
      "regen": 38,
-     "dry": 25.6
+     "dry": 25.6,
+     "wait": null,
+     "phys": 2485,
+     "elem": 8458
     },
     {
      "key": "tough",
@@ -342,7 +420,10 @@
      "each": 1.061,
      "mana": 634,
      "regen": 38,
-     "dry": 27.2
+     "dry": 27.2,
+     "wait": null,
+     "phys": 2570,
+     "elem": 8702
     }
    ]
   },
@@ -355,7 +436,8 @@
    "moving": 0,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [],
    "needs": [],
    "floor": true,
    "skip": null,
@@ -368,7 +450,10 @@
      "each": 0.476,
      "mana": 634,
      "regen": 38,
-     "dry": 23.3
+     "dry": 23.3,
+     "wait": null,
+     "phys": 2309,
+     "elem": 8005
     },
     {
      "key": "tough",
@@ -377,7 +462,10 @@
      "each": 0.522,
      "mana": 634,
      "regen": 38,
-     "dry": 23.4
+     "dry": 23.4,
+     "wait": null,
+     "phys": 2550,
+     "elem": 8637
     }
    ]
   },
@@ -390,7 +478,8 @@
    "moving": 9,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [],
    "needs": [],
    "floor": true,
    "skip": null,
@@ -403,7 +492,10 @@
      "each": 0.425,
      "mana": 732,
      "regen": 41,
-     "dry": 18.8
+     "dry": 18.8,
+     "wait": null,
+     "phys": 2227,
+     "elem": 7955
     },
     {
      "key": "tough",
@@ -412,7 +504,10 @@
      "each": 0.407,
      "mana": 732,
      "regen": 48.3,
-     "dry": 20.8
+     "dry": 20.8,
+     "wait": null,
+     "phys": 3072,
+     "elem": 10973
     }
    ]
   },
@@ -425,7 +520,10 @@
    "moving": 0,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [
+    "Living Bomb"
+   ],
    "needs": [],
    "floor": true,
    "skip": null,
@@ -438,7 +536,10 @@
      "each": 2.124,
      "mana": 752,
      "regen": 51.4,
-     "dry": 34.8
+     "dry": 34.8,
+     "wait": null,
+     "phys": 4006,
+     "elem": 14307
     },
     {
      "key": "tough",
@@ -447,7 +548,10 @@
      "each": 2.182,
      "mana": 756,
      "regen": 54.1,
-     "dry": 44.6
+     "dry": 44.6,
+     "wait": null,
+     "phys": 5146,
+     "elem": 18378
     }
    ]
   },
@@ -460,7 +564,10 @@
    "moving": 9,
    "cooldown": 0,
    "lasts": 4.752,
-   "leaps": false,
+   "carries": null,
+   "also": [
+    "Essence Drain"
+   ],
    "needs": [],
    "floor": false,
    "skip": "It’s made to go with Essence Drain, which has a tier of its own.",
@@ -468,12 +575,15 @@
    "plans": [
     {
      "key": "hard",
-     "d": 1263.6,
-     "alive": 9760,
+     "d": 1331.3,
+     "alive": 9361,
      "each": 0.775,
-     "mana": 836,
-     "regen": 46.8,
-     "dry": 17.6
+     "mana": 752,
+     "regen": 42.1,
+     "dry": null,
+     "wait": null,
+     "phys": 4365,
+     "elem": 15589
     },
     {
      "key": "tough",
@@ -482,7 +592,10 @@
      "each": 0.775,
      "mana": 756,
      "regen": 49.6,
-     "dry": 17.0
+     "dry": null,
+     "wait": null,
+     "phys": 5249,
+     "elem": 18745
     }
    ]
   },
@@ -495,7 +608,10 @@
    "moving": 0,
    "cooldown": 1.551,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [
+    "Pounce"
+   ],
    "needs": [],
    "floor": false,
    "skip": "Only a small part of its damage is counted, so a tier would be wrong. We count one gash of the two, and no shockwave.",
@@ -508,7 +624,10 @@
      "each": 1.551,
      "mana": 732,
      "regen": 43.9,
-     "dry": 47.5
+     "dry": 47.5,
+     "wait": 1.55,
+     "phys": 2502,
+     "elem": 8703
     },
     {
      "key": "tough",
@@ -517,20 +636,26 @@
      "each": 1.551,
      "mana": 732,
      "regen": 43.9,
-     "dry": 71.4
+     "dry": 71.4,
+     "wait": 1.55,
+     "phys": 3723,
+     "elem": 12729
     }
    ]
   },
   "cull-the-weak": {
    "skill": "Cull The Weak",
    "kind": "hit",
-   "reach": 2,
+   "reach": 1,
    "reachFrom": "ours",
    "radius": null,
    "moving": 0,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": "to",
+   "also": [
+    "Glacial Lance"
+   ],
    "needs": [],
    "floor": false,
    "skip": null,
@@ -543,7 +668,10 @@
      "each": 0.451,
      "mana": 654,
      "regen": 47.1,
-     "dry": 18.7
+     "dry": 18.7,
+     "wait": null,
+     "phys": 2421,
+     "elem": 8647
     },
     {
      "key": "tough",
@@ -552,7 +680,10 @@
      "each": 0.496,
      "mana": 634,
      "regen": 38,
-     "dry": 17.3
+     "dry": 17.3,
+     "wait": null,
+     "phys": 2497,
+     "elem": 8919
     }
    ]
   },
@@ -565,7 +696,8 @@
    "moving": 60,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": true,
+   "carries": "along",
+   "also": [],
    "needs": [],
    "floor": false,
    "skip": null,
@@ -578,7 +710,10 @@
      "each": 0.125,
      "mana": 614,
      "regen": 38.1,
-     "dry": 682.2
+     "dry": 682.2,
+     "wait": null,
+     "phys": 1906,
+     "elem": 6564
     },
     {
      "key": "tough",
@@ -587,7 +722,10 @@
      "each": 0.156,
      "mana": 634,
      "regen": 38,
-     "dry": 634.0
+     "dry": 634.0,
+     "wait": null,
+     "phys": 2607,
+     "elem": 8896
     }
    ]
   },
@@ -600,9 +738,12 @@
    "moving": 9,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [
+    "Charged Slash"
+   ],
    "needs": [],
-   "floor": false,
+   "floor": true,
    "skip": null,
    "kept": 0.18,
    "plans": [
@@ -613,7 +754,10 @@
      "each": 0.565,
      "mana": 614,
      "regen": 34.4,
-     "dry": 29.9
+     "dry": 29.9,
+     "wait": null,
+     "phys": 1932,
+     "elem": 6621
     },
     {
      "key": "tough",
@@ -622,7 +766,10 @@
      "each": 0.565,
      "mana": 634,
      "regen": 38,
-     "dry": 31.0
+     "dry": 31.0,
+     "wait": null,
+     "phys": 2631,
+     "elem": 9154
     }
    ]
   },
@@ -635,7 +782,10 @@
    "moving": 0,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [
+    "Infernal Cry"
+   ],
    "needs": [],
    "floor": false,
    "skip": null,
@@ -648,7 +798,10 @@
      "each": 0.881,
      "mana": 614,
      "regen": 34.4,
-     "dry": 34.4
+     "dry": 34.4,
+     "wait": null,
+     "phys": 2115,
+     "elem": 7143
     },
     {
      "key": "tough",
@@ -657,7 +810,10 @@
      "each": 0.798,
      "mana": 634,
      "regen": 38,
-     "dry": 32.2
+     "dry": 32.2,
+     "wait": null,
+     "phys": 2553,
+     "elem": 8702
     }
    ]
   },
@@ -670,7 +826,10 @@
    "moving": 9,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [
+    "Lightning Arrow"
+   ],
    "needs": [],
    "floor": false,
    "skip": null,
@@ -683,7 +842,10 @@
      "each": 0.428,
      "mana": 644,
      "regen": 42.5,
-     "dry": 23.4
+     "dry": 23.4,
+     "wait": null,
+     "phys": 2250,
+     "elem": 8036
     },
     {
      "key": "tough",
@@ -692,20 +854,24 @@
      "each": 0.626,
      "mana": 634,
      "regen": 38,
-     "dry": 19.6
+     "dry": 19.6,
+     "wait": null,
+     "phys": 2438,
+     "elem": 8393
     }
    ]
   },
   "engage": {
    "skill": "Engage",
    "kind": "hit",
-   "reach": 2,
+   "reach": 1,
    "reachFrom": "ours",
    "radius": null,
    "moving": 0,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [],
    "needs": [],
    "floor": true,
    "skip": null,
@@ -718,7 +884,10 @@
      "each": 0.514,
      "mana": 634,
      "regen": 38,
-     "dry": 7.0
+     "dry": 7.0,
+     "wait": null,
+     "phys": 2486,
+     "elem": 8637
     },
     {
      "key": "tough",
@@ -727,7 +896,10 @@
      "each": 0.522,
      "mana": 634,
      "regen": 38,
-     "dry": 7.2
+     "dry": 7.2,
+     "wait": null,
+     "phys": 2613,
+     "elem": 8896
     }
    ]
   },
@@ -740,9 +912,12 @@
    "moving": 0,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": "back",
+   "also": [
+    "Ice Shot"
+   ],
    "needs": [],
-   "floor": false,
+   "floor": true,
    "skip": null,
    "kept": 0.32,
    "plans": [
@@ -753,7 +928,10 @@
      "each": 0.801,
      "mana": 654,
      "regen": 36.6,
-     "dry": 17.7
+     "dry": 17.7,
+     "wait": null,
+     "phys": 2112,
+     "elem": 7270
     },
     {
      "key": "tough",
@@ -762,7 +940,10 @@
      "each": 0.966,
      "mana": 634,
      "regen": 38,
-     "dry": 18.4
+     "dry": 18.4,
+     "wait": null,
+     "phys": 2432,
+     "elem": 8371
     }
    ]
   },
@@ -775,22 +956,27 @@
    "moving": 9,
    "cooldown": 0,
    "lasts": 3.795,
-   "leaps": false,
-   "needs": [
-    "Contagion on the pack first"
+   "carries": null,
+   "also": [
+    "Contagion",
+    "Despair"
    ],
+   "needs": [],
    "floor": false,
    "skip": null,
    "kept": 0.45,
    "plans": [
     {
      "key": "hard",
-     "d": 7832.1,
-     "alive": 9787,
+     "d": 8371.2,
+     "alive": 9361,
      "each": 0.727,
-     "mana": 836,
-     "regen": 46.8,
-     "dry": 26.5
+     "mana": 752,
+     "regen": 42.1,
+     "dry": null,
+     "wait": null,
+     "phys": 4365,
+     "elem": 15589
     },
     {
      "key": "tough",
@@ -799,7 +985,10 @@
      "each": 0.727,
      "mana": 756,
      "regen": 49.6,
-     "dry": 26.3
+     "dry": null,
+     "wait": null,
+     "phys": 5249,
+     "elem": 18745
     }
    ]
   },
@@ -812,7 +1001,10 @@
    "moving": 9,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [
+    "Cobra Lash"
+   ],
    "needs": [],
    "floor": false,
    "skip": "Only a small part of its damage is counted, so a tier would be wrong. We count one knife of the 11.",
@@ -825,7 +1017,10 @@
      "each": 0.492,
      "mana": 732,
      "regen": 41,
-     "dry": 28.1
+     "dry": 28.1,
+     "wait": null,
+     "phys": 2252,
+     "elem": 8041
     },
     {
      "key": "tough",
@@ -834,7 +1029,10 @@
      "each": 0.485,
      "mana": 732,
      "regen": 43.9,
-     "dry": 30.3
+     "dry": 30.3,
+     "wait": null,
+     "phys": 3015,
+     "elem": 10769
     }
    ]
   },
@@ -847,7 +1045,10 @@
    "moving": 0,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [
+    "Engage"
+   ],
    "needs": [],
    "floor": false,
    "skip": "Its figure is for a use that spends 3 Frenzy Charges, and we can’t count how fast you earn them.",
@@ -860,7 +1061,10 @@
      "each": 0.822,
      "mana": 634,
      "regen": 38,
-     "dry": 0.7
+     "dry": 0.7,
+     "wait": null,
+     "phys": 2486,
+     "elem": 8637
     },
     {
      "key": "tough",
@@ -869,7 +1073,10 @@
      "each": 1.003,
      "mana": 634,
      "regen": 38,
-     "dry": 0.8
+     "dry": 0.8,
+     "wait": null,
+     "phys": 2615,
+     "elem": 8896
     }
    ]
   },
@@ -882,7 +1089,10 @@
    "moving": 30,
    "cooldown": 3.448275862069,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [
+    "Rapid Shot"
+   ],
    "needs": [],
    "floor": false,
    "skip": null,
@@ -895,7 +1105,10 @@
      "each": 2.066,
      "mana": 624,
      "regen": 34.9,
-     "dry": 331.2
+     "dry": 331.2,
+     "wait": 2.07,
+     "phys": 1978,
+     "elem": 6564
     },
     {
      "key": "tough",
@@ -904,7 +1117,10 @@
      "each": 2.564,
      "mana": 634,
      "regen": 38,
-     "dry": null
+     "dry": null,
+     "wait": 2.56,
+     "phys": 2705,
+     "elem": 8896
     }
    ]
   },
@@ -917,7 +1133,10 @@
    "moving": 30,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [
+    "Explosive Grenade"
+   ],
    "needs": [],
    "floor": false,
    "skip": null,
@@ -930,7 +1149,10 @@
      "each": 1.187,
      "mana": 634,
      "regen": 35.5,
-     "dry": 54.3
+     "dry": 54.3,
+     "wait": null,
+     "phys": 2355,
+     "elem": 7815
     },
     {
      "key": "tough",
@@ -939,20 +1161,26 @@
      "each": 1.258,
      "mana": 634,
      "regen": 38,
-     "dry": 97.4
+     "dry": 97.4,
+     "wait": null,
+     "phys": 2676,
+     "elem": 8637
     }
    ]
   },
   "falling-thunder": {
    "skill": "Falling Thunder",
    "kind": "hit",
-   "reach": 5.2,
-   "reachFrom": "radius",
+   "reach": 4,
+   "reachFrom": "ours",
    "radius": 2.8,
    "moving": 0,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [
+    "Killing Palm"
+   ],
    "needs": [],
    "floor": false,
    "skip": null,
@@ -965,7 +1193,10 @@
      "each": 0.872,
      "mana": 732,
      "regen": 55.6,
-     "dry": 115.5
+     "dry": 115.5,
+     "wait": null,
+     "phys": 2032,
+     "elem": 7257
     },
     {
      "key": "tough",
@@ -974,20 +1205,24 @@
      "each": 0.953,
      "mana": 730,
      "regen": 55.2,
-     "dry": 82.6
+     "dry": 82.6,
+     "wait": null,
+     "phys": 3843,
+     "elem": 13726
     }
    ]
   },
   "fangs-of-frost": {
    "skill": "Fangs of Frost",
    "kind": "hit",
-   "reach": 2,
+   "reach": 1,
    "reachFrom": "ours",
    "radius": null,
    "moving": 0,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [],
    "needs": [],
    "floor": true,
    "skip": null,
@@ -1000,7 +1235,10 @@
      "each": 0.551,
      "mana": 634,
      "regen": 41.8,
-     "dry": 39.1
+     "dry": 39.1,
+     "wait": null,
+     "phys": 2430,
+     "elem": 8365
     },
     {
      "key": "tough",
@@ -1009,7 +1247,10 @@
      "each": 0.527,
      "mana": 654,
      "regen": 47.1,
-     "dry": 47.8
+     "dry": 47.8,
+     "wait": null,
+     "phys": 2526,
+     "elem": 9021
     }
    ]
   },
@@ -1022,7 +1263,10 @@
    "moving": 9,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [
+    "Living Bomb"
+   ],
    "needs": [],
    "floor": false,
    "skip": null,
@@ -1035,7 +1279,10 @@
      "each": 0.839,
      "mana": 756,
      "regen": 63.8,
-     "dry": 43.9
+     "dry": 43.9,
+     "wait": null,
+     "phys": 3769,
+     "elem": 13461
     },
     {
      "key": "tough",
@@ -1044,7 +1291,10 @@
      "each": 0.857,
      "mana": 756,
      "regen": 54.1,
-     "dry": 30.0
+     "dry": 30.0,
+     "wait": null,
+     "phys": 5002,
+     "elem": 17866
     }
    ]
   },
@@ -1057,7 +1307,8 @@
    "moving": 9,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [],
    "needs": [
     "Holding it for all ten stages"
    ],
@@ -1072,7 +1323,10 @@
      "each": 2.115,
      "mana": 836,
      "regen": 49.5,
-     "dry": 557.3
+     "dry": 557.3,
+     "wait": null,
+     "phys": 3765,
+     "elem": 13944
     },
     {
      "key": "tough",
@@ -1081,7 +1335,10 @@
      "each": 2.348,
      "mana": 756,
      "regen": 49.6,
-     "dry": 540.0
+     "dry": 540.0,
+     "wait": null,
+     "phys": 5133,
+     "elem": 18333
     }
    ]
   },
@@ -1094,7 +1351,10 @@
    "moving": 9,
    "cooldown": 3.465,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [
+    "Armour Piercing Rounds"
+   ],
    "needs": [],
    "floor": false,
    "skip": "It’s for stopping enemies, not your main damage.",
@@ -1107,7 +1367,10 @@
      "each": 1.947,
      "mana": 614,
      "regen": 34.4,
-     "dry": null
+     "dry": null,
+     "wait": 1.95,
+     "phys": 1913,
+     "elem": 6564
     },
     {
      "key": "tough",
@@ -1116,7 +1379,10 @@
      "each": 2.574,
      "mana": 634,
      "regen": 38,
-     "dry": null
+     "dry": null,
+     "wait": 2.57,
+     "phys": 2609,
+     "elem": 8896
     }
    ]
   },
@@ -1129,7 +1395,10 @@
    "moving": 0,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [
+    "Killing Palm"
+   ],
    "needs": [],
    "floor": false,
    "skip": "Only a small part of its damage is counted, so a tier would be wrong. We count one strike and no Power Charges.",
@@ -1142,7 +1411,10 @@
      "each": 0.851,
      "mana": 732,
      "regen": 49.8,
-     "dry": 15.7
+     "dry": 15.7,
+     "wait": null,
+     "phys": 2560,
+     "elem": 9144
     },
     {
      "key": "tough",
@@ -1151,7 +1423,10 @@
      "each": 1.037,
      "mana": 728,
      "regen": 48,
-     "dry": 15.7
+     "dry": 15.7,
+     "wait": null,
+     "phys": 3708,
+     "elem": 13243
     }
    ]
   },
@@ -1164,7 +1439,10 @@
    "moving": 9,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [
+    "Ice Shot"
+   ],
    "needs": [],
    "floor": false,
    "skip": "Only a small part of its damage is counted, so a tier would be wrong. We count one missile a shot.",
@@ -1177,7 +1455,10 @@
      "each": 0.689,
      "mana": 634,
      "regen": 35.5,
-     "dry": 6.5
+     "dry": 6.5,
+     "wait": null,
+     "phys": 2112,
+     "elem": 7270
     },
     {
      "key": "tough",
@@ -1186,7 +1467,10 @@
      "each": 0.689,
      "mana": 634,
      "regen": 38,
-     "dry": 6.6
+     "dry": 6.6,
+     "wait": null,
+     "phys": 2432,
+     "elem": 8371
     }
    ]
   },
@@ -1199,7 +1483,10 @@
    "moving": 9,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [
+    "Frostbolt"
+   ],
    "needs": [],
    "floor": false,
    "skip": "Only a small part of its damage is counted, so a tier would be wrong. We count one dart of the three, and no ice.",
@@ -1212,7 +1499,10 @@
      "each": 0.64,
      "mana": 836,
      "regen": 46.8,
-     "dry": 21.4
+     "dry": 21.4,
+     "wait": null,
+     "phys": 4054,
+     "elem": 14479
     },
     {
      "key": "tough",
@@ -1221,7 +1511,10 @@
      "each": 0.656,
      "mana": 756,
      "regen": 49.6,
-     "dry": 22.1
+     "dry": 22.1,
+     "wait": null,
+     "phys": 5065,
+     "elem": 18088
     }
    ]
   },
@@ -1234,7 +1527,8 @@
    "moving": 9,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [],
    "needs": [],
    "floor": false,
    "skip": null,
@@ -1247,7 +1541,10 @@
      "each": 0.62,
      "mana": 836,
      "regen": 52.2,
-     "dry": 33.2
+     "dry": 33.2,
+     "wait": null,
+     "phys": 3730,
+     "elem": 13814
     },
     {
      "key": "tough",
@@ -1256,7 +1553,10 @@
      "each": 0.62,
      "mana": 836,
      "regen": 49.5,
-     "dry": 30.0
+     "dry": 30.0,
+     "wait": null,
+     "phys": 4675,
+     "elem": 17316
     }
    ]
   },
@@ -1269,7 +1569,8 @@
    "moving": 0,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [],
    "needs": [],
    "floor": false,
    "skip": null,
@@ -1282,7 +1583,10 @@
      "each": 0.941,
      "mana": 732,
      "regen": 43.9,
-     "dry": 33.3
+     "dry": 33.3,
+     "wait": null,
+     "phys": 2234,
+     "elem": 7536
     },
     {
      "key": "tough",
@@ -1291,7 +1595,10 @@
      "each": 0.959,
      "mana": 732,
      "regen": 43.9,
-     "dry": 29.3
+     "dry": 29.3,
+     "wait": null,
+     "phys": 4086,
+     "elem": 13435
     }
    ]
   },
@@ -1304,7 +1611,10 @@
    "moving": 0,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [
+    "Furious Slam"
+   ],
    "needs": [],
    "floor": false,
    "skip": null,
@@ -1317,7 +1627,10 @@
      "each": 0.79,
      "mana": 732,
      "regen": 41,
-     "dry": 104.6
+     "dry": 104.6,
+     "wait": null,
+     "phys": 2321,
+     "elem": 7511
     },
     {
      "key": "tough",
@@ -1326,7 +1639,10 @@
      "each": 0.815,
      "mana": 732,
      "regen": 43.9,
-     "dry": 178.5
+     "dry": 178.5,
+     "wait": null,
+     "phys": 3839,
+     "elem": 12755
     }
    ]
   },
@@ -1339,7 +1655,8 @@
    "moving": 30,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [],
    "needs": [],
    "floor": false,
    "skip": null,
@@ -1352,7 +1669,10 @@
      "each": 0.11,
      "mana": 644,
      "regen": 42.5,
-     "dry": 52.8
+     "dry": 52.8,
+     "wait": null,
+     "phys": 2580,
+     "elem": 8637
     },
     {
      "key": "tough",
@@ -1361,23 +1681,27 @@
      "each": 0.11,
      "mana": 644,
      "regen": 42.5,
-     "dry": 52.8
+     "dry": 52.8,
+     "wait": null,
+     "phys": 2580,
+     "elem": 8637
     }
    ]
   },
   "gas-arrow": {
    "skill": "Gas Arrow",
    "kind": "hit",
-   "reach": 2,
+   "reach": 3,
    "reachFrom": "ours",
    "radius": 1.2,
    "moving": 9,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
-   "needs": [
-    "Another skill to set the gas off"
+   "carries": null,
+   "also": [
+    "Fire Trap"
    ],
+   "needs": [],
    "floor": false,
    "skip": null,
    "kept": 0.3,
@@ -1389,7 +1713,10 @@
      "each": 0.689,
      "mana": 634,
      "regen": 35.5,
-     "dry": 14.8
+     "dry": 14.8,
+     "wait": null,
+     "phys": 2124,
+     "elem": 7313
     },
     {
      "key": "tough",
@@ -1398,7 +1725,10 @@
      "each": 0.67,
      "mana": 634,
      "regen": 38,
-     "dry": 14.9
+     "dry": 14.9,
+     "wait": null,
+     "phys": 2432,
+     "elem": 8374
     }
    ]
   },
@@ -1411,10 +1741,11 @@
    "moving": 30,
    "cooldown": 2.0689655172414,
    "lasts": 0,
-   "leaps": false,
-   "needs": [
-    "Another skill to set the gas off"
+   "carries": null,
+   "also": [
+    "Explosive Grenade"
    ],
+   "needs": [],
    "floor": false,
    "skip": null,
    "kept": 0.3,
@@ -1426,7 +1757,10 @@
      "each": 2.069,
      "mana": 614,
      "regen": 34.4,
-     "dry": 45.7
+     "dry": 45.7,
+     "wait": 2.07,
+     "phys": 1986,
+     "elem": 6564
     },
     {
      "key": "tough",
@@ -1435,7 +1769,10 @@
      "each": 2.0,
      "mana": 634,
      "regen": 38,
-     "dry": 55.1
+     "dry": 55.1,
+     "wait": 2.0,
+     "phys": 2713,
+     "elem": 8896
     }
    ]
   },
@@ -1448,9 +1785,12 @@
    "moving": 30,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [
+    "Ice Strike"
+   ],
    "needs": [],
-   "floor": false,
+   "floor": true,
    "skip": null,
    "kept": 0.28,
    "plans": [
@@ -1461,7 +1801,10 @@
      "each": 0.543,
      "mana": 732,
      "regen": 48.3,
-     "dry": 12.9
+     "dry": 12.9,
+     "wait": null,
+     "phys": 2511,
+     "elem": 8968
     },
     {
      "key": "tough",
@@ -1470,7 +1813,10 @@
      "each": 0.632,
      "mana": 728,
      "regen": 43.7,
-     "dry": 13.0
+     "dry": 13.0,
+     "wait": null,
+     "phys": 3656,
+     "elem": 13058
     }
    ]
   },
@@ -1483,7 +1829,8 @@
    "moving": 35,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [],
    "needs": [],
    "floor": false,
    "skip": null,
@@ -1496,7 +1843,10 @@
      "each": 0.919,
      "mana": 634,
      "regen": 35.5,
-     "dry": 23.9
+     "dry": 23.9,
+     "wait": null,
+     "phys": 2199,
+     "elem": 7568
     },
     {
      "key": "tough",
@@ -1505,7 +1855,10 @@
      "each": 0.894,
      "mana": 634,
      "regen": 38,
-     "dry": 24.6
+     "dry": 24.6,
+     "wait": null,
+     "phys": 2430,
+     "elem": 8365
     }
    ]
   },
@@ -1518,7 +1871,10 @@
    "moving": 0,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [
+    "Perforate"
+   ],
    "needs": [],
    "floor": false,
    "skip": "Only a small part of its damage is counted, so a tier would be wrong. We count no Bleeding and not the last slash.",
@@ -1531,7 +1887,10 @@
      "each": 0.427,
      "mana": 604,
      "regen": 33.8,
-     "dry": 15.6
+     "dry": 15.6,
+     "wait": null,
+     "phys": 1902,
+     "elem": 6550
     },
     {
      "key": "tough",
@@ -1540,7 +1899,10 @@
      "each": 0.431,
      "mana": 634,
      "regen": 38,
-     "dry": 15.5
+     "dry": 15.5,
+     "wait": null,
+     "phys": 2535,
+     "elem": 8637
     }
    ]
   },
@@ -1553,7 +1915,10 @@
    "moving": 0,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": "to",
+   "also": [
+    "Killing Palm"
+   ],
    "needs": [],
    "floor": false,
    "skip": null,
@@ -1566,7 +1931,10 @@
      "each": 0.665,
      "mana": 732,
      "regen": 48.3,
-     "dry": 18.8
+     "dry": 18.8,
+     "wait": null,
+     "phys": 2564,
+     "elem": 9156
     },
     {
      "key": "tough",
@@ -1575,7 +1943,10 @@
      "each": 0.781,
      "mana": 728,
      "regen": 48,
-     "dry": 18.1
+     "dry": 18.1,
+     "wait": null,
+     "phys": 3566,
+     "elem": 12736
     }
    ]
   },
@@ -1588,7 +1959,10 @@
    "moving": 9,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [
+    "Armour Piercing Rounds"
+   ],
    "needs": [],
    "floor": false,
    "skip": null,
@@ -1601,7 +1975,10 @@
      "each": 0.688,
      "mana": 634,
      "regen": 41.8,
-     "dry": 35.6
+     "dry": 35.6,
+     "wait": null,
+     "phys": 2486,
+     "elem": 8637
     },
     {
      "key": "tough",
@@ -1610,7 +1987,10 @@
      "each": 0.71,
      "mana": 634,
      "regen": 38,
-     "dry": 32.1
+     "dry": 32.1,
+     "wait": null,
+     "phys": 2559,
+     "elem": 8896
     }
    ]
   },
@@ -1623,7 +2003,10 @@
    "moving": 9,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [
+    "Frostbolt"
+   ],
    "needs": [],
    "floor": false,
    "skip": null,
@@ -1636,7 +2019,10 @@
      "each": 0.775,
      "mana": 836,
      "regen": 63.9,
-     "dry": 35.1
+     "dry": 35.1,
+     "wait": null,
+     "phys": 3797,
+     "elem": 13559
     },
     {
      "key": "tough",
@@ -1645,7 +2031,10 @@
      "each": 0.763,
      "mana": 756,
      "regen": 56.9,
-     "dry": 31.1
+     "dry": 31.1,
+     "wait": null,
+     "phys": 5146,
+     "elem": 18378
     }
    ]
   },
@@ -1658,7 +2047,8 @@
    "moving": 9,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [],
    "needs": [],
    "floor": false,
    "skip": null,
@@ -1671,7 +2061,10 @@
      "each": 0.601,
      "mana": 634,
      "regen": 35.5,
-     "dry": 35.7
+     "dry": 35.7,
+     "wait": null,
+     "phys": 2112,
+     "elem": 7270
     },
     {
      "key": "tough",
@@ -1680,22 +2073,26 @@
      "each": 0.659,
      "mana": 654,
      "regen": 43.2,
-     "dry": 34.5
+     "dry": 34.5,
+     "wait": null,
+     "phys": 2454,
+     "elem": 8443
     }
    ]
   },
   "ice-strike": {
    "skill": "Ice Strike",
    "kind": "hit",
-   "reach": 2,
+   "reach": 1,
    "reachFrom": "ours",
    "radius": null,
    "moving": 0,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [],
    "needs": [],
-   "floor": false,
+   "floor": true,
    "skip": null,
    "kept": 0.28,
    "plans": [
@@ -1706,7 +2103,10 @@
      "each": 0.32,
      "mana": 732,
      "regen": 48.3,
-     "dry": 20.2
+     "dry": 20.2,
+     "wait": null,
+     "phys": 2511,
+     "elem": 8968
     },
     {
      "key": "tough",
@@ -1715,20 +2115,26 @@
      "each": 0.361,
      "mana": 728,
      "regen": 43.7,
-     "dry": 18.5
+     "dry": 18.5,
+     "wait": null,
+     "phys": 3640,
+     "elem": 13001
     }
    ]
   },
   "killing-palm": {
    "skill": "Killing Palm",
    "kind": "hit",
-   "reach": 2,
+   "reach": 1,
    "reachFrom": "ours",
    "radius": null,
    "moving": 0,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": "to",
+   "also": [
+    "Falling Thunder"
+   ],
    "needs": [],
    "floor": false,
    "skip": null,
@@ -1741,7 +2147,10 @@
      "each": 0.499,
      "mana": 732,
      "regen": 48.3,
-     "dry": 52.9
+     "dry": 52.9,
+     "wait": null,
+     "phys": 2643,
+     "elem": 9438
     },
     {
      "key": "tough",
@@ -1750,7 +2159,10 @@
      "each": 0.628,
      "mana": 728,
      "regen": 48,
-     "dry": 78.3
+     "dry": 78.3,
+     "wait": null,
+     "phys": 3763,
+     "elem": 13440
     }
    ]
   },
@@ -1763,7 +2175,10 @@
    "moving": 0,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": true,
+   "carries": "along",
+   "also": [
+    "Sunder"
+   ],
    "needs": [],
    "floor": false,
    "skip": null,
@@ -1776,7 +2191,10 @@
      "each": 1.399,
      "mana": 614,
      "regen": 34.4,
-     "dry": 30.8
+     "dry": 30.8,
+     "wait": null,
+     "phys": 2115,
+     "elem": 7143
     },
     {
      "key": "tough",
@@ -1785,7 +2203,10 @@
      "each": 1.529,
      "mana": 634,
      "regen": 38,
-     "dry": 27.8
+     "dry": 27.8,
+     "wait": null,
+     "phys": 2577,
+     "elem": 8728
     }
    ]
   },
@@ -1798,7 +2219,8 @@
    "moving": 9,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [],
    "needs": [],
    "floor": false,
    "skip": null,
@@ -1811,7 +2233,10 @@
      "each": 0.589,
      "mana": 634,
      "regen": 35.5,
-     "dry": 16.9
+     "dry": 16.9,
+     "wait": null,
+     "phys": 2112,
+     "elem": 7270
     },
     {
      "key": "tough",
@@ -1820,7 +2245,10 @@
      "each": 0.575,
      "mana": 634,
      "regen": 38,
-     "dry": 17.2
+     "dry": 17.2,
+     "wait": null,
+     "phys": 2438,
+     "elem": 8393
     }
    ]
   },
@@ -1833,7 +2261,8 @@
    "moving": 35,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [],
    "needs": [],
    "floor": false,
    "skip": null,
@@ -1846,7 +2275,10 @@
      "each": 0.807,
      "mana": 634,
      "regen": 35.5,
-     "dry": 38.3
+     "dry": 38.3,
+     "wait": null,
+     "phys": 2199,
+     "elem": 7568
     },
     {
      "key": "tough",
@@ -1855,7 +2287,10 @@
      "each": 0.855,
      "mana": 650,
      "regen": 39,
-     "dry": 38.0
+     "dry": 38.0,
+     "wait": null,
+     "phys": 2533,
+     "elem": 8722
     }
    ]
   },
@@ -1868,7 +2303,8 @@
    "moving": 0,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [],
    "needs": [],
    "floor": false,
    "skip": null,
@@ -1881,7 +2317,10 @@
      "each": 0.61,
      "mana": 732,
      "regen": 46.8,
-     "dry": 28.9
+     "dry": 28.9,
+     "wait": null,
+     "phys": 2634,
+     "elem": 9174
     },
     {
      "key": "tough",
@@ -1890,7 +2329,10 @@
      "each": 0.558,
      "mana": 758,
      "regen": 48.5,
-     "dry": 21.2
+     "dry": 21.2,
+     "wait": null,
+     "phys": 4014,
+     "elem": 13921
     }
    ]
   },
@@ -1903,7 +2345,8 @@
    "moving": 0,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [],
    "needs": [],
    "floor": false,
    "skip": null,
@@ -1916,7 +2359,10 @@
      "each": 0.876,
      "mana": 634,
      "regen": 35.5,
-     "dry": 70.2
+     "dry": 70.2,
+     "wait": null,
+     "phys": 2525,
+     "elem": 8274
     },
     {
      "key": "tough",
@@ -1925,7 +2371,10 @@
      "each": 0.827,
      "mana": 644,
      "regen": 42.5,
-     "dry": 137.7
+     "dry": 137.7,
+     "wait": null,
+     "phys": 2795,
+     "elem": 9417
     }
    ]
   },
@@ -1938,7 +2387,10 @@
    "moving": 9,
    "cooldown": 2.7586206896552,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [
+    "Explosive Grenade"
+   ],
    "needs": [],
    "floor": false,
    "skip": "Its real damage is the burning oil, and the calculator counts only a sliver of that.",
@@ -1951,7 +2403,10 @@
      "each": 1.6,
      "mana": 610,
      "regen": 34.2,
-     "dry": 68.3
+     "dry": 68.3,
+     "wait": 1.6,
+     "phys": 1909,
+     "elem": 6550
     },
     {
      "key": "tough",
@@ -1960,20 +2415,26 @@
      "each": 2.051,
      "mana": 634,
      "regen": 38,
-     "dry": null
+     "dry": null,
+     "wait": 2.05,
+     "phys": 2670,
+     "elem": 8896
     }
    ]
   },
   "perforate": {
    "skill": "Perforate",
    "kind": "hit",
-   "reach": 2,
+   "reach": 1,
    "reachFrom": "ours",
    "radius": null,
    "moving": 0,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [
+    "Sand Scour"
+   ],
    "needs": [],
    "floor": true,
    "skip": null,
@@ -1986,7 +2447,10 @@
      "each": 0.414,
      "mana": 634,
      "regen": 38,
-     "dry": 14.4
+     "dry": 14.4,
+     "wait": null,
+     "phys": 2486,
+     "elem": 8637
     },
     {
      "key": "tough",
@@ -1995,7 +2459,10 @@
      "each": 0.424,
      "mana": 634,
      "regen": 38,
-     "dry": 15.0
+     "dry": 15.0,
+     "wait": null,
+     "phys": 2607,
+     "elem": 8896
     }
    ]
   },
@@ -2008,7 +2475,8 @@
    "moving": 9,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [],
    "needs": [
     "Holding it to charge up"
    ],
@@ -2023,7 +2491,10 @@
      "each": 2.215,
      "mana": 644,
      "regen": 39.9,
-     "dry": 60.4
+     "dry": 60.4,
+     "wait": null,
+     "phys": 2341,
+     "elem": 7815
     },
     {
      "key": "tough",
@@ -2032,7 +2503,10 @@
      "each": 2.655,
      "mana": 634,
      "regen": 38,
-     "dry": 59.9
+     "dry": 59.9,
+     "wait": null,
+     "phys": 2640,
+     "elem": 8637
     }
    ]
   },
@@ -2045,7 +2519,8 @@
    "moving": 9,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [],
    "needs": [],
    "floor": false,
    "skip": null,
@@ -2058,7 +2533,10 @@
      "each": 0.689,
      "mana": 634,
      "regen": 35.5,
-     "dry": 51.0
+     "dry": 51.0,
+     "wait": null,
+     "phys": 2036,
+     "elem": 7270
     },
     {
      "key": "tough",
@@ -2067,7 +2545,10 @@
      "each": 0.689,
      "mana": 634,
      "regen": 38,
-     "dry": 63.9
+     "dry": 63.9,
+     "wait": null,
+     "phys": 2347,
+     "elem": 8383
     }
    ]
   },
@@ -2080,7 +2561,10 @@
    "moving": 0,
    "cooldown": 4.158,
    "lasts": 0,
-   "leaps": true,
+   "carries": null,
+   "also": [
+    "Cross Slash"
+   ],
    "needs": [],
    "floor": false,
    "skip": "It’s for getting there and marking them, not your main damage.",
@@ -2093,7 +2577,10 @@
      "each": 4.158,
      "mana": 732,
      "regen": 41,
-     "dry": null
+     "dry": null,
+     "wait": 4.16,
+     "phys": 2152,
+     "elem": 7454
     },
     {
      "key": "tough",
@@ -2102,7 +2589,10 @@
      "each": 3.597,
      "mana": 732,
      "regen": 43.9,
-     "dry": null
+     "dry": null,
+     "wait": 3.6,
+     "phys": 4091,
+     "elem": 13952
     }
    ]
   },
@@ -2115,7 +2605,10 @@
    "moving": 0,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [
+    "Lightning Spear"
+   ],
    "needs": [],
    "floor": false,
    "skip": "Only a small part of its damage is counted, so a tier would be wrong. The third strike and the spirits aren’t in.",
@@ -2128,7 +2621,10 @@
      "each": 0.462,
      "mana": 654,
      "regen": 47.1,
-     "dry": 19.8
+     "dry": 19.8,
+     "wait": null,
+     "phys": 2342,
+     "elem": 8365
     },
     {
      "key": "tough",
@@ -2137,7 +2633,10 @@
      "each": 0.559,
      "mana": 654,
      "regen": 43.2,
-     "dry": 19.4
+     "dry": 19.4,
+     "wait": null,
+     "phys": 2533,
+     "elem": 9046
     }
    ]
   },
@@ -2150,7 +2649,10 @@
    "moving": 0,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": true,
+   "carries": null,
+   "also": [
+    "Blood Hunt"
+   ],
    "needs": [],
    "floor": false,
    "skip": "Only a small part of its damage is counted, so a tier would be wrong. We count no run-up and no Bleeding.",
@@ -2163,7 +2665,10 @@
      "each": 0.659,
      "mana": 654,
      "regen": 40.5,
-     "dry": 23.5
+     "dry": 23.5,
+     "wait": null,
+     "phys": 2119,
+     "elem": 7568
     },
     {
      "key": "tough",
@@ -2172,7 +2677,10 @@
      "each": 0.672,
      "mana": 654,
      "regen": 43.2,
-     "dry": 27.6
+     "dry": 27.6,
+     "wait": null,
+     "phys": 2533,
+     "elem": 9046
     }
    ]
   },
@@ -2185,7 +2693,10 @@
    "moving": 30,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [
+    "Explosive Grenade"
+   ],
    "needs": [],
    "floor": false,
    "skip": null,
@@ -2198,7 +2709,10 @@
      "each": 0.066,
      "mana": 634,
      "regen": 35.5,
-     "dry": 64.4
+     "dry": 64.4,
+     "wait": null,
+     "phys": 2341,
+     "elem": 7815
     },
     {
      "key": "tough",
@@ -2207,7 +2721,10 @@
      "each": 0.062,
      "mana": 644,
      "regen": 42.5,
-     "dry": 102.8
+     "dry": 102.8,
+     "wait": null,
+     "phys": 2602,
+     "elem": 8637
     }
    ]
   },
@@ -2220,7 +2737,10 @@
    "moving": 0,
    "cooldown": 3.399,
    "lasts": 0,
-   "leaps": true,
+   "carries": null,
+   "also": [
+    "Eviscerate"
+   ],
    "needs": [],
    "floor": false,
    "skip": "It’s for finishing enemies off and getting away, not your main damage.",
@@ -2233,7 +2753,10 @@
      "each": 2.739,
      "mana": 614,
      "regen": 34.4,
-     "dry": 80.9
+     "dry": 80.9,
+     "wait": 2.74,
+     "phys": 1909,
+     "elem": 6550
     },
     {
      "key": "tough",
@@ -2242,7 +2765,10 @@
      "each": 2.904,
      "mana": 634,
      "regen": 38,
-     "dry": 396.1
+     "dry": 396.1,
+     "wait": 2.9,
+     "phys": 2685,
+     "elem": 9154
     }
    ]
   },
@@ -2255,7 +2781,8 @@
    "moving": 35,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [],
    "needs": [],
    "floor": false,
    "skip": null,
@@ -2268,7 +2795,10 @@
      "each": 0.619,
      "mana": 732,
      "regen": 43.9,
-     "dry": 12.3
+     "dry": 12.3,
+     "wait": null,
+     "phys": 2520,
+     "elem": 8728
     },
     {
      "key": "tough",
@@ -2277,7 +2807,10 @@
      "each": 0.619,
      "mana": 728,
      "regen": 40.8,
-     "dry": 11.6
+     "dry": 11.6,
+     "wait": null,
+     "phys": 4020,
+     "elem": 13881
     }
    ]
   },
@@ -2290,7 +2823,8 @@
    "moving": 0,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [],
    "needs": [],
    "floor": false,
    "skip": null,
@@ -2303,7 +2837,10 @@
      "each": 1.95,
      "mana": 614,
      "regen": 34.4,
-     "dry": 60.2
+     "dry": 60.2,
+     "wait": null,
+     "phys": 2134,
+     "elem": 7150
     },
     {
      "key": "tough",
@@ -2312,20 +2849,26 @@
      "each": 1.73,
      "mana": 634,
      "regen": 38,
-     "dry": 51.5
+     "dry": 51.5,
+     "wait": null,
+     "phys": 2577,
+     "elem": 8728
     }
    ]
   },
   "sand-scour": {
    "skill": "Sand Scour",
    "kind": "hit",
-   "reach": 3,
+   "reach": 2,
    "reachFrom": "ours",
    "radius": null,
    "moving": 0,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": "back",
+   "also": [
+    "Skewer"
+   ],
    "needs": [],
    "floor": false,
    "skip": null,
@@ -2338,7 +2881,10 @@
      "each": 0.694,
      "mana": 644,
      "regen": 42.5,
-     "dry": 13.8
+     "dry": 13.8,
+     "wait": null,
+     "phys": 2486,
+     "elem": 8637
     },
     {
      "key": "tough",
@@ -2347,7 +2893,10 @@
      "each": 0.75,
      "mana": 634,
      "regen": 38,
-     "dry": 14.2
+     "dry": 14.2,
+     "wait": null,
+     "phys": 2607,
+     "elem": 8896
     }
    ]
   },
@@ -2360,7 +2909,10 @@
    "moving": 0,
    "cooldown": 10.032,
    "lasts": 10.032,
-   "leaps": false,
+   "carries": null,
+   "also": [
+    "Your main attack"
+   ],
    "needs": [],
    "floor": false,
    "skip": "You have to fill its Glory first, so it’s up only part of the time.",
@@ -2373,7 +2925,10 @@
      "each": 0.15,
      "mana": 624,
      "regen": 34.9,
-     "dry": null
+     "dry": null,
+     "wait": 10.03,
+     "phys": 1950,
+     "elem": 6550
     },
     {
      "key": "tough",
@@ -2382,7 +2937,10 @@
      "each": 0.15,
      "mana": 634,
      "regen": 38,
-     "dry": null
+     "dry": null,
+     "wait": 10.03,
+     "phys": 2615,
+     "elem": 8896
     }
    ]
   },
@@ -2395,7 +2953,8 @@
    "moving": 0,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [],
    "needs": [],
    "floor": false,
    "skip": "Only a small part of its damage is counted, so a tier would be wrong. We count one dagger and no Shades.",
@@ -2408,7 +2967,10 @@
      "each": 0.338,
      "mana": 732,
      "regen": 45.4,
-     "dry": 16.9
+     "dry": 16.9,
+     "wait": null,
+     "phys": 2489,
+     "elem": 8890
     },
     {
      "key": "tough",
@@ -2417,7 +2979,10 @@
      "each": 0.352,
      "mana": 728,
      "regen": 43.7,
-     "dry": 17.5
+     "dry": 17.5,
+     "wait": null,
+     "phys": 3585,
+     "elem": 12804
     }
    ]
   },
@@ -2430,7 +2995,10 @@
    "moving": 0,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [
+    "Blade of Night"
+   ],
    "needs": [],
    "floor": false,
    "skip": "Only a small part of its damage is counted, so a tier would be wrong. The second cut and the Shade aren’t in.",
@@ -2443,7 +3011,10 @@
      "each": 0.577,
      "mana": 732,
      "regen": 43.9,
-     "dry": 7.9
+     "dry": 7.9,
+     "wait": null,
+     "phys": 2468,
+     "elem": 8815
     },
     {
      "key": "tough",
@@ -2452,7 +3023,10 @@
      "each": 0.704,
      "mana": 728,
      "regen": 43.7,
-     "dry": 8.0
+     "dry": 8.0,
+     "wait": null,
+     "phys": 3708,
+     "elem": 13243
     }
    ]
   },
@@ -2465,7 +3039,10 @@
    "moving": 9,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [
+    "Lightning Arrow"
+   ],
    "needs": [],
    "floor": false,
    "skip": "Only a small part of its damage is counted, so a tier would be wrong. Its shockwaves aren’t in.",
@@ -2478,7 +3055,10 @@
      "each": 0.862,
      "mana": 634,
      "regen": 35.5,
-     "dry": 16.9
+     "dry": 16.9,
+     "wait": null,
+     "phys": 2112,
+     "elem": 7270
     },
     {
      "key": "tough",
@@ -2487,7 +3067,10 @@
      "each": 0.891,
      "mana": 654,
      "regen": 43.2,
-     "dry": 17.4
+     "dry": 17.4,
+     "wait": null,
+     "phys": 2462,
+     "elem": 8468
     }
    ]
   },
@@ -2500,7 +3083,10 @@
    "moving": 0,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": "to",
+   "also": [
+    "Tempest Flurry"
+   ],
    "needs": [],
    "floor": true,
    "skip": null,
@@ -2513,7 +3099,10 @@
      "each": 0.388,
      "mana": 732,
      "regen": 48.3,
-     "dry": 14.0
+     "dry": 14.0,
+     "wait": null,
+     "phys": 2560,
+     "elem": 9144
     },
     {
      "key": "tough",
@@ -2522,23 +3111,27 @@
      "each": 0.502,
      "mana": 728,
      "regen": 43.7,
-     "dry": 15.8
+     "dry": 15.8,
+     "wait": null,
+     "phys": 3538,
+     "elem": 12636
     }
    ]
   },
   "skeletal-arsonist": {
    "skill": "Skeletal Arsonist",
    "kind": "army",
-   "reach": 4,
+   "reach": 2,
    "reachFrom": "ours",
    "radius": null,
    "moving": 100,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
-   "needs": [
-    "A Minion that dies takes a while to come back"
+   "carries": null,
+   "also": [
+    "Explosive Demise"
    ],
+   "needs": [],
    "floor": false,
    "skip": null,
    "kept": 0.68,
@@ -2550,7 +3143,10 @@
      "each": 0.962,
      "mana": 468,
      "regen": 18.7,
-     "dry": null
+     "dry": null,
+     "wait": null,
+     "phys": 3251,
+     "elem": 11610
     },
     {
      "key": "tough",
@@ -2559,23 +3155,27 @@
      "each": 0.962,
      "mana": 472,
      "regen": 25.3,
-     "dry": null
+     "dry": null,
+     "wait": null,
+     "phys": 4414,
+     "elem": 15766
     }
    ]
   },
   "skeletal-brute": {
    "skill": "Skeletal Brute",
    "kind": "army",
-   "reach": 2,
+   "reach": 1,
    "reachFrom": "ours",
    "radius": null,
    "moving": 100,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
-   "needs": [
-    "A Minion that dies takes a while to come back"
+   "carries": null,
+   "also": [
+    "Shattering Roar"
    ],
+   "needs": [],
    "floor": false,
    "skip": null,
    "kept": 0.6,
@@ -2587,7 +3187,10 @@
      "each": 1.471,
      "mana": 738,
      "regen": 44.3,
-     "dry": null
+     "dry": null,
+     "wait": null,
+     "phys": 3376,
+     "elem": 12057
     },
     {
      "key": "tough",
@@ -2596,23 +3199,27 @@
      "each": 1.471,
      "mana": 747,
      "regen": 52,
-     "dry": null
+     "dry": null,
+     "wait": null,
+     "phys": 4367,
+     "elem": 15597
     }
    ]
   },
   "skeletal-frost-mage": {
    "skill": "Skeletal Frost Mage",
    "kind": "army",
-   "reach": 3,
+   "reach": 1,
    "reachFrom": "ours",
    "radius": null,
    "moving": 100,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
-   "needs": [
-    "A Minion that dies takes a while to come back"
+   "carries": null,
+   "also": [
+    "Ice Armour"
    ],
+   "needs": [],
    "floor": false,
    "skip": null,
    "kept": 0.7,
@@ -2624,7 +3231,10 @@
      "each": 1.202,
      "mana": 816,
      "regen": 49,
-     "dry": null
+     "dry": null,
+     "wait": null,
+     "phys": 3626,
+     "elem": 12948
     },
     {
      "key": "tough",
@@ -2633,23 +3243,27 @@
      "each": 1.202,
      "mana": 747,
      "regen": 49,
-     "dry": null
+     "dry": null,
+     "wait": null,
+     "phys": 4747,
+     "elem": 16955
     }
    ]
   },
   "skeletal-sniper": {
    "skill": "Skeletal Sniper",
    "kind": "army",
-   "reach": 3,
+   "reach": 1,
    "reachFrom": "ours",
    "radius": null,
    "moving": 100,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
-   "needs": [
-    "A Minion that dies takes a while to come back"
+   "carries": null,
+   "also": [
+    "Gas Arrow"
    ],
+   "needs": [],
    "floor": false,
    "skip": null,
    "kept": 0.59,
@@ -2661,7 +3275,10 @@
      "each": 1.261,
      "mana": 820,
      "regen": 45.9,
-     "dry": null
+     "dry": null,
+     "wait": null,
+     "phys": 2785,
+     "elem": 9947
     },
     {
      "key": "tough",
@@ -2670,7 +3287,10 @@
      "each": 1.261,
      "mana": 734,
      "regen": 41.1,
-     "dry": null
+     "dry": null,
+     "wait": null,
+     "phys": 4312,
+     "elem": 15401
     }
    ]
   },
@@ -2683,10 +3303,11 @@
    "moving": 100,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
-   "needs": [
-    "A Minion that dies takes a while to come back"
+   "carries": null,
+   "also": [
+    "Death Storm"
    ],
+   "needs": [],
    "floor": false,
    "skip": null,
    "kept": 0.69,
@@ -2698,7 +3319,10 @@
      "each": 1.202,
      "mana": 738,
      "regen": 44.3,
-     "dry": null
+     "dry": null,
+     "wait": null,
+     "phys": 3620,
+     "elem": 12929
     },
     {
      "key": "tough",
@@ -2707,7 +3331,10 @@
      "each": 1.202,
      "mana": 734,
      "regen": 41.1,
-     "dry": null
+     "dry": null,
+     "wait": null,
+     "phys": 4707,
+     "elem": 16810
     }
    ]
   },
@@ -2720,7 +3347,10 @@
    "moving": 0,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": true,
+   "carries": null,
+   "also": [
+    "Engage"
+   ],
    "needs": [],
    "floor": false,
    "skip": "You use it once on each big enemy to weaken it. It isn’t meant to be your damage.",
@@ -2733,7 +3363,10 @@
      "each": 0.763,
      "mana": 604,
      "regen": 33.8,
-     "dry": 4.4
+     "dry": 4.4,
+     "wait": null,
+     "phys": 1932,
+     "elem": 6621
     },
     {
      "key": "tough",
@@ -2742,7 +3375,10 @@
      "each": 0.8,
      "mana": 634,
      "regen": 38,
-     "dry": 4.6
+     "dry": 4.6,
+     "wait": null,
+     "phys": 2627,
+     "elem": 8896
     }
    ]
   },
@@ -2755,7 +3391,10 @@
    "moving": 0,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [
+    "Ice Shot"
+   ],
    "needs": [
     "Letting go at the right moment"
    ],
@@ -2770,7 +3409,10 @@
      "each": 1.254,
      "mana": 644,
      "regen": 39.9,
-     "dry": 53.2
+     "dry": 53.2,
+     "wait": null,
+     "phys": 2060,
+     "elem": 7355
     },
     {
      "key": "tough",
@@ -2779,7 +3421,10 @@
      "each": 1.401,
      "mana": 644,
      "regen": 42.5,
-     "dry": 67.8
+     "dry": 67.8,
+     "wait": null,
+     "phys": 2365,
+     "elem": 8448
     }
    ]
   },
@@ -2792,7 +3437,10 @@
    "moving": 9,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [
+    "Frost Bomb"
+   ],
    "needs": [],
    "floor": false,
    "skip": "Only a small part of its damage is counted, so a tier would be wrong. We count one spark of the 7.",
@@ -2805,7 +3453,10 @@
      "each": 0.5,
      "mana": 836,
      "regen": 51.8,
-     "dry": 20.8
+     "dry": 20.8,
+     "wait": null,
+     "phys": 4102,
+     "elem": 14648
     },
     {
      "key": "tough",
@@ -2814,7 +3465,10 @@
      "each": 0.49,
      "mana": 756,
      "regen": 52,
-     "dry": 22.4
+     "dry": 22.4,
+     "wait": null,
+     "phys": 5158,
+     "elem": 18421
     }
    ]
   },
@@ -2827,7 +3481,8 @@
    "moving": 0,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [],
    "needs": [],
    "floor": false,
    "skip": "Only a small part of its damage is counted, so a tier would be wrong. We count one arrow of the 25.",
@@ -2840,7 +3495,10 @@
      "each": 0.813,
      "mana": 634,
      "regen": 38,
-     "dry": 28.5
+     "dry": 28.5,
+     "wait": null,
+     "phys": 2276,
+     "elem": 8130
     },
     {
      "key": "tough",
@@ -2849,20 +3507,26 @@
      "each": 0.966,
      "mana": 634,
      "regen": 38,
-     "dry": 28.7
+     "dry": 28.7,
+     "wait": null,
+     "phys": 2388,
+     "elem": 8530
     }
    ]
   },
   "staggering-palm": {
    "skill": "Staggering Palm",
    "kind": "hit",
-   "reach": 2,
+   "reach": 1,
    "reachFrom": "ours",
    "radius": null,
    "moving": 0,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": "to",
+   "also": [
+    "Killing Palm"
+   ],
    "needs": [],
    "floor": false,
    "skip": null,
@@ -2875,7 +3539,10 @@
      "each": 0.508,
      "mana": 732,
      "regen": 48.3,
-     "dry": 20.1
+     "dry": 20.1,
+     "wait": null,
+     "phys": 2643,
+     "elem": 9438
     },
     {
      "key": "tough",
@@ -2884,7 +3551,10 @@
      "each": 0.669,
      "mana": 728,
      "regen": 43.7,
-     "dry": 23.5
+     "dry": 23.5,
+     "wait": null,
+     "phys": 3838,
+     "elem": 13708
     }
    ]
   },
@@ -2897,7 +3567,10 @@
    "moving": 35,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [
+    "Lightning Spear"
+   ],
    "needs": [],
    "floor": false,
    "skip": "Only a small part of its damage is counted, so a tier would be wrong. The bolts from planted spears aren’t in.",
@@ -2910,7 +3583,10 @@
      "each": 0.661,
      "mana": 654,
      "regen": 47.1,
-     "dry": 63.2
+     "dry": 63.2,
+     "wait": null,
+     "phys": 2342,
+     "elem": 8365
     },
     {
      "key": "tough",
@@ -2919,20 +3595,24 @@
      "each": 0.8,
      "mana": 654,
      "regen": 47.1,
-     "dry": 82.8
+     "dry": 82.8,
+     "wait": null,
+     "phys": 2545,
+     "elem": 9089
     }
    ]
   },
   "storm-wave": {
    "skill": "Storm Wave",
    "kind": "hit",
-   "reach": 6,
-   "reachFrom": "radius",
+   "reach": 3,
+   "reachFrom": "ours",
    "radius": 5.6,
    "moving": 9,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [],
    "needs": [],
    "floor": false,
    "skip": null,
@@ -2945,7 +3625,10 @@
      "each": 0.588,
      "mana": 732,
      "regen": 54.8,
-     "dry": 154.6
+     "dry": 154.6,
+     "wait": null,
+     "phys": 2320,
+     "elem": 8285
     },
     {
      "key": "tough",
@@ -2954,7 +3637,10 @@
      "each": 0.619,
      "mana": 728,
      "regen": 52.4,
-     "dry": 126.1
+     "dry": 126.1,
+     "wait": null,
+     "phys": 3509,
+     "elem": 12533
     }
    ]
   },
@@ -2967,7 +3653,10 @@
    "moving": 9,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [
+    "Lightning Arrow"
+   ],
    "needs": [],
    "floor": false,
    "skip": null,
@@ -2980,7 +3669,10 @@
      "each": 0.639,
      "mana": 634,
      "regen": 38,
-     "dry": 29.5
+     "dry": 29.5,
+     "wait": null,
+     "phys": 2333,
+     "elem": 8036
     },
     {
      "key": "tough",
@@ -2989,7 +3681,10 @@
      "each": 0.765,
      "mana": 634,
      "regen": 38,
-     "dry": 32.5
+     "dry": 32.5,
+     "wait": null,
+     "phys": 2457,
+     "elem": 8454
     }
    ]
   },
@@ -3002,7 +3697,8 @@
    "moving": 0,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [],
    "needs": [],
    "floor": false,
    "skip": null,
@@ -3015,7 +3711,10 @@
      "each": 1.447,
      "mana": 614,
      "regen": 34.4,
-     "dry": 19.6
+     "dry": 19.6,
+     "wait": null,
+     "phys": 2115,
+     "elem": 7143
     },
     {
      "key": "tough",
@@ -3024,20 +3723,24 @@
      "each": 1.311,
      "mana": 634,
      "regen": 38,
-     "dry": 18.4
+     "dry": 18.4,
+     "wait": null,
+     "phys": 2570,
+     "elem": 8702
     }
    ]
   },
   "tempest-flurry": {
    "skill": "Tempest Flurry",
    "kind": "hit",
-   "reach": 2,
+   "reach": 1,
    "reachFrom": "ours",
    "radius": null,
    "moving": 0,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [],
    "needs": [],
    "floor": true,
    "skip": null,
@@ -3050,7 +3753,10 @@
      "each": 0.339,
      "mana": 732,
      "regen": 45.4,
-     "dry": 9.7
+     "dry": 9.7,
+     "wait": null,
+     "phys": 2561,
+     "elem": 9146
     },
     {
      "key": "tough",
@@ -3059,7 +3765,10 @@
      "each": 0.408,
      "mana": 659,
      "regen": 36.9,
-     "dry": 10.4
+     "dry": 10.4,
+     "wait": null,
+     "phys": 4000,
+     "elem": 14286
     }
    ]
   },
@@ -3072,7 +3781,10 @@
    "moving": 0,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": true,
+   "carries": "along",
+   "also": [
+    "Lightning Spear"
+   ],
    "needs": [],
    "floor": false,
    "skip": null,
@@ -3085,7 +3797,10 @@
      "each": 1.138,
      "mana": 644,
      "regen": 42.5,
-     "dry": 84.7
+     "dry": 84.7,
+     "wait": null,
+     "phys": 2342,
+     "elem": 8365
     },
     {
      "key": "tough",
@@ -3094,7 +3809,10 @@
      "each": 1.228,
      "mana": 654,
      "regen": 47.1,
-     "dry": 98.7
+     "dry": 98.7,
+     "wait": null,
+     "phys": 2488,
+     "elem": 8886
     }
    ]
   },
@@ -3107,7 +3825,8 @@
    "moving": 9,
    "cooldown": 0,
    "lasts": 7.392,
-   "leaps": false,
+   "carries": null,
+   "also": [],
    "needs": [],
    "floor": false,
    "skip": null,
@@ -3115,21 +3834,27 @@
    "plans": [
     {
      "key": "hard",
-     "d": 3460.8,
-     "alive": 6253,
+     "d": 3575.7,
+     "alive": 6512,
      "each": 0.682,
      "mana": 732,
-     "regen": 43.9,
-     "dry": 6.9
+     "regen": 41,
+     "dry": null,
+     "wait": null,
+     "phys": 3036,
+     "elem": 10607
     },
     {
      "key": "tough",
-     "d": 1940.7,
-     "alive": 9341,
+     "d": 1817.3,
+     "alive": 9507,
      "each": 0.682,
      "mana": 728,
      "regen": 40.8,
-     "dry": 6.0
+     "dry": null,
+     "wait": null,
+     "phys": 4394,
+     "elem": 15147
     }
    ]
   },
@@ -3142,7 +3867,10 @@
    "moving": 9,
    "cooldown": 0,
    "lasts": 3.003,
-   "leaps": false,
+   "carries": null,
+   "also": [
+    "Whirlwind Lance"
+   ],
    "needs": [],
    "floor": false,
    "skip": "Only a small part of its damage is counted, so a tier would be wrong. The whirlwind that feeds it isn’t in.",
@@ -3155,7 +3883,10 @@
      "each": 1,
      "mana": 634,
      "regen": 38,
-     "dry": 2085.5
+     "dry": 2085.5,
+     "wait": null,
+     "phys": 2342,
+     "elem": 8365
     },
     {
      "key": "tough",
@@ -3164,7 +3895,10 @@
      "each": 1,
      "mana": 644,
      "regen": 42.5,
-     "dry": null
+     "dry": null,
+     "wait": null,
+     "phys": 2498,
+     "elem": 8922
     }
    ]
   },
@@ -3177,7 +3911,8 @@
    "moving": 9,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [],
    "needs": [],
    "floor": false,
    "skip": "Only a small part of its damage is counted, so a tier would be wrong. The Bone Constructs aren’t in.",
@@ -3190,7 +3925,10 @@
      "each": 0.725,
      "mana": 756,
      "regen": 58.7,
-     "dry": 28.2
+     "dry": 28.2,
+     "wait": null,
+     "phys": 3803,
+     "elem": 13582
     },
     {
      "key": "tough",
@@ -3199,7 +3937,10 @@
      "each": 0.779,
      "mana": 752,
      "regen": 46.6,
-     "dry": 22.8
+     "dry": 22.8,
+     "wait": null,
+     "phys": 4892,
+     "elem": 17472
     }
    ]
   },
@@ -3212,7 +3953,8 @@
    "moving": 0,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": true,
+   "carries": "along",
+   "also": [],
    "needs": [],
    "floor": false,
    "skip": null,
@@ -3225,7 +3967,10 @@
      "each": 1.085,
      "mana": 732,
      "regen": 48.3,
-     "dry": 54.5
+     "dry": 54.5,
+     "wait": null,
+     "phys": 2645,
+     "elem": 9448
     },
     {
      "key": "tough",
@@ -3234,7 +3979,10 @@
      "each": 1.216,
      "mana": 750,
      "regen": 49.5,
-     "dry": 46.0
+     "dry": 46.0,
+     "wait": null,
+     "phys": 3707,
+     "elem": 13238
     }
    ]
   },
@@ -3247,7 +3995,10 @@
    "moving": 0,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [
+    "Cobra Lash"
+   ],
    "needs": [],
    "floor": true,
    "skip": null,
@@ -3260,7 +4011,10 @@
      "each": 0.56,
      "mana": 732,
      "regen": 41,
-     "dry": 37.2
+     "dry": 37.2,
+     "wait": null,
+     "phys": 1907,
+     "elem": 6811
     },
     {
      "key": "tough",
@@ -3269,7 +4023,10 @@
      "each": 0.519,
      "mana": 732,
      "regen": 43.9,
-     "dry": 33.8
+     "dry": 33.8,
+     "wait": null,
+     "phys": 2930,
+     "elem": 10465
     }
    ]
   },
@@ -3282,7 +4039,10 @@
    "moving": 0,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": "to",
+   "also": [
+    "Viper Strike"
+   ],
    "needs": [],
    "floor": true,
    "skip": null,
@@ -3295,7 +4055,10 @@
      "each": 0.454,
      "mana": 732,
      "regen": 43.9,
-     "dry": 8.3
+     "dry": 8.3,
+     "wait": null,
+     "phys": 2537,
+     "elem": 9062
     },
     {
      "key": "tough",
@@ -3304,7 +4067,10 @@
      "each": 0.497,
      "mana": 732,
      "regen": 43.9,
-     "dry": 8.8
+     "dry": 8.8,
+     "wait": null,
+     "phys": 3148,
+     "elem": 11244
     }
    ]
   },
@@ -3317,7 +4083,10 @@
    "moving": 0,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [
+    "Sunder"
+   ],
    "needs": [],
    "floor": false,
    "skip": null,
@@ -3330,7 +4099,10 @@
      "each": 0.964,
      "mana": 624,
      "regen": 34.9,
-     "dry": 94.7
+     "dry": 94.7,
+     "wait": null,
+     "phys": 2206,
+     "elem": 7143
     },
     {
      "key": "tough",
@@ -3339,7 +4111,10 @@
      "each": 0.902,
      "mana": 634,
      "regen": 38,
-     "dry": 65.6
+     "dry": 65.6,
+     "wait": null,
+     "phys": 2665,
+     "elem": 8720
     }
    ]
   },
@@ -3352,7 +4127,10 @@
    "moving": 30,
    "cooldown": 2.7586206896552,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [
+    "Galvanic Rounds"
+   ],
    "needs": [],
    "floor": false,
    "skip": "It’s for stopping enemies, not your main damage.",
@@ -3365,7 +4143,10 @@
      "each": 1.951,
      "mana": 624,
      "regen": 34.9,
-     "dry": 76.6
+     "dry": 76.6,
+     "wait": 1.95,
+     "phys": 1986,
+     "elem": 6564
     },
     {
      "key": "tough",
@@ -3374,20 +4155,26 @@
      "each": 2.105,
      "mana": 634,
      "regen": 38,
-     "dry": 333.7
+     "dry": 333.7,
+     "wait": 2.11,
+     "phys": 2632,
+     "elem": 8637
     }
    ]
   },
   "wave-of-frost": {
    "skill": "Wave of Frost",
    "kind": "hit",
-   "reach": 6,
-   "reachFrom": "radius",
+   "reach": 4,
+   "reachFrom": "ours",
    "radius": 4.2,
    "moving": 0,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": true,
+   "carries": "back",
+   "also": [
+    "Ice Strike"
+   ],
    "needs": [],
    "floor": false,
    "skip": null,
@@ -3400,7 +4187,10 @@
      "each": 0.905,
      "mana": 732,
      "regen": 51.2,
-     "dry": 19.7
+     "dry": 19.7,
+     "wait": null,
+     "phys": 2784,
+     "elem": 9943
     },
     {
      "key": "tough",
@@ -3409,7 +4199,10 @@
      "each": 1.039,
      "mana": 740,
      "regen": 55.9,
-     "dry": 20.3
+     "dry": 20.3,
+     "wait": null,
+     "phys": 3820,
+     "elem": 13644
     }
    ]
   },
@@ -3422,9 +4215,10 @@
    "moving": 0,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [],
    "needs": [],
-   "floor": false,
+   "floor": true,
    "skip": null,
    "kept": 0.19,
    "plans": [
@@ -3435,7 +4229,10 @@
      "each": 0.515,
      "mana": 644,
      "regen": 43.8,
-     "dry": 21.5
+     "dry": 21.5,
+     "wait": null,
+     "phys": 2342,
+     "elem": 8365
     },
     {
      "key": "tough",
@@ -3444,7 +4241,10 @@
      "each": 0.68,
      "mana": 634,
      "regen": 38,
-     "dry": 22.5
+     "dry": 22.5,
+     "wait": null,
+     "phys": 2431,
+     "elem": 8683
     }
    ]
   },
@@ -3457,7 +4257,8 @@
    "moving": 35,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [],
    "needs": [],
    "floor": false,
    "skip": "Only a small part of its damage is counted, so a tier would be wrong. The whirlwind isn’t in.",
@@ -3470,7 +4271,10 @@
      "each": 0.714,
      "mana": 634,
      "regen": 41.8,
-     "dry": 63.1
+     "dry": 63.1,
+     "wait": null,
+     "phys": 2342,
+     "elem": 8365
     },
     {
      "key": "tough",
@@ -3479,20 +4283,26 @@
      "each": 0.781,
      "mana": 654,
      "regen": 47.1,
-     "dry": 70.9
+     "dry": 70.9,
+     "wait": null,
+     "phys": 2568,
+     "elem": 9171
     }
    ]
   },
   "wind-blast": {
    "skill": "Wind Blast",
    "kind": "hit",
-   "reach": 6,
-   "reachFrom": "radius",
+   "reach": 4,
+   "reachFrom": "ours",
    "radius": 4.2,
    "moving": 0,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": null,
+   "also": [
+    "Vaulting Impact"
+   ],
    "needs": [],
    "floor": false,
    "skip": null,
@@ -3505,7 +4315,10 @@
      "each": 0.511,
      "mana": 732,
      "regen": 48.3,
-     "dry": 14.8
+     "dry": 14.8,
+     "wait": null,
+     "phys": 2537,
+     "elem": 9062
     },
     {
      "key": "tough",
@@ -3514,20 +4327,24 @@
      "each": 0.614,
      "mana": 728,
      "regen": 48,
-     "dry": 14.7
+     "dry": 14.7,
+     "wait": null,
+     "phys": 3708,
+     "elem": 13243
     }
    ]
   },
   "wing-blast": {
    "skill": "Wing Blast",
    "kind": "hit",
-   "reach": 6,
-   "reachFrom": "radius",
+   "reach": 4,
+   "reachFrom": "ours",
    "radius": 4.3,
    "moving": 0,
    "cooldown": 0,
    "lasts": 0,
-   "leaps": false,
+   "carries": "back",
+   "also": [],
    "needs": [],
    "floor": true,
    "skip": null,
@@ -3540,7 +4357,10 @@
      "each": 0.788,
      "mana": 732,
      "regen": 46.8,
-     "dry": 21.3
+     "dry": 21.3,
+     "wait": null,
+     "phys": 2516,
+     "elem": 8731
     },
     {
      "key": "tough",
@@ -3549,7 +4369,10 @@
      "each": 0.899,
      "mana": 728,
      "regen": 40.8,
-     "dry": 23.9
+     "dry": 23.9,
+     "wait": null,
+     "phys": 4064,
+     "elem": 14011
     }
    ]
   }

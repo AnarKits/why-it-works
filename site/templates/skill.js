@@ -262,7 +262,7 @@ function wearPanel(page, L, ctx, best, own) {
   // at the ranked level the searches ask for the lines shown, and the page says that in place of its usual line
   const note = ranked ? [W.WEAR.searches, /the one for body armour, which asks for the Spirit/.test(page.gearNote || '') ? W.WEAR.searchBody : '', (page.gearNote || '').replace(/The (other )?searches ask only for Life and at least one Resistance[^.]*\. ?/, '')].filter(Boolean).join(' ') : page.gearNote;
   const strong = t => esc(t).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
-  const intro = ranked ? `<div class="panel-line"><p>${strong(W.WEAR.first)}</p><p>${esc(W.WEAR.line)}</p></div>` : best && best.skills[page.slug] ? `<p class="panel-line">${esc(W.WEAR.other(best.level))}</p>` : '';
+  const intro = ranked ? `<div class="panel-line"><p>${strong(W.WEAR.first)}</p><p>${esc(W.WEAR.line)} ${esc(W.WEAR.room)}</p></div>` : best && best.skills[page.slug] ? `<p class="panel-line">${esc(W.WEAR.other(best.level))}</p>` : '';
   const more = ranked ? `<details class="q"><summary><span>${esc(W.WEAR.all)}</span></summary><div class="q-a wl-all">${page.gear.filter(g => ranked[g.slot] && ranked[g.slot].rest.length).map(g => `<h4>${esc(g.label)}</h4>${lineRows(ranked[g.slot].rest)}`).join('')}<p>${esc(W.WEAR.allNote)}</p></div></details>` : '';
   const body = `${intro}<div class="wear-wrap"><table class="wear"><thead><tr><th scope="col">${esc(W.colSlot)}</th><th scope="col">${esc(W.colLookFor)}</th><th scope="col" class="wear-adds">${esc(W.colAdds)}</th><td></td></tr></thead>
 <tbody>${rows}</tbody></table></div>

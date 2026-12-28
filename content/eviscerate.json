@@ -191,7 +191,7 @@
      "shape": "gem",
      "type": "physical"
     },
-    "text": "Parry a hit, then stab that enemy with this. Each time gives you a Frenzy Charge. You need Parry for that. A buckler, a targe or two swords held at once give it, and the single two-handed sword in these steps doesn’t."
+    "text": "Parry a hit, then stab that enemy with this. Each time gives you 2 Frenzy Charges. You need Parry for that. A buckler, a targe or two swords held at once give it, and the single two-handed sword in these steps doesn’t."
    },
    {
     "name": "Eviscerate",
@@ -208,7 +208,7 @@
  "fixes": [
   {
    "symptom": "Nothing happens when you press it",
-   "fix": "It needs at least one Frenzy Charge. Engage gives you one for each stab at an enemy you have Parried. You need Parry for that. A buckler, a targe or two swords held at once give it, and the single two-handed sword in these steps doesn’t.",
+   "fix": "It needs at least one Frenzy Charge. Engage gives you 2 for each stab at an enemy you have Parried. You need Parry for that. A buckler, a targe or two swords held at once give it, and the single two-handed sword in these steps doesn’t.",
    "step": null
   },
   {

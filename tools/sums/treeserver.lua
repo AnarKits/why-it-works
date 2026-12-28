@@ -47,7 +47,8 @@ local function figures(add,wear) local ok,o=pcall(calc,{addNodes=add,repSlotName
     ehp=o.TotalEHP or 0,str=o.Str,dex=o.Dex,int=o.Int,rs=o.ReqStr,rd=o.ReqDex,ri=o.ReqInt,walk=o.MovementSpeedMod,mh={}}
   for i,t in ipairs(T) do r.mh[i]=o[t.."MaximumHitTaken"] or 0 end return r end
 -- the pieces a line is tried on: what is worn, or a plain one where the character has none on
-local function fits(mod,tags) for i,k in ipairs(mod.weightKey or {}) do if tags[k] or k=="default" then return (mod.weightVal[i] or 0)>0 end end return false end
+-- genesis_tree tags: Path of Building puts them on every ring and belt, but those lines only come on ones grown on the Genesis Tree
+local function fits(mod,tags) for i,k in ipairs(mod.weightKey or {}) do if (tags[k] and not k:match("^genesis_tree")) or k=="default" then return (mod.weightVal[i] or 0)>0 end end return false end
 local function pieces() local out={} local bow=false
   for slot,s in pairs(build.itemsTab.slots) do local it=build.itemsTab.items[s.selItemId] if it and it.base and not slot:match("Swap") then local raw=it.raw if raw:match("Rarity: NORMAL") then raw="Rarity: RARE\nPlain Piece\n"..raw:gsub("^[^\n]*\n","").."\nImplicits: 0" end out[slot]={name=it.base.name,raw=raw,tags=it.base.tags} if it.base.type=="Bow" then bow=true end end end
   for slot,kind in pairs({Belt="Belt",Amulet="Amulet",["Ring 1"]="Ring",["Weapon 2"]=bow and "Quiver" or nil}) do if not out[slot] then local b,bn for key,x in pairs(data.itemBases) do local r,nm=x.req and x.req.level or 0,x.name
