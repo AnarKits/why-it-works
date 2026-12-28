@@ -2,7 +2,7 @@
   home.js: makes the home page (index.html) and the one page that serves every name that is
   not worked out yet (name.html).
 
-  The home page lists the worked-out pages first, then every other name under its letter.
+  The home page lists the worked-out pages first, then every skill and every unique item, browsed by tag (tags.js).
   Every count on it is read from the names list when the site is made; none is typed.
   name.html is a shell: script reads the name after the # in the address and fills the page
   from assets/names.js and assets/names-words.js.
@@ -11,53 +11,51 @@
 
 const W = require('./words');
 const P = require('./parts');
+const T = require('./tags');
 
 const esc = P.esc;
 
-function letterOf(name) {
-  const c = String(name).trim().charAt(0).toUpperCase();
-  return /[A-Z]/.test(c) ? c : '#';
-}
-
-// One list of names not worked out yet, A to Z, under letters.
+// One list of names, browsed by tag. Without script every name is simply listed; with it, the tags
+// show, and the names wait until a tag is pressed.
 function nameList(id, head, names) {
-  const groups = new Map();
-  names.slice().sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' })).forEach(n => {
-    const l = letterOf(n.name);
-    if (!groups.has(l)) groups.set(l, []);
-    groups.get(l).push(n);
-  });
+  const items = names.some(n => n.kind === W.kindItem);
+  const sorted = names.slice().sort((a, b) => (b.worked ? 1 : 0) - (a.worked ? 1 : 0) || a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }));
   // Unique items that share a name (the three Grand Spectrums): the base follows the name, so the
   // rows can be told apart before one is opened. Every other row stays as it is.
   const times = new Map();
   names.forEach(n => { if (n.kind === W.kindItem) times.set(n.name, (times.get(n.name) || 0) + 1); });
   const baseOf = n => (n.kind === W.kindItem && times.get(n.name) > 1 && n.sub ? `<span class="nm-base">, ${esc(n.sub)}</span>` : '');
-  const letters = [...groups.keys()];
-  const jump = letters.map(l => `<a href="#${id}-${l === '#' ? 'other' : l}">${esc(l)}</a>`).join('');
-  const blocks = letters.map(l => {
-    const rows = groups.get(l).map(n => {
-      const item = n.kind === W.kindItem;
-      return `<li data-slug="${esc(n.slug)}"><a href="name.html#${esc(n.slug)}">${item ? P.mark('item', { unique: true }) : P.mark('gem', { type: n.type })}<span>${esc(n.name)}${baseOf(n)}</span></a></li>`;
-    }).join('');
-    return `<details class="az-letter" id="${id}-${l === '#' ? 'other' : l}" open><summary><span class="az-l">${esc(l)}</span><span class="az-n">${groups.get(l).length}</span></summary><ul>${rows}</ul></details>`;
+  const chip = (t, one) => `<button type="button" class="tag" data-tag="${esc(t.key)}"${one ? ' data-one' : ''} aria-pressed="false">${esc(t.label)} <span class="tag-n">${t.n}</span></button>`;
+  const rows = T.rowsFor(names, items).map((r, k) => {
+    const chips = `<div class="tag-set" role="group" aria-label="${esc(r.label)}">${r.tags.map(t => chip(t, r.one)).join('')}</div>`;
+    return r.more ? `<details class="tag-more"><summary>${esc(r.label)} <span class="tag-n">${r.tags.length}</span></summary>${chips}</details>`
+      : `<div class="tag-row"><span class="tag-label">${esc(r.label)}</span>${chips}</div>`;
   }).join('\n');
-  return `<section class="panel az" id="${id}" aria-labelledby="${id}-h">
-<header class="panel-head"><h2 id="${id}-h">${esc(head)}</h2><span class="panel-note">${esc(W.notWorked)}. <span class="az-count">${names.length}</span></span></header>
-<nav class="az-jump" aria-label="${esc(head)}">${jump}</nav>
-${blocks}
+  const list = sorted.map(n => {
+    const item = n.kind === W.kindItem;
+    const href = n.worked ? `${n.slug}.html` : `name.html#${n.slug}`;
+    return `<li data-slug="${esc(n.slug)}"${n.worked ? ' data-worked' : ''} data-tags="${esc(n.tags.join('|'))}"><a href="${esc(href)}">${item ? P.mark('item', { unique: true }) : P.mark('gem', { type: n.type })}<span>${esc(n.name)}${baseOf(n)}</span>${n.worked ? `<span class="tl-worked">${esc(W.worked)}</span>` : ''}</a></li>`;
+  }).join('');
+  return `<section class="panel tl" id="${id}" aria-labelledby="${id}-h">
+<header class="panel-head"><h2 id="${id}-h">${esc(head)}</h2><span class="panel-note tl-count">${names.length}</span></header>
+<div class="tags" hidden>
+<p class="tag-hint">${esc(items ? W.tagHintItems : W.tagHintSkills)}</p>
+${rows}
+</div>
+<p class="tl-say" hidden><span class="tl-n" aria-live="polite"></span> <button type="button" class="btn-text tl-clear">${esc(W.tagClear)}</button></p>
+<ul class="tl-rows">${list}</ul>
 </section>`;
 }
 
 // site: {names: every name, worked: the names whose page was built}
 function homePage(site) {
-  const rest = site.names.filter(n => !n.worked);
   const main = `<div class="home">
 <p class="lead home-line">${esc(W.homeLine)}</p>
 <p class="home-so-far">${esc(W.soFarOf(P.num(site.worked.length), P.num(site.names.length)))}</p>
 <p class="match" id="match" hidden><span id="match-say" aria-live="polite"></span> <button type="button" class="btn-text" id="match-clear" aria-label="${esc(W.clearSearch)}">${esc(W.clear)}</button></p>
 ${P.workedPanel(site.worked)}
-${nameList('all-skills', W.allSkills, rest.filter(n => n.kind === W.kindSkill))}
-${nameList('all-items', W.allItems, rest.filter(n => n.kind === W.kindItem))}
+${nameList('all-skills', W.allSkills, site.names.filter(n => n.kind === W.kindSkill))}
+${nameList('all-items', W.allItems, site.names.filter(n => n.kind === W.kindItem))}
 <section class="panel" id="also" aria-labelledby="also-h" hidden>
 <header class="panel-head"><h2 id="also-h">${esc(W.alsoHead)}</h2><span class="panel-note" id="also-n"></span></header>
 <div class="wlist"><ul class="wrows" id="also-rows"></ul></div>

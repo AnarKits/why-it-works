@@ -1022,6 +1022,8 @@ What the screens need from addresses: one page for each worked-out name (`comet.
 
 ### 4.1 Home page
 
+**Changed 28 December 2026, on the owner's word ("set it up with tags instead of alphabetical order").** The two A to Z lists are gone; the sketches and notes below that show letters are out of date. "All skills" and "All unique items" now open on rows of tags. No name shows until a tag is pressed; pressing more narrows the list to names that carry them all. Each tag shows how many names pressing it would leave, and one that would leave none is greyed. A skill's tags are the game's own; a unique item's are its slot (one at a time) and the terms its own lines name. Worked-out names come first and say so. The address keeps the pressed tags, so Back returns to them. A search looks past the tags. Without script there are no tags and every name is listed. The rows are in `site/templates/tags.js`.
+
 **Purpose.** Find the skill you play or the item you found.
 
 **First glance lands on:** the search box. Then the worked-out pages.

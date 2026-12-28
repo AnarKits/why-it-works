@@ -18,6 +18,7 @@
 'use strict';
 
 const fs = require('fs');
+const { tagsOf } = require('./templates/tags');
 const path = require('path');
 const { skillPage } = require('./templates/skill');
 const { homePage, namePage } = require('./templates/home');
@@ -146,6 +147,7 @@ function build(opts) {
     const made = statusOf.has(n.slug);
     if (n.worked && !made && !pages.some(p => p.slug === n.slug)) warnings.push(`data/names.json calls "${n.name}" worked, but data/pages/ holds no ${n.slug}.json.`);
     const out = { name: n.name, kind: n.kind, slug: n.slug, worked: made, type: n.type || null, sub: n.sub || null };
+    out.tags = tagsOf(n, words[n.slug]);
     if (made) out.status = statusOf.get(n.slug);
     else if (n.usedOn && usedOn(n.usedOn).length) out.usedOn = usedOn(n.usedOn);
     return out;
@@ -168,7 +170,7 @@ function build(opts) {
 
   write(path.join(outDir, 'assets', 'names.js'),
     '/* The list of every name the site knows: the skills a player picks as a gem, and the unique items. Made by site/build.js from data/names.json. It sets one global for the search. */\n' +
-    'window.WIW_NAMES = ' + JSON.stringify({ made: namesFile.made, gameVersion: namesFile.gameVersion, league: namesFile.league, names, also }) + ';\n');
+    'window.WIW_NAMES = ' + JSON.stringify({ made: namesFile.made, gameVersion: namesFile.gameVersion, league: namesFile.league, names: names.map(({ tags, ...n }) => n), also }) + ';\n');
   const cards = {};
   for (const n of names.concat(also)) {
     const c = words[n.slug];

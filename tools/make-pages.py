@@ -754,6 +754,8 @@ def make_names(worked):
         else:
             sub = ', '.join(t.replace('_', ' ').title() for t in tags if t not in ('grants_active_skill', 'strength', 'dexterity', 'intelligence', 'support'))
         entry = {'name': x['name'], 'kind': KIND[x['kind']], 'slug': sl, 'worked': sl in worked, 'type': typ, 'sub': sub or None}
+        if x['kind'] == 'unique':
+            entry['slot'] = x.get('slot')
         if sl in worked:
             pg = J('data', 'pages', sl + '.json')
             entry['status'] = pg['status']['label']

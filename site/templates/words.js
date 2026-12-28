@@ -21,6 +21,10 @@ const GLOSSARY = {
   notWorkedInline: 'not worked out yet',
   allSkills: 'All skills',
   allItems: 'All unique items',
+  // browsing by tag on the home page (writing.md 1.16 to 1.19)
+  tagHintSkills: 'Press the tags you like. Press more than one to narrow it down.',
+  tagHintItems: 'Press where it goes, or what its lines mention. Press more than one to narrow it down.',
+  tagClear: 'Clear tags',
   yourLevel: 'Your level',
   levelLine: 'The steps stay the same. The numbers follow your level.',
   fixes: "If yours isn't working",

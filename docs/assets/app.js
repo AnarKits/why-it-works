@@ -290,13 +290,18 @@
     var workedPanel = $('#worked');
     var workedCount = $('#worked-n');
     var workedRows = $$('#worked .wrows li');
-    var lists = $$('.az').map(function (panel) {
+    var lists = $$('.tl').map(function (panel) {
       return {
         panel: panel,
-        count: $('.az-count', panel),
-        total: $$('li', panel).length,
-        jump: $('.az-jump', panel),
-        letters: $$('.az-letter', panel).map(function (d) { return { d: d, n: $('.az-n', d), rows: $$('li', d), total: $$('li', d).length }; }),
+        key: panel.id === 'all-items' ? 'items' : 'skills',
+        count: $('.tl-count', panel),
+        box: $('.tags', panel),
+        chips: $$('.tag', panel),
+        say: $('.tl-say', panel),
+        n: $('.tl-n', panel),
+        ul: $('.tl-rows', panel),
+        rows: $$('.tl-rows li', panel).map(function (li) { return { li: li, tags: li.getAttribute('data-tags').split('|'), worked: li.hasAttribute('data-worked') }; }),
+        on: [],
       };
     });
     var bySlug = {};
@@ -315,14 +320,40 @@
       return li;
     }
 
-    function lettersFor(narrow, searching) {
-      lists.forEach(function (l) {
-        l.letters.forEach(function (x) {
-          if (narrow && !searching) x.d.removeAttribute('open'); else x.d.setAttribute('open', '');
-          var s = $('summary', x.d);
-          if (s) { if (narrow) s.removeAttribute('tabindex'); else s.tabIndex = -1; }
-        });
+    function has(row, tags) { return tags.every(function (t) { return row.tags.indexOf(t) !== -1; }); }
+    // The slots an item can go in are one or the other: pressing a second takes the first one's place.
+    function withTag(l, chip) {
+      var t = chip.getAttribute('data-tag');
+      if (l.on.indexOf(t) !== -1) return l.on;
+      var keep = l.on;
+      if (chip.hasAttribute('data-one')) {
+        var ones = l.chips.filter(function (c) { return c.hasAttribute('data-one'); }).map(function (c) { return c.getAttribute('data-tag'); });
+        keep = l.on.filter(function (o) { return ones.indexOf(o) === -1; });
+      }
+      return keep.concat(t);
+    }
+    // The names that carry every pressed tag; and on each tag, how many names pressing it would show.
+    function byTag(l) {
+      var k = 0;
+      l.rows.forEach(function (r) { r.li.hidden = !has(r, l.on); if (!r.li.hidden) k++; });
+      l.chips.forEach(function (c) {
+        var on = l.on.indexOf(c.getAttribute('data-tag')) !== -1;
+        var would = withTag(l, c);
+        var n = l.rows.filter(function (r) { return has(r, would); }).length;
+        c.setAttribute('aria-pressed', on ? 'true' : 'false');
+        c.disabled = !on && n === 0;
+        $('.tag-n', c).textContent = String(n);
       });
+      l.panel.hidden = false;
+      l.box.hidden = false;
+      l.ul.hidden = !l.on.length;
+      l.say.hidden = !l.on.length;
+      l.n.textContent = l.on.length ? (k === 1 ? WORDS.matchOne : fill(WORDS.matchMany, 'n', k)) : '';
+      if (l.count) l.count.textContent = String(l.rows.length);
+    }
+    function address() {
+      var parts = lists.filter(function (l) { return l.on.length; }).map(function (l) { return l.key + '=' + l.on.map(encodeURIComponent).join(','); });
+      return window.location.pathname + (parts.length ? '?' + parts.join('&') : '') + window.location.hash;
     }
 
     function apply() {
@@ -341,17 +372,15 @@
       if (workedCount) workedCount.textContent = String(w);
       shown += w;
       lists.forEach(function (l) {
+        if (!q) { byTag(l); return; }
+        // a search looks past the tags; the worked-out names already stand in the panel above
         var inList = 0;
-        l.letters.forEach(function (x) {
-          var k = 0;
-          x.rows.forEach(function (li) { if (keep(li)) k++; });
-          x.d.hidden = k === 0;
-          if (x.n) x.n.textContent = String(k);
-          inList += k;
-        });
-        l.panel.hidden = !!q && inList === 0;
+        l.rows.forEach(function (r) { if (r.worked) r.li.hidden = true; else if (keep(r.li)) inList++; });
+        l.panel.hidden = inList === 0;
+        l.box.hidden = true;
+        l.say.hidden = true;
+        l.ul.hidden = false;
         if (l.count) l.count.textContent = String(inList);
-        if (l.jump) l.jump.hidden = !!q;
         shown += inList;
       });
       if (alsoPanel) {
@@ -362,11 +391,10 @@
         if (alsoCount) alsoCount.textContent = String(extra.length);
         shown += extra.length;
       }
-      lettersFor(phone.matches, !!q);
       if (!q) {
         match.hidden = true;
         say.textContent = '';
-        setAddress(window.location.pathname + window.location.hash);
+        setAddress(address());
       } else {
         match.hidden = false;
         say.textContent = shown === 0 ? fill(WORDS.empty, 'q', input.value.trim()) : shown === 1 ? WORDS.matchOne : fill(WORDS.matchMany, 'n', shown);
@@ -388,11 +416,31 @@
     });
     if (clear) clear.addEventListener('click', wipe);
     if (matchClear) matchClear.addEventListener('click', wipe);
-    onChange(phone, function () { lettersFor(phone.matches, !!norm(input.value)); });
+    lists.forEach(function (l) {
+      l.chips.forEach(function (c) {
+        c.addEventListener('click', function () {
+          var t = c.getAttribute('data-tag');
+          l.on = l.on.indexOf(t) !== -1 ? l.on.filter(function (o) { return o !== t; }) : withTag(l, c);
+          apply();
+        });
+      });
+      $('.tl-clear', l.panel).addEventListener('click', function () { l.on = []; apply(); l.chips[0].focus(); });
+      // tags in the address: the way back from a name, or a link someone shared
+      var got = new RegExp('[?&]' + l.key + '=([^&#]*)').exec(window.location.search);
+      if (got) got[1].split(',').forEach(function (part) {
+        var t = part;
+        try { t = decodeURIComponent(part); } catch (e) { return; }
+        var c = l.chips.filter(function (x) { return x.getAttribute('data-tag') === t; })[0];
+        if (!c) return;
+        l.on = withTag(l, c);
+        var more = c.closest('details');
+        if (more) more.open = true;
+      });
+    });
 
     var asked = /[?&]q=([^&#]*)/.exec(window.location.search);
     if (asked) { try { input.value = decodeURIComponent(asked[1].replace(/\+/g, ' ')).slice(0, 60); } catch (e) { input.value = ''; } }
-    if (input.value) apply(); else { showClear(); lettersFor(phone.matches, false); }
+    apply();
   }
 
   /* ---------- the one page for a name that is not worked out yet ---------- */

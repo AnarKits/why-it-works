@@ -31,6 +31,10 @@ How to read it:
 | 1.13 | Support gem; Passive | The kind beside a search result that is not a name of its own but a step on a worked page. They are the glossary's kinds of step, each with its mark (hollow diamond, ring). A skill that is a step keeps "Skill". The result leads to the step. | glossary | none |
 | 1.14 | Step [n] on [Page]'s page | The second line of such a result: "Step 5 on Comet's page". A step on several pages: "A step on [n] pages: [Page], [Page] and [Page]", with figures ("4 pages"). If each page is shown as a result of its own, each takes the first form. | 60, assumed; 33 with the longest page name today. The several form wraps (73 with four pages). | the worked pages' steps |
 | 1.15 | Steps on worked-out pages | Heading over the search results that are steps on worked pages (support gems and named passives, rows 1.13 and 1.14), with their count at its right, as 1.6 has. The site builder's line, accepted as it stands. | glossary; 25 | counted from the worked pages' steps |
+| 1.16 | Press the tags you like. Press more than one to narrow it down. | Home, "All skills", above the tags | none | none |
+| 1.17 | Press where it goes, or what its lines mention. Press more than one to narrow it down. | Home, "All unique items", above the tags | none | none |
+| 1.18 | Clear tags | Home, beside "[n] names match." when a tag is pressed | none | none |
+| 1.19 | Damage; Kind; How it hits; More tags. Worn; Weapon; Off hand; Other; Mentions. | Home, the rows the tags stand in (skills; unique items) | none | none |
 
 Notes: 1.1 keeps the owner-accepted opening question from the feel guide and adds the item, since two of the seven pages are items. 1.9 is the line the brief asked for; it promises only what `name.html` does.
 

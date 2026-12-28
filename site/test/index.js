@@ -480,6 +480,22 @@ test('unique items that share a name show their base after it on the home page; 
   all.forEach(n => times.set(n.name, (times.get(n.name) || 0) + 1));
   const shared = all.filter(n => times.get(n.name) > 1);
   assert.ok(shared.length >= 3, 'the three Grand Spectrums share a name');
-  for (const n of shared) assert.ok(html['index.html'].includes(`<li data-slug="${n.slug}"><a href="name.html#${n.slug}">`) && new RegExp(`name\\.html#${n.slug}">.*?<span>${n.name}<span class="nm-base">, ${n.sub}</span></span>`).test(html['index.html']), n.slug);
+  for (const n of shared) assert.ok(new RegExp(`<li data-slug="${n.slug}"[^>]*><a href="name\\.html#${n.slug}">`).test(html['index.html']) && new RegExp(`name\\.html#${n.slug}">.*?<span>${n.name}<span class="nm-base">, ${n.sub}</span></span>`).test(html['index.html']), n.slug);
   assert.strictEqual((html['index.html'].match(/class="nm-base"/g) || []).length, shared.length, 'no other row carries a base');
+});
+
+test('home is browsed by tag: every tag the game gives a skill can be pressed, each count is right, and every name is listed once', () => {
+  const page = html['index.html'];
+  const un = s => s.replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+  const names = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'data', 'names.json'), 'utf8')).names;
+  for (const [id, kind] of [['all-skills', 'Skill'], ['all-items', 'Unique item']]) {
+    const part = page.slice(page.indexOf(`id="${id}"`)).split('</section>')[0];
+    const mine = names.filter(n => n.kind === kind);
+    const rows = [...part.matchAll(/<li data-slug="([^"]+)"[^>]*data-tags="([^"]*)"/g)].map(m => ({ slug: m[1], tags: un(m[2]).split('|') }));
+    assert.deepStrictEqual(rows.map(r => r.slug).sort(), mine.map(n => n.slug).sort(), `${id}: every name once`);
+    const chips = new Map([...part.matchAll(/data-tag="([^"]+)"[^>]*>[^<]*<span class="tag-n">(\d+)/g)].map(m => [un(m[1]), +m[2]]));
+    for (const [t, n] of chips) assert.strictEqual(rows.filter(r => r.tags.includes(t)).length, n, `${id}: ${t}`);
+    for (const n of mine) for (const t of (kind === 'Skill' ? (n.sub || '').split(', ').filter(Boolean) : [n.slot])) assert.ok(chips.has(t), `${n.name}: ${t} can be pressed`);
+  }
+  assert.ok(!/class="az/.test(page), 'no list by letter is left');
 });
