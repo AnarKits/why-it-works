@@ -5,4 +5,4 @@ set -e
 HERE=$(cd "$(dirname "$0")" && pwd); ROOT=$(cd "$HERE/../.." && pwd)
 : "${WIW_WORK:?set WIW_WORK to the work folder made by tools/setup-work.sh}"
 mkdir -p "$ROOT/data/sums/jewel"; cd "$WIW_WORK/pob/src/src"
-printf '%s\n' "$@" | xargs -P 4 -I{} timeout 170 "$WIW_WORK/ljsrc/src/luajit" "$HERE/jewel.lua" "$HERE/jobs/{}.json" "$ROOT/data/sums/{}.json" "$ROOT/data/sums/jewel/{}.json"
+printf '%s\n' "$@" | xargs -P 4 -I{} timeout 500 "$WIW_WORK/ljsrc/src/luajit" "$HERE/jewel.lua" "$HERE/jobs/{}.json" "$ROOT/data/sums/{}.json" "$ROOT/data/sums/jewel/{}.json"

@@ -25,6 +25,385 @@
   },
   "id":"charged-slash",
   "level":65,
+  "meta":{
+    "fresh":{
+      "jewel":1828.4883153563,
+      "plain":{
+        "dps":2169.0474624077,
+        "spare":0,
+        "took":[{
+            "after":1630.3059920137,
+            "name":"Unerring Impact",
+            "points":3,
+            "type":"Notable"
+          },{
+            "after":1706.602822259,
+            "name":"Attack Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":2169.0474624077,
+            "name":"Curved Weapon",
+            "points":7,
+            "type":"Notable"
+          }]
+      }
+    },
+    "plain":{
+      "dps":1706.602822259,
+      "spare":0,
+      "took":[{
+          "after":1630.3059920137,
+          "name":"Unerring Impact",
+          "points":3,
+          "type":"Notable"
+        },{
+          "after":1706.602822259,
+          "name":"Attack Damage",
+          "points":1,
+          "type":"Normal"
+        }]
+    },
+    "rings":[{
+        "dps":1828.4883153563,
+        "keystone":"Small",
+        "notables":["Catapult","Non Lethal","Primal Sundering","Prolonged Assault","Splinters","Strike Fast","Wasting"],
+        "spare":0,
+        "took":[{
+            "after":1557.9807183746,
+            "lines":["Damage Penetrates 12% Elemental Resistances","8% increased Area of Effect for Attacks"],
+            "name":"Primal Sundering",
+            "type":"Notable"
+          },{
+            "after":1680.1998012674,
+            "lines":["16% increased Attack Damage","16% increased Skill Effect Duration","Buffs on you expire 10% slower"],
+            "name":"Prolonged Assault",
+            "type":"Notable"
+          },{
+            "after":1754.3440583118,
+            "lines":["12% increased Elemental Damage with Attacks"],
+            "name":"Elemental Attack Damage",
+            "type":"Normal"
+          },{
+            "after":1828.4883153563,
+            "lines":["12% increased Elemental Damage with Attacks"],
+            "name":"Elemental Attack Damage",
+            "type":"Normal"
+          }]
+      },{
+        "dps":1797.4836663031,
+        "keystone":"Very Small",
+        "notables":["Catapult","Intense Dose","Non Lethal","Primal Sundering","Prolonged Assault","Strike Fast"],
+        "spare":0,
+        "took":[{
+            "after":1557.9807183746,
+            "lines":["Damage Penetrates 12% Elemental Resistances","8% increased Area of Effect for Attacks"],
+            "name":"Primal Sundering",
+            "type":"Notable"
+          },{
+            "after":1680.1998012674,
+            "lines":["16% increased Attack Damage","16% increased Skill Effect Duration","Buffs on you expire 10% slower"],
+            "name":"Prolonged Assault",
+            "type":"Notable"
+          },{
+            "after":1754.3440583118,
+            "lines":["12% increased Elemental Damage with Attacks"],
+            "name":"Elemental Attack Damage",
+            "type":"Normal"
+          },{
+            "after":1797.4836663031,
+            "lines":["3% increased Attack Speed","5% increased Magnitude of Bleeding for each time you have Hit an Enemy Recently, up to 50%"],
+            "name":"Strike Fast",
+            "type":"Notable"
+          }]
+      },{
+        "dps":1624.3204128165,
+        "keystone":"Medium",
+        "notables":["Counterstancing","Fast Acting Toxins","Spreading Shocks","Strike True"],
+        "spare":0,
+        "took":[{
+            "after":1461.4098343311,
+            "lines":["10% increased Attack Damage"],
+            "name":"Attack Damage",
+            "type":"Normal"
+          },{
+            "after":1516.3006915522,
+            "lines":["8% increased Attack Damage","8% increased Skill Effect Duration"],
+            "name":"Attack Damage and Skill Duration",
+            "type":"Normal"
+          },{
+            "after":1570.3306038693,
+            "lines":["8% increased Attack Damage","8% increased Skill Effect Duration"],
+            "name":"Attack Damage and Skill Duration",
+            "type":"Normal"
+          },{
+            "after":1624.3204128165,
+            "lines":["10% increased Lightning Damage"],
+            "name":"Lightning Damage",
+            "type":"Normal"
+          }]
+      },{
+        "dps":1588.5324630546,
+        "keystone":"Medium-Large",
+        "notables":["Counterstancing","Fast Acting Toxins","Fearful Paralysis"],
+        "spare":0,
+        "took":[{
+            "after":1461.4098343311,
+            "lines":["10% increased Attack Damage"],
+            "name":"Attack Damage",
+            "type":"Normal"
+          },{
+            "after":1529.7782393098,
+            "lines":["10% increased Attack Damage"],
+            "name":"Attack Damage",
+            "type":"Normal"
+          },{
+            "after":1584.0236915347,
+            "lines":["8% increased Attack Damage","8% increased Skill Effect Duration"],
+            "name":"Attack Damage and Skill Duration",
+            "type":"Normal"
+          },{
+            "after":1588.5324630546,
+            "lines":["12% increased Attack Physical Damage"],
+            "name":"Physical Attack Damage",
+            "type":"Normal"
+          }]
+      },{
+        "dps":1585.9672371437,
+        "keystone":"Very Large",
+        "notables":["Adaptable Assault","Emergency Cork","Glancing Deflection","Grounded Chalice","Reinvigoration","Swift Blocking","Tempered Chalice","The Cup Runneth Over"],
+        "spare":1,
+        "took":[{
+            "after":1461.2028876044,
+            "lines":["5% increased Skill Speed","20% increased Flask Effect Duration","Regenerate 1% of maximum Life per Second if you've used a Life Flask in the past 10 seconds"],
+            "name":"Reinvigoration",
+            "type":"Notable"
+          },{
+            "after":1526.7819803117,
+            "lines":["2% increased Attack Speed","5% increased Accuracy Rating"],
+            "name":"Accuracy and Attack Speed",
+            "type":"Normal"
+          },{
+            "after":1585.9672371437,
+            "lines":["10% increased Lightning Damage"],
+            "name":"Lightning Damage",
+            "type":"Normal"
+          }]
+      },{
+        "dps":1570.663725697,
+        "keystone":"Medium-Small",
+        "notables":["Splinters","Spreading Shocks","Strike True","Wasting"],
+        "spare":0,
+        "took":[{
+            "after":1457.7064421455,
+            "lines":["12% increased Elemental Damage with Attacks"],
+            "name":"Elemental Attack Damage",
+            "type":"Normal"
+          },{
+            "after":1512.1943567188,
+            "lines":["8% increased Attack Damage","8% increased Skill Effect Duration"],
+            "name":"Attack Damage and Skill Duration",
+            "type":"Normal"
+          },{
+            "after":1566.184165666,
+            "lines":["10% increased Lightning Damage"],
+            "name":"Lightning Damage",
+            "type":"Normal"
+          },{
+            "after":1570.663725697,
+            "lines":["12% increased Attack Physical Damage"],
+            "name":"Physical Attack Damage",
+            "type":"Normal"
+          }]
+      },{
+        "dps":1568.8652793231,
+        "keystone":"Large",
+        "notables":["Fearful Paralysis"],
+        "spare":1,
+        "took":[{
+            "after":1461.4098343311,
+            "lines":["10% increased Attack Damage"],
+            "name":"Attack Damage",
+            "type":"Normal"
+          },{
+            "after":1514.8754703759,
+            "lines":["10% increased Lightning Damage"],
+            "name":"Lightning Damage",
+            "type":"Normal"
+          },{
+            "after":1568.8652793231,
+            "lines":["10% increased Lightning Damage"],
+            "name":"Lightning Damage",
+            "type":"Normal"
+          }]
+      },{
+        "dps":1526.7819803117,
+        "keystone":"Massive",
+        "notables":["Deep Chalice","Grounded Chalice","Reinvigoration","Savagery","Swift Blocking","Tempered Chalice"],
+        "spare":2,
+        "took":[{
+            "after":1461.2028876044,
+            "lines":["5% increased Skill Speed","20% increased Flask Effect Duration","Regenerate 1% of maximum Life per Second if you've used a Life Flask in the past 10 seconds"],
+            "name":"Reinvigoration",
+            "type":"Notable"
+          },{
+            "after":1526.7819803117,
+            "lines":["2% increased Attack Speed","5% increased Accuracy Rating"],
+            "name":"Accuracy and Attack Speed",
+            "type":"Normal"
+          }]
+      }]
+  },
+  "more":{
+    "fresh":{
+      "meta":1873.4511427831,
+      "nothing":2105.9632028898,
+      "plain":{
+        "dps":2605.2533645245,
+        "spare":0,
+        "took":[{
+            "after":1630.3059920137,
+            "name":"Unerring Impact",
+            "points":3,
+            "type":"Notable"
+          },{
+            "after":1706.602822259,
+            "name":"Attack Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":2288.4379717537,
+            "name":"Overwhelm",
+            "points":8,
+            "type":"Notable"
+          },{
+            "after":2467.5878496052,
+            "name":"Curved Weapon",
+            "points":1,
+            "type":"Notable"
+          },{
+            "after":2605.2533645245,
+            "name":"Attack Damage",
+            "points":2,
+            "type":"Normal"
+          }]
+      }
+    },
+    "meta":{
+      "jewel":{
+        "dps":1873.4511427831,
+        "keystone":"Small",
+        "notables":["Catapult","Non Lethal","Primal Sundering","Prolonged Assault","Splinters","Strike Fast","Wasting"],
+        "spare":3,
+        "took":[{
+            "after":1557.9807183746,
+            "lines":["Damage Penetrates 12% Elemental Resistances","8% increased Area of Effect for Attacks"],
+            "name":"Primal Sundering",
+            "type":"Notable"
+          },{
+            "after":1680.1998012674,
+            "lines":["16% increased Attack Damage","16% increased Skill Effect Duration","Buffs on you expire 10% slower"],
+            "name":"Prolonged Assault",
+            "type":"Notable"
+          },{
+            "after":1754.3440583118,
+            "lines":["12% increased Elemental Damage with Attacks"],
+            "name":"Elemental Attack Damage",
+            "type":"Normal"
+          },{
+            "after":1828.4883153563,
+            "lines":["12% increased Elemental Damage with Attacks"],
+            "name":"Elemental Attack Damage",
+            "type":"Normal"
+          },{
+            "after":1873.4511427831,
+            "lines":["3% increased Attack Speed","5% increased Magnitude of Bleeding for each time you have Hit an Enemy Recently, up to 50%"],
+            "name":"Strike Fast",
+            "type":"Notable"
+          }]
+      },
+      "plain":{
+        "dps":2065.5701963276,
+        "spare":0,
+        "took":[{
+            "after":1812.2780832102,
+            "name":"Locked On",
+            "points":5,
+            "type":"Notable"
+          },{
+            "after":2065.5701963276,
+            "name":"Prolonged Assault",
+            "points":3,
+            "type":"Notable"
+          }]
+      }
+    },
+    "nothing":{
+      "jewel":{
+        "dps":2105.9632028898,
+        "keystone":"Arcane Archery",
+        "notables":["Conjurer's Catalyst","Distilled Power","Frenetic","Harness the Elements","Piercing Ice","Preemptive Strike","Surging Currents"],
+        "spare":0,
+        "took":[{
+            "after":1691.5084968546,
+            "lines":["Damage Penetrates 15% Lightning Resistance","+10 to Dexterity"],
+            "name":"Surging Currents",
+            "type":"Notable"
+          },{
+            "after":1764.3377722338,
+            "lines":["Damage Penetrates 6% Lightning Resistance"],
+            "name":"Lightning Penetration",
+            "type":"Normal"
+          },{
+            "after":1821.8528041698,
+            "lines":["10% increased Freeze Buildup","8% increased Elemental Damage"],
+            "name":"Elemental Damage and Freeze Buildup",
+            "type":"Normal"
+          },{
+            "after":1878.6748839138,
+            "lines":["10% increased chance to Shock","8% increased Elemental Damage"],
+            "name":"Elemental Damage and Shock Chance",
+            "type":"Normal"
+          },{
+            "after":1934.8040114658,
+            "lines":["20% increased Flammability Magnitude","8% increased Elemental Damage"],
+            "name":"Elemental Damage and Flammability Magnitude",
+            "type":"Normal"
+          },{
+            "after":1992.3190434018,
+            "lines":["20% increased Flammability Magnitude","8% increased Elemental Damage"],
+            "name":"Elemental Damage and Flammability Magnitude",
+            "type":"Normal"
+          },{
+            "after":2049.1411231458,
+            "lines":["10% increased Freeze Buildup","8% increased Elemental Damage"],
+            "name":"Elemental Damage and Freeze Buildup",
+            "type":"Normal"
+          },{
+            "after":2105.9632028898,
+            "lines":["10% increased Freeze Buildup","8% increased Elemental Damage"],
+            "name":"Elemental Damage and Freeze Buildup",
+            "type":"Normal"
+          }]
+      },
+      "plain":{
+        "dps":2065.5701963276,
+        "spare":0,
+        "took":[{
+            "after":1812.2780832102,
+            "name":"Locked On",
+            "points":5,
+            "type":"Notable"
+          },{
+            "after":2065.5701963276,
+            "name":"Prolonged Assault",
+            "points":3,
+            "type":"Notable"
+          }]
+      }
+    },
+    "points":8
+  },
   "owned":{
     "plain":{
       "dps":1706.602822259,
@@ -711,10 +1090,11 @@
     }],
   "skill":"Charged Slash",
   "sockets":[{
-      "jewel":1878.6748839138,
-      "keystone":"Arcane Archery",
+      "meta":1828.4883153563,
+      "nothing":1878.6748839138,
       "plain":1706.602822259,
-      "socket":60735
+      "socket":60735,
+      "start":1392.7090022479
     }],
   "start":1392.7090022479,
   "toSocket":7

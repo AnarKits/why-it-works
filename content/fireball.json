@@ -1,0 +1,269 @@
+{
+ "slug": "fireball",
+ "kind": "skill",
+ "name": "Fireball",
+ "class": "Sorceress",
+ "type": "fire",
+ "use": "cast",
+ "weaponWord": "staff",
+ "review": "light",
+ "statusNote": "Lightly reviewed: the steps come from a ranking and were read through once.",
+ "lead": "A big ball of fire that bursts where it lands.",
+ "facts": [
+  [
+   "Kind",
+   "Fire spell that explodes. {w:Fireball|Read it in the game’s words}"
+  ],
+  [
+   "One cast",
+   "takes {first.time} seconds"
+  ],
+  [
+   "Damage before",
+   "{first.dps} a second, with Fireball at level {gem} and nothing helping it"
+  ],
+  [
+   "Damage after",
+   "{r11.dps} a second once every step is done, or {last.dps} with a costly fifth socket"
+  ],
+  [
+   "The steps take",
+   "a staff, four support gems, {points} passive points and about {exBefore} Exalted in orbs"
+  ],
+  [
+   "They leave out",
+   "staying alive, the ball’s own hit, the firebolts and any burning"
+  ]
+ ],
+ "steps": [
+  {
+   "id": "living-bomb",
+   "kind": "partner",
+   "name": "Cast Living Bomb first",
+   "card": "Living Bomb",
+   "type": "fire",
+   "short": "Partner skill",
+   "adds": "the start",
+   "why": "When Living Bomb goes off it leaves a Fire Infusion behind. Your next Fireball uses it up to throw out a ring of 12 smaller firebolts as it bursts.",
+   "catch": "The firebolts are not in the numbers: how many of them hit one enemy isn’t something we can count.",
+   "costs": "A second skill to cast before a Fireball."
+  },
+  {
+   "id": "staff",
+   "kind": "weapon",
+   "name": "Get a staff for Fire spells",
+   "short": "Both hands",
+   "why": "The staff’s line reads “more Spell Damage”, which multiplies everything else you gather. Its two extra levels lift Fireball’s own hit from {prev.lo} to {prev.hi} up to {lo} to {hi}, and its Cast Speed cuts a cast from {prev.time} seconds to {time}.",
+   "catch": "Both hands, so no shield or focus.",
+   "costs": "What a staff like this costs changes by the day. The search shows it."
+  },
+  {
+   "kind": "support",
+   "name": "Elemental Penetration",
+   "short": "A little more Mana",
+   "why": "The boss shrugs off half your Fire damage. This cuts through 30 of that 50%, so four fifths lands instead of half.",
+   "catch": "One cast now costs {cost} Mana, up from {prev.cost}. Against enemies with less Resistance it adds less."
+  },
+  {
+   "kind": "support",
+   "name": "Concentrated Area",
+   "short": "Half the area",
+   "why": "Packs the blast into a smaller space, for 30% more damage.",
+   "catch": "Half the area, so aim matters more. It lifts the blast, not the ball itself."
+  },
+  {
+   "kind": "support",
+   "name": "Fire Attunement",
+   "why": "Adds a quarter of the hit again as Fire damage.",
+   "catch": "It halves Cold and Lightning damage. Fireball deals neither, so that costs nothing here.",
+   "orb": "lesser"
+  },
+  {
+   "kind": "support",
+   "name": "Controlled Destruction",
+   "why": "30% more damage from every hit. Fireball can no longer land a Critical Hit, so the gain comes to about a fifth here.",
+   "catch": "No more Critical Hits. If your gear is built around them, leave this out.",
+   "orb": "greater"
+  },
+  {
+   "kind": "passive",
+   "name": "Elemental Force",
+   "note": "It also adds 3% to your Resistances."
+  },
+  {
+   "kind": "passive",
+   "name": "Breath of Fire",
+   "why": "27 more Fire penetration: 15 from the passive itself and 6 from each of two small ones on the way. With Elemental Penetration’s 30 that makes 57, more than the 50% the boss resists, so its Resistance stops counting at all. The path also adds to your increases.",
+   "catch": "Against enemies with less Resistance the penetration is worth less."
+  },
+  {
+   "kind": "passive",
+   "name": "Potent Incantation",
+   "note": "Its Low Mana line is not in the numbers."
+  },
+  {
+   "kind": "passive",
+   "name": "Practiced Signs",
+   "why": "A little Cast Speed. A cast now takes {time} seconds.",
+   "catch": "Faster casts also drain Mana faster."
+  },
+  {
+   "kind": "passive",
+   "name": "Efficient Casting",
+   "adds": "Mana ×{ratio.lasts}",
+   "why": "Each cast costs {cost} Mana, down from {prev.cost}, and your Mana comes back faster. You can keep casting for about twice as long.",
+   "catch": "5 points that add no damage."
+  },
+  {
+   "kind": "support",
+   "name": "Deliberation",
+   "why": "A fifth more damage.",
+   "catch": "You move slower while you cast. The game’s line reads “30% more Movement Speed penalty while using Supported Skills”.",
+   "orb": "perfect",
+   "optional": true
+  }
+ ],
+ "sockets": [
+  {
+   "skill": "Fireball",
+   "type": "fire",
+   "supports": "steps"
+  },
+  {
+   "skill": "Living Bomb",
+   "type": "fire",
+   "supports": [],
+   "note": "What goes in its sockets isn’t worked out yet."
+  }
+ ],
+ "gear": [
+  {
+   "slot": "weapon",
+   "label": "Weapon",
+   "text": "Staff with +2 to Fire spells",
+   "sub": "Step {wstep}.",
+   "trade": "weapon"
+  },
+  {
+   "slot": "offhand",
+   "label": "Off hand",
+   "text": "Taken by the staff"
+  },
+  {
+   "slot": "body",
+   "label": "Body armour",
+   "text": "Life and Resistances",
+   "life": "armour.chest",
+   "linkWord": "body armour"
+  },
+  {
+   "slot": "belt",
+   "label": "Belt",
+   "text": "Life and Resistances",
+   "life": "accessory.belt",
+   "linkWord": "belts"
+  },
+  {
+   "slot": "boots",
+   "label": "Boots",
+   "text": "Life and Resistances",
+   "life": "armour.boots",
+   "linkWord": "boots"
+  },
+  {
+   "slot": "amulet",
+   "label": "Amulet",
+   "text": "Life and Resistances",
+   "life": "accessory.amulet",
+   "linkWord": "amulets"
+  },
+  {
+   "slot": "ring2",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  },
+  {
+   "slot": "helmet",
+   "label": "Helmet",
+   "text": "Life and Resistances",
+   "life": "armour.helmet",
+   "linkWord": "helmets"
+  },
+  {
+   "slot": "gloves",
+   "label": "Gloves",
+   "text": "Life and Resistances",
+   "life": "armour.gloves",
+   "linkWord": "gloves"
+  },
+  {
+   "slot": "ring1",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  }
+ ],
+ "gearNote": "Unique items for Fireball aren’t worked out yet. The searches ask only for Life and at least one Resistance.",
+ "plays": {
+  "steps": [
+   {
+    "name": "Living Bomb",
+    "card": "Living Bomb",
+    "mark": {
+     "shape": "gem",
+     "type": "fire"
+    },
+    "text": "Plant it on an enemy. It goes off once that enemy has taken enough damage, or dies."
+   },
+   {
+    "name": "Fireball",
+    "card": "Fireball",
+    "mark": {
+     "shape": "gem",
+     "type": "fire"
+    },
+    "text": "Throw it at the thick of the pack. It bursts on the first thing it hits."
+   }
+  ],
+  "note": "The ball and its blast each carry the same damage. We count only the blast, because whether one enemy takes both isn’t something the calculator tells us. If it does, you do more than this page says."
+ },
+ "fixes": [
+  {
+   "symptom": "You run out of Mana",
+   "fix": "Drink a Mana flask between casts. Then take Efficient Casting: with it you can keep casting for {last.lasts} seconds without a stop.",
+   "step": 11
+  },
+  {
+   "symptom": "It doesn’t set things on fire",
+   "fix": "Take {w:Elemental Focus} out if you have it. It stops the skill inflicting {w:Elemental Ailments}, and {w:Ignite} is one of them.",
+   "step": null
+  },
+  {
+   "symptom": "The blast misses the edges of the pack",
+   "fix": "Swap Concentrated Area out while you clear: it halves the area. Put it back for a boss.",
+   "step": 4
+  },
+  {
+   "symptom": "You keep dying",
+   "fix": "See Staying alive, below. The steps here add barely any Life and next to no Resistances.",
+   "step": null
+  }
+ ],
+ "sure": [
+  "Every number here is a sum, not a test. Nobody has played these steps through for us yet. Open any step to see how its number is made.",
+  "The sums are done with Path of Building, a free calculator, for a level {level} Sorceress with a level {gem} Fireball, against a boss with 50% Resistances, and none to Chaos. The staff is the least the search asks for. Mana counts {mana} in all, part of it from stand-in gear. Orb prices are poe.ninja’s, from {priceDate}.",
+  "The calculator ranked what helps most. We picked these steps from its ranking and read them through once. Comet’s page was gone over step by step. This one hasn’t been yet, so treat the order as a first answer."
+ ],
+ "words": [
+  "Fireball",
+  "Living Bomb",
+  "Elemental Focus",
+  "Elemental Ailments",
+  "Ignite"
+ ],
+ "counts": "one blast on one enemy. The ball’s own hit, the firebolts and any burning are not in the numbers.",
+ "workedOn": "2026-12-28"
+}

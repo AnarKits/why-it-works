@@ -64,7 +64,7 @@ number). The words for each step live in `content/<slug>.json`, in the same orde
   name's.
 - `"measure": "dot"` in a job counts damage over time: what one enemy takes each second while the debuff is on it. No hit, critical hit, chance to hit or cast time goes into the sum, and Mana is paid once each time the debuff runs out. A `partner` step with a `group` (such as Despair) is counted from that step on.
 - A skill you hold and release (Snipe) has the draw in its time, and pays its Mana every second.
-- `tools/sums/run-jewel.sh <id> ...` works out what the jewel From Nothing is worth to a worked skill, and writes `data/sums/jewel/<id>.json`. Run it after the skill's own sums change: `make-pages.py` stops if the two disagree.
+- `tools/sums/run-jewel.sh <id> ...` works out what the jewels From Nothing and Controlled Metamorphosis are worth to a worked skill, with 4 and with 8 points, and writes `data/sums/jewel/<id>.json`. Run it after the skill's own sums change: `make-pages.py` stops if the two disagree.
 - `jobs/snipe-frozen.json` is Snipe's job with its third stat set, the explosion on a Frozen enemy. No page of its own: one sentence on Snipe's page uses its last figure, and a test compares them.
 - `jobs/comet-fire.json` is Comet's job with its second stat set, "Fire-Infused", chosen (`"part": 2`). The Comet
   page's first step quotes its figures; the page's own sums are the plain Comet's.

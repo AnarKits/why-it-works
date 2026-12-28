@@ -409,17 +409,27 @@ function workedRows(worked, base) {
     return `<li data-slug="${esc(w.slug)}"><a class="wrow" href="${esc((base || '') + w.slug)}.html">` +
       `<span class="wrow-mark">${item ? mark('item', { unique: true }) : mark('gem', { type: w.type })}</span>` +
       `<span class="wrow-name${item ? ' is-unique' : ''}">${esc(w.name)}</span>` +
-      `<span class="wrow-kind">${esc(w.kind)}${w.sub ? '. ' + esc(w.sub) : ''}</span>` +
-      `<span class="wrow-status">${esc(statusLabel(w.status))}</span></a></li>`;
+      `<span class="wrow-kind">${esc((item ? [w.kind, w.sub] : [w.sub]).filter(Boolean).join('. '))}</span>` +
+      // most rows share one status, so only a row that differs says so (the line above the list says the rest)
+      `<span class="wrow-status">${w.status === 'paper' ? '' : esc(statusLabel(w.status))}</span></a></li>`;
   }).join('');
+}
+
+// Skills by what they hit with, then the items. A group with no rows left after a search hides itself (app.css).
+function workedGroups(worked, base) {
+  const skills = worked.filter(w => w.kind === W.kindSkill);
+  const groups = W.damageOrder.map(t => [W.damageHead(t), skills.filter(w => w.type === t.toLowerCase())]);
+  groups.push([W.itemsHead, worked.filter(w => w.kind === W.kindItem)]);
+  const missed = worked.length - groups.reduce((n, g) => n + g[1].length, 0);
+  if (missed) throw new Error(`${missed} worked-out names have no damage type to be listed under`);
+  return groups.filter(g => g[1].length).map(([head, list]) => `<div class="wgroup"><h3 class="wgroup-head">${esc(head)}</h3><ul class="wrows">${workedRows(list, base)}</ul></div>`).join('\n');
 }
 
 function workedPanel(worked, base) {
   return `<section class="panel" id="worked" aria-labelledby="worked-h">
 <header class="panel-head"><h2 id="worked-h">${esc(W.worked)}</h2><span class="panel-note" id="worked-n">${worked.length}</span></header>
 <p class="panel-line">${esc(W.workedLine)} <a href="${esc(base || '')}how.html#how-sure">${esc(W.whatStatusMeans)}</a></p>
-<div class="wlist"><div class="wlist-cols" aria-hidden="true"><span></span><span>${esc(W.colName)}</span><span>${esc(W.colKind)}</span><span>${esc(W.colStatus)}</span></div>
-<ul class="wrows">${workedRows(worked, base)}</ul></div>
+<div class="wlist">${workedGroups(worked, base)}</div>
 </section>`;
 }
 

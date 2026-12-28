@@ -30,6 +30,345 @@
   },
   "id":"sunder",
   "level":65,
+  "meta":{
+    "fresh":{
+      "jewel":4134.8391746863,
+      "plain":{
+        "dps":5103.9850974515,
+        "spare":0,
+        "took":[{
+            "after":4500.3224219086,
+            "name":"Singular Purpose",
+            "points":6,
+            "type":"Notable"
+          },{
+            "after":4701.2734752822,
+            "name":"Two Handed Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":4902.7384175442,
+            "name":"Melee Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":5103.9850974515,
+            "name":"Area Damage",
+            "points":1,
+            "type":"Normal"
+          }]
+      }
+    },
+    "plain":{
+      "dps":3829.2742788654,
+      "spare":0,
+      "took":[{
+          "after":3243.9936266782,
+          "name":"Melee Damage",
+          "points":1,
+          "type":"Normal"
+        },{
+          "after":3452.8530284565,
+          "name":"Area Damage",
+          "points":1,
+          "type":"Normal"
+        },{
+          "after":3661.719343017,
+          "name":"Melee Damage",
+          "points":1,
+          "type":"Normal"
+        },{
+          "after":3829.2742788654,
+          "name":"Melee Damage",
+          "points":1,
+          "type":"Normal"
+        }]
+    },
+    "rings":[{
+        "dps":4134.8391746863,
+        "keystone":"Medium-Large",
+        "notables":["Impact Force","Ngamahu's Scorching","Thornhide","Tides of Change"],
+        "spare":1,
+        "took":[{
+            "after":3699.336553552,
+            "lines":["20% increased Stun Buildup","25% increased Attack Area Damage","5% Surpassing chance for Slam Skills you use yourself to cause an Aftershock"],
+            "name":"Impact Force",
+            "type":"Notable"
+          },{
+            "after":3917.1247289738,
+            "lines":["10% increased Attack Area Damage"],
+            "name":"Area Damage",
+            "type":"Normal"
+          },{
+            "after":4134.8391746863,
+            "lines":["10% increased Attack Area Damage"],
+            "name":"Area Damage",
+            "type":"Normal"
+          }]
+      },{
+        "dps":3917.1247289738,
+        "keystone":"Medium",
+        "notables":["Blood Rush","Impact Force","Tides of Change"],
+        "spare":2,
+        "took":[{
+            "after":3699.336553552,
+            "lines":["20% increased Stun Buildup","25% increased Attack Area Damage","5% Surpassing chance for Slam Skills you use yourself to cause an Aftershock"],
+            "name":"Impact Force",
+            "type":"Notable"
+          },{
+            "after":3917.1247289738,
+            "lines":["10% increased Attack Area Damage"],
+            "name":"Area Damage",
+            "type":"Normal"
+          }]
+      },{
+        "dps":3700.9490038395,
+        "keystone":"Massive",
+        "notables":["Bolstering Yell","Grit","Reaving","Smash","Tasalio's Torrent"],
+        "spare":0,
+        "took":[{
+            "after":3243.9936266782,
+            "lines":["10% increased Attack Area Damage"],
+            "name":"Area Damage",
+            "type":"Normal"
+          },{
+            "after":3453.6813204671,
+            "lines":["8% increased Attack Speed with One Handed Weapons","+15 to Dexterity"],
+            "name":"Reaving",
+            "type":"Notable"
+          },{
+            "after":3675.9818117602,
+            "lines":["10% increased Attack Area Damage"],
+            "name":"Area Damage",
+            "type":"Normal"
+          },{
+            "after":3700.9490038395,
+            "lines":["Adds 1 to 7 Lightning damage to Attacks"],
+            "name":"Attack Added Lighting Damage",
+            "type":"Normal"
+          }]
+      },{
+        "dps":3675.9818117602,
+        "keystone":"Very Large",
+        "notables":["Grit","Impact Area","Reaving"],
+        "spare":1,
+        "took":[{
+            "after":3243.9936266782,
+            "lines":["10% increased Attack Area Damage"],
+            "name":"Area Damage",
+            "type":"Normal"
+          },{
+            "after":3453.6813204671,
+            "lines":["8% increased Attack Speed with One Handed Weapons","+15 to Dexterity"],
+            "name":"Reaving",
+            "type":"Notable"
+          },{
+            "after":3675.9818117602,
+            "lines":["10% increased Melee Damage"],
+            "name":"Melee Damage",
+            "type":"Normal"
+          }]
+      },{
+        "dps":3410.5946302255,
+        "keystone":"Large",
+        "notables":["Impair","Ngamahu's Scorching","Thornhide"],
+        "spare":2,
+        "took":[{
+            "after":3243.9936266782,
+            "lines":["10% increased Attack Area Damage"],
+            "name":"Area Damage",
+            "type":"Normal"
+          },{
+            "after":3410.5946302255,
+            "lines":["8% increased Melee Damage"],
+            "name":"Melee Damage",
+            "type":"Normal"
+          }]
+      },{
+        "dps":3056.4208175646,
+        "keystone":"Medium-Small",
+        "notables":["Blood Rush"],
+        "spare":3,
+        "took":[{
+            "after":3056.4208175646,
+            "lines":["15% increased Critical Damage Bonus"],
+            "name":"Critical Damage",
+            "type":"Normal"
+          }]
+      },{
+        "dps":3056.4208175646,
+        "keystone":"Small",
+        "notables":["Stand Ground","Tukohama's Fury","Vulgar Methods"],
+        "spare":3,
+        "took":[{
+            "after":3056.4208175646,
+            "lines":["15% increased Critical Damage Bonus"],
+            "name":"Critical Damage",
+            "type":"Normal"
+          }]
+      },{
+        "dps":3056.4208175646,
+        "keystone":"Very Small",
+        "notables":["Stand Ground","Tukohama's Fury","Vulgar Methods"],
+        "spare":3,
+        "took":[{
+            "after":3056.4208175646,
+            "lines":["15% increased Critical Damage Bonus"],
+            "name":"Critical Damage",
+            "type":"Normal"
+          }]
+      }]
+  },
+  "more":{
+    "fresh":{
+      "meta":4134.8391746863,
+      "nothing":4560.3503434317,
+      "plain":{
+        "dps":5789.395562411,
+        "spare":0,
+        "took":[{
+            "after":4500.3224219086,
+            "name":"Singular Purpose",
+            "points":6,
+            "type":"Notable"
+          },{
+            "after":4701.2734752822,
+            "name":"Two Handed Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":4902.7384175442,
+            "name":"Melee Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":5103.9850974515,
+            "name":"Area Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":5305.3585975204,
+            "name":"Melee Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":5627.8631065836,
+            "name":"Melee Damage",
+            "points":2,
+            "type":"Normal"
+          },{
+            "after":5789.395562411,
+            "name":"Melee Damage",
+            "points":1,
+            "type":"Normal"
+          }]
+      }
+    },
+    "meta":{
+      "jewel":{
+        "dps":4134.8391746863,
+        "keystone":"Medium-Large",
+        "notables":["Impact Force","Ngamahu's Scorching","Thornhide","Tides of Change"],
+        "spare":5,
+        "took":[{
+            "after":3699.336553552,
+            "lines":["20% increased Stun Buildup","25% increased Attack Area Damage","5% Surpassing chance for Slam Skills you use yourself to cause an Aftershock"],
+            "name":"Impact Force",
+            "type":"Notable"
+          },{
+            "after":3917.1247289738,
+            "lines":["10% increased Attack Area Damage"],
+            "name":"Area Damage",
+            "type":"Normal"
+          },{
+            "after":4134.8391746863,
+            "lines":["10% increased Attack Area Damage"],
+            "name":"Area Damage",
+            "type":"Normal"
+          }]
+      },
+      "plain":{
+        "dps":4902.7384175442,
+        "spare":0,
+        "took":[{
+            "after":4500.3224219086,
+            "name":"Singular Purpose",
+            "points":6,
+            "type":"Notable"
+          },{
+            "after":4701.2734752822,
+            "name":"Two Handed Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":4902.7384175442,
+            "name":"Melee Damage",
+            "points":1,
+            "type":"Normal"
+          }]
+      }
+    },
+    "nothing":{
+      "jewel":{
+        "dps":4560.3503434317,
+        "keystone":"Hollow Palm Technique",
+        "notables":["Forcewave","Immortal Thirst","Shatter Palm","Staggering Palm"],
+        "spare":2,
+        "took":[{
+            "after":3486.2587584154,
+            "lines":["25% increased Knockback Distance","25% increased Magnitude of Daze","25% increased Physical Damage"],
+            "name":"Staggering Palm",
+            "type":"Notable"
+          },{
+            "after":3848.0669756933,
+            "lines":["20% increased Stun Buildup","20% increased Knockback Distance","20% increased Physical Damage"],
+            "name":"Forcewave",
+            "type":"Notable"
+          },{
+            "after":4065.5382565291,
+            "lines":["12% increased Physical Damage"],
+            "name":"Physical Damage",
+            "type":"Normal"
+          },{
+            "after":4283.7253064716,
+            "lines":["12% increased Physical Damage"],
+            "name":"Physical Damage",
+            "type":"Normal"
+          },{
+            "after":4501.8272374393,
+            "lines":["12% increased Physical Damage"],
+            "name":"Physical Damage",
+            "type":"Normal"
+          },{
+            "after":4560.3503434317,
+            "lines":["30% increased Critical Damage Bonus","30% increased Stun Buildup"],
+            "name":"Shatter Palm",
+            "type":"Notable"
+          }]
+      },
+      "plain":{
+        "dps":4902.7384175442,
+        "spare":0,
+        "took":[{
+            "after":4500.3224219086,
+            "name":"Singular Purpose",
+            "points":6,
+            "type":"Notable"
+          },{
+            "after":4701.2734752822,
+            "name":"Two Handed Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":4902.7384175442,
+            "name":"Melee Damage",
+            "points":1,
+            "type":"Normal"
+          }]
+      }
+    },
+    "points":8
+  },
   "owned":{
     "plain":{
       "dps":3829.2742788654,
@@ -651,10 +990,11 @@
     }],
   "skill":"Sunder",
   "sockets":[{
-      "jewel":4328.9299449045,
-      "keystone":"Resonance",
+      "meta":4134.8391746863,
+      "nothing":4328.9299449045,
       "plain":3829.2742788654,
-      "socket":15484
+      "socket":15484,
+      "start":3035.9312546125
     }],
   "start":3035.9312546125,
   "toSocket":5

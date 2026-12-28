@@ -25,6 +25,375 @@
   },
   "id":"ice-strike",
   "level":65,
+  "meta":{
+    "fresh":{
+      "jewel":3416.9364395493,
+      "plain":{
+        "dps":4021.8129154928,
+        "spare":0,
+        "took":[{
+            "after":3780.9016105163,
+            "name":"Honed Blade",
+            "points":6,
+            "type":"Notable"
+          },{
+            "after":3914.731533058,
+            "name":"Attack Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":4021.8129154928,
+            "name":"Attack Damage",
+            "points":1,
+            "type":"Normal"
+          }]
+      }
+    },
+    "plain":{
+      "dps":3303.946730853,
+      "spare":0,
+      "took":[{
+          "after":3003.6296932804,
+          "name":"Attack Damage",
+          "points":1,
+          "type":"Normal"
+        },{
+          "after":3105.5522750418,
+          "name":"Attack Damage",
+          "points":1,
+          "type":"Normal"
+        },{
+          "after":3206.4770467314,
+          "name":"Attack Damage",
+          "points":1,
+          "type":"Normal"
+        },{
+          "after":3303.946730853,
+          "name":"Elemental Damage and Shock Chance",
+          "points":1,
+          "type":"Normal"
+        }]
+    },
+    "rings":[{
+        "dps":3416.9364395493,
+        "keystone":"Medium-Small",
+        "notables":["Consistent Intake","Frenetic","Multi Shot","Precision Salvo"],
+        "spare":1,
+        "took":[{
+            "after":3161.3169780114,
+            "lines":["8% increased Projectile Speed","6% increased Attack Speed","12% increased Accuracy Rating"],
+            "name":"Precision Salvo",
+            "type":"Notable"
+          },{
+            "after":3304.9894546149,
+            "lines":["2% increased Attack Speed","5% increased Accuracy Rating"],
+            "name":"Accuracy and Attack Speed",
+            "type":"Normal"
+          },{
+            "after":3416.9364395493,
+            "lines":["20% increased Flammability Magnitude","8% increased Elemental Damage"],
+            "name":"Elemental Damage and Flammability Magnitude",
+            "type":"Normal"
+          }]
+      },{
+        "dps":3412.3072563819,
+        "keystone":"Massive",
+        "notables":["Escape Velocity","Low Tolerance","Thicket Warding","Trick Shot"],
+        "spare":0,
+        "took":[{
+            "after":3014.0798209887,
+            "lines":["2% increased Attack Speed","+5 to Dexterity"],
+            "name":"Attack Speed and Dexterity",
+            "type":"Normal"
+          },{
+            "after":3146.1846921516,
+            "lines":["10% increased Attack Damage"],
+            "name":"Attack Damage",
+            "type":"Normal"
+          },{
+            "after":3279.3833826377,
+            "lines":["10% increased Attack Damage"],
+            "name":"Attack Damage",
+            "type":"Normal"
+          },{
+            "after":3412.3072563819,
+            "lines":["10% increased Attack Damage"],
+            "name":"Attack Damage",
+            "type":"Normal"
+          }]
+      },{
+        "dps":3405.082257923,
+        "keystone":"Medium",
+        "notables":["Conjurer's Catalyst","Consistent Intake","Crippling Toxins","Distilled Power","Flashy Parrying","Frenetic","Precision Salvo","Stacking Toxins"],
+        "spare":1,
+        "took":[{
+            "after":3161.3169780114,
+            "lines":["8% increased Projectile Speed","6% increased Attack Speed","12% increased Accuracy Rating"],
+            "name":"Precision Salvo",
+            "type":"Notable"
+          },{
+            "after":3304.9894546149,
+            "lines":["2% increased Attack Speed","5% increased Accuracy Rating"],
+            "name":"Accuracy and Attack Speed",
+            "type":"Normal"
+          },{
+            "after":3405.082257923,
+            "lines":["2% increased Attack Speed","5% increased Accuracy Rating"],
+            "name":"Accuracy and Attack Speed",
+            "type":"Normal"
+          }]
+      },{
+        "dps":3219.3322814703,
+        "keystone":"Small",
+        "notables":["Master Fletching","Multi Shot","Sweeping Flame"],
+        "spare":1,
+        "took":[{
+            "after":3014.0798209887,
+            "lines":["2% increased Attack Speed","5% increased Accuracy Rating"],
+            "name":"Accuracy and Attack Speed",
+            "type":"Normal"
+          },{
+            "after":3116.1743091039,
+            "lines":["20% increased Flammability Magnitude","8% increased Elemental Damage"],
+            "name":"Elemental Damage and Flammability Magnitude",
+            "type":"Normal"
+          },{
+            "after":3219.3322814703,
+            "lines":["20% increased Flammability Magnitude","8% increased Elemental Damage"],
+            "name":"Elemental Damage and Flammability Magnitude",
+            "type":"Normal"
+          }]
+      },{
+        "dps":3109.4921095194,
+        "keystone":"Medium-Large",
+        "notables":["Conjurer's Catalyst","Crippling Toxins","Distilled Power","Flashy Parrying","Piercing Ice","Stacking Toxins"],
+        "spare":2,
+        "took":[{
+            "after":3014.0798209887,
+            "lines":["2% increased Attack Speed","5% increased Accuracy Rating"],
+            "name":"Accuracy and Attack Speed",
+            "type":"Normal"
+          },{
+            "after":3109.4921095194,
+            "lines":["2% increased Attack Speed","5% increased Accuracy Rating"],
+            "name":"Accuracy and Attack Speed",
+            "type":"Normal"
+          }]
+      },{
+        "dps":3073.4757549255,
+        "keystone":"Very Small",
+        "notables":["Master Fletching","Sweeping Flame"],
+        "spare":2,
+        "took":[{
+            "after":2974.9907615943,
+            "lines":["20% increased Flammability Magnitude","8% increased Elemental Damage"],
+            "name":"Elemental Damage and Flammability Magnitude",
+            "type":"Normal"
+          },{
+            "after":3073.4757549255,
+            "lines":["20% increased Flammability Magnitude","8% increased Elemental Damage"],
+            "name":"Elemental Damage and Flammability Magnitude",
+            "type":"Normal"
+          }]
+      },{
+        "dps":3065.7701547439,
+        "keystone":"Very Large",
+        "notables":["Falcon Technique","Lasting Toxins","Preemptive Strike","Thicket Warding"],
+        "spare":1,
+        "took":[{
+            "after":3003.6296932804,
+            "lines":["10% increased Attack Damage"],
+            "name":"Attack Damage",
+            "type":"Normal"
+          },{
+            "after":3034.6668194405,
+            "lines":["15% increased Critical Damage Bonus"],
+            "name":"Critical Damage",
+            "type":"Normal"
+          },{
+            "after":3065.7701547439,
+            "lines":["15% increased Critical Damage Bonus"],
+            "name":"Critical Damage",
+            "type":"Normal"
+          }]
+      },{
+        "dps":2877.5210774727,
+        "keystone":"Large",
+        "notables":["High Alert","Lasting Toxins","Piercing Ice","Preemptive Strike","Split Shot"],
+        "spare":4,
+        "took":[]
+      }]
+  },
+  "more":{
+    "fresh":{
+      "meta":3617.6758746187,
+      "nothing":3627.5344126554,
+      "plain":{
+        "dps":4742.4766267572,
+        "spare":0,
+        "took":[{
+            "after":3780.9016105163,
+            "name":"Honed Blade",
+            "points":6,
+            "type":"Notable"
+          },{
+            "after":4318.8625435489,
+            "name":"Proficiency",
+            "points":3,
+            "type":"Notable"
+          },{
+            "after":4471.8073796982,
+            "name":"Attack Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":4742.4766267572,
+            "name":"Attack Speed and Dexterity",
+            "points":2,
+            "type":"Normal"
+          }]
+      }
+    },
+    "meta":{
+      "jewel":{
+        "dps":3617.6758746187,
+        "keystone":"Massive",
+        "notables":["Escape Velocity","Low Tolerance","Thicket Warding","Trick Shot"],
+        "spare":0,
+        "took":[{
+            "after":3014.0798209887,
+            "lines":["2% increased Attack Speed","+5 to Dexterity"],
+            "name":"Attack Speed and Dexterity",
+            "type":"Normal"
+          },{
+            "after":3146.1846921516,
+            "lines":["10% increased Attack Damage"],
+            "name":"Attack Damage",
+            "type":"Normal"
+          },{
+            "after":3279.3833826377,
+            "lines":["10% increased Attack Damage"],
+            "name":"Attack Damage",
+            "type":"Normal"
+          },{
+            "after":3412.3072563819,
+            "lines":["10% increased Attack Damage"],
+            "name":"Attack Damage",
+            "type":"Normal"
+          },{
+            "after":3536.4285087411,
+            "lines":["2% increased Attack Speed","5% increased Attack Damage"],
+            "name":"Attack Damage and Speed",
+            "type":"Normal"
+          },{
+            "after":3574.0418003097,
+            "lines":["15% increased Critical Damage Bonus"],
+            "name":"Critical Damage",
+            "type":"Normal"
+          },{
+            "after":3611.7365984583,
+            "lines":["15% increased Critical Damage Bonus"],
+            "name":"Critical Damage",
+            "type":"Normal"
+          },{
+            "after":3617.6758746187,
+            "lines":["12% increased Attack Physical Damage"],
+            "name":"Physical Attack Damage",
+            "type":"Normal"
+          }]
+      },
+      "plain":{
+        "dps":4229.425758872,
+        "spare":0,
+        "took":[{
+            "after":3987.4387396811,
+            "name":"Honed Blade",
+            "points":6,
+            "type":"Notable"
+          },{
+            "after":4122.3443764372,
+            "name":"Attack Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":4229.425758872,
+            "name":"Attack Damage",
+            "points":1,
+            "type":"Normal"
+          }]
+      }
+    },
+    "nothing":{
+      "jewel":{
+        "dps":3627.5344126554,
+        "keystone":"Chaos Inoculation",
+        "notables":["Fortified Flask","Heavy Frost","Tempered Mind","Veil Beyond Death"],
+        "spare":0,
+        "took":[{
+            "after":3023.7256036551,
+            "lines":["12% increased Cold Damage"],
+            "name":"Cold Damage",
+            "type":"Normal"
+          },{
+            "after":3170.9454390471,
+            "lines":["12% increased Cold Damage"],
+            "name":"Cold Damage",
+            "type":"Normal"
+          },{
+            "after":3317.1499652295,
+            "lines":["12% increased Cold Damage"],
+            "name":"Cold Damage",
+            "type":"Normal"
+          },{
+            "after":3464.3698006215,
+            "lines":["12% increased Cold Damage"],
+            "name":"Cold Damage",
+            "type":"Normal"
+          },{
+            "after":3610.5743268039,
+            "lines":["12% increased Cold Damage"],
+            "name":"Cold Damage",
+            "type":"Normal"
+          },{
+            "after":3619.145578875,
+            "lines":["15% increased effect of Fully Broken Armour","+10 to Strength","20% increased Physical Damage"],
+            "name":"Tempered Mind",
+            "type":"Notable"
+          },{
+            "after":3623.1831678614,
+            "lines":["10% increased Physical Damage"],
+            "name":"Physical Damage",
+            "type":"Normal"
+          },{
+            "after":3627.5344126554,
+            "lines":["10% increased Physical Damage"],
+            "name":"Physical Damage",
+            "type":"Normal"
+          }]
+      },
+      "plain":{
+        "dps":4229.425758872,
+        "spare":0,
+        "took":[{
+            "after":3987.4387396811,
+            "name":"Honed Blade",
+            "points":6,
+            "type":"Notable"
+          },{
+            "after":4122.3443764372,
+            "name":"Attack Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":4229.425758872,
+            "name":"Attack Damage",
+            "points":1,
+            "type":"Normal"
+          }]
+      }
+    },
+    "points":8
+  },
   "owned":{
     "plain":{
       "dps":3303.946730853,
@@ -646,10 +1015,11 @@
     }],
   "skill":"Ice Strike",
   "sockets":[{
-      "jewel":3464.3698006215,
-      "keystone":"Chaos Inoculation",
+      "meta":3416.9364395493,
+      "nothing":3464.3698006215,
       "plain":3303.946730853,
-      "socket":31683
+      "socket":31683,
+      "start":2877.5210774727
     }],
   "start":2681.5664000199,
   "toSocket":4

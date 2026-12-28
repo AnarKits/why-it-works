@@ -35,6 +35,390 @@
   },
   "id":"snipe",
   "level":65,
+  "meta":{
+    "fresh":{
+      "jewel":4772.8241436244,
+      "plain":{
+        "dps":5893.4189458566,
+        "spare":0,
+        "took":[{
+            "after":4376.9874912624,
+            "name":"Projectile Damage",
+            "points":2,
+            "type":"Normal"
+          },{
+            "after":4567.3155325223,
+            "name":"Projectile Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":4719.7996804725,
+            "name":"Projectile Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":4871.8886685037,
+            "name":"Projectile Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":5893.4189458566,
+            "name":"Ricochet",
+            "points":7,
+            "type":"Notable"
+          }]
+      }
+    },
+    "plain":{
+      "dps":4796.0565758115,
+      "spare":0,
+      "took":[{
+          "after":4605.6497461633,
+          "name":"Prolonged Assault",
+          "points":3,
+          "type":"Notable"
+        },{
+          "after":4796.0565758115,
+          "name":"Projectile Damage",
+          "points":1,
+          "type":"Normal"
+        }]
+    },
+    "rings":[{
+        "dps":4772.8241436244,
+        "keystone":"Medium",
+        "notables":["Counterstancing","Fast Acting Toxins","Spreading Shocks","Strike True"],
+        "spare":0,
+        "took":[{
+            "after":4194.3558194152,
+            "lines":["12% increased Attack Physical Damage"],
+            "name":"Physical Attack Damage",
+            "type":"Normal"
+          },{
+            "after":4392.0497273787,
+            "lines":["12% increased Attack Physical Damage"],
+            "name":"Physical Attack Damage",
+            "type":"Normal"
+          },{
+            "after":4582.4040172993,
+            "lines":["10% increased Projectile Damage"],
+            "name":"Projectile Damage",
+            "type":"Normal"
+          },{
+            "after":4772.8241436244,
+            "lines":["10% increased Attack Damage"],
+            "name":"Attack Damage",
+            "type":"Normal"
+          }]
+      },{
+        "dps":4765.3741013292,
+        "keystone":"Medium-Large",
+        "notables":["Counterstancing","Fast Acting Toxins","Fearful Paralysis"],
+        "spare":0,
+        "took":[{
+            "after":4194.3558194152,
+            "lines":["12% increased Attack Physical Damage"],
+            "name":"Physical Attack Damage",
+            "type":"Normal"
+          },{
+            "after":4384.4077217552,
+            "lines":["10% increased Projectile Damage"],
+            "name":"Projectile Damage",
+            "type":"Normal"
+          },{
+            "after":4574.967271681,
+            "lines":["10% increased Attack Damage"],
+            "name":"Attack Damage",
+            "type":"Normal"
+          },{
+            "after":4765.3741013292,
+            "lines":["10% increased Attack Damage"],
+            "name":"Attack Damage",
+            "type":"Normal"
+          }]
+      },{
+        "dps":4428.7586989665,
+        "keystone":"Small",
+        "notables":["Catapult","Non Lethal","Primal Sundering","Prolonged Assault","Splinters","Strike Fast","Wasting"],
+        "spare":2,
+        "took":[{
+            "after":4301.0060441886,
+            "lines":["16% increased Attack Damage","16% increased Skill Effect Duration","Buffs on you expire 10% slower"],
+            "name":"Prolonged Assault",
+            "type":"Notable"
+          },{
+            "after":4428.7586989665,
+            "lines":["3% increased Attack Speed","5% increased Magnitude of Bleeding for each time you have Hit an Enemy Recently, up to 50%"],
+            "name":"Strike Fast",
+            "type":"Notable"
+          }]
+      },{
+        "dps":4428.7586989665,
+        "keystone":"Very Small",
+        "notables":["Catapult","Intense Dose","Non Lethal","Primal Sundering","Prolonged Assault","Strike Fast"],
+        "spare":2,
+        "took":[{
+            "after":4301.0060441886,
+            "lines":["16% increased Attack Damage","16% increased Skill Effect Duration","Buffs on you expire 10% slower"],
+            "name":"Prolonged Assault",
+            "type":"Notable"
+          },{
+            "after":4428.7586989665,
+            "lines":["3% increased Attack Speed","5% increased Magnitude of Bleeding for each time you have Hit an Enemy Recently, up to 50%"],
+            "name":"Strike Fast",
+            "type":"Notable"
+          }]
+      },{
+        "dps":4376.9874912624,
+        "keystone":"Large",
+        "notables":["Fearful Paralysis"],
+        "spare":2,
+        "took":[{
+            "after":4186.7321470458,
+            "lines":["10% increased Attack Damage"],
+            "name":"Attack Damage",
+            "type":"Normal"
+          },{
+            "after":4376.9874912624,
+            "lines":["10% increased Projectile Damage"],
+            "name":"Projectile Damage",
+            "type":"Normal"
+          }]
+      },{
+        "dps":4346.3050167802,
+        "keystone":"Medium-Small",
+        "notables":["Splinters","Spreading Shocks","Strike True","Wasting"],
+        "spare":2,
+        "took":[{
+            "after":4194.3558194152,
+            "lines":["12% increased Attack Physical Damage"],
+            "name":"Physical Attack Damage",
+            "type":"Normal"
+          },{
+            "after":4346.3050167802,
+            "lines":["8% increased Attack Damage","8% increased Skill Effect Duration"],
+            "name":"Attack Damage and Skill Duration",
+            "type":"Normal"
+          }]
+      },{
+        "dps":4323.7901932054,
+        "keystone":"Massive",
+        "notables":["Deep Chalice","Grounded Chalice","Reinvigoration","Savagery","Swift Blocking","Tempered Chalice"],
+        "spare":2,
+        "took":[{
+            "after":4194.4123611046,
+            "lines":["5% increased Skill Speed","20% increased Flask Effect Duration","Regenerate 1% of maximum Life per Second if you've used a Life Flask in the past 10 seconds"],
+            "name":"Reinvigoration",
+            "type":"Notable"
+          },{
+            "after":4323.7901932054,
+            "lines":["2% increased Attack Speed","5% increased Accuracy Rating"],
+            "name":"Accuracy and Attack Speed",
+            "type":"Normal"
+          }]
+      },{
+        "dps":4323.7901932054,
+        "keystone":"Very Large",
+        "notables":["Adaptable Assault","Emergency Cork","Glancing Deflection","Grounded Chalice","Reinvigoration","Swift Blocking","Tempered Chalice","The Cup Runneth Over"],
+        "spare":2,
+        "took":[{
+            "after":4194.4123611046,
+            "lines":["5% increased Skill Speed","20% increased Flask Effect Duration","Regenerate 1% of maximum Life per Second if you've used a Life Flask in the past 10 seconds"],
+            "name":"Reinvigoration",
+            "type":"Notable"
+          },{
+            "after":4323.7901932054,
+            "lines":["2% increased Attack Speed","5% increased Accuracy Rating"],
+            "name":"Accuracy and Attack Speed",
+            "type":"Normal"
+          }]
+      }]
+  },
+  "more":{
+    "fresh":{
+      "meta":5182.5680027491,
+      "nothing":5895.7271289122,
+      "plain":{
+        "dps":6448.1510267439,
+        "spare":1,
+        "took":[{
+            "after":4376.9874912624,
+            "name":"Projectile Damage",
+            "points":2,
+            "type":"Normal"
+          },{
+            "after":4567.3155325223,
+            "name":"Projectile Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":4719.7996804725,
+            "name":"Projectile Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":4871.8886685037,
+            "name":"Projectile Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":5893.4189458566,
+            "name":"Ricochet",
+            "points":7,
+            "type":"Notable"
+          },{
+            "after":6086.5724644965,
+            "name":"Projectile Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":6448.1510267439,
+            "name":"Attack Speed",
+            "points":2,
+            "type":"Normal"
+          }]
+      }
+    },
+    "meta":{
+      "jewel":{
+        "dps":5108.4232868639,
+        "keystone":"Medium-Large",
+        "notables":["Counterstancing","Fast Acting Toxins","Fearful Paralysis"],
+        "spare":2,
+        "took":[{
+            "after":4194.3558194152,
+            "lines":["12% increased Attack Physical Damage"],
+            "name":"Physical Attack Damage",
+            "type":"Normal"
+          },{
+            "after":4384.4077217552,
+            "lines":["10% increased Projectile Damage"],
+            "name":"Projectile Damage",
+            "type":"Normal"
+          },{
+            "after":4574.967271681,
+            "lines":["10% increased Attack Damage"],
+            "name":"Attack Damage",
+            "type":"Normal"
+          },{
+            "after":4765.3741013292,
+            "lines":["10% increased Attack Damage"],
+            "name":"Attack Damage",
+            "type":"Normal"
+          },{
+            "after":4955.6227035112,
+            "lines":["10% increased Projectile Damage"],
+            "name":"Projectile Damage",
+            "type":"Normal"
+          },{
+            "after":5108.4232868639,
+            "lines":["8% increased Attack Damage","8% increased Skill Effect Duration"],
+            "name":"Attack Damage and Skill Duration",
+            "type":"Normal"
+          }]
+      },
+      "plain":{
+        "dps":5484.5865074679,
+        "spare":0,
+        "took":[{
+            "after":4605.6497461633,
+            "name":"Prolonged Assault",
+            "points":3,
+            "type":"Notable"
+          },{
+            "after":4796.0565758115,
+            "name":"Projectile Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":5177.0396005071,
+            "name":"Projectile Damage",
+            "points":2,
+            "type":"Normal"
+          },{
+            "after":5484.5865074679,
+            "name":"Attack Speed",
+            "points":2,
+            "type":"Normal"
+          }]
+      }
+    },
+    "nothing":{
+      "jewel":{
+        "dps":5895.7271289122,
+        "keystone":"Scarred Faith",
+        "notables":["Anger Management","Arcane Nature","Focused Channel","Lasting Incantations","Replenishing Horde","Surging Beast"],
+        "spare":0,
+        "took":[{
+            "after":4472.4679294445,
+            "lines":["50% increased Stun Threshold while Channelling","Channelling Skills deal 25% increased Damage"],
+            "name":"Focused Channel",
+            "type":"Notable"
+          },{
+            "after":4716.066112747,
+            "lines":["Channelling Skills deal 8% increased Damage","2% increased Skill Speed with Channelling Skills"],
+            "name":"Channelling Damage and Speed",
+            "type":"Normal"
+          },{
+            "after":4949.1383737728,
+            "lines":["Channelling Skills deal 12% increased Damage"],
+            "name":"Channelling Damage",
+            "type":"Normal"
+          },{
+            "after":5182.5145753376,
+            "lines":["Channelling Skills deal 12% increased Damage"],
+            "name":"Channelling Damage",
+            "type":"Normal"
+          },{
+            "after":5376.6089973228,
+            "lines":["10% increased Projectile Damage"],
+            "name":"Projectile Damage",
+            "type":"Normal"
+          },{
+            "after":5571.1916906234,
+            "lines":["10% increased Projectile Damage"],
+            "name":"Projectile Damage",
+            "type":"Normal"
+          },{
+            "after":5733.4594097678,
+            "lines":["3% increased Skill Speed with Channelling Skills"],
+            "name":"Channelling Speed",
+            "type":"Normal"
+          },{
+            "after":5895.7271289122,
+            "lines":["3% increased Skill Speed with Channelling Skills"],
+            "name":"Channelling Speed",
+            "type":"Normal"
+          }]
+      },
+      "plain":{
+        "dps":5484.5865074679,
+        "spare":0,
+        "took":[{
+            "after":4605.6497461633,
+            "name":"Prolonged Assault",
+            "points":3,
+            "type":"Notable"
+          },{
+            "after":4796.0565758115,
+            "name":"Projectile Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":5177.0396005071,
+            "name":"Projectile Damage",
+            "points":2,
+            "type":"Normal"
+          },{
+            "after":5484.5865074679,
+            "name":"Attack Speed",
+            "points":2,
+            "type":"Normal"
+          }]
+      }
+    },
+    "points":8
+  },
   "owned":{
     "plain":{
       "dps":4796.0565758115,
@@ -646,15 +1030,17 @@
     }],
   "skill":"Snipe",
   "sockets":[{
-      "jewel":5407.5650736821,
-      "keystone":"Resonance",
-      "plain":4796.0565758115,
-      "socket":60735
-    },{
-      "jewel":5407.5650736821,
-      "keystone":"Resonance",
+      "meta":4765.3741013292,
+      "nothing":5407.5650736821,
       "plain":4719.7996804725,
-      "socket":31683
+      "socket":31683,
+      "start":3996.5627214299
+    },{
+      "meta":4772.8241436244,
+      "nothing":5407.5650736821,
+      "plain":4796.0565758115,
+      "socket":60735,
+      "start":3996.5627214299
     }],
   "start":3996.5627214299,
   "toSocket":8

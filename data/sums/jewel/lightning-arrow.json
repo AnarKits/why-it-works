@@ -35,6 +35,370 @@
   },
   "id":"lightning-arrow",
   "level":65,
+  "meta":{
+    "fresh":{
+      "jewel":2041.1882742808,
+      "plain":{
+        "dps":2609.771205213,
+        "spare":0,
+        "took":[{
+            "after":2067.7369830476,
+            "name":"Stand and Deliver",
+            "points":3,
+            "type":"Notable"
+          },{
+            "after":2269.0212894382,
+            "name":"Catalysis",
+            "points":2,
+            "type":"Notable"
+          },{
+            "after":2448.0227374849,
+            "name":"Lightning Penetration",
+            "points":2,
+            "type":"Normal"
+          },{
+            "after":2529.1961664737,
+            "name":"Projectile Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":2609.771205213,
+            "name":"Elemental Attack Damage",
+            "points":1,
+            "type":"Normal"
+          }]
+      }
+    },
+    "plain":{
+      "dps":2341.4998049143,
+      "spare":0,
+      "took":[{
+          "after":2218.3796964291,
+          "name":"Stand and Deliver",
+          "points":3,
+          "type":"Notable"
+        },{
+          "after":2341.4998049143,
+          "name":"Lightning Penetration",
+          "points":1,
+          "type":"Normal"
+        }]
+    },
+    "rings":[{
+        "dps":2041.1882742808,
+        "keystone":"Very Small",
+        "notables":["Master Fletching","Sweeping Flame"],
+        "spare":0,
+        "took":[{
+            "after":1882.285639387,
+            "lines":["Damage Penetrates 6% Lightning Resistance"],
+            "name":"Lightning Penetration",
+            "type":"Normal"
+          },{
+            "after":1935.0277905433,
+            "lines":["20% increased Flammability Magnitude","8% increased Elemental Damage"],
+            "name":"Elemental Damage and Flammability Magnitude",
+            "type":"Normal"
+          },{
+            "after":1988.4461231246,
+            "lines":["20% increased Flammability Magnitude","8% increased Elemental Damage"],
+            "name":"Elemental Damage and Flammability Magnitude",
+            "type":"Normal"
+          },{
+            "after":2041.1882742808,
+            "lines":["10% increased Freeze Buildup","8% increased Elemental Damage"],
+            "name":"Elemental Damage and Freeze Buildup",
+            "type":"Normal"
+          }]
+      },{
+        "dps":2022.5956683178,
+        "keystone":"Massive",
+        "notables":["Escape Velocity","Low Tolerance","Thicket Warding","Trick Shot"],
+        "spare":0,
+        "took":[{
+            "after":1858.8596306271,
+            "lines":["2% increased Attack Speed","+5 to Dexterity"],
+            "name":"Attack Speed and Dexterity",
+            "type":"Normal"
+          },{
+            "after":1937.4106436968,
+            "lines":["10% increased Attack Damage"],
+            "name":"Attack Damage",
+            "type":"Normal"
+          },{
+            "after":2010.0997135898,
+            "lines":["2% increased Attack Speed","5% increased Attack Damage"],
+            "name":"Attack Damage and Speed",
+            "type":"Normal"
+          },{
+            "after":2022.5956683178,
+            "lines":["15% increased Critical Damage Bonus"],
+            "name":"Critical Damage",
+            "type":"Normal"
+          }]
+      },{
+        "dps":1931.8124788689,
+        "keystone":"Small",
+        "notables":["Master Fletching","Multi Shot","Sweeping Flame"],
+        "spare":1,
+        "took":[{
+            "after":1832.1516165847,
+            "lines":["10% increased Freeze Buildup","8% increased Elemental Damage"],
+            "name":"Elemental Damage and Freeze Buildup",
+            "type":"Normal"
+          },{
+            "after":1882.299439008,
+            "lines":["20% increased Flammability Magnitude","8% increased Elemental Damage"],
+            "name":"Elemental Damage and Flammability Magnitude",
+            "type":"Normal"
+          },{
+            "after":1931.8124788689,
+            "lines":["20% increased Flammability Magnitude","8% increased Elemental Damage"],
+            "name":"Elemental Damage and Flammability Magnitude",
+            "type":"Normal"
+          }]
+      },{
+        "dps":1882.299439008,
+        "keystone":"Medium-Small",
+        "notables":["Consistent Intake","Frenetic","Multi Shot","Precision Salvo"],
+        "spare":2,
+        "took":[{
+            "after":1832.1516165847,
+            "lines":["10% increased Freeze Buildup","8% increased Elemental Damage"],
+            "name":"Elemental Damage and Freeze Buildup",
+            "type":"Normal"
+          },{
+            "after":1882.299439008,
+            "lines":["20% increased Flammability Magnitude","8% increased Elemental Damage"],
+            "name":"Elemental Damage and Flammability Magnitude",
+            "type":"Normal"
+          }]
+      },{
+        "dps":1819.552841894,
+        "keystone":"Very Large",
+        "notables":["Falcon Technique","Lasting Toxins","Preemptive Strike","Thicket Warding"],
+        "spare":1,
+        "took":[{
+            "after":1797.7456833061,
+            "lines":["1% increased Attack Speed per 20 Dexterity, up to a maximum of 12%"],
+            "name":"Falcon Technique",
+            "type":"Notable"
+          },{
+            "after":1808.636955341,
+            "lines":["15% increased Critical Damage Bonus"],
+            "name":"Critical Damage",
+            "type":"Normal"
+          },{
+            "after":1819.552841894,
+            "lines":["15% increased Critical Damage Bonus"],
+            "name":"Critical Damage",
+            "type":"Normal"
+          }]
+      },{
+        "dps":1782.6385767237,
+        "keystone":"Large",
+        "notables":["High Alert","Lasting Toxins","Piercing Ice","Preemptive Strike","Split Shot"],
+        "spare":4,
+        "took":[]
+      },{
+        "dps":1782.6385767237,
+        "keystone":"Medium",
+        "notables":["Conjurer's Catalyst","Consistent Intake","Crippling Toxins","Distilled Power","Flashy Parrying","Frenetic","Precision Salvo","Stacking Toxins"],
+        "spare":4,
+        "took":[]
+      },{
+        "dps":1782.6385767237,
+        "keystone":"Medium-Large",
+        "notables":["Conjurer's Catalyst","Crippling Toxins","Distilled Power","Flashy Parrying","Piercing Ice","Stacking Toxins"],
+        "spare":4,
+        "took":[]
+      }]
+  },
+  "more":{
+    "fresh":{
+      "meta":2077.6468727515,
+      "nothing":2282.6681956486,
+      "plain":{
+        "dps":2946.5448319098,
+        "spare":0,
+        "took":[{
+            "after":2067.7369830476,
+            "name":"Stand and Deliver",
+            "points":3,
+            "type":"Notable"
+          },{
+            "after":2269.0212894382,
+            "name":"Catalysis",
+            "points":2,
+            "type":"Notable"
+          },{
+            "after":2448.0227374849,
+            "name":"Lightning Penetration",
+            "points":2,
+            "type":"Normal"
+          },{
+            "after":2529.1961664737,
+            "name":"Projectile Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":2691.5463125543,
+            "name":"Eagle Eye",
+            "points":2,
+            "type":"Notable"
+          },{
+            "after":2777.2885899007,
+            "name":"Elemental Attack Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":2861.7995642665,
+            "name":"Projectile Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":2946.5448319098,
+            "name":"Projectile Damage",
+            "points":1,
+            "type":"Normal"
+          }]
+      }
+    },
+    "meta":{
+      "jewel":{
+        "dps":1898.4008681006,
+        "keystone":"Medium",
+        "notables":["Counterstancing","Fast Acting Toxins","Spreading Shocks","Strike True"],
+        "spare":2,
+        "took":[{
+            "after":1708.7908287066,
+            "lines":["10% increased Projectile Damage"],
+            "name":"Projectile Damage",
+            "type":"Normal"
+          },{
+            "after":1770.999519814,
+            "lines":["10% increased Lightning Damage"],
+            "name":"Lightning Damage",
+            "type":"Normal"
+          },{
+            "after":1831.0147833883,
+            "lines":["8% increased Attack Damage","8% increased Skill Effect Duration"],
+            "name":"Attack Damage and Skill Duration",
+            "type":"Normal"
+          },{
+            "after":1891.6719148774,
+            "lines":["8% increased Attack Damage","8% increased Skill Effect Duration"],
+            "name":"Attack Damage and Skill Duration",
+            "type":"Normal"
+          },{
+            "after":1895.0290229678,
+            "lines":["12% increased Attack Physical Damage"],
+            "name":"Physical Attack Damage",
+            "type":"Normal"
+          },{
+            "after":1898.4008681006,
+            "lines":["12% increased Attack Physical Damage"],
+            "name":"Physical Attack Damage",
+            "type":"Normal"
+          }]
+      },
+      "plain":{
+        "dps":2529.1961664737,
+        "spare":0,
+        "took":[{
+            "after":2067.7369830476,
+            "name":"Stand and Deliver",
+            "points":3,
+            "type":"Notable"
+          },{
+            "after":2269.0212894382,
+            "name":"Catalysis",
+            "points":2,
+            "type":"Notable"
+          },{
+            "after":2448.0227374849,
+            "name":"Lightning Penetration",
+            "points":2,
+            "type":"Normal"
+          },{
+            "after":2529.1961664737,
+            "name":"Projectile Damage",
+            "points":1,
+            "type":"Normal"
+          }]
+      }
+    },
+    "nothing":{
+      "jewel":{
+        "dps":2282.6681956486,
+        "keystone":"Arcane Archery",
+        "notables":["Conjurer's Catalyst","Distilled Power","Frenetic","Harness the Elements","Piercing Ice","Preemptive Strike","Surging Currents"],
+        "spare":1,
+        "took":[{
+            "after":1988.4521460075,
+            "lines":["Damage Penetrates 15% Lightning Resistance","+10 to Dexterity"],
+            "name":"Surging Currents",
+            "type":"Notable"
+          },{
+            "after":2044.3200233325,
+            "lines":["10% increased Freeze Buildup","8% increased Elemental Damage"],
+            "name":"Elemental Damage and Freeze Buildup",
+            "type":"Normal"
+          },{
+            "after":2100.904155495,
+            "lines":["20% increased Flammability Magnitude","8% increased Elemental Damage"],
+            "name":"Elemental Damage and Flammability Magnitude",
+            "type":"Normal"
+          },{
+            "after":2156.77203282,
+            "lines":["20% increased Flammability Magnitude","8% increased Elemental Damage"],
+            "name":"Elemental Damage and Flammability Magnitude",
+            "type":"Normal"
+          },{
+            "after":2212.639910145,
+            "lines":["10% increased Freeze Buildup","8% increased Elemental Damage"],
+            "name":"Elemental Damage and Freeze Buildup",
+            "type":"Normal"
+          },{
+            "after":2268.50778747,
+            "lines":["10% increased Freeze Buildup","8% increased Elemental Damage"],
+            "name":"Elemental Damage and Freeze Buildup",
+            "type":"Normal"
+          },{
+            "after":2282.6681956486,
+            "lines":["15% increased Critical Damage Bonus"],
+            "name":"Critical Damage",
+            "type":"Normal"
+          }]
+      },
+      "plain":{
+        "dps":2719.2284240784,
+        "spare":0,
+        "took":[{
+            "after":2218.3796964291,
+            "name":"Stand and Deliver",
+            "points":3,
+            "type":"Notable"
+          },{
+            "after":2341.4998049143,
+            "name":"Lightning Penetration",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":2555.2285093669,
+            "name":"Catalysis",
+            "points":2,
+            "type":"Notable"
+          },{
+            "after":2719.2284240784,
+            "name":"Eagle Eye",
+            "points":2,
+            "type":"Notable"
+          }]
+      }
+    },
+    "points":8
+  },
   "owned":{
     "plain":{
       "dps":2341.4998049143,
@@ -716,20 +1080,23 @@
     }],
   "skill":"Lightning Arrow",
   "sockets":[{
-      "jewel":2156.77203282,
-      "keystone":"Arcane Archery",
+      "meta":2041.1882742808,
+      "nothing":2156.77203282,
       "plain":2341.4998049143,
-      "socket":31683
+      "socket":31683,
+      "start":1782.6385767237
     },{
-      "jewel":1988.4521460075,
-      "keystone":"Arcane Archery",
+      "meta":1959.8166425905,
+      "nothing":1988.4521460075,
       "plain":2144.8133761683,
-      "socket":33989
+      "socket":33989,
+      "start":1633.4646745785
     },{
-      "jewel":1988.4521460075,
-      "keystone":"Arcane Archery",
+      "meta":1891.6719148774,
+      "nothing":1988.4521460075,
       "plain":2144.8133761683,
-      "socket":60735
+      "socket":60735,
+      "start":1633.4646745785
     }],
   "start":1633.4646745785,
   "toSocket":5

@@ -40,6 +40,380 @@
   },
   "id":"ice-shot",
   "level":65,
+  "meta":{
+    "fresh":{
+      "jewel":1811.8442134139,
+      "plain":{
+        "dps":2055.3867723288,
+        "spare":2,
+        "took":[{
+            "after":1609.8784985797,
+            "name":"Careful Aim",
+            "points":3,
+            "type":"Notable"
+          },{
+            "after":1682.094423169,
+            "name":"Projectile Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":1826.0082372029,
+            "name":"Projectile Damage",
+            "points":2,
+            "type":"Normal"
+          },{
+            "after":1940.131439301,
+            "name":"Projectile Damage",
+            "points":2,
+            "type":"Normal"
+          },{
+            "after":1997.7591058149,
+            "name":"Attack Speed",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":2055.3867723288,
+            "name":"Attack Speed",
+            "points":1,
+            "type":"Normal"
+          }]
+      }
+    },
+    "plain":{
+      "dps":1821.014222527,
+      "spare":0,
+      "took":[{
+          "after":1748.3352319398,
+          "name":"Careful Aim",
+          "points":3,
+          "type":"Notable"
+        },{
+          "after":1821.014222527,
+          "name":"Projectile Damage",
+          "points":1,
+          "type":"Normal"
+        }]
+    },
+    "rings":[{
+        "dps":1811.8442134139,
+        "keystone":"Medium-Large",
+        "notables":["Conjurer's Catalyst","Crippling Toxins","Distilled Power","Flashy Parrying","Piercing Ice","Stacking Toxins"],
+        "spare":0,
+        "took":[{
+            "after":1628.8141291914,
+            "lines":["Damage Penetrates 15% Cold Resistance","+10 to Intelligence"],
+            "name":"Piercing Ice",
+            "type":"Notable"
+          },{
+            "after":1701.5611054253,
+            "lines":["Damage Penetrates 6% Cold Resistance"],
+            "name":"Cold Penetration",
+            "type":"Normal"
+          },{
+            "after":1756.2843516409,
+            "lines":["2% increased Attack Speed","5% increased Accuracy Rating"],
+            "name":"Accuracy and Attack Speed",
+            "type":"Normal"
+          },{
+            "after":1811.8442134139,
+            "lines":["2% increased Attack Speed","5% increased Accuracy Rating"],
+            "name":"Accuracy and Attack Speed",
+            "type":"Normal"
+          }]
+      },{
+        "dps":1749.339417712,
+        "keystone":"Medium-Small",
+        "notables":["Consistent Intake","Frenetic","Multi Shot","Precision Salvo"],
+        "spare":0,
+        "took":[{
+            "after":1548.754947675,
+            "lines":["8% increased Projectile Speed","6% increased Attack Speed","12% increased Accuracy Rating"],
+            "name":"Precision Salvo",
+            "type":"Notable"
+          },{
+            "after":1644.6010127097,
+            "lines":["Damage Penetrates 6% Cold Resistance"],
+            "name":"Cold Penetration",
+            "type":"Normal"
+          },{
+            "after":1697.3378111294,
+            "lines":["10% increased Freeze Buildup","8% increased Elemental Damage"],
+            "name":"Elemental Damage and Freeze Buildup",
+            "type":"Normal"
+          },{
+            "after":1749.339417712,
+            "lines":["2% increased Attack Speed","5% increased Accuracy Rating"],
+            "name":"Accuracy and Attack Speed",
+            "type":"Normal"
+          }]
+      },{
+        "dps":1726.0879385342,
+        "keystone":"Medium",
+        "notables":["Conjurer's Catalyst","Consistent Intake","Crippling Toxins","Distilled Power","Flashy Parrying","Frenetic","Precision Salvo","Stacking Toxins"],
+        "spare":0,
+        "took":[{
+            "after":1548.754947675,
+            "lines":["8% increased Projectile Speed","6% increased Attack Speed","12% increased Accuracy Rating"],
+            "name":"Precision Salvo",
+            "type":"Notable"
+          },{
+            "after":1644.6010127097,
+            "lines":["Damage Penetrates 6% Cold Resistance"],
+            "name":"Cold Penetration",
+            "type":"Normal"
+          },{
+            "after":1694.987254957,
+            "lines":["2% increased Attack Speed","5% increased Accuracy Rating"],
+            "name":"Accuracy and Attack Speed",
+            "type":"Normal"
+          },{
+            "after":1726.0879385342,
+            "lines":["2% increased Attack Speed","5% increased Accuracy Rating"],
+            "name":"Accuracy and Attack Speed",
+            "type":"Normal"
+          }]
+      },{
+        "dps":1701.5611054253,
+        "keystone":"Large",
+        "notables":["High Alert","Lasting Toxins","Piercing Ice","Preemptive Strike","Split Shot"],
+        "spare":2,
+        "took":[{
+            "after":1628.8141291914,
+            "lines":["Damage Penetrates 15% Cold Resistance","+10 to Intelligence"],
+            "name":"Piercing Ice",
+            "type":"Notable"
+          },{
+            "after":1701.5611054253,
+            "lines":["Damage Penetrates 6% Cold Resistance"],
+            "name":"Cold Penetration",
+            "type":"Normal"
+          }]
+      },{
+        "dps":1690.0346013758,
+        "keystone":"Massive",
+        "notables":["Escape Velocity","Low Tolerance","Thicket Warding","Trick Shot"],
+        "spare":0,
+        "took":[{
+            "after":1479.6646536358,
+            "lines":["10% increased Attack Damage"],
+            "name":"Attack Damage",
+            "type":"Normal"
+          },{
+            "after":1549.2978636417,
+            "lines":["10% increased Attack Damage"],
+            "name":"Attack Damage",
+            "type":"Normal"
+          },{
+            "after":1618.3025107691,
+            "lines":["2% increased Attack Speed","+5 to Dexterity"],
+            "name":"Attack Speed and Dexterity",
+            "type":"Normal"
+          },{
+            "after":1690.0346013758,
+            "lines":["10% increased Attack Damage"],
+            "name":"Attack Damage",
+            "type":"Normal"
+          }]
+      },{
+        "dps":1513.5607732665,
+        "keystone":"Very Large",
+        "notables":["Falcon Technique","Lasting Toxins","Preemptive Strike","Thicket Warding"],
+        "spare":0,
+        "took":[{
+            "after":1479.6646536358,
+            "lines":["10% increased Attack Damage"],
+            "name":"Attack Damage",
+            "type":"Normal"
+          },{
+            "after":1494.3147987213,
+            "lines":["1% increased Attack Speed per 20 Dexterity, up to a maximum of 12%"],
+            "name":"Falcon Technique",
+            "type":"Notable"
+          },{
+            "after":1503.9244401319,
+            "lines":["15% increased Critical Damage Bonus"],
+            "name":"Critical Damage",
+            "type":"Normal"
+          },{
+            "after":1513.5607732665,
+            "lines":["15% increased Critical Damage Bonus"],
+            "name":"Critical Damage",
+            "type":"Normal"
+          }]
+      },{
+        "dps":1502.0579788642,
+        "keystone":"Small",
+        "notables":["Master Fletching","Multi Shot","Sweeping Flame"],
+        "spare":2,
+        "took":[{
+            "after":1455.9398160022,
+            "lines":["2% increased Attack Speed","5% increased Accuracy Rating"],
+            "name":"Accuracy and Attack Speed",
+            "type":"Normal"
+          },{
+            "after":1502.0579788642,
+            "lines":["10% increased Freeze Buildup","8% increased Elemental Damage"],
+            "name":"Elemental Damage and Freeze Buildup",
+            "type":"Normal"
+          }]
+      },{
+        "dps":1455.2546446256,
+        "keystone":"Very Small",
+        "notables":["Master Fletching","Sweeping Flame"],
+        "spare":3,
+        "took":[{
+            "after":1455.2546446256,
+            "lines":["10% increased Freeze Buildup","8% increased Elemental Damage"],
+            "name":"Elemental Damage and Freeze Buildup",
+            "type":"Normal"
+          }]
+      }]
+  },
+  "more":{
+    "fresh":{
+      "meta":1811.8442134139,
+      "nothing":2007.5341431803,
+      "plain":{
+        "dps":2441.8168588372,
+        "spare":0,
+        "took":[{
+            "after":1609.8784985797,
+            "name":"Careful Aim",
+            "points":3,
+            "type":"Notable"
+          },{
+            "after":1682.094423169,
+            "name":"Projectile Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":1826.0082372029,
+            "name":"Projectile Damage",
+            "points":2,
+            "type":"Normal"
+          },{
+            "after":2366.6259634146,
+            "name":"Primal Sundering",
+            "points":9,
+            "type":"Notable"
+          },{
+            "after":2441.8168588372,
+            "name":"Accuracy and Attack Speed",
+            "points":1,
+            "type":"Normal"
+          }]
+      }
+    },
+    "meta":{
+      "jewel":{
+        "dps":1811.8442134139,
+        "keystone":"Medium-Large",
+        "notables":["Conjurer's Catalyst","Crippling Toxins","Distilled Power","Flashy Parrying","Piercing Ice","Stacking Toxins"],
+        "spare":4,
+        "took":[{
+            "after":1628.8141291914,
+            "lines":["Damage Penetrates 15% Cold Resistance","+10 to Intelligence"],
+            "name":"Piercing Ice",
+            "type":"Notable"
+          },{
+            "after":1701.5611054253,
+            "lines":["Damage Penetrates 6% Cold Resistance"],
+            "name":"Cold Penetration",
+            "type":"Normal"
+          },{
+            "after":1756.2843516409,
+            "lines":["2% increased Attack Speed","5% increased Accuracy Rating"],
+            "name":"Accuracy and Attack Speed",
+            "type":"Normal"
+          },{
+            "after":1811.8442134139,
+            "lines":["2% increased Attack Speed","5% increased Accuracy Rating"],
+            "name":"Accuracy and Attack Speed",
+            "type":"Normal"
+          }]
+      },
+      "plain":{
+        "dps":2123.6965298051,
+        "spare":0,
+        "took":[{
+            "after":1748.3352319398,
+            "name":"Careful Aim",
+            "points":3,
+            "type":"Notable"
+          },{
+            "after":2123.6965298051,
+            "name":"Cold Penetration",
+            "points":5,
+            "type":"Normal"
+          }]
+      }
+    },
+    "nothing":{
+      "jewel":{
+        "dps":2007.5341431803,
+        "keystone":"Arcane Archery",
+        "notables":["Conjurer's Catalyst","Distilled Power","Frenetic","Harness the Elements","Piercing Ice","Preemptive Strike","Surging Currents"],
+        "spare":0,
+        "took":[{
+            "after":1628.8141291914,
+            "lines":["Damage Penetrates 15% Cold Resistance","+10 to Intelligence"],
+            "name":"Piercing Ice",
+            "type":"Notable"
+          },{
+            "after":1701.5611054253,
+            "lines":["Damage Penetrates 6% Cold Resistance"],
+            "name":"Cold Penetration",
+            "type":"Normal"
+          },{
+            "after":1763.480606949,
+            "lines":["Damage Penetrates 15% Lightning Resistance","+10 to Dexterity"],
+            "name":"Surging Currents",
+            "type":"Notable"
+          },{
+            "after":1821.3638566815,
+            "lines":["10% increased Freeze Buildup","8% increased Elemental Damage"],
+            "name":"Elemental Damage and Freeze Buildup",
+            "type":"Normal"
+          },{
+            "after":1879.247106414,
+            "lines":["10% increased chance to Shock","8% increased Elemental Damage"],
+            "name":"Elemental Damage and Shock Chance",
+            "type":"Normal"
+          },{
+            "after":1937.1303561465,
+            "lines":["10% increased Freeze Buildup","8% increased Elemental Damage"],
+            "name":"Elemental Damage and Freeze Buildup",
+            "type":"Normal"
+          },{
+            "after":1994.4347733817,
+            "lines":["10% increased Freeze Buildup","8% increased Elemental Damage"],
+            "name":"Elemental Damage and Freeze Buildup",
+            "type":"Normal"
+          },{
+            "after":2007.5341431803,
+            "lines":["15% increased Critical Damage Bonus"],
+            "name":"Critical Damage",
+            "type":"Normal"
+          }]
+      },
+      "plain":{
+        "dps":2123.6965298051,
+        "spare":0,
+        "took":[{
+            "after":1748.3352319398,
+            "name":"Careful Aim",
+            "points":3,
+            "type":"Notable"
+          },{
+            "after":2123.6965298051,
+            "name":"Cold Penetration",
+            "points":5,
+            "type":"Normal"
+          }]
+      }
+    },
+    "points":8
+  },
   "owned":{
     "plain":{
       "dps":1682.094423169,
@@ -701,15 +1075,17 @@
     }],
   "skill":"Ice Shot",
   "sockets":[{
-      "jewel":1648.8717724787,
-      "keystone":"Arcane Archery",
-      "plain":1682.094423169,
-      "socket":60735
-    },{
-      "jewel":1821.3638566815,
-      "keystone":"Arcane Archery",
+      "meta":1811.8442134139,
+      "nothing":1821.3638566815,
       "plain":1821.014222527,
-      "socket":31683
+      "socket":31683,
+      "start":1410.5732004896
+    },{
+      "meta":1709.2613112402,
+      "nothing":1648.8717724787,
+      "plain":1682.094423169,
+      "socket":60735,
+      "start":1277.4224969643
     }],
   "start":1277.4224969643,
   "toSocket":8

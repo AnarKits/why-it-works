@@ -30,6 +30,385 @@
   },
   "id":"engage",
   "level":65,
+  "meta":{
+    "fresh":{
+      "jewel":1430.269226259,
+      "plain":{
+        "dps":1936.4232682866,
+        "spare":0,
+        "took":[{
+            "after":1216.7384483876,
+            "name":"Melee Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":1291.7665136918,
+            "name":"Attack Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":1866.1561800549,
+            "name":"Overwhelm",
+            "points":8,
+            "type":"Notable"
+          },{
+            "after":1936.4232682866,
+            "name":"Melee Accuracy",
+            "points":1,
+            "type":"Normal"
+          }]
+      }
+    },
+    "plain":{
+      "dps":1456.989774099,
+      "spare":0,
+      "took":[{
+          "after":1381.391490609,
+          "name":"Prolonged Assault",
+          "points":3,
+          "type":"Notable"
+        },{
+          "after":1456.989774099,
+          "name":"Melee Damage",
+          "points":1,
+          "type":"Normal"
+        }]
+    },
+    "rings":[{
+        "dps":1430.269226259,
+        "keystone":"Medium",
+        "notables":["Counterstancing","Fast Acting Toxins","Spreading Shocks","Strike True"],
+        "spare":0,
+        "took":[{
+            "after":1217.8201789011,
+            "lines":["12% increased Attack Physical Damage"],
+            "name":"Physical Attack Damage",
+            "type":"Normal"
+          },{
+            "after":1294.0990541818,
+            "lines":["12% increased Attack Physical Damage"],
+            "name":"Physical Attack Damage",
+            "type":"Normal"
+          },{
+            "after":1368.6983610789,
+            "lines":["10% increased Attack Damage"],
+            "name":"Attack Damage",
+            "type":"Normal"
+          },{
+            "after":1430.269226259,
+            "lines":["8% increased Attack Damage","8% increased Skill Effect Duration"],
+            "name":"Attack Damage and Skill Duration",
+            "type":"Normal"
+          }]
+      },{
+        "dps":1428.1841626959,
+        "keystone":"Medium-Large",
+        "notables":["Counterstancing","Fast Acting Toxins","Fearful Paralysis"],
+        "spare":0,
+        "took":[{
+            "after":1217.8201789011,
+            "lines":["12% increased Attack Physical Damage"],
+            "name":"Physical Attack Damage",
+            "type":"Normal"
+          },{
+            "after":1292.3011565163,
+            "lines":["10% increased Attack Damage"],
+            "name":"Attack Damage",
+            "type":"Normal"
+          },{
+            "after":1368.031216689,
+            "lines":["10% increased Attack Damage"],
+            "name":"Attack Damage",
+            "type":"Normal"
+          },{
+            "after":1428.1841626959,
+            "lines":["8% increased Attack Damage","8% increased Skill Effect Duration"],
+            "name":"Attack Damage and Skill Duration",
+            "type":"Normal"
+          }]
+      },{
+        "dps":1297.0738293879,
+        "keystone":"Small",
+        "notables":["Catapult","Non Lethal","Primal Sundering","Prolonged Assault","Splinters","Strike Fast","Wasting"],
+        "spare":2,
+        "took":[{
+            "after":1261.3745496799,
+            "lines":["16% increased Attack Damage","16% increased Skill Effect Duration","Buffs on you expire 10% slower"],
+            "name":"Prolonged Assault",
+            "type":"Notable"
+          },{
+            "after":1297.0738293879,
+            "lines":["3% increased Attack Speed","5% increased Magnitude of Bleeding for each time you have Hit an Enemy Recently, up to 50%"],
+            "name":"Strike Fast",
+            "type":"Notable"
+          }]
+      },{
+        "dps":1297.0738293879,
+        "keystone":"Very Small",
+        "notables":["Catapult","Intense Dose","Non Lethal","Primal Sundering","Prolonged Assault","Strike Fast"],
+        "spare":2,
+        "took":[{
+            "after":1261.3745496799,
+            "lines":["16% increased Attack Damage","16% increased Skill Effect Duration","Buffs on you expire 10% slower"],
+            "name":"Prolonged Assault",
+            "type":"Notable"
+          },{
+            "after":1297.0738293879,
+            "lines":["3% increased Attack Speed","5% increased Magnitude of Bleeding for each time you have Hit an Enemy Recently, up to 50%"],
+            "name":"Strike Fast",
+            "type":"Notable"
+          }]
+      },{
+        "dps":1277.7382260758,
+        "keystone":"Medium-Small",
+        "notables":["Splinters","Spreading Shocks","Strike True","Wasting"],
+        "spare":2,
+        "took":[{
+            "after":1217.8201789011,
+            "lines":["12% increased Attack Physical Damage"],
+            "name":"Physical Attack Damage",
+            "type":"Normal"
+          },{
+            "after":1277.7382260758,
+            "lines":["8% increased Attack Damage","8% increased Skill Effect Duration"],
+            "name":"Attack Damage and Skill Duration",
+            "type":"Normal"
+          }]
+      },{
+        "dps":1233.831473366,
+        "keystone":"Massive",
+        "notables":["Deep Chalice","Grounded Chalice","Reinvigoration","Savagery","Swift Blocking","Tempered Chalice"],
+        "spare":2,
+        "took":[{
+            "after":1196.9360737245,
+            "lines":["5% increased Skill Speed","20% increased Flask Effect Duration","Regenerate 1% of maximum Life per Second if you've used a Life Flask in the past 10 seconds"],
+            "name":"Reinvigoration",
+            "type":"Notable"
+          },{
+            "after":1233.831473366,
+            "lines":["2% increased Attack Speed","5% increased Accuracy Rating"],
+            "name":"Accuracy and Attack Speed",
+            "type":"Normal"
+          }]
+      },{
+        "dps":1233.831473366,
+        "keystone":"Very Large",
+        "notables":["Adaptable Assault","Emergency Cork","Glancing Deflection","Grounded Chalice","Reinvigoration","Swift Blocking","Tempered Chalice","The Cup Runneth Over"],
+        "spare":2,
+        "took":[{
+            "after":1196.9360737245,
+            "lines":["5% increased Skill Speed","20% increased Flask Effect Duration","Regenerate 1% of maximum Life per Second if you've used a Life Flask in the past 10 seconds"],
+            "name":"Reinvigoration",
+            "type":"Notable"
+          },{
+            "after":1233.831473366,
+            "lines":["2% increased Attack Speed","5% increased Accuracy Rating"],
+            "name":"Accuracy and Attack Speed",
+            "type":"Normal"
+          }]
+      },{
+        "dps":1216.7384483876,
+        "keystone":"Large",
+        "notables":["Fearful Paralysis"],
+        "spare":3,
+        "took":[{
+            "after":1216.7384483876,
+            "lines":["10% increased Attack Damage"],
+            "name":"Attack Damage",
+            "type":"Normal"
+          }]
+      }]
+  },
+  "more":{
+    "fresh":{
+      "meta":1490.8228021597,
+      "nothing":1708.866592219,
+      "plain":{
+        "dps":2292.926764445,
+        "spare":0,
+        "took":[{
+            "after":1216.7384483876,
+            "name":"Melee Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":1291.7665136918,
+            "name":"Attack Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":1866.1561800549,
+            "name":"Overwhelm",
+            "points":8,
+            "type":"Notable"
+          },{
+            "after":2030.5009272715,
+            "name":"Curved Weapon",
+            "points":1,
+            "type":"Notable"
+          },{
+            "after":2098.9170823013,
+            "name":"Attack Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":2166.8299450629,
+            "name":"Attack Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":2292.926764445,
+            "name":"Unerring Impact",
+            "points":2,
+            "type":"Notable"
+          }]
+      }
+    },
+    "meta":{
+      "jewel":{
+        "dps":1490.8228021597,
+        "keystone":"Medium",
+        "notables":["Counterstancing","Fast Acting Toxins","Spreading Shocks","Strike True"],
+        "spare":3,
+        "took":[{
+            "after":1217.8201789011,
+            "lines":["12% increased Attack Physical Damage"],
+            "name":"Physical Attack Damage",
+            "type":"Normal"
+          },{
+            "after":1294.0990541818,
+            "lines":["12% increased Attack Physical Damage"],
+            "name":"Physical Attack Damage",
+            "type":"Normal"
+          },{
+            "after":1368.6983610789,
+            "lines":["10% increased Attack Damage"],
+            "name":"Attack Damage",
+            "type":"Normal"
+          },{
+            "after":1430.269226259,
+            "lines":["8% increased Attack Damage","8% increased Skill Effect Duration"],
+            "name":"Attack Damage and Skill Duration",
+            "type":"Normal"
+          },{
+            "after":1490.8228021597,
+            "lines":["8% increased Attack Damage","8% increased Skill Effect Duration"],
+            "name":"Attack Damage and Skill Duration",
+            "type":"Normal"
+          }]
+      },
+      "plain":{
+        "dps":1735.916986218,
+        "spare":0,
+        "took":[{
+            "after":1381.391490609,
+            "name":"Prolonged Assault",
+            "points":3,
+            "type":"Notable"
+          },{
+            "after":1456.989774099,
+            "name":"Melee Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":1533.6693327595,
+            "name":"Attack Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":1668.9304842491,
+            "name":"Unerring Impact",
+            "points":2,
+            "type":"Notable"
+          },{
+            "after":1735.916986218,
+            "name":"Attack Damage",
+            "points":1,
+            "type":"Normal"
+          }]
+      }
+    },
+    "nothing":{
+      "jewel":{
+        "dps":1708.866592219,
+        "keystone":"Resonance",
+        "notables":["Chakra of Thought","Event Horizon","Finish the Job","Seeing Stars","Stylebender"],
+        "spare":0,
+        "took":[{
+            "after":1304.7681524384,
+            "lines":["8% of Damage is taken from Mana before Life","15% increased Attack Speed while not on Low Mana"],
+            "name":"Chakra of Thought",
+            "type":"Notable"
+          },{
+            "after":1484.4175565952,
+            "lines":["Hits Break 30% increased Armour on targets with Ailments","+10 to Strength","25% increased Physical Damage"],
+            "name":"Stylebender",
+            "type":"Notable"
+          },{
+            "after":1557.3310256531,
+            "lines":["10% increased Physical Damage"],
+            "name":"Physical Damage",
+            "type":"Normal"
+          },{
+            "after":1626.7225238291,
+            "lines":["53% increased Chaos Damage","Lose 3% of maximum Life and Energy Shield when you use a Chaos Skill"],
+            "name":"Event Horizon",
+            "type":"Notable"
+          },{
+            "after":1653.6104994295,
+            "lines":["2% increased Attack Speed","5% increased Mana Regeneration Rate"],
+            "name":"Mana Regeneration and Attack Speed",
+            "type":"Normal"
+          },{
+            "after":1680.49847503,
+            "lines":["2% increased Attack Speed","5% increased Mana Regeneration Rate"],
+            "name":"Mana Regeneration and Attack Speed",
+            "type":"Normal"
+          },{
+            "after":1694.6491041186,
+            "lines":["15% increased Critical Damage Bonus"],
+            "name":"Critical Damage",
+            "type":"Normal"
+          },{
+            "after":1708.866592219,
+            "lines":["15% increased Critical Damage Bonus"],
+            "name":"Critical Damage",
+            "type":"Normal"
+          }]
+      },
+      "plain":{
+        "dps":1735.916986218,
+        "spare":0,
+        "took":[{
+            "after":1381.391490609,
+            "name":"Prolonged Assault",
+            "points":3,
+            "type":"Notable"
+          },{
+            "after":1456.989774099,
+            "name":"Melee Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":1533.6693327595,
+            "name":"Attack Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":1668.9304842491,
+            "name":"Unerring Impact",
+            "points":2,
+            "type":"Notable"
+          },{
+            "after":1735.916986218,
+            "name":"Attack Damage",
+            "points":1,
+            "type":"Normal"
+          }]
+      }
+    },
+    "points":8
+  },
   "owned":{
     "plain":{
       "dps":1456.989774099,
@@ -631,10 +1010,11 @@
     }],
   "skill":"Engage",
   "sockets":[{
-      "jewel":1626.7225238291,
-      "keystone":"Resonance",
+      "meta":1430.269226259,
+      "nothing":1626.7225238291,
       "plain":1456.989774099,
-      "socket":60735
+      "socket":60735,
+      "start":1143.0200343675
     }],
   "start":1143.0200343675,
   "toSocket":7

@@ -1,0 +1,236 @@
+{
+ "slug": "frostbolt",
+ "kind": "skill",
+ "name": "Frostbolt",
+ "class": "Sorceress",
+ "type": "cold",
+ "use": "cast",
+ "weaponWord": "staff",
+ "review": "light",
+ "statusNote": "Lightly reviewed: the steps come from a ranking and were read through once.",
+ "lead": "A slow shard of ice that goes through everything in its way.",
+ "facts": [
+  [
+   "Kind",
+   "Cold spell that passes through enemies. {w:Frostbolt|Read it in the game’s words}"
+  ],
+  [
+   "One cast",
+   "takes {first.time} seconds"
+  ],
+  [
+   "Damage before",
+   "{first.dps} a second, with the staff in step 1 and nothing else helping"
+  ],
+  [
+   "Damage after",
+   "{r10.dps} a second once every step is done, or {last.dps} with a costly fifth socket"
+  ],
+  [
+   "The steps take",
+   "a staff, four support gems, {points} passive points and about {exBefore} Exalted in orbs"
+  ],
+  [
+   "They leave out",
+   "staying alive, and the burst when the bolt reaches a wall"
+  ]
+ ],
+ "steps": [
+  {
+   "id": "staff",
+   "kind": "weapon",
+   "name": "Get a staff for Cold spells",
+   "short": "The start",
+   "adds": "the start",
+   "why": "The staff’s line reads “more Spell Damage”, which multiplies everything else you gather. Its other two lines are two extra levels and Cast Speed. With this staff one cast carries {lo} to {hi} Cold damage.",
+   "catch": "Both hands, so no shield or focus.",
+   "costs": "What a staff like this costs changes by the day. The search shows it."
+  },
+  {
+   "kind": "support",
+   "name": "Elemental Penetration",
+   "short": "A little more Mana",
+   "why": "The boss shrugs off half your Cold damage. This cuts through 30 of that 50%, so four fifths lands instead of half.",
+   "catch": "One cast now costs {cost} Mana, up from {prev.cost}. Against enemies with less Resistance it adds less."
+  },
+  {
+   "kind": "support",
+   "name": "Cold Attunement",
+   "why": "Adds a quarter of the hit again as Cold damage.",
+   "catch": "It halves Fire and Lightning damage. Frostbolt deals neither, so that costs nothing here."
+  },
+  {
+   "kind": "support",
+   "name": "Deliberation",
+   "why": "A fifth more damage.",
+   "catch": "You move slower while you cast. The game’s line reads “30% more Movement Speed penalty while using Supported Skills”.",
+   "orb": "lesser"
+  },
+  {
+   "kind": "support",
+   "name": "Chaos Attunement",
+   "why": "Adds a fifth of the hit again as Chaos damage, which this page’s boss doesn’t resist.",
+   "catch": "One cast now costs {cost} Mana, up from {prev.cost}.",
+   "orb": "greater"
+  },
+  {
+   "kind": "passive",
+   "name": "Elemental Force",
+   "note": "It also adds 3% to your Resistances."
+  },
+  {
+   "kind": "passive",
+   "name": "Breath of Ice",
+   "why": "27 more Cold penetration: 15 from the passive itself and 6 from each of two small ones on the way. With Elemental Penetration’s 30 that makes 57, more than the 50% the boss resists, so its Resistance stops counting at all. The path also adds to your increases.",
+   "catch": "Against enemies with less Resistance the penetration is worth less."
+  },
+  {
+   "kind": "passive",
+   "name": "Potent Incantation",
+   "note": "Its Low Mana line is not in the numbers."
+  },
+  {
+   "kind": "passive",
+   "name": "Practiced Signs",
+   "why": "A little Cast Speed. A cast now takes {time} seconds.",
+   "catch": "Faster casts also drain Mana faster."
+  },
+  {
+   "kind": "passive",
+   "name": "Efficient Casting",
+   "adds": "Mana ×{ratio.lasts}",
+   "why": "Each cast costs {cost} Mana, down from {prev.cost}, and your Mana comes back faster. You can keep casting for about twice as long.",
+   "catch": "5 points that add no damage."
+  },
+  {
+   "kind": "support",
+   "name": "Controlled Destruction",
+   "why": "30% more damage from every hit. Frostbolt can no longer land a Critical Hit, and it lands more of them than most spells, so the gain is about a sixth here.",
+   "catch": "No more Critical Hits. If your gear is built around them, leave this out.",
+   "orb": "perfect",
+   "optional": true
+  }
+ ],
+ "sockets": [
+  {
+   "skill": "Frostbolt",
+   "type": "cold",
+   "supports": "steps"
+  }
+ ],
+ "gear": [
+  {
+   "slot": "weapon",
+   "label": "Weapon",
+   "text": "Staff with +2 to Cold spells",
+   "sub": "Step {wstep}.",
+   "trade": "weapon"
+  },
+  {
+   "slot": "offhand",
+   "label": "Off hand",
+   "text": "Taken by the staff"
+  },
+  {
+   "slot": "body",
+   "label": "Body armour",
+   "text": "Life and Resistances",
+   "life": "armour.chest",
+   "linkWord": "body armour"
+  },
+  {
+   "slot": "belt",
+   "label": "Belt",
+   "text": "Life and Resistances",
+   "life": "accessory.belt",
+   "linkWord": "belts"
+  },
+  {
+   "slot": "boots",
+   "label": "Boots",
+   "text": "Life and Resistances",
+   "life": "armour.boots",
+   "linkWord": "boots"
+  },
+  {
+   "slot": "amulet",
+   "label": "Amulet",
+   "text": "Life and Resistances",
+   "life": "accessory.amulet",
+   "linkWord": "amulets"
+  },
+  {
+   "slot": "ring2",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  },
+  {
+   "slot": "helmet",
+   "label": "Helmet",
+   "text": "Life and Resistances",
+   "life": "armour.helmet",
+   "linkWord": "helmets"
+  },
+  {
+   "slot": "gloves",
+   "label": "Gloves",
+   "text": "Life and Resistances",
+   "life": "armour.gloves",
+   "linkWord": "gloves"
+  },
+  {
+   "slot": "ring1",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  }
+ ],
+ "gearNote": "Unique items for Frostbolt aren’t worked out yet. The searches ask only for Life and at least one Resistance.",
+ "plays": {
+  "steps": [
+   {
+    "name": "Frostbolt",
+    "card": "Frostbolt",
+    "mark": {
+     "shape": "gem",
+     "type": "cold"
+    },
+    "text": "Line enemies up and fire. The bolt goes through all of them."
+   }
+  ],
+  "note": "The bolt also bursts when it hits a wall, for more damage than the bolt itself. Fight with a wall behind your enemies to use it. That burst isn’t in the numbers."
+ },
+ "fixes": [
+  {
+   "symptom": "You run out of Mana",
+   "fix": "Drink a Mana flask between casts. Then take Efficient Casting: with it you can keep casting for {last.lasts} seconds without a stop.",
+   "step": 10
+  },
+  {
+   "symptom": "Enemies aren’t slowed",
+   "fix": "Take {w:Elemental Focus} out if you have it. It stops the skill inflicting {w:Elemental Ailments}, and {w:Chill} is one of them.",
+   "step": null
+  },
+  {
+   "symptom": "You keep dying",
+   "fix": "See Staying alive, below. The steps here add barely any Life and next to no Resistances.",
+   "step": null
+  }
+ ],
+ "sure": [
+  "Every number here is a sum, not a test. Nobody has played these steps through for us yet. Open any step to see how its number is made.",
+  "The sums are done with Path of Building, a free calculator, for a level {level} Sorceress with a level {gem} Frostbolt, against a boss with 50% Resistances, and none to Chaos. The staff is the least the search asks for. Mana counts {mana} in all, part of it from stand-in gear. Orb prices are poe.ninja’s, from {priceDate}.",
+  "The calculator ranked what helps most. We picked these steps from its ranking and read them through once. Comet’s page was gone over step by step. This one hasn’t been yet, so treat the order as a first answer."
+ ],
+ "words": [
+  "Frostbolt",
+  "Elemental Focus",
+  "Elemental Ailments",
+  "Chill"
+ ],
+ "counts": "the bolt’s hit on one enemy. The burst when it reaches a wall is not in the numbers.",
+ "workedOn": "2026-12-28"
+}

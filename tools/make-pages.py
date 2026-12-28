@@ -213,7 +213,17 @@ def parts(lst, weapon_word, step_names, key='value', mult=False):
     return out
 
 
-def make_sum(r, prev, skill, weapon_word, use, step_names, other=None):
+def armour_ratio(rows):
+    """How hard the boss's Armour is to get through at this level: a hit of X Physical keeps kX / (1 + kX), and never less than a quarter.
+    Read from a step where the quarter isn't what decides it; None where every step is that small."""
+    for r in reversed(rows):
+        for t in r['types']:
+            if t['type'] == 'Physical' and 0.2501 < t['eff'] < 1 and t['avg']:
+                return t['eff'] / (1 - t['eff']) / (t['avg'] / t['eff'])
+    return None
+
+
+def make_sum(r, prev, skill, weapon_word, use, step_names, other=None, armour=None):
     if not r['types']:
         return None
     types = []
@@ -306,14 +316,17 @@ def make_sum(r, prev, skill, weapon_word, use, step_names, other=None):
     if abs(r['other'] - 1) > 0.004:
         run *= r['other']
         # a critical hit is bigger, so Armour takes a smaller share of it: work that out, and name it only where it fits the gap
-        why, m = None, main['resist']['mult']
-        if main['resist'].get('armour') and 0 < m < 1:
-            c, x = s['crit']['chance'] / 100, m / (1 - m) * cm
-            whole = main['avg'] + sum(t['avg'] for t in extra)
-            fits = 1 + ((1 - c + c * cm * (x / (1 + x)) / m) / s['crit']['effect'] - 1) * main['avg'] / whole
-            if abs(fits - r['other']) < 0.0025:
-                why = ('Armour on crits', 'Critical hits are bigger, so the boss’s Armour takes a smaller share of them.')
-        label, detail = why or other or ('Not explained', 'Path of Building’s figure differs from the lines above by this much. We can’t name the reason yet.')
+        why = None
+        ph = next((t for t in r['types'] if t['type'] == 'Physical'), None)
+        if ph and armour and 0 < ph['eff'] < 1:
+            c, x = s['crit']['chance'] / 100, armour * ph['avg'] / ph['eff'] * cm
+            whole = sum(t['avg'] for t in r['types'])
+            gap = 1 + ((1 - c + c * cm * max(0.25, x / (1 + x)) / ph['eff']) / s['crit']['effect'] - 1) * ph['avg'] / whole
+            if abs(gap - r['other']) < 0.0025:
+                why = ('Armour on crits', 'Critical hits are bigger, so the boss’s Armour takes a smaller share of their Physical damage.')
+            elif other and abs(gap * other[2] - r['other']) < 0.0025:
+                other = (other[0], other[1] + (' The rest is critical hits: they are bigger, so the boss’s Armour takes a smaller share of their Physical damage.' if gap > 1.004 else ''), other[2])
+        label, detail = why or (other and other[:2]) or ('Not explained', 'Path of Building’s figure differs from the lines above by this much. We can’t name the reason yet.')
         link('other', label, '×', round(r['other'], 3), fac(r['other']), detail)
     s['keyed'] = round(keyed[0], 2)
     links[-1]['total'] = s['result']
@@ -524,6 +537,7 @@ def make_skill(c):
     for lv in levels:
         L = sums['levels'][str(lv)]
         rows = L['rows']
+        armour = armour_ratio(rows)
         jl = job['levels'][str(lv)]
         ctx_rows = rows
         ex_before = sum((orb_cost(x['orb']) if x.get('orb') else x.get('ex', 0)) for x in steps_c if not x.get('optional'))
@@ -544,7 +558,7 @@ def make_skill(c):
         for i, (s, r) in enumerate(zip(steps_c, rows)):
             ctx = {**base_ctx, 'i': i}
             sm = make_sum(r, prev_sum, c['name'], c['weaponWord'], c.get('use', 'attack'), step_names,
-                          (c['otherLabel'], c['otherDetail']) if c.get('otherFrom') and i + 1 >= c['otherFrom'] else None)
+                          (c['otherLabel'], c['otherDetail'], 1.25) if c.get('otherFrom') and i + 1 >= c['otherFrom'] else None, armour)
             orb = s.get('orb')
             ex_step = orb_cost(orb) if orb else s.get('ex', 0)
             ex_total += ex_step
@@ -706,8 +720,9 @@ def make_item(c):
     sums = []
     for t in c.get('tapes', []):
         rows = job_rows(t['job'])
-        before = make_sum(rows[-2], None, t['skill'], t['weaponWord'], t['use'], [])
-        after = make_sum(rows[-1], before, t['skill'], t['weaponWord'], t['use'], [])
+        armour = armour_ratio(rows)
+        before = make_sum(rows[-2], None, t['skill'], t['weaponWord'], t['use'], [], armour=armour)
+        after = make_sum(rows[-1], before, t['skill'], t['weaponWord'], t['use'], [], armour=armour)
         assert abs(after['check'] - rows[-1]['dps']) <= max(1.0, rows[-1]['dps'] * 0.01), (c['slug'], after['check'], rows[-1]['dps'])
         sums.append({'label': t['label'], 'status': t.get('status', 'paper'), 'result': after['result'], 'before': before['result'],
                      'adds': f"+{round((dv(rows[-1]['dps']) / dv(rows[-2]['dps']) - 1) * 100)}%", 'links': after['links'], 'oneLine': after['oneLine']})
@@ -848,7 +863,7 @@ def make_builds():
 
 
 def make_jewels():
-    """The jewels page: what From Nothing is worth to each worked skill, and what each version of it opens."""
+    """The jewels page: what From Nothing and Controlled Metamorphosis are worth to each worked skill, and what each From Nothing opens."""
     rows, rings = [], {}
     folder = os.path.join(ROOT, 'data', 'sums', 'jewel')
     for f in sorted(os.listdir(folder)):
@@ -856,7 +871,8 @@ def make_jewels():
         page = J('data', 'pages', d['id'] + '.json')
         level = page['byLevel'][str(d['level'])]
         assert abs(level['totals']['dps'] - d['start']) <= d['start'] * 0.01, ('run run-jewel.sh again', d['id'])
-        best, top = d['rings'][0], d['fresh']['jewel']
+        best, top, ring = d['rings'][0], d['fresh']['jewel'], d['meta']['rings'][0]
+        assert d['more']['points'] == 8 and max(len(best['took']), len(ring['took'])) <= 4, ('the page says 4 and 8 points', d['id'])
         for r in d['rings']:
             rings[r['keystone']] = r['notables']
         pct = lambda a, b: round((round(a) / round(b) - 1) * 100)  # from the figures as shown, so a reader gets the same
@@ -864,11 +880,17 @@ def make_jewels():
                      'notables': [t['name'] for t in best['took'] if t['type'] == 'Notable'], 'small': sum(1 for t in best['took'] if t['type'] != 'Notable'),
                      'points': len(best['took']), 'toSocket': d['toSocket'], 'all': d['points'],
                      'owned': {'jewel': round(best['dps']), 'plain': round(d['owned']['plain']['dps']), 'gain': pct(best['dps'], d['owned']['plain']['dps'])},
-                     'fresh': {'jewel': round(top), 'plain': round(d['fresh']['plain']['dps']), 'gain': pct(top, d['fresh']['plain']['dps'])}})
+                     'fresh': {'jewel': round(top), 'plain': round(d['fresh']['plain']['dps']), 'gain': pct(top, d['fresh']['plain']['dps'])},
+                     'more': pct(d['more']['nothing']['jewel']['dps'], d['more']['nothing']['plain']['dps']),
+                     'ring': {'size': ring['keystone'], 'notables': [t['name'] for t in ring['took'] if t['type'] == 'Notable'], 'small': sum(1 for t in ring['took'] if t['type'] != 'Notable'),
+                              'jewel': round(ring['dps']), 'plain': round(d['meta']['plain']['dps']), 'gain': pct(ring['dps'], d['meta']['plain']['dps']),
+                              'fresh': pct(d['meta']['fresh']['jewel'], d['meta']['fresh']['plain']['dps']),
+                              'more': pct(d['more']['meta']['jewel']['dps'], d['more']['meta']['plain']['dps'])}})
     rows.sort(key=lambda r: (-r['owned']['gain'], r['name']))
     out = {'level': 65, 'gameVersion': GAME, 'workedOn': WORKED_ON, 'rows': rows, 'rings': [{'keystone': k, 'notables': rings[k]} for k in sorted(rings)],
            'words': {k: card(k) for k in ('From Nothing', 'Controlled Metamorphosis')},
-           'trade': {'label': 'Find From Nothing on the trade site', 'query': unique_query('From Nothing', 'Diamond')}}
+           'trade': {'label': 'Find From Nothing on the trade site', 'query': unique_query('From Nothing', 'Diamond')},
+           'tradeRing': {'label': 'Find Controlled Metamorphosis on the trade site', 'query': unique_query('Controlled Metamorphosis', 'Diamond')}}
     add_urls(out)
     json.dump(out, open(os.path.join(ROOT, 'data', 'jewels.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print('jewels', len(rows), 'skills', len(rings), 'versions')

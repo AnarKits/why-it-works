@@ -40,6 +40,415 @@
   },
   "id":"boneshatter",
   "level":65,
+  "meta":{
+    "fresh":{
+      "jewel":3267.3207548839,
+      "plain":{
+        "dps":3764.677217511,
+        "spare":0,
+        "took":[{
+            "after":2985.9414994141,
+            "name":"Attack Damage and Accuracy",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":3084.0390571155,
+            "name":"Two Handed Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":3182.2428455733,
+            "name":"Melee Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":3280.1609869464,
+            "name":"Melee Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":3378.5564772535,
+            "name":"Area Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":3764.677217511,
+            "name":"Blood Rush",
+            "points":4,
+            "type":"Notable"
+          }]
+      }
+    },
+    "plain":{
+      "dps":3290.3728777888,
+      "spare":0,
+      "took":[{
+          "after":3193.5439217021,
+          "name":"Melee Damage",
+          "points":3,
+          "type":"Normal"
+        },{
+          "after":3290.3728777888,
+          "name":"Two Handed Damage",
+          "points":1,
+          "type":"Normal"
+        }]
+    },
+    "rings":[{
+        "dps":3267.3207548839,
+        "keystone":"Large",
+        "notables":["Burning Strikes","Easy Target","Flip the Script","Impact Area","Unforgiving"],
+        "spare":0,
+        "took":[{
+            "after":2999.4163469156,
+            "lines":["10% increased Attack Area Damage"],
+            "name":"Area Damage",
+            "type":"Normal"
+          },{
+            "after":3096.4294029716,
+            "lines":["10% increased Attack Area Damage"],
+            "name":"Area Damage",
+            "type":"Normal"
+          },{
+            "after":3193.5439217021,
+            "lines":["10% increased Attack Area Damage"],
+            "name":"Area Damage",
+            "type":"Normal"
+          },{
+            "after":3267.3207548839,
+            "lines":["Gain 12% of Physical Damage as Extra Fire Damage"],
+            "name":"Burning Strikes",
+            "type":"Notable"
+          }]
+      },{
+        "dps":3248.2236132393,
+        "keystone":"Medium-Large",
+        "notables":["Barbaric Strength","Behemoth","Flip the Script","Unforgiving"],
+        "spare":0,
+        "took":[{
+            "after":2999.4163469156,
+            "lines":["10% increased Attack Area Damage"],
+            "name":"Area Damage",
+            "type":"Normal"
+          },{
+            "after":3096.4294029716,
+            "lines":["10% increased Attack Area Damage"],
+            "name":"Area Damage",
+            "type":"Normal"
+          },{
+            "after":3193.5439217021,
+            "lines":["10% increased Attack Area Damage"],
+            "name":"Area Damage",
+            "type":"Normal"
+          },{
+            "after":3248.2236132393,
+            "lines":["35% increased Critical Damage Bonus","10% increased Mana Cost of Skills","+15 to Strength"],
+            "name":"Barbaric Strength",
+            "type":"Notable"
+          }]
+      },{
+        "dps":3199.1034761064,
+        "keystone":"Medium",
+        "notables":["Barbaric Strength","Behemoth","Bolstering Yell","Impact Force","Ngamahu's Scorching"],
+        "spare":2,
+        "took":[{
+            "after":3145.1645611946,
+            "lines":["20% increased Stun Buildup","25% increased Attack Area Damage","5% Surpassing chance for Slam Skills you use yourself to cause an Aftershock"],
+            "name":"Impact Force",
+            "type":"Notable"
+          },{
+            "after":3199.1034761064,
+            "lines":["35% increased Critical Damage Bonus","10% increased Mana Cost of Skills","+15 to Strength"],
+            "name":"Barbaric Strength",
+            "type":"Notable"
+          }]
+      },{
+        "dps":3158.527409302,
+        "keystone":"Very Large",
+        "notables":["Price of Freedom","Shattering Blow"],
+        "spare":0,
+        "took":[{
+            "after":2999.4163469156,
+            "lines":["10% increased Attack Area Damage"],
+            "name":"Area Damage",
+            "type":"Normal"
+          },{
+            "after":3077.0925494664,
+            "lines":["8% increased Attack Area Damage","4% increased Area of Effect for Attacks"],
+            "name":"Attack Area Damage and Area",
+            "type":"Normal"
+          },{
+            "after":3135.4858899823,
+            "lines":["6% increased Attack Area Damage","4% increased Area of Effect for Attacks"],
+            "name":"Attack Area Damage and Area",
+            "type":"Normal"
+          },{
+            "after":3158.527409302,
+            "lines":["15% increased Critical Damage Bonus"],
+            "name":"Critical Damage",
+            "type":"Normal"
+          }]
+      },{
+        "dps":3145.1645611946,
+        "keystone":"Medium-Small",
+        "notables":["Bolstering Yell","Impact Force","Ngamahu's Scorching","Vulgar Methods"],
+        "spare":3,
+        "took":[{
+            "after":3145.1645611946,
+            "lines":["20% increased Stun Buildup","25% increased Attack Area Damage","5% Surpassing chance for Slam Skills you use yourself to cause an Aftershock"],
+            "name":"Impact Force",
+            "type":"Notable"
+          }]
+      },{
+        "dps":3122.4264480242,
+        "keystone":"Massive",
+        "notables":["Price of Freedom","Shattering Blow","Thornhide"],
+        "spare":0,
+        "took":[{
+            "after":2999.4163469156,
+            "lines":["10% increased Attack Area Damage"],
+            "name":"Area Damage",
+            "type":"Normal"
+          },{
+            "after":3077.0925494664,
+            "lines":["8% increased Attack Area Damage","4% increased Area of Effect for Attacks"],
+            "name":"Attack Area Damage and Area",
+            "type":"Normal"
+          },{
+            "after":3099.7504613799,
+            "lines":["15% increased Critical Damage Bonus"],
+            "name":"Critical Damage",
+            "type":"Normal"
+          },{
+            "after":3122.4264480242,
+            "lines":["15% increased Critical Damage Bonus"],
+            "name":"Critical Damage",
+            "type":"Normal"
+          }]
+      },{
+        "dps":2902.5121394882,
+        "keystone":"Small",
+        "notables":["Admonisher","Protraction","Vulgar Methods"],
+        "spare":4,
+        "took":[]
+      },{
+        "dps":2902.5121394882,
+        "keystone":"Very Small",
+        "notables":["Admonisher","Protraction","Spiked Armour","Tukohama's Fury"],
+        "spare":4,
+        "took":[]
+      }]
+  },
+  "more":{
+    "fresh":{
+      "meta":3291.2148618798,
+      "nothing":3913.3330764348,
+      "plain":{
+        "dps":4152.5293733202,
+        "spare":0,
+        "took":[{
+            "after":2985.9414994141,
+            "name":"Attack Damage and Accuracy",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":3084.0390571155,
+            "name":"Two Handed Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":3182.2428455733,
+            "name":"Melee Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":3280.1609869464,
+            "name":"Melee Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":3378.5564772535,
+            "name":"Area Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":3764.677217511,
+            "name":"Blood Rush",
+            "points":4,
+            "type":"Notable"
+          },{
+            "after":3864.2862846476,
+            "name":"Attack Damage and Accuracy",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":4063.4805501109,
+            "name":"Area Damage",
+            "points":2,
+            "type":"Normal"
+          },{
+            "after":4152.5293733202,
+            "name":"Attack Area Damage and Area",
+            "points":1,
+            "type":"Normal"
+          }]
+      }
+    },
+    "meta":{
+      "jewel":{
+        "dps":3291.2148618798,
+        "keystone":"Large",
+        "notables":["Burning Strikes","Easy Target","Flip the Script","Impact Area","Unforgiving"],
+        "spare":3,
+        "took":[{
+            "after":2999.4163469156,
+            "lines":["10% increased Attack Area Damage"],
+            "name":"Area Damage",
+            "type":"Normal"
+          },{
+            "after":3096.4294029716,
+            "lines":["10% increased Attack Area Damage"],
+            "name":"Area Damage",
+            "type":"Normal"
+          },{
+            "after":3193.5439217021,
+            "lines":["10% increased Attack Area Damage"],
+            "name":"Area Damage",
+            "type":"Normal"
+          },{
+            "after":3267.3207548839,
+            "lines":["Gain 12% of Physical Damage as Extra Fire Damage"],
+            "name":"Burning Strikes",
+            "type":"Notable"
+          },{
+            "after":3291.2148618798,
+            "lines":["15% increased Critical Damage Bonus"],
+            "name":"Critical Damage",
+            "type":"Normal"
+          }]
+      },
+      "plain":{
+        "dps":3673.8567645677,
+        "spare":0,
+        "took":[{
+            "after":3193.5439217021,
+            "name":"Melee Damage",
+            "points":3,
+            "type":"Normal"
+          },{
+            "after":3290.3728777888,
+            "name":"Two Handed Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":3388.0510005756,
+            "name":"Melee Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":3485.4317827732,
+            "name":"Melee Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":3582.8903559437,
+            "name":"Area Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":3673.8567645677,
+            "name":"Attack Damage and Accuracy",
+            "points":1,
+            "type":"Normal"
+          }]
+      }
+    },
+    "nothing":{
+      "jewel":{
+        "dps":3913.3330764348,
+        "keystone":"Resonance",
+        "notables":["Chakra of Thought","Event Horizon","Finish the Job","Seeing Stars","Stylebender"],
+        "spare":0,
+        "took":[{
+            "after":3317.1567308437,
+            "lines":["8% of Damage is taken from Mana before Life","15% increased Attack Speed while not on Low Mana"],
+            "name":"Chakra of Thought",
+            "type":"Notable"
+          },{
+            "after":3556.2271785081,
+            "lines":["Hits Break 30% increased Armour on targets with Ailments","+10 to Strength","25% increased Physical Damage"],
+            "name":"Stylebender",
+            "type":"Notable"
+          },{
+            "after":3652.0585317067,
+            "lines":["10% increased Physical Damage"],
+            "name":"Physical Damage",
+            "type":"Normal"
+          },{
+            "after":3732.4633278106,
+            "lines":["53% increased Chaos Damage","Lose 3% of maximum Life and Energy Shield when you use a Chaos Skill"],
+            "name":"Event Horizon",
+            "type":"Notable"
+          },{
+            "after":3794.6710499407,
+            "lines":["2% increased Attack Speed","5% increased Mana Regeneration Rate"],
+            "name":"Mana Regeneration and Attack Speed",
+            "type":"Normal"
+          },{
+            "after":3856.8787720709,
+            "lines":["2% increased Attack Speed","5% increased Mana Regeneration Rate"],
+            "name":"Mana Regeneration and Attack Speed",
+            "type":"Normal"
+          },{
+            "after":3885.0956151081,
+            "lines":["15% increased Critical Damage Bonus"],
+            "name":"Critical Damage",
+            "type":"Normal"
+          },{
+            "after":3913.3330764348,
+            "lines":["15% increased Critical Damage Bonus"],
+            "name":"Critical Damage",
+            "type":"Normal"
+          }]
+      },
+      "plain":{
+        "dps":3673.8567645677,
+        "spare":0,
+        "took":[{
+            "after":3193.5439217021,
+            "name":"Melee Damage",
+            "points":3,
+            "type":"Normal"
+          },{
+            "after":3290.3728777888,
+            "name":"Two Handed Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":3388.0510005756,
+            "name":"Melee Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":3485.4317827732,
+            "name":"Melee Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":3582.8903559437,
+            "name":"Area Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":3673.8567645677,
+            "name":"Attack Damage and Accuracy",
+            "points":1,
+            "type":"Normal"
+          }]
+      }
+    },
+    "points":8
+  },
   "owned":{
     "plain":{
       "dps":3290.3728777888,
@@ -646,10 +1055,11 @@
     }],
   "skill":"Boneshatter",
   "sockets":[{
-      "jewel":3732.4633278106,
-      "keystone":"Resonance",
+      "meta":3267.3207548839,
+      "nothing":3732.4633278106,
       "plain":3290.3728777888,
-      "socket":58953
+      "socket":58953,
+      "start":2902.5121394882
     }],
   "start":2868.3176349468,
   "toSocket":5

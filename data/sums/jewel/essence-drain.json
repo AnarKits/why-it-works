@@ -40,6 +40,320 @@
   },
   "id":"essence-drain",
   "level":65,
+  "meta":{
+    "fresh":{
+      "jewel":3430.265916924,
+      "plain":{
+        "dps":4013.644474224,
+        "spare":1,
+        "took":[{
+            "after":2975.23064223,
+            "name":"Spell and Minion Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":3091.90635369,
+            "name":"Chaos Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":3185.246922858,
+            "name":"Spell and Minion Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":3278.587492026,
+            "name":"Spell and Minion Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":3371.928061194,
+            "name":"Spell and Minion Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":4013.644474224,
+            "name":"Potent Incantation",
+            "points":7,
+            "type":"Notable"
+          }]
+      }
+    },
+    "plain":{
+      "dps":3535.274057238,
+      "spare":0,
+      "took":[{
+          "after":3535.274057238,
+          "name":"Sacrificial Blood",
+          "points":4,
+          "type":"Notable"
+        }]
+    },
+    "rings":[{
+        "dps":3430.265916924,
+        "keystone":"Large",
+        "notables":["Hallowed","Potent Port","Power of the Storm","Vile Mending","Void"],
+        "spare":2,
+        "took":[{
+            "after":3274.888018248,
+            "lines":["29% increased Chaos Damage","Enemies you Curse have -3% to Chaos Resistance"],
+            "name":"Void",
+            "type":"Notable"
+          },{
+            "after":3430.265916924,
+            "lines":["13% increased Chaos Damage"],
+            "name":"Chaos Damage",
+            "type":"Normal"
+          }]
+      },{
+        "dps":3430.265916924,
+        "keystone":"Medium-Large",
+        "notables":["Hallowed","Power of the Storm","Void"],
+        "spare":2,
+        "took":[{
+            "after":3274.888018248,
+            "lines":["29% increased Chaos Damage","Enemies you Curse have -3% to Chaos Resistance"],
+            "name":"Void",
+            "type":"Notable"
+          },{
+            "after":3430.265916924,
+            "lines":["13% increased Chaos Damage"],
+            "name":"Chaos Damage",
+            "type":"Normal"
+          }]
+      },{
+        "dps":3231.917207442,
+        "keystone":"Very Large",
+        "notables":["Adverse Growth","Blood Transfusion","Chronomancy","Entropic Incarnation","Grip of Evil","Heavy Buffer","Potent Port","Prize of the Hunt"],
+        "spare":1,
+        "took":[{
+            "after":3010.233355668,
+            "lines":["13% increased Chaos Damage"],
+            "name":"Chaos Damage",
+            "type":"Normal"
+          },{
+            "after":3161.911780566,
+            "lines":["13% increased Chaos Damage"],
+            "name":"Chaos Damage",
+            "type":"Normal"
+          },{
+            "after":3231.917207442,
+            "lines":["6% increased Spell Damage with Spells that cost Life","8% of Spell Mana Cost Converted to Life Cost"],
+            "name":"Life Spell Damage and Costs",
+            "type":"Normal"
+          }]
+      },{
+        "dps":2998.565784522,
+        "keystone":"Medium-Small",
+        "notables":[],
+        "spare":2,
+        "took":[{
+            "after":2928.560357646,
+            "lines":["6% increased Spell Damage","2% increased Cast Speed"],
+            "name":"Spell Damage and Cast Speed",
+            "type":"Normal"
+          },{
+            "after":2998.565784522,
+            "lines":["6% increased Spell Damage","2% increased Cast Speed"],
+            "name":"Spell Damage and Cast Speed",
+            "type":"Normal"
+          }]
+      },{
+        "dps":2998.565784522,
+        "keystone":"Small",
+        "notables":["Excruciation","Secrets of the Orb"],
+        "spare":2,
+        "took":[{
+            "after":2928.560357646,
+            "lines":["6% increased Spell Damage","2% increased Cast Speed"],
+            "name":"Spell Damage and Cast Speed",
+            "type":"Normal"
+          },{
+            "after":2998.565784522,
+            "lines":["6% increased Spell Damage","2% increased Cast Speed"],
+            "name":"Spell Damage and Cast Speed",
+            "type":"Normal"
+          }]
+      },{
+        "dps":2928.560357646,
+        "keystone":"Massive",
+        "notables":["Adverse Growth","Blood Transfusion","Dependable Ward","Entropic Incarnation","Everlasting Infusions","Flow of Time","Grip of Evil","Heavy Buffer","Prize of the Hunt","Regenerative Flesh"],
+        "spare":3,
+        "took":[{
+            "after":2928.560357646,
+            "lines":["6% increased Spell Damage with Spells that cost Life","8% of Spell Mana Cost Converted to Life Cost"],
+            "name":"Life Spell Damage and Costs",
+            "type":"Normal"
+          }]
+      },{
+        "dps":2928.560357646,
+        "keystone":"Very Small",
+        "notables":["Crypt Acolyte","Excruciation","Illuminated Crown","Secrets of the Orb"],
+        "spare":3,
+        "took":[{
+            "after":2928.560357646,
+            "lines":["6% increased Spell Damage","2% increased Cast Speed"],
+            "name":"Spell Damage and Cast Speed",
+            "type":"Normal"
+          }]
+      },{
+        "dps":2858.55493077,
+        "keystone":"Medium",
+        "notables":[],
+        "spare":4,
+        "took":[]
+      }]
+  },
+  "more":{
+    "fresh":{
+      "meta":3430.265916924,
+      "nothing":4114.448748828,
+      "plain":{
+        "dps":4363.671608604,
+        "spare":1,
+        "took":[{
+            "after":2975.23064223,
+            "name":"Spell and Minion Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":3091.90635369,
+            "name":"Chaos Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":3185.246922858,
+            "name":"Spell and Minion Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":3278.587492026,
+            "name":"Spell and Minion Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":3371.928061194,
+            "name":"Spell and Minion Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":4013.644474224,
+            "name":"Potent Incantation",
+            "points":7,
+            "type":"Notable"
+          },{
+            "after":4246.995897144,
+            "name":"Spell and Minion Damage",
+            "points":3,
+            "type":"Normal"
+          },{
+            "after":4363.671608604,
+            "name":"Spell and Minion Damage",
+            "points":1,
+            "type":"Normal"
+          }]
+      }
+    },
+    "meta":{
+      "jewel":{
+        "dps":3208.58206515,
+        "keystone":"Medium",
+        "notables":["Anger Management","Arcane Nature","Comradery","Direct Approach","Give Up Your Essence","Growing Swarm","Nurturing Nature","One For All","Repulsion","Reverberation","Total Incineration"],
+        "spare":7,
+        "took":[{
+            "after":3208.58206515,
+            "lines":["30% increased Damage","Minions deal 30% increased Damage"],
+            "name":"Comradery",
+            "type":"Notable"
+          }]
+      },
+      "plain":{
+        "dps":3768.625480158,
+        "spare":0,
+        "took":[{
+            "after":2975.23064223,
+            "name":"Spell and Minion Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":3091.90635369,
+            "name":"Chaos Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":3768.625480158,
+            "name":"Sacrificial Blood",
+            "points":6,
+            "type":"Notable"
+          }]
+      }
+    },
+    "nothing":{
+      "jewel":{
+        "dps":4114.448748828,
+        "keystone":"Withering Disintegration",
+        "notables":["Dark Entries","Ingenuity","Patient Barrier","Unbothering Cold"],
+        "spare":3,
+        "took":[{
+            "after":3394.0738837133,
+            "lines":["+1 to Level of all Chaos Skills"],
+            "name":"Dark Entries",
+            "type":"Notable"
+          },{
+            "after":3574.167599992,
+            "lines":["13% increased Chaos Damage"],
+            "name":"Chaos Damage",
+            "type":"Normal"
+          },{
+            "after":3754.2613162707,
+            "lines":["13% increased Chaos Damage"],
+            "name":"Chaos Damage",
+            "type":"Normal"
+          },{
+            "after":3934.3550325493,
+            "lines":["13% increased Chaos Damage"],
+            "name":"Chaos Damage",
+            "type":"Normal"
+          },{
+            "after":4114.448748828,
+            "lines":["13% increased Chaos Damage"],
+            "name":"Chaos Damage",
+            "type":"Normal"
+          }]
+      },
+      "plain":{
+        "dps":3955.306618494,
+        "spare":0,
+        "took":[{
+            "after":3535.274057238,
+            "name":"Sacrificial Blood",
+            "points":4,
+            "type":"Notable"
+          },{
+            "after":3651.949768698,
+            "name":"Spell and Minion Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":3768.625480158,
+            "name":"Chaos Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":3861.966049326,
+            "name":"Spell and Minion Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":3955.306618494,
+            "name":"Spell and Minion Damage",
+            "points":1,
+            "type":"Normal"
+          }]
+      }
+    },
+    "points":8
+  },
   "owned":{
     "plain":{
       "dps":3535.274057238,
@@ -446,15 +760,17 @@
     }],
   "skill":"Essence Drain",
   "sockets":[{
-      "jewel":3934.3550325493,
-      "keystone":"Withering Disintegration",
+      "meta":3430.265916924,
+      "nothing":3934.3550325493,
       "plain":3535.274057238,
-      "socket":25970
+      "socket":25970,
+      "start":2858.55493077
     },{
-      "jewel":3934.3550325493,
-      "keystone":"Withering Disintegration",
+      "meta":3208.58206515,
+      "nothing":3934.3550325493,
       "plain":3278.587492026,
-      "socket":60028
+      "socket":60028,
+      "start":2858.55493077
     }],
   "start":2858.55493077,
   "toSocket":9

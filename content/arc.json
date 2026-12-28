@@ -1,0 +1,269 @@
+{
+ "slug": "arc",
+ "kind": "skill",
+ "name": "Arc",
+ "class": "Sorceress",
+ "type": "lightning",
+ "use": "cast",
+ "weaponWord": "staff",
+ "review": "light",
+ "alt": "arc-infused",
+ "statusNote": "Lightly reviewed: the steps come from a ranking and were read through once.",
+ "lead": "Lightning that leaps from enemy to enemy.",
+ "facts": [
+  [
+   "Kind",
+   "Lightning spell that Chains. {w:Arc|Read it in the game’s words}"
+  ],
+  [
+   "One cast",
+   "takes {first.time} seconds"
+  ],
+  [
+   "Damage before",
+   "{first.dps} a second, with Arc at level {gem} and nothing helping it"
+  ],
+  [
+   "Damage after",
+   "{r11.dps} a second once every step is done, or {last.dps} with a costly fifth socket"
+  ],
+  [
+   "The steps take",
+   "a staff, four support gems, {points} passive points and about {exBefore} Exalted in orbs"
+  ],
+  [
+   "They leave out",
+   "staying alive, the jumps to other enemies, and Shock, which makes an enemy take more damage"
+  ]
+ ],
+ "steps": [
+  {
+   "id": "orb-of-storms",
+   "kind": "partner",
+   "name": "Cast Orb of Storms first",
+   "card": "Orb of Storms",
+   "type": "lightning",
+   "short": "Partner skill. With it, {alt.r1}",
+   "adds": "next Arc ×{alt.x1}",
+   "why": "When the orb runs out it leaves a Lightning Infusion behind. Your next Arc uses it up and deals 100% more damage. Path of Building counts {alt.r1} damage a second in place of {dps}, if every Arc had one.",
+   "catch": "One Infusion feeds one Arc, and the orb leaves only one, after it has fired six bolts or 12 seconds have passed. So most of your Arcs won’t have it. The steps below count none.",
+   "costs": "A second skill to cast."
+  },
+  {
+   "id": "staff",
+   "kind": "weapon",
+   "name": "Get a staff for Lightning spells",
+   "short": "Both hands",
+   "why": "The staff’s line reads “more Spell Damage”, which multiplies everything else you gather. Its two extra levels lift Arc’s own hit from {prev.lo} to {prev.hi} up to {lo} to {hi}, and its Cast Speed cuts a cast from {prev.time} seconds to {time}.",
+   "catch": "Both hands, so no shield or focus.",
+   "costs": "What a staff like this costs changes by the day. The search shows it."
+  },
+  {
+   "kind": "support",
+   "name": "Elemental Penetration",
+   "short": "A little more Mana",
+   "why": "The boss shrugs off half your Lightning damage. This cuts through 30 of that 50%, so four fifths lands instead of half.",
+   "catch": "One cast now costs {cost} Mana, up from {prev.cost}. Against enemies with less Resistance it adds less."
+  },
+  {
+   "kind": "support",
+   "name": "Lightning Attunement",
+   "why": "Adds a quarter of the hit again as Lightning damage.",
+   "catch": "It halves Cold and Fire damage. Arc deals neither, so that costs nothing here."
+  },
+  {
+   "kind": "support",
+   "name": "Deliberation",
+   "why": "A fifth more damage.",
+   "catch": "You move slower while you cast. The game’s line reads “30% more Movement Speed penalty while using Supported Skills”.",
+   "orb": "lesser"
+  },
+  {
+   "kind": "support",
+   "name": "Chaos Attunement",
+   "why": "Adds a fifth of the hit again as Chaos damage, which this page’s boss doesn’t resist.",
+   "catch": "One cast now costs {cost} Mana, up from {prev.cost}.",
+   "orb": "greater"
+  },
+  {
+   "kind": "passive",
+   "name": "Elemental Force",
+   "note": "It also adds 3% to your Resistances."
+  },
+  {
+   "kind": "passive",
+   "name": "Breath of Lightning",
+   "why": "27 more Lightning penetration: 15 from the passive itself and 6 from each of two small ones on the way. With Elemental Penetration’s 30 that makes 57, more than the 50% the boss resists, so its Resistance stops counting at all. The path also adds to your increases.",
+   "catch": "Against enemies with less Resistance the penetration is worth less."
+  },
+  {
+   "kind": "passive",
+   "name": "Potent Incantation",
+   "note": "Its Low Mana line is not in the numbers."
+  },
+  {
+   "kind": "passive",
+   "name": "Practiced Signs",
+   "why": "A little Cast Speed. A cast now takes {time} seconds.",
+   "catch": "Faster casts also drain Mana faster."
+  },
+  {
+   "kind": "passive",
+   "name": "Efficient Casting",
+   "adds": "Mana ×{ratio.lasts}",
+   "why": "Each cast costs {cost} Mana, down from {prev.cost}, and your Mana comes back faster. You can keep casting for about twice as long.",
+   "catch": "5 points that add no damage."
+  },
+  {
+   "kind": "support",
+   "name": "Controlled Destruction",
+   "why": "30% more damage from every hit. Arc can no longer land a Critical Hit, so the gain comes to about a fifth here.",
+   "catch": "No more Critical Hits. If your gear is built around them, leave this out.",
+   "orb": "perfect",
+   "optional": true
+  }
+ ],
+ "sockets": [
+  {
+   "skill": "Arc",
+   "type": "lightning",
+   "supports": "steps"
+  },
+  {
+   "skill": "Orb of Storms",
+   "type": "lightning",
+   "supports": [],
+   "note": "What goes in its sockets isn’t worked out yet."
+  }
+ ],
+ "gear": [
+  {
+   "slot": "weapon",
+   "label": "Weapon",
+   "text": "Staff with +2 to Lightning spells",
+   "sub": "Step {wstep}.",
+   "trade": "weapon"
+  },
+  {
+   "slot": "offhand",
+   "label": "Off hand",
+   "text": "Taken by the staff"
+  },
+  {
+   "slot": "body",
+   "label": "Body armour",
+   "text": "Life and Resistances",
+   "life": "armour.chest",
+   "linkWord": "body armour"
+  },
+  {
+   "slot": "belt",
+   "label": "Belt",
+   "text": "Life and Resistances",
+   "life": "accessory.belt",
+   "linkWord": "belts"
+  },
+  {
+   "slot": "boots",
+   "label": "Boots",
+   "text": "Life and Resistances",
+   "life": "armour.boots",
+   "linkWord": "boots"
+  },
+  {
+   "slot": "amulet",
+   "label": "Amulet",
+   "text": "Life and Resistances",
+   "life": "accessory.amulet",
+   "linkWord": "amulets"
+  },
+  {
+   "slot": "ring2",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  },
+  {
+   "slot": "helmet",
+   "label": "Helmet",
+   "text": "Life and Resistances",
+   "life": "armour.helmet",
+   "linkWord": "helmets"
+  },
+  {
+   "slot": "gloves",
+   "label": "Gloves",
+   "text": "Life and Resistances",
+   "life": "armour.gloves",
+   "linkWord": "gloves"
+  },
+  {
+   "slot": "ring1",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  }
+ ],
+ "gearNote": "Unique items for Arc aren’t worked out yet. The searches ask only for Life and at least one Resistance.",
+ "plays": {
+  "steps": [
+   {
+    "name": "Orb of Storms",
+    "card": "Orb of Storms",
+    "mark": {
+     "shape": "gem",
+     "type": "lightning"
+    },
+    "text": "Put it down near the pack. It fires on its own, and again whenever you cast a spell near it."
+   },
+   {
+    "name": "Arc",
+    "card": "Arc",
+    "mark": {
+     "shape": "gem",
+     "type": "lightning"
+    },
+    "text": "Aim at one enemy. The bolt jumps to others nearby by itself."
+   }
+  ],
+  "note": "The numbers are for one Arc hitting one enemy once. It then jumps on to others, and each of those takes a hit of its own."
+ },
+ "fixes": [
+  {
+   "symptom": "You run out of Mana",
+   "fix": "Drink a Mana flask between casts. Then take Efficient Casting: with it you can keep casting for {last.lasts} seconds without a stop.",
+   "step": 11
+  },
+  {
+   "symptom": "It clears packs but bosses take forever",
+   "fix": "Save the Lightning Infusion for the boss: put Orb of Storms down first and pick it up. That one Arc hits twice as hard.",
+   "step": 1
+  },
+  {
+   "symptom": "Nothing gets Shocked",
+   "fix": "Take {w:Elemental Focus} out if you have it. It stops the skill inflicting {w:Elemental Ailments}, and {w:Shock} is one of them. That is why it isn’t in the steps.",
+   "step": null
+  },
+  {
+   "symptom": "You keep dying",
+   "fix": "See Staying alive, below. The steps here add barely any Life and next to no Resistances.",
+   "step": null
+  }
+ ],
+ "sure": [
+  "Every number here is a sum, not a test. Nobody has played these steps through for us yet. Open any step to see how its number is made.",
+  "The sums are done with Path of Building, a free calculator, for a level {level} Sorceress with a level {gem} Arc, against a boss with 50% Resistances, and none to Chaos. The staff is the least the search asks for. Mana counts {mana} in all, part of it from stand-in gear. Orb prices are poe.ninja’s, from {priceDate}.",
+  "The calculator ranked what helps most. We picked these steps from its ranking and read them through once. Comet’s page was gone over step by step. This one hasn’t been yet, so treat the order as a first answer."
+ ],
+ "words": [
+  "Arc",
+  "Orb of Storms",
+  "Elemental Focus",
+  "Elemental Ailments",
+  "Shock"
+ ],
+ "counts": "one hit of Arc on one enemy. The jumps to other enemies, Shock, and the Lightning Infusion’s extra damage (step 1) are not in the numbers.",
+ "workedOn": "2026-12-28"
+}

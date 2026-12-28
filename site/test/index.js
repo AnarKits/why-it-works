@@ -83,7 +83,7 @@ for (const page of pages) {
 
 test('build: one page for each skill file and each item file, all listed as worked out on the home page', () => {
   const all = pages.map(p => p.slug).sort();
-  assert.strictEqual(all.length, 15, 'fifteen page files');
+  assert.strictEqual(all.length, 20, 'twenty page files');
   assert.deepStrictEqual(made.built.slice().sort(), all);
   assert.deepStrictEqual(made.skipped, []);
   assert.deepStrictEqual(made.warnings, []);
@@ -94,10 +94,12 @@ test('build: one page for each skill file and each item file, all listed as work
     assert.ok(html['index.html'].includes(`<a class="wrow" href="${p.slug}.html"`), `${p.slug} is listed as worked out on the home page`);
     assert.ok(!html['index.html'].includes(`href="name.html#${p.slug}"`), `${p.slug} is not also listed as not worked out`);
   }
-  // the home page says which rows are skills and which are unique items
-  const kinds = (html['index.html'].match(/<span class="wrow-kind">[^<]*/g) || []).map(k => k.replace(/^.*>/, ''));
-  assert.strictEqual(kinds.filter(k => k.startsWith('Skill')).length, pages.filter(p => p.kind === 'skill').length);
-  assert.strictEqual(kinds.filter(k => k.startsWith('Unique item')).length, pages.filter(p => p.kind === 'item').length);
+  // the home page groups them by what they hit with, and sets the unique items apart
+  const groups = [...html['index.html'].matchAll(/<h3 class="wgroup-head">([^<]*)<\/h3><ul class="wrows">(.*?)<\/ul>/gs)].map(m => [m[1], [...m[2].matchAll(/data-slug="([^"]+)"/g)].map(x => x[1])]);
+  for (const p of pages) {
+    const want = p.kind === 'item' ? 'Unique items' : `${p.mark.type[0].toUpperCase() + p.mark.type.slice(1)} skills`;
+    assert.deepStrictEqual(groups.filter(g => g[1].includes(p.slug)).map(g => g[0]), [want], p.slug);
+  }
   assert.ok(html['index.html'] && html['name.html'] && html['how.html'] && html['404.html']);
   assert.strictEqual(fs.readFileSync(path.join(OUT, '.nojekyll'), 'utf8'), '');
 });
@@ -552,8 +554,10 @@ test('jewels: each worked skill is there once, on the skill\u2019s own figures, 
   assert.deepStrictEqual(J.rows.map(r => r.slug).sort(), pages.filter(p => p.kind === 'skill').map(p => p.slug).sort());
   for (const r of J.rows) {
     assert.strictEqual(r.owned.gain, Math.round((r.owned.jewel / r.owned.plain - 1) * 100), r.slug);
-    assert.ok(r.fresh.jewel < r.fresh.plain, `${r.slug}: the page says walking to a socket loses on every skill`);
-    assert.ok(r.toSocket >= 4 && r.toSocket <= 9, `${r.slug}: the page says 4 to 9 points`);
+    assert.strictEqual(r.ring.gain, Math.round((r.ring.jewel / r.ring.plain - 1) * 100) + 0, r.slug);
+    assert.ok(r.ring.fresh < 0, `${r.slug}: the page says Controlled Metamorphosis never pays for a walk to a socket`);
+    if (r.fresh.gain > 0) assert.ok(new RegExp('every skill but [^.]*' + r.name).test(text), `${r.slug}: walking to a socket wins, and the page must say so`);
+    assert.ok(text.includes(`costs ${Math.min(...J.rows.map(x => x.toSocket))} to ${Math.max(...J.rows.map(x => x.toSocket))} points`));
     assert.ok(text.includes(`href="${r.slug}.html"`));
   }
   assert.ok(text.includes(`for ${J.rows.filter(r => r.owned.gain > 0).length} of the ${J.rows.length} skills`));

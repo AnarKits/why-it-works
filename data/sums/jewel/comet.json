@@ -55,6 +55,445 @@
   },
   "id":"comet",
   "level":65,
+  "meta":{
+    "fresh":{
+      "jewel":3432.6268958333,
+      "plain":{
+        "dps":4232.8764166667,
+        "spare":0,
+        "took":[{
+            "after":3219.7160625,
+            "name":"Spell Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":3472.9678958333,
+            "name":"Spell and Minion Damage",
+            "points":2,
+            "type":"Normal"
+          },{
+            "after":3599.0335208333,
+            "name":"Spell and Minion Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":3708.2903958333,
+            "name":"Elemental Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":3817.5472708333,
+            "name":"Elemental Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":3926.2438541667,
+            "name":"Elemental Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":4027.6566458333,
+            "name":"Spell Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":4129.1942083333,
+            "name":"Cast Speed",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":4232.8764166667,
+            "name":"Spell Damage",
+            "points":1,
+            "type":"Normal"
+          }]
+      }
+    },
+    "plain":{
+      "dps":3915.3181666667,
+      "spare":0,
+      "took":[{
+          "after":3535.7205625,
+          "name":"Ruin",
+          "points":1,
+          "type":"Notable"
+        },{
+          "after":3788.9723958333,
+          "name":"Spell Area Damage",
+          "points":2,
+          "type":"Normal"
+        },{
+          "after":3915.3181666667,
+          "name":"Spell Area Damage",
+          "points":1,
+          "type":"Normal"
+        }]
+    },
+    "rings":[{
+        "dps":3432.6268958333,
+        "keystone":"Medium-Large",
+        "notables":["Asceticism","Ice Walls","Loose Flesh","Madness in the Bones","Psychic Fragmentation","Self Mortification","Shattered Crystal","Stigmata","Stripped Defences"],
+        "spare":0,
+        "took":[{
+            "after":3202.066875,
+            "lines":["10% increased Elemental Damage"],
+            "name":"Elemental Damage",
+            "type":"Normal"
+          },{
+            "after":3311.0436041667,
+            "lines":["10% increased Cold Damage"],
+            "name":"Cold Damage",
+            "type":"Normal"
+          },{
+            "after":3420.3004791667,
+            "lines":["10% increased Elemental Damage"],
+            "name":"Elemental Damage",
+            "type":"Normal"
+          },{
+            "after":3432.6268958333,
+            "lines":["7% increased Chaos Damage","5% increased Skill Effect Duration"],
+            "name":"Chaos Damage and Duration",
+            "type":"Normal"
+          }]
+      },{
+        "dps":3374.0764166667,
+        "keystone":"Large",
+        "notables":["Asceticism","Efficient Casting","Lingering Horror","Self Mortification","Taut Flesh"],
+        "spare":0,
+        "took":[{
+            "after":3202.066875,
+            "lines":["10% increased Cold Damage"],
+            "name":"Cold Damage",
+            "type":"Normal"
+          },{
+            "after":3311.0436041667,
+            "lines":["10% increased Elemental Damage"],
+            "name":"Elemental Damage",
+            "type":"Normal"
+          },{
+            "after":3361.75,
+            "lines":["29% increased Chaos Damage","15% increased Skill Effect Duration"],
+            "name":"Lingering Horror",
+            "type":"Notable"
+          },{
+            "after":3374.0764166667,
+            "lines":["7% increased Chaos Damage","5% increased Skill Effect Duration"],
+            "name":"Chaos Damage and Duration",
+            "type":"Normal"
+          }]
+      },{
+        "dps":3328.6927916667,
+        "keystone":"Medium-Small",
+        "notables":["Empowering Remnants"],
+        "spare":2,
+        "took":[{
+            "after":3219.7160625,
+            "lines":["10% increased Spell Area Damage"],
+            "name":"Spell Area Damage",
+            "type":"Normal"
+          },{
+            "after":3328.6927916667,
+            "lines":["10% increased Cold Damage"],
+            "name":"Cold Damage",
+            "type":"Normal"
+          }]
+      },{
+        "dps":3323.3700208333,
+        "keystone":"Medium",
+        "notables":["Empowering Remnants","Ice Walls","Loose Flesh","Madness in the Bones","Psychic Fragmentation","Shattered Crystal","Stigmata","Stripped Defences"],
+        "spare":1,
+        "took":[{
+            "after":3202.066875,
+            "lines":["10% increased Cold Damage"],
+            "name":"Cold Damage",
+            "type":"Normal"
+          },{
+            "after":3311.0436041667,
+            "lines":["10% increased Elemental Damage"],
+            "name":"Elemental Damage",
+            "type":"Normal"
+          },{
+            "after":3323.3700208333,
+            "lines":["7% increased Chaos Damage","5% increased Skill Effect Duration"],
+            "name":"Chaos Damage and Duration",
+            "type":"Normal"
+          }]
+      },{
+        "dps":3251.2074833333,
+        "keystone":"Very Large",
+        "notables":["Arcane Blossom","Dominion","Efficient Killing","Sudden Escalation"],
+        "spare":0,
+        "took":[{
+            "after":3170.78,
+            "lines":["3% increased Cast Speed"],
+            "name":"Cast Speed",
+            "type":"Normal"
+          },{
+            "after":3225.497,
+            "lines":["15% increased Critical Spell Damage Bonus"],
+            "name":"Spell Critical Damage",
+            "type":"Normal"
+          },{
+            "after":3238.3522416667,
+            "lines":["7% increased Chaos Damage","5% increased Skill Effect Duration"],
+            "name":"Chaos Damage and Duration",
+            "type":"Normal"
+          },{
+            "after":3251.2074833333,
+            "lines":["7% increased Chaos Damage","5% increased Skill Effect Duration"],
+            "name":"Chaos Damage and Duration",
+            "type":"Normal"
+          }]
+      },{
+        "dps":3238.3522416667,
+        "keystone":"Massive",
+        "notables":["Anticipation","Efficient Killing","Infusion of Power","Sudden Escalation","Zone of Control"],
+        "spare":1,
+        "took":[{
+            "after":3170.78,
+            "lines":["3% increased Cast Speed"],
+            "name":"Cast Speed",
+            "type":"Normal"
+          },{
+            "after":3225.497,
+            "lines":["15% increased Critical Spell Damage Bonus"],
+            "name":"Spell Critical Damage",
+            "type":"Normal"
+          },{
+            "after":3238.3522416667,
+            "lines":["7% increased Chaos Damage","5% increased Skill Effect Duration"],
+            "name":"Chaos Damage and Duration",
+            "type":"Normal"
+          }]
+      },{
+        "dps":3219.7160625,
+        "keystone":"Small",
+        "notables":["Necrotised Flesh","Roil"],
+        "spare":3,
+        "took":[{
+            "after":3219.7160625,
+            "lines":["10% increased Spell Area Damage"],
+            "name":"Spell Area Damage",
+            "type":"Normal"
+          }]
+      },{
+        "dps":3219.7160625,
+        "keystone":"Very Small",
+        "notables":["Necrotised Flesh","Roil"],
+        "spare":3,
+        "took":[{
+            "after":3219.7160625,
+            "lines":["10% increased Spell Area Damage"],
+            "name":"Spell Area Damage",
+            "type":"Normal"
+          }]
+      }]
+  },
+  "more":{
+    "fresh":{
+      "meta":3432.6268958333,
+      "nothing":3841.985875,
+      "plain":{
+        "dps":4570.8202291667,
+        "spare":0,
+        "took":[{
+            "after":3219.7160625,
+            "name":"Spell Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":3472.9678958333,
+            "name":"Spell and Minion Damage",
+            "points":2,
+            "type":"Normal"
+          },{
+            "after":3599.0335208333,
+            "name":"Spell and Minion Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":3708.2903958333,
+            "name":"Elemental Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":3817.5472708333,
+            "name":"Elemental Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":3926.2438541667,
+            "name":"Elemental Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":4027.6566458333,
+            "name":"Spell Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":4129.1942083333,
+            "name":"Cast Speed",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":4232.8764166667,
+            "name":"Spell Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":4322.1982083333,
+            "name":"Elemental Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":4570.8202291667,
+            "name":"Critical Overload",
+            "points":3,
+            "type":"Notable"
+          }]
+      }
+    },
+    "meta":{
+      "jewel":{
+        "dps":3432.6268958333,
+        "keystone":"Medium-Large",
+        "notables":["Asceticism","Ice Walls","Loose Flesh","Madness in the Bones","Psychic Fragmentation","Self Mortification","Shattered Crystal","Stigmata","Stripped Defences"],
+        "spare":4,
+        "took":[{
+            "after":3202.066875,
+            "lines":["10% increased Elemental Damage"],
+            "name":"Elemental Damage",
+            "type":"Normal"
+          },{
+            "after":3311.0436041667,
+            "lines":["10% increased Cold Damage"],
+            "name":"Cold Damage",
+            "type":"Normal"
+          },{
+            "after":3420.3004791667,
+            "lines":["10% increased Elemental Damage"],
+            "name":"Elemental Damage",
+            "type":"Normal"
+          },{
+            "after":3432.6268958333,
+            "lines":["7% increased Chaos Damage","5% increased Skill Effect Duration"],
+            "name":"Chaos Damage and Duration",
+            "type":"Normal"
+          }]
+      },
+      "plain":{
+        "dps":4421.8218333333,
+        "spare":0,
+        "took":[{
+            "after":3535.7205625,
+            "name":"Ruin",
+            "points":1,
+            "type":"Notable"
+          },{
+            "after":3788.9723958333,
+            "name":"Spell Area Damage",
+            "points":2,
+            "type":"Normal"
+          },{
+            "after":4041.9440833333,
+            "name":"Spell and Minion Damage",
+            "points":2,
+            "type":"Normal"
+          },{
+            "after":4168.57,
+            "name":"Spell Area Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":4294.9157708333,
+            "name":"Spell Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":4421.8218333333,
+            "name":"Spell and Minion Damage",
+            "points":1,
+            "type":"Normal"
+          }]
+      }
+    },
+    "nothing":{
+      "jewel":{
+        "dps":3841.985875,
+        "keystone":"Chaos Inoculation",
+        "notables":["Fortified Flask","Heavy Frost","Tempered Mind","Veil Beyond Death"],
+        "spare":2,
+        "took":[{
+            "after":3223.6381041667,
+            "lines":["12% increased Cold Damage"],
+            "name":"Cold Damage",
+            "type":"Normal"
+          },{
+            "after":3354.7463541667,
+            "lines":["12% increased Cold Damage"],
+            "name":"Cold Damage",
+            "type":"Normal"
+          },{
+            "after":3485.5744583333,
+            "lines":["12% increased Cold Damage"],
+            "name":"Cold Damage",
+            "type":"Normal"
+          },{
+            "after":3616.4025625,
+            "lines":["12% increased Cold Damage"],
+            "name":"Cold Damage",
+            "type":"Normal"
+          },{
+            "after":3747.5108125,
+            "lines":["12% increased Cold Damage"],
+            "name":"Cold Damage",
+            "type":"Normal"
+          },{
+            "after":3841.985875,
+            "lines":["4% increased Cast Speed with Cold Skills"],
+            "name":"Cast Speed with Cold Skills",
+            "type":"Normal"
+          }]
+      },
+      "plain":{
+        "dps":4421.8218333333,
+        "spare":0,
+        "took":[{
+            "after":3535.7205625,
+            "name":"Ruin",
+            "points":1,
+            "type":"Notable"
+          },{
+            "after":3788.9723958333,
+            "name":"Spell Area Damage",
+            "points":2,
+            "type":"Normal"
+          },{
+            "after":4041.9440833333,
+            "name":"Spell and Minion Damage",
+            "points":2,
+            "type":"Normal"
+          },{
+            "after":4168.57,
+            "name":"Spell Area Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":4294.9157708333,
+            "name":"Spell Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":4421.8218333333,
+            "name":"Spell and Minion Damage",
+            "points":1,
+            "type":"Normal"
+          }]
+      }
+    },
+    "points":8
+  },
   "owned":{
     "plain":{
       "dps":3915.3181666667,
@@ -626,10 +1065,11 @@
     }],
   "skill":"Comet",
   "sockets":[{
-      "jewel":3826.7920833333,
-      "keystone":"Conduit",
+      "meta":3432.6268958333,
+      "nothing":3826.7920833333,
       "plain":3915.3181666667,
-      "socket":28544
+      "socket":28544,
+      "start":3092.81
     }],
   "start":3092.81,
   "toSocket":6
