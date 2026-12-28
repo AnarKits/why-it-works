@@ -341,9 +341,9 @@ function endsPanel(page, ctx) {
 // The parts inside the skill's own tooltip in the game, letter for letter, and which of them our numbers count.
 function tabsList(page) {
   const T = page.tabs;
-  const rows = T.rows.map(t => `<details class="q tab"><summary><span>${esc(t.label)}${t.counted ? ` <span class="tab-counted">${esc(W.tabs.counted)}</span>` : ''}</span></summary>` +
-    `<div class="q-a tab-lines">${t.lines.map(l => `<p>${esc(l)}</p>`).join('')}</div></details>`).join('\n');
-  return `<div class="tabs"><h3 class="tabs-h">${esc(W.tabs.head(T.rows.length))}</h3><p class="tabs-note">${esc(W.tabs.note(T.rows.length, T.gemLevel))}</p>\n${rows}</div>`;
+  const rows = T.rows.map(t => `<details class="q part"><summary><span>${esc(t.label)}${t.counted ? ` <span class="part-counted">${esc(W.tabs.counted)}</span>` : ''}</span></summary>` +
+    `<div class="q-a part-lines">${t.lines.map(l => `<p>${esc(l)}</p>`).join('')}</div></details>`).join('\n');
+  return `<div class="parts"><h3 class="parts-h">${esc(W.tabs.head(T.rows.length))}</h3><p class="parts-note">${esc(W.tabs.note(T.rows.length, T.gemLevel))}</p>\n${rows}</div>`;
 }
 
 function playsPanel(page, ctx) {
