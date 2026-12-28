@@ -577,8 +577,8 @@ test('builds: each figure on an ascendancy passive is the sums\u2019 own, and st
 
 test('no page says "minutes seconds", counts down from -1, or shows a number that failed', () => {
   for (const [name, text] of Object.entries(html)) {
-    const read = text.replace(/<[^>]*>/g, ' ');
-    assert.ok(!/minutes seconds|from -1\b|\bNaN\b|\bundefined\b|\{[a-z]+[.}]/.test(read.replace(/<script[\s\S]*?<\/script>/g, '')), name + ': ' + (read.match(/.{40}(minutes seconds|from -1\b|\bNaN\b|\bundefined\b|\{[a-z]+[.}]).{20}/) || [''])[0]);
+    const read = text.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]*>/g, ' ');
+    assert.ok(!/minutes seconds|from -1\b|\bNaN\b|\bundefined\b|\{[a-z]+[.}]/.test(read), name + ': ' + (read.match(/.{40}(minutes seconds|from -1\b|\bNaN\b|\bundefined\b|\{[a-z]+[.}]).{20}/) || [''])[0]);
   }
 });
 
