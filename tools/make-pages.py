@@ -94,7 +94,14 @@ def card_of(x):
     """The game's own words for one thing on our list, taken from its own record (two things can share a name)."""
     name = x['name']
     if x['kind'] == 'skill':
-        prose = [l for l in x['lines'] if not l.startswith('[gem level')]
+        # what comes before the first line for one gem level. A plain line after one is the rest of a wrapped line, not prose.
+        first = next((i for i, l in enumerate(x['lines']) if l.startswith('[gem level')), len(x['lines']))
+        prose = []
+        for l in x['lines'][:first]:
+            if prose and l[:1].islower():
+                prose[-1] += ' ' + l
+            else:
+                prose.append(l)
         tags = ', '.join(t.replace('_', ' ').title() for t in x.get('tags', []) if t not in ('grants_active_skill', 'strength', 'dexterity', 'intelligence'))
         return {'name': name, 'kind': 'Skill', 'sub': tags or None, 'lines': prose[:1], 'more': prose[1:] or None}
     if x['kind'] == 'unique':
@@ -166,6 +173,9 @@ def resist_words(t, weapon_word):
             return {'mult': 1.0, 'words': 'none of it', 'note': 'its Armour takes nothing off a hit this size', 'armour': True}
         return {'mult': round(eff, 3), 'words': f'{round((1 - eff) * 100)}% of it', 'note': 'the boss’s Armour: it takes more off small hits than big ones', 'armour': True}
     er, pen = t.get('enemyRes') or 0, t.get('pen') or 0
+    if er < 0:
+        return {'mult': round(eff, 3), 'enemy': er, 'pen': pen, 'words': f'none of it, and it lands {round((eff - 1) * 100)}% harder',
+                'note': f'your curse takes the boss’s {typ} Resistance to −{abs(round(er))}%'}
     frac = {0.5: 'half of it', 0.8: 'a fifth of it', 1.0: 'none of it', 0.75: 'a quarter of it', 0.7: '30% of it', 0.6: '40% of it'}
     key = round(eff, 2)
     words = frac.get(key) or (f'{round((1 - eff) * 100)}% of it' if eff < 1 else f'none of it, and it lands {round((eff - 1) * 100)}% harder')
@@ -224,7 +234,8 @@ def make_sum(r, prev, skill, weapon_word, use, step_names, other=None):
          'hitChance': round(r['hitChance']), 'time': round(r['time'], 3), 'rate': round(r['rate'], 4),
          'other': round(r['other'], 3), 'status': 'paper'}
     # our arithmetic, kept beside the calculator's figure so a test can hold the two together
-    mine = sum(t['avg'] for t in types) * s['crit']['effect'] * s['hitChance'] / 100 / r['time'] * r['other'] if r['time'] else 0
+    dot = bool(r.get('dot'))  # damage over time: a figure for each second already, so no critical hits, no chance to hit and no cast time
+    mine = sum(t['avg'] for t in types) * r['other'] if dot else sum(t['avg'] for t in types) * s['crit']['effect'] * s['hitChance'] / 100 / r['time'] * r['other'] if r['time'] else 0
     s['check'] = round(mine, 1)
     ch = []
     if prev:
@@ -259,7 +270,10 @@ def make_sum(r, prev, skill, weapon_word, use, step_names, other=None):
         keyed[0] = v if sign == 'start' else keyed[0] * v if sign == '×' else keyed[0] / v if sign == '÷' else keyed[0] + v
         links.append({'key': key, 'label': label, 'sign': sign, 'value': value, 'shown': shown, 'detail': detail, 'total': dv(keyed[0]), 'betterHigh': better_high})
     with_weapon = '' if use == 'cast' else f', with this {weapon_word}'
-    link('hit', 'Hit', 'start', round(run, 1), amt(run), f"{n(main['lo'])} to {n(main['hi'])} {main['type']}, {skill} at level {r.get('gemLevel')}{with_weapon}")
+    if dot:
+        link('dot', 'Each second', 'start', round(run, 1), amt(run), f"{amt(run)} {main['type']} a second, {skill} at level {r.get('gemLevel')}")
+    else:
+        link('hit', 'Hit', 'start', round(run, 1), amt(run), f"{n(main['lo'])} to {n(main['hi'])} {main['type']}, {skill} at level {r.get('gemLevel')}{with_weapon}")
     run *= main['inc']
     link('inc', 'Increases', '×', main['inc'], fac(main['inc']), ', '.join(f"{p['name']} {round(p['value'])}%" for p in main['incParts']) or 'none yet')
     run *= main['more']
@@ -281,12 +295,14 @@ def make_sum(r, prev, skill, weapon_word, use, step_names, other=None):
         link('extra:' + t['type'], f"{t['type']} on top", '+', t['avg'], amt(t['avg']), f"{t['type']}, each hit: {bits}")
     run *= s['crit']['effect']
     cm = s['crit']['mult']
-    link('crit', 'Critical hits', '×', s['crit']['effect'], fac(s['crit']['effect']), f"{s['crit']['chance']:g}% of hits land " + ('double' if cm == 2 else f'×{cm:g}'))
+    if not dot:
+        link('crit', 'Critical hits', '×', s['crit']['effect'], fac(s['crit']['effect']), f"{s['crit']['chance']:g}% of hits land " + ('double' if cm == 2 else f'×{cm:g}'))
     if s['hitChance'] < 100:
         run *= s['hitChance'] / 100
         link('hitChance', 'Chance to hit', '×', s['hitChance'] / 100, f"{s['hitChance'] / 100:.2f}", f"{s['hitChance']} in 100 attacks land")
-    run /= r['time']
-    link('time', 'Cast time' if use == 'cast' else 'Attack time', '÷', round(r['time'], 3), secs(r['time']), f'seconds for one {unit}', better_high=False)
+    if not dot:
+        run /= r['time']
+        link('time', 'Cast time' if use == 'cast' else 'Attack time', '÷', round(r['time'], 3), secs(r['time']), f'seconds for one {unit}', better_high=False)
     if abs(r['other'] - 1) > 0.004:
         run *= r['other']
         label, detail = other or ('Not explained', 'Path of Building’s figure differs from the lines above by this much. We can’t name the reason yet.')
@@ -302,7 +318,7 @@ def make_sum(r, prev, skill, weapon_word, use, step_names, other=None):
         l['better'] = None if not l['changed'] else (True if b is None else ((l['value'] > b['value']) == l['betterHigh']))
         del l['betterHigh']
     s['links'] = links
-    inner = ' × '.join(l['shown'] for l in links if l['key'] in ('hit', 'inc', 'more', 'resist'))
+    inner = ' × '.join(l['shown'] for l in links if l['key'] in ('hit', 'dot', 'inc', 'more', 'resist'))
     ex = ''.join(' + ' + l['shown'] for l in links if l['key'].startswith('extra:'))
     tail = ''.join(f" {l['sign']} {l['shown']}" for l in links if l['key'] in ('crit', 'hitChance', 'time', 'other'))
     s['oneLine'] = (f"({inner}{ex})" if ex else inner) + tail + f" = {nd(s['result'])}"
@@ -329,6 +345,8 @@ def auto_passive(name, sm, prev, use):
         out.append(('They also add' if out else 'With the passives on the way it adds') + f" {dp} penetration, {tot} in all against the {er}% the boss resists." + (' That is more than the boss has, so its Resistance stops counting.' if tot > er else ''))
     if 'hitChance' in now and 'hitChance' in was and now['hitChance']['shown'] != was['hitChance']['shown']:
         out.append(f"{round(now['hitChance']['value'] * 100)} in 100 {unit}s land, up from {round(was['hitChance']['value'] * 100)}.")
+    if 'time' not in now:
+        return ' '.join(out), catch
     if now['time']['value'] < was['time']['value'] - 0.0005 and now['time']['shown'] != was['time']['shown']:
         out.append(f"One {unit} takes {now['time']['shown']} seconds, down from {was['time']['shown']}.")
     if now['time']['value'] > was['time']['value'] + 0.0005 and now['time']['shown'] != was['time']['shown']:
@@ -357,7 +375,9 @@ def fill(text, ctx):
         row = rows[i] if ref in ('', 'cur') else rows[i - 1] if ref == 'prev' else rows[0] if ref == 'first' else rows[-1] if ref == 'last' else rows[int(ref[1:]) - 1]
         if field in ('lo', 'hi'):
             t = max(row['types'], key=lambda t: t['avg'])
-            return n(t.get(field, t['rows'][0][field]))
+            return amt(t[field]) if row.get('dot') else n(t[field] if field in t else t['rows'][0][field])
+        if field == 'duration':
+            return f'{v:.1f}'.rstrip('0').rstrip('.') if (v := row['duration']) else '?'
         if field == 'pen':
             return str(round(max(row['types'], key=lambda t: t['avg']).get('pen') or 0))
         if field == 'hitChance':
@@ -587,7 +607,7 @@ def make_skill(c):
                              'totals': {'points': rows[-1]['points'], 'ex': ex_total, 'dps': dv(rows[-1]['dps']),
                                         'exBeforeOptional': sum((orb_cost(x['orb']) if x.get('orb') else x.get('ex', 0)) for x in steps_c if not x.get('optional')),
                                         'dpsBeforeOptional': dv(next((r2['dps'] for x, r2 in reversed(list(zip(steps_c, rows))) if not x.get('optional')), rows[-1]['dps']))},
-                             'assumes': f"level {lv}, a boss with 50% Resistances"}
+                             'assumes': f"level {lv}, a boss with 50% Resistances" + (', none to Chaos' if c['type'] == 'chaos' else '')}
 
     sockets = []
     for s in c.get('sockets', []):
@@ -637,6 +657,7 @@ def make_skill(c):
             print('  no wording found for', w)
     return {'slug': c['slug'], 'kind': 'skill', 'name': c['name'], 'class': c['class'],
             'mark': {'shape': 'gem', 'type': c['type']}, 'lead': c['lead'], 'use': c.get('use', 'attack'),
+            'overTime': bool(rows[-1].get('dot')),
             'status': {'label': 'paper', 'workedOn': c.get('workedOn', WORKED_ON), 'gameVersion': GAME, 'review': c.get('review', 'light'), 'note': c.get('statusNote'),
                        'except': [{'n': x['n'], 'label': x['status']} for x in out_steps if x['status'] != 'paper']},
             'levels': levels, 'weaponWord': c['weaponWord'], 'steps': out_steps, 'byLevel': by_level,

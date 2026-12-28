@@ -18,7 +18,10 @@ local function make(raw) build.itemsTab:CreateDisplayItemFromRaw(raw) local it=b
 for slot,raw in pairs(J.items or {}) do local it=make(raw) if not it then say("! item not understood "..slot) else build.itemsTab:AddDisplayItem() build.itemsTab.slots[slot]:SetSelItemId(it.id) end end
 local function refresh() build.buildFlag=true runCallback("OnFrame") end
 local group
-local function skill(sup) wipeTable(build.skillsTab.socketGroupList) local t=J.skill.." "..J.gemLevel.."/0 1" for _,s in ipairs(sup) do t=t.."\n"..s.." 1/0 1" end build.skillsTab:PasteSocketGroup(t) build.mainSocketGroup=1 refresh() refresh() end
+local function skill(sup) wipeTable(build.skillsTab.socketGroupList) local t=J.skill.." "..J.gemLevel.."/0 1" for _,s in ipairs(sup) do t=t.."\n"..s.." 1/0 1" end build.skillsTab:PasteSocketGroup(t)
+  for _,g in ipairs(J.also or {}) do build.skillsTab:PasteSocketGroup(g) end
+  if J.part then local gi=build.skillsTab.socketGroupList[1].gemList[1] local ge=gi.grantedEffect or (gi.gemData and gi.gemData.grantedEffect) gi.statSet=gi.statSet or {} gi.statSet.index=J.part gi.statSetCalcs=gi.statSetCalcs or {} gi.statSetCalcs.index=J.part if ge then gi.statSet[ge.id]=J.part gi.statSetCalcs[ge.id]=J.part end end
+  build.mainSocketGroup=1 refresh() refresh() end
 local KEY=J.key or "TotalDPS"
 local BAN={} for _,b in ipairs(J.ban or {}) do BAN[b]=true end
 local function dry(o) local use=(o.ManaCost or 0)*(o.Speed or 0)-(o.ManaRegenRecovery or 0) return use>0 and (o.Mana or 0)/use or 9999 end

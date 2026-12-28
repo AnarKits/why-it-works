@@ -125,7 +125,7 @@ function stepItem(page, L, top, step, row, ctx, maxDps) {
 <span class="c-kind">${P.plain(kindLine(step, row))}</span>
 <span class="c-adds"><span class="vh">${esc(W.adds)} </span>${adds}</span>
 <span class="c-dps">${share ? `<span class="share" style="width:${share}%"></span>` : ''}<span class="vh">${esc(W.damageASecond)} </span><span class="c-fig">${hasDps ? P.dmg(row.dps) : nwo()}</span></span>
-<span class="c-lasts"><span class="vh">${esc(W.manaLasts)} </span>${lasts ? esc(lasts) : nwo()}</span>
+<span class="c-lasts${row.lasts === -1 ? ' is-quiet' : ''}"><span class="vh">${esc(W.manaLasts)} </span>${lasts ? esc(lasts) : nwo()}</span>
 <span class="c-status">${esc(P.statusLabel(step.status))}</span>
 <span class="c-pm" aria-hidden="true"></span>
 </button>
@@ -161,7 +161,7 @@ function stepsPanel(page, L, top, ctx) {
 <ol class="steps-list">${main.join('\n')}</ol>
 ${totals}
 ${extra.length ? `<h4 class="steps-group">${esc(W.ifAfford)}</h4><ol class="steps-list" start="${main.length + 1}">${extra.join('\n')}</ol>` : ''}
-<div class="panel-foot"><p>${esc(W.listNote)}</p>
+<div class="panel-foot"><p>${esc(page.overTime ? W.listNoteOverTime : W.listNote)}</p>
 <p>${B.assumes ? esc(W.theseNumbersFor(B.assumes)) + ' ' : ''}${page.counts ? esc(W.theseCount(page.counts)) : ''}</p>
 ${prices ? `<p>${esc(prices)}</p>` : ''}</div>
 </div>`;

@@ -289,6 +289,7 @@ h1 .is-unique { color: var(--unique-text); }
   .steps-cols .h-lasts { width: min-content; justify-self: end; text-align: right; }
   .steps-cols .h-status { padding-left: var(--s4); }
   .c-lasts { display: block; grid-area: lasts; font: 500 15px/22px var(--sans); text-align: right; }
+  .c-lasts.is-quiet { font-weight: 400; font-size: 13px; color: var(--text-3); }
   .c-status { display: block; grid-area: status; padding: 2px 0 0 var(--s4); font: 400 13px/18px var(--sans); color: var(--text-2); }
   .steps-total { grid-template-columns: minmax(0, 1fr) 198px 172px 216px; }
 }

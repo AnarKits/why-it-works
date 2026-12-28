@@ -83,7 +83,7 @@ for (const page of pages) {
 
 test('build: one page for each skill file and each item file, all listed as worked out on the home page', () => {
   const all = pages.map(p => p.slug).sort();
-  assert.strictEqual(all.length, 12, 'twelve page files');
+  assert.strictEqual(all.length, 14, 'fourteen page files');
   assert.deepStrictEqual(made.built.slice().sort(), all);
   assert.deepStrictEqual(made.skipped, []);
   assert.deepStrictEqual(made.warnings, []);
@@ -527,4 +527,21 @@ test('each build page names every part, prints the game\'s words for it, links w
     assert.ok(b.missing.length && b.missing.every(m => text.includes(P.esc(m))), `${b.slug} says what is not worked out`);
     assert.ok(text.includes(BUILDS.source.date), `${b.slug} dates its share`);
   }
+});
+
+test('cards: no line of a skill\u2019s wording is the chopped end of a longer one', () => {
+  const words = JSON.parse(fs.readFileSync(path.join(DATA, 'names-words.json'), 'utf8'));
+  const list = words.words || words;
+  const names = JSON.parse(fs.readFileSync(path.join(DATA, 'names.json'), 'utf8')).names;
+  const skills = new Set(names.filter(n => n.kind === 'Skill').map(n => n.slug));
+  assert.ok(skills.size > 50, 'the list of skills was found');
+  const bad = Object.keys(list).filter(k => skills.has(k)).filter(k => JSON.stringify(list[k]).match(/"[a-z][^"]* [^"]*"(?!:)/));
+  assert.deepStrictEqual(bad, []);
+});
+
+test('damage over time: its sums have no critical hits, chance to hit or cast time in them', () => {
+  const over = pages.filter(p => p.overTime);
+  assert.ok(over.length >= 2);
+  for (const page of over) for (const { sum } of sumsIn(page, page.slug, []).filter(s => !/\.alive\b/.test(s.where)))
+    assert.ok(!sum.links.some(l => ['crit', 'hitChance', 'time', 'hit'].includes(l.key)), page.slug);
 });

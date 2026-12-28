@@ -1,0 +1,240 @@
+{
+ "slug": "contagion",
+ "kind": "skill",
+ "name": "Contagion",
+ "class": "Witch",
+ "type": "chaos",
+ "use": "cast",
+ "weaponWord": "staff",
+ "review": "light",
+ "workedOn": "2026-12-28",
+ "lead": "A rot that jumps to the next enemy each time one dies.",
+ "facts": [
+  [
+   "Kind",
+   "Chaos spell that deals damage over time. {w:Contagion|Read it in the game’s words}"
+  ],
+  [
+   "One cast",
+   "takes {first.time} seconds and rots the enemy for {first.duration} seconds"
+  ],
+  [
+   "Damage before",
+   "{first.dps} a second, with the staff in step 1 and nothing else helping"
+  ],
+  [
+   "Damage after",
+   "{last.dps} a second on the first enemy once every step is done"
+  ],
+  [
+   "Each spread",
+   "makes it stronger. The game’s line reads “Debuff deals 100% more Damage for each time it has spread, up to 300%”. The numbers here count none of that"
+  ],
+  [
+   "The steps take",
+   "a staff, three support gems, one curse, {points} passive points and next to nothing in orbs"
+  ],
+  [
+   "They leave out",
+   "staying alive, and the skill you kill the first enemy with"
+  ]
+ ],
+ "steps": [
+  {
+   "id": "staff",
+   "kind": "weapon",
+   "name": "Get a staff for Chaos spells",
+   "short": "Both hands",
+   "why": "The staff’s line reads “more Spell Damage”, which multiplies everything else, and Contagion’s own text says Spell Damage applies to its damage over time.",
+   "catch": "Both hands, so no shield or focus.",
+   "costs": "What a staff like this costs changes by the day. The search shows it.",
+   "adds": "the start"
+  },
+  {
+   "kind": "support",
+   "name": "Swift Affliction I",
+   "why": "30% more damage while it lasts.",
+   "catch": "It lasts {duration} seconds, down from {prev.duration}, so you cast it again sooner.",
+   "short": "Lasts less time"
+  },
+  {
+   "kind": "support",
+   "name": "Acrimony",
+   "why": "A fifth more damage over time. Enemies under it also stop regenerating Life.",
+   "catch": "One cast now costs {cost} Mana, up from {prev.cost}."
+  },
+  {
+   "kind": "support",
+   "name": "Deliberation",
+   "why": "A fifth more damage.",
+   "catch": "You move slower while you cast it.",
+   "orb": "lesser"
+  },
+  {
+   "id": "despair",
+   "kind": "partner",
+   "name": "Curse the boss with Despair",
+   "card": "Despair",
+   "type": "chaos",
+   "short": "Partner skill",
+   "why": "It lowers Chaos Resistance, so your damage over time lands harder.",
+   "catch": "It lands 1.5 seconds after you cast it and wears off, so cast it again. Path of Building counts a curse at half strength against a boss: it does more to everything else.",
+   "costs": "A second skill to cast. Its own Mana cost is not in the numbers."
+  },
+  {
+   "kind": "passive",
+   "name": "Raw Destruction"
+  },
+  {
+   "kind": "passive",
+   "name": "Entropy",
+   "note": "It also makes the debuff last longer: {duration} seconds, up from {prev.duration}."
+  },
+  {
+   "kind": "passive",
+   "name": "Spiral into Insanity",
+   "note": "Its second line does nothing for damage."
+  }
+ ],
+ "sockets": [
+  {
+   "skill": "Contagion",
+   "type": "chaos",
+   "supports": "steps"
+  },
+  {
+   "skill": "Essence Drain",
+   "type": "chaos",
+   "supports": [],
+   "note": "Its own page has its steps."
+  },
+  {
+   "skill": "Despair",
+   "type": "chaos",
+   "supports": [],
+   "note": "What goes in its sockets isn’t worked out yet."
+  }
+ ],
+ "gear": [
+  {
+   "slot": "weapon",
+   "label": "Weapon",
+   "text": "Staff with +2 to Chaos spells",
+   "sub": "Step {wstep}.",
+   "trade": "weapon"
+  },
+  {
+   "slot": "offhand",
+   "label": "Off hand",
+   "text": "Taken by the staff"
+  },
+  {
+   "slot": "body",
+   "label": "Body armour",
+   "text": "Life and Resistances",
+   "life": "armour.chest",
+   "linkWord": "body armour"
+  },
+  {
+   "slot": "belt",
+   "label": "Belt",
+   "text": "Life and Resistances",
+   "life": "accessory.belt",
+   "linkWord": "belts"
+  },
+  {
+   "slot": "boots",
+   "label": "Boots",
+   "text": "Life and Resistances",
+   "life": "armour.boots",
+   "linkWord": "boots"
+  },
+  {
+   "slot": "amulet",
+   "label": "Amulet",
+   "text": "Life and Resistances",
+   "life": "accessory.amulet",
+   "linkWord": "amulets"
+  },
+  {
+   "slot": "ring2",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  },
+  {
+   "slot": "helmet",
+   "label": "Helmet",
+   "text": "Life and Resistances",
+   "life": "armour.helmet",
+   "linkWord": "helmets"
+  },
+  {
+   "slot": "gloves",
+   "label": "Gloves",
+   "text": "Life and Resistances",
+   "life": "armour.gloves",
+   "linkWord": "gloves"
+  },
+  {
+   "slot": "ring1",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  }
+ ],
+ "gearNote": "Unique items for Contagion aren’t worked out yet. The searches ask only for Life and at least one Resistance.",
+ "plays": {
+  "steps": [
+   {
+    "name": "Contagion",
+    "card": "Contagion",
+    "mark": {
+     "shape": "gem",
+     "type": "chaos"
+    },
+    "text": "Put it on one enemy in the pack."
+   },
+   {
+    "name": "Essence Drain",
+    "card": "Essence Drain",
+    "mark": {
+     "shape": "gem",
+     "type": "chaos"
+    },
+    "text": "Kill that enemy. Contagion spreads and takes Essence Drain with it."
+   }
+  ],
+  "note": "Contagion is a partner more than a main skill. Alone it is weak on a boss, which has nothing to spread to."
+ },
+ "fixes": [
+  {
+   "symptom": "It dies out after one enemy",
+   "fix": "It spreads only 1.7 metres, and only when an enemy dies with it on. Start in the middle of the pack, and add {w:Essence Drain} to kill the first one.",
+   "step": null
+  },
+  {
+   "symptom": "You run out of Mana",
+   "fix": "You’re probably casting it too often. A second cast on the same enemy adds nothing in our sums. One cast lasts {last.duration} seconds, so cast it once, move, and cast it again when it runs out. Mana lasts counts this skill alone: Despair and whatever you kill with cost Mana too.",
+   "step": null
+  },
+  {
+   "symptom": "You keep dying",
+   "fix": "See Staying alive, below. The steps here add barely any Life and no Resistances.",
+   "step": null
+  }
+ ],
+ "words": [
+  "Essence Drain",
+  "Despair"
+ ],
+ "counts": "the damage over time on the first enemy, for as long as it is kept up. The extra damage from spreading, and Decay, are not in the numbers.",
+ "sure": [
+  "Every number here is a sum, not a test. Nobody has played these steps through for us yet. Open any step to see how its number is made.",
+  "The sums are done with Path of Building, a free calculator, for a level {level} Witch with a level {gem} Contagion. Its boss has 50% Resistances, and none to Chaos. The staff is the least the search asks for. Mana counts {mana} in all, part of it from stand-in gear. Orb prices are poe.ninja’s, from {priceDate}.",
+  "The numbers are for the first enemy, before Contagion has spread. If it runs out for half the fight, count on half.",
+  "The calculator ranked what helps most. We picked these steps from its ranking and read them through once. Comet’s page was gone over step by step. This one hasn’t been yet, so treat the order as a first answer."
+ ]
+}

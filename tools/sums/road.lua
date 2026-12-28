@@ -91,6 +91,21 @@ local function stage(step)
   -- does hit x crit x chance to hit x rate give the calculator's number? what is left over is "other"
   local mine=sumAvg*r.crit.effect*(r.hitChance/100)*r.rate
   r.sumAvg=sumAvg r.other=(mine>0 and r.dps>0) and r.dps/mine or 1
+  -- a job that measures damage over time: what one enemy takes each second while the debuff is on it. One plain product.
+  if J.measure=="dot" then r.types={} r.dps=o.TotalDot or 0 r.rawDps=o.TotalDPS r.duration=o.Duration r.hitChance=100 r.crit={chance=0,mult=1,effect=1} r.dot=true local sum=0
+    for _,t in ipairs(TYPES) do local base=ms.skillData[t.."Dot"] or 0 local c=ms["dot"..t.."Cfg"] if base>0 and c then
+      local names={"Damage",t.."Damage"} if ELEM[t] then names[#names+1]="ElementalDamage" end
+      local inc=1+ms.skillModList:Sum("INC",c,unpack(names))/100 local more=ms.skillModList:More(c,unpack(names))
+      local dm=ms.skillModList:Sum("BASE",c,"DotMultiplier",t.."DotMultiplier")
+      local p={type=t,plain=true,lo=base,hi=base,inc=inc,more=more*(1+dm/100),eff=o[t.."DotEffMult"] or 1,rows={},incParts={},moreParts={}} p.avg=base*p.inc*p.more*p.eff
+      local en=build.calcsTab.mainEnv.enemyDB p.enemyRes=en and en:Sum("BASE",nil,t.."Resist")+(ELEM[t] and en:Sum("BASE",nil,"ElementalResist") or 0)
+      for _,x in ipairs(ms.skillModList:Tabulate("INC",c,unpack(names))) do if x.value~=0 then local nm,k=srcName(x.mod.source) p.incParts[#p.incParts+1]={name=nm,kind=k,value=x.value,stat=x.mod.name} end end
+      for _,x in ipairs(ms.skillModList:Tabulate("MORE",c,unpack(names))) do if x.value~=0 then local nm,k=srcName(x.mod.source) p.moreParts[#p.moreParts+1]={name=nm,kind=k,value=1+x.value/100,stat=x.mod.name} end end
+      if dm~=0 then warn[#warn+1]="a damage over time multiplier has no line of its own: "..dm end
+      r.types[#r.types+1]=p sum=sum+p.avg end end
+    r.sumAvg=sum r.other=sum>0 and r.dps/sum or 1
+    -- it is cast again only when it runs out, so that is how often the Mana is paid
+    local every=math.max(r.duration or 0,r.time) local net=every>0 and r.cost/every-r.regen or 0 r.lasts=net>0 and r.pool/net or -1 end
   local sp={} for _,x in ipairs(ms.skillModList:Tabulate("INC",cfg,"Speed")) do if x.value~=0 then local nm,k=srcName(x.mod.source) sp[#sp+1]={name=nm,kind=k,value=x.value} end end
   for _,x in ipairs(ms.skillModList:Tabulate("MORE",cfg,"Speed")) do if x.value~=0 then local nm,k=srcName(x.mod.source) sp[#sp+1]={name=nm,kind=k,value=x.value,more=true} end end
   r.speedParts=sp
@@ -108,6 +123,7 @@ for i,st in ipairs(J.steps) do
   elseif st.kind=="unique" then local found -- a unique item from the calculator's own list, at its middle rolls
     for _,it in pairs(main.uniqueDB.list) do if (it.title or it.name)==st.name then found=it end end
     if found then local raw=found.raw or (found.BuildRaw and found:BuildRaw()) equip(st.slot,raw) skill() else warn[#warn+1]="no unique item called "..st.name end
+  elseif st.kind=="partner" and st.group then J.also=J.also or {} J.also[#J.also+1]=st.group:gsub("{gem}",tostring(GL)) skill() -- a second skill the calculator counts, such as a curse
   elseif st.kind=="partner" or st.kind=="note" then -- changes no number
   else warn[#warn+1]="unknown kind of step: "..tostring(st.kind) end
   rows[#rows+1]=stage(st) end

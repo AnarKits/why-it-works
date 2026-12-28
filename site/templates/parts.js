@@ -256,6 +256,7 @@ function sumNote(sum, use) {
   let gap = false;
   for (const l of sum.links) {
     if (l.key === 'hit') first.push(N.hit);
+    else if (l.key === 'dot') first.push(N.dot);
     else if (l.key === 'inc') first.push(N.inc);
     else if (l.key === 'more') first.push(N.more);
     else if (l.key === 'resist') first.push(N.resist);

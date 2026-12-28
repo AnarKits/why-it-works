@@ -45,6 +45,7 @@ const GLOSSARY = {
   howMadeAlone: (n, skill) => `How ${n} is made, with ${skill} alone`,
   result: 'Damage a second',
   sumNoteEnd: 'The calculator rounds as it goes, so your sum can land a few points off.',
+  listNoteOverTime: 'Damage is what one enemy takes each second while it lasts, against a boss. Each number counts the steps above it as done. Mana lasts: how long you can go on casting it again each time it runs out, with no flask and no other skill.',
   listNote: 'Damage is per second, against a boss. Each number counts the steps above it as done. Mana lasts: how long you can cast without stopping before your own Mana runs out, with no flask.',
   endsUp: 'What you end up with',
   inSockets: skill => `In ${skill}'s sockets`,
@@ -139,7 +140,7 @@ const WORKING = {
   stepsAre: (ns, label) => `Steps ${ns.slice(0, -1).join(', ')} and ${ns[ns.length - 1]} are ${label}.`,
   // the sum note, sentence by sentence (writing.md 3.8 to 3.10); only the parts a sum really has are said
   noteParts: {
-    hit: 'The hit', inc: 'times increases', more: 'times multipliers', resist: 'times what the boss lets through',
+    hit: 'The hit', dot: 'What it takes each second', inc: 'times increases', more: 'times multipliers', resist: 'times what the boss lets through',
     onTop: types => `Add the ${types.join(' and the ')} on top.`, then: 'Then',
     crit: 'times critical hits', hitChance: 'times chance to hit',
     time: use => `divided by the ${use === 'cast' ? 'cast' : 'attack'} time`,

@@ -1,0 +1,144 @@
+{
+ "id": "essence-drain",
+ "class": "Witch",
+ "skill": "Essence Drain",
+ "weaponWord": "staff",
+ "measure": "dot",
+ "levels": {
+  "41": {
+   "gemLevel": 11,
+   "mods": [
+    "+450 to maximum Life",
+    "+150 to maximum Mana",
+    "40% increased Mana Regeneration Rate"
+   ],
+   "items": {
+    "Weapon 1": "Rarity: RARE\nPlain Staff\nChiming Staff\nImplicits: 0\n44% more Spell Damage\n+2 to Level of all Chaos Spell Skills\n19% increased Cast Speed"
+   },
+   "search": {
+    "category": "weapon.staff",
+    "rarity": "nonunique",
+    "stats": [
+     [
+      "explicit.stat_4226189338",
+      2
+     ],
+     [
+      "explicit.stat_2886964002",
+      44
+     ],
+     [
+      "explicit.stat_2891184298",
+      19
+     ]
+    ]
+   }
+  },
+  "52": {
+   "gemLevel": 13,
+   "mods": [
+    "+650 to maximum Life",
+    "+225 to maximum Mana",
+    "40% increased Mana Regeneration Rate"
+   ],
+   "items": {
+    "Weapon 1": "Rarity: RARE\nPlain Staff\nChiming Staff\nImplicits: 0\n51% more Spell Damage\n+2 to Level of all Chaos Spell Skills\n24% increased Cast Speed"
+   },
+   "search": {
+    "category": "weapon.staff",
+    "rarity": "nonunique",
+    "stats": [
+     [
+      "explicit.stat_4226189338",
+      2
+     ],
+     [
+      "explicit.stat_2886964002",
+      51
+     ],
+     [
+      "explicit.stat_2891184298",
+      24
+     ]
+    ]
+   }
+  },
+  "65": {
+   "gemLevel": 14,
+   "mods": [
+    "+900 to maximum Life",
+    "+300 to maximum Mana",
+    "40% increased Mana Regeneration Rate"
+   ],
+   "items": {
+    "Weapon 1": "Rarity: RARE\nPlain Staff\nChiming Staff\nImplicits: 0\n58% more Spell Damage\n+2 to Level of all Chaos Spell Skills\n29% increased Cast Speed"
+   },
+   "search": {
+    "category": "weapon.staff",
+    "rarity": "nonunique",
+    "stats": [
+     [
+      "explicit.stat_4226189338",
+      2
+     ],
+     [
+      "explicit.stat_2886964002",
+      58
+     ],
+     [
+      "explicit.stat_2891184298",
+      29
+     ]
+    ]
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "contagion",
+   "kind": "partner",
+   "name": "Contagion"
+  },
+  {
+   "kind": "item",
+   "slot": "Weapon 1",
+   "name": "A staff for Chaos spells",
+   "id": "staff"
+  },
+  {
+   "kind": "support",
+   "name": "Considered Casting"
+  },
+  {
+   "kind": "support",
+   "name": "Swift Affliction I"
+  },
+  {
+   "kind": "support",
+   "name": "Deliberation"
+  },
+  {
+   "kind": "support",
+   "name": "Acrimony"
+  },
+  {
+   "id": "despair",
+   "kind": "partner",
+   "name": "Despair",
+   "group": "Despair {gem}/0 1"
+  },
+  {
+   "kind": "passive",
+   "name": "Raw Destruction"
+  },
+  {
+   "kind": "passive",
+   "name": "Entropy"
+  },
+  {
+   "kind": "passive",
+   "name": "Spiral into Insanity"
+  }
+ ],
+ "part": 2
+}

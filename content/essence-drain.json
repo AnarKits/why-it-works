@@ -1,0 +1,264 @@
+{
+ "slug": "essence-drain",
+ "kind": "skill",
+ "name": "Essence Drain",
+ "class": "Witch",
+ "type": "chaos",
+ "use": "cast",
+ "weaponWord": "staff",
+ "review": "light",
+ "workedOn": "2026-12-28",
+ "lead": "A dark bolt that leaves an enemy rotting for seconds after it lands.",
+ "facts": [
+  [
+   "Kind",
+   "Chaos spell that deals damage over time. {w:Essence Drain|Read it in the game’s words}"
+  ],
+  [
+   "One cast",
+   "takes {first.time} seconds and rots the enemy for {first.duration} seconds"
+  ],
+  [
+   "Damage before",
+   "{first.dps} a second, with Essence Drain at level {gem} and nothing helping it"
+  ],
+  [
+   "Damage after",
+   "{last.dps} a second once every step is done"
+  ],
+  [
+   "The steps take",
+   "a staff, four support gems, one curse, {points} passive points and about {exBefore} Exalted in orbs"
+  ],
+  [
+   "They leave out",
+   "staying alive, the bolt’s own hit, and Contagion’s damage on top"
+  ]
+ ],
+ "steps": [
+  {
+   "id": "contagion",
+   "kind": "partner",
+   "name": "Cast Contagion first",
+   "card": "Contagion",
+   "type": "chaos",
+   "short": "Partner skill",
+   "adds": "the start",
+   "why": "Contagion is what clears the pack. If an enemy dies with both on it, Contagion spreads itself and Essence Drain to enemies nearby.",
+   "catch": "It adds nothing on one enemy in these numbers. Contagion’s own damage is on its own page.",
+   "costs": "A second skill to cast before each Essence Drain."
+  },
+  {
+   "id": "staff",
+   "kind": "weapon",
+   "name": "Get a staff for Chaos spells",
+   "short": "Both hands",
+   "why": "The staff’s line reads “more Spell Damage”, which multiplies everything else, and Essence Drain’s own text says Spell Damage applies to its damage over time. Two extra levels lift the base from {prev.lo} to {lo} a second.",
+   "catch": "Both hands, so no shield or focus.",
+   "costs": "What a staff like this costs changes by the day. The search shows it."
+  },
+  {
+   "kind": "support",
+   "name": "Considered Casting",
+   "why": "35% more damage.",
+   "catch": "It casts 15% slower. One cast takes {time} seconds, up from {prev.time}.",
+   "short": "Slower to cast"
+  },
+  {
+   "kind": "support",
+   "name": "Swift Affliction I",
+   "why": "30% more damage while it lasts.",
+   "catch": "It lasts {duration} seconds, down from {prev.duration}, so you cast it again sooner.",
+   "short": "Lasts less time"
+  },
+  {
+   "kind": "support",
+   "name": "Deliberation",
+   "why": "A fifth more damage.",
+   "catch": "You move slower while you cast it.",
+   "orb": "lesser"
+  },
+  {
+   "kind": "support",
+   "name": "Acrimony",
+   "why": "A fifth more damage over time. Enemies under it also stop regenerating Life.",
+   "catch": "One cast now costs {cost} Mana, up from {prev.cost}.",
+   "orb": "greater"
+  },
+  {
+   "id": "despair",
+   "kind": "partner",
+   "name": "Curse the boss with Despair",
+   "card": "Despair",
+   "type": "chaos",
+   "short": "Partner skill",
+   "why": "It lowers Chaos Resistance, so your damage over time lands harder.",
+   "catch": "It lands 1.5 seconds after you cast it and wears off, so cast it again. Path of Building counts a curse at half strength against a boss: it does more to everything else.",
+   "costs": "A second skill to cast. Its own Mana cost is not in the numbers."
+  },
+  {
+   "kind": "passive",
+   "name": "Raw Destruction"
+  },
+  {
+   "kind": "passive",
+   "name": "Entropy",
+   "note": "It also makes the debuff last longer: {duration} seconds, up from {prev.duration}."
+  },
+  {
+   "kind": "passive",
+   "name": "Spiral into Insanity",
+   "note": "Its second line does nothing for damage."
+  }
+ ],
+ "sockets": [
+  {
+   "skill": "Essence Drain",
+   "type": "chaos",
+   "supports": "steps"
+  },
+  {
+   "skill": "Contagion",
+   "type": "chaos",
+   "supports": [],
+   "note": "Its own page has its steps."
+  },
+  {
+   "skill": "Despair",
+   "type": "chaos",
+   "supports": [],
+   "note": "What goes in its sockets isn’t worked out yet."
+  }
+ ],
+ "gear": [
+  {
+   "slot": "weapon",
+   "label": "Weapon",
+   "text": "Staff with +2 to Chaos spells",
+   "sub": "Step {wstep}.",
+   "trade": "weapon"
+  },
+  {
+   "slot": "offhand",
+   "label": "Off hand",
+   "text": "Taken by the staff"
+  },
+  {
+   "slot": "body",
+   "label": "Body armour",
+   "text": "Life and Resistances",
+   "life": "armour.chest",
+   "linkWord": "body armour"
+  },
+  {
+   "slot": "belt",
+   "label": "Belt",
+   "text": "Life and Resistances",
+   "life": "accessory.belt",
+   "linkWord": "belts"
+  },
+  {
+   "slot": "boots",
+   "label": "Boots",
+   "text": "Life and Resistances",
+   "life": "armour.boots",
+   "linkWord": "boots"
+  },
+  {
+   "slot": "amulet",
+   "label": "Amulet",
+   "text": "Life and Resistances",
+   "life": "accessory.amulet",
+   "linkWord": "amulets"
+  },
+  {
+   "slot": "ring2",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  },
+  {
+   "slot": "helmet",
+   "label": "Helmet",
+   "text": "Life and Resistances",
+   "life": "armour.helmet",
+   "linkWord": "helmets"
+  },
+  {
+   "slot": "gloves",
+   "label": "Gloves",
+   "text": "Life and Resistances",
+   "life": "armour.gloves",
+   "linkWord": "gloves"
+  },
+  {
+   "slot": "ring1",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  }
+ ],
+ "gearNote": "Unique items for Essence Drain aren’t worked out yet. The searches ask only for Life and at least one Resistance.",
+ "plays": {
+  "steps": [
+   {
+    "name": "Contagion",
+    "card": "Contagion",
+    "mark": {
+     "shape": "gem",
+     "type": "chaos"
+    },
+    "text": "Put it on one enemy in the pack."
+   },
+   {
+    "name": "Essence Drain",
+    "card": "Essence Drain",
+    "mark": {
+     "shape": "gem",
+     "type": "chaos"
+    },
+    "text": "Hit the same enemy. When it dies, both spread to the enemies around it."
+   },
+   {
+    "name": "Despair",
+    "card": "Despair",
+    "mark": {
+     "shape": "gem",
+     "type": "chaos"
+    },
+    "text": "For a boss: curse it, then keep Essence Drain on it."
+   }
+  ],
+  "note": "Between casts you’re free to move. The damage keeps going without you."
+ },
+ "fixes": [
+  {
+   "symptom": "It doesn’t spread",
+   "fix": "The enemy has to die while {w:Contagion} is still on it. Cast Contagion first, on something you can kill quickly.",
+   "step": 1
+  },
+  {
+   "symptom": "You run out of Mana",
+   "fix": "You’re probably casting it too often. A second cast on the same enemy adds nothing in our sums. One cast lasts {last.duration} seconds, so cast it once, move, and cast it again when it runs out. Mana lasts counts this skill alone: Contagion and Despair cost Mana too.",
+   "step": null
+  },
+  {
+   "symptom": "You keep dying",
+   "fix": "See Staying alive, below. The steps here add barely any Life and no Resistances.",
+   "step": null
+  }
+ ],
+ "words": [
+  "Contagion",
+  "Despair"
+ ],
+ "counts": "the damage over time on one enemy, for as long as it is kept up. The bolt’s own hit, Decay and Contagion’s damage are not in the numbers.",
+ "sure": [
+  "Every number here is a sum, not a test. Nobody has played these steps through for us yet. Open any step to see how its number is made.",
+  "The sums are done with Path of Building, a free calculator, for a level {level} Witch with a level {gem} Essence Drain. Its boss has 50% Resistances, and none to Chaos. The staff is the least the search asks for. Mana counts {mana} in all, part of it from stand-in gear. Orb prices are poe.ninja’s, from {priceDate}.",
+  "The numbers are for one enemy with Essence Drain on it the whole time. If it runs out for half the fight, count on half.",
+  "The calculator ranked what helps most. We picked these steps from its ranking and read them through once. Comet’s page was gone over step by step. This one hasn’t been yet, so treat the order as a first answer."
+ ]
+}
