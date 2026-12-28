@@ -1,0 +1,241 @@
+{
+ "slug": "cyclone",
+ "kind": "skill",
+ "name": "Cyclone",
+ "class": "Duelist",
+ "type": "physical",
+ "use": "attack",
+ "weaponWord": "two-handed sword",
+ "review": "light",
+ "statusNote": "Lightly reviewed: the steps come from a ranking and were read through once.",
+ "lead": "Spin through a pack with your sword out, hitting everything around you.",
+ "facts": [
+  [
+   "Kind",
+   "Physical sword attack. You hold the button and keep spinning. {w:Cyclone|Read it in the game’s words}"
+  ],
+  [
+   "One hit",
+   "takes {first.time} seconds"
+  ],
+  [
+   "Damage before",
+   "{first.dps} a second, with the two-handed sword in step 1 and nothing else helping"
+  ],
+  [
+   "Damage after",
+   "{r10.dps} a second once every step is done, or {last.dps} with a costly fifth socket"
+  ],
+  [
+   "The steps take",
+   "a two-handed sword, four support gems, {points} passive points and about {exBefore} Exalted in orbs"
+  ],
+  [
+   "They leave out",
+   "staying alive, blood waves and sand disks, and Accuracy from gear: {last.hitChance} in 100 hits land"
+  ]
+ ],
+ "steps": [
+  {
+   "id": "weapon",
+   "kind": "weapon",
+   "name": "Get a two-handed sword with Physical Damage",
+   "short": "The start",
+   "adds": "the start",
+   "why": "An attack hits with its weapon’s damage, so every later step multiplies the two-handed sword’s Physical lines. With this sword one hit of the spin carries {lo} to {hi} Physical damage: about half a normal swing, but many times faster.",
+   "catch": "Both hands, so no shield.",
+   "costs": "What a two-handed sword like this costs changes by the day. The search shows it.",
+   "get": "The search under “What you wear” finds one for your level."
+  },
+  {
+   "kind": "support",
+   "name": "Concentrated Area",
+   "short": "Half the area",
+   "why": "Half the area, for 30% more damage from the spin.",
+   "catch": "You have to spin closer to them. Take it out for clearing if packs slip past the edge."
+  },
+  {
+   "kind": "support",
+   "name": "Fire Attunement",
+   "why": "Adds a quarter of the hit again as Fire damage. Small, fast hits lose a lot to Armour, and Armour does nothing against Fire. That is why it helps this skill so much.",
+   "catch": "It halves Cold and Lightning damage, so only Cold or Lightning lines on your sword would lose by it.",
+   "orb": "lesser"
+  },
+  {
+   "kind": "support",
+   "name": "Heightened Accuracy I",
+   "why": "Half as much Accuracy again, so {hitChance} in 100 attacks land instead of {prev.hitChance}.",
+   "catch": "Probably worth less once your gear has Accuracy of its own.",
+   "short": "A little more Mana",
+   "orb": "lesser"
+  },
+  {
+   "kind": "support",
+   "name": "Chaos Attunement",
+   "why": "Adds a fifth of the hit again as Chaos damage, which this page’s boss doesn’t resist and Armour doesn’t stop.",
+   "catch": null,
+   "orb": "greater"
+  },
+  {
+   "kind": "passive",
+   "name": "Armed to the Teeth",
+   "note": "Its Critical Hit line is for one-handed weapons only. Its Area line widens the skill and is not in the numbers."
+  },
+  {
+   "kind": "passive",
+   "name": "Heavy Weaponry",
+   "note": "Its Stun Buildup line is not in the numbers."
+  },
+  {
+   "kind": "passive",
+   "name": "Overwhelm",
+   "note": "Its Stun Buildup line is not in the numbers."
+  },
+  {
+   "kind": "passive",
+   "name": "Curved Weapon"
+  },
+  {
+   "kind": "passive",
+   "name": "Unerring Impact",
+   "note": "Its extra Strike range is not in the numbers."
+  },
+  {
+   "kind": "support",
+   "name": "Rapid Attacks I",
+   "why": "You spin 15% faster, before your other speed is counted in.",
+   "catch": "It suits you more in a fight you can stay in than in one you have to leave.",
+   "orb": "perfect",
+   "optional": true
+  }
+ ],
+ "sockets": [
+  {
+   "skill": "Cyclone",
+   "type": "physical",
+   "supports": "steps"
+  }
+ ],
+ "gear": [
+  {
+   "slot": "weapon",
+   "label": "Weapon",
+   "text": "Two-handed sword with Physical Damage",
+   "sub": "Step {wstep}.",
+   "trade": "weapon"
+  },
+  {
+   "slot": "offhand",
+   "label": "Off hand",
+   "text": "Taken by the two-handed sword"
+  },
+  {
+   "slot": "body",
+   "label": "Body armour",
+   "text": "Life and Resistances",
+   "life": "armour.chest",
+   "linkWord": "body armour"
+  },
+  {
+   "slot": "helmet",
+   "label": "Helmet",
+   "text": "Life and Resistances",
+   "life": "armour.helmet",
+   "linkWord": "helmets"
+  },
+  {
+   "slot": "gloves",
+   "label": "Gloves",
+   "text": "Life and Resistances",
+   "life": "armour.gloves",
+   "linkWord": "gloves"
+  },
+  {
+   "slot": "boots",
+   "label": "Boots",
+   "text": "Life and Resistances",
+   "life": "armour.boots",
+   "linkWord": "boots"
+  },
+  {
+   "slot": "belt",
+   "label": "Belt",
+   "text": "Life and Resistances",
+   "life": "accessory.belt",
+   "linkWord": "belts"
+  },
+  {
+   "slot": "amulet",
+   "label": "Amulet",
+   "text": "Life and Resistances",
+   "life": "accessory.amulet",
+   "linkWord": "amulets"
+  },
+  {
+   "slot": "ring1",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  },
+  {
+   "slot": "ring2",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  }
+ ],
+ "gearNote": "The searches ask only for Life and at least one Resistance. Accuracy on your gear would land more attacks: the sums count none.",
+ "plays": {
+  "steps": [
+   {
+    "name": "Cyclone",
+    "card": "Cyclone",
+    "mark": {
+     "shape": "gem",
+     "type": "physical"
+    },
+    "text": "Hold it down and steer through the pack. Spinning over burning, chilled or shocked ground adds that element to it. That isn’t in the numbers."
+   }
+  ],
+  "note": "It keeps you moving while you hit. What you pay is Mana, every second you spin."
+ },
+ "fixes": [
+  {
+   "symptom": "It feels weak on a boss",
+   "fix": "Its hits are small, and Armour takes most from small hits. The Fire and Chaos steps are the ones that get past Armour, so take those first.",
+   "step": null
+  },
+  {
+   "symptom": "You miss a lot",
+   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land. These steps bring that to {last.hitChance}, and Accuracy on gear raises it further. The sums count none.",
+   "step": 4
+  },
+  {
+   "symptom": "You run out of Mana",
+   "fix": "It drinks Mana for as long as you spin. Stop between packs and it comes back, or drink a Mana flask.",
+   "step": null
+  },
+  {
+   "symptom": "You keep dying",
+   "fix": "See Staying alive, below. The steps here add barely any Life and no Resistances.",
+   "step": null
+  }
+ ],
+ "sure": [
+  "Every number here is a sum, not a test. Nobody has played these steps through for us yet. Open any step to see how its number is made.",
+  "The sums are done with Path of Building, a free calculator, for a level {level} {class} with a level {gem} Cyclone, against a boss with 50% Resistances. The two-handed sword is the least the search asks for. The sums count no Accuracy from gear, so once you have some, more of your attacks will land than they say. Your Mana is counted as {mana} in all, part of it from stand-in gear. Orb prices are poe.ninja’s, from {priceDate}.",
+  "The calculator ranked what helps most. We picked these steps from its ranking and read them through once. Comet’s page was gone over step by step. This one hasn’t been yet, so treat the order as a first answer."
+ ],
+ "words": [
+  "Cyclone",
+  "Channelling",
+  "Accuracy"
+ ],
+ "counts": "the spin on one enemy, held down the whole time. The blood waves, sand disks and burning, chilled or shocked ground are not in the numbers.",
+ "workedOn": "2026-12-28",
+ "otherFrom": 4,
+ "otherLabel": "Aftershocks",
+ "otherDetail": "One slam in four lands again, ×1.25 on average."
+}
