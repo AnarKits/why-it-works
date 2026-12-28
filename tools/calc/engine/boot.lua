@@ -16,8 +16,8 @@ local real=dofile
 dofile=function(p) if p=="HeadlessWrapper.lua" then return end local n=p:match("[^/]*$") if not src[n] then return real(p) end
   if not done[n] then done[n]={assert(loadstring(src[n],"@"..n))()} end return done[n][1] end
 local serve=assert(loadfile(WHERE.."treeserver.lua")) local dk=require("dkjson") local answer
-function JOB(text,lv) dofile("part.lua")({},1) serve(text,lv) answer=ASK if launch.promptMsg then error(launch.promptMsg) end
-  ASK=function(line) if line:sub(1,1)=="@" then return JOB(line:sub(5),line:sub(2,3)) end local r=answer(line) if launch.promptMsg then error(launch.promptMsg) end return r end return OUT end
+function JOB(text,lv) launch.promptMsg=nil dofile("part.lua")({},1) serve(text,lv) answer=ASK if launch.promptMsg then error(launch.promptMsg) end
+  ASK=function(line) if line:sub(1,1)=="@" then return JOB(line:sub(5),line:sub(2,3)) end launch.promptMsg=nil local r=answer(line) if launch.promptMsg then error(launch.promptMsg) end return r end return OUT end
 function ASK(line) if line:sub(1,2)=="@@" then assert(loadstring(line:sub(3)))() return "{}" end return JOB(line:sub(5),line:sub(2,3)) end
 -- files Path of Building opens again later: kept compiled, so a picture of the memory needs no files
 do local lf,kept=loadfile,{} for _,n in ipairs({"Modules/CalcBreakdown.lua","Classes/PopupDialog.lua"}) do kept[n]=assert(lf(n)) end

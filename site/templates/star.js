@@ -11,6 +11,8 @@ const RATE = require('../static/rate');
 const T = W.RATE, esc = P.esc, AXES = RATE.AXES;
 const star = require('../static/star-draw')(T, esc);
 
+const { openAt } = require('./calc');
+
 const badge = r => `<span class="tier"><b>${esc(r.tier)}</b>${r.floor ? `<span>${esc(T.atLeast)}</span>` : ''}</span>`;
 
 // the panel on a skill's page and on a build's. o.line: what was rated
@@ -22,7 +24,7 @@ function starPanel(name, e, o) {
   return `${head(`<span class="panel-note"><a href="how.html#how-tiers">${esc(T.how)}</a></span>`)}
 <div class="rated-top"><p class="rated-tier">${badge(r)}${r.good.map(g => `<span class="rated-good">${esc(T.good[g])}</span>`).join('')}</p>${star(name, r, { size: 280, names: true, white: r.white })}</div>
 <dl class="rated-why">${AXES.map(k => `<div><dt>${esc(T.axes[k])}</dt><dd>${esc(T.text[k](r, e))}</dd></div>`).join('')}</dl>
-<div class="panel-foot">${x.line ? `<p>${esc(x.line)}</p>` : ''}${x.calc ? `<p><a href="calculator.html#${esc(x.calc)}">${esc(W.CALC.try)}</a></p>` : ''}${r.floor ? `<p>${esc(T.floor)}</p>` : ''}${n ? `<p>${esc(T.next(n, r.avg) + T.low(n, low))}</p>` : ''}
+<div class="panel-foot">${x.line ? `<p>${esc(x.line)}</p>` : ''}${x.calc ? `<p><a href="${esc(r.key === 'tough' ? openAt(x.jobs, x.calc, 'tough') : `calculator.html#${x.calc}`)}">${esc(W.CALC.try)}</a></p>` : ''}${r.floor ? `<p>${esc(T.floor)}</p>` : ''}${n ? `<p>${esc(T.next(n, r.avg) + T.low(n, low))}</p>` : ''}
 ${r.kept ? `<p><b>${esc(T.gear(r.kept))}.</b> ${esc(T.gearLine(r.kept, r.white.tier, r.tier))}</p>` : ''}
 <p>${esc(r.other ? `${T.trees(r.key, r.tier, r.other.tier)} ` : '')}${esc(T.basis)}</p></div>
 </section>`;

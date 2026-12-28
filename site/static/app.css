@@ -1028,3 +1028,26 @@ h1 .is-unique { color: var(--unique-text); }
 .home-builds { display: flex; flex-wrap: wrap; column-gap: var(--s5); row-gap: var(--s3); }
 .calc-pick #c-level { flex: 0 0 76px; }
 @media (max-width: 719px) { .calc-pick { flex-wrap: wrap; } .calc-pick #c-skill { flex: 1 1 calc(100% - 60px); } }
+.calc-mine { max-width: 640px; margin-bottom: var(--s3); font: 400 13px/18px var(--sans); }
+.calc-mine summary { cursor: pointer; font: 500 15px/22px var(--sans); padding: 6px 0; text-decoration: underline; text-underline-offset: 3px; width: fit-content; }
+.calc-mine .panel-line { padding-left: 0; padding-right: 0; }
+.calc-mine .calc-form { padding: 0; }
+.calc-mine textarea { width: 100%; }
+#c-own .calc-gem { grid-template-columns: auto minmax(0, 1fr); border-top: 0; }
+#c-link { margin-right: 12px; }
+
+/* a build’s link into the calculator is a whole sentence, so it may wrap */
+.page-build .panel-line a[href^="calculator.html"] { white-space: normal; }
+
+/* what helps most: some rows have a button and some have none, so the figures keep one column */
+#c-most-found .calc-list li { grid-template-columns: minmax(0, 1fr) auto minmax(44px, auto); }
+#c-most-found .calc-list + .calc-say { margin-top: var(--s4); }
+/* on a phone the ways to the other pages stand on a line of their own under the search, so none has to be left out */
+@media (max-width: 719px) {
+  .bar-in { height: auto; flex-wrap: wrap; row-gap: 0; padding-top: 4px; }
+  .bar .search, .bar .search-off { flex: 1 1 0; }
+  .bar-in::after { content: ""; flex: 0 0 100%; order: 1; }
+  .bar-tiers, .bar-builds, .bar-calc, .bar-how { display: inline-block; order: 2; padding: 8px 0 10px; font: 400 13px/18px var(--sans); color: var(--text-2); white-space: nowrap; }
+}
+/* the start's name stands above its dot there: the picture is small, and beside it the path runs through the name */
+@media (max-width: 719px) { .t-label-start.t-l { transform: translate(-85%, calc(-100% - 8px)); } .t-label-start.t-r { transform: translate(-15%, calc(-100% - 8px)); } }

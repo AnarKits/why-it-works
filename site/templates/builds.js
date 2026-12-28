@@ -16,6 +16,7 @@ const { starPanel, badge } = require('./star');
 const { wearPanel } = require('./skill');
 const { rate } = require('../static/rate');
 const MIN = require('./minions');
+const { openAt } = require('./calc');
 
 const esc = P.esc;
 const B = W.BUILDS;
@@ -47,7 +48,7 @@ function buildStar(b, site) {
   if (x.setup) return MIN.setupPanel(site.setups, x.setup, site, {}) + '\n' + MIN.givePanel(site.setups, x.setup, site, 'give', 5) + `\n<p class="np-out"><a href="minions.html#${esc(x.setup)}-give">${esc(W.MINIONS.toBuild)}</a></p>`;
   if (!e) return starPanel(b.name, { skip: x.no });
   const cls = site.classOf[x];
-  return starPanel(b.name, e, { line: cls === b.cls ? W.RATE.build(e.skill) : W.RATE.buildOther(e.skill, cls, b.cls), calc: x });
+  return starPanel(b.name, e, { line: cls === b.cls ? W.RATE.build(e.skill) : W.RATE.buildOther(e.skill, cls, b.cls), calc: x, jobs: site.calc });
 }
 
 function row(b, site) {
@@ -82,7 +83,7 @@ function buildPage(b, data, site, pages) {
   const near = (b.near ? b.near.slugs : []).map(s => pages.find(p => p.slug === s)).filter(Boolean);
   const skills = b.parts.map(x => {
     const page = worked.find(p => p.name === x.name);
-    const link = page ? `<a href="${esc(page.slug)}.html">${esc(B.toSteps(x.name))}</a>` : MIN_OF[x.name] ? `<a href="#give">${esc(W.MINIONS[MIN_OF[x.name]].giveHead)}</a>` : `<span class="suit-state">${esc(W.notWorked)}</span>`;
+    const link = page ? `<a href="${esc(page.slug)}.html">${esc(B.toSteps(x.name))}</a>` : MIN_OF[x.name] ? `<a href="#give">${esc(W.MINIONS[MIN_OF[x.name]].giveHead)}</a>` : `<span class="suit-state">${esc(x.adds ? W.noPage : W.notWorked)}</span>`;
     return li(P.mark('gem', { type: types[x.name] }), x, `${esc(x.text)} ${x.adds ? `${esc(B.partAdds(x.adds))} ` : ''}${x.say ? `${esc(x.say)} ` : ''}${x.from ? `${esc(B.from(x.from.item, b.asc))} ${P.markedName(x.from.name, null, ctx, { mark: '' })}. ` : ''}${link}`);
   }).join('\n');
   const facts = [[B.cls, `${b.cls}, ${b.asc}`], [B.weapon, b.weapon]];
@@ -129,7 +130,7 @@ ${steps ? panel('build-steps', B.stepsHead, (b.stepsNote ? `<p class="panel-line
 ${full}
 ${wear}
 ${near.length ? panel('build-near', b.near.head, `<div class="sure"><p>${esc(b.near.text)}</p>${near.map(p => `<p><a href="${esc(p.slug)}.html">${esc(p.name)}</a></p><p class="near-lead">${esc(p.lead)}${p.full ? ` ${esc(B.tree(P.dmg(p.full.plans[0].d), p.full.points, p.burst, p.given))} <a href="${esc(p.slug)}.html#full">${esc(B.seeTree)}</a>` : ''}</p>`).join('')}</div>`) : ''}
-${nodes ? panel('build-nodes', B.nodesHead(b.asc), `<ul class="suits">${nodes}</ul>${b.onTree.length ? `<p class="panel-line">${esc(B.onTree(b.onTree.map(x => [x.name, P.dmg(x.d), P.dmg(x.with)]), b.onTree[0].points, b.onTree[0].over, b.nodes.length, b.onTree[0].choice, b.onTree[0].uncounted, b.onTree.every(x => x.with < x.d), mixedTree(b.onTree)))}</p>` : ''}${counted ? `<p class="panel-foot">${esc(bare ? `${B.addsLine} ${B.addsNone}` : B.addsLine)}</p>` : ''}`) : ''}
+${nodes ? panel('build-nodes', B.nodesHead(b.asc), `<ul class="suits">${nodes}</ul>${b.onTree.length ? `<p class="panel-line">${esc(B.onTree(b.onTree.map(x => [x.name, P.dmg(x.d), P.dmg(x.with)]), b.onTree[0].points, b.onTree[0].over, b.nodes.length, b.onTree[0].choice, b.onTree[0].uncounted, b.onTree.every(x => x.with < x.d), mixedTree(b.onTree)))}</p>` : ''}${b.onTree.length ? b.onTree.map(x => `<p class="panel-line"><a href="${esc(openAt(site.calc, x.slug, 'hard', b.asc, x.ids))}">${esc(B.open(x.name))}</a></p>`).join('') : ''}${counted ? `<p class="panel-foot">${esc(bare ? `${B.addsLine} ${B.addsNone}` : B.addsLine)}</p>` : ''}`) : ''}
 ${uniques ? panel('build-items', B.itemsHead, `<ul class="suits">${uniques}</ul>`) : ''}
 ${panel('build-older', B.olderHead, `<div class="sure"><p>${esc(b.older.text)}</p>${b.older.links.map(l => `<p>${P.outLink(l[1], l[0])}</p>`).join('')}</div>`)}
 ${panel('build-sure', W.sure, `<div class="sure"><p>${esc(B.played(b.pct, P.num(b.chars), b.plural, data.source.date))}</p><p>${P.outLink(data.source.url, data.source.name)}</p>${b.caution ? `<p>${esc(b.caution)}</p>` : ''}<p>${esc(B.missing)}</p><ul class="build-miss">${b.missing.map(m => `<li>${esc(m)}</li>`).join('')}</ul></div>`)}

@@ -398,7 +398,7 @@ function skillPage(page, site) {
   const tree = treePanel(page, ctx, W.pointsInAll(P.num((page.byLevel[top].totals || {}).points || 0)));
   const full = fullPanel(page, ctx);
   const plays = playsPanel(page, ctx);
-  const rated = site && site.ratings && site.ratings.skills[page.slug], star = rated ? starPanel(page.name, rated, { calc: page.slug }) : '', tier = rated && !rated.skip ? rate(rated) : null;
+  const rated = site && site.ratings && site.ratings.skills[page.slug], star = rated ? starPanel(page.name, rated, { calc: page.slug, jobs: site.calc }) : '', tier = rated && !rated.skip ? rate(rated) : null;
 
   const sections = levels.map(L => {
     const isTop = L === top;

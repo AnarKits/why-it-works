@@ -176,7 +176,7 @@ function build(opts) {
     .map(n => { const p = pages.find(x => x.slug === n.slug); return Object.assign({}, n, { lead: p.lead, weapon: p.weaponWord || null }); }); // only the home list shows these
   const ratings = readJson(path.join(dataDir, 'ratings.json'));
   const setups = readJson(path.join(dataDir, 'setups.json'));
-  const site = { setups, wear: readJson(path.join(dataDir, 'wear.json')), ratings, classOf: Object.fromEntries(pages.map(p => [p.slug, p.class])), names, worked, tried: tried.items, byName: new Map(names.map(n => [n.name, n])) };
+  const site = { setups, calc: readJson(path.join(dataDir, 'calc.json')), wear: readJson(path.join(dataDir, 'wear.json')), ratings, classOf: Object.fromEntries(pages.map(p => [p.slug, p.class])), names, worked, tried: tried.items, byName: new Map(names.map(n => [n.name, n])) };
 
   // the pages
   for (const page of pages) {
@@ -213,7 +213,7 @@ function build(opts) {
   for (const f of fs.readdirSync(path.join(staticDir, 'calc'))) fs.copyFileSync(path.join(staticDir, 'calc', f), path.join(calcDir, f));
   for (const f of ['rate.js', 'star-draw.js']) fs.copyFileSync(path.join(staticDir, f), path.join(calcDir, f));
   // what the site says about each skill's scores is the same here as on its own page
-  const calc = readJson(path.join(dataDir, 'calc.json'));
+  const calc = site.calc;
   for (const k of Object.keys(ratings.skills)) if (!calc[k]) throw new Error(`data/calc.json has no ${k}: run tools/calc/skills.py`);
   write(path.join(calcDir, 'skills.json'), JSON.stringify(calc));
   write(path.join(outDir, 'calculator.html'), calcPage(calc));

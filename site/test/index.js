@@ -869,7 +869,7 @@ test('builds: the ascendancy passives on the full tree are the sums\u2019 own fi
     else assert.strictEqual(x.with < x.d, html.includes('on the full tree, they cost damage'), x.name + ': a loss is called one');
     assert.ok(html.replace(/ (up|down) from/g, ' from').includes(`${x.name} from ${Math.round(x.d).toLocaleString('en-US')} to ${Math.round(x.with).toLocaleString('en-US')}`), x.name);
   }
-  assert.equal(seen, 12);
+  assert.equal(seen, 13);
 });
 
 test('a skill that brings Minions counts them: one of them times how many the Spirit pays for', () => {
@@ -1088,7 +1088,8 @@ test('calculator: every worked skill is on it, and starts with the scores its ow
     const e = RATINGS.skills[i], tree = JSON.parse(fs.readFileSync(path.join(DATA, 'sums', 'tree', i + '.json'), 'utf8'));
     for (const k of Object.keys(x.rate)) assert.deepStrictEqual(x.rate[k], e[k], `${i} ${k}: run tools/calc/skills.py again`);
     if (e.skip) continue;
-    assert.ok(html[i + '.html'].includes(`calculator.html#${i}"`), i);
+    const key = require('../static/rate').rate(e).key, m = html[i + '.html'].match(new RegExp(`calculator\\.html#${i}(?:~65\\.([\\w-]+))?"`)); assert.ok(m, i); // the link opens the tree that was rated
+    assert.strictEqual(m[1] ? JSON.parse(require('zlib').inflateSync(Buffer.from(m[1], 'base64url'))).t : 'hard', key, i);
     tree.plans.forEach((p, n) => {
       const a = RATE.one(x.rate, RATE.plan(x, p.figures)), b = RATE.one(e, e.plans[n]);
       assert.strictEqual(a.tier, b.tier, i);
@@ -1160,4 +1161,89 @@ test('calculator: a pasted piece counts once, brings nothing of the piece before
   assert.strictEqual(s.put({ any: wall }).bad, 'hands'); s.put({ any: piece('Club', 'Wooden Club', '10% increased Physical Damage') }); assert.strictEqual(s.put({ any: wall }).items['Weapon 2'], 'Wall, Splintered Tower Shield');
   const big = s.put({ 'Weapon 1': s.own }); assert.deepStrictEqual(big.cleared, ['Weapon 2']); same(big.now, s.first, 'both hands');
   assert.strictEqual(s.put({ any: piece('J', 'Ruby', '10% increased Fire Damage') }).bad, 'kind');
+});
+
+test('calculator: a whole character from a Path of Building code comes to the figures it was saved with', async () => {
+  const at = f => path.join(OUT, 'assets', 'calc', f), { start, unpack } = await import(require('url').pathToFileURL(at('engine.mjs')));
+  const e = await start({ pack: await unpack(fs.readFileSync(at('engine.bin'))), wasmBinary: fs.readFileSync(at('lua.wasm')) });
+  const xml = fs.readFileSync(path.join(__dirname, 'own-character.xml'), 'utf8'), near = (a, b, why) => assert.ok(Math.abs(a - b) <= 1e-6 * b, `${why}: ${a} for ${b}`); // a made-up Titan, saved by Path of Building
+  const o = e.job({ xml }, '00').own, none = { supports: o.gems, mods: [], set: [] };
+  assert.deepStrictEqual([o.class, o.asc, o.level, o.ids.length, o.gems.length], ['Warrior', 'Titan', 72, 97, 5]);
+  const first = e.ask({ cmd: 'eval', sets: [[]] })[0]; near(first.d, 30639.933675724, 'damage'); near(first.life, 1510, 'Life');
+  near(e.ask({ cmd: 'eval', sets: [o.ids] })[0].d, first.d, 'its own passives again add nothing'); near(e.ask({ cmd: 'change', ...none }).now.d, first.d, 'its own gems again');
+  assert.ok(e.ask({ cmd: 'change', ...none, supports: o.gems.slice(1) }).now.d < first.d); near(e.ask({ cmd: 'change', ...none }).now.d, first.d, 'the gem back');
+  e.ask({ cmd: 'change', items: { 'Ring 1': 'Rarity: Rare\nFoe Turn\nRuby Ring\n--------\n+80 to maximum Life\n24% increased Spell Damage' }, set: [] });
+  const mine = e.ask({ cmd: 'mine', set: [] }), line = t => mine.lines.find(l => l.slot === 'Ring 1' && l.line.includes(t)).without; near(line('Spell Damage').d, mine.base.d, 'a line that does nothing'); assert.ok(line('maximum Life').life < mine.base.life);
+  near(e.ask({ cmd: 'change', items: { 'Ring 1': o.items['Ring 1'].raw }, set: [] }).now.life, first.life, 'its own ring back');
+  assert.ok(e.ask({ cmd: 'main', g: o.main, k: o.part }).now.d === e.ask({ cmd: 'eval', sets: [[]] })[0].d);
+  assert.throws(() => e.job({ xml: xml.replace('treeVersion="1_0"', 'treeVersion="0_4"') }, '00'), /OLDTREE/); near(e.ask({ cmd: 'eval', sets: [[]] })[0].d, first.d, 'an old tree is refused before anything is lost');
+  const x = CALC.sunder; e.job(x.job, 65); assert.ok(Math.abs(e.ask({ cmd: 'eval', sets: [x.sets.hard] })[0].d - x.check[0]) < 0.1, 'a worked skill after it');
+});
+
+test('calculator: a build copied for Path of Building loads again as the same build, and nothing moves here', async () => {
+  const at = f => path.join(OUT, 'assets', 'calc', f), { start, unpack } = await import(require('url').pathToFileURL(at('engine.mjs')));
+  const e = await start({ pack: await unpack(fs.readFileSync(at('engine.bin'))), wasmBinary: fs.readFileSync(at('lua.wasm')) });
+  for (const [i, k] of [['sunder', 'hard'], ['comet', 'tough'], ['skeletal-sniper', 'hard']]) {
+    const x = CALC[i], q = { cmd: 'eval', sets: [x.sets[k]] }; e.job(x.job, 65); const was = e.ask(q)[0], xml = e.ask({ cmd: 'save', set: x.sets[k] }).xml;
+    assert.deepStrictEqual(e.ask(q)[0], was, i);
+    const o = e.job({ xml }, '00').own, now = e.ask({ cmd: 'eval', sets: [[]] })[0]; assert.strictEqual(o.ids.length, 88);
+    for (const f of x.rate.kind === 'army' ? ['life', 'ehp'] : ['d', 'life', 'ehp']) assert.ok(Math.abs(now[f] / was[f] - 1) < 1e-6, `${i}: ${f} ${now[f]} for ${was[f]}`); // an army is counted together here, one by one in Path of Building
+  }
+});
+
+test('calculator: skills the full tree throws or shoots stand where their own page puts them for its steps', async () => {
+  const at = f => path.join(OUT, 'assets', 'calc', f), { start, unpack } = await import(require('url').pathToFileURL(at('engine.mjs')));
+  const e = await start({ pack: await unpack(fs.readFileSync(at('engine.bin'))), wasmBinary: fs.readFileSync(at('lua.wasm')) }), js = fs.readFileSync(at('calc.js'), 'utf8');
+  const [, far, near] = /FAR = (\d+), NEAR = (\d+)/.exec(js).map(Number), x = CALC['ice-shot']; e.job(x.job, 65);
+  const d = (tenths, k) => { e.ask({ cmd: 'distance', tenths }); return e.ask({ cmd: 'eval', sets: [x.sets[k]] })[0].d; };
+  assert.ok(Math.abs(d(near, 'steps') / x.early['65'] - 1) < 1e-3); assert.ok(Math.abs(d(far, 'hard') - x.check[0]) < 0.1); assert.ok(Math.abs(d(near, 'steps') / x.early['65'] - 1) < 1e-3);
+});
+
+test('calculator: every build page opens its skill with the ascendancy on, at the figure the page gives', async () => {
+  const at = f => path.join(OUT, 'assets', 'calc', f), { start, unpack } = await import(require('url').pathToFileURL(at('engine.mjs')));
+  const e = await start({ pack: await unpack(fs.readFileSync(at('engine.bin'))), wasmBinary: fs.readFileSync(at('lua.wasm')) }), builds = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'data', 'builds.json'), 'utf8')).builds; let n = 0;
+  for (const b of builds) {
+    const links = [...fs.readFileSync(path.join(OUT, `build-${b.slug}.html`), 'utf8').matchAll(/calculator\.html#([a-z-]+)~65\.([\w-]+)/g)].filter(l => JSON.parse(require('zlib').inflateSync(Buffer.from(l[2], 'base64url'))).a); assert.strictEqual(links.length, b.onTree.length, b.slug);
+    for (const [, slug, code] of links) {
+      const s = JSON.parse(require('zlib').inflateSync(Buffer.from(code, 'base64url'))), x = CALC[slug], y = b.onTree.find(o => o.slug === slug), set = x.sets[s.t]; e.job(x.job, 65); if (x.far) e.ask({ cmd: 'distance', tenths: 61 });
+      const bare = e.ask({ cmd: 'eval', sets: [set] })[0].d; e.ask({ cmd: 'ascend', name: s.a[0], take: s.a.slice(1), set }); const r = e.ask({ cmd: 'change', supports: s.g, mods: s.l, set }).now.d; n++;
+      assert.ok(Math.abs(r / y.with - 1) < 1e-6 && Math.abs(bare / y.d - 1) < 1e-6, `${b.slug} ${slug}: ${r} for ${y.with}`);
+      const none = e.ask({ cmd: 'ascend', name: 'None', take: [], set }); assert.ok(Math.abs(none.now.d / bare - 1) < 1e-9, `${slug}: something of the ascendancy stayed`);
+    }
+  }
+  assert.ok(n >= 12, String(n));
+  const x = CALC.sunder; e.job(x.job, 65); const set = x.sets.hard, all = e.ask({ cmd: 'ascend', name: 'Titan', take: [], set }), names = e.ask({ cmd: 'ascendancy' }).nodes.map(k => k.n); assert.ok(names.includes('Hulking Form') && all.spent === 0);
+  assert.ok(e.ask({ cmd: 'ascend', name: 'Lich', take: [], set }).error); assert.ok(e.ask({ cmd: 'ascend', name: 'Titan', take: ['1'], set }).error); assert.strictEqual(e.ask({ cmd: 'ascend', name: 'Titan', take: [], set }).now.d, all.now.d);
+});
+
+test('calculator: a code that could not be read leaves the next one alone, and lines are called idle only when all can go together', async () => {
+  const at = f => path.join(OUT, 'assets', 'calc', f), { start, unpack } = await import(require('url').pathToFileURL(at('engine.mjs')));
+  const e = await start({ pack: await unpack(fs.readFileSync(at('engine.bin'))), wasmBinary: fs.readFileSync(at('lua.wasm')) }), xml = fs.readFileSync(path.join(__dirname, 'own-character.xml'), 'utf8');
+  assert.throws(() => e.job({ xml: xml.slice(0, xml.indexOf('</Items>')) }, '00')); e.job({ xml }, '00'); const was = e.ask({ cmd: 'eval', sets: [[]] })[0]; assert.ok(Math.abs(was.d - 30639.933675724) < 0.01);
+  const ring = n => `Rarity: Rare\nFoe ${n}\nIron Ring\n--------\n+200% to Fire Resistance\n12% increased Cast Speed`; e.ask({ cmd: 'change', items: { 'Ring 1': ring('One'), 'Ring 2': ring('Two') }, set: [] });
+  const base = e.ask({ cmd: 'eval', sets: [[]] })[0], lines = e.ask({ cmd: 'mine', set: [] }).lines.filter(l => l.slot.startsWith('Ring')), alone = lines.filter(l => l.without.mh.every((v, i) => Math.abs(v / base.mh[i] - 1) < 0.001) && Math.abs(l.without.d / base.d - 1) < 0.001);
+  assert.strictEqual(alone.length, 4); const idle = e.ask({ cmd: 'idle', set: [], lines: alone.map(l => ({ slot: l.slot, i: l.i })) }).idle; assert.strictEqual(idle.length, 3); // one of the two Resistance lines has to stay
+  assert.deepStrictEqual(e.ask({ cmd: 'eval', sets: [[]] })[0], base);
+});
+
+test('calculator: trying ascendancy passives leaves a loaded character as it was, and its own can come off', async () => {
+  const at = f => path.join(OUT, 'assets', 'calc', f), { start, unpack } = await import(require('url').pathToFileURL(at('engine.mjs'))), near = (a, b) => assert.ok(Math.abs(a - b) <= 1e-6 * Math.max(1, Math.abs(b)), `${a} for ${b}`);
+  const e = await start({ pack: await unpack(fs.readFileSync(at('engine.bin'))), wasmBinary: fs.readFileSync(at('lua.wasm')) }), x = CALC['ice-shot'], set = x.sets.hard, b = BUILDS.builds.find(k => k.slug === 'ice-shot-deadeye').onTree.find(o => o.slug === 'ice-shot');
+  e.job(x.job, 65); e.ask({ cmd: 'distance', tenths: 61 }); const bare = e.ask({ cmd: 'eval', sets: [set] })[0].d; assert.ok(!e.ask({ cmd: 'ascendancy' }).names.includes('Abyssal Lich'));
+  const winds = e.ask({ cmd: 'ascend', name: 'Deadeye', take: [String(b.ids[1])], set, way: true }), other = e.ask({ cmd: 'ascend', name: 'Deadeye', take: [String(b.ids[0])], set, way: true });
+  [winds, other].forEach(r => { assert.ok(r.way.d >= bare * 0.999 && r.way.d <= r.now.d * 1.001); }); assert.ok(Math.max(winds.now.d / winds.way.d, other.now.d / other.way.d) > 1.1, 'what counts on Tailwind is told apart from the way to it');
+  const full = e.ask({ cmd: 'ascend', name: 'Deadeye', take: b.ids.map(String), set }), xml = e.ask({ cmd: 'save', set }).xml; assert.ok(full.on.length > b.ids.length, 'the choice met on the way is named'); // Far Shot
+  e.job({ xml }, '00'); const was = e.ask({ cmd: 'eval', sets: [[]] })[0], own = e.ask({ cmd: 'mineasc' }); near(was.d, full.now.d); assert.ok(!own.fixed && own.on.length === full.on.length, JSON.stringify(own));
+  e.ask({ cmd: 'ascendancy' }).nodes.filter(n => !n.on).forEach(n => (n.o ? n.o.map((_, i) => n.id + ':' + (i + 1)) : [String(n.id)]).forEach(t => e.ask({ cmd: 'ascend', take: own.on.concat(t), set: [], way: true })));
+  near(e.ask({ cmd: 'ascend', take: own.on, set: [] }).now.d, was.d); near(e.ask({ cmd: 'change', mods: ['+1 to Strength'], set: [] }).now.d, was.d); near(e.ask({ cmd: 'ascend', take: [], set: [] }).now.d, bare); near(e.ask({ cmd: 'ascend', take: own.on, set: [] }).now.d, was.d);
+});
+
+test('calculator: a piece put on again and again leaves one copy in the build, and short Resistances are named', async () => {
+  const at = f => path.join(OUT, 'assets', 'calc', f), { start, unpack } = await import(require('url').pathToFileURL(at('engine.mjs')));
+  const e = await start({ pack: await unpack(fs.readFileSync(at('engine.bin'))), wasmBinary: fs.readFileSync(at('lua.wasm')) }), x = CALC.sunder, set = x.sets.hard;
+  e.job(x.job, 65); const items = () => e.ask({ cmd: 'save', set }).xml.match(/<Item /g).length, belt = 'Rarity: RARE\nTest\nHeavy Belt\nItem Level: 60\nImplicits: 0\n+140 to maximum Life';
+  e.ask({ cmd: 'change', items: { Belt: belt }, set }); const once = items(), d = e.ask({ cmd: 'eval', sets: [set] })[0]; for (let i = 0; i < 3; i++) e.ask({ cmd: 'change', items: { Belt: belt }, set });
+  assert.strictEqual(items(), once); assert.deepStrictEqual(e.ask({ cmd: 'eval', sets: [set] })[0], d);
+  const short = e.ask({ cmd: 'change', mods: [], set }).now.miss, full = e.ask({ cmd: 'change', mods: ['+135% to all Elemental Resistances'], set }).now.miss;
+  for (const k of ['Fire', 'Cold', 'Lightning']) { assert.ok(short[k] > 0, k); assert.strictEqual(full[k], 0, k); }
 });

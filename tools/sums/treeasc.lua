@@ -16,17 +16,17 @@ CHECK=function(json,KEY,read) local ALL=read(planf) local P=ALL.plans[1] local s
   if not names then die("in no build of its ascendancy") end
   for k,c in pairs(spec.curClass.classes) do if c.name==A.ascendancy then spec:SelectAscendClass(k) end end refresh() refresh()
   if math.abs(build.calcsTab.mainOutput[KEY]/before.d-1)>1e-9 then die("choosing the ascendancy alone moved the damage") end
-  local used0=select(2,spec:CountAllocNodes()) local took,over={},{}
+  local used0=select(2,spec:CountAllocNodes()) local took,over,ids={},{},{}
   local function spent() return select(2,spec:CountAllocNodes())-used0 end
   for _,x in ipairs(names) do local n for _,m in pairs(spec.nodes) do if m.ascendancyName==A.ascendancy and m.dn==x.name then n=m end end
     if not n or not (n.path or n.alloc) then die("no way to "..x.name) end local need=0 for _,q in ipairs(n.alloc and {} or n.path) do if not q.alloc and not q.isFreeAllocate then need=need+1 end end
     if spent()+need>8 then over[#over+1]=x.name else -- a player gets 8 points at most
-    if not n.alloc then spec.allocMode=n.isOnlyWeaponSet and 1 or 0 spec:AllocNode(n) spec.allocMode=0 end took[#took+1]=x.name
+    if not n.alloc then spec.allocMode=n.isOnlyWeaponSet and 1 or 0 spec:AllocNode(n) spec.allocMode=0 end took[#took+1]=x.name ids[#ids+1]=n.id
     for k,v in pairs((A.with or {})[x.name] and A.with[x.name].config or {}) do build.configTab.input[k]=v end end end
   build.configTab:BuildModList() refresh() refresh() local after=figures() local b=build.calcsTab.mainOutput.AncestralEmpowermentDamageEffect or 1 after.d=after.d*b
   local used=spent() if used>8 then die("more than 8 ascendancy points: "..used) end
   -- a passive on the way that lets you choose, where the choice moves the damage: which one is counted
   local chose=not A.choice for _,n in pairs(spec.allocNodes) do if n.dn==A.choice then chose=true end end if not chose then die(A.choice.." was not the choice") end
-  local f=assert(io.open(outf,"w")) f:write(json.encode({id=id,ascendancy=A.ascendancy,points=used,names=took,over=over,before=before,after=after,boost=b,choice=A.choice,uncounted=A.uncounted})) f:close()
+  local f=assert(io.open(outf,"w")) f:write(json.encode({id=id,ascendancy=A.ascendancy,points=used,names=took,ids=ids,over=over,before=before,after=after,boost=b,choice=A.choice,uncounted=A.uncounted})) f:close()
   io.stdout:write(string.format("%s: %d points, %.0f -> %.0f damage, life %d -> %d, hit %.0f -> %.0f\n",id,used,before.d,after.d,before.life,after.life,before.hit,after.hit)) os.exit(0) end
 arg={} loadfile(here.."treeserver.lua")(jobf,"65")
