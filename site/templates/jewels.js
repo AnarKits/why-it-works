@@ -1,4 +1,5 @@
-// The page of jewels that let you take passives without a path to them (site/build.js writes it as jewels.html).
+/* Jewels that let you take passives without a path to them: what From Nothing is worth to each worked
+   skill, and what each version of it opens. site/build.js writes it as jewels.html. */
 'use strict';
 const W = require('./words');
 const P = require('./parts');
