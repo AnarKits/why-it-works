@@ -956,3 +956,4 @@ h1 .is-unique { color: var(--unique-text); }
 .wl-all > p { margin-top: var(--s4); }
 .panel-line p + p { margin-top: var(--s2); }
 .panel-line b { font-weight: 600; color: var(--text); }
+.page-build .wear-wrap { max-width: 900px; }

@@ -489,6 +489,8 @@ const WEAR = {
   tough: n => `${n}% harder to kill`,
   walk: 'you walk faster',
   second: 'The same as the first ring.',
+  searches: 'Past the weapon’s, the searches ask for the lines above, at half the size or more, and at least one Resistance. Where a piece lists three or more, any two will do.',
+  searchBody: 'The one for body armour asks only for the Spirit in step 2.',
   all: 'More lines that help, piece by piece',
   allNote: 'Lines Path of Building shows no gain for are left out. That includes Mana, Life back and anything that depends on how you play. On Accuracy: our sums count none from the rest of your gear, so your first line of it helps most.',
 };

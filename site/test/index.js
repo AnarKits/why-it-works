@@ -975,3 +975,19 @@ test('gear: a build whose tree is drawn also says what to wear for it, line by l
   }
   assert.ok(n > 2, `${n} builds`);
 });
+
+test('gear: at the ranked level each search asks for the lines on the page, by the trade site\u2019s own numbers', () => {
+  const zlib = require('zlib');
+  let n = 0;
+  for (const p of pages.filter(q => q.kind === 'skill')) for (const slot of ['helmet', 'gloves', 'boots', 'belt', 'amulet', 'ring1']) {
+    const s = WEAR.skills[p.slug][slot].search, t = p.byLevel['65'].gearTrade[slot], g = p.gear.find(x => x.slot === slot);
+    if (!t || g.gain || g.card || /^Find/.test(t.label)) continue;
+    const q = JSON.parse(zlib.gunzipSync(Buffer.from(t.url.split('/').pop(), 'base64url')));
+    if (!s[1].length) { assert.ok(q.stats[0].filters.some(f => f.id === 'pseudo.pseudo_total_life'), p.slug); continue; }
+    assert.deepStrictEqual(q.stats[0].filters.map(f => f.id), s[0].map(x => x[0]), `${p.slug}: ${slot}`);
+    assert.deepStrictEqual(q.stats[1].filters.map(f => f.id), s[1].map(x => x[0]), `${p.slug}: ${slot}`);
+    assert.ok(q.stats[1].value.min >= 1 && q.stats[1].value.min <= s[1].length && q.stats[2].filters.length === 3, `${p.slug}: ${slot}`);
+    n++;
+  }
+  assert.ok(n > 400, `${n} searches`);
+});

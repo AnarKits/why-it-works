@@ -2,9 +2,9 @@
 """Picks what to look for on each piece out of the measured lines (data/sums/wear/) and writes data/wear.json for the pages.
 
 A piece can carry three prefixes and three suffixes, so the picks never ask for more than that of either.
-  python3 tools/wear-pages.py
+  python3 tools/wear-pages.py            (WIW_WORK has the pob folder, for the trade site's names of the lines)
 """
-import json, os
+import json, os, re
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 SLOT = {'Weapon 1': 'weapon', 'Weapon 2': 'offhand', 'Body Armour': 'body', 'Helmet': 'helmet', 'Gloves': 'gloves', 'Boots': 'boots', 'Belt': 'belt', 'Amulet': 'amulet', 'Ring 1': 'ring1'}
 ASIDE = ('taken from Mana before Life',)  # it spends the Mana the skill needs, and the figure doesn't see that
@@ -27,6 +27,34 @@ def picks(lines, slot):
     return got
 
 
+# the trade site's own number for a line on a piece, from Path of Building's table (Data/QueryMods.lua): two lines can read the same and differ by piece
+PIECE = {'body': 'Chest', 'helmet': 'Helmet', 'gloves': 'Gloves', 'boots': 'Boots', 'belt': 'Belt', 'amulet': 'Amulet', 'ring1': 'Ring'}
+plain = lambda t: re.sub(r'\d+(?:\.\d+)?', '#', t).replace('+#', '#').lower()
+IDS = {}
+Q = open(os.path.join(os.environ['WIW_WORK'], 'pob/src/src/Data/QueryMods.lua'), encoding='utf8').read()
+Q = Q[Q.index('\n\t["Explicit"]'):]
+Q = Q[:Q.index('\n\t},')]
+for part in re.split(r'\n\t\t\["', Q)[1:]:
+    m = re.search(r'\["id"\] = "(explicit\.[^"]+)",\s*\["text"\] = "([^"]*)"', part)
+    if not m: continue
+    for piece in PIECE.values():
+        if f'["{piece}"] = {{' in part: IDS.setdefault((piece, plain(m[2].replace(' (Local)', ''))), []).append(m[1])
+
+
+def search(top, slot):
+    """[lines it must have, [[id, least], ...], how many of these it must have]: half the size shown, so there is something to find"""
+    must, any_of = [], []
+    for t, d, a, walk in top:
+        if len(t) > 1 or not (walk or d >= 2 or a >= 4): continue
+        nums = [float(x) for x in re.findall(r'\d+(?:\.\d+)?', t[0])]
+        least = max(1, int(sum(nums) / len(nums) / 2))
+        if re.fullmatch(r'\+\d+ to maximum Life', t[0]): any_of.append(['pseudo.pseudo_total_life', least]); continue
+        ids = IDS.get((PIECE[slot], plain(t[0])), [])
+        assert len(ids) == 1, (slot, t, ids)
+        (must if walk else any_of).append([ids[0], least])
+    return [must, any_of, 2 if len(any_of) > 2 else min(1, len(any_of))]
+
+
 out = {}
 for name in sorted(os.listdir(ROOT + '/data/sums/wear')):
     d = json.load(open(f'{ROOT}/data/sums/wear/{name}')); o = {}
@@ -36,6 +64,7 @@ for name in sorted(os.listdir(ROOT + '/data/sums/wear')):
         top = picks(p['lines'], SLOT[slot])
         rest = sorted((l for l in p['lines'] if l not in top and (l['d'] >= 1.005 or l['alive'] >= 1.005)), key=lambda l: -max(l['d'], l['alive']))
         o[SLOT[slot]] = {'top': [row(l) for l in top], 'rest': [row(l) for l in rest]}
+        if SLOT[slot] in PIECE: o[SLOT[slot]]['search'] = search(o[SLOT[slot]]['top'], SLOT[slot])
     out[d['id']] = o
 json.dump({'level': 65, 'skills': out}, open(ROOT + '/data/wear.json', 'w', encoding='utf8'), separators=(',', ':'), ensure_ascii=False)
 print(len(out), 'skills')

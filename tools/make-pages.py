@@ -198,6 +198,15 @@ def life_query(cat, lv):
             'filters': {'type_filters': {'filters': {'category': {'option': cat}}}, 'req_filters': {'filters': {'lvl': {'max': lv}}}}}
 
 
+def best_query(cat, lv, s):
+    """The piece with its best lines: what it must have, how many of the rest, and a Resistance (tools/wear-pages.py chose them)."""
+    must, some, n = s
+    f = lambda rows: [{'id': i, 'value': {'min': lo}, 'disabled': False} for i, lo in rows]
+    q = life_query(cat, lv)
+    q['stats'] = [{'type': 'and', 'filters': f(must), 'disabled': False}, {'type': 'count', 'value': {'min': n}, 'filters': f(some), 'disabled': False}, q['stats'][1]]
+    return q
+
+
 def unique_query(name, base):
     return {'status': {'option': 'available'}, 'name': name, 'stats': [{'type': 'and', 'filters': [], 'disabled': False}], 'filters': {}, 'type': base}
 
@@ -778,6 +787,11 @@ def make_skill(c):
             weapon = {'lines': lines, 'base': jl.get('base'),
                       'trade': {'label': f"Find a {c['weaponWord']} like this on the trade site", 'query': weapon_query(jl['search'], lv)}}
         gear_trade = {g['slot']: {'label': f"Search {g['linkWord']} on the trade site", 'query': life_query(g['life'], lv)} for g in c.get('gear', []) if g.get('life')}
+        if lv == WEAR['level'] and c['slug'] in WEAR['skills']:
+            for g in c.get('gear', []):
+                s = (WEAR['skills'][c['slug']].get('ring1' if g['slot'] == 'ring2' else g['slot']) or {}).get('search')
+                if g.get('life') and s and s[1]:
+                    gear_trade[g['slot']]['query'] = best_query(g['life'], lv, s)
         for row in out_rows:
             if row.get('item') and row['item']['word'] in ITEM_SLOT:
                 gear_trade[ITEM_SLOT[row['item']['word']]] = row['item']['trade']
@@ -1156,6 +1170,7 @@ def make_builds():
 
 
 TRIED_FILE = 'uniques-tried.json'
+WEAR = J('data', 'wear.json')
 NOT_PAGES = (TRIED_FILE, 'helpers.json', 'ratings.json')
 TRIED_LEAST = 10  # a gain under a tenth is not shown: other rolls or other gear could turn it round
 
