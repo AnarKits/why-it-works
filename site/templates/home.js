@@ -19,7 +19,7 @@ const esc = P.esc;
 // show, and the names wait until a tag is pressed.
 function nameList(id, head, names) {
   const items = names.some(n => n.kind === W.kindItem);
-  const sorted = names.slice().sort((a, b) => (b.worked ? 1 : 0) - (a.worked ? 1 : 0) || a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }));
+  const sorted = names.slice().sort((a, b) => (b.worked ? 1 : 0) - (a.worked ? 1 : 0) || (b.best ? 1 : 0) - (a.best ? 1 : 0) || a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }));
   // Unique items that share a name (the three Grand Spectrums): the base follows the name, so the
   // rows can be told apart before one is opened. Every other row stays as it is.
   const times = new Map();
@@ -34,7 +34,7 @@ function nameList(id, head, names) {
   const list = sorted.map(n => {
     const item = n.kind === W.kindItem;
     const href = n.worked ? `${n.slug}.html` : `name.html#${n.slug}`;
-    return `<li data-slug="${esc(n.slug)}"${n.worked ? ' data-worked' : ''} data-tags="${esc(n.tags.join('|'))}"><a href="${esc(href)}">${item ? P.mark('item', { unique: true }) : P.mark('gem', { type: n.type })}<span>${esc(n.name)}${baseOf(n)}</span>${n.worked ? `<span class="tl-worked">${esc(W.worked)}</span>` : ''}</a></li>`;
+    return `<li data-slug="${esc(n.slug)}"${n.worked ? ' data-worked' : ''} data-tags="${esc(n.tags.join('|'))}"><a href="${esc(href)}">${item ? P.mark('item', { unique: true }) : P.mark('gem', { type: n.type })}<span>${esc(n.name)}${baseOf(n)}</span>${n.worked ? `<span class="tl-worked">${esc(W.worked)}</span>` : n.best ? `<span class="tl-worked">${esc(W.TRIED.best(n.best))}</span>` : ''}</a></li>`;
   }).join('');
   return `<section class="panel tl" id="${id}" aria-labelledby="${id}-h">
 <header class="panel-head"><h2 id="${id}-h">${esc(head)}</h2><span class="panel-note tl-count">${names.length}</span></header>
@@ -51,7 +51,7 @@ ${rows}
 function homePage(site) {
   const main = `<div class="home">
 <p class="lead home-line">${esc(W.homeLine)}</p>
-<p class="home-so-far">${esc(W.soFarOf(P.num(site.worked.length), P.num(site.names.length)))}</p>
+<p class="home-so-far">${esc(W.soFarOf(P.num(site.worked.length), P.num(site.names.length), P.num(Object.values(site.tried).filter(t => t.on).length)))}</p>
 <p class="match" id="match" hidden><span id="match-say" aria-live="polite"></span> <button type="button" class="btn-text" id="match-clear" aria-label="${esc(W.clearSearch)}">${esc(W.clear)}</button></p>
 <p class="home-builds"><a href="builds.html">${esc(W.BUILDS.link)}</a></p>
 ${P.workedPanel(site.worked)}
@@ -87,8 +87,9 @@ function namePage(site) {
 <p class="lead" id="np-kind"></p>
 </div>
 <div class="np-top" id="np-top" hidden>
-<div class="panel"><div class="hatch"><div class="hatch-in"><p class="hatch-say" id="np-say"></p><p class="np-used" id="np-used" hidden></p><p class="hatch-what" id="np-what">${esc(W.nothingForIt)}</p></div></div></div>
-<div class="np-words" id="np-words" hidden><p class="np-have">${esc(W.whatWeHave)}</p><div id="np-card"></div><p class="np-checked" id="np-checked"></p></div>
+<div class="np-main"><div class="panel" id="np-hatch"><div class="hatch"><div class="hatch-in"><p class="hatch-say" id="np-say"></p><p class="np-used" id="np-used" hidden></p><p class="hatch-what" id="np-what">${esc(W.nothingForIt)}</p></div></div></div>
+<div class="panel np-tried" id="np-tried" hidden></div></div>
+<div class="np-words" id="np-words" hidden><p class="np-have" id="np-have">${esc(W.whatWeHave)}</p><div id="np-card"></div><p class="np-checked" id="np-checked"></p></div>
 <div class="np-ask" id="np-ask" data-issues="${esc(P.ISSUES_URL)}" hidden><a class="btn" id="np-ask-go" href="${esc(P.ISSUES_URL)}?template=ask.yml" target="_blank" rel="noopener noreferrer">${esc(W.ASK.button)}<span class="vh"> (${esc(W.newTab)})</span></a><p class="played-state" id="np-ask-state" role="status"></p><p class="np-checked">${esc(W.ASK.line)}</p></div>
 </div>
 ${P.workedPanel(site.worked)}

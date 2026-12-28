@@ -203,7 +203,7 @@
           if (SHARED[n.slug]) nm.appendChild(el('span', 'nm-base', ', ' + n.sub));
           a.appendChild(nm);
           a.appendChild(el('span', 'sr-kind', n.kind));
-          a.appendChild(el('span', 'sr-state', n.worked ? WORDS.worked : WORDS.notWorked));
+          a.appendChild(el('span', 'sr-state', n.worked ? WORDS.worked : n.best ? fill(WORDS.tried.best, 'n', n.best) : n.tried ? WORDS.tried.small : WORDS.notWorked));
           li.appendChild(a);
           list.appendChild(li);
           rows.push(li);
@@ -514,6 +514,38 @@
       used.hidden = !used.firstChild;
     }
 
+    // what a unique item did for the skills that are worked out, or why it was not tried
+    var tried = $('#np-tried');
+    function triedPanel(n) {
+      if (!tried) return false;
+      tried.textContent = '';
+      tried.hidden = true;
+      var t = n && window.WIW_TRIED && window.WIW_TRIED[n.slug], T = WORDS.tried;
+      if (!t) return false;
+      function p(cls, text) { tried.appendChild(el('p', cls, text)); }
+      if (t.why) p('np-tried-say', fill(T.why[t.why], 'level', t.level));
+      else {
+        var unread = t.unread || [];
+        p('np-tried-say', fill(fill(t.on.length > 1 ? (t.on.length === t.n ? T.upAll : T.up) : t.on.length ? T.upOne : unread.length ? T.noUnread : T.no, 'n', t.on.length), 'all', t.n));
+        if (t.on.length) {
+          var ul = el('ul', 'tried-rows');
+          t.on.forEach(function (u) {
+            var li = el('li'), a = el('a', null, u.name);
+            a.href = u.slug + '.html';
+            li.appendChild(a);
+            li.appendChild(el('span', 'gain', '+' + u.gain + '%'));
+            ul.appendChild(li);
+          });
+          tried.appendChild(ul);
+        }
+        if (t.mind) p('np-tried-line', t.mind);
+        if (t.on.length) p('np-tried-line', t.weapon ? T.basisWeapon : T.basis);
+        if (unread.length) p('np-tried-line', T.unread + ' ' + unread.join('; ') + '.');
+      }
+      tried.hidden = false;
+      return true;
+    }
+
     function show() {
       var slug = '';
       try { slug = decodeURIComponent(window.location.hash.replace(/^#/, '')); } catch (e) { slug = ''; }
@@ -532,6 +564,7 @@
         say.textContent = WORDS.noPage;
         what.hidden = true;
         words.hidden = true;
+        triedPanel(null);
         if (ask) ask.hidden = true;
         doc.title = WORDS.titleNoName || WORDS.site;
       } else {
@@ -548,6 +581,11 @@
         what.hidden = step;
         say.hidden = step; // a step has no page of its own to be worked out: only where it is used is said
         usedLine(n);
+        // an item that was tried has its answer, so the notice that it has no page gives way to it
+        var answered = triedPanel(step ? null : n) && !window.WIW_TRIED[n.slug].why;
+        $('#np-hatch').hidden = answered;
+        if (answered) { say.hidden = true; what.hidden = true; }
+        $('#np-have').hidden = checked.hidden = !!answered;
         // the game's wording, when we hold it; with none, the card and its two lines are left out
         words.hidden = !cards[n.slug];
         if (cards[n.slug]) {

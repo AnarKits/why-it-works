@@ -349,6 +349,7 @@ const SCRIPT_WORDS = {
   askTitle: W.ASK.title('{name}'), askOpened: W.ASK.opened, titleNoName: W.titleNoName,
   kindSupport: W.kindSupport, kindPassive: W.kindPassive, stepOnPage: W.stepOnPage,
   usedOnePre: W.usedOnePre, usedOneLink: W.usedOneLink, usedManyPre: W.usedManyPre, usedEach: W.usedEach, usedAnd: W.usedAnd,
+  tried: { best: W.TRIED.best('{n}'), small: W.TRIED.small, up: W.TRIED.up, upAll: W.TRIED.upAll, upOne: W.TRIED.upOne, no: W.TRIED.no, noUnread: W.TRIED.noUnread, basis: W.TRIED.basis, basisWeapon: W.TRIED.basisWeapon, unread: W.TRIED.unread, why: W.TRIED.why },
   usedWearPre: W.usedWearPre, usedWearLink: W.usedWearLink,
 };
 

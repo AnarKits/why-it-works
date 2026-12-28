@@ -144,12 +144,19 @@ function build(opts) {
       : { slug: u.slug, name: u.name, step: null, gear: u.gear || null, href: `${u.slug}.html#l${topLevel.get(u.slug)}-wear` };
   });
 
+  // what each unique item did for the worked skills
+  const tried = readJson(path.join(dataDir, 'uniques-tried.json'));
+  for (const [slug, t] of Object.entries(tried.items)) for (const u of t.on || []) if (!statusOf.has(u.slug)) throw new Error(`data/uniques-tried.json: ${slug} names ${u.slug}, which has no page.`);
+  const bestOf = slug => { const t = tried.items[slug]; return t && t.on && t.on.length ? t.on[0].gain : null; };
+
   // the names: a name counts as worked out here only if its page was really made
   const names = namesFile.names.map(n => {
     const made = statusOf.has(n.slug);
     if (n.worked && !made && !pages.some(p => p.slug === n.slug)) warnings.push(`data/names.json calls "${n.name}" worked, but data/pages/ holds no ${n.slug}.json.`);
     const out = { name: n.name, kind: n.kind, slug: n.slug, worked: made, type: n.type || null, sub: n.sub || null };
-    out.tags = tagsOf(n, words[n.slug]);
+    out.tags = tagsOf(n, words[n.slug], bestOf(n.slug));
+    if (bestOf(n.slug)) out.best = bestOf(n.slug);
+    else if (!made && tried.items[n.slug] && tried.items[n.slug].on) out.tried = true;
     if (made) out.status = statusOf.get(n.slug);
     else if (n.usedOn && usedOn(n.usedOn).length) out.usedOn = usedOn(n.usedOn);
     return out;
@@ -160,7 +167,7 @@ function build(opts) {
   for (const slug of built) if (!names.some(n => n.slug === slug)) warnings.push(`${slug}.html was made, but data/names.json does not list "${slug}": search will not find it.`);
   const worked = names.filter(n => n.worked).sort((a, b) => (a.kind === b.kind ? a.name.localeCompare(b.name) : a.kind === 'Skill' ? -1 : 1))
     .map(n => { const p = pages.find(x => x.slug === n.slug); return Object.assign({}, n, { lead: p.lead, weapon: p.weaponWord || null }); }); // only the home list shows these
-  const site = { names, worked, byName: new Map(names.map(n => [n.name, n])) };
+  const site = { names, worked, tried: tried.items, byName: new Map(names.map(n => [n.name, n])) };
 
   // the pages
   for (const page of pages) {
@@ -181,7 +188,9 @@ function build(opts) {
   }
   write(path.join(outDir, 'assets', 'names-words.js'),
     '/* The game\'s own words for every name, letter for letter. Made by site/build.js from data/names-words.json. It sets one global, read only by name.html. */\n' +
-    'window.WIW_WORDS = ' + JSON.stringify(cards) + ';\n');
+    'window.WIW_WORDS = ' + JSON.stringify(cards) + ';\n' +
+    '// what each unique item did for the worked skills, or why it was not tried\n' +
+    'window.WIW_TRIED = ' + JSON.stringify(tried.items) + ';\n');
 
   // the builds people play, and a page for each
   const builds = readJson(path.join(dataDir, 'builds.json'));

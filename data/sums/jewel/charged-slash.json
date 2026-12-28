@@ -451,32 +451,6 @@
           "type":"Normal"
         }]
     },{
-      "dps":1711.9097958829,
-      "keystone":"Resonance",
-      "notables":["Chakra of Thought","Event Horizon","Finish the Job","Seeing Stars","Stylebender"],
-      "spare":0,
-      "took":[{
-          "after":1586.7750107579,
-          "lines":["8% of Damage is taken from Mana before Life","15% increased Attack Speed while not on Low Mana"],
-          "name":"Chakra of Thought",
-          "type":"Notable"
-        },{
-          "after":1652.4684835259,
-          "lines":["53% increased Chaos Damage","Lose 3% of maximum Life and Energy Shield when you use a Chaos Skill"],
-          "name":"Event Horizon",
-          "type":"Notable"
-        },{
-          "after":1676.2450084687,
-          "lines":["2% increased Attack Speed","5% increased Mana Regeneration Rate"],
-          "name":"Mana Regeneration and Attack Speed",
-          "type":"Normal"
-        },{
-          "after":1711.9097958829,
-          "lines":["2% increased Attack Speed","5% increased Mana Regeneration Rate"],
-          "name":"Mana Regeneration and Attack Speed",
-          "type":"Normal"
-        }]
-    },{
       "dps":1655.2312308419,
       "keystone":"Iron Reflexes",
       "notables":["Blade Capacitor","Blade Transistor","Gem Enthusiast","General's Bindings"],
@@ -820,6 +794,32 @@
           "lines":["5% increased Chaos Damage","+3% to Chaos Resistance"],
           "name":"Chaos Damage and Resistance",
           "type":"Normal"
+        }]
+    },{
+      "dps":1507.3539354227,
+      "keystone":"Resonance",
+      "notables":["Chakra of Thought","Event Horizon","Finish the Job","Seeing Stars","Stylebender"],
+      "spare":0,
+      "took":[{
+          "after":1450.3680215119,
+          "lines":["53% increased Chaos Damage","Lose 3% of maximum Life and Energy Shield when you use a Chaos Skill"],
+          "name":"Event Horizon",
+          "type":"Notable"
+        },{
+          "after":1474.1445464547,
+          "lines":["2% increased Attack Speed","5% increased Mana Regeneration Rate"],
+          "name":"Mana Regeneration and Attack Speed",
+          "type":"Normal"
+        },{
+          "after":1497.9210713975,
+          "lines":["2% increased Attack Speed","5% increased Mana Regeneration Rate"],
+          "name":"Mana Regeneration and Attack Speed",
+          "type":"Normal"
+        },{
+          "after":1507.3539354227,
+          "lines":["Hits Break 30% increased Armour on targets with Ailments","+10 to Strength","25% increased Physical Damage"],
+          "name":"Stylebender",
+          "type":"Notable"
         }]
     },{
       "dps":1502.8901463324,

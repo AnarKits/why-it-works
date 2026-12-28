@@ -42,10 +42,12 @@ local META={} for _,raw in ipairs(data.uniques.jewel) do if raw:match("^%s*Contr
   local it=new("Item"):Item("Rarity: UNIQUE\nControlled Metamorphosis\nDiamond\nRadius: Variable\nImplicits: 0\nOnly affects Passives in "..nm.." Ring\nPassives in Radius can be Allocated without being connected to your tree") META[#META+1]={name=nm,idx=it.jewelRadiusIndex} end end end
 if #META~=8 then say("Controlled Metamorphosis: "..#META.." ring sizes read, not 8") os.exit(1) end
 for i,m in ipairs(META) do if not m.idx or data.jewelRadius[m.idx].label~="Variable" or (i>1 and m.idx<=META[i-1].idx) then say("ring size not understood: "..m.name.." "..tostring(m.idx)) os.exit(1) end end
+-- a passive that pays only while your Mana is above a third is left out on both sides: these skills run Mana dry
+local function steady(n) for _,l in ipairs(n.sd or {}) do if l:find("not on Low Mana") then return false end end return true end
 local names={} for _,u in ipairs(data.uniques.generated) do if u:match("^From Nothing\n") then for v in u:gmatch("Variant: ([^\n]+)") do if not v:match("^Everything") and build.spec.tree.keystoneMap[v] then names[#names+1]=v end end end end
 -- the best ordinary passives for so many points
 local function plain(v,left) local have,took={},{}
-  while left>0 do local ways={} for _,n in pairs(build.spec.nodes) do if n.path and not n.alloc and not have[n] and not n.ascendancyName and (n.type=="Notable" or n.type=="Normal") and #n.path<=left+4 then ways[#ways+1]={nodes=n.path,cost=0,node=n} end end
+  while left>0 do local ways={} for _,n in pairs(build.spec.nodes) do if n.path and not n.alloc and not have[n] and not n.ascendancyName and (n.type=="Notable" or n.type=="Normal") and steady(n) and #n.path<=left+4 then ways[#ways+1]={nodes=n.path,cost=0,node=n} end end
     table.sort(ways,function(a,b) return a.node.id<b.node.id end)
     local b=best(calc,v,have,ways,left) if not b then break end have=b.add left=left-b.c v=b.v took[#took+1]={name=b.w.node.dn,type=b.w.node.type,points=b.c,after=b.v} end
   return {dps=v,took=took,spare=left} end
@@ -59,7 +61,7 @@ for _,id in ipairs(ids) do local sock=build.spec.nodes[id] local path={} for _,n
   build.spec:AllocNode(sock) refresh() calc=build.calcsTab:GetMiscCalculator() local v0=dps() local rings={}
   -- every passive in one ring can be taken for one point: the best of them for k points
   local function ring(set,k,name) local ways,all={},{}
-    for nid,_ in pairs(set or {}) do local n=build.spec.nodes[nid] if n and not n.ascendancyName and (n.type=="Notable" or n.type=="Normal") then if n.type=="Notable" then all[#all+1]=n.dn end if not n.alloc then ways[#ways+1]={nodes={n},cost=1,node=n} end end end
+    for nid,_ in pairs(set or {}) do local n=build.spec.nodes[nid] if n and not n.ascendancyName and (n.type=="Notable" or n.type=="Normal") then if n.type=="Notable" then all[#all+1]=n.dn end if not n.alloc and steady(n) then ways[#ways+1]={nodes={n},cost=1,node=n} end end end
     table.sort(all) table.sort(ways,function(a,b) return a.node.id<b.node.id end)
     local have,w,took,left={},v0,{},k
     while left>0 do local b=best(calc,w,have,ways,left) if not b then break end b.w.used=true have=b.add left=left-b.c took[#took+1]={name=b.w.node.dn,type=b.w.node.type,lines=b.w.node.sd,after=b.v} w=b.v end

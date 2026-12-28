@@ -117,7 +117,7 @@ const WORKING = {
   source: 'Our files, free to reuse, on GitHub',
   step: n => `Step ${n}`,
   // Polish, after the first read (writing.md 1.11 to 1.14, 2.21, 3.28 to 3.30)
-  soFarOf: (n, total) => `So far we have worked out ${n} of ${total} names. The rest show only the game\u2019s own words.`,
+  soFarOf: (n, total, tried) => `So far we have worked out ${n} of ${total} names, and tried ${tried} unique items on those skills. The rest show only the game\u2019s own words.`,
   whatStatusMeans: 'What each status means',
   startAtFirst: 'Start at the first step you have not done. The numbers are not your character\u2019s.',
   betweenTwo: 'Between two? Pick the highest level you have reached.',
@@ -230,6 +230,7 @@ const HOW = {
     ["Resistances", "None from gear. So the Resistances worked out for you are the campaign\u2019s penalty with nothing to answer it."],
     ["Accuracy", "None from gear. On an attack page, fewer attacks land in the sums than will for you once your gear has some."],
     ["Critical hits, chance to hit, cast and attack time", "Path of Building\u2019s own figures."],
+    ["Unique items", "Each is tried alone on every skill that can use it, at level 65, after that skill\u2019s own steps, at the middle of its rolls and with your Resistances at 75%. It is tried twice, once with every hit landing, and we show the smaller gain. Under a tenth, we show none."],
     ["Rounding", "The calculator rounds as it goes, so your own sum can land a few points off."],
   ],
   leftOutHead: 'What the numbers leave out',
@@ -314,6 +315,35 @@ const BUILDS = {
 
 // The page of jewels that free passives from their paths (writing.md 13).
 const list = names => names.length < 2 ? names.join('') : names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1];
+// The unique items tried on a worked skill (content/uniques-tried.json), on its page and on the item's own.
+const TRIED = {
+  head: 'Unique items that raise it',
+  note: 'counted at level 65',
+  line: 'Each is tried alone after every step above, in a slot that’s otherwise empty. A weapon replaces the one in the steps. Two together don’t add up to both figures. This is damage only: a plain item with Life and Resistances may keep you alive better.',
+  wear: 'We haven’t checked that you have the Strength, Dexterity or Intelligence to wear them.',
+  lasts: (a, b) => `Your Mana lasts ${b} seconds instead of ${a}.`,
+  none: 'None raises it by a tenth or more.',
+  ownHead: 'What it does for the skills we’ve worked out',
+  // on the item's own page and on the page of an item that has none; the script fills {n} and the rest
+  best: n => `up to +${n}%`,
+  small: 'Tried, little gain',
+  up: 'It raises {n} of the {all} skills we tried it on.',
+  upAll: 'It raises all {all} skills we tried it on.',
+  upOne: 'It raises one of the {all} skills we tried it on.',
+  no: 'We tried it on {all} skills. None hits a tenth harder with it. It may still be worth wearing for something other than damage.',
+  noUnread: 'We tried it on {all} skills. None hits a tenth harder with the lines we could count.',
+  basis: 'Damage only, at level 65, on top of each skill’s own steps and with nothing else in that slot.',
+  basisWeapon: 'Damage only, at level 65, on top of each skill’s own steps and instead of the weapon in them.',
+  unread: 'Not counted:',
+  why: {
+    level: 'We haven’t tried it: it needs level {level}, and we try items on a level 65 character.',
+    kind: 'We haven’t tried it: none of the skills we’ve worked out uses this kind of item.',
+    jewel: 'We haven’t tried it: what a jewel does depends on where it sits on your tree.',
+    flask: 'We haven’t tried it: a flask or charm works only for a few seconds at a time.',
+    many: 'We haven’t tried it: it comes in too many versions to give one figure.',
+    sceptre: 'We haven’t tried it: none of the skills we’ve worked out is played with a sceptre.',
+  },
+};
 const JEWELS = {
   title: 'Jewels that skip the path',
   lead: 'Some jewels let you take passives without connecting them to your tree. Here is when that beats spending the points the usual way.',
@@ -341,7 +371,8 @@ const JEWELS = {
   metaCost: 'It also takes 5% to 20% off your Fire, Cold and Lightning Resistances. If you sit at the usual 75% limit with nothing spare, losing 5% means those hits land a fifth harder. Losing 20% means they land four fifths harder.',
   metaAll: n => `All ${n} skills, with a socket already on your tree`,
   ring: size => `${size} ring`,
-  sure: ['Every number here is a sum, not a test. Nobody has played it for us yet.', 'Path of Building picked the best passives one at a time, for damage alone. A tree that has already taken the good ones nearby gains less.', 'Only the nearest sockets were tried for each skill, and only our own short trees of 14 to 27 points. A full endgame tree may come out differently.'],
+  sure: ['Every number here is a sum, not a test. Nobody has played it for us yet.', 'Path of Building picked the best passives one at a time, for damage alone. A tree that has already taken the good ones nearby gains less.', 'A passive that works only while your Mana is above 35% was left out, because these skills run Mana low.'],
+  sureTrees: (from, to) => `Only the nearest sockets were tried for each skill, and only our own short trees of ${from} to ${to} points. A full endgame tree may come out differently.`,
 };
 
-module.exports = Object.assign({}, GLOSSARY, WORKING, STAND_IN, { BUILDS, JEWELS, GLOSSARY, WORKING, STAND_IN, HOW, PLAYED, ASK, NOT_FOUND });
+module.exports = Object.assign({}, GLOSSARY, WORKING, STAND_IN, { BUILDS, JEWELS, TRIED, GLOSSARY, WORKING, STAND_IN, HOW, PLAYED, ASK, NOT_FOUND });

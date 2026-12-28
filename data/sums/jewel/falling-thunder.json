@@ -436,32 +436,6 @@
           "type":"Normal"
         }]
     },{
-      "dps":3429.0110408043,
-      "keystone":"Resonance",
-      "notables":["Chakra of Thought","Event Horizon","Finish the Job","Seeing Stars","Stylebender"],
-      "spare":0,
-      "took":[{
-          "after":3177.8878490388,
-          "lines":["8% of Damage is taken from Mana before Life","15% increased Attack Speed while not on Low Mana"],
-          "name":"Chakra of Thought",
-          "type":"Notable"
-        },{
-          "after":3289.0990793508,
-          "lines":["53% increased Chaos Damage","Lose 3% of maximum Life and Energy Shield when you use a Chaos Skill"],
-          "name":"Event Horizon",
-          "type":"Notable"
-        },{
-          "after":3374.1468641514,
-          "lines":["Hits Break 30% increased Armour on targets with Ailments","+10 to Strength","25% increased Physical Damage"],
-          "name":"Stylebender",
-          "type":"Notable"
-        },{
-          "after":3429.0110408043,
-          "lines":["2% increased Attack Speed","5% increased Mana Regeneration Rate"],
-          "name":"Mana Regeneration and Attack Speed",
-          "type":"Normal"
-        }]
-    },{
       "dps":3197.6695862341,
       "keystone":"Eldritch Battery",
       "notables":["Branching Bolts","Dreamcatcher","Echoing Pulse","Effervescent","Energising Archon","Ether Flow","Lightning Quick","Mystic Avalanche"],
@@ -626,6 +600,32 @@
           "after":3104.5338863371,
           "lines":["10% increased Elemental Damage"],
           "name":"Elemental Damage",
+          "type":"Normal"
+        }]
+    },{
+      "dps":3072.3938925607,
+      "keystone":"Resonance",
+      "notables":["Chakra of Thought","Event Horizon","Finish the Job","Seeing Stars","Stylebender"],
+      "spare":0,
+      "took":[{
+          "after":2887.9894355275,
+          "lines":["53% increased Chaos Damage","Lose 3% of maximum Life and Energy Shield when you use a Chaos Skill"],
+          "name":"Event Horizon",
+          "type":"Notable"
+        },{
+          "after":2962.6655392549,
+          "lines":["Hits Break 30% increased Armour on targets with Ailments","+10 to Strength","25% increased Physical Damage"],
+          "name":"Stylebender",
+          "type":"Notable"
+        },{
+          "after":3017.5297159078,
+          "lines":["2% increased Attack Speed","5% increased Mana Regeneration Rate"],
+          "name":"Mana Regeneration and Attack Speed",
+          "type":"Normal"
+        },{
+          "after":3072.3938925607,
+          "lines":["2% increased Attack Speed","5% increased Mana Regeneration Rate"],
+          "name":"Mana Regeneration and Attack Speed",
           "type":"Normal"
         }]
     },{

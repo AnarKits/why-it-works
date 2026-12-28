@@ -184,7 +184,7 @@
    "linkWord": "rings"
   }
  ],
- "gearNote": "Unique items for Rolling Magma aren’t worked out yet. The searches ask only for Life and at least one Resistance. Accuracy on your gear would land more attacks: the sums count none.",
+ "gearNote": "The searches ask only for Life and at least one Resistance. Accuracy on your gear would land more attacks: the sums count none.",
  "plays": {
   "steps": [
    {
@@ -212,7 +212,7 @@
   },
   {
    "symptom": "Nothing burns",
-   "fix": "It should {w:Ignite} often: its game text gives it 100% more Flammability Magnitude. Look for passives with Flammability or Ignite Magnitude if you want the burning to matter. We haven’t worked those out.",
+   "fix": "Its game text doubles its chance to {w:Ignite}, but against tough enemies that chance is still small. Look for passives with Flammability or Ignite Magnitude if you want the burning to matter. We haven’t worked those out.",
    "step": null
   },
   {

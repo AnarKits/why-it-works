@@ -1,7 +1,7 @@
 {
   "class":"Duelist",
   "fresh":{
-    "jewel":1626.7225238291,
+    "jewel":1585.491737796,
     "plain":{
       "dps":1936.4232682866,
       "spare":0,
@@ -222,7 +222,7 @@
   "more":{
     "fresh":{
       "meta":1490.8228021597,
-      "nothing":1708.866592219,
+      "nothing":1692.0608735434,
       "plain":{
         "dps":2292.926764445,
         "spare":0,
@@ -330,50 +330,40 @@
     },
     "nothing":{
       "jewel":{
-        "dps":1708.866592219,
-        "keystone":"Resonance",
-        "notables":["Chakra of Thought","Event Horizon","Finish the Job","Seeing Stars","Stylebender"],
-        "spare":0,
+        "dps":1692.0608735434,
+        "keystone":"Hollow Palm Technique",
+        "notables":["Forcewave","Immortal Thirst","Shatter Palm","Staggering Palm"],
+        "spare":2,
         "took":[{
-            "after":1304.7681524384,
-            "lines":["8% of Damage is taken from Mana before Life","15% increased Attack Speed while not on Low Mana"],
-            "name":"Chakra of Thought",
+            "after":1300.3988512322,
+            "lines":["25% increased Knockback Distance","25% increased Magnitude of Daze","25% increased Physical Damage"],
+            "name":"Staggering Palm",
             "type":"Notable"
           },{
-            "after":1484.4175565952,
-            "lines":["Hits Break 30% increased Armour on targets with Ailments","+10 to Strength","25% increased Physical Damage"],
-            "name":"Stylebender",
+            "after":1428.6715030098,
+            "lines":["20% increased Stun Buildup","20% increased Knockback Distance","20% increased Physical Damage"],
+            "name":"Forcewave",
             "type":"Notable"
           },{
-            "after":1557.3310256531,
-            "lines":["10% increased Physical Damage"],
+            "after":1506.4678796373,
+            "lines":["12% increased Physical Damage"],
             "name":"Physical Damage",
             "type":"Normal"
           },{
-            "after":1626.7225238291,
-            "lines":["53% increased Chaos Damage","Lose 3% of maximum Life and Energy Shield when you use a Chaos Skill"],
-            "name":"Event Horizon",
+            "after":1585.491737796,
+            "lines":["12% increased Physical Damage"],
+            "name":"Physical Damage",
+            "type":"Normal"
+          },{
+            "after":1664.5099456785,
+            "lines":["12% increased Physical Damage"],
+            "name":"Physical Damage",
+            "type":"Normal"
+          },{
+            "after":1692.0608735434,
+            "lines":["30% increased Critical Damage Bonus","30% increased Stun Buildup"],
+            "name":"Shatter Palm",
             "type":"Notable"
-          },{
-            "after":1653.6104994295,
-            "lines":["2% increased Attack Speed","5% increased Mana Regeneration Rate"],
-            "name":"Mana Regeneration and Attack Speed",
-            "type":"Normal"
-          },{
-            "after":1680.49847503,
-            "lines":["2% increased Attack Speed","5% increased Mana Regeneration Rate"],
-            "name":"Mana Regeneration and Attack Speed",
-            "type":"Normal"
-          },{
-            "after":1694.6491041186,
-            "lines":["15% increased Critical Damage Bonus"],
-            "name":"Critical Damage",
-            "type":"Normal"
-          },{
-            "after":1708.866592219,
-            "lines":["15% increased Critical Damage Bonus"],
-            "name":"Critical Damage",
-            "type":"Normal"
           }]
       },
       "plain":{
@@ -430,32 +420,6 @@
   "points":11,
   "radius":"Small",
   "rings":[{
-      "dps":1626.7225238291,
-      "keystone":"Resonance",
-      "notables":["Chakra of Thought","Event Horizon","Finish the Job","Seeing Stars","Stylebender"],
-      "spare":0,
-      "took":[{
-          "after":1304.7681524384,
-          "lines":["8% of Damage is taken from Mana before Life","15% increased Attack Speed while not on Low Mana"],
-          "name":"Chakra of Thought",
-          "type":"Notable"
-        },{
-          "after":1484.4175565952,
-          "lines":["Hits Break 30% increased Armour on targets with Ailments","+10 to Strength","25% increased Physical Damage"],
-          "name":"Stylebender",
-          "type":"Notable"
-        },{
-          "after":1557.3310256531,
-          "lines":["10% increased Physical Damage"],
-          "name":"Physical Damage",
-          "type":"Normal"
-        },{
-          "after":1626.7225238291,
-          "lines":["53% increased Chaos Damage","Lose 3% of maximum Life and Energy Shield when you use a Chaos Skill"],
-          "name":"Event Horizon",
-          "type":"Notable"
-        }]
-    },{
       "dps":1585.491737796,
       "keystone":"Hollow Palm Technique",
       "notables":["Forcewave","Immortal Thirst","Shatter Palm","Staggering Palm"],
@@ -479,6 +443,32 @@
           "after":1585.491737796,
           "lines":["12% increased Physical Damage"],
           "name":"Physical Damage",
+          "type":"Normal"
+        }]
+    },{
+      "dps":1451.9506824259,
+      "keystone":"Resonance",
+      "notables":["Chakra of Thought","Event Horizon","Finish the Job","Seeing Stars","Stylebender"],
+      "spare":0,
+      "took":[{
+          "after":1300.3988512322,
+          "lines":["Hits Break 30% increased Armour on targets with Ailments","+10 to Strength","25% increased Physical Damage"],
+          "name":"Stylebender",
+          "type":"Notable"
+        },{
+          "after":1364.2734604895,
+          "lines":["10% increased Physical Damage"],
+          "name":"Physical Damage",
+          "type":"Normal"
+        },{
+          "after":1425.0627068255,
+          "lines":["53% increased Chaos Damage","Lose 3% of maximum Life and Energy Shield when you use a Chaos Skill"],
+          "name":"Event Horizon",
+          "type":"Notable"
+        },{
+          "after":1451.9506824259,
+          "lines":["2% increased Attack Speed","5% increased Mana Regeneration Rate"],
+          "name":"Mana Regeneration and Attack Speed",
           "type":"Normal"
         }]
     },{
@@ -1011,7 +1001,7 @@
   "skill":"Engage",
   "sockets":[{
       "meta":1430.269226259,
-      "nothing":1626.7225238291,
+      "nothing":1585.491737796,
       "plain":1456.989774099,
       "socket":60735,
       "start":1143.0200343675

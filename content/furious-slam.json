@@ -32,7 +32,7 @@
   ],
   [
    "They leave out",
-   "staying alive, Rage, and Accuracy from gear: {last.hitChance} in 100 slams land"
+   "staying alive, Rage, the extra time the first slam takes, and Accuracy from gear: {last.hitChance} in 100 slams land"
   ]
  ],
  "steps": [
@@ -185,7 +185,7 @@
    "linkWord": "rings"
   }
  ],
- "gearNote": "Unique items for Furious Slam aren’t worked out yet. The searches ask only for Life and at least one Resistance. Accuracy on your gear would land more attacks: the sums count none.",
+ "gearNote": "The searches ask only for Life and at least one Resistance. Accuracy on your gear would land more attacks: the sums count none.",
  "plays": {
   "steps": [
    {
@@ -195,7 +195,7 @@
      "shape": "gem",
      "type": "physical"
     },
-    "text": "Slam next to the pack. Stand still first: the first slam takes longer if you were moving."
+    "text": "Slam next to the pack, and stay in bear form between fights. Turning into a bear makes the first slam slower."
    }
   ],
   "note": "With 10 {w:Rage} to spend, the slam gets bigger and hits about 1.6 times as hard. That isn’t in the numbers."
@@ -208,7 +208,7 @@
   },
   {
    "symptom": "The slam feels slow",
-   "fix": "Turning into a bear adds time to the first slam, and so does starting while you move. Stay in bear form and keep slamming.",
+   "fix": "The game adds 0.4 seconds when you first turn into the bear, and 0.4 more whenever the bear isn’t already standing. Neither is in the numbers. Stay in bear form and keep slamming.",
    "step": null
   },
   {

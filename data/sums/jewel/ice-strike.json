@@ -451,32 +451,6 @@
           "type":"Normal"
         }]
     },{
-      "dps":3383.3924261464,
-      "keystone":"Resonance",
-      "notables":["Chakra of Thought","Event Horizon","Finish the Job","Seeing Stars","Stylebender"],
-      "spare":0,
-      "took":[{
-          "after":3249.6143202493,
-          "lines":["8% of Damage is taken from Mana before Life","15% increased Attack Speed while not on Low Mana"],
-          "name":"Chakra of Thought",
-          "type":"Notable"
-        },{
-          "after":3299.2267526195,
-          "lines":["2% increased Attack Speed","5% increased Mana Regeneration Rate"],
-          "name":"Mana Regeneration and Attack Speed",
-          "type":"Normal"
-        },{
-          "after":3348.8391849898,
-          "lines":["2% increased Attack Speed","5% increased Mana Regeneration Rate"],
-          "name":"Mana Regeneration and Attack Speed",
-          "type":"Normal"
-        },{
-          "after":3383.3924261464,
-          "lines":["15% increased Critical Damage Bonus"],
-          "name":"Critical Damage",
-          "type":"Normal"
-        }]
-    },{
       "dps":3359.6473158913,
       "keystone":"Arcane Archery",
       "notables":["Conjurer's Catalyst","Distilled Power","Frenetic","Harness the Elements","Piercing Ice","Preemptive Strike","Surging Currents"],
@@ -831,6 +805,32 @@
           "after":3073.4757549255,
           "lines":["8% increased Mana Regeneration Rate","8% increased Elemental Damage"],
           "name":"Elemental Damage and Mana Regeneration",
+          "type":"Normal"
+        }]
+    },{
+      "dps":3038.2387675851,
+      "keystone":"Resonance",
+      "notables":["Chakra of Thought","Event Horizon","Finish the Job","Seeing Stars","Stylebender"],
+      "spare":0,
+      "took":[{
+          "after":2927.1335098429,
+          "lines":["2% increased Attack Speed","5% increased Mana Regeneration Rate"],
+          "name":"Mana Regeneration and Attack Speed",
+          "type":"Normal"
+        },{
+          "after":2976.7459422131,
+          "lines":["2% increased Attack Speed","5% increased Mana Regeneration Rate"],
+          "name":"Mana Regeneration and Attack Speed",
+          "type":"Normal"
+        },{
+          "after":3007.4599343523,
+          "lines":["15% increased Critical Damage Bonus"],
+          "name":"Critical Damage",
+          "type":"Normal"
+        },{
+          "after":3038.2387675851,
+          "lines":["15% increased Critical Damage Bonus"],
+          "name":"Critical Damage",
           "type":"Normal"
         }]
     },{

@@ -40,7 +40,7 @@ ${panel('opens', T.opensHead, `<p class="panel-line">${esc(T.opensLine)}</p>\n<d
 ${panel('get', T.getHead, `<div class="sure"><p>${esc(T.get)}</p><p>${P.outLink(data.trade.url, data.trade.label)}</p></div>`)}
 ${panel('meta', T.metaHead, `<div class="sure"><p>${P.rich(T.meta(count(r => r.ring.gain > 0), data.rows.length, Math.max(...data.rows.map(r => r.ring.gain)), data.rows.filter(r => r.ring.fresh > 0).map(r => r.name)), ctx)}</p><p>${esc(T.metaCost)}</p></div>
 <details class="q"><summary><span>${esc(T.metaAll(data.rows.length))}</span></summary><div class="q-a"><ul class="suits">${ring}</ul><p>${P.outLink(data.tradeRing.url, data.tradeRing.label)}</p></div></details>`)}
-${panel('sure', W.sure, `<div class="sure">${T.sure.map(x => `<p>${esc(x)}</p>`).join('')}</div>`)}
+${panel('sure', W.sure, `<div class="sure">${T.sure.concat(T.sureTrees(data.pointsFrom, data.pointsTo)).map(x => `<p>${esc(x)}</p>`).join('')}</div>`)}
 </div>
 <div class="cards" hidden>
 ${[...ctx.used].sort().map(name => P.wordingCard(ctx.words[name], { id: 'card-' + P.slug(name) })).join('\n')}

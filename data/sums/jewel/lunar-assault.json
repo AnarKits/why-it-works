@@ -561,32 +561,6 @@
           "type":"Normal"
         }]
     },{
-      "dps":1722.7470152158,
-      "keystone":"Resonance",
-      "notables":["Chakra of Thought","Event Horizon","Finish the Job","Seeing Stars","Stylebender"],
-      "spare":0,
-      "took":[{
-          "after":1615.2395536531,
-          "lines":["8% of Damage is taken from Mana before Life","15% increased Attack Speed while not on Low Mana"],
-          "name":"Chakra of Thought",
-          "type":"Notable"
-        },{
-          "after":1670.5425602093,
-          "lines":["53% increased Chaos Damage","Lose 3% of maximum Life and Energy Shield when you use a Chaos Skill"],
-          "name":"Event Horizon",
-          "type":"Notable"
-        },{
-          "after":1696.6447877125,
-          "lines":["2% increased Attack Speed","5% increased Mana Regeneration Rate"],
-          "name":"Mana Regeneration and Attack Speed",
-          "type":"Normal"
-        },{
-          "after":1722.7470152158,
-          "lines":["2% increased Attack Speed","5% increased Mana Regeneration Rate"],
-          "name":"Mana Regeneration and Attack Speed",
-          "type":"Normal"
-        }]
-    },{
       "dps":1612.9574334317,
       "keystone":"Chaos Inoculation",
       "notables":["Fortified Flask","Heavy Frost","Tempered Mind","Veil Beyond Death"],
@@ -808,6 +782,32 @@
           "after":1541.643128261,
           "lines":["5% increased Attack Damage","8% increased Glory generation"],
           "name":"Glory Generation",
+          "type":"Normal"
+        }]
+    },{
+      "dps":1541.4263542436,
+      "keystone":"Resonance",
+      "notables":["Chakra of Thought","Event Horizon","Finish the Job","Seeing Stars","Stylebender"],
+      "spare":0,
+      "took":[{
+          "after":1474.7758539347,
+          "lines":["53% increased Chaos Damage","Lose 3% of maximum Life and Energy Shield when you use a Chaos Skill"],
+          "name":"Event Horizon",
+          "type":"Notable"
+        },{
+          "after":1500.878081438,
+          "lines":["2% increased Attack Speed","5% increased Mana Regeneration Rate"],
+          "name":"Mana Regeneration and Attack Speed",
+          "type":"Normal"
+        },{
+          "after":1526.9803089413,
+          "lines":["2% increased Attack Speed","5% increased Mana Regeneration Rate"],
+          "name":"Mana Regeneration and Attack Speed",
+          "type":"Normal"
+        },{
+          "after":1541.4263542436,
+          "lines":["15% increased Critical Damage Bonus"],
+          "name":"Critical Damage",
           "type":"Normal"
         }]
     },{

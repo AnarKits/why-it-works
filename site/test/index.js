@@ -171,11 +171,11 @@ test('the fonts are our own files: five, with each family\'s licence', () => {
   assert.strictEqual(fonts.filter(f => /LICENSE/.test(f)).length, 3);
 });
 
-test('names.js and names-words.js each set one global and nothing else', () => {
-  for (const [file, name] of [['assets/names.js', 'WIW_NAMES'], ['assets/names-words.js', 'WIW_WORDS']]) {
+test('names.js sets one global, names-words.js two, and nothing else', () => {
+  for (const [file, name] of [['assets/names.js', ['WIW_NAMES']], ['assets/names-words.js', ['WIW_WORDS', 'WIW_TRIED']]]) {
     const window = {};
     vm.runInNewContext(fs.readFileSync(path.join(OUT, file), 'utf8'), { window });
-    assert.deepStrictEqual(Object.keys(window), [name]);
+    assert.deepStrictEqual(Object.keys(window), name);
   }
   const window = {};
   vm.runInNewContext(fs.readFileSync(path.join(OUT, 'assets/names.js'), 'utf8'), { window });
@@ -183,6 +183,24 @@ test('names.js and names-words.js each set one global and nothing else', () => {
   const source = JSON.parse(fs.readFileSync(path.join(DATA, 'names.json'), 'utf8')).names;
   assert.strictEqual(window.WIW_NAMES.names.length, source.length);
   assert.deepStrictEqual(window.WIW_NAMES.names.filter(n => n.worked).map(n => n.slug).sort(), made.built.slice().sort(), 'a name is worked out only where its page was made');
+});
+
+test('unique items: every worked skill was tried with them, and the pages and the lookup agree', () => {
+  const tried = JSON.parse(fs.readFileSync(path.join(DATA, 'uniques-tried.json'), 'utf8'));
+  const skills = pages.filter(p => p.kind === 'skill');
+  assert.strictEqual(tried.skills, skills.length, 'run tools/sums/run-uniques.sh for the new skill');
+  const names = JSON.parse(fs.readFileSync(path.join(DATA, 'names.json'), 'utf8')).names;
+  for (const n of names.filter(x => x.kind === 'Unique item')) assert.ok(tried.items[n.slug], `${n.name} has neither a result nor a reason`);
+  for (const p of skills) {
+    const rows = p.uniques.rows;
+    assert.ok(rows.length <= 5 && new Set(rows.map(r => r.slot)).size === rows.length, `${p.slug}: one item for each slot, five at most`);
+    for (const r of rows) {
+      const t = tried.items[names.find(n => n.name === r.name && n.kind === 'Unique item').slug];
+      assert.ok(t.on.some(u => u.slug === p.slug && `+${u.gain}%` === r.gain), `${p.slug}: ${r.name} says ${r.gain}, and the lookup does not`);
+      assert.ok(html[p.slug + '.html'].includes(r.mind ? r.mind.slice(0, 20).replace(/'/g, '&#39;') : r.name.slice(0, 5)), `${p.slug}: ${r.name} has lost its catch`);
+    }
+    for (const L of [41, 52]) assert.ok(!html[p.slug + '.html'].includes(`id="l${L}-uniques"`), 'counted at level 65 only');
+  }
 });
 
 test('marked names: none is left as a raw mark, and each one that opens a card has its card on the page', () => {
@@ -423,7 +441,7 @@ test('how.html#how-sure is there, and the home page and every status line lead t
   assert.ok(html['how.html'].includes('<section class="how-part" id="how-sure"'), 'the part "How sure we are" carries the id');
   assert.ok(html['index.html'].includes('<a href="how.html#how-sure">What each status means</a>'), 'the home page links to it by name');
   const all = JSON.parse(fs.readFileSync(path.join(DATA, 'names.json'), 'utf8')).names.length;
-  assert.ok(html['index.html'].includes(`So far we have worked out ${pages.length} of ${all} names.`), 'the home page says how many names are worked out, in figures read from the data');
+  assert.ok(html['index.html'].includes(`So far we have worked out ${pages.length} of ${all} names, and tried `), 'the home page says how many names are worked out, in figures read from the data');
   for (const p of pages) assert.ok(html[p.slug + '.html'].includes('<a href="how.html#how-sure">'), `${p.slug}: its status leads there`);
   assert.ok(!/\blabels?\b/i.test(html['how.html'].replace(/<[^>]+>/g, ' ').replace(/aria-label/g, '')), 'how.html says "status", never "label"');
 });

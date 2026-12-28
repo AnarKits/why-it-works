@@ -1,7 +1,7 @@
 {
   "class":"Warrior",
   "fresh":{
-    "jewel":2289.5123713789,
+    "jewel":2193.1699001016,
     "plain":{
       "dps":2647.9017974952,
       "spare":0,
@@ -252,7 +252,7 @@
   "more":{
     "fresh":{
       "meta":2544.0625584337,
-      "nothing":2346.7461291612,
+      "nothing":2336.6570487065,
       "plain":{
         "dps":2982.2710203504,
         "spare":0,
@@ -340,49 +340,49 @@
     },
     "nothing":{
       "jewel":{
-        "dps":2346.7461291612,
-        "keystone":"Resonance",
-        "notables":["Chakra of Thought","Event Horizon","Finish the Job","Seeing Stars","Stylebender"],
+        "dps":2336.6570487065,
+        "keystone":"Arcane Archery",
+        "notables":["Conjurer's Catalyst","Distilled Power","Frenetic","Harness the Elements","Piercing Ice","Preemptive Strike","Surging Currents"],
         "spare":0,
         "took":[{
-            "after":2150.7250775214,
-            "lines":["8% of Damage is taken from Mana before Life","15% increased Attack Speed while not on Low Mana"],
-            "name":"Chakra of Thought",
+            "after":1953.0616465031,
+            "lines":["Damage Penetrates 15% Lightning Resistance","+10 to Dexterity"],
+            "name":"Surging Currents",
             "type":"Notable"
           },{
-            "after":2209.1786039621,
-            "lines":["53% increased Chaos Damage","Lose 3% of maximum Life and Energy Shield when you use a Chaos Skill"],
-            "name":"Event Horizon",
-            "type":"Notable"
-          },{
-            "after":2249.3454876705,
-            "lines":["2% increased Attack Speed","5% increased Mana Regeneration Rate"],
-            "name":"Mana Regeneration and Attack Speed",
+            "after":2021.6170826048,
+            "lines":["Damage Penetrates 6% Fire Resistance"],
+            "name":"Fire Penetration",
             "type":"Normal"
           },{
-            "after":2289.5123713789,
-            "lines":["2% increased Attack Speed","5% increased Mana Regeneration Rate"],
-            "name":"Mana Regeneration and Attack Speed",
+            "after":2074.2664247658,
+            "lines":["10% increased Freeze Buildup","8% increased Elemental Damage"],
+            "name":"Elemental Damage and Freeze Buildup",
             "type":"Normal"
           },{
-            "after":2304.0314389196,
-            "lines":["Hits Break 30% increased Armour on targets with Ailments","+10 to Strength","25% increased Physical Damage"],
-            "name":"Stylebender",
-            "type":"Notable"
-          },{
-            "after":2318.2361195937,
-            "lines":["15% increased Critical Damage Bonus"],
-            "name":"Critical Damage",
+            "after":2126.4877234946,
+            "lines":["10% increased chance to Shock","8% increased Elemental Damage"],
+            "name":"Elemental Damage and Shock Chance",
             "type":"Normal"
           },{
-            "after":2332.475404792,
-            "lines":["15% increased Critical Damage Bonus"],
-            "name":"Critical Damage",
+            "after":2179.5651090879,
+            "lines":["20% increased Flammability Magnitude","8% increased Elemental Damage"],
+            "name":"Elemental Damage and Flammability Magnitude",
             "type":"Normal"
           },{
-            "after":2346.7461291612,
-            "lines":["15% increased Critical Damage Bonus"],
-            "name":"Critical Damage",
+            "after":2231.7864078167,
+            "lines":["20% increased Flammability Magnitude","8% increased Elemental Damage"],
+            "name":"Elemental Damage and Flammability Magnitude",
+            "type":"Normal"
+          },{
+            "after":2284.0077065455,
+            "lines":["10% increased Freeze Buildup","8% increased Elemental Damage"],
+            "name":"Elemental Damage and Freeze Buildup",
+            "type":"Normal"
+          },{
+            "after":2336.6570487065,
+            "lines":["10% increased Freeze Buildup","8% increased Elemental Damage"],
+            "name":"Elemental Damage and Freeze Buildup",
             "type":"Normal"
           }]
       },
@@ -435,32 +435,6 @@
   "points":10,
   "radius":"Small",
   "rings":[{
-      "dps":2289.5123713789,
-      "keystone":"Resonance",
-      "notables":["Chakra of Thought","Event Horizon","Finish the Job","Seeing Stars","Stylebender"],
-      "spare":0,
-      "took":[{
-          "after":2150.7250775214,
-          "lines":["8% of Damage is taken from Mana before Life","15% increased Attack Speed while not on Low Mana"],
-          "name":"Chakra of Thought",
-          "type":"Notable"
-        },{
-          "after":2209.1786039621,
-          "lines":["53% increased Chaos Damage","Lose 3% of maximum Life and Energy Shield when you use a Chaos Skill"],
-          "name":"Event Horizon",
-          "type":"Notable"
-        },{
-          "after":2249.3454876705,
-          "lines":["2% increased Attack Speed","5% increased Mana Regeneration Rate"],
-          "name":"Mana Regeneration and Attack Speed",
-          "type":"Normal"
-        },{
-          "after":2289.5123713789,
-          "lines":["2% increased Attack Speed","5% increased Mana Regeneration Rate"],
-          "name":"Mana Regeneration and Attack Speed",
-          "type":"Normal"
-        }]
-    },{
       "dps":2193.1699001016,
       "keystone":"Blood Magic",
       "notables":["Flamekeeper","Prism Guard","Stormkeeper"],
@@ -895,6 +869,32 @@
           "type":"Normal"
         }]
     },{
+      "dps":2000.8694074828,
+      "keystone":"Resonance",
+      "notables":["Chakra of Thought","Event Horizon","Finish the Job","Seeing Stars","Stylebender"],
+      "spare":0,
+      "took":[{
+          "after":1907.9269761491,
+          "lines":["53% increased Chaos Damage","Lose 3% of maximum Life and Energy Shield when you use a Chaos Skill"],
+          "name":"Event Horizon",
+          "type":"Notable"
+        },{
+          "after":1948.0938598575,
+          "lines":["2% increased Attack Speed","5% increased Mana Regeneration Rate"],
+          "name":"Mana Regeneration and Attack Speed",
+          "type":"Normal"
+        },{
+          "after":1988.2607435659,
+          "lines":["2% increased Attack Speed","5% increased Mana Regeneration Rate"],
+          "name":"Mana Regeneration and Attack Speed",
+          "type":"Normal"
+        },{
+          "after":2000.8694074828,
+          "lines":["Hits Break 30% increased Armour on targets with Ailments","+10 to Strength","25% increased Physical Damage"],
+          "name":"Stylebender",
+          "type":"Notable"
+        }]
+    },{
       "dps":1975.8459877619,
       "keystone":"Unwavering Stance",
       "notables":["Hefty Unit","Unbending","Unforgiving","Vigilance"],
@@ -1146,13 +1146,13 @@
   "skill":"Volcanic Fissure",
   "sockets":[{
       "meta":2303.6197707073,
-      "nothing":2289.5123713789,
+      "nothing":2193.1699001016,
       "plain":2286.8071874705,
       "socket":11753,
       "start":1857.4443851321
     },{
       "meta":2364.0700548024,
-      "nothing":2280.0764355519,
+      "nothing":2185.3066202458,
       "plain":2166.4709526243,
       "socket":15484,
       "start":1849.5811052763

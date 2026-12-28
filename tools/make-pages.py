@@ -677,13 +677,14 @@ def make_skill(c):
             words[w] = cd
         else:
             print('  no wording found for', w)
+    uniques = tried_on_page(c, words, rows[-1]['dps'])
     return {'slug': c['slug'], 'kind': 'skill', 'name': c['name'], 'class': c['class'],
             'mark': {'shape': 'gem', 'type': c['type']}, 'lead': c['lead'], 'use': c.get('use', 'attack'),
             'overTime': bool(rows[-1].get('dot')),
             'status': {'label': 'paper', 'workedOn': c.get('workedOn', WORKED_ON), 'gameVersion': GAME, 'review': c.get('review', 'light'), 'note': c.get('statusNote'),
                        'except': [{'n': x['n'], 'label': x['status']} for x in out_steps if x['status'] != 'paper']},
             'levels': levels, 'weaponWord': c['weaponWord'], 'steps': out_steps, 'byLevel': by_level,
-            'sockets': sockets, 'gear': gear, 'gearNote': c.get('gearNote'), 'plays': c.get('plays'),
+            'sockets': sockets, 'gear': gear, 'gearNote': c.get('gearNote'), 'uniques': uniques, 'plays': c.get('plays'),
             'tree': tree_part(paths, top['startNode'], c['class'], over), 'words': words, 'league': LEAGUE,
             'prices': {'source': PRICES['source'], 'date': PRICES['made'][:10], 'league': PRICES['league']},
             'counts': c.get('counts'),
@@ -862,9 +863,90 @@ def make_builds():
     print('builds', len(d['builds']))
 
 
+TRIED_FILE = 'uniques-tried.json'
+TRIED_LEAST = 10  # a gain under a tenth is not shown: other rolls or other gear could turn it round
+
+
+def tried_gain(r, d):
+    """How much an item raises a skill, in whole percent: the smaller of two tries, one with every hit landing."""
+    return min(round((r['dps'] / d['plain'] - 1) * 100), round((r['sure'] / d['sure'] - 1) * 100))
+
+
+def tried_sums():
+    folder = os.path.join(ROOT, 'data', 'sums', 'uniques')
+    return [J('data', 'sums', 'uniques', f) for f in sorted(os.listdir(folder))]
+
+
+def tried_shown(name, r):
+    c = J('content', TRIED_FILE)
+    return name not in c['leaveOut'] and r['variants'] < 20
+
+
+def tried_on_page(c, words, start):
+    """The unique items a skill page lists: the best for each place on the body, five at most, less the ones its gear table has."""
+    path = os.path.join(ROOT, 'data', 'sums', 'uniques', c['slug'] + '.json')
+    assert os.path.exists(path), ('run run-uniques.sh', c['slug'])
+    d, mind = J('data', 'sums', 'uniques', c['slug'] + '.json'), J('content', TRIED_FILE)['mind']
+    assert abs(start - d['plain']) <= start * 0.01, ('run run-uniques.sh again', c['slug'], start, d['plain'])
+    have = {g.get('card') for g in c.get('gear', [])}
+    place = {'Weapon 1': 'Weapon', 'Weapon 2': 'Off hand', 'Ring 1': 'Ring', 'Body Armour': 'Body armour'}
+    taken = {('Ring 1' if g.startswith('ring') else {'gloves': 'Gloves', 'helmet': 'Helmet'}.get(g)) for g in [x.get('slot', '') for x in c.get('gear', []) if x.get('unique')]}
+    out, seen = [], set()
+    for r in sorted(d['rows'], key=lambda r: (-tried_gain(r, d), r['name'])):
+        g = tried_gain(r, d)
+        if g < TRIED_LEAST or r['slot'] in seen or r['slot'] in taken or r['name'] in have or not tried_shown(r['name'], r):
+            continue
+        assert r['name'] in mind, ('content/' + TRIED_FILE + ' says nothing about', r['name'])
+        seen.add(r['slot'])
+        cd = card(r['name'])
+        assert cd and cd['kind'] == 'Unique item', ('no wording for', r['name'])
+        words[r['name']] = cd
+        out.append({'name': r['name'], 'slot': 'Quiver' if r['type'] == 'Quiver' else place.get(r['slot'], r['slot']), 'gain': f'+{g}%', 'mind': mind[r['name']] or None,
+                    'lasts': [round(d['lasts']), round(r['lasts'])] if d['lasts'] > 0 and r['lasts'] > 0 and r['lasts'] < d['lasts'] * 0.7 else None,
+                    'trade': {'label': 'Find it on the trade site', 'query': unique_query(r['name'], r['base'])}})
+        if len(out) == 5:
+            break
+    return {'level': 65, 'rows': out}
+
+
+def make_tried(names):
+    """data/uniques-tried.json: for every unique item, the worked skills it raises, or why it was not tried."""
+    c, sums, tried, skill = J('content', TRIED_FILE), tried_sums(), {}, {}
+    for d in sums:
+        skill[d['id']] = J('content', d['id'] + '.json')['name']
+        for r in d['rows']:
+            t = tried.setdefault(r['name'], {'on': [], 'n': 0, 'unread': r['unread'], 'slot': r['slot'], 'many': r['variants'] >= 20, 'req': r['req']})
+            t['n'] += 1
+            if tried_gain(r, d) >= TRIED_LEAST:
+                t['on'].append({'slug': d['id'], 'name': skill[d['id']], 'gain': tried_gain(r, d)})
+    out = {}
+    for e in names:
+        if e['kind'] != 'Unique item':
+            continue
+        t, cd = tried.get(e['name']), card(e['name'])
+        lv = re.search(r'Level (\d+)', (cd or {}).get('req') or '')
+        if e['name'] in c['leaveOut'] or (t and t['many']):
+            out[e['slug']] = {'why': 'sceptre' if e['name'] in c['leaveOut'] else 'many'}
+        elif t:
+            on = sorted(t['on'], key=lambda x: (-x['gain'], x['name']))
+            out[e['slug']] = {'n': t['n'], 'on': on, 'mind': (c['mind'].get(e['name']) or None), 'unread': t['unread'], 'weapon': t['slot'] == 'Weapon 1'}
+        elif lv and int(lv[1]) > 65:
+            out[e['slug']] = {'why': 'level', 'level': int(lv[1])}
+        elif 'Jewel' in (e.get('slot') or ''):
+            out[e['slug']] = {'why': 'jewel'}
+        elif 'Flask' in (e.get('slot') or '') or 'Charm' in (e.get('slot') or ''):
+            out[e['slug']] = {'why': 'flask'}
+        else:
+            out[e['slug']] = {'why': 'kind', 'slot': e.get('slot')}
+    json.dump({'level': 65, 'least': TRIED_LEAST, 'skills': len(sums), 'items': out}, open(os.path.join(ROOT, 'data', TRIED_FILE), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    print('unique items tried', sum('on' in v for v in out.values()), 'of', len(out), '|', sum(bool(v.get('on')) for v in out.values()), 'raise a worked skill')
+    from collections import Counter
+    print('  not tried:', dict(Counter(v['why'] for v in out.values() if 'why' in v)), sorted({v['slot'] or '?' for v in out.values() if v.get('why') == 'kind'}))
+
+
 def make_jewels():
     """The jewels page: what From Nothing and Controlled Metamorphosis are worth to each worked skill, and what each From Nothing opens."""
-    rows, rings = [], {}
+    rows, rings, lasts = [], {}, []
     folder = os.path.join(ROOT, 'data', 'sums', 'jewel')
     for f in sorted(os.listdir(folder)):
         d = J('data', 'sums', 'jewel', f)
@@ -876,6 +958,7 @@ def make_jewels():
         for r in d['rings']:
             rings[r['keystone']] = r['notables']
         pct = lambda a, b: round((round(a) / round(b) - 1) * 100)  # from the figures as shown, so a reader gets the same
+        lasts.append(level['totals']['points'])
         rows.append({'slug': d['id'], 'name': d['skill'], 'type': page['mark']['type'], 'keystone': best['keystone'],
                      'notables': [t['name'] for t in best['took'] if t['type'] == 'Notable'], 'small': sum(1 for t in best['took'] if t['type'] != 'Notable'),
                      'points': len(best['took']), 'toSocket': d['toSocket'], 'all': d['points'],
@@ -888,7 +971,7 @@ def make_jewels():
                               'more': pct(d['more']['meta']['jewel']['dps'], d['more']['meta']['plain']['dps'])}})
     rows.sort(key=lambda r: (-r['owned']['gain'], r['name']))
     out = {'level': 65, 'gameVersion': GAME, 'workedOn': WORKED_ON, 'rows': rows, 'rings': [{'keystone': k, 'notables': rings[k]} for k in sorted(rings)],
-           'words': {k: card(k) for k in ('From Nothing', 'Controlled Metamorphosis')},
+           'words': {k: card(k) for k in ('From Nothing', 'Controlled Metamorphosis')}, 'pointsFrom': min(lasts), 'pointsTo': max(lasts),
            'trade': {'label': 'Find From Nothing on the trade site', 'query': unique_query('From Nothing', 'Diamond')},
            'tradeRing': {'label': 'Find Controlled Metamorphosis on the trade site', 'query': unique_query('Controlled Metamorphosis', 'Diamond')}}
     add_urls(out)
@@ -899,7 +982,7 @@ def make_jewels():
 def main():
     os.makedirs(os.path.join(ROOT, 'data', 'pages'), exist_ok=True)
     want = sys.argv[1:]
-    all_content = sorted(f[:-5] for f in os.listdir(os.path.join(ROOT, 'content')) if f.endswith('.json') and f != 'terms.json')
+    all_content = sorted(f[:-5] for f in os.listdir(os.path.join(ROOT, 'content')) if f.endswith('.json') and f not in ('terms.json', TRIED_FILE))
     worked = set()
     for sl in all_content:
         c = J('content', sl + '.json')
@@ -915,6 +998,7 @@ def main():
     make_builds()
     make_jewels()
     names, words, also = make_names(worked)
+    make_tried(names)
     json.dump({'made': WORKED_ON, 'gameVersion': GAME, 'league': LEAGUE, 'names': names, 'also': also, 'words': 'names-words.json'},
               open(os.path.join(ROOT, 'data', 'names.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     json.dump(words, open(os.path.join(ROOT, 'data', 'names-words.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))

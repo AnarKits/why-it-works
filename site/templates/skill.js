@@ -248,6 +248,18 @@ function wearPanel(page, L, ctx) {
   return panel(`l${L}-wear`, W.wear, body, { cls: 'wear-panel' });
 }
 
+// The unique items tried on this skill: the best for each place on the body, counted at one level only.
+function uniquesPanel(page, L, ctx) {
+  const u = page.uniques, T = W.TRIED;
+  if (!u || Number(L) !== u.level) return '';
+  const rows = u.rows.map(r => `<tr><th scope="row">${esc(r.slot)}</th>` +
+    `<td class="wear-look"><span class="wear-text">${P.markedName(r.name, null, ctx)}</span>${[r.mind, r.lasts ? T.lasts(r.lasts[0], r.lasts[1]) : null].filter(Boolean).map(t => `<span class="wear-sub">${esc(t)}</span>`).join('')}</td>` +
+    `<td class="wear-adds"><span class="gain">${esc(r.gain)}</span></td><td class="wear-link">${P.outLink(r.trade.url, r.trade.label, 'out trade')}</td></tr>`).join('\n');
+  const body = rows ? `<div class="wear-wrap"><table class="wear"><thead><tr><th scope="col">${esc(W.colSlot)}</th><th scope="col">${esc(W.colLookFor)}</th><th scope="col" class="wear-adds">${esc(W.colAdds)}</th><td></td></tr></thead>
+<tbody>${rows}</tbody></table></div><div class="panel-foot"><p>${esc(T.line)}</p><p>${esc(T.wear)}</p></div>` : `<div class="sure"><p>${esc(T.none)}</p></div>`;
+  return panel(`l${L}-uniques`, T.head, body, { cls: 'wear-panel tried-wear', note: T.note });
+}
+
 function surePanel(page, L, ctx) {
   const sure = page.byLevel[L].sure || [];
   const body = `<div class="sure">${P.statusLine(page.status.label, page.status, page.status.except)}` +
@@ -277,9 +289,10 @@ function readingBlock(page, L, top) {
 }
 
 function onThisPage(page, L, has) {
+  const tried = page.uniques && Number(L) === page.uniques.level;
   const links = [
     has.fixes && [`l${L}-fixes`, W.fixes], has.ends && ['ends', W.endsUp], has.tree && ['tree', W.tree],
-    has.wear && [`l${L}-wear`, W.wear], has.plays && ['plays', W.plays], [`l${L}-sure`, W.sure],
+    has.wear && [`l${L}-wear`, W.wear], tried && [`l${L}-uniques`, W.TRIED.head], has.plays && ['plays', W.plays], [`l${L}-sure`, W.sure],
   ].filter(Boolean);
   return `<nav class="onpage" aria-labelledby="l${L}-onpage-h"><h3 id="l${L}-onpage-h">${esc(W.onThisPage)}</h3><ul>` +
     links.map(l => `<li><a href="#${esc(l[0])}" data-jump="${esc(l[0])}">${esc(l[1])}</a></li>`).join('') + '</ul></nav>';
@@ -361,6 +374,7 @@ ${fixes}
 <div class="slot" data-slot="ends"></div>
 <div class="slot" data-slot="tree"></div>
 ${wear}
+${uniquesPanel(page, L, ctx)}
 <div class="slot" data-slot="plays"></div>
 ${surePanel(page, L, ctx)}
 </div>

@@ -78,6 +78,16 @@ ${P.statusLine(s.status, page.status)}</div>`;
   return panel('sums', W.itemSums(page.sums.length), body, { cls: 'sums-panel' });
 }
 
+// What the item did for every other worked skill it was tried on (data/uniques-tried.json).
+function triedPanel(page, site) {
+  const t = (site.tried || {})[page.slug], T = W.TRIED;
+  if (!t || !t.on) return '';
+  const have = new Set((page.with || []).filter(e => e.gain).map(e => e.name)); // its own page has the fuller figure
+  const on = t.on.filter(u => !have.has(u.name));
+  if (!on.length) return '';
+  return panel('tried', T.ownHead, `<ul class="tried-rows">${on.map(u => `<li><a href="${esc(u.slug)}.html">${esc(u.name)}</a><span class="gain">+${esc(u.gain)}%</span></li>`).join('')}</ul><p class="panel-foot">${esc(t.weapon ? T.basisWeapon : T.basis)}</p>`, { cls: 'tried' });
+}
+
 function itemPage(page, site) {
   const types = {};
   (page.with || []).concat(page.waste || []).forEach(e => { if (e.card && e.type) types[e.card] = e.type; });
@@ -118,6 +128,7 @@ ${facts}
 <div class="item-rest">
 ${sumsPanel(page)}
 ${paras}
+${triedPanel(page, site)}
 ${suitPanel('waste', W.itemWaste, page.waste, null, site, ctx)}
 ${build}
 ${sure}

@@ -53,7 +53,7 @@
    "kind": "weapon",
    "name": "Get a staff for Fire spells",
    "short": "Both hands",
-   "why": "The staff’s line reads “more Spell Damage”, which multiplies everything else you gather. Its two extra levels lift Fireball’s own hit from {prev.lo} to {prev.hi} up to {lo} to {hi}, and its Cast Speed cuts a cast from {prev.time} seconds to {time}.",
+   "why": "The staff’s line reads “more Spell Damage”, which multiplies everything else you gather. Its two extra levels lift the blast from {prev.lo} to {prev.hi} up to {lo} to {hi}, and its Cast Speed cuts a cast from {prev.time} seconds to {time}.",
    "catch": "Both hands, so no shield or focus.",
    "costs": "What a staff like this costs changes by the day. The search shows it."
   },
@@ -206,7 +206,7 @@
    "linkWord": "rings"
   }
  ],
- "gearNote": "Unique items for Fireball aren’t worked out yet. The searches ask only for Life and at least one Resistance.",
+ "gearNote": "The searches ask only for Life and at least one Resistance.",
  "plays": {
   "steps": [
    {

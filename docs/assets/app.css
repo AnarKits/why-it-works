@@ -600,7 +600,9 @@ h1 .is-unique { color: var(--unique-text); }
   .wrow { display: grid; grid-template-columns: 16px minmax(180px, 1fr) minmax(0, 2fr) 160px; grid-template-areas: "mark name kind status"; column-gap: var(--s4); align-items: baseline; }
   .wgroup .wrow { grid-template-columns: 16px minmax(180px, 1fr) minmax(0, 2fr) 160px; grid-template-areas: "mark name kind status"; }
   .wrow { min-height: 36px; padding: 7px var(--s4); }
-  .np-top { grid-template-columns: minmax(0, 1fr) 360px; }
+  .np-top { grid-template-columns: minmax(0, 1fr) 360px; grid-template-rows: auto 1fr; }
+  .np-words { grid-column: 2; grid-row: 1 / span 2; }
+  .np-main, .np-ask { grid-column: 1; }
   .np-out a, .foot a { padding: 9px 0; }
 }
 
@@ -826,3 +828,22 @@ h1 .is-unique { color: var(--unique-text); }
 .build .suit-text a { display: inline-block; padding: 11px 0; margin: -11px 0; }
 .build-miss { margin: var(--s2) 0 0 var(--s4); }
 .build-miss li + li { margin-top: var(--s1, 4px); }
+
+/* the skills a unique item was tried on: a name and its gain, in as many columns as fit */
+.tried-rows { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); column-gap: var(--s5); padding: var(--s2) var(--s4); }
+.tried-rows li { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s3); }
+.tried-rows a { display: inline-block; padding: 10px 0; }
+/* on a phone, an item's gain and its search share a line: five full buttons in a row bury the names */
+.tried-wear .wear-adds { float: left; padding: 11px 0 11px var(--s4); }
+.tried-wear .wear-link { overflow: hidden; }
+.tried-wear .wear-link .trade { display: inline-block; min-height: 0; margin: 0; padding: 11px 0; background: none; border: 0; font-weight: 400; text-decoration: underline; }
+.tried-wear .wear tr::after { content: ""; display: block; clear: both; }
+@container wear (min-width: 640px) {
+  .tried-wear .wear tr::after { content: none; }
+  .tried-wear .wear-adds { float: none; padding: 7px var(--s4); }
+  .tried-wear .wear-link .trade { padding: 7px 0; margin: -7px 0; }
+}
+.np-tried { padding-block: var(--s3); }
+.np-tried > p { padding: 0 var(--s4); }
+.np-tried-say { font-weight: 500; }
+.np-tried-line { color: var(--text-2); margin-top: var(--s1); }

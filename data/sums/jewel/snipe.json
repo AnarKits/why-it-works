@@ -1,7 +1,7 @@
 {
   "class":"Ranger",
   "fresh":{
-    "jewel":5407.5650736821,
+    "jewel":5182.5145753376,
     "plain":{
       "dps":5893.4189458566,
       "spare":0,
@@ -440,32 +440,6 @@
   "points":12,
   "radius":"Small",
   "rings":[{
-      "dps":5407.5650736821,
-      "keystone":"Resonance",
-      "notables":["Chakra of Thought","Event Horizon","Finish the Job","Seeing Stars","Stylebender"],
-      "spare":0,
-      "took":[{
-          "after":4590.1116404541,
-          "lines":["8% of Damage is taken from Mana before Life","15% increased Attack Speed while not on Low Mana"],
-          "name":"Chakra of Thought",
-          "type":"Notable"
-        },{
-          "after":5063.4681210091,
-          "lines":["Hits Break 30% increased Armour on targets with Ailments","+10 to Strength","25% increased Physical Damage"],
-          "name":"Stylebender",
-          "type":"Notable"
-        },{
-          "after":5252.6122217219,
-          "lines":["10% increased Physical Damage"],
-          "name":"Physical Damage",
-          "type":"Normal"
-        },{
-          "after":5407.5650736821,
-          "lines":["53% increased Chaos Damage","Lose 3% of maximum Life and Energy Shield when you use a Chaos Skill"],
-          "name":"Event Horizon",
-          "type":"Notable"
-        }]
-    },{
       "dps":5182.5145753376,
       "keystone":"Scarred Faith",
       "notables":["Anger Management","Arcane Nature","Focused Channel","Lasting Incantations","Replenishing Horde","Surging Beast"],
@@ -515,6 +489,32 @@
           "after":5134.5400148012,
           "lines":["12% increased Physical Damage"],
           "name":"Physical Damage",
+          "type":"Normal"
+        }]
+    },{
+      "dps":4801.5448499074,
+      "keystone":"Resonance",
+      "notables":["Chakra of Thought","Event Horizon","Finish the Job","Seeing Stars","Stylebender"],
+      "spare":0,
+      "took":[{
+          "after":4408.7093122579,
+          "lines":["Hits Break 30% increased Armour on targets with Ailments","+10 to Strength","25% increased Physical Damage"],
+          "name":"Stylebender",
+          "type":"Notable"
+        },{
+          "after":4573.3951240855,
+          "lines":["10% increased Physical Damage"],
+          "name":"Physical Damage",
+          "type":"Normal"
+        },{
+          "after":4708.3109693266,
+          "lines":["53% increased Chaos Damage","Lose 3% of maximum Life and Energy Shield when you use a Chaos Skill"],
+          "name":"Event Horizon",
+          "type":"Notable"
+        },{
+          "after":4801.5448499074,
+          "lines":["2% increased Attack Speed","5% increased Mana Regeneration Rate"],
+          "name":"Mana Regeneration and Attack Speed",
           "type":"Normal"
         }]
     },{
@@ -1031,13 +1031,13 @@
   "skill":"Snipe",
   "sockets":[{
       "meta":4765.3741013292,
-      "nothing":5407.5650736821,
+      "nothing":5182.5145753376,
       "plain":4719.7996804725,
       "socket":31683,
       "start":3996.5627214299
     },{
       "meta":4772.8241436244,
-      "nothing":5407.5650736821,
+      "nothing":5182.5145753376,
       "plain":4796.0565758115,
       "socket":60735,
       "start":3996.5627214299
