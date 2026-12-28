@@ -41,6 +41,7 @@ ${para(H.who)}
 ${part('how-sure', H.sureHead, rows(H.labels) + para(H.moves) + para(H.light, null, 'lightly-reviewed') + para(H.dated))}
 ${part('how-from', H.fromHead, from)}
 ${part('how-rests', H.restsHead, rows(H.rests))}
+${part('how-tiers', W.RATE.howHead, W.RATE.howText(require('../static/rate')).map(t => para(t)).join('\n'))}
 ${part('how-leaves-out', H.leftOutHead, H.leftOut.map(t => para(t)).join('\n'))}
 ${part('how-tell', H.tellHead, para(H.tell))}
 ${part('how-free', H.freeHead, para(H.free) + para(H.open) +

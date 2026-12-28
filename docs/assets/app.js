@@ -855,6 +855,9 @@
         var slot = $('[data-slot="' + k + '"]', lv);
         if (slot && shared[k] && shared[k].parentNode !== slot) slot.appendChild(shared[k]);
       });
+      // The star too: beside the steps where there is room.
+      var starSlot = $('[data-slot="' + (wide.matches ? 'rated-rail' : 'rated-main') + '"]', lv);
+      if (starSlot && shared.rated && shared.rated.parentNode !== starSlot) starSlot.appendChild(shared.rated);
       // Staying alive sits beside the steps on a wide screen, and after them on a narrow one.
       levels.forEach(function (l) {
         var alive = $('.alive', l);
@@ -1063,7 +1066,28 @@
     doc.addEventListener('click', function () { window.setTimeout(measure, 0); });
   }
 
+  // The tier list, sorted by one of the five scores instead of by tier.
+  function setUpTiers() {
+    var by = $('.tl-by'), flat = doc.getElementById('tl-flat'), tiers = doc.getElementById('tl-tiers');
+    if (!by || !flat || !tiers) return;
+    var cards = $$('.tcard', tiers).map(function (c) { return { el: c, home: c.parentNode, score: $('.tcard-s', c), tier: $('.tcard-s', c).textContent }; });
+    by.hidden = false;
+    by.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      var k = b.getAttribute('data-by'), all = k === 'all';
+      $$('button', by).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      var list = all ? cards : cards.slice().sort(function (x, y) { return y.el.getAttribute('data-' + k) - x.el.getAttribute('data-' + k); });
+      list.forEach(function (c) {
+        (all ? c.home : flat.firstElementChild).appendChild(c.el);
+        c.score.textContent = '';
+        c.score.appendChild(el(all ? 'span' : 'b', null, all ? c.tier : String(c.el.getAttribute('data-' + k))));
+      });
+      flat.hidden = all; tiers.hidden = !all;
+    });
+  }
+
   function start() {
+    setUpTiers();
     onChange(phone, function () { root.classList.toggle('narrow', phone.matches); });
     setUpPlayed();
     setUpSearch();

@@ -15,6 +15,8 @@ const W = require('./words');
 const P = require('./parts');
 const { treePanel } = require('./tree');
 const { fullPanel } = require('./fulltree');
+const { starPanel, badge } = require('./star');
+const { rate } = require('../static/rate');
 
 const esc = P.esc;
 
@@ -226,10 +228,15 @@ function alivePanel(page, L, ctx) {
   return panel(id, W.alive, body, { note, cls: 'alive' });
 }
 
-function wearPanel(page, L, ctx) {
+// the lines that help most on one piece, best first: [the game's line or lines, damage %, harder to kill %, walks faster]
+const lineGain = l => (l[3] ? W.WEAR.walk : l[1] > 0 ? W.WEAR.damage(l[1]) : W.WEAR.tough(l[2]));
+const lineRows = list => `<span class="wl">${list.map(l => `<span class="wl-t">${l[0].map(esc).join('<br>')}</span><span class="wl-g">${esc(lineGain(l))}</span>`).join('')}</span>`;
+
+function wearPanel(page, L, ctx, best) {
   const B = page.byLevel[L];
   if (!page.gear || !page.gear.length) return '';
   let noted = false;
+  const ranked = best && Number(L) === best.level ? best.skills[page.slug] : null;
   const rows = page.gear.map(g => {
     let trade = g.trade, lines = '';
     if (g.byLevel === 'weapon' && B.weapon) {
@@ -240,16 +247,24 @@ function wearPanel(page, L, ctx) {
     }
     const card = g.card && ctx.words[g.card];
     const text = card ? P.markedName(g.card, g.text, ctx) : esc(g.text || '');
+    const lines65 = ranked && !g.gain && !card ? (ranked[g.slot] || {}).top : null;
+    if (lines65 && lines65.length) {
+      return `<tr><th scope="row">${esc(g.label)}</th><td class="wear-look" colspan="2">${g.slot === 'weapon' ? `<span class="wear-text">${esc(g.text)}</span>` : ''}${lineRows(lines65)}${g.sub && g.slot !== 'weapon' ? `<span class="wear-sub">${P.rich(g.sub, ctx)}</span>` : ''}</td><td class="wear-link">${trade ? P.outLink(trade.url, trade.label, 'out trade') : ''}</td></tr>`;
+    }
+    const again = ranked && g.slot === 'ring2' && !g.gain && !card;
     const taken = !trade && !card && !g.gain && g.byLevel !== 'weapon';
     return `<tr${taken ? ' class="is-taken"' : ''}><th scope="row">${esc(g.label)}</th>` +
-      `<td class="wear-look"><span class="wear-text">${text}</span>${lines}${g.sub ? `<span class="wear-sub">${P.rich(g.sub, ctx)}</span>` : ''}</td>` +
+      `<td class="wear-look"><span class="wear-text">${again ? esc(W.WEAR.second) : text}</span>${lines}${g.sub ? `<span class="wear-sub">${P.rich(g.sub, ctx)}</span>` : ''}</td>` +
       `<td class="wear-adds">${g.gain ? `<span class="gain">${esc(g.gain)}</span>` : ''}</td>` +
       `<td class="wear-link">${trade ? P.outLink(trade.url, trade.label, 'out trade') : ''}</td></tr>`;
   }).join('\n');
   noted = /class="out trade"/.test(rows);
-  const body = `<div class="wear-wrap"><table class="wear"><thead><tr><th scope="col">${esc(W.colSlot)}</th><th scope="col">${esc(W.colLookFor)}</th><th scope="col" class="wear-adds">${esc(W.colAdds)}</th><td></td></tr></thead>
+  const strong = t => esc(t).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+  const intro = ranked ? `<div class="panel-line"><p>${strong(W.WEAR.first)}</p><p>${esc(W.WEAR.line)}</p></div>` : best && best.skills[page.slug] ? `<p class="panel-line">${esc(W.WEAR.other(best.level))}</p>` : '';
+  const more = ranked ? `<details class="q"><summary><span>${esc(W.WEAR.all)}</span></summary><div class="q-a wl-all">${page.gear.filter(g => ranked[g.slot] && ranked[g.slot].rest.length).map(g => `<h4>${esc(g.label)}</h4>${lineRows(ranked[g.slot].rest)}`).join('')}<p>${esc(W.WEAR.allNote)}</p></div></details>` : '';
+  const body = `${intro}<div class="wear-wrap"><table class="wear"><thead><tr><th scope="col">${esc(W.colSlot)}</th><th scope="col">${esc(W.colLookFor)}</th><th scope="col" class="wear-adds">${esc(W.colAdds)}</th><td></td></tr></thead>
 <tbody>${rows}</tbody></table></div>
-<div class="panel-foot">${noted ? `<p>${esc(W.tradeNote)}</p>` : ''}${page.gearNote ? `<p>${P.rich(page.gearNote, ctx)}</p>` : ''}</div>`;
+${more}<div class="panel-foot">${noted ? `<p>${esc(W.tradeNote)}</p>` : ''}${page.gearNote ? `<p>${P.rich(page.gearNote, ctx)}</p>` : ''}</div>`;
   return panel(`l${L}-wear`, W.wear, body, { cls: 'wear-panel' });
 }
 
@@ -364,7 +379,7 @@ function playsPanel(page, ctx) {
 
 /* ---------- the page ---------- */
 
-function skillPage(page) {
+function skillPage(page, site) {
   const levels = page.levels.slice().sort((a, b) => b - a); // highest first
   const top = levels[0];
   for (const L of levels) if (!page.byLevel[L]) throw new Error(`${page.slug}: "levels" names level ${L} but "byLevel" has no entry for it.`);
@@ -381,11 +396,12 @@ function skillPage(page) {
   const tree = treePanel(page, ctx, W.pointsInAll(P.num((page.byLevel[top].totals || {}).points || 0)));
   const full = fullPanel(page, ctx);
   const plays = playsPanel(page, ctx);
+  const rated = site && site.ratings && site.ratings.skills[page.slug], star = rated ? starPanel(page.name, rated) : '', tier = rated && !rated.skip ? rate(rated) : null;
 
   const sections = levels.map(L => {
     const isTop = L === top;
     const fixes = fixesPanel(page, L, isTop, ctx);
-    const wear = wearPanel(page, L, ctx);
+    const wear = wearPanel(page, L, ctx, site && site.wear);
     const points = W.pointsInAll(P.num((page.byLevel[L].totals || {}).points || 0));
     return `<section class="level" id="level-${L}" data-level="${L}" data-points="${esc(points)}">
 <h2 class="level-head">${esc(W.levelHead(L))}</h2>
@@ -393,6 +409,7 @@ function skillPage(page) {
 ${stepsPanel(page, L, isTop, ctx)}
 ${factsPanel(page, L, ctx)}
 ${fixes}
+<div class="slot" data-slot="rated-main"></div>
 <div class="slot" data-slot="alive-main">${alivePanel(page, L, ctx)}</div>
 <div class="slot" data-slot="ends"></div>
 <div class="slot" data-slot="tree"></div>
@@ -405,6 +422,7 @@ ${surePanel(page, L, ctx)}
 </div>
 <aside class="rail">
 ${readingBlock(page, L, isTop)}
+<div class="slot" data-slot="rated-rail"></div>
 <div class="slot" data-slot="alive-rail"></div>
 ${onThisPage(page, L, { fixes: !!fixes, ends: !!ends, tree: !!tree, wear: !!wear, plays: !!plays })}
 </aside>
@@ -417,7 +435,7 @@ ${onThisPage(page, L, { fixes: !!fixes, ends: !!ends, tree: !!tree, wear: !!wear
 
   const head = `<div class="page-head">
 <p class="back"><a href="index.html#all-skills">${esc(W.allSkills)}</a></p>
-<h1>${P.mark('gem', { type: page.mark && page.mark.type, size: 14 })}<span>${esc(page.name)}</span></h1>
+<h1>${P.mark('gem', { type: page.mark && page.mark.type, size: 14 })}<span>${esc(page.name)}</span>${tier ? `<a class="tier-link" href="#rated" aria-label="${esc(W.RATE.tier(tier.tier))}">${badge(tier)}</a>` : ''}</h1>
 ${page.lead ? `<p class="lead">${P.rich(page.lead, ctx)}</p>` : ''}
 ${P.statusLine(page.status.label, page.status, page.status.except)}
 ${P.statusNote(page.status)}
@@ -432,6 +450,7 @@ ${tabs}
 ${head}
 ${sections}
 <div class="shared">
+<div data-shared="rated">${star}</div>
 <div data-shared="ends">${ends}</div>
 <div data-shared="tree">${tree}</div>
 <div data-shared="full">${full}</div>

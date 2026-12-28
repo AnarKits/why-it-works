@@ -1,0 +1,703 @@
+{
+ "id": "frostbolt",
+ "level": 65,
+ "far": false,
+ "pieces": {
+  "Amulet": {
+   "base": "Enriched Bloodstone Amulet",
+   "tried": 33,
+   "lines": [
+    {
+     "t": [
+      "+1 to Level of all Projectile Skills"
+     ],
+     "kind": "Suffix",
+     "d": 1.1335,
+     "alive": 1.0,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "+1 to Level of all Spell Skills"
+     ],
+     "kind": "Suffix",
+     "d": 1.1335,
+     "alive": 1.0,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "17% increased Cast Speed"
+     ],
+     "kind": "Suffix",
+     "d": 1.1318,
+     "alive": 1.0,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "29% increased Spell Damage"
+     ],
+     "kind": "Prefix",
+     "d": 1.0586,
+     "alive": 1.0,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "+120 to maximum Life"
+     ],
+     "kind": "Prefix",
+     "d": 1.0,
+     "alive": 1.0487,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "33% increased maximum Energy Shield"
+     ],
+     "kind": "Prefix",
+     "d": 1.0,
+     "alive": 1.0436,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "+52 to maximum Energy Shield"
+     ],
+     "kind": "Prefix",
+     "d": 1.0,
+     "alive": 1.0427,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "3% increased maximum Life"
+     ],
+     "kind": "Prefix",
+     "d": 1.0,
+     "alive": 1.0199,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "+12% to Chaos Resistance"
+     ],
+     "kind": "Suffix",
+     "d": 1.0,
+     "alive": 1.0177,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "+21 to Strength"
+     ],
+     "kind": "Suffix",
+     "d": 1.0,
+     "alive": 1.0166,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "+14 to all Attributes"
+     ],
+     "kind": "Suffix",
+     "d": 1.0,
+     "alive": 1.0108,
+     "walk": 0.0,
+     "mana": 1.033,
+     "regen": 1.033
+    }
+   ]
+  },
+  "Belt": {
+   "base": "Fine Belt",
+   "tried": 34,
+   "lines": [
+    {
+     "t": [
+      "7% of Damage is taken from Mana before Life"
+     ],
+     "kind": "Prefix",
+     "d": 1.0,
+     "alive": 1.0617,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "+140 to maximum Life"
+     ],
+     "kind": "Prefix",
+     "d": 1.0,
+     "alive": 1.0568,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "+52 to maximum Energy Shield"
+     ],
+     "kind": "Prefix",
+     "d": 1.0,
+     "alive": 1.0427,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "+12% to Chaos Resistance"
+     ],
+     "kind": "Suffix",
+     "d": 1.0,
+     "alive": 1.0177,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "+21 to Strength"
+     ],
+     "kind": "Suffix",
+     "d": 1.0,
+     "alive": 1.0166,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "+187 to Armour"
+     ],
+     "kind": "Prefix",
+     "d": 1.0,
+     "alive": 1.0052,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    }
+   ]
+  },
+  "Body Armour": {
+   "base": "Vile Robe",
+   "tried": 19,
+   "lines": [
+    {
+     "t": [
+      "80% increased Energy Shield"
+     ],
+     "kind": "Prefix",
+     "d": 1.0,
+     "alive": 1.1126,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "+140 to maximum Life"
+     ],
+     "kind": "Prefix",
+     "d": 1.0,
+     "alive": 1.0568,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "+17 to maximum Energy Shield",
+      "27% increased Energy Shield"
+     ],
+     "kind": "Prefix",
+     "d": 1.0,
+     "alive": 1.056,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "+61 to maximum Energy Shield"
+     ],
+     "kind": "Prefix",
+     "d": 1.0,
+     "alive": 1.0501,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "27% increased Energy Shield",
+      "+26 to maximum Life"
+     ],
+     "kind": "Prefix",
+     "d": 1.0,
+     "alive": 1.0479,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "+12% to Chaos Resistance"
+     ],
+     "kind": "Suffix",
+     "d": 1.0,
+     "alive": 1.0177,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    }
+   ]
+  },
+  "Boots": {
+   "base": "Bound Sandals",
+   "tried": 19,
+   "lines": [
+    {
+     "t": [
+      "+120 to maximum Life"
+     ],
+     "kind": "Prefix",
+     "d": 1.0,
+     "alive": 1.0487,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "80% increased Energy Shield"
+     ],
+     "kind": "Prefix",
+     "d": 1.0,
+     "alive": 1.0444,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "+42 to maximum Energy Shield"
+     ],
+     "kind": "Prefix",
+     "d": 1.0,
+     "alive": 1.0345,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "+12% to Chaos Resistance"
+     ],
+     "kind": "Suffix",
+     "d": 1.0,
+     "alive": 1.0177,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "27% increased Energy Shield",
+      "+41 to Stun Threshold"
+     ],
+     "kind": "Prefix",
+     "d": 1.0,
+     "alive": 1.015,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "25% increased Movement Speed"
+     ],
+     "kind": "Prefix",
+     "d": 1.0,
+     "alive": 1.0,
+     "walk": 0.243,
+     "mana": 1.0,
+     "regen": 1.0
+    }
+   ]
+  },
+  "Gloves": {
+   "base": "Grim Gloves",
+   "tried": 27,
+   "lines": [
+    {
+     "t": [
+      "+120 to maximum Life"
+     ],
+     "kind": "Prefix",
+     "d": 1.0,
+     "alive": 1.0487,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "+42 to maximum Energy Shield"
+     ],
+     "kind": "Prefix",
+     "d": 1.0,
+     "alive": 1.0345,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "80% increased Energy Shield"
+     ],
+     "kind": "Prefix",
+     "d": 1.0,
+     "alive": 1.0297,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "27% increased Energy Shield",
+      "+26 to maximum Life"
+     ],
+     "kind": "Prefix",
+     "d": 1.0,
+     "alive": 1.0199,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "+12% to Chaos Resistance"
+     ],
+     "kind": "Suffix",
+     "d": 1.0,
+     "alive": 1.0177,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    }
+   ]
+  },
+  "Helmet": {
+   "base": "Skycrown Tiara",
+   "tried": 19,
+   "lines": [
+    {
+     "t": [
+      "80% increased Energy Shield"
+     ],
+     "kind": "Prefix",
+     "d": 1.0,
+     "alive": 1.0591,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "+140 to maximum Life"
+     ],
+     "kind": "Prefix",
+     "d": 1.0,
+     "alive": 1.0568,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "+48 to maximum Energy Shield"
+     ],
+     "kind": "Prefix",
+     "d": 1.0,
+     "alive": 1.0396,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "27% increased Energy Shield",
+      "+26 to maximum Life"
+     ],
+     "kind": "Prefix",
+     "d": 1.0,
+     "alive": 1.0298,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "27% increased Energy Shield",
+      "+21 to maximum Mana"
+     ],
+     "kind": "Prefix",
+     "d": 1.0,
+     "alive": 1.0198,
+     "walk": 0.0,
+     "mana": 1.025,
+     "regen": 1.025
+    },
+    {
+     "t": [
+      "+12% to Chaos Resistance"
+     ],
+     "kind": "Suffix",
+     "d": 1.0,
+     "alive": 1.0177,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    }
+   ]
+  },
+  "Ring 1": {
+   "base": "Biostatic Ring",
+   "tried": 45,
+   "lines": [
+    {
+     "t": [
+      "+1 to Level of all Spell Skills"
+     ],
+     "kind": "Suffix",
+     "d": 1.1335,
+     "alive": 1.0,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "17% increased Cast Speed"
+     ],
+     "kind": "Suffix",
+     "d": 1.1318,
+     "alive": 1.0,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "22% increased Spell Damage"
+     ],
+     "kind": "Prefix",
+     "d": 1.0446,
+     "alive": 1.0,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "24% increased Cold Damage"
+     ],
+     "kind": "Prefix",
+     "d": 1.042,
+     "alive": 1.0,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "24% increased Chaos Damage"
+     ],
+     "kind": "Prefix",
+     "d": 1.0066,
+     "alive": 1.0,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "+100 to maximum Life"
+     ],
+     "kind": "Prefix",
+     "d": 1.0,
+     "alive": 1.0406,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "+142 to Evasion Rating"
+     ],
+     "kind": "Prefix",
+     "d": 1.0,
+     "alive": 1.0179,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "+12% to Chaos Resistance"
+     ],
+     "kind": "Suffix",
+     "d": 1.0,
+     "alive": 1.0177,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "+21 to Strength"
+     ],
+     "kind": "Suffix",
+     "d": 1.0,
+     "alive": 1.0166,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "+8 to all Attributes"
+     ],
+     "kind": "Suffix",
+     "d": 1.0,
+     "alive": 1.0057,
+     "walk": 0.0,
+     "mana": 1.019,
+     "regen": 1.019
+    }
+   ]
+  },
+  "Weapon 1": {
+   "base": "Chiming Staff",
+   "tried": 31,
+   "lines": [
+    {
+     "t": [
+      "58% more Spell Damage"
+     ],
+     "kind": "Prefix",
+     "on": true,
+     "d": 1.5798,
+     "alive": 1.0,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "Gain 43% of Damage as Extra Cold Damage"
+     ],
+     "kind": "Prefix",
+     "d": 1.3099,
+     "alive": 1.0,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "+2 to Level of all Cold Spell Skills"
+     ],
+     "kind": "Prefix",
+     "on": true,
+     "d": 1.3001,
+     "alive": 1.0,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "29% increased Cast Speed"
+     ],
+     "kind": "Suffix",
+     "on": true,
+     "d": 1.29,
+     "alive": 1.0,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "+2 to Level of all Spell Skills"
+     ],
+     "kind": "Prefix",
+     "d": 1.2835,
+     "alive": 1.0,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "26% more Spell Damage",
+      "+67 to maximum Mana"
+     ],
+     "kind": "Prefix",
+     "d": 1.2594,
+     "alive": 1.0,
+     "walk": 0.0,
+     "mana": 1.08,
+     "regen": 1.079
+    },
+    {
+     "t": [
+      "Gain 43% of Damage as Extra Fire Damage"
+     ],
+     "kind": "Prefix",
+     "d": 1.0789,
+     "alive": 1.0,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "Gain 43% of Damage as Extra Lightning Damage"
+     ],
+     "kind": "Prefix",
+     "d": 1.0789,
+     "alive": 1.0,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    }
+   ]
+  }
+ }
+}

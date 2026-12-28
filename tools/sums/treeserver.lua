@@ -4,6 +4,8 @@
 --   {"cmd":"tree"}                     every passive this class can reach by paths, its lines, links and rings
 --   {"cmd":"eval","sets":[[ids],...]}  the figures for each set of passives
 --   {"cmd":"distance","tenths":60}     put the boss this far away from here on, ten to a metre
+--   {"cmd":"lines"}                    every line that can roll on each piece at this level, one tier below the best, at its lowest roll
+--   {"cmd":"wear","set":[ids],"slot":"Belt","raws":[item text,...]}  the figures for the set with that piece swapped for each of these
 --   {"cmd":"near","set":[ids],"add":[ids],"drop":[ids]}  the figures for the set, and with each one added or dropped alone
 local S=os.getenv("WIW_WORK") or "."
 package.path="../runtime/lua/?.lua;../runtime/lua/?/init.lua;"..package.path
@@ -40,10 +42,26 @@ local T={"Physical","Fire","Cold","Lightning","Chaos"}
 local turned={}
 local function node(k) local id,c=tostring(k):match("^(%d+):(%d)$") if not id then return assert(build.spec.nodes[tonumber(k)],k) end
   if not turned[k] then local n=copyTableSafe(build.spec.tree.nodes[tonumber(id)],true,true) build.spec:ReplaceNode(n,n.options[tonumber(c)]) build.spec.tree:ProcessStats(n) n.alloc=false turned[k]=n end return turned[k] end
-local function figures(add) local ok,o=pcall(calc,{addNodes=add}) if not ok then return {err=tostring(o)} end
+local function figures(add,wear) local ok,o=pcall(calc,{addNodes=add,repSlotName=wear and wear.slot,repItem=wear and wear.item}) if not ok then return {err=tostring(o)} end
   local r={d=o[KEY] or 0,life=o.Life or 0,es=o.EnergyShield or 0,mana=o.Mana or 0,regen=o.ManaRegenRecovery or 0,cost=(o.ManaCost or 0)>0 and o.ManaCost or (o.Speed or 0)>0 and (o.ManaPerSecondCost or 0)/o.Speed or 0,lc=o.LifeCost or 0,lr=o.LifeRegenRecovery or 0,speed=o.Speed or 0,hit=o.MainHand and o.MainHand.AccuracyHitChance or o.HitChance,crit=o.CritChance,
-    ehp=o.TotalEHP or 0,str=o.Str,dex=o.Dex,int=o.Int,rs=o.ReqStr,rd=o.ReqDex,ri=o.ReqInt,mh={}}
+    ehp=o.TotalEHP or 0,str=o.Str,dex=o.Dex,int=o.Int,rs=o.ReqStr,rd=o.ReqDex,ri=o.ReqInt,walk=o.MovementSpeedMod,mh={}}
   for i,t in ipairs(T) do r.mh[i]=o[t.."MaximumHitTaken"] or 0 end return r end
+-- the pieces a line is tried on: what is worn, or a plain one where the character has none on
+local function fits(mod,tags) for i,k in ipairs(mod.weightKey or {}) do if tags[k] or k=="default" then return (mod.weightVal[i] or 0)>0 end end return false end
+local function pieces() local out={} local bow=false
+  for slot,s in pairs(build.itemsTab.slots) do local it=build.itemsTab.items[s.selItemId] if it and it.base and not slot:match("Swap") then local raw=it.raw if raw:match("Rarity: NORMAL") then raw="Rarity: RARE\nPlain Piece\n"..raw:gsub("^[^\n]*\n","").."\nImplicits: 0" end out[slot]={name=it.base.name,raw=raw,tags=it.base.tags} if it.base.type=="Bow" then bow=true end end end
+  for slot,kind in pairs({Belt="Belt",Amulet="Amulet",["Ring 1"]="Ring",["Weapon 2"]=bow and "Quiver" or nil}) do if not out[slot] then local b,bn for key,x in pairs(data.itemBases) do local r,nm=x.req and x.req.level or 0,x.name
+    if nm and x.type==kind and r<=build.characterLevel and not x.hidden and not key:match("Unique") and not nm:match("^Runeforged") and (not b or r>b.r or r==b.r and nm<bn) then b,bn={r=r,t=x.tags},nm end end
+    out[slot]={name=bn,raw="Rarity: RARE\nPlain Piece\n"..bn.."\nImplicits: 0",tags=b.t} end end
+  return out end
+local function rolls() local out={} for slot,p in pairs(pieces()) do local by={} for id,m in pairs(data.itemMods.Item) do if m.group and (m.type=="Prefix" or m.type=="Suffix") and (m.level or 0)<=build.characterLevel and fits(m,p.tags or {}) then
+      -- one group can hold several different lines (which element, which skills): each is a line of its own
+      local shape=(m[1] or ""):gsub("%([%d%.%-]+%)","#"):gsub("[%d%.]+","#") if m[2] then shape=shape.."|"..m[2]:gsub("%([%d%.%-]+%)","#"):gsub("[%d%.]+","#") end
+      by[shape]=by[shape] or {} table.insert(by[shape],{m=m,id=id}) end end
+    local l={} for shape,ts in pairs(by) do table.sort(ts,function(a,b) if a.m.level~=b.m.level then return a.m.level>b.m.level end return a.id<b.id end) local x=(ts[2] or ts[1]).m
+      local text={} for _,s in ipairs(x) do text[#text+1]=(s:gsub("%((%-?[%d%.]+)%-(%-?[%d%.]+)%)",function(a) return a end)) end
+      l[#l+1]={group=x.group,kind=x.type,level=x.level,text=text} end
+    table.sort(l,function(a,b) return a.text[1]<b.text[1] end) out[slot]={base=p.name,raw=p.raw,lines=l} end return out end
 local function setOf(l) local s={} for _,k in ipairs(l) do s[node(k)]=true end return s end
 local function say(x) io.stdout:write(json.encode(x),"\n") io.stdout:flush() end
 if CHECK then CHECK(json,KEY,read) end
@@ -54,6 +72,8 @@ for line in io.stdin:lines() do local q=json.decode(line)
   elseif q.cmd=="near" then local s=setOf(q.set) local out={base=figures(s),add={},drop={}}
     for i,k in ipairs(q.add or {}) do local n=node(k) s[n]=true out.add[i]=figures(s) s[n]=nil end
     for i,k in ipairs(q.drop or {}) do local n=node(k) s[n]=nil out.drop[i]=figures(s) s[n]=true end say(out)
+  elseif q.cmd=="lines" then say(rolls())
+  elseif q.cmd=="wear" then local s,out=setOf(q.set),{} for i,raw in ipairs(q.raws) do local it=new("Item"):Item(raw) assert(it.base,raw) out[i]=figures(s,{slot=q.slot,item=it}) end say(out)
   elseif q.cmd=="tree" then local out={nodes={},keystones={},radii={}} for id,n in pairs(build.spec.nodes) do if n.path or n.type=="ClassStart" or n.type=="Socket" then local l={} for _,m in ipairs(n.linked or {}) do l[#l+1]=m.id end
       local rings if n.type=="Socket" and n.nodesInRadius then rings={} for i,set in pairs(n.nodesInRadius) do local r={} for nid in pairs(set) do r[#r+1]=nid end rings[tostring(i)]=r end end
       local c if n.isAttribute and n.options then c={} for i,x in ipairs(n.options) do c[i]=x.dn or x.name end end

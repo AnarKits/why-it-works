@@ -1,0 +1,736 @@
+{
+ "id": "skeletal-brute",
+ "level": 65,
+ "far": false,
+ "pieces": {
+  "Amulet": {
+   "base": "Enriched Bloodstone Amulet",
+   "tried": 33,
+   "lines": [
+    {
+     "t": [
+      "+43 to Spirit"
+     ],
+     "kind": "Prefix",
+     "d": 1.2,
+     "alive": 1.0,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "+1 to Level of all Minion Skills"
+     ],
+     "kind": "Suffix",
+     "d": 1.1572,
+     "alive": 1.0,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "+52 to maximum Energy Shield"
+     ],
+     "kind": "Prefix",
+     "d": 1.0,
+     "alive": 1.0582,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "+120 to maximum Life"
+     ],
+     "kind": "Prefix",
+     "d": 1.0,
+     "alive": 1.0506,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "33% increased maximum Energy Shield"
+     ],
+     "kind": "Prefix",
+     "d": 1.0,
+     "alive": 1.0359,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "3% increased maximum Life"
+     ],
+     "kind": "Prefix",
+     "d": 1.0,
+     "alive": 1.0203,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "+12% to Chaos Resistance"
+     ],
+     "kind": "Suffix",
+     "d": 1.0,
+     "alive": 1.0184,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "+21 to Strength"
+     ],
+     "kind": "Suffix",
+     "d": 1.0,
+     "alive": 1.0175,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "+14 to all Attributes"
+     ],
+     "kind": "Suffix",
+     "d": 1.0,
+     "alive": 1.0116,
+     "walk": 0.0,
+     "mana": 1.034,
+     "regen": 1.034
+    }
+   ]
+  },
+  "Belt": {
+   "base": "Fine Belt",
+   "tried": 34,
+   "lines": [
+    {
+     "t": [
+      "+1 to Level of all Minion Skills"
+     ],
+     "kind": "Suffix",
+     "d": 1.1572,
+     "alive": 1.0,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "7% of Damage is taken from Mana before Life"
+     ],
+     "kind": "Prefix",
+     "d": 1.0,
+     "alive": 1.0632,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "+140 to maximum Life"
+     ],
+     "kind": "Prefix",
+     "d": 1.0,
+     "alive": 1.0589,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "+52 to maximum Energy Shield"
+     ],
+     "kind": "Prefix",
+     "d": 1.0,
+     "alive": 1.0582,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "+12% to Chaos Resistance"
+     ],
+     "kind": "Suffix",
+     "d": 1.0,
+     "alive": 1.0184,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "+21 to Strength"
+     ],
+     "kind": "Suffix",
+     "d": 1.0,
+     "alive": 1.0175,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "+187 to Armour"
+     ],
+     "kind": "Prefix",
+     "d": 1.0,
+     "alive": 1.0052,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    }
+   ]
+  },
+  "Body Armour": {
+   "base": "Tattered Robe",
+   "tried": 19,
+   "lines": [
+    {
+     "t": [
+      "+51 to Spirit"
+     ],
+     "kind": "Prefix",
+     "on": true,
+     "d": 1.25,
+     "alive": 1.0,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "+61 to maximum Energy Shield"
+     ],
+     "kind": "Prefix",
+     "d": 1.0,
+     "alive": 1.0683,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "+140 to maximum Life"
+     ],
+     "kind": "Prefix",
+     "d": 1.0,
+     "alive": 1.0589,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "+17 to maximum Energy Shield",
+      "27% increased Energy Shield"
+     ],
+     "kind": "Prefix",
+     "d": 1.0,
+     "alive": 1.0324,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "80% increased Energy Shield"
+     ],
+     "kind": "Prefix",
+     "d": 1.0,
+     "alive": 1.0245,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "27% increased Energy Shield",
+      "+26 to maximum Life"
+     ],
+     "kind": "Prefix",
+     "d": 1.0,
+     "alive": 1.0196,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "+12% to Chaos Resistance"
+     ],
+     "kind": "Suffix",
+     "d": 1.0,
+     "alive": 1.0184,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    }
+   ]
+  },
+  "Boots": {
+   "base": "Bound Sandals",
+   "tried": 19,
+   "lines": [
+    {
+     "t": [
+      "80% increased Energy Shield"
+     ],
+     "kind": "Prefix",
+     "d": 1.0,
+     "alive": 1.0604,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "+120 to maximum Life"
+     ],
+     "kind": "Prefix",
+     "d": 1.0,
+     "alive": 1.0506,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "+42 to maximum Energy Shield"
+     ],
+     "kind": "Prefix",
+     "d": 1.0,
+     "alive": 1.0469,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "27% increased Energy Shield",
+      "+41 to Stun Threshold"
+     ],
+     "kind": "Prefix",
+     "d": 1.0,
+     "alive": 1.0201,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "+12% to Chaos Resistance"
+     ],
+     "kind": "Suffix",
+     "d": 1.0,
+     "alive": 1.0184,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "25% increased Movement Speed"
+     ],
+     "kind": "Prefix",
+     "d": 1.0,
+     "alive": 1.0,
+     "walk": 0.243,
+     "mana": 1.0,
+     "regen": 1.0
+    }
+   ]
+  },
+  "Gloves": {
+   "base": "Grim Gloves",
+   "tried": 27,
+   "lines": [
+    {
+     "t": [
+      "+120 to maximum Life"
+     ],
+     "kind": "Prefix",
+     "d": 1.0,
+     "alive": 1.0506,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "+42 to maximum Energy Shield"
+     ],
+     "kind": "Prefix",
+     "d": 1.0,
+     "alive": 1.0469,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "80% increased Energy Shield"
+     ],
+     "kind": "Prefix",
+     "d": 1.0,
+     "alive": 1.0403,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "27% increased Energy Shield",
+      "+26 to maximum Life"
+     ],
+     "kind": "Prefix",
+     "d": 1.0,
+     "alive": 1.024,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "+12% to Chaos Resistance"
+     ],
+     "kind": "Suffix",
+     "d": 1.0,
+     "alive": 1.0184,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    }
+   ]
+  },
+  "Helmet": {
+   "base": "Skycrown Tiara",
+   "tried": 19,
+   "lines": [
+    {
+     "t": [
+      "+1 to Level of all Minion Skills"
+     ],
+     "kind": "Suffix",
+     "d": 1.1572,
+     "alive": 1.0,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "80% increased Energy Shield"
+     ],
+     "kind": "Prefix",
+     "d": 1.0,
+     "alive": 1.0805,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "+140 to maximum Life"
+     ],
+     "kind": "Prefix",
+     "d": 1.0,
+     "alive": 1.0589,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "+48 to maximum Energy Shield"
+     ],
+     "kind": "Prefix",
+     "d": 1.0,
+     "alive": 1.0538,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "27% increased Energy Shield",
+      "+26 to maximum Life"
+     ],
+     "kind": "Prefix",
+     "d": 1.0,
+     "alive": 1.0375,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "27% increased Energy Shield",
+      "+21 to maximum Mana"
+     ],
+     "kind": "Prefix",
+     "d": 1.0,
+     "alive": 1.0267,
+     "walk": 0.0,
+     "mana": 1.026,
+     "regen": 1.025
+    },
+    {
+     "t": [
+      "+12% to Chaos Resistance"
+     ],
+     "kind": "Suffix",
+     "d": 1.0,
+     "alive": 1.0184,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    }
+   ]
+  },
+  "Ring 1": {
+   "base": "Biostatic Ring",
+   "tried": 45,
+   "lines": [
+    {
+     "t": [
+      "Minions deal 19% increased Damage"
+     ],
+     "kind": "Prefix",
+     "d": 1.0401,
+     "alive": 1.0,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "Minions have 3% increased Attack and Cast Speed"
+     ],
+     "kind": "Suffix",
+     "d": 1.0219,
+     "alive": 1.0,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "Minions have 21% increased Critical Hit Chance"
+     ],
+     "kind": "Suffix",
+     "d": 1.0116,
+     "alive": 1.0,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "Minions have 16% increased Critical Damage Bonus"
+     ],
+     "kind": "Suffix",
+     "d": 1.0089,
+     "alive": 1.0,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "+100 to maximum Life"
+     ],
+     "kind": "Prefix",
+     "d": 1.0,
+     "alive": 1.0421,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "+12% to Chaos Resistance"
+     ],
+     "kind": "Suffix",
+     "d": 1.0,
+     "alive": 1.0184,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "+21 to Strength"
+     ],
+     "kind": "Suffix",
+     "d": 1.0,
+     "alive": 1.0175,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "+142 to Evasion Rating"
+     ],
+     "kind": "Prefix",
+     "d": 1.0,
+     "alive": 1.0156,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "+8 to all Attributes"
+     ],
+     "kind": "Suffix",
+     "d": 1.0,
+     "alive": 1.007,
+     "walk": 0.0,
+     "mana": 1.019,
+     "regen": 1.018
+    }
+   ]
+  },
+  "Weapon 1": {
+   "base": "Hallowed Sceptre",
+   "tried": 22,
+   "lines": [
+    {
+     "t": [
+      "+2 to Level of all Minion Skills"
+     ],
+     "kind": "Prefix",
+     "on": true,
+     "d": 1.3697,
+     "alive": 1.0,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "45% increased Spirit"
+     ],
+     "kind": "Prefix",
+     "on": true,
+     "d": 1.25,
+     "alive": 1.0,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "Allies in your Presence deal 65% increased Damage"
+     ],
+     "kind": "Prefix",
+     "on": true,
+     "d": 1.157,
+     "alive": 1.0,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "Allies in your Presence deal 7 to 14 added Attack Physical Damage"
+     ],
+     "kind": "Prefix",
+     "d": 1.0871,
+     "alive": 1.0,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "Allies in your Presence deal 17 to 27 added Attack Fire Damage"
+     ],
+     "kind": "Prefix",
+     "d": 1.0846,
+     "alive": 1.0,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "Allies in your Presence deal 1 to 41 added Attack Lightning Damage"
+     ],
+     "kind": "Prefix",
+     "d": 1.0809,
+     "alive": 1.0,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "Allies in your Presence have 11% increased Attack Speed"
+     ],
+     "kind": "Suffix",
+     "d": 1.0803,
+     "alive": 1.0,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "Allies in your Presence deal 14 to 22 added Attack Cold Damage"
+     ],
+     "kind": "Prefix",
+     "d": 1.0694,
+     "alive": 1.0,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "Allies in your Presence have 25% increased Critical Damage Bonus"
+     ],
+     "kind": "Suffix",
+     "d": 1.0139,
+     "alive": 1.0,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "Allies in your Presence have 25% increased Critical Hit Chance"
+     ],
+     "kind": "Suffix",
+     "d": 1.0138,
+     "alive": 1.0,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "+21 to Strength"
+     ],
+     "kind": "Suffix",
+     "d": 1.0,
+     "alive": 1.0175,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    }
+   ]
+  }
+ }
+}

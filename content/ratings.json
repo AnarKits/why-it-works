@@ -1,0 +1,351 @@
+{
+ "_": "What a score needs that the calculator can’t tell us. reach: how many of a pack of six one use hits, read by us from the game’s text. needs: what you must do besides pressing the button for the figure to be true. floor: a real part of the skill’s damage is not counted, so its tier is a least. skip: why a skill has no tier.",
+ "skills": {
+  "arc": {
+   "reach": 6,
+   "floor": true
+  },
+  "armour-breaker": {
+   "reach": 1
+  },
+  "armour-piercing-rounds": {
+   "reach": 1
+  },
+  "blade-conduit": {
+   "skip": "It’s for shocking the ground, not your main damage."
+  },
+  "blade-of-night": {
+   "skip": "Only a small part of its damage is counted, so a tier would be wrong. We count one dagger, and not Grasp of Darkness."
+  },
+  "blood-hunt": {
+   "skip": "Only a small part of its damage is counted, so a tier would be wrong. The blast of blood isn’t in."
+  },
+  "bloodied-blade": {
+   "skip": "Only a small part of its damage is counted, so a tier would be wrong. The second cut and the burst aren’t in."
+  },
+  "bone-cage": {
+   "reach": 2
+  },
+  "boneshatter": {
+   "reach": 1,
+   "floor": true
+  },
+  "charged-slash": {
+   "reach": 2,
+   "floor": true
+  },
+  "cobra-lash": {
+   "reach": 2,
+   "floor": true
+  },
+  "comet": {
+   "floor": true
+  },
+  "contagion": {
+   "skip": "It’s made to go with Essence Drain, which has a tier of its own."
+  },
+  "cross-slash": {
+   "skip": "Only a small part of its damage is counted, so a tier would be wrong. We count one gash of the two, and no shockwave."
+  },
+  "cull-the-weak": {
+   "reach": 2
+  },
+  "cyclone": {
+   "reach": 4
+  },
+  "earthrend": {
+   "reach": 2
+  },
+  "earthshatter": {
+   "reach": 3
+  },
+  "electrocuting-arrow": {},
+  "engage": {
+   "reach": 2,
+   "floor": true
+  },
+  "escape-shot": {},
+  "essence-drain": {
+   "reach": 4,
+   "needs": [
+    "Contagion on the pack first"
+   ]
+  },
+  "ethereal-knives": {
+   "skip": "Only a small part of its damage is counted, so a tier would be wrong. We count one knife of the 11."
+  },
+  "eviscerate": {
+   "skip": "Its figure is for a use that spends 3 Frenzy Charges, and we can’t count how fast you earn them."
+  },
+  "explosive-grenade": {},
+  "explosive-shot": {},
+  "falling-thunder": {},
+  "fangs-of-frost": {
+   "reach": 2,
+   "floor": true
+  },
+  "fireball": {
+   "reach": 3
+  },
+  "flameblast": {
+   "reach": 6,
+   "needs": [
+    "Holding it for all ten stages"
+   ]
+  },
+  "flash-grenade": {
+   "skip": "It’s for stopping enemies, not your main damage."
+  },
+  "flicker-strike": {
+   "skip": "Only a small part of its damage is counted, so a tier would be wrong. We count one strike and no Power Charges."
+  },
+  "freezing-salvo": {
+   "skip": "Only a small part of its damage is counted, so a tier would be wrong. We count one missile a shot."
+  },
+  "frost-darts": {
+   "skip": "Only a small part of its damage is counted, so a tier would be wrong. We count one dart of the three, and no ice."
+  },
+  "frostbolt": {
+   "reach": 3
+  },
+  "furious-slam": {
+   "reach": 2
+  },
+  "fury-of-the-mountain": {
+   "reach": 3
+  },
+  "galvanic-rounds": {
+   "reach": 2
+  },
+  "gas-arrow": {
+   "reach": 2,
+   "needs": [
+    "Another skill to set the gas off"
+   ]
+  },
+  "gas-grenade": {
+   "reach": 3,
+   "needs": [
+    "Another skill to set the gas off"
+   ]
+  },
+  "glacial-cascade": {
+   "reach": 3
+  },
+  "glacial-lance": {
+   "reach": 3
+  },
+  "haemorrhage": {
+   "skip": "Only a small part of its damage is counted, so a tier would be wrong. We count no Bleeding and not the last slash."
+  },
+  "hand-of-chayula": {
+   "reach": 1
+  },
+  "high-velocity-rounds": {
+   "reach": 3
+  },
+  "ice-nova": {},
+  "ice-shot": {
+   "reach": 3
+  },
+  "ice-strike": {
+   "reach": 2
+  },
+  "killing-palm": {
+   "reach": 2
+  },
+  "leap-slam": {},
+  "lightning-arrow": {
+   "reach": 4
+  },
+  "lightning-spear": {
+   "reach": 4
+  },
+  "lunar-assault": {
+   "reach": 2
+  },
+  "molten-blast": {
+   "reach": 3
+  },
+  "oil-grenade": {
+   "skip": "Its real damage is the burning oil, and the calculator counts only a sliver of that."
+  },
+  "perforate": {
+   "reach": 2,
+   "floor": true
+  },
+  "plasma-blast": {
+   "reach": 4,
+   "needs": [
+    "Holding it to charge up"
+   ]
+  },
+  "poisonburst-arrow": {
+   "reach": 3
+  },
+  "pounce": {
+   "skip": "It’s for getting there and marking them, not your main damage."
+  },
+  "primal-strikes": {
+   "skip": "Only a small part of its damage is counted, so a tier would be wrong. The third strike and the spirits aren’t in."
+  },
+  "rake": {
+   "skip": "Only a small part of its damage is counted, so a tier would be wrong. We count no run-up and no Bleeding."
+  },
+  "rapid-shot": {
+   "reach": 1
+  },
+  "rending-dash": {
+   "skip": "It’s for finishing enemies off and getting away, not your main damage."
+  },
+  "rolling-magma": {
+   "reach": 4
+  },
+  "rolling-slam": {
+   "reach": 2
+  },
+  "sand-scour": {
+   "reach": 3
+  },
+  "sandblast": {
+   "skip": "You have to fill its Glory first, so it’s up only part of the time."
+  },
+  "shadow-assault": {
+   "skip": "Only a small part of its damage is counted, so a tier would be wrong. We count one dagger and no Shades."
+  },
+  "shadow-extraction": {
+   "skip": "Only a small part of its damage is counted, so a tier would be wrong. The second cut and the Shade aren’t in."
+  },
+  "shockchain-arrow": {
+   "skip": "Only a small part of its damage is counted, so a tier would be wrong. Its shockwaves aren’t in."
+  },
+  "siphoning-strike": {
+   "reach": 1,
+   "floor": true
+  },
+  "skeletal-arsonist": {
+   "reach": 4,
+   "needs": [
+    "A Minion that dies takes a while to come back"
+   ]
+  },
+  "skeletal-brute": {
+   "reach": 2,
+   "needs": [
+    "A Minion that dies takes a while to come back"
+   ]
+  },
+  "skeletal-frost-mage": {
+   "reach": 3,
+   "needs": [
+    "A Minion that dies takes a while to come back"
+   ]
+  },
+  "skeletal-sniper": {
+   "reach": 3,
+   "needs": [
+    "A Minion that dies takes a while to come back"
+   ]
+  },
+  "skeletal-storm-mage": {
+   "reach": 3,
+   "needs": [
+    "A Minion that dies takes a while to come back"
+   ]
+  },
+  "skewer": {
+   "skip": "You use it once on each big enemy to weaken it. It isn’t meant to be your damage."
+  },
+  "snipe": {
+   "needs": [
+    "Letting go at the right moment"
+   ]
+  },
+  "spark": {
+   "skip": "Only a small part of its damage is counted, so a tier would be wrong. We count one spark of the 7."
+  },
+  "spiral-volley": {
+   "skip": "Only a small part of its damage is counted, so a tier would be wrong. We count one arrow of the 25."
+  },
+  "staggering-palm": {
+   "reach": 2
+  },
+  "storm-lance": {
+   "skip": "Only a small part of its damage is counted, so a tier would be wrong. The bolts from planted spears aren’t in."
+  },
+  "storm-wave": {},
+  "stormcaller-arrow": {
+   "reach": 2
+  },
+  "sunder": {
+   "reach": 4
+  },
+  "tempest-flurry": {
+   "reach": 2,
+   "floor": true
+  },
+  "thunderous-leap": {},
+  "tornado": {},
+  "twister": {
+   "skip": "Only a small part of its damage is counted, so a tier would be wrong. The whirlwind that feeds it isn’t in."
+  },
+  "unearth": {
+   "skip": "Only a small part of its damage is counted, so a tier would be wrong. The Bone Constructs aren’t in."
+  },
+  "vaulting-impact": {},
+  "viper-strike": {
+   "reach": 1,
+   "floor": true
+  },
+  "vipers-bite": {
+   "reach": 1,
+   "floor": true
+  },
+  "volcanic-fissure": {
+   "reach": 4
+  },
+  "voltaic-grenade": {
+   "skip": "It’s for stopping enemies, not your main damage."
+  },
+  "wave-of-frost": {},
+  "whirling-slash": {
+   "reach": 3
+  },
+  "whirlwind-lance": {
+   "skip": "Only a small part of its damage is counted, so a tier would be wrong. The whirlwind isn’t in."
+  },
+  "wind-blast": {},
+  "wing-blast": {
+   "floor": true
+  }
+ },
+ "builds": {
+  "ice-shot-deadeye": "ice-shot",
+  "sunder-titan": "sunder",
+  "essence-drain-lich": "essence-drain",
+  "comet-stormweaver": "comet",
+  "gas-arrow-infiltrator": "gas-arrow",
+  "gas-arrow-pathfinder": "gas-arrow",
+  "greatsword-master-at-arms": {
+   "no": "Its big hit, Eviscerate, spends Frenzy Charges, and we can’t count how fast you earn them."
+  },
+  "squire-knight": {
+   "no": "The squire’s damage isn’t worked out, and the squire is most of the build."
+  },
+  "oil-grenade-gemling": {
+   "no": "The burning oil is most of its damage, and the calculator counts only a sliver of that."
+  },
+  "demon-magus-infernalist": {
+   "no": "The demon’s damage isn’t worked out."
+  },
+  "dagger-chayula": {
+   "no": "What we read doesn’t say which attack most of them lead with."
+  },
+  "dagger-assassin": {
+   "no": "What we read doesn’t say which attack most of them lead with."
+  },
+  "whirling-assault-martial-artist": {
+   "no": "Whirling Assault isn’t worked out yet."
+  }
+ }
+}

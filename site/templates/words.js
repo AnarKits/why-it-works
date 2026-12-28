@@ -479,4 +479,66 @@ const JEWELS = {
   sureTrees: (from, to) => `Only the nearest sockets were tried for each skill, and only our own short trees of ${from} to ${to} points. A full endgame tree may come out differently.`,
 };
 
-module.exports = Object.assign({}, GLOSSARY, WORKING, STAND_IN, { BUILDS, FULL, JEWELS, HELPS, TRIED, GLOSSARY, WORKING, STAND_IN, HOW, PLAYED, ASK, NOT_FOUND });
+// The lines to look for on each piece, measured one at a time
+const WEAR = {
+  first: '**Resistances come first.** Get Fire, Cold and Lightning to 75%. While you’re 26% short, as with one line missing, that element hurts about twice as much. The lines below count you as there already.',
+  line: 'Then these, best first. Each figure is this line on against off, everything else the same, on the full tree at level 65.',
+  other: l => `Which lines help most is worked out for level ${l}.`,
+  damage: n => `+${n}% damage`,
+  tough: n => `${n}% harder to kill`,
+  walk: 'you walk faster',
+  second: 'The same as the first ring.',
+  all: 'More lines that help, piece by piece',
+  allNote: 'Lines Path of Building shows no gain for are left out. That includes Mana, Life back and anything that depends on how you play. On Accuracy: our sums count none from the rest of your gear, so your first line of it helps most.',
+};
+
+// How a build should play: the star, its tier and the tier list
+const RATE = {
+  head: 'How it should play',
+  title: 'Tier list',
+  axes: { map: 'Mapping', boss: 'Bossing', alive: 'Survival', move: 'Moving', ease: 'Ease' },
+  tier: t => `Tier ${t}`,
+  atLeast: 'at least',
+  floor: 'Part of its damage isn’t counted, so it may be higher.',
+  none: 'No tier yet',
+  text: {
+    map: r => `About ${one(r.perPack)} seconds a pack, the walk to it included`,
+    boss: r => `About ${whole(r.boss)} seconds to kill a boss${r.dry ? ', running out of Mana on the way' : ''}`,
+    alive: r => `About ${whole(r.hits)} hits from a boss to kill you`,
+    move: (r, e) => e.kind === 'army' ? 'Your Minions fight while you walk' : e.leaps ? 'The skill carries you along' : r.stuck > 0.9 ? 'You stop each time you use it' + (r.scores.move > 5 ? ', but not for long' : r.scores.move < 3 ? ', and for a while' : '') : r.stuck > 0.5 ? 'You walk slowly while you use it' : 'You’re free to walk most of the time',
+    ease: (r, e) => e.needs.length || e.cooldown > 1 || r.dry ? e.needs.concat(e.cooldown > 1 ? [`${one(e.cooldown)} seconds between uses`] : [], r.dry ? ['Mana runs out in a long fight'] : []).join('. ') : 'One button, and the Mana lasts',
+  },
+  next: n => `${n.tier} asks for ${n.avg} on average and nothing under ${n.least}.`,
+  low: (n, list) => list.length ? ` Here ${list.join(' and ')} ${list.length > 1 ? 'are' : 'is'} too low.` : ' Here the average is too low.',
+  gear: k => `Leans on gear: ${k < 1 / 3 ? 'a lot' : k < 1 / 2 ? 'some' : 'a little'}`,
+  gearShort: k => (k < 1 / 3 ? 'a lot' : k < 1 / 2 ? 'some' : 'a little'),
+  gearLine: (k, tier, was) => `A plain white weapon leaves ${Math.round(k * 100)}% of its damage. With one it would ${tier === was ? 'still be' : 'be'} tier ${tier}: the dashed line.`,
+  basis: 'Level 65, every passive placed, and a good but not perfect weapon. Worked out, not played.',
+  how: 'How the tiers work',
+  alt: (name, t, list) => `${name}, tier ${t}. ${list.map(([a, n]) => `${a} ${n}`).join(', ')}. Each out of 10.`,
+  build: name => `Rated on ${name} alone, with our own tree for it.`,
+  buildOther: (name, cls, mine) => `Rated on ${name} alone, with a ${cls}’s tree. A ${mine} starts elsewhere, so yours will differ.`,
+  noBuild: why => `No tier yet. ${why}`,
+  lead: 'Skills we have worked out, rated on how each should play as your main attack. No one has played these to check. Pick one to see its steps.',
+  empty: t => `Nothing reaches ${t} yet. It asks for ${TIER_ASKS(t)}.`,
+  asks: t => TIER_ASKS(t),
+  by: 'Best at',
+  all: 'All round',
+  notHead: 'No tier yet',
+  notLine: 'These have steps like the rest. A tier would mislead.',
+  howHead: 'How the tiers work',
+  howText: L => [
+    'Each skill is rated as if it were your only attack: level 65, all 88 passive points placed, no ascendancy, and the stand-in weapon above. It gets five scores from 0 to 10.',
+    `**Mapping** is the time for one pack: ${L.WALK} seconds to walk there, then killing ${L.PACK} monsters that stand close together, and a share of a Rare monster. How many of the six one use hits is our reading of the game’s text. Standing still costs you here. ${L.ENDS.map[0]} seconds or less scores 10, ${L.ENDS.map[1]} scores 0.`,
+    `**Bossing** is the time to kill a boss with ${L.BOSS} times an ordinary monster’s Life (${(L.BOSS * L.LIFE).toLocaleString('en-US')} at level 65), with your Mana running down as you go. Standing still costs nothing here. ${L.ENDS.boss[0]} seconds scores 10, ${L.ENDS.boss[1]} scores 0.`,
+    `**Survival** is how many of the stand-in boss’s hits it takes to kill you, big hits and many small ones counted alike. ${L.ENDS.alive[0]} hits score 10, ${L.ENDS.alive[1]} score 0.`,
+    '**Moving** is how much of the fight your feet are free: how fast you can walk while you use the skill, and how long each stop is. Leaps and dashes start at 7.',
+    '**Ease** starts at 10. It loses points for a second skill you must use, a wait between uses, and Mana that runs out.',
+    `**The tier needs both an average and a least.** ${L.TIERS.filter(t => t[1]).map(t => `${t[0]}: ${t[1]} on average, nothing under ${t[2]}`).join('. ')}. E is the rest. So one bad score holds a skill down, however good the others are.`,
+    '**Gear is kept apart.** We work each skill out again with a plain white weapon and say how much damage is left. A skill that leans on gear isn’t marked down for it. You see it beside the star.',
+    'The scores don’t know about ascendancies, combos, how a skill feels, or anything the game does that Path of Building doesn’t count. The 10s, the 0s and the tier lines are our choice.',
+  ],
+};
+const one = n => (Math.round(n * 10) / 10).toFixed(1), whole = n => String(Math.round(n));
+const TIER_ASKS = t => { const x = require('../static/rate').TIERS.find(y => y[0] === t); return `${x[1]} on average and nothing under ${x[2]}`; };
+module.exports = Object.assign({}, GLOSSARY, WORKING, STAND_IN, { BUILDS, RATE, WEAR, FULL, JEWELS, HELPS, TRIED, GLOSSARY, WORKING, STAND_IN, HOW, PLAYED, ASK, NOT_FOUND });

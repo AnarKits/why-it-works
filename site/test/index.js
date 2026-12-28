@@ -507,7 +507,7 @@ test('every page links the tab icon with a relative link, the file is in the fol
   const icon = fs.readFileSync(path.join(OUT, 'assets/icon.svg'), 'utf8');
   assert.ok(icon.includes('#f1ead9') && icon.includes('#11100e') && !/<text|href|<image|<script/.test(icon), 'our own mark: two colours, no letters, nothing fetched');
   const planner = files.filter(f => f.startsWith('planner/') && f.endsWith('.build')).length; // the trees' own files are counted by their own test
-  assert.strictEqual(files.length - planner, 19 + pages.length + BUILDS.builds.length + 1, files.length + ' files');
+  assert.strictEqual(files.length - planner, 20 + pages.length + BUILDS.builds.length + 1, files.length + ' files');
 });
 
 test('unique items that share a name show their base after it on the home page; every other row stays as it is', () => {
@@ -894,5 +894,72 @@ test('a support that adds far more than its line says gives the reason: the boss
       const k = p.steps.findIndex(x => x.name === r.name);
       assert.ok(/Armour/.test(p.byLevel['65'].rows[k].why), `${p.slug}: ${r.name}`);
     });
+  }
+});
+
+/* ---------- the star, the tiers and the gear lines ---------- */
+
+const RATE = require('../static/rate');
+const RATINGS = JSON.parse(fs.readFileSync(path.join(DATA, 'ratings.json'), 'utf8'));
+const WEAR = JSON.parse(fs.readFileSync(path.join(DATA, 'wear.json'), 'utf8'));
+const rated = Object.entries(RATINGS.skills).filter(([, e]) => !e.skip).map(([slug, e]) => [slug, e, RATE.rate(e)]);
+
+test('tiers: a tier needs both its average and its least, and no skill sits below one it meets', () => {
+  assert.ok(rated.length > 60);
+  for (const [slug, , r] of rated) {
+    const s = Object.values(r.scores), avg = s.reduce((a, b) => a + b, 0) / s.length, low = Math.min(...s);
+    assert.ok(s.length === 5 && s.every(v => v >= 0 && v <= 10), slug);
+    const meets = RATE.TIERS.filter(t => avg >= t[1] && low >= t[2]).map(t => t[0]);
+    assert.strictEqual(r.tier, meets[0], slug);
+  }
+  const all = v => ({ map: v, boss: v, alive: v, move: v, ease: v });
+  assert.ok(RATE.TIERS[0][0] === 'S+' && Object.keys(all(1)).length === RATE.AXES.length);
+});
+
+test('tiers: standing still costs mapping and moving and never bossing; more damage never lowers a score', () => {
+  for (const [slug, e] of rated) for (const p of e.plans) {
+    const a = RATE.one(e, p), free = RATE.one(Object.assign({}, e, { moving: 100 }), p), more = RATE.one(e, Object.assign({}, p, { d: p.d * 1.5 })), tough = RATE.one(e, Object.assign({}, p, { alive: p.alive * 1.5 }));
+    assert.strictEqual(free.scores.boss, a.scores.boss, slug);
+    assert.ok(free.scores.map >= a.scores.map && free.scores.move >= a.scores.move, slug);
+    for (const k of RATE.AXES) assert.ok(more.scores[k] >= a.scores[k] && tough.scores[k] >= a.scores[k], `${slug}: ${k}`);
+  }
+});
+
+test('tiers: every score rests on the skill\u2019s own full tree, and one with no tier says why', () => {
+  for (const [slug, e] of Object.entries(RATINGS.skills)) {
+    const tree = JSON.parse(fs.readFileSync(path.join(DATA, 'sums', 'tree', slug + '.json'), 'utf8'));
+    e.plans.forEach((p, i) => { assert.ok(Math.abs(p.d - tree.plans[i].figures.d) < 0.06, slug); assert.strictEqual(p.alive, Math.round(tree.plans[i].alive), slug); });
+    const page = html[slug + '.html'], list = html['tiers.html'];
+    assert.ok(list.includes(`href="${slug}.html`), `${slug} is not on the tier list`);
+    if (e.skip) { assert.ok(page.includes(P.esc(e.skip)) && !page.includes('class="tier-link"'), slug); continue; }
+    const r = RATE.rate(e);
+    assert.ok(page.includes(`tier ${r.tier}. Mapping ${r.scores.map}, Bossing ${r.scores.boss}, Survival ${r.scores.alive}, Moving ${r.scores.move}, Ease ${r.scores.ease}.`), `${slug}: the star`);
+  }
+});
+
+test('tiers: each build is rated on a skill it uses, or says why it has no tier', () => {
+  for (const b of BUILDS.builds) {
+    const x = RATINGS.builds[b.slug], page = html[`build-${b.slug}.html`];
+    assert.ok(x, b.slug);
+    if (x.no) { assert.ok(page.includes(P.esc(x.no)), b.slug); continue; }
+    assert.ok(b.parts.some(p => p.name === RATINGS.skills[x].skill), b.slug);
+    assert.ok(page.includes(`Rated on ${RATINGS.skills[x].skill} alone`), b.slug);
+  }
+});
+
+test('gear: the lines on each piece are the measured ones, best first, and fit on one item', () => {
+  for (const p of pages.filter(q => q.kind === 'skill')) {
+    const w = WEAR.skills[p.slug], sums = JSON.parse(fs.readFileSync(path.join(DATA, 'sums', 'wear', p.slug + '.json'), 'utf8'));
+    assert.ok(w && w.weapon && w.boots && w.ring1, p.slug);
+    const from = Object.values(sums.pieces).flatMap(x => x.lines);
+    for (const [slot, x] of Object.entries(w)) {
+      const kinds = x.top.map(l => from.find(f => f.t.join() === l[0].join()));
+      assert.ok(kinds.every(Boolean), `${p.slug}: ${slot}`);
+      for (const k of ['Prefix', 'Suffix']) assert.ok(kinds.filter(f => f.kind === k).length <= 3, `${p.slug}: ${slot} asks for more than three ${k}es`);
+      const dmg = x.top.filter(l => l[1] > 0).map(l => l[1]);
+      assert.deepStrictEqual(dmg, dmg.slice().sort((a, b) => b - a), `${p.slug}: ${slot}`);
+      assert.ok(x.top.every(l => l[1] > 0 || l[2] > 0 || l[3]), `${p.slug}: ${slot} shows a line worth nothing`);
+      for (const l of x.top) if (!p.gear.some(g => g.slot === slot && (g.gain || g.card))) assert.ok(html[p.slug + '.html'].includes(P.esc(l[0][0])), `${p.slug}: ${slot} ${l[0][0]}`);
+    }
   }
 });

@@ -83,7 +83,7 @@
    "kind": "support",
    "name": "Considered Casting",
    "why": "35% more damage, by the calculator’s count.",
-   "catch": "This step is Theory. The gem’s own words say it supports spells that Hit, and a Tornado never Hits. Path of Building lets it in all the same. Try it in the socket before you spend anything on it.",
+   "catch": "This step is Theory. The gem’s own words say it supports spells that Hit, and a Tornado never Hits. Path of Building lets it in all the same. Swap it in for Acrimony first to see if it fits, before you buy the orb. Each cast also takes a little longer.",
    "status": "theory",
    "optional": true,
    "orb": "greater"
@@ -188,17 +188,17 @@
     "text": "You can have only one. Move about and dodge while it works, and cast it again when it fades."
    }
   ],
-  "note": "If the storm passes over {w:Elemental Ground Surfaces|burning, freezing or electrified ground}, it takes that element in and deals extra damage of it: a third more than its own damage, for each element. None of that is in the numbers."
+  "note": "If the storm passes over {w:Elemental Ground Surfaces|burning, freezing or electrified ground}, it takes that element in and deals that damage as well. Before Resistances, each element adds more than the Tornado’s own damage. Passing over Blood Ground doubles its Physical damage. None of that is in the numbers."
  },
  "fixes": [
   {
    "symptom": "They walk out of it",
-   "fix": "It covers 3 metres around it and doesn’t follow you. Cast it where the enemy will stand, and stay on the far side of it.",
+   "fix": "It covers 3 metres around it. Cast it where the enemy will stand, and stay on the far side of it.",
    "step": null
   },
   {
    "symptom": "Casting it again adds nothing",
-   "fix": "You can have only one Tornado, so a second cast only moves it. One lasts {last.duration} seconds by the end.",
+   "fix": "You can have only one Tornado, so a new one replaces the old. Wait until it fades. One lasts {last.duration} seconds by the end.",
    "step": null
   },
   {
@@ -219,6 +219,7 @@
  "counts": "the damage over time on one enemy that stays inside it. Any element it picks up is not in the numbers.",
  "workedOn": "2026-12-28",
  "ownMind": {
-  "Bonemeld": "It gives Unearth one or two more levels, because the game counts Unearth as a Minion skill. We count two."
+  "Screamcatcher": "You deal no Elemental damage while you hold it, so the Tornado gains no damage from burning, freezing or electrified ground.",
+  "Fireflower": "It adds +1 to +4 levels to Fire Skills, and Tornado has the Fire tag. The figure is for the middle. You take 100 Fire damage each time you Ignite an enemy."
  }
 }

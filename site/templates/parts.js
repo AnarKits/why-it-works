@@ -395,6 +395,7 @@ ${scripts}
 ${o.home ? '' : '<ul class="search-list" id="q-list" role="listbox" aria-label="' + esc(W.searchName) + '" hidden></ul>'}
 </form>
 ${o.home ? `<p class="search-off">${esc(W.homeNoScript)}</p>` : `<a class="search-off" href="${esc(base)}index.html">${esc(W.findOnHome)}</a>`}
+<a class="bar-tiers" href="${esc(base)}tiers.html"${o.tiers ? ' aria-current="page"' : ''}>${esc(W.RATE.title)}</a>
 <a class="bar-builds" href="${esc(base)}builds.html"${o.builds ? ' aria-current="page"' : ''}>${esc(W.BUILDS.title)}</a>
 <a class="bar-how" href="${esc(base)}how.html"${o.how ? ' aria-current="page"' : ''}>${esc(W.HOW.title)}</a>
 </div>
@@ -405,7 +406,7 @@ ${o.main}
 <footer class="wrap foot">
 <p class="foot-notice">${esc(W.footer)}</p>
 <p>${esc(W.credit)}</p>
-<p class="foot-links"><a href="${esc(base)}builds.html">${esc(W.BUILDS.link)}</a> <a href="${esc(base)}how.html">${esc(W.HOW.title)}</a> ${outLink(SOURCE_URL, W.source)}</p>
+<p class="foot-links"><a href="${esc(base)}tiers.html">${esc(W.RATE.title)}</a> <a href="${esc(base)}builds.html">${esc(W.BUILDS.link)}</a> <a href="${esc(base)}how.html">${esc(W.HOW.title)}</a> ${outLink(SOURCE_URL, W.source)}</p>
 </footer>
 </body>
 </html>

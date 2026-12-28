@@ -51,13 +51,13 @@
    "kind": "support",
    "name": "Elemental Penetration",
    "short": "A little more Mana",
-   "why": "Goes through part of the boss’s Lightning Resistance. Most of the damage is Lightning once Armour has taken its share, so this still adds a lot.",
+   "why": "Goes through part of the boss’s Lightning Resistance. Once Armour has taken its share, nearly half the damage is Lightning, so this adds a lot.",
    "catch": "It does nothing for the Physical part."
   },
   {
    "kind": "support",
    "name": "Deliberation",
-   "why": "A fifth more damage. A harder hit also loses less to Armour, so you gain a little more than that.",
+   "why": "A fifth more damage.",
    "catch": "You move slower while you throw. The game’s line reads “30% more Movement Speed penalty while using Supported Skills”."
   },
   {
@@ -71,7 +71,7 @@
    "kind": "support",
    "name": "Lightning Attunement",
    "why": "Adds a quarter of the hit again as Lightning damage. The boss’s Armour stops much of your Physical damage and none of this, so you gain more than a quarter.",
-   "catch": "It halves Cold and Fire damage, so only Cold or Fire lines on your quarterstaff would lose by it.",
+   "catch": "It halves Cold and Fire damage, so only Cold or Fire lines on your spear would lose by it.",
    "orb": "greater"
   },
   {
@@ -86,7 +86,7 @@
   {
    "kind": "passive",
    "name": "Ricochet",
-   "note": "Its chance to Chain off walls is not in the numbers."
+   "note": "Its chance to Chain off walls does nothing for the thrown spear. You take it for the damage."
   },
   {
    "kind": "passive",
@@ -189,7 +189,7 @@
      "shape": "gem",
      "type": "lightning"
     },
-    "text": "Throw up to three, near where you mean to fight. Each spear stays for 6 seconds and shoots a bolt at anything within 2 metres, a little more than once a second."
+    "text": "Throw up to three, near where you mean to fight. Each spear stays for 6 seconds and shoots a bolt at anything within 2 metres, a little more than once a second. With a Frenzy Charge it fires much faster, for only 1.5 seconds, then bursts."
    },
    {
     "name": "Lightning Spear",
@@ -201,7 +201,7 @@
     "text": "Fight between them with this. It has its own page."
    }
   ],
-  "note": "The numbers count the spear hitting as you throw it, and nothing after. Each bolt from a spear in the ground hits less than half as hard as the throw. A {w:Detonator Skills|Detonator Skill}, such as Explosive Spear, makes a planted spear fire 16 bolts at once and break."
+  "note": "The numbers count the spear hitting as you throw it, and nothing after, so the real damage is higher. A planted spear fires about seven bolts. Against a boss each lands more than half as hard as the throw, because Armour doesn’t stop Lightning. An enemy that stays close takes more from the bolts than from the throw. A {w:Detonator Skills|Detonator Skill}, such as Explosive Spear, makes a planted spear fire 16 bolts at once and break."
  },
  "fixes": [
   {
@@ -211,7 +211,7 @@
   },
   {
    "symptom": "You miss a lot",
-   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land. The first nine steps bring that to {r9.hitChance}, and the costly tenth to {last.hitChance}. Accuracy on gear raises it further. The sums count none.",
+   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land. The first nine steps bring that to {r9.hitChance}, and the costly tenth to {last.hitChance}. Accuracy on gear raises it further. The sums count none. The sums put the enemy 2 metres away. The further off it is, the more you miss.",
    "step": 9
   },
   {

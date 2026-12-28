@@ -25,12 +25,13 @@ const { homePage, namePage } = require('./templates/home');
 const { itemPage } = require('./templates/item');
 const { howPage, notFoundPage } = require('./templates/pages');
 const { jewelsPage } = require('./templates/jewels');
+const { tiersPage } = require('./templates/star');
 const { buildsPage, buildPage, hrefOf } = require('./templates/builds');
 const P = require('./templates/parts');
 
 const ROOT = path.join(__dirname, '..');
 const FILE_LIMIT = 900; // a guard against a runaway build; the private preview takes 256 files at a time, so a big change goes up in parts
-const RESERVED = new Set(['index', 'name', '404', 'assets', 'how', 'builds', 'jewels']);
+const RESERVED = new Set(['index', 'name', '404', 'assets', 'how', 'builds', 'tiers', 'jewels']);
 // Where the site lives on GitHub Pages. Only 404.html uses it: every other page's links are relative.
 const SITE_BASE = '/why-it-works/';
 const MAKERS = { skill: skillPage, item: itemPage };
@@ -171,7 +172,8 @@ function build(opts) {
   for (const slug of built) if (!names.some(n => n.slug === slug)) warnings.push(`${slug}.html was made, but data/names.json does not list "${slug}": search will not find it.`);
   const worked = names.filter(n => n.worked).sort((a, b) => (a.kind === b.kind ? a.name.localeCompare(b.name) : a.kind === 'Skill' ? -1 : 1))
     .map(n => { const p = pages.find(x => x.slug === n.slug); return Object.assign({}, n, { lead: p.lead, weapon: p.weaponWord || null }); }); // only the home list shows these
-  const site = { names, worked, tried: tried.items, byName: new Map(names.map(n => [n.name, n])) };
+  const ratings = readJson(path.join(dataDir, 'ratings.json'));
+  const site = { wear: readJson(path.join(dataDir, 'wear.json')), ratings, classOf: Object.fromEntries(pages.map(p => [p.slug, p.class])), names, worked, tried: tried.items, byName: new Map(names.map(n => [n.name, n])) };
 
   // the pages
   for (const page of pages) {
@@ -201,6 +203,7 @@ function build(opts) {
   const jewelRows = readJson(path.join(dataDir, 'jewels.json'));
   write(path.join(outDir, 'builds.html'), buildsPage(builds, site));
   for (const b of builds.builds) write(path.join(outDir, hrefOf(b)), buildPage(b, builds, site, pages));
+  write(path.join(outDir, 'tiers.html'), tiersPage(ratings, pages));
   write(path.join(outDir, 'jewels.html'), jewelsPage(jewelRows, pages));
 
   write(path.join(outDir, 'index.html'), homePage(site));

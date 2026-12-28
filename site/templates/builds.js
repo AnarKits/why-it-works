@@ -12,6 +12,8 @@
 const W = require('./words');
 const P = require('./parts');
 const { fullPanel } = require('./fulltree');
+const { starPanel, badge } = require('./star');
+const { rate } = require('../static/rate');
 
 const esc = P.esc;
 const B = W.BUILDS;
@@ -32,8 +34,19 @@ function mixedTree(list) {
   return up.length && down.length ? { up: up.map(row), down: down.map(row) } : null;
 }
 
+// a build is rated on its main worked skill. Where that would mislead, content/ratings.json says why there is no tier
+const ratedOn = (b, site) => { const x = site.ratings && site.ratings.builds[b.slug]; return typeof x === 'string' ? site.ratings.skills[x] : null; };
+const tierOf = (b, site) => { const e = ratedOn(b, site); return e ? ' ' + badge(rate(e)) : ''; };
+function buildStar(b, site) {
+  const e = ratedOn(b, site), x = site.ratings && site.ratings.builds[b.slug];
+  if (!x) return '';
+  if (!e) return starPanel(b.name, { skip: x.no });
+  const cls = site.classOf[x];
+  return starPanel(b.name, e, { line: cls === b.cls ? W.RATE.build(e.skill) : W.RATE.buildOther(e.skill, cls, b.cls) });
+}
+
 function row(b, site) {
-  return `<li><a class="wrow" href="${esc(hrefOf(b))}"><span class="wrow-mark">${markOf(b, site)}</span><span class="wrow-name">${esc(b.name)}</span>` +
+  return `<li><a class="wrow" href="${esc(hrefOf(b))}"><span class="wrow-mark">${markOf(b, site)}</span><span class="wrow-name">${esc(b.name)}${tierOf(b, site)}</span>` +
     `<span class="wrow-kind">${esc(b.lead)}</span><span class="wrow-status">${esc(B.share(b.pct, b.asc))}</span></a></li>`;
 }
 
@@ -102,6 +115,7 @@ function buildPage(b, data, site, pages) {
 <p class="status">${esc(worked.length ? B.status : B.statusNone)}</p>
 </div>
 ${panel('build-facts', B.factsHead, `<dl class="lv">${facts.map(f => `<div><dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd></div>`).join('')}</dl>`).replace('class="panel"', 'class="panel facts"')}
+${buildStar(b, site)}
 ${panel('build-skills', B.skillsHead, `<ul class="suits">${skills}</ul>${early ? `<p class="panel-foot">${esc(B.early(data.early.date))} ${P.outLink(data.early.url, data.source.name)}</p>` : ''}`, B.shareNote(b.plural))}
 ${b.second ? panel('build-second', b.second.head, `<div class="sure">${b.second.lines.map(t => `<p>${P.rich(t, ctx)}</p>`).join('')}</div>`) : ''}
 ${steps ? panel('build-steps', B.stepsHead, (b.stepsNote ? `<p class="panel-line">${esc(b.stepsNote)}</p>` : '') + steps) : ''}

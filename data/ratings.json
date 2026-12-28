@@ -1,0 +1,3557 @@
+{
+ "level": 65,
+ "points": 88,
+ "builds": {
+  "ice-shot-deadeye": "ice-shot",
+  "sunder-titan": "sunder",
+  "essence-drain-lich": "essence-drain",
+  "comet-stormweaver": "comet",
+  "gas-arrow-infiltrator": "gas-arrow",
+  "gas-arrow-pathfinder": "gas-arrow",
+  "greatsword-master-at-arms": {
+   "no": "Its big hit, Eviscerate, spends Frenzy Charges, and we can’t count how fast you earn them."
+  },
+  "squire-knight": {
+   "no": "The squire’s damage isn’t worked out, and the squire is most of the build."
+  },
+  "oil-grenade-gemling": {
+   "no": "The burning oil is most of its damage, and the calculator counts only a sliver of that."
+  },
+  "demon-magus-infernalist": {
+   "no": "The demon’s damage isn’t worked out."
+  },
+  "dagger-chayula": {
+   "no": "What we read doesn’t say which attack most of them lead with."
+  },
+  "dagger-assassin": {
+   "no": "What we read doesn’t say which attack most of them lead with."
+  },
+  "whirling-assault-martial-artist": {
+   "no": "Whirling Assault isn’t worked out yet."
+  }
+ },
+ "skills": {
+  "arc": {
+   "skill": "Arc",
+   "kind": "hit",
+   "reach": 6,
+   "reachFrom": "ours",
+   "radius": null,
+   "moving": 9,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": true,
+   "skip": null,
+   "kept": 0.38,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 5088.4,
+     "alive": 8315,
+     "each": 0.738,
+     "mana": 836,
+     "regen": 51.8,
+     "dry": 27.1
+    },
+    {
+     "key": "tough",
+     "d": 3588.0,
+     "alive": 10773,
+     "each": 0.853,
+     "mana": 756,
+     "regen": 49.6,
+     "dry": 34.5
+    }
+   ]
+  },
+  "armour-breaker": {
+   "skill": "Armour Breaker",
+   "kind": "hit",
+   "reach": 1,
+   "reachFrom": "ours",
+   "radius": null,
+   "moving": 0,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": false,
+   "skip": null,
+   "kept": 0.26,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 6448.7,
+     "alive": 5490,
+     "each": 0.728,
+     "mana": 634,
+     "regen": 38,
+     "dry": 86.8
+    },
+    {
+     "key": "tough",
+     "d": 5632.3,
+     "alive": 5736,
+     "each": 0.793,
+     "mana": 634,
+     "regen": 38,
+     "dry": 175.5
+    }
+   ]
+  },
+  "armour-piercing-rounds": {
+   "skill": "Armour Piercing Rounds",
+   "kind": "hit",
+   "reach": 1,
+   "reachFrom": "ours",
+   "radius": null,
+   "moving": 9,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": false,
+   "skip": null,
+   "kept": 0.27,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 14803.4,
+     "alive": 6076,
+     "each": 0.099,
+     "mana": 644,
+     "regen": 42.5,
+     "dry": 78.4
+    },
+    {
+     "key": "tough",
+     "d": 11736.7,
+     "alive": 6761,
+     "each": 0.104,
+     "mana": 644,
+     "regen": 42.5,
+     "dry": 119.7
+    }
+   ]
+  },
+  "blade-conduit": {
+   "skill": "Blade Conduit",
+   "kind": "hit",
+   "reach": 6,
+   "reachFrom": "radius",
+   "radius": 3,
+   "moving": 50,
+   "cooldown": 4.62,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": false,
+   "skip": "It’s for shocking the ground, not your main damage.",
+   "kept": 0.34,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 1502.9,
+     "alive": 5404,
+     "each": 3.96,
+     "mana": 634,
+     "regen": 35.5,
+     "dry": 162.8
+    },
+    {
+     "key": "tough",
+     "d": 931.9,
+     "alive": 7026,
+     "each": 3.96,
+     "mana": 634,
+     "regen": 38,
+     "dry": 454.8
+    }
+   ]
+  },
+  "blade-of-night": {
+   "skill": "Blade of Night",
+   "kind": "hit",
+   "reach": 1,
+   "reachFrom": "ours",
+   "radius": null,
+   "moving": 0,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": false,
+   "skip": "Only a small part of its damage is counted, so a tier would be wrong. We count one dagger, and not Grasp of Darkness.",
+   "kept": 0.24,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 2971.8,
+     "alive": 5860,
+     "each": 0.416,
+     "mana": 732,
+     "regen": 43.9,
+     "dry": 17.2
+    },
+    {
+     "key": "tough",
+     "d": 1094.0,
+     "alive": 9317,
+     "each": 0.484,
+     "mana": 728,
+     "regen": 43.7,
+     "dry": 17.7
+    }
+   ]
+  },
+  "blood-hunt": {
+   "skill": "Blood Hunt",
+   "kind": "hit",
+   "reach": 1,
+   "reachFrom": "ours",
+   "radius": null,
+   "moving": 0,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": true,
+   "needs": [],
+   "floor": false,
+   "skip": "Only a small part of its damage is counted, so a tier would be wrong. The blast of blood isn’t in.",
+   "kept": 0.19,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 4910.0,
+     "alive": 6117,
+     "each": 0.525,
+     "mana": 634,
+     "regen": 38,
+     "dry": 20.7
+    },
+    {
+     "key": "tough",
+     "d": 3538.2,
+     "alive": 7712,
+     "each": 0.596,
+     "mana": 634,
+     "regen": 38,
+     "dry": 20.6
+    }
+   ]
+  },
+  "bloodied-blade": {
+   "skill": "Bloodied Blade",
+   "kind": "hit",
+   "reach": 1,
+   "reachFrom": "ours",
+   "radius": null,
+   "moving": 0,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": false,
+   "skip": "Only a small part of its damage is counted, so a tier would be wrong. The second cut and the burst aren’t in.",
+   "kept": 0.21,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 3066.0,
+     "alive": 5899,
+     "each": 1.013,
+     "mana": 634,
+     "regen": 38,
+     "dry": 26.2
+    },
+    {
+     "key": "tough",
+     "d": 2478.0,
+     "alive": 6799,
+     "each": 1.164,
+     "mana": 634,
+     "regen": 38,
+     "dry": 26.6
+    }
+   ]
+  },
+  "bone-cage": {
+   "skill": "Bone Cage",
+   "kind": "hit",
+   "reach": 2,
+   "reachFrom": "ours",
+   "radius": 1.2,
+   "moving": 9,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": false,
+   "skip": null,
+   "kept": 0.31,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 11147.4,
+     "alive": 6914,
+     "each": 0.781,
+     "mana": 840,
+     "regen": 70.6,
+     "dry": 26.4
+    },
+    {
+     "key": "tough",
+     "d": 6101.8,
+     "alive": 10774,
+     "each": 0.909,
+     "mana": 756,
+     "regen": 63.2,
+     "dry": 30.5
+    }
+   ]
+  },
+  "boneshatter": {
+   "skill": "Boneshatter",
+   "kind": "hit",
+   "reach": 1,
+   "reachFrom": "ours",
+   "radius": null,
+   "moving": 0,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": true,
+   "skip": null,
+   "kept": 0.29,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 8285.8,
+     "alive": 5479,
+     "each": 1.035,
+     "mana": 634,
+     "regen": 38,
+     "dry": 25.6
+    },
+    {
+     "key": "tough",
+     "d": 7189.5,
+     "alive": 5667,
+     "each": 1.061,
+     "mana": 634,
+     "regen": 38,
+     "dry": 27.2
+    }
+   ]
+  },
+  "charged-slash": {
+   "skill": "Charged Slash",
+   "kind": "hit",
+   "reach": 2,
+   "reachFrom": "ours",
+   "radius": null,
+   "moving": 0,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": true,
+   "skip": null,
+   "kept": 0.28,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 7795.4,
+     "alive": 5468,
+     "each": 0.476,
+     "mana": 634,
+     "regen": 38,
+     "dry": 23.3
+    },
+    {
+     "key": "tough",
+     "d": 5571.4,
+     "alive": 6888,
+     "each": 0.522,
+     "mana": 634,
+     "regen": 38,
+     "dry": 23.4
+    }
+   ]
+  },
+  "cobra-lash": {
+   "skill": "Cobra Lash",
+   "kind": "hit",
+   "reach": 2,
+   "reachFrom": "ours",
+   "radius": null,
+   "moving": 9,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": true,
+   "skip": null,
+   "kept": 0.23,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 5083.7,
+     "alive": 5153,
+     "each": 0.425,
+     "mana": 732,
+     "regen": 41,
+     "dry": 18.8
+    },
+    {
+     "key": "tough",
+     "d": 2241.9,
+     "alive": 8415,
+     "each": 0.407,
+     "mana": 732,
+     "regen": 48.3,
+     "dry": 20.8
+    }
+   ]
+  },
+  "comet": {
+   "skill": "Comet",
+   "kind": "hit",
+   "reach": 2.4,
+   "reachFrom": "radius",
+   "radius": 1.9,
+   "moving": 0,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": true,
+   "skip": null,
+   "kept": 0.37,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 7406.4,
+     "alive": 8555,
+     "each": 2.124,
+     "mana": 752,
+     "regen": 51.4,
+     "dry": 34.8
+    },
+    {
+     "key": "tough",
+     "d": 5015.2,
+     "alive": 10975,
+     "each": 2.182,
+     "mana": 756,
+     "regen": 54.1,
+     "dry": 44.6
+    }
+   ]
+  },
+  "contagion": {
+   "skill": "Contagion",
+   "kind": "dot",
+   "reach": 1.9,
+   "reachFrom": "radius",
+   "radius": 1.7,
+   "moving": 9,
+   "cooldown": 0,
+   "lasts": 4.752,
+   "leaps": false,
+   "needs": [],
+   "floor": false,
+   "skip": "It’s made to go with Essence Drain, which has a tier of its own.",
+   "kept": 0.46,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 1263.6,
+     "alive": 9760,
+     "each": 0.775,
+     "mana": 836,
+     "regen": 46.8,
+     "dry": 17.6
+    },
+    {
+     "key": "tough",
+     "d": 1010.9,
+     "alive": 11121,
+     "each": 0.775,
+     "mana": 756,
+     "regen": 49.6,
+     "dry": 17.0
+    }
+   ]
+  },
+  "cross-slash": {
+   "skill": "Cross Slash",
+   "kind": "hit",
+   "reach": 6,
+   "reachFrom": "radius",
+   "radius": 3.3,
+   "moving": 0,
+   "cooldown": 1.551,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": false,
+   "skip": "Only a small part of its damage is counted, so a tier would be wrong. We count one gash of the two, and no shockwave.",
+   "kept": 0.26,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 3887.6,
+     "alive": 5449,
+     "each": 1.551,
+     "mana": 732,
+     "regen": 43.9,
+     "dry": 47.5
+    },
+    {
+     "key": "tough",
+     "d": 2116.1,
+     "alive": 7899,
+     "each": 1.551,
+     "mana": 732,
+     "regen": 43.9,
+     "dry": 71.4
+    }
+   ]
+  },
+  "cull-the-weak": {
+   "skill": "Cull The Weak",
+   "kind": "hit",
+   "reach": 2,
+   "reachFrom": "ours",
+   "radius": null,
+   "moving": 0,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": false,
+   "skip": null,
+   "kept": 0.2,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 8392.0,
+     "alive": 6599,
+     "each": 0.451,
+     "mana": 654,
+     "regen": 47.1,
+     "dry": 18.7
+    },
+    {
+     "key": "tough",
+     "d": 6404.7,
+     "alive": 7515,
+     "each": 0.496,
+     "mana": 634,
+     "regen": 38,
+     "dry": 17.3
+    }
+   ]
+  },
+  "cyclone": {
+   "skill": "Cyclone",
+   "kind": "hit",
+   "reach": 4,
+   "reachFrom": "ours",
+   "radius": null,
+   "moving": 60,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": true,
+   "needs": [],
+   "floor": false,
+   "skip": null,
+   "kept": 0.24,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 7207.9,
+     "alive": 4567,
+     "each": 0.125,
+     "mana": 614,
+     "regen": 38.1,
+     "dry": 682.2
+    },
+    {
+     "key": "tough",
+     "d": 4402.4,
+     "alive": 6633,
+     "each": 0.156,
+     "mana": 634,
+     "regen": 38,
+     "dry": 634.0
+    }
+   ]
+  },
+  "earthrend": {
+   "skill": "Earthrend",
+   "kind": "hit",
+   "reach": 2,
+   "reachFrom": "ours",
+   "radius": null,
+   "moving": 9,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": false,
+   "skip": null,
+   "kept": 0.18,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 3829.6,
+     "alive": 4540,
+     "each": 0.565,
+     "mana": 614,
+     "regen": 34.4,
+     "dry": 29.9
+    },
+    {
+     "key": "tough",
+     "d": 1998.1,
+     "alive": 6837,
+     "each": 0.565,
+     "mana": 634,
+     "regen": 38,
+     "dry": 31.0
+    }
+   ]
+  },
+  "earthshatter": {
+   "skill": "Earthshatter",
+   "kind": "hit",
+   "reach": 3,
+   "reachFrom": "ours",
+   "radius": 0.7,
+   "moving": 0,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": false,
+   "skip": null,
+   "kept": 0.23,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 10589.8,
+     "alive": 4631,
+     "each": 0.881,
+     "mana": 614,
+     "regen": 34.4,
+     "dry": 34.4
+    },
+    {
+     "key": "tough",
+     "d": 7533.8,
+     "alive": 5636,
+     "each": 0.798,
+     "mana": 634,
+     "regen": 38,
+     "dry": 32.2
+    }
+   ]
+  },
+  "electrocuting-arrow": {
+   "skill": "Electrocuting Arrow",
+   "kind": "hit",
+   "reach": 2.7,
+   "reachFrom": "radius",
+   "radius": 2,
+   "moving": 9,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": false,
+   "skip": null,
+   "kept": 0.3,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 7684.3,
+     "alive": 5948,
+     "each": 0.428,
+     "mana": 644,
+     "regen": 42.5,
+     "dry": 23.4
+    },
+    {
+     "key": "tough",
+     "d": 4216.1,
+     "alive": 7760,
+     "each": 0.626,
+     "mana": 634,
+     "regen": 38,
+     "dry": 19.6
+    }
+   ]
+  },
+  "engage": {
+   "skill": "Engage",
+   "kind": "hit",
+   "reach": 2,
+   "reachFrom": "ours",
+   "radius": null,
+   "moving": 0,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": true,
+   "skip": null,
+   "kept": 0.19,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 6159.9,
+     "alive": 6076,
+     "each": 0.514,
+     "mana": 634,
+     "regen": 38,
+     "dry": 7.0
+    },
+    {
+     "key": "tough",
+     "d": 4840.9,
+     "alive": 6727,
+     "each": 0.522,
+     "mana": 634,
+     "regen": 38,
+     "dry": 7.2
+    }
+   ]
+  },
+  "escape-shot": {
+   "skill": "Escape Shot",
+   "kind": "hit",
+   "reach": 1.7,
+   "reachFrom": "radius",
+   "radius": 1.6,
+   "moving": 0,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": false,
+   "skip": null,
+   "kept": 0.32,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 4674.7,
+     "alive": 5669,
+     "each": 0.801,
+     "mana": 654,
+     "regen": 36.6,
+     "dry": 17.7
+    },
+    {
+     "key": "tough",
+     "d": 2464.4,
+     "alive": 8092,
+     "each": 0.966,
+     "mana": 634,
+     "regen": 38,
+     "dry": 18.4
+    }
+   ]
+  },
+  "essence-drain": {
+   "skill": "Essence Drain",
+   "kind": "dot",
+   "reach": 4,
+   "reachFrom": "ours",
+   "radius": null,
+   "moving": 9,
+   "cooldown": 0,
+   "lasts": 3.795,
+   "leaps": false,
+   "needs": [
+    "Contagion on the pack first"
+   ],
+   "floor": false,
+   "skip": null,
+   "kept": 0.45,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 7832.1,
+     "alive": 9787,
+     "each": 0.727,
+     "mana": 836,
+     "regen": 46.8,
+     "dry": 26.5
+    },
+    {
+     "key": "tough",
+     "d": 6356.5,
+     "alive": 11121,
+     "each": 0.727,
+     "mana": 756,
+     "regen": 49.6,
+     "dry": 26.3
+    }
+   ]
+  },
+  "ethereal-knives": {
+   "skill": "Ethereal Knives",
+   "kind": "hit",
+   "reach": 1,
+   "reachFrom": "ours",
+   "radius": null,
+   "moving": 9,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": false,
+   "skip": "Only a small part of its damage is counted, so a tier would be wrong. We count one knife of the 11.",
+   "kept": 0.22,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 1606.1,
+     "alive": 5271,
+     "each": 0.492,
+     "mana": 732,
+     "regen": 41,
+     "dry": 28.1
+    },
+    {
+     "key": "tough",
+     "d": 840.5,
+     "alive": 7879,
+     "each": 0.485,
+     "mana": 732,
+     "regen": 43.9,
+     "dry": 30.3
+    }
+   ]
+  },
+  "eviscerate": {
+   "skill": "Eviscerate",
+   "kind": "hit",
+   "reach": 6,
+   "reachFrom": "radius",
+   "radius": 6.4,
+   "moving": 0,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": false,
+   "skip": "Its figure is for a use that spends 3 Frenzy Charges, and we can’t count how fast you earn them.",
+   "kept": 0.2,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 38237.6,
+     "alive": 6113,
+     "each": 0.822,
+     "mana": 634,
+     "regen": 38,
+     "dry": 0.7
+    },
+    {
+     "key": "tough",
+     "d": 26797.6,
+     "alive": 6969,
+     "each": 1.003,
+     "mana": 634,
+     "regen": 38,
+     "dry": 0.8
+    }
+   ]
+  },
+  "explosive-grenade": {
+   "skill": "Explosive Grenade",
+   "kind": "hit",
+   "reach": 1.7,
+   "reachFrom": "radius",
+   "radius": 1.6,
+   "moving": 30,
+   "cooldown": 3.448275862069,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": false,
+   "skip": null,
+   "kept": 0.29,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 6223.6,
+     "alive": 4543,
+     "each": 2.066,
+     "mana": 624,
+     "regen": 34.9,
+     "dry": 331.2
+    },
+    {
+     "key": "tough",
+     "d": 2911.8,
+     "alive": 7005,
+     "each": 2.564,
+     "mana": 634,
+     "regen": 38,
+     "dry": null
+    }
+   ]
+  },
+  "explosive-shot": {
+   "skill": "Explosive Shot",
+   "kind": "hit",
+   "reach": 2.4,
+   "reachFrom": "radius",
+   "radius": 1.9,
+   "moving": 30,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": false,
+   "skip": null,
+   "kept": 0.27,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 4655.1,
+     "alive": 5491,
+     "each": 1.187,
+     "mana": 634,
+     "regen": 35.5,
+     "dry": 54.3
+    },
+    {
+     "key": "tough",
+     "d": 3234.6,
+     "alive": 6930,
+     "each": 1.258,
+     "mana": 634,
+     "regen": 38,
+     "dry": 97.4
+    }
+   ]
+  },
+  "falling-thunder": {
+   "skill": "Falling Thunder",
+   "kind": "hit",
+   "reach": 5.2,
+   "reachFrom": "radius",
+   "radius": 2.8,
+   "moving": 0,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": false,
+   "skip": null,
+   "kept": 0.25,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 13476.7,
+     "alive": 4709,
+     "each": 0.872,
+     "mana": 732,
+     "regen": 55.6,
+     "dry": 115.5
+    },
+    {
+     "key": "tough",
+     "d": 4090.7,
+     "alive": 9579,
+     "each": 0.953,
+     "mana": 730,
+     "regen": 55.2,
+     "dry": 82.6
+    }
+   ]
+  },
+  "fangs-of-frost": {
+   "skill": "Fangs of Frost",
+   "kind": "hit",
+   "reach": 2,
+   "reachFrom": "ours",
+   "radius": null,
+   "moving": 0,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": true,
+   "skip": null,
+   "kept": 0.29,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 8559.6,
+     "alive": 5918,
+     "each": 0.551,
+     "mana": 634,
+     "regen": 41.8,
+     "dry": 39.1
+    },
+    {
+     "key": "tough",
+     "d": 5081.7,
+     "alive": 8090,
+     "each": 0.527,
+     "mana": 654,
+     "regen": 47.1,
+     "dry": 47.8
+    }
+   ]
+  },
+  "fireball": {
+   "skill": "Fireball",
+   "kind": "hit",
+   "reach": 3,
+   "reachFrom": "ours",
+   "radius": 1.1,
+   "moving": 9,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": false,
+   "skip": null,
+   "kept": 0.38,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 6727.0,
+     "alive": 8000,
+     "each": 0.839,
+     "mana": 756,
+     "regen": 63.8,
+     "dry": 43.9
+    },
+    {
+     "key": "tough",
+     "d": 4288.1,
+     "alive": 10707,
+     "each": 0.857,
+     "mana": 756,
+     "regen": 54.1,
+     "dry": 30.0
+    }
+   ]
+  },
+  "flameblast": {
+   "skill": "Flameblast",
+   "kind": "hit",
+   "reach": 6,
+   "reachFrom": "ours",
+   "radius": null,
+   "moving": 9,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [
+    "Holding it for all ten stages"
+   ],
+   "floor": false,
+   "skip": null,
+   "kept": 0.4,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 18895.1,
+     "alive": 8336,
+     "each": 2.115,
+     "mana": 836,
+     "regen": 49.5,
+     "dry": 557.3
+    },
+    {
+     "key": "tough",
+     "d": 11836.9,
+     "alive": 10946,
+     "each": 2.348,
+     "mana": 756,
+     "regen": 49.6,
+     "dry": 540.0
+    }
+   ]
+  },
+  "flash-grenade": {
+   "skill": "Flash Grenade",
+   "kind": "hit",
+   "reach": 3.2,
+   "reachFrom": "radius",
+   "radius": 2.2,
+   "moving": 9,
+   "cooldown": 3.465,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": false,
+   "skip": "It’s for stopping enemies, not your main damage.",
+   "kept": 0.21,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 3370.1,
+     "alive": 4773,
+     "each": 1.947,
+     "mana": 614,
+     "regen": 34.4,
+     "dry": null
+    },
+    {
+     "key": "tough",
+     "d": 1956.2,
+     "alive": 6763,
+     "each": 2.574,
+     "mana": 634,
+     "regen": 38,
+     "dry": null
+    }
+   ]
+  },
+  "flicker-strike": {
+   "skill": "Flicker Strike",
+   "kind": "hit",
+   "reach": 1,
+   "reachFrom": "ours",
+   "radius": null,
+   "moving": 0,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": false,
+   "skip": "Only a small part of its damage is counted, so a tier would be wrong. We count one strike and no Power Charges.",
+   "kept": 0.2,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 6960.6,
+     "alive": 6132,
+     "each": 0.851,
+     "mana": 732,
+     "regen": 49.8,
+     "dry": 15.7
+    },
+    {
+     "key": "tough",
+     "d": 2869.7,
+     "alive": 9792,
+     "each": 1.037,
+     "mana": 728,
+     "regen": 48,
+     "dry": 15.7
+    }
+   ]
+  },
+  "freezing-salvo": {
+   "skill": "Freezing Salvo",
+   "kind": "hit",
+   "reach": 1,
+   "reachFrom": "radius",
+   "radius": 0.8,
+   "moving": 9,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": false,
+   "skip": "Only a small part of its damage is counted, so a tier would be wrong. We count one missile a shot.",
+   "kept": 0.3,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 4423.4,
+     "alive": 5144,
+     "each": 0.689,
+     "mana": 634,
+     "regen": 35.5,
+     "dry": 6.5
+    },
+    {
+     "key": "tough",
+     "d": 2253.4,
+     "alive": 8018,
+     "each": 0.689,
+     "mana": 634,
+     "regen": 38,
+     "dry": 6.6
+    }
+   ]
+  },
+  "frost-darts": {
+   "skill": "Frost Darts",
+   "kind": "hit",
+   "reach": 1,
+   "reachFrom": "ours",
+   "radius": null,
+   "moving": 9,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": false,
+   "skip": "Only a small part of its damage is counted, so a tier would be wrong. We count one dart of the three, and no ice.",
+   "kept": 0.38,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 1405.5,
+     "alive": 8663,
+     "each": 0.64,
+     "mana": 836,
+     "regen": 46.8,
+     "dry": 21.4
+    },
+    {
+     "key": "tough",
+     "d": 1002.8,
+     "alive": 10840,
+     "each": 0.656,
+     "mana": 756,
+     "regen": 49.6,
+     "dry": 22.1
+    }
+   ]
+  },
+  "frostbolt": {
+   "skill": "Frostbolt",
+   "kind": "hit",
+   "reach": 3,
+   "reachFrom": "ours",
+   "radius": null,
+   "moving": 9,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": false,
+   "skip": null,
+   "kept": 0.39,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 3670.9,
+     "alive": 8098,
+     "each": 0.62,
+     "mana": 836,
+     "regen": 52.2,
+     "dry": 33.2
+    },
+    {
+     "key": "tough",
+     "d": 2696.0,
+     "alive": 10264,
+     "each": 0.62,
+     "mana": 836,
+     "regen": 49.5,
+     "dry": 30.0
+    }
+   ]
+  },
+  "furious-slam": {
+   "skill": "Furious Slam",
+   "kind": "hit",
+   "reach": 2,
+   "reachFrom": "ours",
+   "radius": 1.4,
+   "moving": 0,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": false,
+   "skip": null,
+   "kept": 0.22,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 11774.7,
+     "alive": 4856,
+     "each": 0.941,
+     "mana": 732,
+     "regen": 43.9,
+     "dry": 33.3
+    },
+    {
+     "key": "tough",
+     "d": 4333.3,
+     "alive": 9012,
+     "each": 0.959,
+     "mana": 732,
+     "regen": 43.9,
+     "dry": 29.3
+    }
+   ]
+  },
+  "fury-of-the-mountain": {
+   "skill": "Fury of the Mountain",
+   "kind": "hit",
+   "reach": 3,
+   "reachFrom": "ours",
+   "radius": 0.7,
+   "moving": 0,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": false,
+   "skip": null,
+   "kept": 0.3,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 6630.6,
+     "alive": 4879,
+     "each": 0.79,
+     "mana": 732,
+     "regen": 41,
+     "dry": 104.6
+    },
+    {
+     "key": "tough",
+     "d": 2759.6,
+     "alive": 8356,
+     "each": 0.815,
+     "mana": 732,
+     "regen": 43.9,
+     "dry": 178.5
+    }
+   ]
+  },
+  "galvanic-rounds": {
+   "skill": "Galvanic Rounds",
+   "kind": "hit",
+   "reach": 2,
+   "reachFrom": "ours",
+   "radius": null,
+   "moving": 30,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": false,
+   "skip": null,
+   "kept": 0.26,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 10471.4,
+     "alive": 6150,
+     "each": 0.11,
+     "mana": 644,
+     "regen": 42.5,
+     "dry": 52.8
+    },
+    {
+     "key": "tough",
+     "d": 10089.7,
+     "alive": 6388,
+     "each": 0.11,
+     "mana": 644,
+     "regen": 42.5,
+     "dry": 52.8
+    }
+   ]
+  },
+  "gas-arrow": {
+   "skill": "Gas Arrow",
+   "kind": "hit",
+   "reach": 2,
+   "reachFrom": "ours",
+   "radius": 1.2,
+   "moving": 9,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [
+    "Another skill to set the gas off"
+   ],
+   "floor": false,
+   "skip": null,
+   "kept": 0.3,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 10854.7,
+     "alive": 5695,
+     "each": 0.689,
+     "mana": 634,
+     "regen": 35.5,
+     "dry": 14.8
+    },
+    {
+     "key": "tough",
+     "d": 7280.6,
+     "alive": 7255,
+     "each": 0.67,
+     "mana": 634,
+     "regen": 38,
+     "dry": 14.9
+    }
+   ]
+  },
+  "gas-grenade": {
+   "skill": "Gas Grenade",
+   "kind": "hit",
+   "reach": 3,
+   "reachFrom": "ours",
+   "radius": 1.3,
+   "moving": 30,
+   "cooldown": 2.0689655172414,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [
+    "Another skill to set the gas off"
+   ],
+   "floor": false,
+   "skip": null,
+   "kept": 0.3,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 7111.7,
+     "alive": 4842,
+     "each": 2.069,
+     "mana": 614,
+     "regen": 34.4,
+     "dry": 45.7
+    },
+    {
+     "key": "tough",
+     "d": 4255.8,
+     "alive": 6925,
+     "each": 2.0,
+     "mana": 634,
+     "regen": 38,
+     "dry": 55.1
+    }
+   ]
+  },
+  "glacial-cascade": {
+   "skill": "Glacial Cascade",
+   "kind": "hit",
+   "reach": 3,
+   "reachFrom": "ours",
+   "radius": 0.6,
+   "moving": 30,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": false,
+   "skip": null,
+   "kept": 0.28,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 14203.9,
+     "alive": 6062,
+     "each": 0.543,
+     "mana": 732,
+     "regen": 48.3,
+     "dry": 12.9
+    },
+    {
+     "key": "tough",
+     "d": 7090.1,
+     "alive": 9392,
+     "each": 0.632,
+     "mana": 728,
+     "regen": 43.7,
+     "dry": 13.0
+    }
+   ]
+  },
+  "glacial-lance": {
+   "skill": "Glacial Lance",
+   "kind": "hit",
+   "reach": 3,
+   "reachFrom": "ours",
+   "radius": 1.2,
+   "moving": 35,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": false,
+   "skip": null,
+   "kept": 0.29,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 6748.2,
+     "alive": 5723,
+     "each": 0.919,
+     "mana": 634,
+     "regen": 35.5,
+     "dry": 23.9
+    },
+    {
+     "key": "tough",
+     "d": 4568.6,
+     "alive": 7587,
+     "each": 0.894,
+     "mana": 634,
+     "regen": 38,
+     "dry": 24.6
+    }
+   ]
+  },
+  "haemorrhage": {
+   "skill": "Haemorrhage",
+   "kind": "hit",
+   "reach": 1,
+   "reachFrom": "ours",
+   "radius": null,
+   "moving": 0,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": false,
+   "skip": "Only a small part of its damage is counted, so a tier would be wrong. We count no Bleeding and not the last slash.",
+   "kept": 0.2,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 2822.8,
+     "alive": 4478,
+     "each": 0.427,
+     "mana": 604,
+     "regen": 33.8,
+     "dry": 15.6
+    },
+    {
+     "key": "tough",
+     "d": 1940.0,
+     "alive": 6344,
+     "each": 0.431,
+     "mana": 634,
+     "regen": 38,
+     "dry": 15.5
+    }
+   ]
+  },
+  "hand-of-chayula": {
+   "skill": "Hand of Chayula",
+   "kind": "hit",
+   "reach": 1,
+   "reachFrom": "ours",
+   "radius": null,
+   "moving": 0,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": false,
+   "skip": null,
+   "kept": 0.3,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 5583.3,
+     "alive": 6362,
+     "each": 0.665,
+     "mana": 732,
+     "regen": 48.3,
+     "dry": 18.8
+    },
+    {
+     "key": "tough",
+     "d": 3059.9,
+     "alive": 9261,
+     "each": 0.781,
+     "mana": 728,
+     "regen": 48,
+     "dry": 18.1
+    }
+   ]
+  },
+  "high-velocity-rounds": {
+   "skill": "High Velocity Rounds",
+   "kind": "hit",
+   "reach": 3,
+   "reachFrom": "ours",
+   "radius": null,
+   "moving": 9,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": false,
+   "skip": null,
+   "kept": 0.19,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 9236.5,
+     "alive": 5899,
+     "each": 0.688,
+     "mana": 634,
+     "regen": 41.8,
+     "dry": 35.6
+    },
+    {
+     "key": "tough",
+     "d": 8129.1,
+     "alive": 6500,
+     "each": 0.71,
+     "mana": 634,
+     "regen": 38,
+     "dry": 32.1
+    }
+   ]
+  },
+  "ice-nova": {
+   "skill": "Ice Nova",
+   "kind": "hit",
+   "reach": 3.2,
+   "reachFrom": "radius",
+   "radius": 2.2,
+   "moving": 9,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": false,
+   "skip": null,
+   "kept": 0.39,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 3169.2,
+     "alive": 8062,
+     "each": 0.775,
+     "mana": 836,
+     "regen": 63.9,
+     "dry": 35.1
+    },
+    {
+     "key": "tough",
+     "d": 2185.4,
+     "alive": 10975,
+     "each": 0.763,
+     "mana": 756,
+     "regen": 56.9,
+     "dry": 31.1
+    }
+   ]
+  },
+  "ice-shot": {
+   "skill": "Ice Shot",
+   "kind": "hit",
+   "reach": 3,
+   "reachFrom": "ours",
+   "radius": null,
+   "moving": 9,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": false,
+   "skip": null,
+   "kept": 0.3,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 7557.1,
+     "alive": 5185,
+     "each": 0.601,
+     "mana": 634,
+     "regen": 35.5,
+     "dry": 35.7
+    },
+    {
+     "key": "tough",
+     "d": 4086.4,
+     "alive": 7740,
+     "each": 0.659,
+     "mana": 654,
+     "regen": 43.2,
+     "dry": 34.5
+    }
+   ]
+  },
+  "ice-strike": {
+   "skill": "Ice Strike",
+   "kind": "hit",
+   "reach": 2,
+   "reachFrom": "ours",
+   "radius": null,
+   "moving": 0,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": false,
+   "skip": null,
+   "kept": 0.28,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 12634.5,
+     "alive": 5953,
+     "each": 0.32,
+     "mana": 732,
+     "regen": 48.3,
+     "dry": 20.2
+    },
+    {
+     "key": "tough",
+     "d": 6516.5,
+     "alive": 9239,
+     "each": 0.361,
+     "mana": 728,
+     "regen": 43.7,
+     "dry": 18.5
+    }
+   ]
+  },
+  "killing-palm": {
+   "skill": "Killing Palm",
+   "kind": "hit",
+   "reach": 2,
+   "reachFrom": "ours",
+   "radius": null,
+   "moving": 0,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": false,
+   "skip": null,
+   "kept": 0.2,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 10186.3,
+     "alive": 6389,
+     "each": 0.499,
+     "mana": 732,
+     "regen": 48.3,
+     "dry": 52.9
+    },
+    {
+     "key": "tough",
+     "d": 5073.3,
+     "alive": 9501,
+     "each": 0.628,
+     "mana": 728,
+     "regen": 48,
+     "dry": 78.3
+    }
+   ]
+  },
+  "leap-slam": {
+   "skill": "Leap Slam",
+   "kind": "hit",
+   "reach": 1.9,
+   "reachFrom": "radius",
+   "radius": 1.7,
+   "moving": 0,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": true,
+   "needs": [],
+   "floor": false,
+   "skip": null,
+   "kept": 0.3,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 19900.6,
+     "alive": 4631,
+     "each": 1.399,
+     "mana": 614,
+     "regen": 34.4,
+     "dry": 30.8
+    },
+    {
+     "key": "tough",
+     "d": 12965.8,
+     "alive": 5684,
+     "each": 1.529,
+     "mana": 634,
+     "regen": 38,
+     "dry": 27.8
+    }
+   ]
+  },
+  "lightning-arrow": {
+   "skill": "Lightning Arrow",
+   "kind": "hit",
+   "reach": 4,
+   "reachFrom": "ours",
+   "radius": 3.2,
+   "moving": 9,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": false,
+   "skip": null,
+   "kept": 0.3,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 6697.8,
+     "alive": 5749,
+     "each": 0.589,
+     "mana": 634,
+     "regen": 35.5,
+     "dry": 16.9
+    },
+    {
+     "key": "tough",
+     "d": 3874.6,
+     "alive": 7697,
+     "each": 0.575,
+     "mana": 634,
+     "regen": 38,
+     "dry": 17.2
+    }
+   ]
+  },
+  "lightning-spear": {
+   "skill": "Lightning Spear",
+   "kind": "hit",
+   "reach": 4,
+   "reachFrom": "ours",
+   "radius": 5.1,
+   "moving": 35,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": false,
+   "skip": null,
+   "kept": 0.29,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 7040.7,
+     "alive": 5355,
+     "each": 0.807,
+     "mana": 634,
+     "regen": 35.5,
+     "dry": 38.3
+    },
+    {
+     "key": "tough",
+     "d": 3679.6,
+     "alive": 7906,
+     "each": 0.855,
+     "mana": 650,
+     "regen": 39,
+     "dry": 38.0
+    }
+   ]
+  },
+  "lunar-assault": {
+   "skill": "Lunar Assault",
+   "kind": "hit",
+   "reach": 2,
+   "reachFrom": "ours",
+   "radius": null,
+   "moving": 0,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": false,
+   "skip": null,
+   "kept": 0.3,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 4921.1,
+     "alive": 5672,
+     "each": 0.61,
+     "mana": 732,
+     "regen": 46.8,
+     "dry": 28.9
+    },
+    {
+     "key": "tough",
+     "d": 2569.8,
+     "alive": 8616,
+     "each": 0.558,
+     "mana": 758,
+     "regen": 48.5,
+     "dry": 21.2
+    }
+   ]
+  },
+  "molten-blast": {
+   "skill": "Molten Blast",
+   "kind": "hit",
+   "reach": 3,
+   "reachFrom": "ours",
+   "radius": 1.1,
+   "moving": 0,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": false,
+   "skip": null,
+   "kept": 0.31,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 6509.2,
+     "alive": 5436,
+     "each": 0.876,
+     "mana": 634,
+     "regen": 35.5,
+     "dry": 70.2
+    },
+    {
+     "key": "tough",
+     "d": 5062.3,
+     "alive": 6175,
+     "each": 0.827,
+     "mana": 644,
+     "regen": 42.5,
+     "dry": 137.7
+    }
+   ]
+  },
+  "oil-grenade": {
+   "skill": "Oil Grenade",
+   "kind": "hit",
+   "reach": 1.9,
+   "reachFrom": "radius",
+   "radius": 1.7,
+   "moving": 9,
+   "cooldown": 2.7586206896552,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": false,
+   "skip": "Its real damage is the burning oil, and the calculator counts only a sliver of that.",
+   "kept": 0.21,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 4244.8,
+     "alive": 4762,
+     "each": 1.6,
+     "mana": 610,
+     "regen": 34.2,
+     "dry": 68.3
+    },
+    {
+     "key": "tough",
+     "d": 2086.5,
+     "alive": 7184,
+     "each": 2.051,
+     "mana": 634,
+     "regen": 38,
+     "dry": null
+    }
+   ]
+  },
+  "perforate": {
+   "skill": "Perforate",
+   "kind": "hit",
+   "reach": 2,
+   "reachFrom": "ours",
+   "radius": null,
+   "moving": 0,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": true,
+   "skip": null,
+   "kept": 0.18,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 4602.0,
+     "alive": 6003,
+     "each": 0.414,
+     "mana": 634,
+     "regen": 38,
+     "dry": 14.4
+    },
+    {
+     "key": "tough",
+     "d": 3619.4,
+     "alive": 6799,
+     "each": 0.424,
+     "mana": 634,
+     "regen": 38,
+     "dry": 15.0
+    }
+   ]
+  },
+  "plasma-blast": {
+   "skill": "Plasma Blast",
+   "kind": "hit",
+   "reach": 4,
+   "reachFrom": "ours",
+   "radius": null,
+   "moving": 9,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [
+    "Holding it to charge up"
+   ],
+   "floor": false,
+   "skip": null,
+   "kept": 0.28,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 17414.9,
+     "alive": 5500,
+     "each": 2.215,
+     "mana": 644,
+     "regen": 39.9,
+     "dry": 60.4
+    },
+    {
+     "key": "tough",
+     "d": 12997.5,
+     "alive": 6773,
+     "each": 2.655,
+     "mana": 634,
+     "regen": 38,
+     "dry": 59.9
+    }
+   ]
+  },
+  "poisonburst-arrow": {
+   "skill": "Poisonburst Arrow",
+   "kind": "hit",
+   "reach": 3,
+   "reachFrom": "ours",
+   "radius": null,
+   "moving": 9,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": false,
+   "skip": null,
+   "kept": 0.25,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 13353.2,
+     "alive": 5079,
+     "each": 0.689,
+     "mana": 634,
+     "regen": 35.5,
+     "dry": 51.0
+    },
+    {
+     "key": "tough",
+     "d": 8037.6,
+     "alive": 6982,
+     "each": 0.689,
+     "mana": 634,
+     "regen": 38,
+     "dry": 63.9
+    }
+   ]
+  },
+  "pounce": {
+   "skill": "Pounce",
+   "kind": "hit",
+   "reach": 1.3,
+   "reachFrom": "radius",
+   "radius": 1.4,
+   "moving": 0,
+   "cooldown": 4.158,
+   "lasts": 0,
+   "leaps": true,
+   "needs": [],
+   "floor": false,
+   "skip": "It’s for getting there and marking them, not your main damage.",
+   "kept": 0.27,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 3729.3,
+     "alive": 4653,
+     "each": 4.158,
+     "mana": 732,
+     "regen": 41,
+     "dry": null
+    },
+    {
+     "key": "tough",
+     "d": 1063.6,
+     "alive": 8746,
+     "each": 3.597,
+     "mana": 732,
+     "regen": 43.9,
+     "dry": null
+    }
+   ]
+  },
+  "primal-strikes": {
+   "skill": "Primal Strikes",
+   "kind": "hit",
+   "reach": 1,
+   "reachFrom": "ours",
+   "radius": null,
+   "moving": 0,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": false,
+   "skip": "Only a small part of its damage is counted, so a tier would be wrong. The third strike and the spirits aren’t in.",
+   "kept": 0.27,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 4923.1,
+     "alive": 6384,
+     "each": 0.462,
+     "mana": 654,
+     "regen": 47.1,
+     "dry": 19.8
+    },
+    {
+     "key": "tough",
+     "d": 3397.1,
+     "alive": 7781,
+     "each": 0.559,
+     "mana": 654,
+     "regen": 43.2,
+     "dry": 19.4
+    }
+   ]
+  },
+  "rake": {
+   "skill": "Rake",
+   "kind": "hit",
+   "reach": 1,
+   "reachFrom": "ours",
+   "radius": null,
+   "moving": 0,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": true,
+   "needs": [],
+   "floor": false,
+   "skip": "Only a small part of its damage is counted, so a tier would be wrong. We count no run-up and no Bleeding.",
+   "kept": 0.2,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 2672.8,
+     "alive": 5776,
+     "each": 0.659,
+     "mana": 654,
+     "regen": 40.5,
+     "dry": 23.5
+    },
+    {
+     "key": "tough",
+     "d": 1907.1,
+     "alive": 7523,
+     "each": 0.672,
+     "mana": 654,
+     "regen": 43.2,
+     "dry": 27.6
+    }
+   ]
+  },
+  "rapid-shot": {
+   "skill": "Rapid Shot",
+   "kind": "hit",
+   "reach": 1,
+   "reachFrom": "ours",
+   "radius": null,
+   "moving": 30,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": false,
+   "skip": null,
+   "kept": 0.25,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 20712.6,
+     "alive": 5426,
+     "each": 0.066,
+     "mana": 634,
+     "regen": 35.5,
+     "dry": 64.4
+    },
+    {
+     "key": "tough",
+     "d": 18328.2,
+     "alive": 6474,
+     "each": 0.062,
+     "mana": 644,
+     "regen": 42.5,
+     "dry": 102.8
+    }
+   ]
+  },
+  "rending-dash": {
+   "skill": "Rending Dash",
+   "kind": "hit",
+   "reach": 1,
+   "reachFrom": "radius",
+   "radius": 0.9,
+   "moving": 0,
+   "cooldown": 3.399,
+   "lasts": 0,
+   "leaps": true,
+   "needs": [],
+   "floor": false,
+   "skip": "It’s for finishing enemies off and getting away, not your main damage.",
+   "kept": 0.23,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 1358.4,
+     "alive": 4762,
+     "each": 2.739,
+     "mana": 614,
+     "regen": 34.4,
+     "dry": 80.9
+    },
+    {
+     "key": "tough",
+     "d": 752.2,
+     "alive": 6969,
+     "each": 2.904,
+     "mana": 634,
+     "regen": 38,
+     "dry": 396.1
+    }
+   ]
+  },
+  "rolling-magma": {
+   "skill": "Rolling Magma",
+   "kind": "hit",
+   "reach": 4,
+   "reachFrom": "ours",
+   "radius": 1.1,
+   "moving": 35,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": false,
+   "skip": null,
+   "kept": 0.3,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 8636.1,
+     "alive": 5501,
+     "each": 0.619,
+     "mana": 732,
+     "regen": 43.9,
+     "dry": 12.3
+    },
+    {
+     "key": "tough",
+     "d": 4344.2,
+     "alive": 8587,
+     "each": 0.619,
+     "mana": 728,
+     "regen": 40.8,
+     "dry": 11.6
+    }
+   ]
+  },
+  "rolling-slam": {
+   "skill": "Rolling Slam",
+   "kind": "hit",
+   "reach": 2,
+   "reachFrom": "ours",
+   "radius": null,
+   "moving": 0,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": false,
+   "skip": null,
+   "kept": 0.32,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 19790.8,
+     "alive": 4662,
+     "each": 1.95,
+     "mana": 614,
+     "regen": 34.4,
+     "dry": 60.2
+    },
+    {
+     "key": "tough",
+     "d": 14286.6,
+     "alive": 5684,
+     "each": 1.73,
+     "mana": 634,
+     "regen": 38,
+     "dry": 51.5
+    }
+   ]
+  },
+  "sand-scour": {
+   "skill": "Sand Scour",
+   "kind": "hit",
+   "reach": 3,
+   "reachFrom": "ours",
+   "radius": null,
+   "moving": 0,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": false,
+   "skip": null,
+   "kept": 0.2,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 3730.4,
+     "alive": 5899,
+     "each": 0.694,
+     "mana": 644,
+     "regen": 42.5,
+     "dry": 13.8
+    },
+    {
+     "key": "tough",
+     "d": 2912.6,
+     "alive": 6799,
+     "each": 0.75,
+     "mana": 634,
+     "regen": 38,
+     "dry": 14.2
+    }
+   ]
+  },
+  "sandblast": {
+   "skill": "Sandblast",
+   "kind": "own",
+   "reach": 3.2,
+   "reachFrom": "radius",
+   "radius": 2.2,
+   "moving": 0,
+   "cooldown": 10.032,
+   "lasts": 10.032,
+   "leaps": false,
+   "needs": [],
+   "floor": false,
+   "skip": "You have to fill its Glory first, so it’s up only part of the time.",
+   "kept": 0.34,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 9135.8,
+     "alive": 4728,
+     "each": 0.15,
+     "mana": 624,
+     "regen": 34.9,
+     "dry": null
+    },
+    {
+     "key": "tough",
+     "d": 6133.8,
+     "alive": 6774,
+     "each": 0.15,
+     "mana": 634,
+     "regen": 38,
+     "dry": null
+    }
+   ]
+  },
+  "shadow-assault": {
+   "skill": "Shadow Assault",
+   "kind": "hit",
+   "reach": 1,
+   "reachFrom": "ours",
+   "radius": null,
+   "moving": 0,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": false,
+   "skip": "Only a small part of its damage is counted, so a tier would be wrong. We count one dagger and no Shades.",
+   "kept": 0.2,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 2742.0,
+     "alive": 5860,
+     "each": 0.338,
+     "mana": 732,
+     "regen": 45.4,
+     "dry": 16.9
+    },
+    {
+     "key": "tough",
+     "d": 1012.1,
+     "alive": 9358,
+     "each": 0.352,
+     "mana": 728,
+     "regen": 43.7,
+     "dry": 17.5
+    }
+   ]
+  },
+  "shadow-extraction": {
+   "skill": "Shadow Extraction",
+   "kind": "hit",
+   "reach": 1,
+   "reachFrom": "ours",
+   "radius": null,
+   "moving": 0,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": false,
+   "skip": "Only a small part of its damage is counted, so a tier would be wrong. The second cut and the Shade aren’t in.",
+   "kept": 0.15,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 2781.9,
+     "alive": 5789,
+     "each": 0.577,
+     "mana": 732,
+     "regen": 43.9,
+     "dry": 7.9
+    },
+    {
+     "key": "tough",
+     "d": 955.5,
+     "alive": 9533,
+     "each": 0.704,
+     "mana": 728,
+     "regen": 43.7,
+     "dry": 8.0
+    }
+   ]
+  },
+  "shockchain-arrow": {
+   "skill": "Shockchain Arrow",
+   "kind": "hit",
+   "reach": 1,
+   "reachFrom": "ours",
+   "radius": null,
+   "moving": 9,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": false,
+   "skip": "Only a small part of its damage is counted, so a tier would be wrong. Its shockwaves aren’t in.",
+   "kept": 0.3,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 4282.2,
+     "alive": 5384,
+     "each": 0.862,
+     "mana": 634,
+     "regen": 35.5,
+     "dry": 16.9
+    },
+    {
+     "key": "tough",
+     "d": 2647.2,
+     "alive": 7340,
+     "each": 0.891,
+     "mana": 654,
+     "regen": 43.2,
+     "dry": 17.4
+    }
+   ]
+  },
+  "siphoning-strike": {
+   "skill": "Siphoning Strike",
+   "kind": "hit",
+   "reach": 1,
+   "reachFrom": "ours",
+   "radius": null,
+   "moving": 0,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": true,
+   "skip": null,
+   "kept": 0.2,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 7853.6,
+     "alive": 6132,
+     "each": 0.388,
+     "mana": 732,
+     "regen": 48.3,
+     "dry": 14.0
+    },
+    {
+     "key": "tough",
+     "d": 3507.8,
+     "alive": 9189,
+     "each": 0.502,
+     "mana": 728,
+     "regen": 43.7,
+     "dry": 15.8
+    }
+   ]
+  },
+  "skeletal-arsonist": {
+   "skill": "Skeletal Arsonist",
+   "kind": "army",
+   "reach": 4,
+   "reachFrom": "ours",
+   "radius": null,
+   "moving": 100,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [
+    "A Minion that dies takes a while to come back"
+   ],
+   "floor": false,
+   "skip": null,
+   "kept": 0.68,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 9104.9,
+     "alive": 6859,
+     "each": 0.962,
+     "mana": 468,
+     "regen": 18.7,
+     "dry": null
+    },
+    {
+     "key": "tough",
+     "d": 5625.5,
+     "alive": 9472,
+     "each": 0.962,
+     "mana": 472,
+     "regen": 25.3,
+     "dry": null
+    }
+   ]
+  },
+  "skeletal-brute": {
+   "skill": "Skeletal Brute",
+   "kind": "army",
+   "reach": 2,
+   "reachFrom": "ours",
+   "radius": null,
+   "moving": 100,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [
+    "A Minion that dies takes a while to come back"
+   ],
+   "floor": false,
+   "skip": null,
+   "kept": 0.6,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 14105.7,
+     "alive": 7140,
+     "each": 1.471,
+     "mana": 738,
+     "regen": 44.3,
+     "dry": null
+    },
+    {
+     "key": "tough",
+     "d": 9305.8,
+     "alive": 9366,
+     "each": 1.471,
+     "mana": 747,
+     "regen": 52,
+     "dry": null
+    }
+   ]
+  },
+  "skeletal-frost-mage": {
+   "skill": "Skeletal Frost Mage",
+   "kind": "army",
+   "reach": 3,
+   "reachFrom": "ours",
+   "radius": null,
+   "moving": 100,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [
+    "A Minion that dies takes a while to come back"
+   ],
+   "floor": false,
+   "skip": null,
+   "kept": 0.7,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 8266.0,
+     "alive": 7701,
+     "each": 1.202,
+     "mana": 816,
+     "regen": 49,
+     "dry": null
+    },
+    {
+     "key": "tough",
+     "d": 4918.9,
+     "alive": 10219,
+     "each": 1.202,
+     "mana": 747,
+     "regen": 49,
+     "dry": null
+    }
+   ]
+  },
+  "skeletal-sniper": {
+   "skill": "Skeletal Sniper",
+   "kind": "army",
+   "reach": 3,
+   "reachFrom": "ours",
+   "radius": null,
+   "moving": 100,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [
+    "A Minion that dies takes a while to come back"
+   ],
+   "floor": false,
+   "skip": null,
+   "kept": 0.59,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 16374.4,
+     "alive": 6114,
+     "each": 1.261,
+     "mana": 820,
+     "regen": 45.9,
+     "dry": null
+    },
+    {
+     "key": "tough",
+     "d": 8994.0,
+     "alive": 9242,
+     "each": 1.261,
+     "mana": 734,
+     "regen": 41.1,
+     "dry": null
+    }
+   ]
+  },
+  "skeletal-storm-mage": {
+   "skill": "Skeletal Storm Mage",
+   "kind": "army",
+   "reach": 3,
+   "reachFrom": "ours",
+   "radius": null,
+   "moving": 100,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [
+    "A Minion that dies takes a while to come back"
+   ],
+   "floor": false,
+   "skip": null,
+   "kept": 0.69,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 10729.0,
+     "alive": 7689,
+     "each": 1.202,
+     "mana": 738,
+     "regen": 44.3,
+     "dry": null
+    },
+    {
+     "key": "tough",
+     "d": 6762.6,
+     "alive": 10128,
+     "each": 1.202,
+     "mana": 734,
+     "regen": 41.1,
+     "dry": null
+    }
+   ]
+  },
+  "skewer": {
+   "skill": "Skewer",
+   "kind": "hit",
+   "reach": 1,
+   "reachFrom": "ours",
+   "radius": null,
+   "moving": 0,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": true,
+   "needs": [],
+   "floor": false,
+   "skip": "You use it once on each big enemy to weaken it. It isn’t meant to be your damage.",
+   "kept": 0.2,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 6774.5,
+     "alive": 4540,
+     "each": 0.763,
+     "mana": 604,
+     "regen": 33.8,
+     "dry": 4.4
+    },
+    {
+     "key": "tough",
+     "d": 4296.0,
+     "alive": 6702,
+     "each": 0.8,
+     "mana": 634,
+     "regen": 38,
+     "dry": 4.6
+    }
+   ]
+  },
+  "snipe": {
+   "skill": "Snipe",
+   "kind": "hit",
+   "reach": 1.9,
+   "reachFrom": "radius",
+   "radius": 1.7,
+   "moving": 0,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [
+    "Letting go at the right moment"
+   ],
+   "floor": false,
+   "skip": null,
+   "kept": 0.27,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 20461.2,
+     "alive": 5492,
+     "each": 1.254,
+     "mana": 644,
+     "regen": 39.9,
+     "dry": 53.2
+    },
+    {
+     "key": "tough",
+     "d": 11944.7,
+     "alive": 7447,
+     "each": 1.401,
+     "mana": 644,
+     "regen": 42.5,
+     "dry": 67.8
+    }
+   ]
+  },
+  "spark": {
+   "skill": "Spark",
+   "kind": "hit",
+   "reach": 1,
+   "reachFrom": "ours",
+   "radius": null,
+   "moving": 9,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": false,
+   "skip": "Only a small part of its damage is counted, so a tier would be wrong. We count one spark of the 7.",
+   "kept": 0.4,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 2613,
+     "alive": 8770,
+     "each": 0.5,
+     "mana": 836,
+     "regen": 51.8,
+     "dry": 20.8
+    },
+    {
+     "key": "tough",
+     "d": 2057.2,
+     "alive": 11002,
+     "each": 0.49,
+     "mana": 756,
+     "regen": 52,
+     "dry": 22.4
+    }
+   ]
+  },
+  "spiral-volley": {
+   "skill": "Spiral Volley",
+   "kind": "hit",
+   "reach": 6,
+   "reachFrom": "radius",
+   "radius": 6,
+   "moving": 0,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": false,
+   "skip": "Only a small part of its damage is counted, so a tier would be wrong. We count one arrow of the 25.",
+   "kept": 0.2,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 3210.5,
+     "alive": 6017,
+     "each": 0.813,
+     "mana": 634,
+     "regen": 38,
+     "dry": 28.5
+    },
+    {
+     "key": "tough",
+     "d": 1755.3,
+     "alive": 8101,
+     "each": 0.966,
+     "mana": 634,
+     "regen": 38,
+     "dry": 28.7
+    }
+   ]
+  },
+  "staggering-palm": {
+   "skill": "Staggering Palm",
+   "kind": "hit",
+   "reach": 2,
+   "reachFrom": "ours",
+   "radius": null,
+   "moving": 0,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": false,
+   "skip": null,
+   "kept": 0.2,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 9651.0,
+     "alive": 6469,
+     "each": 0.508,
+     "mana": 732,
+     "regen": 48.3,
+     "dry": 20.1
+    },
+    {
+     "key": "tough",
+     "d": 4437.1,
+     "alive": 9843,
+     "each": 0.669,
+     "mana": 728,
+     "regen": 43.7,
+     "dry": 23.5
+    }
+   ]
+  },
+  "storm-lance": {
+   "skill": "Storm Lance",
+   "kind": "hit",
+   "reach": 2.7,
+   "reachFrom": "radius",
+   "radius": 2,
+   "moving": 35,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": false,
+   "skip": "Only a small part of its damage is counted, so a tier would be wrong. The bolts from planted spears aren’t in.",
+   "kept": 0.26,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 2480.0,
+     "alive": 6117,
+     "each": 0.661,
+     "mana": 654,
+     "regen": 47.1,
+     "dry": 63.2
+    },
+    {
+     "key": "tough",
+     "d": 1350.8,
+     "alive": 8216,
+     "each": 0.8,
+     "mana": 654,
+     "regen": 47.1,
+     "dry": 82.8
+    }
+   ]
+  },
+  "storm-wave": {
+   "skill": "Storm Wave",
+   "kind": "hit",
+   "reach": 6,
+   "reachFrom": "radius",
+   "radius": 5.6,
+   "moving": 9,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": false,
+   "skip": null,
+   "kept": 0.28,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 11341.7,
+     "alive": 5539,
+     "each": 0.588,
+     "mana": 732,
+     "regen": 54.8,
+     "dry": 154.6
+    },
+    {
+     "key": "tough",
+     "d": 5263.5,
+     "alive": 8823,
+     "each": 0.619,
+     "mana": 728,
+     "regen": 52.4,
+     "dry": 126.1
+    }
+   ]
+  },
+  "stormcaller-arrow": {
+   "skill": "Stormcaller Arrow",
+   "kind": "hit",
+   "reach": 2,
+   "reachFrom": "ours",
+   "radius": 1.4,
+   "moving": 9,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": false,
+   "skip": null,
+   "kept": 0.3,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 8908.7,
+     "alive": 6077,
+     "each": 0.639,
+     "mana": 634,
+     "regen": 38,
+     "dry": 29.5
+    },
+    {
+     "key": "tough",
+     "d": 5420.8,
+     "alive": 7638,
+     "each": 0.765,
+     "mana": 634,
+     "regen": 38,
+     "dry": 32.5
+    }
+   ]
+  },
+  "sunder": {
+   "skill": "Sunder",
+   "kind": "hit",
+   "reach": 4,
+   "reachFrom": "ours",
+   "radius": 0.6,
+   "moving": 0,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": false,
+   "skip": null,
+   "kept": 0.29,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 29157.6,
+     "alive": 4631,
+     "each": 1.447,
+     "mana": 614,
+     "regen": 34.4,
+     "dry": 19.6
+    },
+    {
+     "key": "tough",
+     "d": 20378.4,
+     "alive": 5667,
+     "each": 1.311,
+     "mana": 634,
+     "regen": 38,
+     "dry": 18.4
+    }
+   ]
+  },
+  "tempest-flurry": {
+   "skill": "Tempest Flurry",
+   "kind": "hit",
+   "reach": 2,
+   "reachFrom": "ours",
+   "radius": null,
+   "moving": 0,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": true,
+   "skip": null,
+   "kept": 0.28,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 5634.0,
+     "alive": 5975,
+     "each": 0.339,
+     "mana": 732,
+     "regen": 45.4,
+     "dry": 9.7
+    },
+    {
+     "key": "tough",
+     "d": 2139.7,
+     "alive": 10019,
+     "each": 0.408,
+     "mana": 659,
+     "regen": 36.9,
+     "dry": 10.4
+    }
+   ]
+  },
+  "thunderous-leap": {
+   "skill": "Thunderous Leap",
+   "kind": "hit",
+   "reach": 2.2,
+   "reachFrom": "radius",
+   "radius": 1.8,
+   "moving": 0,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": true,
+   "needs": [],
+   "floor": false,
+   "skip": null,
+   "kept": 0.31,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 5311.8,
+     "alive": 5843,
+     "each": 1.138,
+     "mana": 644,
+     "regen": 42.5,
+     "dry": 84.7
+    },
+    {
+     "key": "tough",
+     "d": 3409.1,
+     "alive": 7649,
+     "each": 1.228,
+     "mana": 654,
+     "regen": 47.1,
+     "dry": 98.7
+    }
+   ]
+  },
+  "tornado": {
+   "skill": "Tornado",
+   "kind": "dot",
+   "reach": 6,
+   "reachFrom": "radius",
+   "radius": 3,
+   "moving": 9,
+   "cooldown": 0,
+   "lasts": 7.392,
+   "leaps": false,
+   "needs": [],
+   "floor": false,
+   "skip": null,
+   "kept": 0.47,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 3460.8,
+     "alive": 6253,
+     "each": 0.682,
+     "mana": 732,
+     "regen": 43.9,
+     "dry": 6.9
+    },
+    {
+     "key": "tough",
+     "d": 1940.7,
+     "alive": 9341,
+     "each": 0.682,
+     "mana": 728,
+     "regen": 40.8,
+     "dry": 6.0
+    }
+   ]
+  },
+  "twister": {
+   "skill": "Twister",
+   "kind": "own",
+   "reach": 1,
+   "reachFrom": "radius",
+   "radius": 0.3,
+   "moving": 9,
+   "cooldown": 0,
+   "lasts": 3.003,
+   "leaps": false,
+   "needs": [],
+   "floor": false,
+   "skip": "Only a small part of its damage is counted, so a tier would be wrong. The whirlwind that feeds it isn’t in.",
+   "kept": 0.23,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 3321.0,
+     "alive": 6291,
+     "each": 1,
+     "mana": 634,
+     "regen": 38,
+     "dry": 2085.5
+    },
+    {
+     "key": "tough",
+     "d": 1907.5,
+     "alive": 8214,
+     "each": 1,
+     "mana": 644,
+     "regen": 42.5,
+     "dry": null
+    }
+   ]
+  },
+  "unearth": {
+   "skill": "Unearth",
+   "kind": "hit",
+   "reach": 6,
+   "reachFrom": "radius",
+   "radius": 4.2,
+   "moving": 9,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": false,
+   "skip": "Only a small part of its damage is counted, so a tier would be wrong. The Bone Constructs aren’t in.",
+   "kept": 0.28,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 2966.0,
+     "alive": 8076,
+     "each": 0.725,
+     "mana": 756,
+     "regen": 58.7,
+     "dry": 28.2
+    },
+    {
+     "key": "tough",
+     "d": 1947.5,
+     "alive": 10544,
+     "each": 0.779,
+     "mana": 752,
+     "regen": 46.6,
+     "dry": 22.8
+    }
+   ]
+  },
+  "vaulting-impact": {
+   "skill": "Vaulting Impact",
+   "kind": "hit",
+   "reach": 1.7,
+   "reachFrom": "radius",
+   "radius": 1.6,
+   "moving": 0,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": true,
+   "needs": [],
+   "floor": false,
+   "skip": null,
+   "kept": 0.24,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 9432.1,
+     "alive": 6418,
+     "each": 1.085,
+     "mana": 732,
+     "regen": 48.3,
+     "dry": 54.5
+    },
+    {
+     "key": "tough",
+     "d": 4327.9,
+     "alive": 9529,
+     "each": 1.216,
+     "mana": 750,
+     "regen": 49.5,
+     "dry": 46.0
+    }
+   ]
+  },
+  "viper-strike": {
+   "skill": "Viper Strike",
+   "kind": "hit",
+   "reach": 1,
+   "reachFrom": "ours",
+   "radius": null,
+   "moving": 0,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": true,
+   "skip": null,
+   "kept": 0.27,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 19398.8,
+     "alive": 4443,
+     "each": 0.56,
+     "mana": 732,
+     "regen": 41,
+     "dry": 37.2
+    },
+    {
+     "key": "tough",
+     "d": 9283.1,
+     "alive": 7365,
+     "each": 0.519,
+     "mana": 732,
+     "regen": 43.9,
+     "dry": 33.8
+    }
+   ]
+  },
+  "vipers-bite": {
+   "skill": "Viper's Bite",
+   "kind": "hit",
+   "reach": 1,
+   "reachFrom": "ours",
+   "radius": null,
+   "moving": 0,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": true,
+   "skip": null,
+   "kept": 0.17,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 6316.2,
+     "alive": 6017,
+     "each": 0.454,
+     "mana": 732,
+     "regen": 43.9,
+     "dry": 8.3
+    },
+    {
+     "key": "tough",
+     "d": 3311.0,
+     "alive": 8471,
+     "each": 0.497,
+     "mana": 732,
+     "regen": 43.9,
+     "dry": 8.8
+    }
+   ]
+  },
+  "volcanic-fissure": {
+   "skill": "Volcanic Fissure",
+   "kind": "hit",
+   "reach": 4,
+   "reachFrom": "ours",
+   "radius": null,
+   "moving": 0,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": false,
+   "skip": null,
+   "kept": 0.33,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 11849.2,
+     "alive": 4711,
+     "each": 0.964,
+     "mana": 624,
+     "regen": 34.9,
+     "dry": 94.7
+    },
+    {
+     "key": "tough",
+     "d": 9103.8,
+     "alive": 5743,
+     "each": 0.902,
+     "mana": 634,
+     "regen": 38,
+     "dry": 65.6
+    }
+   ]
+  },
+  "voltaic-grenade": {
+   "skill": "Voltaic Grenade",
+   "kind": "hit",
+   "reach": 1.7,
+   "reachFrom": "radius",
+   "radius": 1.6,
+   "moving": 30,
+   "cooldown": 2.7586206896552,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": false,
+   "skip": "It’s for stopping enemies, not your main damage.",
+   "kept": 0.3,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 2624.1,
+     "alive": 4842,
+     "each": 1.951,
+     "mana": 624,
+     "regen": 34.9,
+     "dry": 76.6
+    },
+    {
+     "key": "tough",
+     "d": 1656.3,
+     "alive": 6661,
+     "each": 2.105,
+     "mana": 634,
+     "regen": 38,
+     "dry": 333.7
+    }
+   ]
+  },
+  "wave-of-frost": {
+   "skill": "Wave of Frost",
+   "kind": "hit",
+   "reach": 6,
+   "reachFrom": "radius",
+   "radius": 4.2,
+   "moving": 0,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": true,
+   "needs": [],
+   "floor": false,
+   "skip": null,
+   "kept": 0.28,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 4077.4,
+     "alive": 6647,
+     "each": 0.905,
+     "mana": 732,
+     "regen": 51.2,
+     "dry": 19.7
+    },
+    {
+     "key": "tough",
+     "d": 2289.7,
+     "alive": 9481,
+     "each": 1.039,
+     "mana": 740,
+     "regen": 55.9,
+     "dry": 20.3
+    }
+   ]
+  },
+  "whirling-slash": {
+   "skill": "Whirling Slash",
+   "kind": "hit",
+   "reach": 3,
+   "reachFrom": "ours",
+   "radius": null,
+   "moving": 0,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": false,
+   "skip": null,
+   "kept": 0.19,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 5600.1,
+     "alive": 6117,
+     "each": 0.515,
+     "mana": 644,
+     "regen": 43.8,
+     "dry": 21.5
+    },
+    {
+     "key": "tough",
+     "d": 3721.8,
+     "alive": 7656,
+     "each": 0.68,
+     "mana": 634,
+     "regen": 38,
+     "dry": 22.5
+    }
+   ]
+  },
+  "whirlwind-lance": {
+   "skill": "Whirlwind Lance",
+   "kind": "hit",
+   "reach": 1,
+   "reachFrom": "ours",
+   "radius": null,
+   "moving": 35,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": false,
+   "skip": "Only a small part of its damage is counted, so a tier would be wrong. The whirlwind isn’t in.",
+   "kept": 0.2,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 6390.4,
+     "alive": 5956,
+     "each": 0.714,
+     "mana": 634,
+     "regen": 41.8,
+     "dry": 63.1
+    },
+    {
+     "key": "tough",
+     "d": 4633.4,
+     "alive": 7468,
+     "each": 0.781,
+     "mana": 654,
+     "regen": 47.1,
+     "dry": 70.9
+    }
+   ]
+  },
+  "wind-blast": {
+   "skill": "Wind Blast",
+   "kind": "hit",
+   "reach": 6,
+   "reachFrom": "radius",
+   "radius": 4.2,
+   "moving": 0,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": false,
+   "skip": null,
+   "kept": 0.2,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 10522.4,
+     "alive": 6017,
+     "each": 0.511,
+     "mana": 732,
+     "regen": 48.3,
+     "dry": 14.8
+    },
+    {
+     "key": "tough",
+     "d": 4779.6,
+     "alive": 9490,
+     "each": 0.614,
+     "mana": 728,
+     "regen": 48,
+     "dry": 14.7
+    }
+   ]
+  },
+  "wing-blast": {
+   "skill": "Wing Blast",
+   "kind": "hit",
+   "reach": 6,
+   "reachFrom": "radius",
+   "radius": 4.3,
+   "moving": 0,
+   "cooldown": 0,
+   "lasts": 0,
+   "leaps": false,
+   "needs": [],
+   "floor": true,
+   "skip": null,
+   "kept": 0.24,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 9272.6,
+     "alive": 5488,
+     "each": 0.788,
+     "mana": 732,
+     "regen": 46.8,
+     "dry": 21.3
+    },
+    {
+     "key": "tough",
+     "d": 4372.2,
+     "alive": 8691,
+     "each": 0.899,
+     "mana": 728,
+     "regen": 40.8,
+     "dry": 23.9
+    }
+   ]
+  }
+ }
+}

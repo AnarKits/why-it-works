@@ -103,7 +103,7 @@
    "kind": "support",
    "name": "Elemental Armament II",
    "why": "A quarter more damage from the Fire in every blast.",
-   "catch": "It does nothing for the Physical part. One attack now costs {cost} Mana, up from {prev.cost}.",
+   "catch": "It does nothing for the poison. One grenade now costs {cost} Mana, up from {prev.cost}.",
    "orb": "perfect",
    "optional": true
   }
@@ -226,6 +226,11 @@
    "step": null
   },
   {
+   "symptom": "You run out of Mana",
+   "fix": "The Mana figures count Gas Grenade alone. The skill that sets the gas off costs Mana too, so together they empty you sooner. Drink a Mana flask between fights.",
+   "step": null
+  },
+  {
    "symptom": "You keep dying",
    "fix": "See Staying alive, below. The steps here add barely any Life and no Resistances.",
    "step": null
@@ -244,5 +249,8 @@
  ],
  "counts": "one blast of gas on one enemy each time a grenade is ready. The grenade’s own hit, the poison and the skill that sets it off are not in the numbers.",
  "workedOn": "2026-12-28",
- "ready": true
+ "ready": true,
+ "ownMind": {
+  "Xoph's Blood": "The blast is all Fire already, so it loses nothing. The gas’s poison would do no damage."
+ }
 }

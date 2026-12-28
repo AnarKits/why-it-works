@@ -1156,7 +1156,7 @@ def make_builds():
 
 
 TRIED_FILE = 'uniques-tried.json'
-NOT_PAGES = (TRIED_FILE, 'helpers.json')
+NOT_PAGES = (TRIED_FILE, 'helpers.json', 'ratings.json')
 TRIED_LEAST = 10  # a gain under a tenth is not shown: other rolls or other gear could turn it round
 
 

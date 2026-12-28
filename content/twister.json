@@ -65,7 +65,7 @@
   {
    "kind": "support",
    "name": "Deliberation",
-   "why": "A fifth more damage. A harder hit also loses less to Armour, so you gain a little more than that.",
+   "why": "A fifth more damage. At higher levels you gain more than that, because a harder hit loses less to Armour.",
    "catch": "You move slower while you throw. The game’s line reads “30% more Movement Speed penalty while using Supported Skills”.",
    "orb": "lesser"
   },
@@ -242,5 +242,6 @@
  "workedOn": "2026-12-28",
  "ownMind": {
   "War Banner": "Plant it and stay near it. For 10 seconds you hit harder and miss less. Its Attack Speed adds nothing to this number, which counts one hit a second. Your attacks have to build up its Glory before you can plant it again. It takes 30 Spirit."
- }
+ },
+ "listNote": "Damage is per second, against a boss. Each number counts the steps above it as done. Mana lasts: with one twister every 3 seconds, as the numbers count, and no flask. Throw them faster and it does run out."
 }
