@@ -111,7 +111,7 @@
    "kind": "passive",
    "name": "Efficient Casting",
    "adds": "Mana ×{ratio.lasts}",
-   "why": "Each cast costs {cost} Mana, down from {prev.cost}, and your Mana comes back faster. You can keep casting for about twice as long.",
+   "why": "Each cast costs {cost} Mana, down from {prev.cost}, and your Mana comes back faster. You can keep casting for {lasts} seconds, up from {prev.lasts}.",
    "catch": "5 points that add no damage."
   },
   {

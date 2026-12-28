@@ -205,6 +205,11 @@
  },
  "fixes": [
   {
+   "symptom": "You press the button and nothing fires",
+   "fix": "Press the gem’s button once to load the bolts. After that it’s your crossbow’s normal attack button that fires them. Pressing the gem’s button again only reloads.",
+   "step": null
+  },
+  {
    "symptom": "It feels weak alone",
    "fix": "It is, early on: {first.dps} damage a second before the steps. Set off grenades with it. That is what its text is written for.",
    "step": null

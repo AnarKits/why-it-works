@@ -1,0 +1,238 @@
+{
+ "slug": "perfect-strike",
+ "kind": "skill",
+ "name": "Perfect Strike",
+ "class": "Warrior",
+ "type": "fire",
+ "use": "attack",
+ "weaponWord": "two-handed mace",
+ "review": "light",
+ "statusNote": "Lightly reviewed: the steps come from a ranking and were read through once.",
+ "lead": "Charge your mace with fire, let go at the right moment, and a wave of flame rolls out.",
+ "facts": [
+  [
+   "Kind",
+   "Fire mace attack you hold, then release. {w:Perfect Strike|Read it in the game’s words}"
+  ],
+  [
+   "One strike",
+   "takes {first.time} seconds, the charge included"
+  ],
+  [
+   "Damage before",
+   "{first.dps} a second, with the two-handed mace in step 1 and nothing else helping"
+  ],
+  [
+   "Damage after",
+   "{r8.dps} a second once every step is done, or {last.dps} with a costly fifth socket, if you time every release"
+  ],
+  [
+   "The steps take",
+   "a two-handed mace, four support gems, {points} passive points and about {exBefore} Exalted in orbs"
+  ],
+  [
+   "They leave out",
+   "staying alive, burning, and Accuracy from gear: {last.hitChance} in 100 strikes land"
+  ]
+ ],
+ "steps": [
+  {
+   "id": "weapon",
+   "kind": "weapon",
+   "name": "Get a two-handed mace with Physical Damage",
+   "short": "The start",
+   "adds": "the start",
+   "why": "An attack hits with its weapon’s damage, so every later step multiplies the two-handed mace’s Physical lines. Release with Perfect Timing and a wave of fire turns 80% of that into Fire: with this mace one wave carries {lo} to {hi} Fire, and the rest stays Physical.",
+   "catch": "Both hands, so no shield. Let go too early or too late and you get a plain strike without the wave, which hits far softer.",
+   "costs": "What a two-handed mace like this costs changes by the day. The search shows it.",
+   "get": "The search under “What you wear” finds one for your level."
+  },
+  {
+   "kind": "support",
+   "name": "Elemental Penetration",
+   "short": "A little more Mana",
+   "why": "The boss shrugs off half your Fire damage. This cuts through 30 of that 50%, so four fifths lands instead of half.",
+   "catch": "One strike now costs {cost} Mana, up from {prev.cost}. Against enemies with less Resistance it adds less."
+  },
+  {
+   "kind": "support",
+   "name": "Window of Opportunity I",
+   "why": "35% more damage from every release you time right.",
+   "catch": "The moment to let go gets a third shorter. Leave this for later if you’re still learning the timing.",
+   "short": "Harder to time"
+  },
+  {
+   "kind": "support",
+   "name": "Concentrated Area",
+   "short": "Half the area",
+   "why": "Half the area, for 30% more damage from the wave. A harder hit also loses less to Armour, so you gain a little more than that.",
+   "catch": "The wave covers less ground, so you have to stand closer.",
+   "orb": "lesser"
+  },
+  {
+   "kind": "support",
+   "name": "Chaos Attunement",
+   "why": "Adds a fifth of the hit again as Chaos damage, which this page’s boss doesn’t resist.",
+   "catch": "One strike now costs {cost} Mana, up from {prev.cost}.",
+   "orb": "greater"
+  },
+  {
+   "kind": "passive",
+   "name": "Smash",
+   "note": "Its second line, 40% increased Melee Damage against Heavy Stunned enemies, is not in the numbers."
+  },
+  {
+   "kind": "passive",
+   "name": "Burn Away",
+   "note": "Its Ignite line is not in the numbers."
+  },
+  {
+   "kind": "passive",
+   "name": "Singular Purpose",
+   "note": "It asks for a two-handed weapon. You strike a little slower with it, and that is counted. Its Stun Buildup line is not in the numbers."
+  },
+  {
+   "kind": "support",
+   "name": "Fire Attunement",
+   "why": "Adds a quarter of the hit again as Fire damage.",
+   "catch": "It halves Cold and Lightning damage, so only Cold or Lightning lines on your mace would lose by it.",
+   "optional": true,
+   "orb": "perfect"
+  }
+ ],
+ "sockets": [
+  {
+   "skill": "Perfect Strike",
+   "type": "fire",
+   "supports": "steps"
+  }
+ ],
+ "gear": [
+  {
+   "slot": "weapon",
+   "label": "Weapon",
+   "text": "Two-handed mace with Physical Damage",
+   "sub": "Step {wstep}.",
+   "trade": "weapon"
+  },
+  {
+   "slot": "offhand",
+   "label": "Off hand",
+   "text": "Taken by the two-handed mace"
+  },
+  {
+   "slot": "body",
+   "label": "Body armour",
+   "text": "Life and Resistances",
+   "life": "armour.chest",
+   "linkWord": "body armour"
+  },
+  {
+   "slot": "helmet",
+   "label": "Helmet",
+   "text": "Life and Resistances",
+   "life": "armour.helmet",
+   "linkWord": "helmets"
+  },
+  {
+   "slot": "gloves",
+   "label": "Gloves",
+   "text": "Life and Resistances",
+   "life": "armour.gloves",
+   "linkWord": "gloves"
+  },
+  {
+   "slot": "boots",
+   "label": "Boots",
+   "text": "Life and Resistances",
+   "life": "armour.boots",
+   "linkWord": "boots"
+  },
+  {
+   "slot": "belt",
+   "label": "Belt",
+   "text": "Life and Resistances",
+   "life": "accessory.belt",
+   "linkWord": "belts"
+  },
+  {
+   "slot": "amulet",
+   "label": "Amulet",
+   "text": "Life and Resistances",
+   "life": "accessory.amulet",
+   "linkWord": "amulets"
+  },
+  {
+   "slot": "ring1",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  },
+  {
+   "slot": "ring2",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  }
+ ],
+ "gearNote": "The searches ask only for Life and at least one Resistance. Accuracy on your gear would land more attacks: the sums count none.",
+ "plays": {
+  "steps": [
+   {
+    "name": "Perfect Strike",
+    "card": "Perfect Strike",
+    "mark": {
+     "shape": "gem",
+     "type": "fire"
+    },
+    "text": "Hold it as you walk up, and let go at the moment of {w:Perfect Timing}. The wave reaches past the enemy you hit."
+   }
+  ],
+  "note": "Practise the release on something weak first. It is the whole skill: the numbers here count every one as timed right."
+ },
+ "fixes": [
+  {
+   "symptom": "There is no wave of fire",
+   "fix": "You’re letting go too early or too late. Take {w:Window of Opportunity I} out until the timing feels natural.",
+   "step": 3
+  },
+  {
+   "symptom": "You get hit while charging",
+   "fix": "You move slowly while you hold it. Start the charge a step away, then walk in and let go.",
+   "step": null
+  },
+  {
+   "symptom": "You miss a lot",
+   "fix": "Look for Accuracy on your gear. With none, only {last.hitChance} in 100 strikes land, and nothing in these steps changes that. The sums count none.",
+   "step": null
+  },
+  {
+   "symptom": "You run out of Mana",
+   "fix": "You pay Mana the whole time you hold. One strike costs about {last.cost} by the end, up from {first.cost}, and no step here adds Mana. Drink a Mana flask between fights.",
+   "step": null
+  },
+  {
+   "symptom": "You keep dying",
+   "fix": "See Staying alive, below. The steps here add barely any Life and no Resistances.",
+   "step": null
+  }
+ ],
+ "sure": [
+  "Every number here is a sum, not a test. Nobody has played these steps through for us yet. Open any step to see how its number is made.",
+  "The sums are done with Path of Building, a free calculator, for a level {level} {class} with a level {gem} Perfect Strike, against a boss with 50% Resistances. The two-handed mace is the least the search asks for. The sums count no Accuracy from gear, so once you have some, more of your attacks will land than they say. Your Mana is counted as {mana} in all, part of it from stand-in gear. Orb prices are poe.ninja’s, from {priceDate}.",
+  "How long a strike takes is Path of Building’s figure for the charge and the swing. We haven’t timed it in the game.",
+  "The calculator ranked what helps most. We picked these steps from its ranking and read them through once. Comet’s page was gone over step by step. This one hasn’t been yet, so treat the order as a first answer."
+ ],
+ "words": [
+  "Perfect Strike",
+  "Perfect Timing",
+  "Accuracy"
+ ],
+ "counts": "the wave on one enemy, with every release timed right. Burning, a Heavy Stunned target and your misses in timing are not in the numbers.",
+ "workedOn": "2026-12-28",
+ "otherFrom": 4,
+ "otherLabel": "Aftershocks",
+ "otherDetail": "One slam in four lands again, ×1.25 on average."
+}

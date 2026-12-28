@@ -33,7 +33,7 @@ for _,st in ipairs(J.steps) do if st.kind=="support" then t=t.."\n"..st.name.." 
 wipeTable(build.skillsTab.socketGroupList) build.skillsTab:PasteSocketGroup(t) for _,g in ipairs(also) do build.skillsTab:PasteSocketGroup(g) end
 if J.part then pickPart(build.skillsTab.socketGroupList[1].gemList[1],J.part) end
 build.mainSocketGroup=1 refresh() refresh()
-local KEY=J.measure=="dot" and "TotalDot" or J.measure=="poison" and dofile(here.."poison.lua") or "TotalDPS"
+local KEY=J.measure=="dot" and "TotalDot" or J.measure=="poison" and dofile(here.."poison.lua") or J.measure=="minion" and dofile(here.."minion.lua") or "TotalDPS"
 local calc=build.calcsTab:GetMiscCalculator()
 local T={"Physical","Fire","Cold","Lightning","Chaos"}
 -- an attribute passive gives +5 of one of three: "id:2" asks for its second choice

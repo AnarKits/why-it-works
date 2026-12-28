@@ -1,0 +1,251 @@
+{
+ "slug": "spark",
+ "kind": "skill",
+ "name": "Spark",
+ "class": "Sorceress",
+ "type": "lightning",
+ "use": "cast",
+ "weaponWord": "staff",
+ "review": "light",
+ "statusNote": "Lightly reviewed: the steps come from a ranking and were read through once.",
+ "lead": "A spray of sparks that skitter along the ground and find things to hit.",
+ "facts": [
+  [
+   "Kind",
+   "Lightning spell that fires many sparks. {w:Spark|Read it in the game’s words}"
+  ],
+  [
+   "One cast",
+   "takes {first.time} seconds"
+  ],
+  [
+   "Damage before",
+   "{first.dps} a second, with the staff in step 1 and nothing else helping"
+  ],
+  [
+   "Damage after",
+   "{r10.dps} a second once every step is done, or {last.dps} with a costly fifth socket"
+  ],
+  [
+   "The steps take",
+   "a staff, four support gems, {points} passive points and about {exBefore} Exalted in orbs"
+  ],
+  [
+   "They leave out",
+   "staying alive, second hits from one cast, and Shock, which makes an enemy take more damage"
+  ]
+ ],
+ "steps": [
+  {
+   "id": "staff",
+   "kind": "weapon",
+   "name": "Get a staff for Lightning spells",
+   "short": "The start",
+   "adds": "the start",
+   "why": "The staff’s line reads “more Spell Damage”, which multiplies everything else you gather. Its other two lines are two extra levels and Cast Speed. With this staff one spark carries {lo} to {hi} Lightning damage. The low end is tiny and the high end big, as with most Lightning.",
+   "catch": "Both hands, so no shield or focus.",
+   "costs": "What a staff like this costs changes by the day. The search shows it."
+  },
+  {
+   "kind": "support",
+   "name": "Elemental Penetration",
+   "short": "A little more Mana",
+   "why": "The boss shrugs off half your Lightning damage. This cuts through 30 of that 50%, so four fifths lands instead of half.",
+   "catch": "One cast now costs {cost} Mana, up from {prev.cost}. Against enemies with less Resistance it adds less."
+  },
+  {
+   "kind": "support",
+   "name": "Lightning Attunement",
+   "why": "Adds a quarter of the hit again as Lightning damage.",
+   "catch": "It halves Cold and Fire damage. Plain Spark deals neither. It does halve the Cold that a Cold Infusion adds."
+  },
+  {
+   "kind": "support",
+   "name": "Deliberation",
+   "why": "A fifth more damage.",
+   "catch": "You move slower while you cast. The game’s line reads “30% more Movement Speed penalty while using Supported Skills”.",
+   "orb": "lesser"
+  },
+  {
+   "kind": "support",
+   "name": "Chaos Attunement",
+   "why": "Adds a fifth of the hit again as Chaos damage, which this page’s boss doesn’t resist.",
+   "catch": "One cast now costs {cost} Mana, up from {prev.cost}.",
+   "orb": "greater"
+  },
+  {
+   "kind": "passive",
+   "name": "Elemental Force",
+   "note": "It also adds 3% to your Resistances."
+  },
+  {
+   "kind": "passive",
+   "name": "Breath of Lightning",
+   "why": "27 more Lightning penetration: 15 from the passive itself and 6 from each of two small ones on the way. With Elemental Penetration’s 30 that makes 57, more than the 50% the boss resists, so its Resistance stops counting at all. The path also adds to your increases.",
+   "catch": "Against enemies with less Resistance the penetration is worth less."
+  },
+  {
+   "kind": "passive",
+   "name": "Potent Incantation",
+   "note": "Its Low Mana line is not in the numbers."
+  },
+  {
+   "kind": "passive",
+   "name": "Practiced Signs",
+   "why": "A little Cast Speed. A cast now takes {time} seconds.",
+   "catch": "Faster casts also drain Mana faster."
+  },
+  {
+   "kind": "passive",
+   "name": "Efficient Casting",
+   "adds": "Mana ×{ratio.lasts}",
+   "why": "Each cast costs {cost} Mana, down from {prev.cost}, and your Mana comes back faster. You can keep casting for {lasts} seconds, up from {prev.lasts}.",
+   "catch": "5 points that add no damage."
+  },
+  {
+   "kind": "support",
+   "name": "Controlled Destruction",
+   "why": "30% more damage from every hit. Spark can no longer land a Critical Hit, so the gain comes to about a fifth here.",
+   "catch": "No more Critical Hits. If your gear is built around them, leave this out.",
+   "orb": "perfect",
+   "optional": true
+  }
+ ],
+ "sockets": [
+  {
+   "skill": "Spark",
+   "type": "lightning",
+   "supports": "steps"
+  }
+ ],
+ "gear": [
+  {
+   "slot": "weapon",
+   "label": "Weapon",
+   "text": "Staff with +2 to Lightning spells",
+   "sub": "Step {wstep}.",
+   "trade": "weapon"
+  },
+  {
+   "slot": "offhand",
+   "label": "Off hand",
+   "text": "Taken by the staff"
+  },
+  {
+   "slot": "body",
+   "label": "Body armour",
+   "text": "Life and Resistances",
+   "life": "armour.chest",
+   "linkWord": "body armour"
+  },
+  {
+   "slot": "belt",
+   "label": "Belt",
+   "text": "Life and Resistances",
+   "life": "accessory.belt",
+   "linkWord": "belts"
+  },
+  {
+   "slot": "boots",
+   "label": "Boots",
+   "text": "Life and Resistances",
+   "life": "armour.boots",
+   "linkWord": "boots"
+  },
+  {
+   "slot": "amulet",
+   "label": "Amulet",
+   "text": "Life and Resistances",
+   "life": "accessory.amulet",
+   "linkWord": "amulets"
+  },
+  {
+   "slot": "ring2",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  },
+  {
+   "slot": "helmet",
+   "label": "Helmet",
+   "text": "Life and Resistances",
+   "life": "armour.helmet",
+   "linkWord": "helmets"
+  },
+  {
+   "slot": "gloves",
+   "label": "Gloves",
+   "text": "Life and Resistances",
+   "life": "armour.gloves",
+   "linkWord": "gloves"
+  },
+  {
+   "slot": "ring1",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  }
+ ],
+ "gearNote": "The searches ask only for Life and at least one Resistance.",
+ "plays": {
+  "steps": [
+   {
+    "name": "Spark",
+    "card": "Spark",
+    "mark": {
+     "shape": "gem",
+     "type": "lightning"
+    },
+    "text": "Cast it at the pack, again and again. The sparks wander, so the closer you are, the more of them find something. Each lasts 2 seconds."
+   },
+   {
+    "name": "Frost Bomb",
+    "card": "Frost Bomb",
+    "mark": {
+     "shape": "gem",
+     "type": "cold"
+    },
+    "text": "Put it on a boss. When it goes off it leaves a Cold Infusion, and your next Spark uses that up. It takes about half as long again to cast, but each spark hits more than twice as hard, with Cold added, and they fly out in a full circle."
+   }
+  ],
+  "note": "The numbers count one hit from each cast. The game lets one cast hit the same enemy again only after a second. The Cold Infusion isn’t in the numbers either. Read {w:Infusion} for what it is."
+ },
+ "fixes": [
+  {
+   "symptom": "The sparks miss everything",
+   "fix": "They wander along the ground, and each one is gone once it hits something. Stand closer.",
+   "step": null
+  },
+  {
+   "symptom": "More sparks don’t kill a boss faster",
+   "fix": "Sparks from one cast can hit the same enemy only once a second. More of them help you hit something, and they clear packs. For one enemy, make each hit bigger or cast faster.",
+   "step": null
+  },
+  {
+   "symptom": "You run out of Mana",
+   "fix": "Drink a Mana flask between casts. Then take Efficient Casting: with it you can keep casting for {last.lasts} seconds without a stop.",
+   "step": 10
+  },
+  {
+   "symptom": "You keep dying",
+   "fix": "See Staying alive, below. The steps here add barely any Life and next to no Resistances.",
+   "step": null
+  }
+ ],
+ "sure": [
+  "Every number here is a sum, not a test. Nobody has played these steps through for us yet. Open any step to see how its number is made.",
+  "The sums are done with Path of Building, a free calculator, for a level {level} Sorceress with a level {gem} Spark, against a boss with 50% Resistances, and none to Chaos. The staff is the least the search asks for. Mana counts {mana} in all, part of it from stand-in gear. Orb prices are poe.ninja’s, from {priceDate}.",
+  "We count one hit from every cast. Casts whose sparks all miss would lower the figure, and casts that hit twice would raise it. Nobody has counted either for us.",
+  "The calculator ranked what helps most. We picked these steps from its ranking and read them through once. Comet’s page was gone over step by step. This one hasn’t been yet, so treat the order as a first answer."
+ ],
+ "words": [
+  "Spark",
+  "Frost Bomb",
+  "Infusion",
+  "Shock"
+ ],
+ "counts": "one spark from each cast hitting one enemy. Second hits, Shock and the Cold Infusion are not in the numbers.",
+ "workedOn": "2026-12-28"
+}

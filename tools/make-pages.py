@@ -338,7 +338,7 @@ def make_sum(r, prev, skill, weapon_word, use, step_names, other=None, armour=No
     run *= s['crit']['effect']
     cm = s['crit']['mult']
     if not dot:
-        link('crit', 'Critical hits', '×', s['crit']['effect'], fac(s['crit']['effect']), f"{s['crit']['chance']:g}% of hits land " + ('double' if cm == 2 else f'×{cm:g}'))
+        link('crit', 'Critical hits', '×', s['crit']['effect'], fac(s['crit']['effect']), f"{s['crit']['chance']:g}% of hits land " + ('double' if cm == 2 else f'×{cm:g}') if s['crit']['chance'] else 'it can’t land any now')
     if s['hitChance'] < 100:
         run *= s['hitChance'] / 100
         link('hitChance', 'Chance to hit', '×', s['hitChance'] / 100, f"{s['hitChance'] / 100:.2f}", f"{s['hitChance']} in 100 attacks land")
@@ -436,7 +436,7 @@ def fill(text, ctx):
             return str(ctx[key])
         if ref == 'ratio':
             a, b = rows[i][field], rows[i - 1][field]
-            return str(round(a / b)) if b > 0 else '?'
+            return f'{a / b:.1f}'.replace('.0', '') if b > 0 else '?'
         row = rows[i] if ref in ('', 'cur') else rows[i - 1] if ref == 'prev' else rows[0] if ref == 'first' else rows[-1] if ref == 'last' else rows[int(ref[1:]) - 1]
         if field in ('lo', 'hi'):
             t = max(row['types'], key=lambda t: t['avg'])
@@ -1207,6 +1207,7 @@ def make_tried(names):
             if tried_gain(r, d) >= TRIED_LEAST:
                 t['on'].append({'slug': d['id'], 'name': skill[d['id']], 'gain': tried_gain(r, d)})
     out = {}
+    gone = {p['name'] for p in J('concept', 'lists', 'pieces.json') if p.get('source') == 'No longer obtainable'}
     for e in names:
         if e['kind'] != 'Unique item':
             continue
@@ -1239,6 +1240,9 @@ def make_tried(names):
             out[e['slug']] = {'why': 'flask'}
         else:
             out[e['slug']] = {'why': 'kind', 'slot': e.get('slot')}
+    for e in names:  # the game no longer gives these out: say so wherever the item is named
+        if e['name'] in gone and 'on' in out.get(e['slug'], {}):
+            out[e['slug']]['mind'] = ('Path of Building lists it as no longer obtainable. ' + (out[e['slug']]['mind'] or '')).strip()
     # a skill the item gives is often the reason to want it, and no figure here covers it. What every shield, sword or spear gives is left out.
     for e in names:
         if e['kind'] == 'Unique item':

@@ -1,0 +1,663 @@
+{
+ "name": "Perfect Strike: full tree",
+ "author": "Why it works",
+ "description": "Warrior. 88 passive points, all you have at level 65: damage and staying alive counted the same, in the order to take them. Worked out with Path of Building, not yet played. No ascendancy passives and no keystones are in it.",
+ "passives": [
+  {
+   "id": "melee17",
+   "level_interval": [
+    2,
+    100
+   ]
+  },
+  {
+   "id": "strength3",
+   "level_interval": [
+    8,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "strength18",
+   "level_interval": [
+    8,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "strength17",
+   "level_interval": [
+    8,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "marauder_brute_notable1",
+   "level_interval": [
+    8,
+    100
+   ]
+  },
+  {
+   "id": "melee54",
+   "level_interval": [
+    8,
+    100
+   ]
+  },
+  {
+   "id": "melee55",
+   "level_interval": [
+    8,
+    100
+   ]
+  },
+  {
+   "id": "melee56",
+   "level_interval": [
+    9,
+    100
+   ]
+  },
+  {
+   "id": "area_attacks24",
+   "level_interval": [
+    10,
+    100
+   ]
+  },
+  {
+   "id": "melee19",
+   "level_interval": [
+    12,
+    100
+   ]
+  },
+  {
+   "id": "area_attacks25_",
+   "level_interval": [
+    12,
+    100
+   ]
+  },
+  {
+   "id": "strength19",
+   "level_interval": [
+    16,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "strength21",
+   "level_interval": [
+    16,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "two_handed1",
+   "level_interval": [
+    16,
+    100
+   ]
+  },
+  {
+   "id": "two_handed2",
+   "level_interval": [
+    16,
+    100
+   ]
+  },
+  {
+   "id": "two_handed3",
+   "level_interval": [
+    16,
+    100
+   ]
+  },
+  {
+   "id": "two_handed4",
+   "level_interval": [
+    16,
+    100
+   ]
+  },
+  {
+   "id": "two_handed8",
+   "level_interval": [
+    16,
+    100
+   ]
+  },
+  {
+   "id": "strength58",
+   "level_interval": [
+    16,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "attack_speed53",
+   "level_interval": [
+    19,
+    100
+   ]
+  },
+  {
+   "id": "attack_speed54",
+   "level_interval": [
+    19,
+    100
+   ]
+  },
+  {
+   "id": "attack_speed55",
+   "level_interval": [
+    19,
+    100
+   ]
+  },
+  {
+   "id": "two_handed13",
+   "level_interval": [
+    20,
+    100
+   ]
+  },
+  {
+   "id": "strength57",
+   "level_interval": [
+    33,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "strength11",
+   "level_interval": [
+    33,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "strength2",
+   "level_interval": [
+    33,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "strength45_",
+   "level_interval": [
+    33,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "strength54",
+   "level_interval": [
+    33,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "attributes16",
+   "level_interval": [
+    33,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "attributes15",
+   "level_interval": [
+    33,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "attributes84",
+   "level_interval": [
+    33,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "strength48",
+   "level_interval": [
+    33,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "melee11",
+   "level_interval": [
+    33,
+    100
+   ]
+  },
+  {
+   "id": "melee10",
+   "level_interval": [
+    33,
+    100
+   ]
+  },
+  {
+   "id": "melee33",
+   "level_interval": [
+    33,
+    100
+   ]
+  },
+  {
+   "id": "melee12",
+   "level_interval": [
+    33,
+    100
+   ]
+  },
+  {
+   "id": "ignite_mitigation1",
+   "level_interval": [
+    33,
+    100
+   ]
+  },
+  {
+   "id": "ignite_mitigation3",
+   "level_interval": [
+    33,
+    100
+   ]
+  },
+  {
+   "id": "area_attacks12",
+   "level_interval": [
+    34,
+    100
+   ]
+  },
+  {
+   "id": "area_attacks6__",
+   "level_interval": [
+    34,
+    100
+   ]
+  },
+  {
+   "id": "area_attacks29",
+   "level_interval": [
+    34,
+    100
+   ]
+  },
+  {
+   "id": "fire49_",
+   "level_interval": [
+    36,
+    100
+   ]
+  },
+  {
+   "id": "ignite_mitigation8",
+   "level_interval": [
+    36,
+    100
+   ]
+  },
+  {
+   "id": "strength10",
+   "level_interval": [
+    37,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "strength9",
+   "level_interval": [
+    45,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "strength8",
+   "level_interval": [
+    45,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "intelligence34",
+   "level_interval": [
+    45,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "attributes31",
+   "level_interval": [
+    45,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "channelling1",
+   "level_interval": [
+    45,
+    100
+   ]
+  },
+  {
+   "id": "channelling2",
+   "level_interval": [
+    45,
+    100
+   ]
+  },
+  {
+   "id": "channelling3",
+   "level_interval": [
+    45,
+    100
+   ]
+  },
+  {
+   "id": "channelling9",
+   "level_interval": [
+    45,
+    100
+   ]
+  },
+  {
+   "id": "channelling5",
+   "level_interval": [
+    46,
+    100
+   ]
+  },
+  {
+   "id": "channelling4",
+   "level_interval": [
+    46,
+    100
+   ]
+  },
+  {
+   "id": "melee5",
+   "level_interval": [
+    47,
+    100
+   ]
+  },
+  {
+   "id": "melee7",
+   "level_interval": [
+    47,
+    100
+   ]
+  },
+  {
+   "id": "melee32",
+   "level_interval": [
+    47,
+    100
+   ]
+  },
+  {
+   "id": "melee9",
+   "level_interval": [
+    47,
+    100
+   ]
+  },
+  {
+   "id": "melee6",
+   "level_interval": [
+    48,
+    100
+   ]
+  },
+  {
+   "id": "intelligence33_",
+   "level_interval": [
+    49,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "intelligence40",
+   "level_interval": [
+    59,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "intelligence39",
+   "level_interval": [
+    59,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "intelligence37",
+   "level_interval": [
+    59,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "intelligence38",
+   "level_interval": [
+    59,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "intelligence2",
+   "level_interval": [
+    59,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "intelligence49",
+   "level_interval": [
+    59,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "elemental12",
+   "level_interval": [
+    59,
+    100
+   ]
+  },
+  {
+   "id": "elemental11_",
+   "level_interval": [
+    59,
+    100
+   ]
+  },
+  {
+   "id": "elemental39",
+   "level_interval": [
+    59,
+    100
+   ]
+  },
+  {
+   "id": "elemental7",
+   "level_interval": [
+    59,
+    100
+   ]
+  },
+  {
+   "id": "elemental10",
+   "level_interval": [
+    59,
+    100
+   ]
+  },
+  {
+   "id": "elemental6",
+   "level_interval": [
+    59,
+    100
+   ]
+  },
+  {
+   "id": "elemental33",
+   "level_interval": [
+    59,
+    100
+   ]
+  },
+  {
+   "id": "elemental2",
+   "level_interval": [
+    59,
+    100
+   ]
+  },
+  {
+   "id": "mana_regeneration35",
+   "level_interval": [
+    61,
+    100
+   ]
+  },
+  {
+   "id": "mana_regeneration37",
+   "level_interval": [
+    61,
+    100
+   ]
+  },
+  {
+   "id": "mana_regeneration36_",
+   "level_interval": [
+    61,
+    100
+   ]
+  },
+  {
+   "id": "damage_from_mana10",
+   "level_interval": [
+    61,
+    100
+   ]
+  },
+  {
+   "id": "attributes33",
+   "level_interval": [
+    63,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "mana28",
+   "level_interval": [
+    63,
+    100
+   ]
+  },
+  {
+   "id": "damage_from_mana2",
+   "level_interval": [
+    63,
+    100
+   ]
+  },
+  {
+   "id": "damage_from_mana1",
+   "level_interval": [
+    63,
+    100
+   ]
+  },
+  {
+   "id": "elemental8_",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "elemental3",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "elemental9",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "fire2",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "fire1_",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "fire30",
+   "level_interval": [
+    65,
+    100
+   ]
+  }
+ ],
+ "skills": [
+  {
+   "id": "Metadata/Items/Gem/SkillGemPerfectStrike",
+   "support_skills": [
+    "Metadata/Items/Gems/SupportGemElementalPenetration",
+    "Metadata/Items/Gems/SupportGemWindowOfOpportunity",
+    "Metadata/Items/Gems/SupportGemConcentratedEffect",
+    "Metadata/Items/Gems/SupportGemChaosInfusion",
+    "Metadata/Items/Gems/SupportGemFireInfusion"
+   ]
+  }
+ ]
+}

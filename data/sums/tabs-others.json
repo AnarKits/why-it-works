@@ -2065,26 +2065,6 @@
       }]
   },{
     "gemLevel":14,
-    "name":"Plasma Blast",
-    "part":1,
-    "tabs":[{
-        "label":"Ammunition",
-        "lines":["1 Bolt loaded per clip"],
-        "n":1,
-        "skill":"Load Plasma Blast"
-      },{
-        "label":"Projectile",
-        "lines":["Attack Damage: 2210%","Converts 80% of Physical damage to Lightning damage","Pierces all Targets","50% increased Magnitude of Shock inflicted"],
-        "n":1,
-        "skill":"Plasma Blast"
-      },{
-        "label":"Explosion",
-        "lines":["Attack Damage: 799%","Converts 100% of Physical damage to Lightning damage","50% increased Magnitude of Shock inflicted","Explosion radius is 3.2 metres"],
-        "n":2,
-        "skill":"Plasma Blast"
-      }]
-  },{
-    "gemLevel":14,
     "name":"Poison Trap",
     "part":1,
     "tabs":[{
@@ -2367,21 +2347,6 @@
         "lines":[],
         "n":1,
         "skill":"Ready Stance"
-      }]
-  },{
-    "gemLevel":14,
-    "name":"Sandblast",
-    "part":1,
-    "tabs":[{
-        "label":"Base",
-        "lines":["This skill generates 50% less Glory from Unique Monsters","Requires 100 Glory to use","This skill generates 100% of Monster Power as Glory when you Hit with an Attack"],
-        "n":1,
-        "skill":"Sandblast"
-      },{
-        "label":"Sand Disk",
-        "lines":["Attack Damage: 25%","Both weapons Hit separately while Dual Wielding","Disk radius is 3 metres","Disk duration is 10 seconds","Disk Hits every 0.15 seconds","Disk gains 10% more duration per 1.0 metre radius of Sand Disks created during effect, up to 100% more"],
-        "n":2,
-        "skill":"Sandblast"
       }]
   },{
     "gemLevel":14,
@@ -2812,21 +2777,6 @@
         "lines":["Limit 1 Soul Offering Spike","Spike duration is 6 seconds","Buff grants you 59% increased Spell damage"],
         "n":1,
         "skill":"Soul Offering"
-      }]
-  },{
-    "gemLevel":14,
-    "name":"Spark",
-    "part":1,
-    "tabs":[{
-        "label":"Base",
-        "lines":["Deals 6 to 106 Lightning Damage","Fires 7 Projectiles","Projectile duration is 2 seconds","Projectiles fired at the same time can Hit the same target no more than once per second"],
-        "n":1,
-        "skill":"Spark"
-      },{
-        "label":"Cold-Infused",
-        "lines":["Critical Hit Chance: 11.00%","Deals 96 to 144 Cold Damage","Deals 6 to 114 Lightning Damage","Fires 15 Projectiles in a circle","Projectile duration is 2 seconds","+0.5 seconds to Cast Time","Projectiles fired at the same time can Hit the same target no more than once per second"],
-        "n":2,
-        "skill":"Spark"
       }]
   },{
     "gemLevel":14,

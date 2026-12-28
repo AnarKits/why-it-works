@@ -1,0 +1,237 @@
+{
+ "slug": "plasma-blast",
+ "kind": "skill",
+ "name": "Plasma Blast",
+ "class": "Mercenary",
+ "type": "lightning",
+ "use": "attack",
+ "weaponWord": "crossbow",
+ "review": "light",
+ "statusNote": "Lightly reviewed: the steps come from a ranking and were read through once.",
+ "lead": "Charge up one enormous bolt of plasma that goes straight through everything.",
+ "facts": [
+  [
+   "Kind",
+   "Lightning crossbow attack you charge up. {w:Plasma Blast|Read it in the game’s words}"
+  ],
+  [
+   "One shot",
+   "takes {first.time} seconds, the charge and the reload included"
+  ],
+  [
+   "Damage before",
+   "{first.dps} a second, with the crossbow in step 1 and nothing else helping"
+  ],
+  [
+   "Damage after",
+   "{r9.dps} a second once every step is done, or {last.dps} with a costly fifth socket"
+  ],
+  [
+   "The steps take",
+   "a crossbow, four support gems, {points} passive points and about {exBefore} Exalted in orbs"
+  ],
+  [
+   "They leave out",
+   "staying alive, the explosion where the bolt meets a wall, Shock, and Accuracy from gear: {last.hitChance} in 100 shots land"
+  ]
+ ],
+ "steps": [
+  {
+   "id": "weapon",
+   "kind": "weapon",
+   "name": "Get a crossbow with Physical Damage",
+   "short": "The start",
+   "adds": "the start",
+   "why": "An attack hits with its weapon’s damage, so every later step multiplies the crossbow’s Physical lines. The bolt turns 80% of that Physical damage into Lightning: with this crossbow one bolt carries {lo} to {hi} Lightning, and the rest stays Physical.",
+   "catch": "It loads one bolt at a time, so you reload after every shot. That is in the time.",
+   "costs": "What a crossbow like this costs changes by the day. The search shows it.",
+   "get": "The search under “What you wear” finds one for your level."
+  },
+  {
+   "kind": "support",
+   "name": "Elemental Penetration",
+   "short": "A little more Mana",
+   "why": "The boss shrugs off half your Lightning damage. This cuts through 30 of that 50%, so four fifths lands instead of half.",
+   "catch": "One shot now costs {cost} Mana, up from {prev.cost}. Against enemies with less Resistance it adds less."
+  },
+  {
+   "kind": "support",
+   "name": "Lightning Attunement",
+   "why": "Adds a quarter of the hit again as Lightning damage.",
+   "catch": "It halves Cold and Fire damage, so only Cold or Fire lines on your crossbow would lose by it."
+  },
+  {
+   "kind": "support",
+   "name": "Elemental Armament II",
+   "why": "A quarter more Elemental damage. Most of this bolt is Lightning, so most of it gains.",
+   "catch": "One shot now costs {cost} Mana, up from {prev.cost}.",
+   "orb": "lesser"
+  },
+  {
+   "kind": "support",
+   "name": "Chaos Attunement",
+   "why": "Adds a fifth of the hit again as Chaos damage, which this page’s boss doesn’t resist.",
+   "catch": "One shot now costs {cost} Mana, up from {prev.cost}.",
+   "orb": "greater"
+  },
+  {
+   "kind": "passive",
+   "name": "Ricochet",
+   "note": "Its chance to Chain off walls is not in the numbers. The path there adds Attack Speed, which shortens the charge too."
+  },
+  {
+   "kind": "passive",
+   "name": "Careful Aim"
+  },
+  {
+   "kind": "passive",
+   "name": "Heavy Ammunition",
+   "note": "You shoot a little slower with it, and that is counted. Its Stun Buildup line is not in the numbers."
+  },
+  {
+   "kind": "passive",
+   "name": "Eagle Eye"
+  },
+  {
+   "kind": "support",
+   "name": "Deliberation",
+   "why": "A fifth more damage from every bolt.",
+   "catch": "You move slower while you charge. The game’s line reads “30% more Movement Speed penalty while using Supported Skills”.",
+   "orb": "perfect",
+   "optional": true
+  }
+ ],
+ "sockets": [
+  {
+   "skill": "Plasma Blast",
+   "type": "lightning",
+   "supports": "steps"
+  }
+ ],
+ "gear": [
+  {
+   "slot": "weapon",
+   "label": "Weapon",
+   "text": "Crossbow with Physical Damage",
+   "sub": "Step {wstep}.",
+   "trade": "weapon"
+  },
+  {
+   "slot": "offhand",
+   "label": "Off hand",
+   "text": "Taken by the crossbow"
+  },
+  {
+   "slot": "body",
+   "label": "Body armour",
+   "text": "Life and Resistances",
+   "life": "armour.chest",
+   "linkWord": "body armour"
+  },
+  {
+   "slot": "helmet",
+   "label": "Helmet",
+   "text": "Life and Resistances",
+   "life": "armour.helmet",
+   "linkWord": "helmets"
+  },
+  {
+   "slot": "gloves",
+   "label": "Gloves",
+   "text": "Life and Resistances",
+   "life": "armour.gloves",
+   "linkWord": "gloves"
+  },
+  {
+   "slot": "boots",
+   "label": "Boots",
+   "text": "Life and Resistances",
+   "life": "armour.boots",
+   "linkWord": "boots"
+  },
+  {
+   "slot": "belt",
+   "label": "Belt",
+   "text": "Life and Resistances",
+   "life": "accessory.belt",
+   "linkWord": "belts"
+  },
+  {
+   "slot": "amulet",
+   "label": "Amulet",
+   "text": "Life and Resistances",
+   "life": "accessory.amulet",
+   "linkWord": "amulets"
+  },
+  {
+   "slot": "ring1",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  },
+  {
+   "slot": "ring2",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  }
+ ],
+ "gearNote": "The searches ask only for Life and at least one Resistance. Accuracy on your gear would land more attacks: the sums count none.",
+ "plays": {
+  "steps": [
+   {
+    "name": "Plasma Blast",
+    "card": "Plasma Blast",
+    "mark": {
+     "shape": "gem",
+     "type": "lightning"
+    },
+    "text": "Press it once to load the bolt. Then hold your crossbow’s normal attack until it is fully charged."
+   },
+   {
+    "name": "Line them up",
+    "mark": {
+     "shape": "gem",
+     "type": "lightning"
+    },
+    "text": "The bolt goes through every enemy in its way. Shoot along the pack, with a wall behind it: where the bolt meets the wall it explodes."
+   }
+  ],
+  "note": "One shot is a lot of damage in one go, then nothing for 3 seconds. The explosion hits about a third as hard as the bolt, and isn’t in the numbers."
+ },
+ "fixes": [
+  {
+   "symptom": "You press the button and nothing fires",
+   "fix": "Press the gem’s button once to load the bolt. Then hold your crossbow’s normal attack button until it is fully charged. If you let go early, nothing fires. Pressing the gem’s button again only reloads.",
+   "step": null
+  },
+  {
+   "symptom": "You miss a lot",
+   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land. These steps bring that to {last.hitChance}, and Accuracy on gear raises it further. The sums count none.",
+   "step": 9
+  },
+  {
+   "symptom": "You run out of Mana",
+   "fix": "Drink a Mana flask between fights. One shot costs {last.cost} Mana by the end, up from {first.cost}, and no step here adds Mana. Three of the gems each make it cost a fifth more. If you often fall short, leave out Chaos Attunement first: it adds the least damage of the three.",
+   "step": 5
+  },
+  {
+   "symptom": "You keep dying",
+   "fix": "See Staying alive, below. The steps here add barely any Life and no Resistances.",
+   "step": null
+  }
+ ],
+ "sure": [
+  "Every number here is a sum, not a test. Nobody has played these steps through for us yet. Open any step to see how its number is made.",
+  "The sums are done with Path of Building, a free calculator, for a level {level} {class} with a level {gem} Plasma Blast, against a boss with 50% Resistances. The crossbow is the least the search asks for. The sums count no Accuracy from gear, so once you have some, more of your attacks will land than they say. Your Mana is counted as {mana} in all, part of it from stand-in gear. Orb prices are poe.ninja’s, from {priceDate}.",
+  "The calculator ranked what helps most. We picked these steps from its ranking and read them through once. Comet’s page was gone over step by step. This one hasn’t been yet, so treat the order as a first answer."
+ ],
+ "words": [
+  "Plasma Blast",
+  "Accuracy"
+ ],
+ "counts": "the bolt’s own hit on one enemy, charge and reload included. Shock, and the explosion where it meets a wall, are not in the numbers.",
+ "workedOn": "2026-12-28"
+}

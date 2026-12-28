@@ -190,12 +190,17 @@
      "shape": "gem",
      "type": "lightning"
     },
-    "text": "Hold it down and sweep across the pack. Beams jump from every enemy a bolt hits to others nearby."
+    "text": "Press it once to load the bolts. Then hold your crossbow’s normal attack and sweep across the pack. Beams jump from every enemy a bolt hits to others nearby."
    }
   ],
   "note": "One skill, no set-up. The numbers are for the bolts on one enemy. In a pack the beams add more than the page says."
  },
  "fixes": [
+  {
+   "symptom": "You press the button and nothing fires",
+   "fix": "Press the gem’s button once to load the bolts. After that it’s your crossbow’s normal attack button that fires them. Pressing the gem’s button again only reloads.",
+   "step": null
+  },
   {
    "symptom": "You miss a lot",
    "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land. These steps bring that to {last.hitChance}, and Accuracy on gear raises it further. The sums count none.",

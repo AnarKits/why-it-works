@@ -1,4 +1,4 @@
--- Makes the stand-in weapon for a level: the newest plain base the character can hold, with each wanted line
+-- Makes the stand-in weapon for a level: the newest plain base (see below for crossbows) the character can hold, with each wanted line
 -- one tier below the best that can roll at that level, at that tier's lowest roll.
 -- usage (from Path of Building's src folder): luajit weapon.lua "<kind>" <level> [<level> ...]   e.g. "Bow" 41 52 65
 -- kinds: Bow, Two Hand Mace, Quarterstaff, Spear, Crossbow, One Hand Mace, Dagger (a Spear or Dagger keeps its base's own line out of the sums)
@@ -15,6 +15,10 @@ for _,lv in ipairs(args) do lv=tonumber(lv)
   local base,bn for name,b in pairs(build.data.itemBases) do local w=b.weapon
     if b.type==kind and w and w.PhysicalMin and not (b.name or name):match("^Rune") and not name:match("Unique") and not (b.implicit and b.implicit~="" and kind~="Spear" and kind~="Dagger") and (b.req and b.req.level or 0)<=lv and not b.hidden then
       if not base or (b.req.level or 0)>(base.req.level or 0) or ((b.req.level or 0)==(base.req.level or 0) and (b.name or name)<bn) then base,bn=b,(b.name or name) end end end
+  -- most crossbows have a line of their own. Where the newest plain one is over 20 levels old, take the newest of all and leave its line out
+  if base and lv-(base.req.level or 0)>20 then for name,b in pairs(build.data.itemBases) do local w=b.weapon local l=b.req and b.req.level or 0
+    if b.type==kind and w and w.PhysicalMin and not (b.name or name):match("^Rune") and not name:match("Unique") and not name:match("Verisium") and l<=lv and not b.hidden and
+      (l>(base.req.level or 0) or (l==(base.req.level or 0) and (b.name or name)<bn)) then base,bn=b,(b.name or name) end end end
   assert(base,"no base for "..kind.." at "..lv)
   local lines,search={},{}
   for _,g in ipairs(GROUPS) do local tiers={} for id,m in pairs(build.data.itemMods.Item) do if m.group==g and (m.level or 0)<=lv and fits(m,base.tags or {}) then tiers[#tiers+1]=m end end
