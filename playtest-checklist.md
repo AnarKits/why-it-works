@@ -18,7 +18,7 @@ Written by the reviewer for the owner, 27 December 2026. Its figures were checke
 | 4 | Still on Comet: press row **2, Get a staff made for it**, then **Find a staff like this on the trade site** | A new tab: the official trade site, league "Conquerors of Wraeclast", a search for staves with three lines filled in (levels of Cold Spell Skills 2, Spell Damage 58, Cast Speed 29), and results or "no results" | Copy the exact words the trade site shows, and a screenshot. Also note the exact words of the three lines if they are there: we could not read the trade site's list. Carry on |
 | 5 | Back on the Comet tab: at "Your level" press **41** | The same twelve steps. Row 7 now shows 735 | Note what row 7 shows. Carry on |
 | 6 | Press **65**, scroll to "Staying alive", press **A boss's hit at 75% Resistance takes** | It opens to "212 × 1.36 × 0.25 = 72" | Note what opens. Carry on |
-| 7 | In the search at the top type `arc` and press Enter | A page headed "Arc" that says "Arc is not worked out yet." and a card with the game's own words for it | Note which page opened and what it says. Carry on |
+| 7 | In the search at the top type `spark` and press Enter | A page headed "Spark" that says "Spark is not worked out yet." and a card with the game's own words for it | Note which page opened and what it says. Carry on |
 | 8 | Ask someone who has not seen the site: "You found Doedre's Tenure. Keep or sell, and for which skill?" Give them the home page and one minute | They say "keep it if you cast a slow spell" (or "sell" for an attack) and name Comet, inside a minute | Note how long it took and where they got lost |
 | 9 | On Comet, row 7: press **I played this**, choose **It worked**, press **Report on GitHub (free account)** | GitHub's "I played this" form in a new tab with Comet, "7, Elemental Force", 65 and 1.0.1 filled in. Do **not** press GitHub's green button unless you want a real, public report. If you do send one as a test, check it carries the label `played`, then close it | Note which boxes were empty, or what GitHub showed. Carry on |
 
@@ -28,7 +28,7 @@ Written by the reviewer for the owner, 27 December 2026. Its figures were checke
 | --- | --- | --- | --- |
 | 10 | Open the Comet page. Tap row 7, then tap the underlined name **Raw Power** | The row opens with its sum, one line under another. A card comes up from the bottom with "Raw Power" and a **Close**. Nothing can be dragged sideways | Screenshot what is cut off or runs off the side, and name the phone |
 | 11 | Ask someone who has not seen the site: "You play Lightning Arrow and it feels weak. What do you do next, and what does it add?" Give them the phone and three minutes, no help | They name a step from the Lightning Arrow page and its "adds" figure inside three minutes | Note how long it took, and what they pressed first |
-| 12 | Only once the site is switched on: open `https://anarkits.github.io/why-it-works/nothing-here` | "There is no page at this address." with the search and the seven worked names under it, in the site's dark look | Copy what the page says. If it is GitHub's own plain "404", wait two minutes and try again |
+| 12 | Only once the site is switched on: open `https://anarkits.github.io/why-it-works/nothing-here` | "There is no page at this address." with the search and the worked names under it, in the site's dark look | Copy what the page says. If it is GitHub's own plain "404", wait two minutes and try again |
 
 ## What to send back
 

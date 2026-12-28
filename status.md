@@ -12,7 +12,19 @@ Everything on version one's list in `concept.md` is built. The reviewer's re-che
 
 Every stage after Concept shares one checkpoint, at 5pm US Central (23:00 UTC) on 27 December 2026, as the owner asked ("develop this in full", "Keep going till 5PM or done with project"). The work stopped once on the usage limit, from about 19:05 to 20:12 UTC. The hourly scheduled task that restarted it is turned off at the wrap-up.
 
+## Where it stands, 28 December 2026
+
+- Worked out: 40 skills and 2 unique items, each skill at levels 41, 52 and 65; 13 builds people play, with what each needs and what is still missing; a page on the jewels that change the passive tree.
+- 438 of 507 unique items tried on every worked skill that can use them, at the three levels, at no quality. Skills that help another (banners, curses, marks) counted on every page.
+- All 797 names can be looked up and browsed by tag; the worked-out list can also be narrowed by weapon.
+- Skills passed over, and why, are in the decision log. The usual reason: the calculator would show one steady figure for something that needs a combo, a charge or a wait.
+- Checked by `node --test site/test/` on every save, by opening every page at phone and desk width, and by an independent reader twice on 28 December. Still not tested: the game itself, a real phone, a pressed trade link.
+- Proposed, not started: a level 28 column, for players stuck before maps. It needs facts nobody here can confirm: which orbs and support gems turn up that early.
+
 ## Done
+
+What follows is the record up to 27 December.
+
 
 - Kickoff terms agreed with the owner, 27 December 2026 (decision log below).
 - A clickable concept drawing, `concept/drawing/index.html`: a home page, a worked skill (Comet), a found item (The Hallowed Monarch). Checked in a browser at four widths with no script errors. Its trade links for the three unique items build the same search Rook builds; the new staff and gear-slot links were not pressed. Nothing in it was played in the game.
@@ -73,7 +85,7 @@ Every stage after Concept shares one checkpoint, at 5pm US Central (23:00 UTC) o
 1. The owner's sign-off on this checkpoint. Nothing more is built before it.
 2. If he releases: `release-guide.md`, Publish steps (about two minutes, his own GitHub sign-in).
 3. His run of `playtest-checklist.md`; each answer becomes a task, and a failure goes back to the owner of that file.
-4. If he continues: the first things worth doing are the ones under "Waiting on the owner" that he settles, then more names worked out (twelve of 797 today), then the held ideas.
+4. If he continues: the first things worth doing are the ones under "Waiting on the owner" that he settles, then more names worked out (42 of 797 today), then the held ideas.
 5. After any game patch: run the sums again (`tools/README.md`), rebuild, re-check.
 
 ## Decision log

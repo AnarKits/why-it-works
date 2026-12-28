@@ -42,7 +42,7 @@ Nothing on the pages is a stand-in picture: the marks beside names are our own d
 - Orb prices are one day's figures (27 December 2026, the Conquerors of Wraeclast league). The pages say so. Nothing refreshes them yet.
 - A page does not yet warn when the game has moved on from the version it was worked out for.
 - There is no contact route but GitHub, and no place to post a copied report without a GitHub account.
-- With scripts switched off in the browser, a name that is not worked out cannot show the game's words for it. The seven worked pages and "How we work it out" read in full without scripts.
+- With scripts switched off in the browser, a name that is not worked out cannot show the game's words for it. The worked pages and "How we work it out" read in full without scripts.
 - The three unique items named Grand Spectrum are told apart by their base in the lists ("Grand Spectrum, Ruby"), but typing "ruby" in the search finds nothing, and on a phone the search list breaks that row onto two lines.
 - A visitor cannot tick off the steps they already have. The page says to start at the first step not yet done, and that the numbers are not their character's.
 
