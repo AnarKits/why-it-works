@@ -41,9 +41,14 @@ local function strikes() return J.perUse and build.calcsTab.mainEnv.player.mainS
 local function lasts(o) local use=(o.ManaCost or 0)*(o.Speed or 0)/strikes()-(o.ManaRegenRecovery or 0) return use>0 and (o.Mana or 0)/use or -1 end
 local SLOTS={"Weapon 1","Weapon 2","Helmet","Body Armour","Gloves","Boots","Belt","Amulet","Ring 1"}
 local held=build.itemsTab.items[build.itemsTab.slots["Weapon 1"].selItemId]
+-- a weapon of another kind is tried too when the skill works with it: a wand for a spell, a one-handed mace for a mace skill
+local SKILL=build.calcsTab.mainEnv.player.mainSkill.activeEffect.grantedEffect
+local function canHold(it)
+  if SKILL.weaponTypes then local info=build.data.weaponTypeInfo[it.type] return SKILL.weaponTypes[it.type]==true and info and info.oneHand==true end
+  return it.type=="Wand" end -- a spell
 local rows,tried,failed={},0,{}
 local function each(fn) for _,it in pairs(main.uniqueDB.list) do if it.base then local lv=it.requirements and it.requirements.level or 0
-  for _,slot in ipairs(SLOTS) do if build.itemsTab:IsItemValidForSlot(it,slot) and not (slot=="Weapon 2" and (it.base.weapon or (held and held.base.tags and held.base.tags.twohand and it.type~="Quiver"))) and not (slot=="Weapon 1" and held and it.type~=held.type) then fn(it,slot,lv) break end end end end end
+  for _,slot in ipairs(SLOTS) do if build.itemsTab:IsItemValidForSlot(it,slot) and not (slot=="Weapon 2" and (it.base.weapon or (held and held.base.tags and held.base.tags.twohand and it.type~="Quiver"))) and not (slot=="Weapon 1" and held and it.type~=held.type and not canHold(it)) then fn(it,slot,lv) break end end end end end
 if b0.LightningResist~=75 or b0.FireResist~=75 or b0.ColdResist~=75 then say(J.id..": resistances are not 75%") os.exit(1) end
 local at={}
 each(function(it,slot,lv) tried=tried+1 if lv>65 then return end

@@ -575,6 +575,15 @@ test('builds: each figure on an ascendancy passive is the sums\u2019 own, and st
   assert.ok(seen >= 10, seen + ' figures');
 });
 
+test('a unique item that gives a skill says so, and a low-level weapon with no gain says it was tried at level 65', () => {
+  const look = JSON.parse(fs.readFileSync(path.join(DATA, 'uniques-tried.json'), 'utf8')).items;
+  assert.deepEqual(look.mjolner.grants, ["Thundergod's Wrath"]);
+  assert.ok(!look.bluetongue.grants, 'every sword gives Parry');
+  assert.equal(look.trenchtimbre.early, 16);
+  assert.ok(look.benevolence.on.some(u => u.slug === 'engage'), 'one-handed swords are tried on sword skills');
+  for (const [slug, t] of Object.entries(look)) assert.ok(!(t.early && t.on.length), slug);
+});
+
 test('skills that help: every worked skill was tried with them, the banner raises every attack and no spell, and each says its catch', () => {
   for (const p of pages.filter(p => p.kind === 'skill')) {
     const banner = p.helps.rows.find(r => r.name === 'War Banner');

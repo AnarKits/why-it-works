@@ -357,6 +357,9 @@ const TRIED = {
   basis: 'Damage only, at level 65, on top of each skill’s own steps and with nothing else in that slot.',
   basisSkill: 'Damage only, at level 65, on top of each skill’s own steps, and counted as working the whole time.',
   basisWeapon: 'Damage only, at level 65, on top of each skill’s own steps and instead of the weapon in them.',
+  early: 'That is at level 65. You can use this weapon from level {level}, and we haven’t tried it that early.',
+  grants: 'It also gives you a skill of its own, {skill}. We haven’t worked that out, so no figure here covers it.',
+  grantsMore: 'It also gives you skills of its own: {skill}. We haven’t worked those out, so no figure here covers them.',
   unread: 'Not counted:',
   why: {
     level: 'We haven’t tried it: it needs level {level}, and we try items on a level 65 character.',

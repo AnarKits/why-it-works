@@ -1006,6 +1006,9 @@ def make_tried(names):
         elif t:
             on = sorted(t['on'], key=lambda x: (-x['gain'], x['name']))
             out[e['slug']] = {'n': t['n'], 'on': on, 'mind': ((c['mind'][e['name']] if on else c['mind'].get(e['name'])) or None), 'unread': t['unread'], 'weapon': t['slot'] == 'Weapon 1'}
+            # a weapon made for a low level says nothing at level 65 about the level it was made for
+            if not on and t['slot'] == 'Weapon 1' and t['req'] <= 50:
+                out[e['slug']]['early'] = max(1, t['req'])
         elif lv and int(lv[1]) > 65:
             out[e['slug']] = {'why': 'level', 'level': int(lv[1])}
         elif 'Jewel' in (e.get('slot') or ''):
@@ -1014,6 +1017,13 @@ def make_tried(names):
             out[e['slug']] = {'why': 'flask'}
         else:
             out[e['slug']] = {'why': 'kind', 'slot': e.get('slot')}
+    # a skill the item gives is often the reason to want it, and no figure here covers it. What every shield, sword or spear gives is left out.
+    for e in names:
+        if e['kind'] == 'Unique item':
+            got = [m[1] for m in (re.match(r'Grants Skill:? (?:Level \S+ )?(.+)', l) for l in (card(e['name']) or {}).get('lines', [])) if m]
+            got = [g for g in got if g not in ('Raise Shield', 'Parry', 'Spear Throw')]
+            if got:
+                out[e['slug']]['grants'] = got
     # the second skills tried beside the worked ones answer the same question, so the lookup answers it for them too
     slug_of, helped = {e['name']: e['slug'] for e in names if e['kind'] == 'Skill'}, {}
     for d in sums:

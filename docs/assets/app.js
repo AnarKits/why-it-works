@@ -540,8 +540,10 @@
         }
         if (t.mind) p('np-tried-line', t.mind);
         if (t.on.length) p('np-tried-line', t.skill ? T.basisSkill : t.weapon ? T.basisWeapon : T.basis);
+        if (t.early) p('np-tried-line', fill(T.early, 'level', t.early));
         if (unread.length) p('np-tried-line', T.unread + ' ' + unread.join('; ') + '.');
       }
+      if (t.grants) p('np-tried-line', fill(t.grants.length > 1 ? T.grantsMore : T.grants, 'skill', t.grants.join(' and ')));
       tried.hidden = false;
       return true;
     }
