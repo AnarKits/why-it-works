@@ -290,6 +290,10 @@
     var workedPanel = $('#worked');
     var workedCount = $('#worked-n');
     var workedRows = $$('#worked .wrows li');
+    // the weapon tags over the worked-out list: one weapon at a time, and pressing it again lets go
+    var weaponBox = $('#worked-tags');
+    var weaponChips = $$('#worked-tags .tag');
+    var weapon = '';
     var lists = $$('.tl').map(function (panel) {
       return {
         panel: panel,
@@ -353,6 +357,7 @@
     }
     function address() {
       var parts = lists.filter(function (l) { return l.on.length; }).map(function (l) { return l.key + '=' + l.on.map(encodeURIComponent).join(','); });
+      if (weapon) parts.unshift('weapon=' + encodeURIComponent(weapon));
       return window.location.pathname + (parts.length ? '?' + parts.join('&') : '') + window.location.hash;
     }
 
@@ -367,7 +372,13 @@
         return yes;
       }
       var w = 0;
-      workedRows.forEach(function (li) { if (keep(li)) w++; });
+      // a search looks past the weapon, as it does past the other tags
+      workedRows.forEach(function (li) {
+        if (keep(li) && !q && weapon && li.getAttribute('data-weapon') !== weapon) li.hidden = true;
+        if (!li.hidden) w++;
+      });
+      if (weaponBox) weaponBox.hidden = !!q;
+      weaponChips.forEach(function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-weapon') === weapon ? 'true' : 'false'); });
       if (workedPanel) workedPanel.hidden = !!q && w === 0;
       if (workedCount) workedCount.textContent = String(w);
       shown += w;
@@ -437,6 +448,12 @@
         if (more) more.open = true;
       });
     });
+
+    weaponChips.forEach(function (c) {
+      c.addEventListener('click', function () { var t = c.getAttribute('data-weapon'); weapon = weapon === t ? '' : t; apply(); });
+    });
+    var held = /[?&]weapon=([^&#]*)/.exec(window.location.search);
+    if (held) weaponChips.forEach(function (c) { if (encodeURIComponent(c.getAttribute('data-weapon')) === held[1]) weapon = c.getAttribute('data-weapon'); });
 
     var asked = /[?&]q=([^&#]*)/.exec(window.location.search);
     if (asked) { try { input.value = decodeURIComponent(asked[1].replace(/\+/g, ' ')).slice(0, 60); } catch (e) { input.value = ''; } }

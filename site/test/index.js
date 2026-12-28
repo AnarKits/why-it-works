@@ -454,7 +454,7 @@ test('how.html#how-sure is there, and the home page and every status line lead t
 // ---- after the review ----
 
 test('the worked-out list: each row says what the skill does, in its page\u2019s own sentence, and what you hold', () => {
-  const rows = new Map([...html['index.html'].matchAll(/<li data-slug="([^"]+)"><a class="wrow".*?<\/li>/gs)].map(m => [m[1], m[0]]));
+  const rows = new Map([...html['index.html'].matchAll(/<li data-slug="([^"]+)"[^>]*><a class="wrow".*?<\/li>/gs)].map(m => [m[1], m[0]]));
   for (const p of pages) {
     const row = rows.get(p.slug);
     assert.ok(row.includes(`<span class="wrow-kind">${P.esc(p.lead)}</span>`), `${p.slug}: its sentence`);
@@ -657,4 +657,14 @@ test('Snipe: the two figures in its sentence on Frozen enemies are the sums\u201
   const last = id => { const r = JSON.parse(fs.readFileSync(path.join(DATA, 'sums', id + '.json'), 'utf8')).levels['65'].rows; return P.dmg(r[r.length - 1].dps); };
   const note = pages.find(p => p.slug === 'snipe').plays.note;
   assert.ok(note.includes(`${last('snipe-frozen')} a second at level 65, against ${last('snipe')}`), note);
+});
+
+test('the worked-out list can be narrowed by the weapon you hold, and the counts are true', () => {
+  const text = html['index.html'];
+  const part = text.slice(text.indexOf('id="worked-tags"'), text.indexOf('<div class="wlist">'));
+  const chips = [...part.matchAll(/data-weapon="([^"]+)"[^>]*>[^<]*<span class="tag-n">(\d+)</g)].map(m => [m[1], Number(m[2])]);
+  const rows = [...text.matchAll(/<li data-slug="[^"]+" data-weapon="([^"]+)"/g)].map(m => m[1]);
+  assert.ok(chips.length > 5);
+  chips.forEach(([k, n]) => assert.strictEqual(rows.filter(r => r === k).length, n, k));
+  assert.strictEqual(chips.reduce((a, c) => a + c[1], 0), rows.length, 'a weapon with no tag');
 });

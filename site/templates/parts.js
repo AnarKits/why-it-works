@@ -405,15 +405,17 @@ ${o.main}
 }
 
 // The rows of the "Worked out" list, as on the home page: each whole row is a link to the page.
+const weaponOf = w => (w.weapon || '').replace(/^./, c => c.toUpperCase());
+
 function workedRows(worked, base) {
   return worked.map(w => {
     const item = w.kind === W.kindItem;
-    return `<li data-slug="${esc(w.slug)}"><a class="wrow" href="${esc((base || '') + w.slug)}.html">` +
+    return `<li data-slug="${esc(w.slug)}"${w.weapon ? ` data-weapon="${esc(weaponOf(w))}"` : ''}><a class="wrow" href="${esc((base || '') + w.slug)}.html">` +
       `<span class="wrow-mark">${item ? mark('item', { unique: true }) : mark('gem', { type: w.type })}</span>` +
       `<span class="wrow-name${item ? ' is-unique' : ''}">${esc(w.name)}</span>` +
       `<span class="wrow-kind">${esc(w.lead)}</span>` +
       // what you hold; or the status, on the few rows where it differs (the line above the list says the rest)
-      `<span class="wrow-status">${esc(w.status === 'paper' ? (w.weapon || '').replace(/^./, c => c.toUpperCase()) : statusLabel(w.status))}</span></a></li>`;
+      `<span class="wrow-status">${esc(w.status === 'paper' ? weaponOf(w) : statusLabel(w.status))}</span></a></li>`;
   }).join('');
 }
 
@@ -427,11 +429,19 @@ function workedGroups(worked, base) {
   return groups.filter(g => g[1].length).map(([head, list]) => `<div class="wgroup"><h3 class="wgroup-head">${esc(head)}</h3><ul class="wrows">${workedRows(list, base)}</ul></div>`).join('\n');
 }
 
-function workedPanel(worked, base) {
+// The weapons the worked skills are held with, as tags: one at a time. Shown by script, as the other tags are.
+function weaponTags(worked) {
+  const count = new Map();
+  worked.forEach(w => { if (w.weapon) count.set(weaponOf(w), (count.get(weaponOf(w)) || 0) + 1); });
+  const chips = [...count.keys()].sort().map(k => `<button type="button" class="tag" data-weapon="${esc(k)}" aria-pressed="false">${esc(k)} <span class="tag-n">${count.get(k)}</span></button>`).join('');
+  return `<div class="tags" id="worked-tags" hidden><div class="tag-row"><span class="tag-label">${esc(W.weaponTags)}</span><div class="tag-set" role="group" aria-label="${esc(W.weaponTags)}">${chips}</div></div></div>`;
+}
+
+function workedPanel(worked, base, tags) {
   return `<section class="panel" id="worked" aria-labelledby="worked-h">
 <header class="panel-head"><h2 id="worked-h">${esc(W.worked)}</h2><span class="panel-note" id="worked-n">${worked.length}</span></header>
 <p class="panel-line">${esc(W.workedLine)} <a href="${esc(base || '')}how.html#how-sure">${esc(W.whatStatusMeans)}</a></p>
-<div class="wlist">${workedGroups(worked, base)}</div>
+${tags ? weaponTags(worked) + '\n' : ''}<div class="wlist">${workedGroups(worked, base)}</div>
 </section>`;
 }
 
