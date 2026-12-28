@@ -239,6 +239,11 @@ function wordingCard(card, opts) {
     const req = card.req ? `<p class="gl gl-prop">${esc(card.req)}</p>${lines.length ? '<div class="gcard-rule"></div>' : ''}` : '';
     body = req + lines.map((l, i) => `<p class="gl${isPropLine(card, l, i) ? ' gl-prop' : ''}">${esc(l)}</p>`).join('');
   }
+  // a skill's own tabs, as in the game: closed until one is pressed
+  if (card.tabs && card.tabs.length) {
+    body += `<div class="gcard-rule"></div><p class="gcard-level">${esc(W.tabs.level)}</p>` +
+      card.tabs.map(t => `<details class="gcard-tab"><summary>${esc(t[0])}</summary>${t[1].map(l => `<p class="gl">${esc(l)}</p>`).join('')}</details>`).join('');
+  }
   const under = card.sub || card.kind;
   return `<div class="gcard gcard-${band}"${o.id ? ` id="${esc(o.id)}"` : ''} data-name="${esc(o.head || card.name)}">` +
     `<div class="gcard-band"><div class="gcard-name">${esc(o.head || card.name)}</div>${under ? `<div class="gcard-kind">${esc(under)}</div>` : ''}</div>` +

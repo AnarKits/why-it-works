@@ -94,6 +94,15 @@ INSIDE = 'What it does to the skills you put in it'
 TABS = {x['name']: x for x in J('data', 'sums', 'tabs.json')}
 
 
+def plain_tabs(x):
+    """[tab, its lines] for one skill. The calculator's own names for hidden parts, and lines it could not write, are not the game's words."""
+    rows = [[INSIDE if re.match(r'Support\w+Player$', t['label']) else t['label'], [l for l in t['lines'] if '{' not in l]] for t in x['tabs']]
+    return [r for r in rows if r[1]] or None
+
+
+ALL_TABS = {x['name']: plain_tabs(x) for x in [*TABS.values(), *J('data', 'sums', 'tabs-others.json')]}
+
+
 def tabs_of(name):
     """The parts inside a worked skill's own tooltip, in the game's words, and which of them our sums count."""
     x = TABS[name]
@@ -114,7 +123,7 @@ def card_of(x):
             else:
                 prose.append(l)
         tags = ', '.join(t.replace('_', ' ').title() for t in x.get('tags', []) if t not in ('grants_active_skill', 'strength', 'dexterity', 'intelligence'))
-        return {'name': name, 'kind': 'Skill', 'sub': tags or None, 'lines': prose[:1], 'more': prose[1:] or None}
+        return {'name': name, 'kind': 'Skill', 'sub': tags or None, 'lines': prose[:1], 'more': prose[1:] or None, 'tabs': ALL_TABS.get(name)}
     if x['kind'] == 'unique':
         return {'name': name, 'kind': 'Unique item', 'sub': x.get('base'), 'req': f"Requires Level {x['level']}" if x.get('level') else None, 'lines': x['lines']}
     return None
@@ -1220,13 +1229,8 @@ def main():
     # the tabs inside the tooltip of every skill that is not worked out. The calculator's own names for hidden parts, and lines it could not write, are not the game's words.
     for x in J('data', 'sums', 'tabs-others.json'):
         sl = next(n['slug'] for n in names if n['name'] == x['name'] and n['kind'] == 'Skill')
-        rows = []
-        for t in x['tabs']:
-            lines = [l for l in t['lines'] if '{' not in l]
-            if lines:
-                rows.append([INSIDE if re.match(r'Support\w+Player$', t['label']) else t['label'], lines])
-        if sl not in worked and rows:
-            words[sl]['tabs'] = rows
+        if sl not in worked and ALL_TABS[x['name']]:
+            words[sl]['tabs'] = ALL_TABS[x['name']]
     json.dump(words, open(os.path.join(ROOT, 'data', 'names-words.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     # every wording card belongs to the name it is filed under
     for e in names:

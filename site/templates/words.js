@@ -67,6 +67,7 @@ const GLOSSARY = {
     head: n => (n > 1 ? 'The parts inside the skill' : 'What the skill itself says'),
     note: (n, level) => `${n > 1 ? 'The same tabs you see on the skill in game, in' : 'In'} the game\u2019s own words, at gem level ${level} with no supports.`,
     counted: 'our numbers count this one',
+    level: 'At gem level 14, no supports',
   },
   alive: 'Staying alive',
   sure: 'How sure are we?',

@@ -362,6 +362,9 @@ h1 .is-unique { color: var(--unique-text); }
 .gl-prop { color: var(--game-prop); }
 .gcard-rule { height: 1px; margin: 2px 0; background: linear-gradient(90deg, transparent, var(--edge), transparent); }
 .gcard-unique .gcard-rule { background: linear-gradient(90deg, transparent, var(--unique), transparent); }
+.gcard-level { font: 400 13px/18px var(--sans); color: var(--text-3); }
+.gcard-tab summary { padding: 11px 8px; margin: -4px 0; font: 500 15px/20px var(--serif); color: var(--game-prop); cursor: pointer; }
+.gcard-tab .gl { padding: 3px 0; }
 .gcard-none { font: 400 13px/18px var(--sans); color: var(--text-2); }
 .gcard-foot { padding: 6px 12px; border-top: 1px solid var(--line); font: 400 13px/18px var(--sans); color: var(--text-3); text-align: left; }
 @media (max-width: 719px) { .step-card .gcard, #np-card .gcard { max-width: none; } }

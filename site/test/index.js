@@ -756,11 +756,11 @@ test('every worked skill shows each part of its own tooltip, and says which one 
   }
 });
 
-test('a skill that is not worked out shows its tabs in the game\u2019s words, with nothing left half written', () => {
+test('every skill\u2019s card shows its tabs in the game\u2019s words, with nothing left half written', () => {
   const words = JSON.parse(fs.readFileSync(path.join(DATA, 'names-words.json'), 'utf8'));
-  const own = new Map(JSON.parse(fs.readFileSync(path.join(DATA, 'sums', 'tabs-others.json'), 'utf8')).map(x => [x.name, new Set(x.tabs.flatMap(t => t.lines))]));
+  const own = new Map(['tabs.json', 'tabs-others.json'].flatMap(f => JSON.parse(fs.readFileSync(path.join(DATA, 'sums', f), 'utf8'))).map(x => [x.name, new Set(x.tabs.flatMap(t => t.lines))]));
   const cards = Object.values(words).filter(c => c.tabs);
-  assert.ok(cards.length > 200, String(cards.length));
+  assert.ok(cards.length > 270, String(cards.length));
   for (const c of cards) for (const [label, lines] of c.tabs) {
     assert.ok(label && !/^Support\w+Player$/.test(label), c.name + ': ' + label);
     assert.ok(lines.length, c.name + ': ' + label);

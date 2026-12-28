@@ -212,6 +212,7 @@ One row per decision. "Owner" is the person the project belongs to. Rows dated "
 | 28 Dec 2026 | A third independent reader checked the two dagger pages. All its findings were accepted. The main one reached the whole site: Path of Building puts the boss 2 metres away, and aim gets worse beyond that, so 13 thrown and shot skills now say so and give the figure from 6 metres (a fifth to a third lower). The Poison estimate runs 3% to 9% high, checked with a simulation of our own, and the page says it. | No false numbers | producer |
 | 28 Dec 2026 | Every worked skill now shows the tabs inside its own tooltip (Snipe: Arrow, Explosion, Icy Blast), in the game’s words, and says which one our numbers count. 27 of the 43 have more than one. The tab each sum uses was compared with the sentence on what the page counts: all 43 agree. | The owner asked whether we had looked at them. The sums had, the pages had not. | the owner, producer |
 | 28 Dec 2026 | The tabs are shown for the skills not worked out as well, at gem level 14. The Skeletal minions have none in the calculator’s data, so they show nothing extra. | A newcomer reads a skill before anyone has worked it out | producer |
+| 28 Dec 2026 | Whirling Assault looked at and left out: the game says a series of strikes, the calculator counts one hit in each use of about 2 seconds, so the figure would be several times too low. Tapping a skill’s name now shows its tabs too. | No false numbers | producer |
 
 ## Snapshots
 
