@@ -1310,26 +1310,6 @@
       }]
   },{
     "gemLevel":14,
-    "name":"Gas Arrow",
-    "part":1,
-    "tabs":[{
-        "label":"Arrow",
-        "lines":["Attack Damage: 70%","Impact radius is 1.8 metres"],
-        "n":1,
-        "skill":"Gas Arrow"
-      },{
-        "label":"Gas Cloud",
-        "lines":["Attack Damage: 457%","Inflicts Necrotic Poison on targets within the cloud as though Hitting them","Gains +20% more Radius per second, up to a maximum of +80%","Cloud radius is 1.8 metres","Cloud duration is 4 seconds"],
-        "n":2,
-        "skill":"Gas Arrow"
-      },{
-        "label":"Explosion",
-        "lines":["Attack Damage: 514%","Converts 100% of Physical damage to Fire damage","Impact radius is 1.8 metres"],
-        "n":3,
-        "skill":"Gas Arrow"
-      }]
-  },{
-    "gemLevel":14,
     "name":"Gas Grenade",
     "part":1,
     "tabs":[{
@@ -2122,21 +2102,6 @@
         "lines":["Attack Damage: 436%","Converts 100% of Physical damage to Fire damage","Inflicts 100% more Flammability Magnitude"],
         "n":2,
         "skill":"Poison Trap"
-      }]
-  },{
-    "gemLevel":14,
-    "name":"Poisonburst Arrow",
-    "part":1,
-    "tabs":[{
-        "label":"Arrow",
-        "lines":["Attack Damage: 205%"],
-        "n":1,
-        "skill":"Poisonburst Arrow"
-      },{
-        "label":"Poison Burst",
-        "lines":["Poison inflicted by this Skill is affected by Modifiers to Skill Effect Duration","Does not Hit, but Poisons targets as though Hitting them","Burst radius is 2.1 metres","Poison duration is 4 seconds"],
-        "n":2,
-        "skill":"Poisonburst Arrow"
       }]
   },{
     "gemLevel":14,

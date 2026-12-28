@@ -162,7 +162,7 @@ function stepsPanel(page, L, top, ctx) {
 <ol class="steps-list">${main.join('\n')}</ol>
 ${totals}
 ${extra.length ? `<h4 class="steps-group">${esc(W.ifAfford)}</h4><ol class="steps-list" start="${main.length + 1}">${extra.join('\n')}</ol>` : ''}
-<div class="panel-foot"><p>${esc(page.overTime ? W.listNoteOverTime : page.burst ? W.listNoteBurst(page.burst) : W.listNote)}</p>
+<div class="panel-foot"><p>${esc(page.listNote ? page.listNote : page.overTime ? W.listNoteOverTime : page.burst ? W.listNoteBurst(page.burst) : W.listNote)}</p>
 <p>${B.assumes ? esc(W.theseNumbersFor(B.assumes)) + ' ' : ''}${page.counts ? esc(W.theseCount(page.counts)) : ''}</p>
 ${prices ? `<p>${esc(prices)}</p>` : ''}</div>
 </div>`;
@@ -291,7 +291,7 @@ function readingBlock(page, L, top) {
 <p class="rd-head"><span class="long" data-k="t">${esc(last.t)}</span><span class="short" data-k="ts">${esc(last.ts)}</span><span class="rd-level long">${esc(W.levelHead(L).toLowerCase())}</span></p>
 <dl class="rd-rows">
 <div class="rd-dps"><dt><span class="long">${esc(W.damageASecond)}</span><span class="short">${esc(W.damage)}</span></dt><dd data-k="dps">${esc(last.dps)}</dd></div>
-<div><dt><span class="long">${esc(use ? W.oneCast : page.burst ? W.oneUse : W.oneAttack)}</span><span class="short">${esc(use ? W.aCast : page.burst ? W.aUse : W.anAttack)}</span></dt><dd><span class="long" data-k="cast">${esc(last.cast)}</span><span class="short" data-k="castS">${esc(last.castS)}</span></dd></div>
+<div><dt><span class="long">${esc(use ? W.oneCast : page.burst || page.upFor ? W.oneUse : W.oneAttack)}</span><span class="short">${esc(use ? W.aCast : page.burst || page.upFor ? W.aUse : W.anAttack)}</span></dt><dd><span class="long" data-k="cast">${esc(last.cast)}</span><span class="short" data-k="castS">${esc(last.castS)}</span></dd></div>
 <div><dt>${esc(W.manaLasts)}</dt><dd data-k="lasts">${esc(last.lasts)}</dd></div>
 <div><dt><span class="long">${esc(W.spentSoFar)}</span><span class="short">${esc(W.spent)}</span></dt><dd><span class="long" data-k="spent">${P.plain(last.spent)}</span><span class="short" data-k="spentS">${esc(last.spentS)}</span></dd></div>
 </dl>

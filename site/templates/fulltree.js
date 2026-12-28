@@ -48,7 +48,7 @@ function fullPanel(page, ctx, o) {
   const lead = o && o.build ? F.leadBuild(page.name, f.points, a, b, f.level) : F.lead(f.now.points, f.points, a, b, f.level);
   // the same steps can come to another figure here than on the page: say why
   const top = page.byLevel[Math.max(...page.levels)].totals.dps, off = Math.abs(f.now.d / top - 1) > 0.01;
-  const why = off ? (f.far ? F.farNote(P.dmg(top), a) : F.attrNote(f.now.pick, P.dmg(top), a)) : '';
+  const why = off ? (f.far ? F.farNote(P.dmg(top), a, f.now.pick) : F.attrNote(f.now.pick, P.dmg(top), a)) : '';
   const more = rest.map(p => `<details class="q ft-more"><summary><span>${esc(p.by ? F.pictureJewel(p.by.name) : F.picture[p.key])}</span></summary><div class="ft-in">${body(page, p, ctx)}</div></details>`).join('\n');
   const H = o && o.build ? 'h2' : 'h3';
   return `<section class="panel full" id="full" aria-labelledby="full-h">

@@ -18,6 +18,8 @@ build.characterLevel=tonumber(level) build.characterLevelAutoMode=false
 build.configTab.input.customMods=table.concat(L.mods or {},"\n")
 build.configTab.input.enemyLevel=tonumber(level)
 for k,v in pairs(J.config or {}) do build.configTab.input[k]=v end
+-- a setting one step brings about ("brings": the name of the setting) is off until that step
+for _,st in ipairs(J.steps) do if st.brings then assert(J.config and J.config[st.brings],"put the setting in the job's config too: the other tools read it there") build.configTab.input[st.brings]=nil end end
 build.configTab:BuildModList()
 local function refresh() build.buildFlag=true runCallback("OnFrame") end
 local warn={}
@@ -65,9 +67,12 @@ local function stage(step)
   -- one use that strikes many times: the calculator's rate counts strikes, but the Mana is paid once and the time is the whole use
   local strikes=J.perUse and ms.skillData.averageBurstHits if J.perUse and not strikes then warn[#warn+1]="the job counts strikes in a use, and the calculator gives none" end
   if strikes and strikes>1 and r.time>0 then r.strikes=strikes r.time=r.time*strikes r.rate=1/r.time end
+  -- one use leaves something that hits by itself at a fixed pace: that pace is the rate, and the Mana is paid once for as long as it lasts
+  local tick=ms.skillData.hitTimeOverride if J.ticks and not tick then warn[#warn+1]="the job counts a pace of its own, and the calculator gives none" end
+  if J.ticks and tick then r.useTime=(o.Cooldown and swing) or r.time swing=r.useTime r.time=tick r.rate=1/tick r.upFor=o.Duration end
   -- a skill you hold pays Mana every second. Counted as held the whole time, so the Mana never lasts longer than it says
   if r.cost==0 and (o.ManaPerSecondCost or 0)>0 then r.costSecond,r.costSpeed=held(o,ms) r.cost=r.costSecond*r.time end
-  local use=r.cost*r.rate-r.regen r.lasts=use>0 and r.pool/use or -1
+  local use=r.cost*(r.upFor and 1/r.upFor or r.rate)-r.regen r.lasts=use>0 and r.pool/use or -1
   r.points=points
   r.gemLevel=ms.activeEffect and ms.activeEffect.level or nil
   r.part=ms.activeEffect and ms.activeEffect.statSet and ms.activeEffect.statSet.label or nil
@@ -128,6 +133,7 @@ local function stage(step)
 local rows={} local tree={steps={}}
 skill() local first=true
 for i,st in ipairs(J.steps) do
+  if st.brings then build.configTab.input[st.brings]=J.config[st.brings] build.configTab:BuildModList() end
   if st.kind=="item" then for _,slot in ipairs(type(st.slot)=="table" and st.slot or {st.slot}) do equip(slot,assert(L.items[st.key or slot],"the job has no item "..tostring(st.key or slot).." at level "..level)) end skill()
   elseif st.kind=="support" then sup[#sup+1]=st.name skill()
   elseif st.kind=="passive" then local best for id,nd in pairs(build.spec.nodes) do if nd.dn==st.name and (nd.type=="Notable" or nd.type=="Keystone") and nd.path and not nd.ascendancyName then best=nd end end

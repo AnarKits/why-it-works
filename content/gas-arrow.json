@@ -1,0 +1,264 @@
+{
+ "slug": "gas-arrow",
+ "kind": "skill",
+ "name": "Gas Arrow",
+ "class": "Ranger",
+ "type": "fire",
+ "use": "attack",
+ "weaponWord": "bow",
+ "review": "light",
+ "statusNote": "Lightly reviewed: the steps come from a ranking and were read through once.",
+ "lead": "An arrow that leaves a cloud of poison gas. Its damage is in the blast, and you need a second skill, such as Fire Trap, to set that off.",
+ "facts": [
+  [
+   "Kind",
+   "Poison and Fire bow attack. {w:Gas Arrow|Read it in the game’s words}"
+  ],
+  [
+   "It needs",
+   "a second skill to set the gas off: a {w:Detonator} skill, such as {w:Fire Trap}"
+  ],
+  [
+   "One attack",
+   "takes {first.time} seconds"
+  ],
+  [
+   "Damage before",
+   "{first.dps} a second from the blasts, with the bow in step 1 and nothing else helping"
+  ],
+  [
+   "Damage after",
+   "{r9.dps} a second once every step is done, or {last.dps} with a costly fifth socket"
+  ],
+  [
+   "The steps take",
+   "a bow, four support gems, {points} passive points and about {exBefore} Exalted in orbs"
+  ],
+  [
+   "They leave out",
+   "staying alive, what the trap and the gas do, and Accuracy from gear: {last.hitChance} in 100 blasts land"
+  ]
+ ],
+ "steps": [
+  {
+   "id": "weapon",
+   "kind": "weapon",
+   "name": "Get a bow with Physical Damage",
+   "short": "The start",
+   "adds": "the start",
+   "why": "An attack hits with its weapon’s damage, so every later step multiplies the bow’s Physical lines. The blast turns all of that Physical damage into Fire: with this bow one blast carries {lo} to {hi}.",
+   "catch": "A cloud blows up only when something sets it off, so we count every second one. Left alone, the gas does {alt.r1} damage a second, and a second cloud on the same enemy adds nothing.",
+   "costs": "What a bow like this costs changes by the day. The search shows it.",
+   "get": "The search under “What you wear” finds one for your level."
+  },
+  {
+   "kind": "support",
+   "name": "Elemental Penetration",
+   "short": "A little more Mana",
+   "why": "The boss shrugs off half your Fire damage. This cuts through 30 of that 50%, so four fifths lands instead of half.",
+   "catch": "One attack now costs {cost} Mana, up from {prev.cost}. Against enemies with less Resistance it adds less, and it does nothing for the gas."
+  },
+  {
+   "kind": "support",
+   "name": "Concentrated Area",
+   "short": "Half the area",
+   "why": "Half the area, for 30% more damage from the blast and the gas.",
+   "catch": "The cloud covers less ground, so your trap has to land closer to it."
+  },
+  {
+   "kind": "support",
+   "name": "Fire Attunement",
+   "short": "No extra Mana",
+   "why": "Adds a quarter of the hit again as Fire damage.",
+   "catch": "It halves Cold and Lightning damage, so only Cold or Lightning lines on your bow would lose by it. It does nothing for the gas.",
+   "orb": "lesser"
+  },
+  {
+   "kind": "support",
+   "name": "Elemental Armament II",
+   "why": "A quarter more damage from every blast.",
+   "catch": "One attack now costs {cost} Mana, up from {prev.cost}. It does nothing for the gas.",
+   "orb": "greater"
+  },
+  {
+   "kind": "passive",
+   "name": "Clean Shot",
+   "note": "Its Pierce line is not in the numbers."
+  },
+  {
+   "kind": "passive",
+   "name": "Eagle Eye"
+  },
+  {
+   "kind": "passive",
+   "name": "Careful Aim"
+  },
+  {
+   "kind": "passive",
+   "name": "Heavy Ammunition",
+   "note": "You shoot a little slower with it, and that is counted. Its Stun Buildup line is not in the numbers."
+  },
+  {
+   "kind": "support",
+   "name": "Deliberation",
+   "why": "A fifth more damage from every hit.",
+   "catch": "You move slower while you attack. The game’s line reads “30% more Movement Speed penalty while using Supported Skills”.",
+   "orb": "perfect",
+   "optional": true
+  }
+ ],
+ "sockets": [
+  {
+   "skill": "Gas Arrow",
+   "type": "fire",
+   "supports": "steps"
+  },
+  {
+   "skill": "Fire Trap",
+   "type": "fire",
+   "supports": [],
+   "note": "What goes in its sockets isn’t worked out yet."
+  }
+ ],
+ "gear": [
+  {
+   "slot": "weapon",
+   "label": "Weapon",
+   "text": "Bow with Physical Damage",
+   "sub": "Step {wstep}.",
+   "trade": "weapon"
+  },
+  {
+   "slot": "offhand",
+   "label": "Off hand",
+   "text": "A quiver. Which one isn’t worked out yet."
+  },
+  {
+   "slot": "body",
+   "label": "Body armour",
+   "text": "Life and Resistances",
+   "life": "armour.chest",
+   "linkWord": "body armour"
+  },
+  {
+   "slot": "helmet",
+   "label": "Helmet",
+   "text": "Life and Resistances",
+   "life": "armour.helmet",
+   "linkWord": "helmets"
+  },
+  {
+   "slot": "gloves",
+   "label": "Gloves",
+   "text": "Life and Resistances",
+   "life": "armour.gloves",
+   "linkWord": "gloves"
+  },
+  {
+   "slot": "boots",
+   "label": "Boots",
+   "text": "Life and Resistances",
+   "life": "armour.boots",
+   "linkWord": "boots"
+  },
+  {
+   "slot": "belt",
+   "label": "Belt",
+   "text": "Life and Resistances",
+   "life": "accessory.belt",
+   "linkWord": "belts"
+  },
+  {
+   "slot": "amulet",
+   "label": "Amulet",
+   "text": "Life and Resistances",
+   "life": "accessory.amulet",
+   "linkWord": "amulets"
+  },
+  {
+   "slot": "ring1",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  },
+  {
+   "slot": "ring2",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  }
+ ],
+ "gearNote": "The searches ask only for Life and at least one Resistance. Accuracy on your gear would land more blasts: the sums count none. {w:The Flame of Hope}, a unique bow for level 50 and up, raised the blast more than any other unique item we tried. You deal nothing but Fire damage with it, so gas you don’t set off does nothing.",
+ "plays": {
+  "steps": [
+   {
+    "name": "Gas Arrow",
+    "card": "Gas Arrow",
+    "mark": {
+     "shape": "gem",
+     "type": "fire"
+    },
+    "text": "Shoot the ground under them, three or four times. Each cloud lasts 4 seconds and grows. If they stay in the gas, it poisons them."
+   },
+   {
+    "name": "Fire Trap",
+    "card": "Fire Trap",
+    "mark": {
+     "shape": "gem",
+     "type": "fire"
+    },
+    "text": "Then throw this into the gas. It goes off when an enemy comes near, and every cloud it reaches blows up."
+   }
+  ],
+  "note": "Fire Trap holds 2 uses, and each takes 6 seconds to come back. A low-level Fire Trap lights the gas as well as a high one, and asks for less Intelligence: one as high as the Gas Arrow here wants more than your gear is likely to have. {w:Detonating Arrow} sets gas off too, but by Path of Building’s count it takes over 6 seconds to charge with a bow like the one in step 1, and by then the gas is gone. Nobody has thrown a trap with a bow in hand for us yet. The gem lists no weapon and Path of Building allows it, but the game’s own text calls traps weapons. If it won’t throw, put the trap on your second weapon set. The Fire Trap’s own damage isn’t in the numbers."
+ },
+ "fixes": [
+  {
+   "symptom": "The gas doesn’t blow up",
+   "fix": "A Fire skill isn’t enough. The skill that hits the cloud has to have Detonator among its tags, and it has to hit within 4 seconds. Blazing Vortex burns, but it isn’t one.",
+   "step": null
+  },
+  {
+   "symptom": "More clouds don’t help",
+   "fix": "Gas from two clouds doesn’t add up on one enemy. Only one of them poisons it at a time. The blasts do add up, so set them off.",
+   "step": null
+  },
+  {
+   "symptom": "You miss a lot",
+   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 blasts land. These steps bring that to {last.hitChance}, and Accuracy on gear raises it further. The sums count none.",
+   "step": 8
+  },
+  {
+   "symptom": "You run out of Mana",
+   "fix": "Drink a Mana flask between fights. One attack costs {last.cost} Mana by the end, up from {first.cost}, and no step here adds Mana. You can keep going for {last.lasts} seconds without stopping.",
+   "step": null
+  },
+  {
+   "symptom": "You keep dying",
+   "fix": "See Staying alive, below. The steps here add barely any Life and no Resistances.",
+   "step": null
+  }
+ ],
+ "sure": [
+  "Every number here is a sum, not a test. Nobody has played these steps through for us yet. Open any step to see how its number is made.",
+  "The sums are done with Path of Building, a free calculator, for a level {level} {class} with a level {gem} Gas Arrow, against a boss with 50% Resistances. The bow is the least the search asks for. The sums count no Accuracy from gear, so once you have some, more of your blasts will land than they say. Your Mana is counted as {mana} in all, part of it from stand-in gear. Orb prices are poe.ninja’s, from {priceDate}.",
+  "How many clouds you really set off is our own estimate, not the game’s. Every figure here counts half of them, against an enemy that stays put. If something sets off every one, the damage doubles.",
+  "The calculator ranked what helps most. We picked these steps from its ranking and read them through once. Comet’s page was gone over step by step. This one hasn’t been yet, so treat the order as a first answer."
+ ],
+ "words": [
+  "Gas Arrow",
+  "Fire Trap",
+  "Detonating Arrow",
+  "Accuracy"
+ ],
+ "counts": "the blast of every second cloud on one enemy. The arrow’s own hit, the gas and the skill that sets it off are not in the numbers.",
+ "workedOn": "2026-12-28",
+ "alt": "gas-arrow-cloud",
+ "otherFrom": 1,
+ "otherTimes": 0.5,
+ "otherLabel": "Clouds you set off",
+ "otherDetail": "Half of them, our own estimate. A Fire Trap comes back every 6 seconds and gas lasts 4. Played out shot by shot against an enemy that stays put, that set off 5 to 7 clouds in 10.",
+ "given": "counting every second cloud as set off by another skill"
+}

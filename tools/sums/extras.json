@@ -39,6 +39,13 @@
    "name": "A second big sword",
    "node": "Giant's Blood",
    "copy": true
+  },
+  {
+   "id": "sandblast",
+   "name": "Sandblast",
+   "config": {
+    "conditionEnemyArmourBroken": true
+   }
   }
  ],
  "engage": [
@@ -47,6 +54,13 @@
    "name": "A second big sword",
    "node": "Giant's Blood",
    "copy": true
+  },
+  {
+   "id": "sandblast",
+   "name": "Sandblast",
+   "config": {
+    "conditionEnemyArmourBroken": true
+   }
   }
  ],
  "essence-drain": [
@@ -175,6 +189,21 @@
    "id": "six-metres",
    "name": "From 6 metres away",
    "distance": 60
+  }
+ ],
+ "gas-arrow": [
+  {
+   "id": "six-metres",
+   "name": "From 6 metres away",
+   "distance": 60
+  }
+ ],
+ "sandblast": [
+  {
+   "id": "second-sword",
+   "name": "A second big sword",
+   "node": "Giant's Blood",
+   "copy": true
   }
  ]
 }

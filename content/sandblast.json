@@ -1,0 +1,249 @@
+{
+ "slug": "sandblast",
+ "kind": "skill",
+ "name": "Sandblast",
+ "class": "Duelist",
+ "type": "physical",
+ "use": "attack",
+ "weaponWord": "two-handed sword",
+ "review": "light",
+ "statusNote": "Lightly reviewed: the steps come from a ranking and were read through once.",
+ "lead": "A disk of sand that grinds down everything around you while you fight on with something else.",
+ "facts": [
+  [
+   "Kind",
+   "Physical melee attack that keeps hitting an area. {w:Sandblast|Read it in the game’s words}"
+  ],
+  [
+   "One use",
+   "takes {first.useTime} seconds and lasts 10. The disk hits every {first.time} seconds while you attack with other skills"
+  ],
+  [
+   "Damage before",
+   "{first.dps} a second while it’s up, with the two-handed sword in step 1 and nothing else helping"
+  ],
+  [
+   "Damage after",
+   "{r8.dps} a second while it’s up once every step is done, or {last.dps} with a costly fifth socket"
+  ],
+  [
+   "The steps take",
+   "a two-handed sword, four support gems, {points} passive points and about {exBefore} Exalted in orbs"
+  ],
+  [
+   "They leave out",
+   "staying alive, how often the disk is up, and Accuracy from gear: {last.hitChance} in 100 hits land"
+  ]
+ ],
+ "steps": [
+  {
+   "id": "weapon",
+   "kind": "weapon",
+   "name": "Get a two-handed sword with Physical Damage",
+   "short": "The start",
+   "adds": "the start",
+   "why": "The disk hits with your weapon’s damage, so every later step multiplies the two-handed sword’s Physical lines. With this sword each hit carries {lo} to {hi} Physical damage: little, but over six times a second.",
+   "catch": "Both hands, so no shield.",
+   "costs": "What a two-handed sword like this costs changes by the day. The search shows it.",
+   "get": "The search under “What you wear” finds one for your level."
+  },
+  {
+   "kind": "support",
+   "name": "Eroding Sands",
+   "why": "The boss’s Armour stops three quarters of each small hit. This makes every hit of the disk {w:Armour Break|Break Armour}, and at about five hits a second the boss’s is gone in about 2 seconds. Then nothing is stopped, and Physical hits land 25% harder.",
+   "catch": "The first 2 seconds or so of a disk are weaker, until the Armour breaks. It stays broken for 15 seconds, for your other Physical hits too, so it may be back before your next disk. The game’s own words here are for level 1: “Break 1 Armour” grows with your level.",
+   "short": "No extra Mana"
+  },
+  {
+   "kind": "support",
+   "name": "Concentrated Area",
+   "why": "30% more damage with everything the disk hits.",
+   "catch": "It halves the area, so the disk reaches about 2 metres instead of 3. You have to stand close.",
+   "short": "Half the area"
+  },
+  {
+   "kind": "support",
+   "name": "Hourglass",
+   "why": "30% more damage, for a Cooldown of 10 seconds.",
+   "catch": "The Cooldown costs you nothing here. The disk lasts 10 seconds, and you can’t gain its Glory while it’s up.",
+   "short": "A 10-second Cooldown",
+   "orb": "lesser"
+  },
+  {
+   "kind": "support",
+   "name": "Brutality II",
+   "why": "Adds 30% of the hit again as Physical damage.",
+   "catch": "It halves Elemental damage. This skill deals none of its own, so only Fire, Cold or Lightning lines on your weapon would lose by it. One use now costs {cost} Mana, up from {prev.cost}.",
+   "short": "A little more Mana",
+   "orb": "greater"
+  },
+  {
+   "kind": "passive",
+   "name": "Armed to the Teeth",
+   "note": "Its Critical Hit line is for one-handed weapons only. Its Area line widens the disk and is not in the numbers."
+  },
+  {
+   "kind": "passive",
+   "name": "Heavy Weaponry",
+   "note": "Its Stun Buildup line is not in the numbers."
+  },
+  {
+   "kind": "passive",
+   "name": "Unerring Impact"
+  },
+  {
+   "kind": "support",
+   "name": "Chaos Attunement",
+   "why": "Adds a fifth of the hit again as Chaos damage, which this page’s boss doesn’t resist.",
+   "catch": "One use now costs {cost} Mana, up from {prev.cost}. One use pays for the whole disk.",
+   "optional": true,
+   "orb": "perfect"
+  }
+ ],
+ "sockets": [
+  {
+   "skill": "Sandblast",
+   "type": "physical",
+   "supports": "steps"
+  }
+ ],
+ "gear": [
+  {
+   "slot": "weapon",
+   "label": "Weapon",
+   "text": "Two-handed sword with Physical Damage",
+   "sub": "Step {wstep}.",
+   "trade": "weapon"
+  },
+  {
+   "slot": "offhand",
+   "label": "Off hand",
+   "text": "Taken by the two-handed sword"
+  },
+  {
+   "slot": "body",
+   "label": "Body armour",
+   "text": "Life and Resistances",
+   "life": "armour.chest",
+   "linkWord": "body armour"
+  },
+  {
+   "slot": "helmet",
+   "label": "Helmet",
+   "text": "Life and Resistances",
+   "life": "armour.helmet",
+   "linkWord": "helmets"
+  },
+  {
+   "slot": "gloves",
+   "label": "Gloves",
+   "text": "Life and Resistances",
+   "life": "armour.gloves",
+   "linkWord": "gloves"
+  },
+  {
+   "slot": "boots",
+   "label": "Boots",
+   "text": "Life and Resistances",
+   "life": "armour.boots",
+   "linkWord": "boots"
+  },
+  {
+   "slot": "belt",
+   "label": "Belt",
+   "text": "Life and Resistances",
+   "life": "accessory.belt",
+   "linkWord": "belts"
+  },
+  {
+   "slot": "amulet",
+   "label": "Amulet",
+   "text": "Life and Resistances",
+   "life": "accessory.amulet",
+   "linkWord": "amulets"
+  },
+  {
+   "slot": "ring1",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  },
+  {
+   "slot": "ring2",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  }
+ ],
+ "gearNote": "The searches ask only for Life and at least one Resistance. Accuracy on your gear would land more attacks: the sums count none.",
+ "plays": {
+  "steps": [
+   {
+    "name": "Your main attack",
+    "card": "Cyclone",
+    "mark": {
+     "shape": "gem",
+     "type": "physical"
+    },
+    "text": "Hit things with an attack you can use freely, such as {w:Cyclone}. Each hit gives Sandblast {w:Glory}: 10 from a boss, less from anything weaker."
+   },
+   {
+    "name": "Sandblast",
+    "card": "Sandblast",
+    "mark": {
+     "shape": "gem",
+     "type": "physical"
+    },
+    "text": "At 100 {w:Glory}, use it once. The disk stays on you for 10 seconds, so stay close and keep attacking."
+   }
+  ],
+  "note": "Players with two swords use {w:Eviscerate} as the main attack. It needs Frenzy Charges, which this page’s single sword can’t easily get."
+ },
+ "fixes": [
+  {
+   "symptom": "It won’t go off",
+   "fix": "It needs 100 {w:Glory}, and only your attacks’ hits give it. An ordinary monster gives about 1 a hit, a Magic one 2, a Rare one 5 and a boss 10, so save it for Rares and bosses. The Glory drains away if you go 15 seconds without gaining any.",
+   "step": null
+  },
+  {
+   "symptom": "It isn’t up often enough",
+   "fix": "Against one boss it takes ten hits that land: about 9 or 10 seconds with this sword, for a disk that lasts 10. So it is up about half the time. By the game’s text, other Sand Disks you make while it’s up keep it going longer, such as those {w:Cyclone} throws out if you start it from Sand Stance. We count none of that.",
+   "step": null
+  },
+  {
+   "symptom": "It misses a lot",
+   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 hits land. These steps bring that to {last.hitChance}, and Accuracy on gear raises it further. The sums count none.",
+   "step": 8
+  },
+  {
+   "symptom": "You keep dying",
+   "fix": "See Staying alive, below. The disk only works up close, and the steps here add barely any Life and no Resistances.",
+   "step": null
+  }
+ ],
+ "sure": [
+  "Every number here is a sum, not a test. Nobody has played these steps through for us yet. Open any step to see how its number is made.",
+  "The sums are done with Path of Building, a free calculator, for a level {level} {class} with a level {gem} Sandblast, against a boss with 50% Resistances. The two-handed sword is the least the search asks for. The sums count no Accuracy from gear, so once you have some, more of the hits will land than they say. Your Mana is counted as {mana} in all, part of it from stand-in gear. Orb prices are poe.ninja’s, from {priceDate}.",
+  "Every figure is for one disk while it’s up. Against a lone boss that is about half the time by our count, and the Armour has to break first, so over a whole fight take a bit less than half. Attack Speed doesn’t make the disk hit faster.",
+  "From step 2 on, the sums count the boss’s Armour as fully broken. By Path of Building’s data Eroding Sands breaks about 190 to 280 a hit at level 65, and the boss has 2,023, so it takes 8 to 11 hits that land. A boss with more Armour takes longer.",
+  "The calculator ranked what helps most. We picked these steps from its ranking and read them through once. Comet’s page was gone over step by step. This one hasn’t been yet, so treat the order as a first answer."
+ ],
+ "words": [
+  "Sandblast",
+  "Glory",
+  "Armour Break",
+  "Accuracy",
+  "Cyclone",
+  "Eviscerate"
+ ],
+ "counts": "one disk, while it is up, on one enemy whose Armour it has broken. The time spent filling Glory is not in the numbers.",
+ "workedOn": "2026-12-28",
+ "given": "counted while the disk is up and the enemy’s Armour is broken",
+ "listNote": "Damage is what one enemy near you takes each second while the disk is up, against a boss whose Armour the disk has broken (from step 2). Each number counts the steps above it as done. Mana lasts: one use pays for the whole disk, so it doesn’t run out.",
+ "ownMind": {
+  "Sable Edge": "Its Attack Speed does nothing for the disk, so none of that is in the figure.",
+  "War Banner": "Plant it and stay near it. For 10 seconds the disk hits harder and misses less. Your attacks have to build up its Glory before you can plant it again. It takes 30 Spirit. Its Attack Speed does nothing for the disk."
+ }
+}

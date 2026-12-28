@@ -83,7 +83,7 @@ for (const page of pages) {
 
 test('build: one page for each skill file and each item file, all listed as worked out on the home page', () => {
   const all = pages.map(p => p.slug).sort();
-  assert.strictEqual(all.length, 46, 'forty-six page files');
+  assert.strictEqual(all.length, 48, 'forty-eight page files');
   assert.deepStrictEqual(made.built.slice().sort(), all);
   assert.deepStrictEqual(made.skipped, []);
   assert.deepStrictEqual(made.warnings, []);
@@ -597,7 +597,7 @@ test('a unique item that gives a skill says so, and a low-level weapon with no g
 test('skills that help: every worked skill was tried with them, the banner raises every attack and no spell, and each says its catch', () => {
   for (const p of pages.filter(p => p.kind === 'skill')) {
     const banner = p.helps.rows.find(r => r.name === 'War Banner');
-    if (p.use === 'attack') assert.ok(banner && banner.gain > 50, p.slug); else assert.ok(!banner, p.slug);
+    if (p.use === 'attack') assert.ok(banner && banner.gain > (p.upFor ? 30 : 50), p.slug); else assert.ok(!banner, p.slug);
     for (const r of p.helps.rows) {
       assert.ok(r.gain >= 5 && r.text, `${p.slug}: ${r.name}`);
       assert.ok(!p.steps.some(s => s.name.includes(r.name)), `${p.slug}: ${r.name} is already a step`);
@@ -745,12 +745,12 @@ test('thrown and shot skills say how far off the boss stands, and what a longer 
     assert.ok(page.includes(`and ${Math.round(r.hitChance)} from 6 metres`), f);
     assert.ok(page.includes(`From 6 metres the damage is ${Math.round((1 - r.dps / r.way) * 100)}% lower`), f);
   }
-  assert.strictEqual(n, 14);
+  assert.strictEqual(n, 15);
 });
 
 test('every worked skill shows each part of its own tooltip, and says which one the numbers count', () => {
   const all = JSON.parse(fs.readFileSync(path.join(DATA, 'sums', 'tabs.json'), 'utf8'));
-  assert.strictEqual(all.length, 44);
+  assert.strictEqual(all.length, 46);
   for (const x of all) {
     const page = html[x.name.toLowerCase().replace(/ /g, '-') + '.html'];
     const own = page.slice(page.indexOf('class="parts"'));
@@ -780,7 +780,7 @@ const start = id => pages.find(p => p.slug === id).class;
 
 test('full trees: every worked skill has one, it spends no more than its points, and every passive but the jewel\u2019s has a path', () => {
   const linked = (a, b) => treeNodes.get(a).l.includes(b) || treeNodes.get(b).l.includes(a);
-  assert.strictEqual(fs.readdirSync(TREES).length, 44);
+  assert.strictEqual(fs.readdirSync(TREES).length, 46);
   for (const f of fs.readdirSync(TREES)) {
     const d = JSON.parse(fs.readFileSync(path.join(TREES, f), 'utf8'));
     const first = pages.find(p => p.slug === d.id).tree;
@@ -801,6 +801,28 @@ test('full trees: every worked skill has one, it spends no more than its points,
       const last = p.walk[p.walk.length - 1];
       assert.ok(Math.abs(last.d / p.figures.d - 1) < 1e-6 && last.points === all.length, `${d.id}: walking the tree ends on its figure`);
     }
+  }
+});
+
+test('the third, fourth and fifth support say which orb opens their socket', () => {
+  for (const f of fs.readdirSync(path.join(ROOT, 'content')).filter(f => f.endsWith('.json'))) {
+    const c = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', f), 'utf8'));
+    if (c.kind !== 'skill') continue;
+    c.steps.filter(s => s.kind === 'support').forEach((s, i) => { if (i > 1) assert.ok(s.orb, `${f}: ${s.name} is support ${i + 1}`); });
+  }
+});
+
+test('Gas Arrow: half its clouds are counted, on a line of its own, and nothing calls it a skill you can use alone', () => {
+  const page = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'pages', 'gas-arrow.json'), 'utf8'));
+  const text = fs.readFileSync(path.join(ROOT, 'docs', 'gas-arrow.html'), 'utf8');
+  for (const lv of Object.values(page.byLevel)) for (const st of lv.rows) {
+    const l = st.sum.links.find(x => x.key === 'other');
+    assert.ok(l && l.shown === '0.50' && l.label === 'Clouds you set off', st.name);
+  }
+  assert.ok(!text.includes('The last figure is the gap'), 'the half is our count, not a gap');
+  for (const b of ['pathfinder', 'infiltrator']) {
+    const t = fs.readFileSync(path.join(ROOT, 'docs', `build-gas-arrow-${b}.html`), 'utf8');
+    assert.ok(/counting every second cloud/.test(t) && !/2,018 damage a second at level 65, with this skill alone/.test(t), b);
   }
 });
 
@@ -840,8 +862,10 @@ test('builds: the ascendancy passives on the full tree are the sums\u2019 own fi
     seen++;
     const html = fs.readFileSync(path.join(ROOT, 'docs', `build-${b.slug}.html`), 'utf8');
     assert.ok(x.points > 0 && x.points <= 8, x.name);
-    assert.strictEqual(x.with < x.d, html.includes('on the full tree, they cost damage'), x.name + ': a loss is called one');
-    assert.ok(html.includes(`${x.name} from ${Math.round(x.d).toLocaleString('en-US')} to ${Math.round(x.with).toLocaleString('en-US')}`), x.name);
+    const mixed = b.onTree.some(y => y.with < y.d) && b.onTree.some(y => y.with >= y.d);
+    if (mixed) assert.ok(html.includes(`${x.name} ${x.with < x.d ? 'down' : 'up'} from`), x.name + ': says which way it goes');
+    else assert.strictEqual(x.with < x.d, html.includes('on the full tree, they cost damage'), x.name + ': a loss is called one');
+    assert.ok(html.replace(/ (up|down) from/g, ' from').includes(`${x.name} from ${Math.round(x.d).toLocaleString('en-US')} to ${Math.round(x.with).toLocaleString('en-US')}`), x.name);
   }
-  assert.equal(seen, 10);
+  assert.equal(seen, 12);
 });

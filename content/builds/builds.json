@@ -248,7 +248,7 @@
     {
      "name": "Sandblast",
      "share": 79,
-     "text": "Your hits build Glory. At full Glory, a disk of sand circles you and grinds down whatever is near.",
+     "text": "Your hits build Glory. At full Glory, a disk of sand circles you and grinds down whatever is near. With the support gem Eroding Sands it breaks Armour too, which is what the gains here count.",
      "early": false
     },
     {
@@ -290,7 +290,7 @@
    "missing": [
     "Where to find the Strength and Dexterity two big swords ask for",
     "How fast you gain Frenzy Charges, so how often you can use Eviscerate",
-    "Sandblast’s damage: Path of Building shows none for it",
+    "How often Sandblast’s disk is up in a real fight. Against a lone boss we count about half the time",
     "Staying alive in maps"
    ],
    "uniques": [],
@@ -299,7 +299,7 @@
     "head": "The second sword",
     "lines": [
      "The passive {w:Giant's Blood} lets you hold a two-handed sword in each hand. From the end of Eviscerate’s steps it is {second-sword.eviscerate.points} more points.",
-     "By our sums a second sword like the first adds {second-sword.eviscerate.gain}% to Eviscerate, which strikes with both, and {second-sword.engage.gain}% to Engage.",
+     "By our sums a second sword like the first adds {second-sword.eviscerate.gain}% to Eviscerate, which strikes with both, {second-sword.engage.gain}% to Engage and {second-sword.sandblast.gain}% to Sandblast, whose disk hits with both.",
      "The passive also triples what a sword asks for. The one in our sums then needs {asks}. Even if every small passive that lets you choose goes to those, gear has to bring {left} of that."
     ]
    }
@@ -381,13 +381,13 @@
     {
      "name": "Gas Arrow",
      "share": 66,
-     "text": "A cloud of poison gas that explodes when a Detonator skill hits it.",
+     "text": "A cloud of poison gas. The blast when a Detonator skill hits it is most of the damage. None of the skills below is one by itself, so add Fire Trap until you have Leave No Trace.",
      "early": false
     },
     {
      "name": "Blazing Vortex",
      "share": 67,
-     "text": "A fiery whirl on the ground that burns and slows what stands in it.",
+     "text": "A fiery whirl on the ground that burns and slows what stands in it. By its text, an arrow you shoot into it comes back out as a ring of copies.",
      "early": false
     },
     {
@@ -400,7 +400,8 @@
      "name": "Frost Bomb",
      "share": 54,
      "text": "Pulses that wear down the same Resistances.",
-     "early": false
+     "early": false,
+     "say": "With Elemental Weakness up it adds nothing more."
     }
    ],
    "nodes": [
@@ -413,6 +414,11 @@
      "name": "Expert Planning",
      "text": "One more use of every skill with a cooldown, and they come back faster.",
      "share": 84
+    },
+    {
+     "name": "Leave No Trace",
+     "text": "Most Fire skills that hit an area then set gas off. By their tags that takes in Elemental Weakness and Gas Arrow itself, but nobody has tried it for us. What they set off deals 20% more damage, which isn’t in our numbers. We found this in the game’s text, not in a count of players.",
+     "share": null
     }
    ],
    "weapon": "A bow and quiver, on 40% of them. A bow and a wand is on 26%.",
@@ -422,8 +428,10 @@
     "links": []
    },
    "missing": [
-    "The damage. The cloud, the explosion and the fire each work differently, and we haven’t settled how often each one lands",
-    "Support gems and passives",
+    "How a Shadow gets there. Our Gas Arrow steps are for a Ranger, who starts nearer the bow passives",
+    "Whether Gas Arrow or Elemental Weakness really sets the gas off with Leave No Trace",
+    "What Blazing Vortex’s copies add. They could be a lot, and nobody has counted them for us",
+    "Support gems for the other three skills",
     "Staying alive in maps"
    ],
    "uniques": [
@@ -713,13 +721,13 @@
     {
      "name": "Gas Arrow",
      "share": 35,
-     "text": "A cloud of poison gas that explodes when a Detonator skill hits it.",
+     "text": "A cloud of poison gas. The blast when a Detonator skill hits it is most of the damage. None of the skills below is one: add Fire Trap, or another skill with that tag.",
      "early": false
     },
     {
      "name": "Blazing Vortex",
      "share": 35,
-     "text": "A fiery whirl on the ground that burns and slows what stands in it.",
+     "text": "A fiery whirl on the ground that burns and slows what stands in it. By its text, an arrow you shoot into it comes back out as a ring of copies.",
      "early": false
     },
     {
@@ -738,7 +746,7 @@
    "nodes": [
     {
      "name": "Overwhelming Toxicity",
-     "text": "Twice as many of your Poisons can work on one enemy, but each lasts half as long. On Poisonburst Arrow alone it costs damage: at our numbers its Poisons run out before enough of them pile up.",
+     "text": "Twice as many of your Poisons can work on one enemy, but each lasts half as long. On Poisonburst Arrow alone it costs damage: at our numbers its Poisons run out before enough of them pile up. It does nothing for Gas Arrow, which gains only from the small passives on the way.",
      "share": null
     },
     {
@@ -759,8 +767,8 @@
     ]
    },
    "missing": [
-    "Gas Arrow’s damage. The cloud, the explosion and the poison each work differently, and we haven’t settled how often each one lands",
-    "Support gems for the other three skills",
+    "What Blazing Vortex’s copies add. They could be a lot, and nobody has counted them for us",
+    "Support gems for the other two skills",
     "Staying alive in maps"
    ],
    "uniques": [

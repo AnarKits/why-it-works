@@ -30,6 +30,9 @@ def orb_cost(kind):
 
 
 PIECES = J('concept', 'lists', 'pieces.json')
+for x in PIECES:
+    # a game tag whose opening bracket was lost on the way (“Projectile|Projectiles]”): the word shown in game is the second one
+    x['lines'] = [re.sub(r'\w+\|(\w+)\]', r'\1', l) for l in x['lines']]
 BY = {}
 for x in PIECES:
     BY.setdefault(x['name'], []).append(x)
@@ -78,6 +81,8 @@ def fac(v):
 
 def amt(v):
     """An amount as a visitor keys it: a whole number, or one decimal where rounding would throw the sum off."""
+    if 0 < v < 4 and abs(round(v, 1) - v) / v > 0.0015:   # a small hit many times a second: one decimal loses too much
+        return f'{v:.2f}'
     if v and abs(round(v) - v) / abs(v) > 0.0015:
         return f'{v:,.1f}'
     return n(v)
@@ -194,6 +199,8 @@ def resist_words(t, weapon_word):
     if typ == 'Physical':
         if abs(eff - 1) < 0.005:
             return {'mult': 1.0, 'words': 'none of it', 'note': 'its Armour takes nothing off a hit this size', 'armour': True}
+        if eff > 1:
+            return {'mult': round(eff, 3), 'words': f'none of it, and it lands {round((eff - 1) * 100)}% harder', 'note': 'the boss’s Armour is fully broken: it stops nothing, and Physical hits land harder', 'armour': True}
         return {'mult': round(eff, 3), 'words': f'{round((1 - eff) * 100)}% of it', 'note': 'the boss’s Armour: it takes more off small hits than big ones', 'armour': True}
     er, pen = t.get('enemyRes') or 0, t.get('pen') or 0
     if er < 0:
@@ -258,7 +265,7 @@ def make_sum(r, prev, skill, weapon_word, use, step_names, other=None, armour=No
                       'inc': round(inc, 4), 'incPct': round((inc - 1) * 100),
                       'incParts': parts(t.get('incParts', []), weapon_word, step_names),
                       'more': round(more, 4), 'moreParts': parts(t.get('moreParts', []), weapon_word, step_names, mult=True),
-                      'resist': resist_words(t, weapon_word), 'avg': round(t['avg'], 1), 'simple': bool(t.get('plain'))})
+                      'resist': resist_words(t, weapon_word), 'avg': round(t['avg'], 1 if t['avg'] >= 4 else 2), 'simple': bool(t.get('plain'))})
     types.sort(key=lambda t: -t['avg'])
     s = {'result': dv(r['dps']), 'use': use,
          'hitLabel': f"{skill} at level {r.get('gemLevel')} hits for",
@@ -337,7 +344,7 @@ def make_sum(r, prev, skill, weapon_word, use, step_names, other=None, armour=No
         link('hitChance', 'Chance to hit', '×', s['hitChance'] / 100, f"{s['hitChance'] / 100:.2f}", f"{s['hitChance']} in 100 attacks land")
     if not dot:
         run /= r['time']
-        link('time', 'Cast time' if use == 'cast' else 'Attack time', '÷', round(r['time'], 3), secs(r['time']), f'seconds for one use, all {strikes:g} strikes' if strikes > 1 else f'seconds for one {unit}' + (', the draw included' if r.get('hold') else ''), better_high=False)
+        link('time', 'Between hits' if r.get('upFor') else 'Cast time' if use == 'cast' else 'Attack time', '÷', round(r['time'], 3), secs(r['time']), f'seconds from one hit to the next. Attack Speed doesn’t change it' if r.get('upFor') else f'seconds for one use, all {strikes:g} strikes' if strikes > 1 else f'seconds for one {unit}' + (', the draw included' if r.get('hold') else ''), better_high=False)
     if strikes > 1:
         run *= strikes
         link('strikes', 'Strikes in one use', '×', strikes, f'{strikes:g}', f'{strikes:g} strikes when one use spends 3 Frenzy Charges and every strike goes to the same enemy')
@@ -438,6 +445,8 @@ def fill(text, ctx):
             return f'{v:.1f}'.rstrip('0').rstrip('.') if (v := row['duration']) else '?'
         if field == 'pen':
             return str(round(max(row['types'], key=lambda t: t['avg']).get('pen') or 0))
+        if field == 'useTime':
+            return secs(row['useTime'])
         if field == 'hitChance':
             return str(round(row['hitChance']))
         v = row[field]
@@ -680,7 +689,7 @@ def make_skill(c):
         for i, (s, r) in enumerate(zip(steps_c, rows)):
             ctx = {**base_ctx, 'i': i}
             sm = make_sum(r, prev_sum, c['name'], c['weaponWord'], c.get('use', 'attack'), step_names,
-                          (c['otherLabel'], c['otherDetail'], 1.25) if c.get('otherFrom') and i + 1 >= c['otherFrom'] else None, armour)
+                          (c['otherLabel'], c['otherDetail'], c.get('otherTimes', 1.25)) if c.get('otherFrom') and i + 1 >= c['otherFrom'] else None, armour)
             orb = s.get('orb')
             ex_step = orb_cost(orb) if orb else s.get('ex', 0)
             ex_total += ex_step
@@ -720,7 +729,7 @@ def make_skill(c):
                 costs = costs or f"{pts} passive points" + (" from where a " + c['class'] + " starts." if not any(x['kind'] == 'passive' for x in steps_c[:i]) else " more.")
                 short = short or f"{pts} points"
             row = {'dps': dv(r['dps']), 'adds': adds, 'bare': i == 0 and s['kind'] in ('partner',),
-                   'time': round(r['time'], 2), 'cost': round(r['cost']), 'lasts': round(r['lasts']) if r['lasts'] >= 0 else -1,
+                   'time': round(r.get('useTime') or r['time'], 2), 'cost': round(r['cost']), 'lasts': round(r['lasts']) if r['lasts'] >= 0 else -1,
                    'points': r['points'], 'ex': ex_total, 'costs': costs, 'short': fill(short, ctx),
                    'why': fill(why, ctx), 'catch': fill(catch, ctx), 'note': fill(s.get('note'), ctx), 'onTheWay': way,
                    'get': s.get('get') or ({'support': f"You make a support gem from an Uncut Support Gem, and socket it into {c['name']}.", 'passive': 'You’ll find it on the passive tree.'}.get(s['kind'])),
@@ -810,7 +819,7 @@ def make_skill(c):
         del tree['ids']
     return {'slug': c['slug'], 'kind': 'skill', 'name': c['name'], 'class': c['class'],
             'mark': {'shape': 'gem', 'type': c['type']}, 'lead': c['lead'], 'use': c.get('use', 'attack'),
-            'overTime': bool(rows[-1].get('dot')), 'burst': round(rows[-1]['strikes']) if rows[-1].get('strikes') else None,
+            'given': c.get('given'), 'listNote': c.get('listNote'), 'upFor': rows[-1].get('upFor'), 'overTime': bool(rows[-1].get('dot')), 'burst': round(rows[-1]['strikes']) if rows[-1].get('strikes') else None,
             'status': {'label': 'paper', 'workedOn': c.get('workedOn', WORKED_ON), 'gameVersion': GAME, 'review': c.get('review', 'light'), 'note': c.get('statusNote'),
                        'except': [{'n': x['n'], 'label': x['status']} for x in out_steps if x['status'] != 'paper']},
             'levels': levels, 'weaponWord': c['weaponWord'], 'steps': out_steps, 'byLevel': by_level,
@@ -1011,10 +1020,15 @@ def attributes_fact(a):
 ADDS_LEAST = 3  # percent: under this a passive's share of the damage is not worth a line
 
 
+def own_class(b, k):
+    """Is this skill worked out, and for the class that plays this build? The passives of another class can't be added to its sums."""
+    return os.path.exists(os.path.join(ROOT, 'content', k + '.json')) and J('content', k + '.json')['class'] == b['cls']
+
+
 def ascendancy_adds(b, sums):
     """What each ascendancy passive of a build adds to its worked skills, in whole percent, less what the passives on the way add."""
     worked = [(x['name'], re.sub(r'[^a-z0-9]+', '-', x['name'].lower().replace("'", ''))) for x in b['parts']]
-    worked = [(n, k) for n, k in worked if os.path.exists(os.path.join(ROOT, 'content', k + '.json'))]
+    worked = [(n, k) for n, k in worked if own_class(b, k)]
     shown = {x['name']: x for x in b['nodes']}
     for name, k in worked:
         d = sums.get(k)
@@ -1062,7 +1076,7 @@ def make_builds():
         b['onTree'] = []
         for y in b['parts']:
             k = re.sub(r'[^a-z0-9]+', '-', y['name'].lower().replace("'", ''))
-            if not b['nodes'] or not os.path.exists(os.path.join(ROOT, 'data', 'sums', 'treeasc', k + '.json')):
+            if not b['nodes'] or not own_class(b, k) or not os.path.exists(os.path.join(ROOT, 'data', 'sums', 'treeasc', k + '.json')):
                 continue
             q, full = J('data', 'sums', 'treeasc', k + '.json'), J('data', 'sums', 'tree', k + '.json')['plans'][0]['figures']['d']
             assert q['ascendancy'] == b['asc'] and abs(q['before']['d'] - full) < 1e-6 * full and sorted(q['names'] + list(q['over'])) == sorted(x['name'] for x in b['nodes']), ('run run-treeasc.sh again', k)
@@ -1148,7 +1162,7 @@ def tried_on_page(c, words, start, level):
         cd = card(r['name'])
         assert cd and cd['kind'] == 'Unique item', ('no wording for', r['name'])
         words[r['name']] = cd
-        out.append({'name': r['name'], 'slot': 'Quiver' if r['type'] == 'Quiver' else place.get(r['slot'], r['slot']), 'gain': f'+{g}%', 'mind': mind[r['name']] or None,
+        out.append({'name': r['name'], 'slot': 'Quiver' if r['type'] == 'Quiver' else place.get(r['slot'], r['slot']), 'gain': f'+{g}%', 'mind': (c.get('ownMind') or {}).get(r['name'], mind[r['name']]) or None,
                     'lasts': [round(d['lasts']) if 0 < d['lasts'] < 90 else None, round(r['lasts'])] if 0 < r['lasts'] <= 60 and (d['lasts'] < 0 or r['lasts'] < d['lasts'] * 0.7) else None,
                     'trade': {'label': 'Find it on the trade site', 'query': unique_query(r['name'], r['base'])}})
         if len(out) == 5:
@@ -1171,7 +1185,7 @@ def helps_of(c, start):
         only = x.get('only') or {}
         if g < HELPS_LEAST or ('type' in only and c['type'] not in only['type']) or ('slug' in only and c['slug'] not in only['slug']):
             continue
-        out.append({'name': r['name'], 'type': x['type'], 'gain': g, 'text': x['text']})
+        out.append({'name': r['name'], 'type': x['type'], 'gain': g, 'text': (c.get('ownMind') or {}).get(r['name'], x['text'])})
     return sorted(out, key=lambda x: (-x['gain'], x['name']))
 
 
