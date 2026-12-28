@@ -30,7 +30,7 @@ function jewelsPage(data) {
 <p class="status">${esc(T.status(data.level))}</p>
 </div>
 ${panel('short', T.shortHead, `<div class="sure"><p>${P.rich(T.short(won, data.rows.length), ctx)}</p><p>${esc(T.fresh)}</p><p>${esc(T.other)}</p></div>`)}
-${panel('skills', T.rowsHead, `<p class="panel-line">${esc(T.points(points))}</p>\n<ul class="suits">${rows}</ul>`, T.rowsNote)}
+${panel('skills', T.rowsHead, `<p class="panel-line">${esc(T.points(points))}</p>\n<ul class="suits">${rows}</ul>\n<p class="panel-foot">${esc(T.costs)}</p>`, T.rowsNote)}
 ${panel('opens', T.opensHead, `<p class="panel-line">${esc(T.opensLine)}</p>\n<details class="q"><summary><span>${esc(T.opensAll(data.rings.length))}</span></summary><div class="q-a"><dl class="lv">${rings}</dl></div></details>`)}
 ${panel('get', T.getHead, `<div class="sure"><p>${esc(T.get)}</p><p>${P.outLink(data.trade.url, data.trade.label)}</p></div>`)}
 ${panel('meta', T.metaHead, `<div class="sure"><p>${P.rich(T.meta, ctx)}</p></div>`)}

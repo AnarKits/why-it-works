@@ -1,6 +1,33 @@
 {
-  "atSocket":1143.0200343675,
   "class":"Duelist",
+  "fresh":{
+    "jewel":1626.7225238291,
+    "plain":{
+      "dps":1936.4232682866,
+      "spare":0,
+      "took":[{
+          "after":1216.7384483876,
+          "name":"Melee Damage",
+          "points":1,
+          "type":"Normal"
+        },{
+          "after":1291.7665136918,
+          "name":"Attack Damage",
+          "points":1,
+          "type":"Normal"
+        },{
+          "after":1866.1561800549,
+          "name":"Overwhelm",
+          "points":8,
+          "type":"Notable"
+        },{
+          "after":1936.4232682866,
+          "name":"Melee Accuracy",
+          "points":1,
+          "type":"Normal"
+        }]
+    }
+  },
   "id":"engage",
   "level":65,
   "owned":{
@@ -20,31 +47,6 @@
         }]
     },
     "start":1143.0200343675
-  },
-  "plain":{
-    "dps":1936.4232682866,
-    "spare":0,
-    "took":[{
-        "after":1216.7384483876,
-        "name":"Melee Damage",
-        "points":1,
-        "type":"Normal"
-      },{
-        "after":1291.7665136918,
-        "name":"Attack Damage",
-        "points":1,
-        "type":"Normal"
-      },{
-        "after":1866.1561800549,
-        "name":"Overwhelm",
-        "points":8,
-        "type":"Notable"
-      },{
-        "after":1936.4232682866,
-        "name":"Melee Accuracy",
-        "points":1,
-        "type":"Normal"
-      }]
   },
   "points":11,
   "radius":"Small",
@@ -628,6 +630,12 @@
       "took":[]
     }],
   "skill":"Engage",
+  "sockets":[{
+      "jewel":1626.7225238291,
+      "keystone":"Resonance",
+      "plain":1456.989774099,
+      "socket":60735
+    }],
   "start":1143.0200343675,
   "toSocket":7
 }

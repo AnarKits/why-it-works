@@ -1,12 +1,10 @@
 {
-  "atSocket":460.469017855,
   "class":"Witch",
-  "id":"contagion",
-  "level":65,
-  "owned":{
+  "fresh":{
+    "jewel":625.68248418133,
     "plain":{
-      "dps":528.129771499,
-      "spare":0,
+      "dps":646.536090376,
+      "spare":1,
       "took":[{
           "after":479.263671645,
           "name":"Spell and Minion Damage",
@@ -18,48 +16,42 @@
           "points":1,
           "type":"Normal"
         },{
+          "after":513.094048467,
+          "name":"Spell and Minion Damage",
+          "points":1,
+          "type":"Normal"
+        },{
           "after":528.129771499,
           "name":"Spell and Minion Damage",
-          "points":2,
+          "points":1,
           "type":"Normal"
+        },{
+          "after":543.165494531,
+          "name":"Spell and Minion Damage",
+          "points":1,
+          "type":"Normal"
+        },{
+          "after":646.536090376,
+          "name":"Potent Incantation",
+          "points":7,
+          "type":"Notable"
+        }]
+    }
+  },
+  "id":"contagion",
+  "level":65,
+  "owned":{
+    "plain":{
+      "dps":569.478009837,
+      "spare":0,
+      "took":[{
+          "after":569.478009837,
+          "name":"Sacrificial Blood",
+          "points":4,
+          "type":"Notable"
         }]
     },
     "start":460.469017855
-  },
-  "plain":{
-    "dps":646.536090376,
-    "spare":1,
-    "took":[{
-        "after":479.263671645,
-        "name":"Spell and Minion Damage",
-        "points":1,
-        "type":"Normal"
-      },{
-        "after":498.058325435,
-        "name":"Chaos Damage",
-        "points":1,
-        "type":"Normal"
-      },{
-        "after":513.094048467,
-        "name":"Spell and Minion Damage",
-        "points":1,
-        "type":"Normal"
-      },{
-        "after":528.129771499,
-        "name":"Spell and Minion Damage",
-        "points":1,
-        "type":"Normal"
-      },{
-        "after":543.165494531,
-        "name":"Spell and Minion Damage",
-        "points":1,
-        "type":"Normal"
-      },{
-        "after":646.536090376,
-        "name":"Potent Incantation",
-        "points":7,
-        "type":"Notable"
-      }]
   },
   "points":13,
   "radius":"Small",
@@ -291,12 +283,12 @@
           "type":"Notable"
         }]
     },{
-      "dps":464.227948613,
+      "dps":466.107413992,
       "keystone":"Giant's Blood",
       "notables":["Brute Strength","Enraged Reaver","Glorious Anticipation","Shockproof"],
       "spare":3,
       "took":[{
-          "after":464.227948613,
+          "after":466.107413992,
           "lines":["10% reduced maximum Mana","1% increased Damage per 15 Strength"],
           "name":"Brute Strength",
           "type":"Notable"
@@ -453,6 +445,17 @@
       "took":[]
     }],
   "skill":"Contagion",
+  "sockets":[{
+      "jewel":625.68248418133,
+      "keystone":"Withering Disintegration",
+      "plain":569.478009837,
+      "socket":25970
+    },{
+      "jewel":625.68248418133,
+      "keystone":"Withering Disintegration",
+      "plain":528.129771499,
+      "socket":60028
+    }],
   "start":460.469017855,
   "toSocket":9
 }

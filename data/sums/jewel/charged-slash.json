@@ -1,6 +1,28 @@
 {
-  "atSocket":1392.7090022479,
   "class":"Duelist",
+  "fresh":{
+    "jewel":1878.6748839138,
+    "plain":{
+      "dps":2169.0474624077,
+      "spare":0,
+      "took":[{
+          "after":1630.3059920137,
+          "name":"Unerring Impact",
+          "points":3,
+          "type":"Notable"
+        },{
+          "after":1706.602822259,
+          "name":"Attack Damage",
+          "points":1,
+          "type":"Normal"
+        },{
+          "after":2169.0474624077,
+          "name":"Curved Weapon",
+          "points":7,
+          "type":"Notable"
+        }]
+    }
+  },
   "id":"charged-slash",
   "level":65,
   "owned":{
@@ -20,26 +42,6 @@
         }]
     },
     "start":1392.7090022479
-  },
-  "plain":{
-    "dps":2169.0474624077,
-    "spare":0,
-    "took":[{
-        "after":1630.3059920137,
-        "name":"Unerring Impact",
-        "points":3,
-        "type":"Notable"
-      },{
-        "after":1706.602822259,
-        "name":"Attack Damage",
-        "points":1,
-        "type":"Normal"
-      },{
-        "after":2169.0474624077,
-        "name":"Curved Weapon",
-        "points":7,
-        "type":"Notable"
-      }]
   },
   "points":11,
   "radius":"Small",
@@ -708,6 +710,12 @@
       "took":[]
     }],
   "skill":"Charged Slash",
+  "sockets":[{
+      "jewel":1878.6748839138,
+      "keystone":"Arcane Archery",
+      "plain":1706.602822259,
+      "socket":60735
+    }],
   "start":1392.7090022479,
   "toSocket":7
 }

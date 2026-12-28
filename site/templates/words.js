@@ -306,7 +306,7 @@ const BUILDS = {
   nodesHead: asc => `From the ${asc} tree`,
   itemsHead: 'Unique item, if you find it',
   olderHead: 'Did it work before 1.0?',
-  played: (pct, n, plural, date) => `${n} characters were ${plural} on ${date}, ${pct}% of those counted. The skills above are the ones most of them share, so few will match this list exactly.`,
+  played: (pct, n, plural, date) => `${n} characters were ${plural} on ${date}, ${pct}% of those counted. The skills above are the ones we picked out, with the share using each, so few will match this list exactly.`,
   missing: 'Not worked out yet:',
 };
 
@@ -321,11 +321,12 @@ const JEWELS = {
   status: level => `Adds up on paper. Level ${level}, damage only, on top of each skill’s own steps.`,
   rowsHead: 'With a socket already on your tree',
   rowsNote: 'damage, against ordinary passives',
-  points: n => `Both sides spend the same ${n} points.`,
+  points: n => `Both sides may spend up to ${n} points. Where two sockets are equally near, this is the one where the jewel does worse.`,
   version: k => `The ${k} version`,
   takes: (names, small) => [names.join(', '), small ? `${small} small passive${small === 1 ? '' : 's'}` : ''].filter(Boolean).join(' and '),
   against: (a, b) => `${a} a second, against ${b}`,
   same: 'about even',
+  costs: 'Some of these passives also cost you something, such as Life. Read each one before you take it.',
   opensHead: 'What each version opens',
   opensLine: 'Each From Nothing names one keystone. These are the notable passives around it. You don’t need the keystone itself.',
   opensAll: n => `All ${n} versions`,
@@ -333,7 +334,7 @@ const JEWELS = {
   get: 'The search shows every version, so check the keystone in its text before you buy. We don’t know which are common.',
   metaHead: 'Controlled Metamorphosis',
   meta: '{w:Controlled Metamorphosis} works around the socket it sits in, not around a keystone, and it costs you Resistances. What it is worth isn’t worked out yet.',
-  sure: ['Every number here is a sum, not a test. Nobody has played it for us yet.', 'Path of Building picked the best passives one at a time, for damage alone. A tree that has already taken the good ones nearby gains less.', 'Only the nearest socket was tried for each skill, and only our own short trees of 14 to 27 points. A full endgame tree may come out differently.'],
+  sure: ['Every number here is a sum, not a test. Nobody has played it for us yet.', 'Path of Building picked the best passives one at a time, for damage alone. A tree that has already taken the good ones nearby gains less.', 'Only the nearest sockets were tried for each skill, and only our own short trees of 14 to 27 points. A full endgame tree may come out differently.'],
 };
 
 module.exports = Object.assign({}, GLOSSARY, WORKING, STAND_IN, { BUILDS, JEWELS, GLOSSARY, WORKING, STAND_IN, HOW, PLAYED, ASK, NOT_FOUND });

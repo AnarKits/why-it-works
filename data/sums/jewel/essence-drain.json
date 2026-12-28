@@ -1,6 +1,43 @@
 {
-  "atSocket":2858.55493077,
   "class":"Witch",
+  "fresh":{
+    "jewel":3934.3550325493,
+    "plain":{
+      "dps":4013.644474224,
+      "spare":1,
+      "took":[{
+          "after":2975.23064223,
+          "name":"Spell and Minion Damage",
+          "points":1,
+          "type":"Normal"
+        },{
+          "after":3091.90635369,
+          "name":"Chaos Damage",
+          "points":1,
+          "type":"Normal"
+        },{
+          "after":3185.246922858,
+          "name":"Spell and Minion Damage",
+          "points":1,
+          "type":"Normal"
+        },{
+          "after":3278.587492026,
+          "name":"Spell and Minion Damage",
+          "points":1,
+          "type":"Normal"
+        },{
+          "after":3371.928061194,
+          "name":"Spell and Minion Damage",
+          "points":1,
+          "type":"Normal"
+        },{
+          "after":4013.644474224,
+          "name":"Potent Incantation",
+          "points":7,
+          "type":"Notable"
+        }]
+    }
+  },
   "id":"essence-drain",
   "level":65,
   "owned":{
@@ -15,41 +52,6 @@
         }]
     },
     "start":2858.55493077
-  },
-  "plain":{
-    "dps":4013.644474224,
-    "spare":1,
-    "took":[{
-        "after":2975.23064223,
-        "name":"Spell and Minion Damage",
-        "points":1,
-        "type":"Normal"
-      },{
-        "after":3091.90635369,
-        "name":"Chaos Damage",
-        "points":1,
-        "type":"Normal"
-      },{
-        "after":3185.246922858,
-        "name":"Spell and Minion Damage",
-        "points":1,
-        "type":"Normal"
-      },{
-        "after":3278.587492026,
-        "name":"Spell and Minion Damage",
-        "points":1,
-        "type":"Normal"
-      },{
-        "after":3371.928061194,
-        "name":"Spell and Minion Damage",
-        "points":1,
-        "type":"Normal"
-      },{
-        "after":4013.644474224,
-        "name":"Potent Incantation",
-        "points":7,
-        "type":"Notable"
-      }]
   },
   "points":13,
   "radius":"Small",
@@ -281,12 +283,12 @@
           "type":"Notable"
         }]
     },{
-      "dps":2881.890073062,
+      "dps":2893.557644208,
       "keystone":"Giant's Blood",
       "notables":["Brute Strength","Enraged Reaver","Glorious Anticipation","Shockproof"],
       "spare":3,
       "took":[{
-          "after":2881.890073062,
+          "after":2893.557644208,
           "lines":["10% reduced maximum Mana","1% increased Damage per 15 Strength"],
           "name":"Brute Strength",
           "type":"Notable"
@@ -443,6 +445,17 @@
       "took":[]
     }],
   "skill":"Essence Drain",
+  "sockets":[{
+      "jewel":3934.3550325493,
+      "keystone":"Withering Disintegration",
+      "plain":3535.274057238,
+      "socket":25970
+    },{
+      "jewel":3934.3550325493,
+      "keystone":"Withering Disintegration",
+      "plain":3278.587492026,
+      "socket":60028
+    }],
   "start":2858.55493077,
   "toSocket":9
 }

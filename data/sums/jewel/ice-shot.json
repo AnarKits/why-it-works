@@ -1,6 +1,43 @@
 {
-  "atSocket":1277.4224969643,
   "class":"Ranger",
+  "fresh":{
+    "jewel":1821.3638566815,
+    "plain":{
+      "dps":2055.3867723288,
+      "spare":2,
+      "took":[{
+          "after":1609.8784985797,
+          "name":"Careful Aim",
+          "points":3,
+          "type":"Notable"
+        },{
+          "after":1682.094423169,
+          "name":"Projectile Damage",
+          "points":1,
+          "type":"Normal"
+        },{
+          "after":1826.0082372029,
+          "name":"Projectile Damage",
+          "points":2,
+          "type":"Normal"
+        },{
+          "after":1940.131439301,
+          "name":"Projectile Damage",
+          "points":2,
+          "type":"Normal"
+        },{
+          "after":1997.7591058149,
+          "name":"Attack Speed",
+          "points":1,
+          "type":"Normal"
+        },{
+          "after":2055.3867723288,
+          "name":"Attack Speed",
+          "points":1,
+          "type":"Normal"
+        }]
+    }
+  },
   "id":"ice-shot",
   "level":65,
   "owned":{
@@ -20,41 +57,6 @@
         }]
     },
     "start":1277.4224969643
-  },
-  "plain":{
-    "dps":2055.3867723288,
-    "spare":2,
-    "took":[{
-        "after":1609.8784985797,
-        "name":"Careful Aim",
-        "points":3,
-        "type":"Notable"
-      },{
-        "after":1682.094423169,
-        "name":"Projectile Damage",
-        "points":1,
-        "type":"Normal"
-      },{
-        "after":1826.0082372029,
-        "name":"Projectile Damage",
-        "points":2,
-        "type":"Normal"
-      },{
-        "after":1940.131439301,
-        "name":"Projectile Damage",
-        "points":2,
-        "type":"Normal"
-      },{
-        "after":1997.7591058149,
-        "name":"Attack Speed",
-        "points":1,
-        "type":"Normal"
-      },{
-        "after":2055.3867723288,
-        "name":"Attack Speed",
-        "points":1,
-        "type":"Normal"
-      }]
   },
   "points":12,
   "radius":"Small",
@@ -698,6 +700,17 @@
       "took":[]
     }],
   "skill":"Ice Shot",
+  "sockets":[{
+      "jewel":1648.8717724787,
+      "keystone":"Arcane Archery",
+      "plain":1682.094423169,
+      "socket":60735
+    },{
+      "jewel":1821.3638566815,
+      "keystone":"Arcane Archery",
+      "plain":1821.014222527,
+      "socket":31683
+    }],
   "start":1277.4224969643,
   "toSocket":8
 }

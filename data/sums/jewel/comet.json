@@ -1,6 +1,58 @@
 {
-  "atSocket":3092.81,
   "class":"Sorceress",
+  "fresh":{
+    "jewel":3826.7920833333,
+    "plain":{
+      "dps":4232.8764166667,
+      "spare":0,
+      "took":[{
+          "after":3219.7160625,
+          "name":"Spell Damage",
+          "points":1,
+          "type":"Normal"
+        },{
+          "after":3472.9678958333,
+          "name":"Spell and Minion Damage",
+          "points":2,
+          "type":"Normal"
+        },{
+          "after":3599.0335208333,
+          "name":"Spell and Minion Damage",
+          "points":1,
+          "type":"Normal"
+        },{
+          "after":3708.2903958333,
+          "name":"Elemental Damage",
+          "points":1,
+          "type":"Normal"
+        },{
+          "after":3817.5472708333,
+          "name":"Elemental Damage",
+          "points":1,
+          "type":"Normal"
+        },{
+          "after":3926.2438541667,
+          "name":"Elemental Damage",
+          "points":1,
+          "type":"Normal"
+        },{
+          "after":4027.6566458333,
+          "name":"Spell Damage",
+          "points":1,
+          "type":"Normal"
+        },{
+          "after":4129.1942083333,
+          "name":"Cast Speed",
+          "points":1,
+          "type":"Normal"
+        },{
+          "after":4232.8764166667,
+          "name":"Spell Damage",
+          "points":1,
+          "type":"Normal"
+        }]
+    }
+  },
   "id":"comet",
   "level":65,
   "owned":{
@@ -25,56 +77,6 @@
         }]
     },
     "start":3092.81
-  },
-  "plain":{
-    "dps":4232.8764166667,
-    "spare":0,
-    "took":[{
-        "after":3219.7160625,
-        "name":"Spell Damage",
-        "points":1,
-        "type":"Normal"
-      },{
-        "after":3472.9678958333,
-        "name":"Spell and Minion Damage",
-        "points":2,
-        "type":"Normal"
-      },{
-        "after":3599.0335208333,
-        "name":"Spell and Minion Damage",
-        "points":1,
-        "type":"Normal"
-      },{
-        "after":3708.2903958333,
-        "name":"Elemental Damage",
-        "points":1,
-        "type":"Normal"
-      },{
-        "after":3817.5472708333,
-        "name":"Elemental Damage",
-        "points":1,
-        "type":"Normal"
-      },{
-        "after":3926.2438541667,
-        "name":"Elemental Damage",
-        "points":1,
-        "type":"Normal"
-      },{
-        "after":4027.6566458333,
-        "name":"Spell Damage",
-        "points":1,
-        "type":"Normal"
-      },{
-        "after":4129.1942083333,
-        "name":"Cast Speed",
-        "points":1,
-        "type":"Normal"
-      },{
-        "after":4232.8764166667,
-        "name":"Spell Damage",
-        "points":1,
-        "type":"Normal"
-      }]
   },
   "points":10,
   "radius":"Small",
@@ -623,6 +625,12 @@
       "took":[]
     }],
   "skill":"Comet",
+  "sockets":[{
+      "jewel":3826.7920833333,
+      "keystone":"Conduit",
+      "plain":3915.3181666667,
+      "socket":28544
+    }],
   "start":3092.81,
   "toSocket":6
 }

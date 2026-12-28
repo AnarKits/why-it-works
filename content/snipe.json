@@ -65,7 +65,7 @@
    "kind": "support",
    "name": "Brutality II",
    "why": "Adds 30% of the hit again as Physical damage.",
-   "catch": "It halves Elemental damage, and against a Frozen enemy the game turns the explosion into Cold. Take it out if you mostly shoot Frozen bosses. One shot now costs about {cost} Mana, up from {prev.cost}.",
+   "catch": "It halves Elemental damage, and on a Frozen enemy the explosion turns to Cold, so there it adds next to nothing. One shot now costs about {cost} Mana, up from {prev.cost}.",
    "orb": "lesser"
   },
   {
@@ -193,7 +193,7 @@
     "text": "Hold, and let go at the moment of Perfect Timing. Save it for bosses and big enemies."
    }
   ],
-  "note": "On a Frozen enemy the explosion uses up the Freeze and gets bigger. That isn’t in the numbers."
+  "note": "On a Frozen enemy the explosion uses up the Freeze and turns to Cold. With these steps our sums make that weaker, not stronger, on a boss with 50% Cold Resistance: 2,697 a second at level 65, against 3,997."
  },
  "fixes": [
   {
@@ -230,8 +230,5 @@
   "Perfect Timing"
  ],
  "counts": "the explosion on one enemy, with every release timed right. The arrow’s own hit, a Frozen target and your misses in timing are not in the numbers.",
- "workedOn": "2026-12-28",
- "otherFrom": 1,
- "otherLabel": "The last bit",
- "otherDetail": "A gap of about 1 in 100 between our lines and Path of Building. We can’t name the reason yet."
+ "workedOn": "2026-12-28"
 }

@@ -1,0 +1,139 @@
+{
+ "id": "snipe-frozen",
+ "class": "Ranger",
+ "skill": "Snipe",
+ "weaponWord": "bow",
+ "levels": {
+  "41": {
+   "gemLevel": 11,
+   "mods": [
+    "+450 to maximum Life",
+    "+150 to maximum Mana",
+    "40% increased Mana Regeneration Rate"
+   ],
+   "items": {
+    "Weapon 1": "Rarity: RARE\nStand-in Weapon\nZealot Bow\nImplicits: 0\n65% increased Physical Damage\nAdds 6 to 11 Physical Damage\n14% increased Attack Speed"
+   },
+   "base": "Zealot Bow",
+   "search": {
+    "category": "weapon.bow",
+    "rarity": "nonunique",
+    "stats": [
+     [
+      "explicit.stat_1509134228",
+      65.0
+     ],
+     [
+      "explicit.stat_1940865751",
+      8.5
+     ],
+     [
+      "explicit.stat_210067635",
+      14.0
+     ]
+    ]
+   }
+  },
+  "52": {
+   "gemLevel": 13,
+   "mods": [
+    "+650 to maximum Life",
+    "+225 to maximum Mana",
+    "40% increased Mana Regeneration Rate"
+   ],
+   "items": {
+    "Weapon 1": "Rarity: RARE\nStand-in Weapon\nRider Bow\nImplicits: 0\n85% increased Physical Damage\nAdds 8 to 14 Physical Damage\n14% increased Attack Speed"
+   },
+   "base": "Rider Bow",
+   "search": {
+    "category": "weapon.bow",
+    "rarity": "nonunique",
+    "stats": [
+     [
+      "explicit.stat_1509134228",
+      85.0
+     ],
+     [
+      "explicit.stat_1940865751",
+      11.0
+     ],
+     [
+      "explicit.stat_210067635",
+      14.0
+     ]
+    ]
+   }
+  },
+  "65": {
+   "gemLevel": 14,
+   "mods": [
+    "+900 to maximum Life",
+    "+300 to maximum Mana",
+    "40% increased Mana Regeneration Rate"
+   ],
+   "items": {
+    "Weapon 1": "Rarity: RARE\nStand-in Weapon\nMilitant Bow\nImplicits: 0\n110% increased Physical Damage\nAdds 16 to 28 Physical Damage\n14% increased Attack Speed"
+   },
+   "base": "Militant Bow",
+   "search": {
+    "category": "weapon.bow",
+    "rarity": "nonunique",
+    "stats": [
+     [
+      "explicit.stat_1509134228",
+      110.0
+     ],
+     [
+      "explicit.stat_1940865751",
+      22.0
+     ],
+     [
+      "explicit.stat_210067635",
+      14.0
+     ]
+    ]
+   }
+  }
+ },
+ "steps": [
+  {
+   "kind": "item",
+   "slot": "Weapon 1",
+   "name": "A bow with Physical Damage",
+   "id": "weapon"
+  },
+  {
+   "kind": "support",
+   "name": "Window of Opportunity I"
+  },
+  {
+   "kind": "support",
+   "name": "Concentrated Area"
+  },
+  {
+   "kind": "support",
+   "name": "Brutality II"
+  },
+  {
+   "kind": "support",
+   "name": "Chaos Attunement"
+  },
+  {
+   "kind": "passive",
+   "name": "Clean Shot"
+  },
+  {
+   "kind": "passive",
+   "name": "Eagle Eye"
+  },
+  {
+   "kind": "passive",
+   "name": "Heavy Ammunition"
+  },
+  {
+   "kind": "passive",
+   "name": "Careful Aim"
+  }
+ ],
+ "part": 3
+}

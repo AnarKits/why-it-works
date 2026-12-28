@@ -1,6 +1,28 @@
 {
-  "atSocket":2877.5210774727,
   "class":"Monk",
+  "fresh":{
+    "jewel":3464.3698006215,
+    "plain":{
+      "dps":4021.8129154928,
+      "spare":0,
+      "took":[{
+          "after":3780.9016105163,
+          "name":"Honed Blade",
+          "points":6,
+          "type":"Notable"
+        },{
+          "after":3914.731533058,
+          "name":"Attack Damage",
+          "points":1,
+          "type":"Normal"
+        },{
+          "after":4021.8129154928,
+          "name":"Attack Damage",
+          "points":1,
+          "type":"Normal"
+        }]
+    }
+  },
   "id":"ice-strike",
   "level":65,
   "owned":{
@@ -30,26 +52,6 @@
         }]
     },
     "start":2877.5210774727
-  },
-  "plain":{
-    "dps":4021.8129154928,
-    "spare":0,
-    "took":[{
-        "after":3780.9016105163,
-        "name":"Honed Blade",
-        "points":6,
-        "type":"Notable"
-      },{
-        "after":3914.731533058,
-        "name":"Attack Damage",
-        "points":1,
-        "type":"Normal"
-      },{
-        "after":4021.8129154928,
-        "name":"Attack Damage",
-        "points":1,
-        "type":"Normal"
-      }]
   },
   "points":8,
   "radius":"Small",
@@ -643,6 +645,12 @@
       "took":[]
     }],
   "skill":"Ice Strike",
+  "sockets":[{
+      "jewel":3464.3698006215,
+      "keystone":"Chaos Inoculation",
+      "plain":3303.946730853,
+      "socket":31683
+    }],
   "start":2681.5664000199,
   "toSocket":4
 }

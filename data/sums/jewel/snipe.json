@@ -1,6 +1,38 @@
 {
-  "atSocket":3996.5627214299,
   "class":"Ranger",
+  "fresh":{
+    "jewel":5407.5650736821,
+    "plain":{
+      "dps":5893.4189458566,
+      "spare":0,
+      "took":[{
+          "after":4376.9874912624,
+          "name":"Projectile Damage",
+          "points":2,
+          "type":"Normal"
+        },{
+          "after":4567.3155325223,
+          "name":"Projectile Damage",
+          "points":1,
+          "type":"Normal"
+        },{
+          "after":4719.7996804725,
+          "name":"Projectile Damage",
+          "points":1,
+          "type":"Normal"
+        },{
+          "after":4871.8886685037,
+          "name":"Projectile Damage",
+          "points":1,
+          "type":"Normal"
+        },{
+          "after":5893.4189458566,
+          "name":"Ricochet",
+          "points":7,
+          "type":"Notable"
+        }]
+    }
+  },
   "id":"snipe",
   "level":65,
   "owned":{
@@ -20,36 +52,6 @@
         }]
     },
     "start":3996.5627214299
-  },
-  "plain":{
-    "dps":5893.4189458566,
-    "spare":0,
-    "took":[{
-        "after":4376.9874912624,
-        "name":"Projectile Damage",
-        "points":2,
-        "type":"Normal"
-      },{
-        "after":4567.3155325223,
-        "name":"Projectile Damage",
-        "points":1,
-        "type":"Normal"
-      },{
-        "after":4719.7996804725,
-        "name":"Projectile Damage",
-        "points":1,
-        "type":"Normal"
-      },{
-        "after":4871.8886685037,
-        "name":"Projectile Damage",
-        "points":1,
-        "type":"Normal"
-      },{
-        "after":5893.4189458566,
-        "name":"Ricochet",
-        "points":7,
-        "type":"Notable"
-      }]
   },
   "points":12,
   "radius":"Small",
@@ -643,6 +645,17 @@
       "took":[]
     }],
   "skill":"Snipe",
+  "sockets":[{
+      "jewel":5407.5650736821,
+      "keystone":"Resonance",
+      "plain":4796.0565758115,
+      "socket":60735
+    },{
+      "jewel":5407.5650736821,
+      "keystone":"Resonance",
+      "plain":4719.7996804725,
+      "socket":31683
+    }],
   "start":3996.5627214299,
   "toSocket":8
 }

@@ -1,6 +1,33 @@
 {
-  "atSocket":887.03454712955,
   "class":"Warrior",
+  "fresh":{
+    "jewel":1321.3899725893,
+    "plain":{
+      "dps":1641.69354586,
+      "spare":0,
+      "took":[{
+          "after":1418.7574141602,
+          "name":"Singular Purpose",
+          "points":6,
+          "type":"Notable"
+        },{
+          "after":1493.0140890514,
+          "name":"Two Handed Damage",
+          "points":1,
+          "type":"Normal"
+        },{
+          "after":1566.6215223475,
+          "name":"Melee Damage",
+          "points":1,
+          "type":"Normal"
+        },{
+          "after":1641.69354586,
+          "name":"Area Damage",
+          "points":1,
+          "type":"Normal"
+        }]
+    }
+  },
   "id":"earthshatter",
   "level":65,
   "owned":{
@@ -30,31 +57,6 @@
         }]
     },
     "start":887.03454712955
-  },
-  "plain":{
-    "dps":1641.69354586,
-    "spare":0,
-    "took":[{
-        "after":1418.7574141602,
-        "name":"Singular Purpose",
-        "points":6,
-        "type":"Notable"
-      },{
-        "after":1493.0140890514,
-        "name":"Two Handed Damage",
-        "points":1,
-        "type":"Normal"
-      },{
-        "after":1566.6215223475,
-        "name":"Melee Damage",
-        "points":1,
-        "type":"Normal"
-      },{
-        "after":1641.69354586,
-        "name":"Area Damage",
-        "points":1,
-        "type":"Normal"
-      }]
   },
   "points":9,
   "radius":"Small",
@@ -648,6 +650,12 @@
       "took":[]
     }],
   "skill":"Earthshatter",
+  "sockets":[{
+      "jewel":1321.3899725893,
+      "keystone":"Hollow Palm Technique",
+      "plain":1164.8990109916,
+      "socket":15484
+    }],
   "start":887.03454712955,
   "toSocket":5
 }

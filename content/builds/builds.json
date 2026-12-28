@@ -502,7 +502,7 @@
    "plural": "Infernalists",
    "pct": 5,
    "chars": 6769,
-   "lead": "A demon casts your spells for you, with a swarm of insects at its side.",
+   "lead": "A demon casts your spells for you, and you pay the Mana.",
    "parts": [
     {
      "name": "Pyromantic Pact",
@@ -571,7 +571,7 @@
    "nodes": [
     {
      "name": "Reaper's Touch",
-     "text": "Killing rare and unique enemies builds up more damage against them.",
+     "text": "15% more damage against rare and unique enemies. Killing them also gives you stacks that help you finish off weaker enemies.",
      "share": null
     },
     {

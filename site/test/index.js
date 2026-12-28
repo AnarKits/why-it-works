@@ -558,3 +558,9 @@ test('jewels: each worked skill is there once, on the skill\u2019s own figures, 
   }
   assert.ok(text.includes(`for ${J.rows.filter(r => r.owned.gain > 0).length} of the ${J.rows.length} skills`));
 });
+
+test('Snipe: the two figures in its sentence on Frozen enemies are the sums\u2019 own', () => {
+  const last = id => { const r = JSON.parse(fs.readFileSync(path.join(DATA, 'sums', id + '.json'), 'utf8')).levels['65'].rows; return P.dmg(r[r.length - 1].dps); };
+  const note = pages.find(p => p.slug === 'snipe').plays.note;
+  assert.ok(note.includes(`${last('snipe-frozen')} a second at level 65, against ${last('snipe')}`), note);
+});

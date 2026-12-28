@@ -1,6 +1,33 @@
 {
-  "atSocket":3035.9312546125,
   "class":"Warrior",
+  "fresh":{
+    "jewel":4328.9299449045,
+    "plain":{
+      "dps":5103.9850974515,
+      "spare":0,
+      "took":[{
+          "after":4500.3224219086,
+          "name":"Singular Purpose",
+          "points":6,
+          "type":"Notable"
+        },{
+          "after":4701.2734752822,
+          "name":"Two Handed Damage",
+          "points":1,
+          "type":"Normal"
+        },{
+          "after":4902.7384175442,
+          "name":"Melee Damage",
+          "points":1,
+          "type":"Normal"
+        },{
+          "after":5103.9850974515,
+          "name":"Area Damage",
+          "points":1,
+          "type":"Normal"
+        }]
+    }
+  },
   "id":"sunder",
   "level":65,
   "owned":{
@@ -30,31 +57,6 @@
         }]
     },
     "start":3035.9312546125
-  },
-  "plain":{
-    "dps":5103.9850974515,
-    "spare":0,
-    "took":[{
-        "after":4500.3224219086,
-        "name":"Singular Purpose",
-        "points":6,
-        "type":"Notable"
-      },{
-        "after":4701.2734752822,
-        "name":"Two Handed Damage",
-        "points":1,
-        "type":"Normal"
-      },{
-        "after":4902.7384175442,
-        "name":"Melee Damage",
-        "points":1,
-        "type":"Normal"
-      },{
-        "after":5103.9850974515,
-        "name":"Area Damage",
-        "points":1,
-        "type":"Normal"
-      }]
   },
   "points":9,
   "radius":"Small",
@@ -648,6 +650,12 @@
       "took":[]
     }],
   "skill":"Sunder",
+  "sockets":[{
+      "jewel":4328.9299449045,
+      "keystone":"Resonance",
+      "plain":3829.2742788654,
+      "socket":15484
+    }],
   "start":3035.9312546125,
   "toSocket":5
 }

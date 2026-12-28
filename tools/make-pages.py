@@ -197,7 +197,7 @@ def parts(lst, weapon_word, step_names, key='value', mult=False):
         name, v = p['name'], p['value']
         if p.get('kind') == 'item':
             name = name if piece(name, ('unique',)) else 'your ' + weapon_word
-        elif p.get('kind') == 'passive' and name not in NOTABLE:
+        elif p.get('kind') == 'passive' and name not in NOTABLE and name not in step_names:  # a class's own notable is a step, but not on the common tree
             if mult:
                 out.append({'name': name, 'value': round(v, 3)})
             else:
@@ -305,7 +305,15 @@ def make_sum(r, prev, skill, weapon_word, use, step_names, other=None):
         link('time', 'Cast time' if use == 'cast' else 'Attack time', '÷', round(r['time'], 3), secs(r['time']), f'seconds for one {unit}' + (', the draw included' if r.get('hold') else ''), better_high=False)
     if abs(r['other'] - 1) > 0.004:
         run *= r['other']
-        label, detail = other or ('Not explained', 'Path of Building’s figure differs from the lines above by this much. We can’t name the reason yet.')
+        # a critical hit is bigger, so Armour takes a smaller share of it: work that out, and name it only where it fits the gap
+        why, m = None, main['resist']['mult']
+        if main['resist'].get('armour') and 0 < m < 1:
+            c, x = s['crit']['chance'] / 100, m / (1 - m) * cm
+            whole = main['avg'] + sum(t['avg'] for t in extra)
+            fits = 1 + ((1 - c + c * cm * (x / (1 + x)) / m) / s['crit']['effect'] - 1) * main['avg'] / whole
+            if abs(fits - r['other']) < 0.0025:
+                why = ('Armour on crits', 'Critical hits are bigger, so the boss’s Armour takes a smaller share of them.')
+        label, detail = why or other or ('Not explained', 'Path of Building’s figure differs from the lines above by this much. We can’t name the reason yet.')
         link('other', label, '×', round(r['other'], 3), fac(r['other']), detail)
     s['keyed'] = round(keyed[0], 2)
     links[-1]['total'] = s['result']
@@ -848,7 +856,7 @@ def make_jewels():
         page = J('data', 'pages', d['id'] + '.json')
         level = page['byLevel'][str(d['level'])]
         assert abs(level['totals']['dps'] - d['start']) <= d['start'] * 0.01, ('run run-jewel.sh again', d['id'])
-        best = d['rings'][0]
+        best, top = d['rings'][0], d['fresh']['jewel']
         for r in d['rings']:
             rings[r['keystone']] = r['notables']
         pct = lambda a, b: round((round(a) / round(b) - 1) * 100)  # from the figures as shown, so a reader gets the same
@@ -856,7 +864,7 @@ def make_jewels():
                      'notables': [t['name'] for t in best['took'] if t['type'] == 'Notable'], 'small': sum(1 for t in best['took'] if t['type'] != 'Notable'),
                      'points': len(best['took']), 'toSocket': d['toSocket'], 'all': d['points'],
                      'owned': {'jewel': round(best['dps']), 'plain': round(d['owned']['plain']['dps']), 'gain': pct(best['dps'], d['owned']['plain']['dps'])},
-                     'fresh': {'jewel': round(best['dps']), 'plain': round(d['plain']['dps']), 'gain': pct(best['dps'], d['plain']['dps'])}})
+                     'fresh': {'jewel': round(top), 'plain': round(d['fresh']['plain']['dps']), 'gain': pct(top, d['fresh']['plain']['dps'])}})
     rows.sort(key=lambda r: (-r['owned']['gain'], r['name']))
     out = {'level': 65, 'gameVersion': GAME, 'workedOn': WORKED_ON, 'rows': rows, 'rings': [{'keystone': k, 'notables': rings[k]} for k in sorted(rings)],
            'words': {k: card(k) for k in ('From Nothing', 'Controlled Metamorphosis')},

@@ -1,6 +1,53 @@
 {
-  "atSocket":1457.1790840023,
   "class":"Huntress",
+  "fresh":{
+    "jewel":1894.9284028275,
+    "plain":{
+      "dps":2123.0471332401,
+      "spare":0,
+      "took":[{
+          "after":1579.1765920052,
+          "name":"Attack Damage",
+          "points":2,
+          "type":"Normal"
+        },{
+          "after":1640.8524261324,
+          "name":"Projectile Damage",
+          "points":1,
+          "type":"Normal"
+        },{
+          "after":1703.9293344576,
+          "name":"Melee and Projectile Damage",
+          "points":1,
+          "type":"Normal"
+        },{
+          "after":1831.1320693622,
+          "name":"Unerring Impact",
+          "points":2,
+          "type":"Notable"
+        },{
+          "after":1897.9122439484,
+          "name":"Projectile Damage",
+          "points":1,
+          "type":"Normal"
+        },{
+          "after":1953.1912413449,
+          "name":"Attack Speed",
+          "points":1,
+          "type":"Normal"
+        },{
+          "after":2009.312465388,
+          "name":"Attack Damage",
+          "points":1,
+          "type":"Normal"
+        },{
+          "after":2123.0471332401,
+          "name":"Attack Speed",
+          "points":2,
+          "type":"Normal"
+        }]
+    }
+  },
   "id":"lightning-spear",
   "level":65,
   "owned":{
@@ -20,51 +67,6 @@
         }]
     },
     "start":1457.1790840023
-  },
-  "plain":{
-    "dps":2123.0471332401,
-    "spare":0,
-    "took":[{
-        "after":1579.1765920052,
-        "name":"Attack Damage",
-        "points":2,
-        "type":"Normal"
-      },{
-        "after":1640.8524261324,
-        "name":"Projectile Damage",
-        "points":1,
-        "type":"Normal"
-      },{
-        "after":1703.9293344576,
-        "name":"Melee and Projectile Damage",
-        "points":1,
-        "type":"Normal"
-      },{
-        "after":1831.1320693622,
-        "name":"Unerring Impact",
-        "points":2,
-        "type":"Notable"
-      },{
-        "after":1897.9122439484,
-        "name":"Projectile Damage",
-        "points":1,
-        "type":"Normal"
-      },{
-        "after":1953.1912413449,
-        "name":"Attack Speed",
-        "points":1,
-        "type":"Normal"
-      },{
-        "after":2009.312465388,
-        "name":"Attack Damage",
-        "points":1,
-        "type":"Normal"
-      },{
-        "after":2123.0471332401,
-        "name":"Attack Speed",
-        "points":2,
-        "type":"Normal"
-      }]
   },
   "points":11,
   "radius":"Small",
@@ -723,6 +725,12 @@
       "took":[]
     }],
   "skill":"Lightning Spear",
+  "sockets":[{
+      "jewel":1894.9284028275,
+      "keystone":"Arcane Archery",
+      "plain":1715.7526589317,
+      "socket":60735
+    }],
   "start":1457.1790840023,
   "toSocket":7
 }

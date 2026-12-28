@@ -35,30 +35,36 @@ if math.abs(start-LAST.dps)>LAST.dps*0.01 then say(string.format("%s: does not m
 local function best(calc,bv,have,ways,left) local b for _,w in ipairs(ways) do if not w.used and w.cost<=left then local add={} for n in pairs(have) do add[n]=true end local c=0 for _,n in ipairs(w.nodes) do if not add[n] then add[n]=true c=c+1 end end
     if c>0 and c<=left then local ok,o=pcall(calc,{addNodes=add}) local v=ok and o[KEY] or 0 local g=(v-bv)/c if g>bv*0.001 and (not b or g>b.g) then b={g=g,v=v,w=w,c=c,add=add} end end end end return b end
 local calc=build.calcsTab:GetMiscCalculator()
-local sock for _,n in pairs(build.spec.nodes) do if n.type=="Socket" and n.path and not n.alloc and (not sock or #n.path<#sock.path) then sock=n end end
-local toSock=#sock.path local K=4 local POINTS=toSock+K
--- the way to the socket can pass useful passives: they count
-local base={} for _,n in ipairs(sock.path) do base[n]=true end local okb,ob=pcall(calc,{addNodes=base}) local atSock=ob[KEY]
+local K=4
 local idx for i,r in ipairs(data.jewelRadius) do if r.label=="Small" and not idx then idx=i end end
 local names={} for _,u in ipairs(data.uniques.generated) do if u:match("^From Nothing\n") then for v in u:gmatch("Variant: ([^\n]+)") do if not v:match("^Everything") and build.spec.tree.keystoneMap[v] then names[#names+1]=v end end end end
-local rings={}
-for _,nm in ipairs(names) do local key=build.spec.tree.keystoneMap[nm] local node=build.spec.nodes[key.id] or key local ways,all={},{}
-  for id,_ in pairs((node.nodesInRadius or key.nodesInRadius)[idx] or {}) do local n=build.spec.nodes[id] if n and not n.ascendancyName and (n.type=="Notable" or n.type=="Normal") then if n.type=="Notable" then all[#all+1]=n.dn end if not n.alloc and not base[n] then ways[#ways+1]={nodes={n},cost=1,node=n} end end end
-  table.sort(all) table.sort(ways,function(a,b) return a.node.id<b.node.id end)
-  local have,v,took,left=base,atSock,{},K
-  while left>0 do local b=best(calc,v,have,ways,left) if not b then break end b.w.used=true have=b.add left=left-b.c took[#took+1]={name=b.w.node.dn,type=b.w.node.type,lines=b.w.node.sd,after=b.v} v=b.v end
-  rings[#rings+1]={keystone=nm,notables=all,took=took,dps=v,spare=left} end
-table.sort(rings,function(a,b) if a.dps~=b.dps then return a.dps>b.dps end return a.keystone<b.keystone end)
--- the same points spent the ordinary way
+-- the best ordinary passives for so many points
 local function plain(v,left) local have,took={},{}
   while left>0 do local ways={} for _,n in pairs(build.spec.nodes) do if n.path and not n.alloc and not have[n] and not n.ascendancyName and (n.type=="Notable" or n.type=="Normal") and #n.path<=left+4 then ways[#ways+1]={nodes=n.path,cost=0,node=n} end end
     table.sort(ways,function(a,b) return a.node.id<b.node.id end)
     local b=best(calc,v,have,ways,left) if not b then break end have=b.add left=left-b.c v=b.v took[#took+1]={name=b.w.node.dn,type=b.w.node.type,points=b.c,after=b.v} end
   return {dps=v,took=took,spare=left} end
+-- every socket that is equally near is tried, and the page prints the one where the jewel does worst
+local near for _,n in pairs(build.spec.nodes) do if n.type=="Socket" and n.path and not n.alloc and (not near or #n.path<near) then near=#n.path end end
+local ids={} for _,n in pairs(build.spec.nodes) do if n.type=="Socket" and n.path and not n.alloc and #n.path==near then ids[#ids+1]=n.id end end table.sort(ids)
+local toSock,POINTS=near,near+K
 local ord=plain(start,POINTS) local v=ord.dps
--- and for someone whose tree has the socket already: only the K passives are paid for on both sides
-build.spec:AllocNode(sock) refresh() calc=build.calcsTab:GetMiscCalculator() local v0=dps()
-local owned=plain(v0,K)
-local out={id=J.id,skill=J.skill,class=J.class,level=65,start=start,points=POINTS,toSocket=toSock,atSocket=atSock,radius="Small",rings=rings,plain=ord,owned={start=v0,plain=owned}}
+local tries={}
+for _,id in ipairs(ids) do local sock=build.spec.nodes[id] local path={} for _,n in ipairs(sock.path) do path[#path+1]=n end
+  build.spec:AllocNode(sock) refresh() calc=build.calcsTab:GetMiscCalculator() local v0=dps() local rings={}
+  for _,nm in ipairs(names) do local key=build.spec.tree.keystoneMap[nm] local node=build.spec.nodes[key.id] or key local ways,all={},{}
+    for nid,_ in pairs((node.nodesInRadius or key.nodesInRadius)[idx] or {}) do local n=build.spec.nodes[nid] if n and not n.ascendancyName and (n.type=="Notable" or n.type=="Normal") then if n.type=="Notable" then all[#all+1]=n.dn end if not n.alloc then ways[#ways+1]={nodes={n},cost=1,node=n} end end end
+    table.sort(all) table.sort(ways,function(a,b) return a.node.id<b.node.id end)
+    local have,w,took,left={},v0,{},K
+    while left>0 do local b=best(calc,w,have,ways,left) if not b then break end b.w.used=true have=b.add left=left-b.c took[#took+1]={name=b.w.node.dn,type=b.w.node.type,lines=b.w.node.sd,after=b.v} w=b.v end
+    rings[#rings+1]={keystone=nm,notables=all,took=took,dps=w,spare=left} end
+  table.sort(rings,function(a,b) if a.dps~=b.dps then return a.dps>b.dps end return a.keystone<b.keystone end)
+  tries[#tries+1]={socket=id,start=v0,rings=rings,plain=plain(v0,K)}
+  for _,n in ipairs(path) do if n.alloc then build.spec:DeallocNode(n) end end refresh()
+  if math.abs(dps()-start)>start*0.001 then say(J.id..": the tree did not come back to where it was") os.exit(1) end end
+table.sort(tries,function(a,b) local x,y=a.rings[1].dps/a.plain.dps,b.rings[1].dps/b.plain.dps if x~=y then return x<y end return a.socket<b.socket end)
+local T=tries[1] local top=0 local sockets={} for _,t in ipairs(tries) do top=math.max(top,t.rings[1].dps) sockets[#sockets+1]={socket=t.socket,jewel=t.rings[1].dps,plain=t.plain.dps,keystone=t.rings[1].keystone} end
+local out={id=J.id,skill=J.skill,class=J.class,level=65,start=start,points=POINTS,toSocket=toSock,radius="Small",sockets=sockets,fresh={jewel=top,plain=ord},owned={start=T.start,plain=T.plain},rings=T.rings}
 local f=assert(io.open(outf,"w")) f:write(json.encode(out,{indent=true})) f:close()
-say(string.format("%s start %.0f, %d points (%d to the socket): jewel %s %.0f [%s], ordinary %.0f; socket already there: jewel %.0f, ordinary %.0f",J.id,start,POINTS,toSock,rings[1].keystone,rings[1].dps,(function() local s={} for _,x in ipairs(rings[1].took) do s[#s+1]=x.name end return table.concat(s,", ") end)(),v,rings[1].dps,owned.dps))
+local s={} for _,x in ipairs(sockets) do s[#s+1]=string.format("%d %+.1f%%",x.socket,(x.jewel/x.plain-1)*100) end
+say(string.format("%s: socket there: %s; from nothing: %+.1f%%",J.id,table.concat(s,", "),(top/v-1)*100))
