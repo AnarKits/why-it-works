@@ -610,4 +610,42 @@ basis: spirit => `Plain sums: a level 65 Witch with ${spirit} Spirit, five suppo
   ],
 };
 
-module.exports = Object.assign({}, GLOSSARY, WORKING, STAND_IN, { BUILDS, RATE, MINIONS, WEAR, FULL, JEWELS, HELPS, TRIED, GLOSSARY, WORKING, STAND_IN, HOW, PLAYED, ASK, NOT_FOUND });
+// the calculator page. {n} and the like are filled in by site/static/calc/calc.js
+const CALC = {
+  title: 'Calculator',
+  lead: 'Start from a skill we have worked out. Change its gems, gear or passives, and see at once what it does.',
+  try: 'Change this build in the calculator',
+  noScript: 'The calculator needs JavaScript.',
+  skill: 'Skill', choose: 'Choose a skill', noWeapon: 'No weapon needed',
+  first: 'The calculator loads when you choose a skill. That is about 4 MB, once.',
+  loading: 'Loading the calculator. {n}%', starting: 'Starting the calculator. This takes a few seconds.', working: 'Working out {name}.', ready: '{name}, level 65.',
+  failed: 'The calculator could not start here. It needs a recent browser and about half a gigabyte of free memory, so a phone may be too small. The skill pages work everywhere.',
+  broke: 'That change could not be worked out, so it was taken back.',
+  out: 'What it comes to', reset: 'Start again', what: 'What', start: 'Start', now: 'Now', change: 'Change',
+  rows: { d: 'Damage a second', phys: 'Physical hit that kills you', elem: 'Fire, Cold or Lightning hit that kills you', life: 'Life', es: 'Energy Shield', dry: 'Mana lasts' },
+  seconds: '{n} s', noEnd: 'It doesn’t run out',
+  last: 'Your last change: damage {d}, staying alive {a}.', same: 'no change',
+  dashed: 'The dashed outline is where you started.',
+  lack: 'Your gems and gear ask for {list} more than you have.', attributes: { str: 'Strength', dex: 'Dexterity', int: 'Intelligence' },
+  noTier: 'No tier for this skill. {why}',
+  tree: 'Passives', trees: { none: 'None', steps: 'The steps on its page', hard: 'Full tree for damage', tough: 'Full tree for staying alive' },
+  gems: 'Support gems', gemsLine: 'Swap a gem, or have every gem that fits tried in one socket.',
+  socket: 'Socket {n}', empty: 'Empty', tryAll: 'Try them all', trying: 'Trying gem {n} of {all}', stop: 'Stop',
+  gemTop: 'Best for damage in socket {n}', gemNone: 'No other gem adds damage in this socket.', use: 'Use it',
+  gemWarn: 'Read what a gem asks for before you use it. The calculator counts damage, and takes no notice of a long wait or of something you must do first.', lineage: 'Lineage gem', asks: 'Has a condition',
+  gemOff: '{name} does nothing for this skill.',
+  gear: 'Gear', gearLine: 'In the game, point at an item and press Ctrl+C. Paste it here and it goes on.',
+  item: 'An item copied from the game', itemGrey: 'Paste an item', put: 'Put it on', worn: 'Your item', off: 'Take off', putOn: '{name} is on: {slot}.',
+  unread: 'That doesn’t read as an item. Copy it in the game with Ctrl+C and paste all of it.', noSlot: 'This build has nowhere to wear that, or can’t use it with its weapon.',
+  noItems: 'You start with our stand-in weapon, or sceptre, and plain armour.',
+  slots: { 'Weapon 1': 'main hand', 'Weapon 2': 'off hand', 'Body Armour': 'body', Helmet: 'helmet', Gloves: 'gloves', Boots: 'boots', Amulet: 'amulet', 'Ring 1': 'ring', 'Ring 2': 'second ring', 'Ring 3': 'third ring', Belt: 'belt' },
+  lines: 'Other lines', linesLine: 'These stand in for the rest of your gear. Take one off when your own gear brings it, or add any line as the game words it.',
+  line: 'A line to add', lineGrey: '20% increased Attack Speed', add: 'Add', lineBad: 'The calculator can’t read that line. Word it as the game does.',
+  next: 'What to look for on gear', nextLine: 'Tries every line that can roll at this level on each piece you wear, one at a time.',
+  find: 'Find the best lines', finding: 'Trying {slot}', forDamage: 'For damage', forAlive: 'For staying alive', on: 'on your {slot}', noLines: 'No line adds anything here.',
+  rolls: 'Each is a middling roll, one step below the best that drops at this level. A piece holds three prefixes and three suffixes, so yours needs room for it.',
+  sure: 'Path of Building’s own engine does these sums. They cover one skill at level 65, with no ascendancy. The tier is ours. Nobody has played your changes to check them.',
+  privacy: 'It all runs in your browser. What you paste is not sent anywhere.', licences: 'Licences',
+};
+
+module.exports = Object.assign({}, GLOSSARY, WORKING, STAND_IN, { BUILDS, RATE, MINIONS, CALC, WEAR, FULL, JEWELS, HELPS, TRIED, GLOSSARY, WORKING, STAND_IN, HOW, PLAYED, ASK, NOT_FOUND });

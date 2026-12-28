@@ -159,7 +159,7 @@ test('the stylesheet and the script ask no other site for anything', () => {
   for (const f of files.filter(x => x.endsWith('.js'))) {
     const js = fs.readFileSync(path.join(OUT, f), 'utf8');
     for (const word of ['fetch(', 'XMLHttpRequest', 'serviceWorker', 'sendBeacon', 'WebSocket', 'EventSource', 'import(', 'innerHTML', 'insertAdjacentHTML', 'document.write'])
-      assert.ok(!js.includes(word), `${f} uses ${word}`);
+      assert.ok(!js.includes(word) || f === 'assets/calc/calc.js' && word === 'fetch(', `${f} uses ${word}`);
   }
   const inline = Object.values(html).join('\n').match(/<script(?![^>]*\ssrc=)[^>]*>[\s\S]*?<\/script>/g) || [];
   for (const s of inline) assert.ok(!/fetch\(|XMLHttpRequest|https?:\/\//.test(s), 'an inline script reaches out');
@@ -507,7 +507,7 @@ test('every page links the tab icon with a relative link, the file is in the fol
   const icon = fs.readFileSync(path.join(OUT, 'assets/icon.svg'), 'utf8');
   assert.ok(icon.includes('#f1ead9') && icon.includes('#11100e') && !/<text|href|<image|<script/.test(icon), 'our own mark: two colours, no letters, nothing fetched');
   const planner = files.filter(f => f.startsWith('planner/') && f.endsWith('.build')).length; // the trees' own files are counted by their own test
-  assert.strictEqual(files.length - planner, 21 + pages.length + BUILDS.builds.length + 1, files.length + ' files');
+  assert.strictEqual(files.length - planner - files.filter(f => f.startsWith('assets/calc/')).length, 22 + pages.length + BUILDS.builds.length + 1, files.length + ' files');
 });
 
 test('unique items that share a name show their base after it on the home page; every other row stays as it is', () => {
@@ -1075,4 +1075,54 @@ test('popularity: shown beside a tier as a count, on the cards of the skills tho
 test('search: the squire, the Demon Magus and Spectres are found, and lead to their place', () => {
   const names = html['minions.html'];
   for (const p of P.PLACES) assert.ok(names.includes(`id="${p.href.split('#')[1]}"`), p.name);
+});
+
+/* ---------- the calculator ---------- */
+const CALC = JSON.parse(fs.readFileSync(path.join(DATA, 'calc.json'), 'utf8'));
+
+test('calculator: every worked skill is on it, and starts with the scores its own page shows', () => {
+  const page = html['calculator.html'];
+  assert.deepStrictEqual(Object.keys(CALC).sort(), Object.keys(RATINGS.skills).sort());
+  for (const [i, x] of Object.entries(CALC)) {
+    assert.ok(page.includes(`<option value="${i}">`), i);
+    const e = RATINGS.skills[i], tree = JSON.parse(fs.readFileSync(path.join(DATA, 'sums', 'tree', i + '.json'), 'utf8'));
+    for (const k of Object.keys(x.rate)) assert.deepStrictEqual(x.rate[k], e[k], `${i} ${k}: run tools/calc/skills.py again`);
+    if (e.skip) continue;
+    assert.ok(html[i + '.html'].includes(`calculator.html#${i}"`), i);
+    tree.plans.forEach((p, n) => {
+      const a = RATE.one(x.rate, RATE.plan(x, p.figures)), b = RATE.one(e, e.plans[n]);
+      assert.strictEqual(a.tier, b.tier, i);
+      for (const k of RATE.AXES) assert.ok(Math.abs(a.scores[k] - b.scores[k]) <= 0.15, `${i} ${k}`);
+    });
+  }
+});
+
+test('calculator: nothing pasted into it is read as page code, and nothing leaves the browser', () => {
+  for (const f of files.filter(x => /^assets\/calc\/(calc|star-draw|rate)\.js$|^assets\/calc\/(worker|engine)\.mjs$/.test(x))) {
+    const t = fs.readFileSync(path.join(OUT, f), 'utf8');
+    assert.ok(!/https?:\/\/|XMLHttpRequest|sendBeacon|WebSocket|document\.write|insertAdjacentHTML/.test(t), f);
+    assert.ok(!/innerHTML/.test(t), f);
+    // the page and its worker may ask for files: only the calculator's own
+    for (const m of t.matchAll(/(?:fetch|get)\(([^)]*)/g)) assert.ok(/^'(assets\/calc\/|engine\.bin|lua\.wasm)|^url(, say)?$|^m\.id$|^'content-length'$/.test(m[1]), `${f} asks for ${m[1]}`);
+  }
+  assert.match(fs.readFileSync(path.join(OUT, 'assets/calc/LICENCES.txt'), 'utf8'), /Copyright \(c\) 2016 David Gowor[\s\S]*Lua\.org[\s\S]*Xavier Wang/);
+});
+
+test('calculator: the packed engine gives the site\u2019s own figures, takes changes, and gives them back', async () => {
+  const at = f => path.join(OUT, 'assets', 'calc', f), { start, unpack } = await import(require('url').pathToFileURL(at('engine.mjs')));
+  const e = await start({ pack: await unpack(fs.readFileSync(at('engine.bin'))), wasmBinary: fs.readFileSync(at('lua.wasm')) });
+  const near = (a, b, why) => assert.ok(Math.abs(a / b - 1) < 0.002, `${why}: ${a} for ${b}`);
+  for (const i of ['sunder', 'ice-shot', 'skeletal-sniper', 'essence-drain']) {
+    const x = CALC[i], set = x.sets.hard; e.job(x.job, 65);
+    if (x.far) e.ask({ cmd: 'distance', tenths: 61 });
+    near(e.ask({ cmd: 'eval', sets: [set] })[0].d, x.check[0], i);
+    const supports = x.job.steps.filter(s => s.kind === 'support').map(s => s.name), mods = x.job.levels['65'].mods.concat('+135% to all Elemental Resistances');
+    const life = e.ask({ cmd: 'change', supports, mods: mods.concat('+100 to maximum Life', 'no such line'), set });
+    assert.deepStrictEqual(life.lines.slice(-2), [true, false], i);
+    const back = e.ask({ cmd: 'change', supports, mods, set }).now;
+    near(back.d, x.check[0], i + ' back'); assert.ok(life.now.life > back.life + 90, i);
+    const ring = e.ask({ cmd: 'change', items: { any: 'Item Class: Rings\nRarity: Rare\nGrim Loop\nRuby Ring\n--------\n+60 to maximum Life' }, set });
+    assert.strictEqual(ring.items['Ring 1'], 'Grim Loop, Ruby Ring'); assert.ok(ring.now.life > back.life + 50);
+    assert.strictEqual(e.ask({ cmd: 'change', items: { any: 'hello' }, set }).bad, 'unread');
+  }
 });

@@ -366,7 +366,7 @@ const SCRIPT_WORDS = {
 // "How we work it out", base: what every in-site address starts with ('' everywhere but 404.html)}
 function frame(o) {
   const base = o.base || '';
-  const scripts = ['assets/names.js'].concat(o.scripts || [], ['assets/app.js'])
+  const scripts = ['assets/names.js'].concat(o.scripts || [], ['assets/app.js'], o.extraScripts || [])
     .map(s => `<script src="${esc(base + s)}" defer></script>`).join('\n');
   const words = Object.assign({ base }, SCRIPT_WORDS);
   return `<!DOCTYPE html>
@@ -397,6 +397,7 @@ ${o.home ? '' : '<ul class="search-list" id="q-list" role="listbox" aria-label="
 ${o.home ? `<p class="search-off">${esc(W.homeNoScript)}</p>` : `<a class="search-off" href="${esc(base)}index.html">${esc(W.findOnHome)}</a>`}
 <a class="bar-tiers" href="${esc(base)}tiers.html"${o.tiers ? ' aria-current="page"' : ''}>${esc(W.RATE.title)}</a>
 <a class="bar-builds" href="${esc(base)}builds.html"${o.builds ? ' aria-current="page"' : ''}>${esc(W.BUILDS.title)}</a>
+<a class="bar-calc" href="${esc(base)}calculator.html"${o.calc ? ' aria-current="page"' : ''}>${esc(W.CALC.title)}</a>
 <a class="bar-how" href="${esc(base)}how.html"${o.how ? ' aria-current="page"' : ''}>${esc(W.HOW.title)}</a>
 </div>
 </header>
@@ -406,7 +407,7 @@ ${o.main}
 <footer class="wrap foot">
 <p class="foot-notice">${esc(W.footer)}</p>
 <p>${esc(W.credit)}</p>
-<p class="foot-links"><a href="${esc(base)}tiers.html">${esc(W.RATE.title)}</a> <a href="${esc(base)}builds.html">${esc(W.BUILDS.link)}</a> <a href="${esc(base)}how.html">${esc(W.HOW.title)}</a> ${outLink(SOURCE_URL, W.source)}</p>
+<p class="foot-links"><a href="${esc(base)}tiers.html">${esc(W.RATE.title)}</a> <a href="${esc(base)}builds.html">${esc(W.BUILDS.link)}</a> <a href="${esc(base)}calculator.html">${esc(W.CALC.title)}</a> <a href="${esc(base)}how.html">${esc(W.HOW.title)}</a> ${outLink(SOURCE_URL, W.source)}</p>
 </footer>
 </body>
 </html>

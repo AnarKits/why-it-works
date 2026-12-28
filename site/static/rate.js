@@ -51,6 +51,15 @@
     return { key: p.key, scores: s, avg: Math.round(avg * 10) / 10, least, tier: TIERS.find(t => avg >= t[1] && least >= t[2])[0], perPack, boss, each, phys: p.phys, elem: p.elem, stuck, dry: !!dry };
   }
 
+  // one plan for rate(), out of the calculator's figures. x: the skill's entry in calc.json. The same sums as tools/rate-inputs.py and treeplan.py
+  function plan(x, f, key) {
+    const k = x.rate, still = k.kind === 'army' || k.kind === 'own';
+    const use = f.cost * (k.kind === 'dot' && x.holds ? Math.min(f.speed, 1 / x.holds) : f.speed) - f.regen, dry = use > 0 ? f.mana / use : 9999;
+    const big = Math.exp(f.mh.slice(0, 4).reduce((a, v) => a + Math.log(Math.max(v, 1)), 0) / 4);
+    return { key: key || 'yours', d: f.d, alive: Math.round(Math.sqrt(Math.max(f.ehp, 1) * big)), each: still ? x.time : f.speed ? x.time * x.speed / f.speed : 1, mana: Math.round(f.mana), regen: f.regen,
+      dry: dry < 9999 ? dry : null, wait: k.cooldown > 1 && f.speed ? 1 / f.speed : null, phys: Math.round(f.mh[0]), elem: Math.round(Math.min(f.mh[1], f.mh[2], f.mh[3])) };
+  }
+
   function rate(e) {
     if (e.skip) return { skip: e.skip };
     const at = t => TIERS.findIndex(x => x[0] === t);
@@ -60,5 +69,5 @@
     const next = TIERS[at(best.tier) - 1] || null;
     return Object.assign({ floor: e.floor, other: both[1] || null, good: GOOD.filter(g => best.scores[g[0]] >= g[1] && at(best.tier) > 2).map(g => g[0]), kept: e.kept, white, next: next && { tier: next[0], avg: next[1], least: next[2], low: AXES.filter(k => best.scores[k] < next[2]), short: best.avg < next[1] } }, best);
   }
-  return { rate, one, AXES, TIERS, ENDS, LIFE, MAGIC, RARE, BOSS, CARRY, GOOD, PACK, WALK, FETCH };
+  return { rate, one, plan, AXES, TIERS, ENDS, LIFE, MAGIC, RARE, BOSS, CARRY, GOOD, PACK, WALK, FETCH };
 });

@@ -6,7 +6,7 @@
 --   {"cmd":"distance","tenths":60}     put the boss this far away from here on, ten to a metre
 --   {"cmd":"lines"}                    every line that can roll on each piece at this level, one tier below the best, at its lowest roll
 --   {"cmd":"wear","set":[ids],"slot":"Belt","raws":[item text,...]}  the figures for the set with that piece swapped for each of these
---   {"cmd":"change","supports":[names],"items":{slot: item text, or "" for nothing},"set":[ids]}  the same build with other support gems or
+--   {"cmd":"change","supports":[names],"items":{slot: item text, or "" for nothing},"mods":[lines],"set":[ids]}  the same build with other support gems, other lines (all of them) or
 --                                      other gear from here on (slot "any": wherever the piece goes): its figures, the gems it can't use, and whether a piece couldn't be read
 --   {"cmd":"pick","pool":[names],"slots":4,"set":[ids],"minion":true}  the supports that add the most, chosen one at a time
 --   {"cmd":"supports"}                 every support gem this skill can use
@@ -75,12 +75,14 @@ local function group(names) local g=J.skill.." "..GL.."/0 1" for _,s in ipairs(n
   if J.part then pickPart(build.skillsTab.socketGroupList[1].gemList[1],J.part) end build.mainSocketGroup=1 end
 local function setOf(l) local s={} for _,k in ipairs(l) do s[node(k)]=true end return s end
 local function change(q) local out={gems={},items={}} if q.supports then group(q.supports) end
+  if q.mods then local keep={} out.lines={} for _,x in ipairs(q.mods) do local l,rest=modLib.parseMod(x) local ok=l and #l>0 and not (rest and rest:match("%S")) out.lines[#out.lines+1]=ok and true or false if ok then keep[#keep+1]=x end end
+    build.configTab.input.customMods=table.concat(keep,"\n") build.configTab:BuildModList() end
   local put={} for slot,raw in pairs(q.items or {}) do put[#put+1]={slot,raw} end
   for _,x in ipairs(put) do local slot,raw=x[1],x[2] if raw=="" then build.itemsTab.slots[slot]:SetSelItemId(0) else
     local ok,it=pcall(function() return new("Item"):Item(raw) end) if not ok or not it or not it.base then out.bad="unread" else
       if slot=="any" then slot=it:GetPrimarySlot() end -- a piece just pasted goes where it belongs
       if not slot or not build.itemsTab.slots[slot] or not build.itemsTab:IsItemValidForSlot(it,slot) then out.bad="slot" else equip(slot,raw) out.items[slot]=it.name end end end end
-  refresh() refresh() calc=build.calcsTab:GetMiscCalculator()
+  refresh() if q.items or q.mods then refresh() end calc=build.calcsTab:GetMiscCalculator()
   if q.supports then local l=build.skillsTab.socketGroupList[1].gemList for i,nm in ipairs(q.supports) do local g=l[i+1] local on=false for _,v in pairs(g and g.supportEffect and g.supportEffect.isSupporting or {}) do on=on or v end if not on then out.gems[#out.gems+1]=nm end end end
   return out end
 -- the supports that add the most, one at a time, out of a pool. For a Minion's own skill, those the game keeps for skills "you use yourself" are left out
@@ -105,7 +107,7 @@ for line in io.stdin:lines() do local q=json.decode(line)
     for i,k in ipairs(q.drop or {}) do local n=node(k) s[n]=nil out.drop[i]=figures(s) s[n]=true end say(out)
   elseif q.cmd=="change" then local r=change(q) r.now=figures(setOf(q.set or {})) say(r)
   elseif q.cmd=="pick" then say(pick(q))
-  elseif q.cmd=="supports" then local ms=build.calcsTab.mainEnv.player.mainSkill local l={} for _,g in pairs(build.data.gems) do local e=g.grantedEffect if e and e.support and not e.hidden and calcLib.canGrantedEffectSupportActiveSkill(e,ms) then l[#l+1]={g.name,e.levels and e.levels[1] and e.levels[1].levelRequirement or 0,g.tier} end end table.sort(l,function(a,b) return a[1]<b[1] end) say(l)
+  elseif q.cmd=="supports" then local ms=build.calcsTab.mainEnv.player.mainSkill local l={} for _,g in pairs(build.data.gems) do local e=g.grantedEffect if e and e.support and not e.hidden and calcLib.canGrantedEffectSupportActiveSkill(e,ms) then l[#l+1]={g.name,e.description,e.isLineage and 1 or 0} end end table.sort(l,function(a,b) return a[1]<b[1] end) say(l)
   elseif q.cmd=="lines" then say(rolls())
   elseif q.cmd=="wear" then local s,out=setOf(q.set),{} for i,raw in ipairs(q.raws) do local it=new("Item"):Item(raw) assert(it.base,raw) out[i]=figures(s,{slot=q.slot,item=it}) end say(out)
   elseif q.cmd=="tree" then local out={nodes={},keystones={},radii={}} for id,n in pairs(build.spec.nodes) do if n.path or n.type=="ClassStart" or n.type=="Socket" then local l={} for _,m in ipairs(n.linked or {}) do l[#l+1]=m.id end

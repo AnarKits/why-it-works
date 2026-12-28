@@ -47,7 +47,7 @@ function buildStar(b, site) {
   if (x.setup) return MIN.setupPanel(site.setups, x.setup, site, {}) + '\n' + MIN.givePanel(site.setups, x.setup, site, 'give', 5) + `\n<p class="np-out"><a href="minions.html#${esc(x.setup)}-give">${esc(W.MINIONS.toBuild)}</a></p>`;
   if (!e) return starPanel(b.name, { skip: x.no });
   const cls = site.classOf[x];
-  return starPanel(b.name, e, { line: cls === b.cls ? W.RATE.build(e.skill) : W.RATE.buildOther(e.skill, cls, b.cls) });
+  return starPanel(b.name, e, { line: cls === b.cls ? W.RATE.build(e.skill) : W.RATE.buildOther(e.skill, cls, b.cls), calc: x });
 }
 
 function row(b, site) {

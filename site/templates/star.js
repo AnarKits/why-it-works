@@ -8,31 +8,8 @@ const W = require('./words');
 const P = require('./parts');
 const RATE = require('../static/rate');
 
-// the lowest point of a star with five points sits at 0.81 of its reach, so the drawing can end sooner
 const T = W.RATE, esc = P.esc, AXES = RATE.AXES;
-const num = n => (Math.round(n * 10) / 10).toString();
-
-const at = (i, r, c) => { const a = -Math.PI / 2 + i * 2 * Math.PI / AXES.length; return [c + r * Math.cos(a), c + r * Math.sin(a)]; };
-const path = (scores, R, c) => AXES.map((k, i) => at(i, R * (0.06 + 0.94 * scores[k] / 10), c).map(v => v.toFixed(1)).join(',')).join(' ');
-const ring = (share, R, c) => AXES.map((k, i) => at(i, R * share, c).map(v => v.toFixed(1)).join(',')).join(' ');
-
-// o.size: the drawing's width. o.names: the points are named, with their score. o.white: a second outline
-function star(name, r, o) {
-  const pad = o.names ? 58 : 3, R = o.size / 2 - pad, c = o.size / 2;
-  const label = T.alt(name, r.tier, AXES.map(k => [T.axes[k], num(r.scores[k])]), o.white && AXES.map(k => [T.axes[k], num(o.white.scores[k])]));
-  const spokes = AXES.map((k, i) => { const [x, y] = at(i, R, c); return `<line x1="${c}" y1="${c}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"/>`; }).join('');
-  const names = o.names ? AXES.map((k, i) => {
-    const [x, y] = at(i, R + 12, c), side = Math.abs(x - c) < 4 ? 'middle' : x > c ? 'start' : 'end';
-    const up = i === 0 ? -16 : y > c + R * 0.5 ? 6 : -4;
-    return `<text x="${x.toFixed(1)}" y="${(y + up).toFixed(1)}" text-anchor="${side}"><tspan class="star-n">${num(r.scores[k])}</tspan><tspan x="${x.toFixed(1)}" dy="15">${esc(T.axes[k])}</tspan></text>`;
-  }).join('') : '';
-  const dots = o.names ? AXES.map((k, i) => { const [x, y] = at(i, R * (0.06 + 0.94 * r.scores[k] / 10), c); return `<circle class="star-dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4"/>`; }).join('') : '';
-  const high = Math.round(c + R * 0.81 + (o.names ? 40 : 3));
-  return `<svg class="star" viewBox="0 0 ${o.size} ${high}" width="${o.size}" height="${high}" role="img" aria-label="${esc(label)}">` +
-    `<g class="star-grid">${(o.names ? [0.25, 0.5, 0.75, 1] : [0.5, 1]).map(s => `<polygon points="${ring(s, R, c)}"/>`).join('')}${spokes}</g>` +
-    (o.white ? `<polygon class="star-white" points="${path(o.white.scores, R, c)}"/>` : '') +
-    `<polygon class="star-fill" points="${path(r.scores, R, c)}"/>${dots}${names}</svg>`;
-}
+const star = require('../static/star-draw')(T, esc);
 
 const badge = r => `<span class="tier"><b>${esc(r.tier)}</b>${r.floor ? `<span>${esc(T.atLeast)}</span>` : ''}</span>`;
 
@@ -45,7 +22,7 @@ function starPanel(name, e, o) {
   return `${head(`<span class="panel-note"><a href="how.html#how-tiers">${esc(T.how)}</a></span>`)}
 <div class="rated-top"><p class="rated-tier">${badge(r)}${r.good.map(g => `<span class="rated-good">${esc(T.good[g])}</span>`).join('')}</p>${star(name, r, { size: 280, names: true, white: r.white })}</div>
 <dl class="rated-why">${AXES.map(k => `<div><dt>${esc(T.axes[k])}</dt><dd>${esc(T.text[k](r, e))}</dd></div>`).join('')}</dl>
-<div class="panel-foot">${x.line ? `<p>${esc(x.line)}</p>` : ''}${r.floor ? `<p>${esc(T.floor)}</p>` : ''}${n ? `<p>${esc(T.next(n, r.avg) + T.low(n, low))}</p>` : ''}
+<div class="panel-foot">${x.line ? `<p>${esc(x.line)}</p>` : ''}${x.calc ? `<p><a href="calculator.html#${esc(x.calc)}">${esc(W.CALC.try)}</a></p>` : ''}${r.floor ? `<p>${esc(T.floor)}</p>` : ''}${n ? `<p>${esc(T.next(n, r.avg) + T.low(n, low))}</p>` : ''}
 ${r.kept ? `<p><b>${esc(T.gear(r.kept))}.</b> ${esc(T.gearLine(r.kept, r.white.tier, r.tier))}</p>` : ''}
 <p>${esc(r.other ? `${T.trees(r.key, r.tier, r.other.tier)} ` : '')}${esc(T.basis)}</p></div>
 </section>`;
