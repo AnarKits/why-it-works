@@ -83,7 +83,7 @@ for (const page of pages) {
 
 test('build: one page for each skill file and each item file, all listed as worked out on the home page', () => {
   const all = pages.map(p => p.slug).sort();
-  assert.strictEqual(all.length, 56, 'fifty-six page files');
+  assert.strictEqual(all.length, 63, 'sixty-three page files');
   assert.deepStrictEqual(made.built.slice().sort(), all);
   assert.deepStrictEqual(made.skipped, []);
   assert.deepStrictEqual(made.warnings, []);
@@ -104,8 +104,8 @@ test('build: one page for each skill file and each item file, all listed as work
   assert.strictEqual(fs.readFileSync(path.join(OUT, '.nojekyll'), 'utf8'), '');
 });
 
-test('docs/ holds fewer than 250 files', () => {
-  assert.ok(files.length < 250, `${files.length} files`);
+test('docs/ holds fewer than 900 files', () => {
+  assert.ok(files.length < 900, `${files.length} files`);
 });
 
 test('docs/ is what the page maker makes from the data as it is now', () => {
@@ -648,7 +648,7 @@ test('jewels: each worked skill is there once, on the skill\u2019s own figures, 
   const text = html['jewels.html'];
   assert.deepStrictEqual(J.rows.map(r => r.slug).sort(), pages.filter(p => p.kind === 'skill').map(p => p.slug).sort());
   for (const r of J.rows) {
-    assert.strictEqual(r.owned.gain, Math.round((r.owned.jewel / r.owned.plain - 1) * 100), r.slug);
+    assert.strictEqual(r.owned.gain, Math.round((r.owned.jewel / r.owned.plain - 1) * 100) + 0, r.slug);
     assert.strictEqual(r.ring.gain, Math.round((r.ring.jewel / r.ring.plain - 1) * 100) + 0, r.slug);
     if (r.ring.fresh > 0) assert.ok(new RegExp('it wins only for [^.]*' + r.name).test(text), `${r.slug}: Controlled Metamorphosis wins with the walk counted, and the page must say so`);
     if (r.fresh.gain > 0) assert.ok(new RegExp('every skill but [^.]*' + r.name).test(text), `${r.slug}: walking to a socket wins, and the page must say so`);
@@ -751,7 +751,7 @@ test('thrown and shot skills say how far off the boss stands, and what a longer 
 
 test('every worked skill shows each part of its own tooltip, and says which one the numbers count', () => {
   const all = JSON.parse(fs.readFileSync(path.join(DATA, 'sums', 'tabs.json'), 'utf8'));
-  assert.strictEqual(all.length, 54);
+  assert.strictEqual(all.length, 61);
   for (const x of all) {
     const page = html[x.name.toLowerCase().replace(/ /g, '-') + '.html'];
     const own = page.slice(page.indexOf('class="parts"'));
@@ -782,7 +782,7 @@ const start = id => pages.find(p => p.slug === id).class;
 
 test('full trees: every worked skill has one, it spends no more than its points, and every passive but the jewel\u2019s has a path', () => {
   const linked = (a, b) => treeNodes.get(a).l.includes(b) || treeNodes.get(b).l.includes(a);
-  assert.strictEqual(fs.readdirSync(TREES).length, 54);
+  assert.strictEqual(fs.readdirSync(TREES).length, 61);
   for (const f of fs.readdirSync(TREES)) {
     const d = JSON.parse(fs.readFileSync(path.join(TREES, f), 'utf8'));
     const first = pages.find(p => p.slug === d.id).tree;

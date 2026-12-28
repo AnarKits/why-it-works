@@ -340,6 +340,21 @@
       }]
   },{
     "gemLevel":14,
+    "name":"Glacial Cascade",
+    "part":2,
+    "tabs":[{
+        "label":"Wave",
+        "lines":["Attack Damage: 93%","Converts 80% of Physical damage to Cold damage","Burst radius is 0.6 metres","Wave length is 4.8 metres","Causes 8 Bursts"],
+        "n":1,
+        "skill":"Glacial Cascade"
+      },{
+        "label":"Final Burst",
+        "lines":["Attack Damage: 279%","Converts 100% of Physical damage to Cold damage","Consumes Freeze on enemies to deal 315% more Damage","Cannot Knock Enemies Back","Burst radius is 0.9 metres"],
+        "n":2,
+        "skill":"Glacial Cascade"
+      }]
+  },{
+    "gemLevel":14,
     "name":"Glacial Lance",
     "part":1,
     "tabs":[{
@@ -574,6 +589,21 @@
         "skill":"Sandblast"
       }]
   },{
+    "gemLevel":14,
+    "name":"Shadow Assault",
+    "part":1,
+    "tabs":[{
+        "label":"Strikes",
+        "lines":["Attack Damage: 93%","First and third Attack Hit separately with both weapons while Dual Wielding","Shades have 740 maximum Life"],
+        "n":1,
+        "skill":"Shadow Assault"
+      },{
+        "label":"Shade Dash",
+        "lines":["Attack Damage: 209%","Both weapons Hit separately while Dual Wielding"],
+        "n":1,
+        "skill":"Shade Dash"
+      }]
+  },{
     "gemLevel":15,
     "name":"Skeletal Arsonist",
     "part":1,
@@ -625,6 +655,16 @@
       }]
   },{
     "gemLevel":14,
+    "name":"Skewer",
+    "part":1,
+    "tabs":[{
+        "label":"Skewer",
+        "lines":["Attack Damage: 209%","While Dual Wielding, both weapons Hit separately with 30% more damage","Inflicts a Weakness equal to 8% of the target's maximum Life, or 16% if they are Heavy Stunned","Applies Immune to Weakness on Hit Immune to Weakness is removed when the target is Heavy Stunned"],
+        "n":1,
+        "skill":"Skewer"
+      }]
+  },{
+    "gemLevel":14,
     "name":"Snipe",
     "part":2,
     "tabs":[{
@@ -657,6 +697,21 @@
         "lines":["Critical Hit Chance: 11.00%","Deals 96 to 144 Cold Damage","Deals 6 to 114 Lightning Damage","Fires 15 Projectiles in a circle","Projectile duration is 2 seconds","+0.5 seconds to Cast Time","Projectiles fired at the same time can Hit the same target no more than once per second"],
         "n":2,
         "skill":"Spark"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Staggering Palm",
+    "part":1,
+    "tabs":[{
+        "label":"Staggering Palm",
+        "lines":["Attack Damage: 186%","Can't be Evaded","Buff duration is 7.5 seconds","Dashes and Strikes additional valid targets","Maximum Buff duration is 30 seconds"],
+        "n":1,
+        "skill":"Staggering Palm"
+      },{
+        "label":"Projectile",
+        "lines":["Attack Damage: 133%","Pierces all Targets"],
+        "n":1,
+        "skill":"Projectile"
       }]
   },{
     "gemLevel":14,
@@ -697,6 +752,36 @@
         "lines":["Attack Damage: 173%","While Dual Wielding, both weapons Hit separately with 30% less damage","Shockwave radius is 1.2 metres"],
         "n":2,
         "skill":"Sunder"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Tempest Flurry",
+    "part":1,
+    "tabs":[{
+        "label":"Normal Strikes",
+        "lines":["Attack Damage: 105%","Converts 60% of Physical damage to Lightning damage","+0.4 metres to Melee Strike Range"],
+        "n":1,
+        "skill":"Tempest Flurry"
+      },{
+        "label":"Third Strike",
+        "lines":["35% less Attack Speed","Converts 60% of Physical damage to Lightning damage","+0.4 metres to Melee Strike Range"],
+        "n":2,
+        "skill":"Tempest Flurry"
+      },{
+        "label":"Fourth Strike",
+        "lines":["Attack Damage: 337%","45% less Attack Speed","Converts 100% of Physical damage to Lightning damage","+0.6 metres to Melee Strike Range","100% more chance to Shock","100% increased Magnitude of Shock inflicted"],
+        "n":3,
+        "skill":"Tempest Flurry"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Thunderous Leap",
+    "part":1,
+    "tabs":[{
+        "label":"Thunderous Leap",
+        "lines":["Attack Damage: 293%","Converts 70% of Physical damage to Lightning damage","Minimum Use Time is 0.7 seconds","100% more chance to Shock","Shockwave radius is 2.5 metres"],
+        "n":1,
+        "skill":"Thunderous Leap"
       }]
   },{
     "gemLevel":14,
@@ -747,6 +832,21 @@
         "lines":["Attack Damage: 187%","Converts 80% of Physical damage to Cold damage","445% more Magnitude of Chill inflicted","445% more Freeze Buildup","Wave length is 6 metres"],
         "n":1,
         "skill":"Wave of Frost"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Whirling Slash",
+    "part":1,
+    "tabs":[{
+        "label":"Melee",
+        "lines":["Attack Damage: 163%","Knocks Back Enemies"],
+        "n":1,
+        "skill":"Whirling Slash"
+      },{
+        "label":"Whirlwind",
+        "lines":["Attack Damage: 150%","Knocks Back Enemies","Slows enemy movement speed by 30%","Maximum 3 stages","Collapse deals 150% more damage per additional stage","10% more Knockback distance per stage","Whirlwind radius is 1.8 metres","+0.3m to Radius per additional stage","Elemental Whirlwinds Gain 50% of damage as damage of the corresponding Type"],
+        "n":2,
+        "skill":"Whirling Slash"
       }]
   },{
     "gemLevel":14,

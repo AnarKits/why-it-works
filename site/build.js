@@ -29,7 +29,7 @@ const { buildsPage, buildPage, hrefOf } = require('./templates/builds');
 const P = require('./templates/parts');
 
 const ROOT = path.join(__dirname, '..');
-const FILE_LIMIT = 250; // the private preview serves a flat folder with fewer files than this
+const FILE_LIMIT = 900; // a guard against a runaway build; the private preview takes 256 files at a time, so a big change goes up in parts
 const RESERVED = new Set(['index', 'name', '404', 'assets', 'how', 'builds', 'jewels']);
 // Where the site lives on GitHub Pages. Only 404.html uses it: every other page's links are relative.
 const SITE_BASE = '/why-it-works/';

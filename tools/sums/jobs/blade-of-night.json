@@ -1,0 +1,143 @@
+{
+ "id": "blade-of-night",
+ "class": "Shadow",
+ "skill": "Blade of Night",
+ "weaponWord": "dagger",
+ "levels": {
+  "41": {
+   "gemLevel": 11,
+   "mods": [
+    "+450 to maximum Life",
+    "+150 to maximum Mana",
+    "40% increased Mana Regeneration Rate"
+   ],
+   "items": {
+    "Weapon 1": "Rarity: RARE\nStand-in Weapon\nBloodletting Dagger\nImplicits: 0\n65% increased Physical Damage\nAdds 6 to 11 Physical Damage\n14% increased Attack Speed"
+   },
+   "base": "Bloodletting Dagger",
+   "search": {
+    "category": "weapon.dagger",
+    "rarity": "nonunique",
+    "stats": [
+     [
+      "explicit.stat_1509134228",
+      65.0
+     ],
+     [
+      "explicit.stat_1940865751",
+      8.5
+     ],
+     [
+      "explicit.stat_210067635",
+      14.0
+     ]
+    ]
+   }
+  },
+  "52": {
+   "gemLevel": 13,
+   "mods": [
+    "+650 to maximum Life",
+    "+225 to maximum Mana",
+    "40% increased Mana Regeneration Rate"
+   ],
+   "items": {
+    "Weapon 1": "Rarity: RARE\nStand-in Weapon\nPhantom Kris\nImplicits: 0\n85% increased Physical Damage\nAdds 8 to 14 Physical Damage\n17% increased Attack Speed"
+   },
+   "base": "Phantom Kris",
+   "search": {
+    "category": "weapon.dagger",
+    "rarity": "nonunique",
+    "stats": [
+     [
+      "explicit.stat_1509134228",
+      85.0
+     ],
+     [
+      "explicit.stat_1940865751",
+      11.0
+     ],
+     [
+      "explicit.stat_210067635",
+      17.0
+     ]
+    ]
+   }
+  },
+  "65": {
+   "gemLevel": 14,
+   "mods": [
+    "+900 to maximum Life",
+    "+300 to maximum Mana",
+    "40% increased Mana Regeneration Rate"
+   ],
+   "items": {
+    "Weapon 1": "Rarity: RARE\nStand-in Weapon\nCinquedea\nImplicits: 0\n110% increased Physical Damage\nAdds 16 to 28 Physical Damage\n20% increased Attack Speed"
+   },
+   "base": "Cinquedea",
+   "search": {
+    "category": "weapon.dagger",
+    "rarity": "nonunique",
+    "stats": [
+     [
+      "explicit.stat_1509134228",
+      110.0
+     ],
+     [
+      "explicit.stat_1940865751",
+      22.0
+     ],
+     [
+      "explicit.stat_210067635",
+      20.0
+     ]
+    ]
+   }
+  }
+ },
+ "part": 1,
+ "steps": [
+  {
+   "kind": "item",
+   "slot": "Weapon 1",
+   "name": "A dagger with Physical Damage",
+   "id": "weapon"
+  },
+  {
+   "kind": "support",
+   "name": "Fire Attunement"
+  },
+  {
+   "kind": "support",
+   "name": "Heightened Accuracy I"
+  },
+  {
+   "kind": "support",
+   "name": "Rapid Attacks I"
+  },
+  {
+   "kind": "support",
+   "name": "Chaos Attunement"
+  },
+  {
+   "kind": "passive",
+   "name": "Concussive Attack"
+  },
+  {
+   "kind": "passive",
+   "name": "Weak Points"
+  },
+  {
+   "kind": "passive",
+   "name": "Blinding Strike"
+  },
+  {
+   "kind": "passive",
+   "name": "Honed Blade"
+  },
+  {
+   "kind": "support",
+   "name": "Close Combat I"
+  }
+ ]
+}
