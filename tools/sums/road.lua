@@ -146,5 +146,10 @@ out.classNodes=cn
 do local md=data.monsterDamageTable[tonumber(level)] out.enemy={level=tonumber(level),monsterDamage=md,
   ordinary=md and round(md*1.5*data.misc.normalEnemyDPSMult),boss=md and round(md*1.5*data.misc.stdBossDPSMult),pinnacle=md and round(md*1.5*data.misc.pinnacleBossDPSMult),
   bossShare=data.misc.stdBossDPSMult,pinnacleShare=data.misc.pinnacleBossDPSMult} end
+-- what the finished steps ask for in Strength, Dexterity and Intelligence, what the character has, and how many small passives
+-- on the way let you choose any one of the three (the calculator takes Strength on each until told otherwise)
+do local o,picks=build.calcsTab.mainOutput,0 for _,n in pairs(build.spec.allocNodes) do if n.isAttribute then picks=picks+1
+    assert(table.concat(n.sd or {}," ")=="+5 to Strength","a passive with a choice reads otherwise: "..table.concat(n.sd or {}," ")) end end
+  out.asks={need={Str=o.ReqStr,Dex=o.ReqDex,Int=o.ReqInt},have={Str=o.Str,Dex=o.Dex,Int=o.Int},picks=picks} end
 local fo=assert(io.open(outfile,"w")) fo:write(json.encode(out)) fo:close()
 say(string.format("level %s: %d rows, last %.0f a second, %d warnings",tostring(level),#rows,rows[#rows] and rows[#rows].dps or 0,#warn)) for _,w in ipairs(warn) do say("  ! "..w) end

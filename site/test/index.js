@@ -572,7 +572,10 @@ test('builds: each figure on an ascendancy passive is the sums\u2019 own, and st
     const rows = page.byLevel['65'].rows;
     assert.ok(Math.abs(d.plain / rows[rows.length - 1].dps - 1) < 0.01, `${b.slug}: ${skill} has changed since`);
     assert.strictEqual(d.ascendancy, b.asc);
-    const r = d.rows.find(x => x.name === n.name);
+    const more = path.join(DATA, 'sums', 'extras', page.slug + '.json');
+    const e = fs.existsSync(more) && JSON.parse(fs.readFileSync(more, 'utf8'));
+    const r = (e && e.rows.find(x => x.name === n.name)) || d.rows.find(x => x.name === n.name);
+    if (e) assert.ok(Math.abs(e.plain / rows[rows.length - 1].dps - 1) < 0.01, `${b.slug}: ${skill} has changed since its extras were tried`);
     assert.strictEqual(gain, Math.round((r.dps / r.way - 1) * 100), `${b.slug}: ${n.name}`);
     if (r.with) assert.ok(html[`build-${b.slug}.html`].includes(P.esc(r.with.say)), `${n.name} says what it takes as true`);
     seen++;
@@ -667,4 +670,37 @@ test('the worked-out list can be narrowed by the weapon you hold, and the counts
   assert.ok(chips.length > 5);
   chips.forEach(([k, n]) => assert.strictEqual(rows.filter(r => r === k).length, n, k));
   assert.strictEqual(chips.reduce((a, c) => a + c[1], 0), rows.length, 'a weapon with no tag');
+});
+
+test('attributes: every skill page says what the weapon and gems ask for, and what is left for gear adds up', () => {
+  for (const f of fs.readdirSync(path.join(ROOT, 'data', 'pages'))) {
+    const page = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'pages', f), 'utf8'));
+    if (page.kind !== 'skill') continue;
+    const sums = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'sums', f), 'utf8')).levels;
+    for (const [lv, L] of Object.entries(sums)) {
+      const a = L.asks;
+      const have = { ...a.have, Str: a.have.Str - 5 * a.picks };
+      const gaps = ['Str', 'Dex', 'Int'].map(k => Math.max(0, (a.need[k] || 0) - have[k]));
+      let picks = gaps.reduce((n, g) => n + Math.floor(g / 5), 0);
+      const rest = gaps.map(g => g % 5).sort((x, y) => y - x);
+      let left = gaps.reduce((n, g) => n + g, 0);
+      const full = Math.min(picks, a.picks);
+      left -= 5 * full;
+      for (let i = 0; i < a.picks - full && i < 3; i++) left -= rest[i];
+      const line = JSON.stringify(page).match(new RegExp(`"The weapon and gems ask for","([^"]*)"`, 'g')) || [];
+      const says = left ? new RegExp(`(only|bring) ${left} more\\.`) : /need none from gear/;
+      assert.ok(gaps.every(g => !g) || line.some(t => says.test(t)), `${f} at ${lv}: ${left} left, ${line.join(' | ')}`);
+    }
+  }
+});
+
+test('builds: the second big sword and the warcry say what the sums say, and what they take as true', () => {
+  const extra = (slug, id) => JSON.parse(fs.readFileSync(path.join(DATA, 'sums', 'extras', slug + '.json'), 'utf8')).rows.find(r => r.id === id);
+  const gain = r => Math.round((r.dps / r.way - 1) * 100);
+  const two = html['build-greatsword-master-at-arms.html'];
+  const evis = extra('eviscerate', 'second-sword');
+  assert.ok(two.includes(`${gain(evis)}% to Eviscerate`) && two.includes(`${gain(extra('engage', 'second-sword'))}% to Engage`) && two.includes(`${evis.points} more points`));
+  assert.ok(two.includes(`${evis.asks.need.Str} Strength and ${evis.asks.need.Dex} Dexterity`));
+  const titan = html['build-sunder-titan.html'];
+  assert.ok(titan.includes(`${gain(extra('sunder', 'infernal-cry'))}% to Sunder`) && titan.includes('Brutality II'));
 });

@@ -630,6 +630,7 @@ def make_skill(c):
                              'alive': alive(L, rows[-1], c['class']), 'gearTrade': gear_trade,
                              'facts': [['Worked out for', f"a level {lv} {c['class']}. The passives are counted from where a {c['class']} starts."]]
                              + [[f[0], fill(f[1], {**ctx, 'i': len(rows) - 1})] for f in c.get('facts', [])]
+                             + [x for x in [attributes_fact(L['asks'])] if x]
                              + [['For scale', f"a plain level {lv} monster has {n(MONSTER['life'][str(lv)])} Life in Path of Building’s table, before anything is added for its kind. We have no figure for a boss’s Life"]],
                              'fixes': [{'symptom': f['symptom'], 'fix': fill(f['fix'], ctx), 'step': f.get('step')} for f in c.get('fixes', [])],
                              'sure': [fill(p, ctx) for p in c.get('sure', [])],
@@ -854,6 +855,41 @@ def make_names(worked):
     return names, words, also
 
 
+ATTRS = (('Str', 'Strength'), ('Dex', 'Dexterity'), ('Int', 'Intelligence'))
+
+
+def attributes(a):
+    """What the weapon and gems ask for, what the steps give, and what is left for gear: (needed, had, small passives with a choice, left)."""
+    have = {k: a['have'][k] - (5 * a['picks'] if k == 'Str' else 0) for k, _ in ATTRS}  # the calculator took Strength on every choice
+    gap = {k: (a['need'].get(k) or 0) - have[k] for k, _ in ATTRS}
+    short = {k: v for k, v in gap.items() if v > 0}
+    left = dict(short)
+    for _ in range(a['picks']):
+        k = max(left, key=left.get, default=None)
+        if k is None or left[k] <= 0:
+            break
+        left[k] -= 5
+    return [(n, a['need'][k], have[k]) for k, n in ATTRS if k in short], a['picks'], sum(max(0, v) for v in left.values())
+
+
+def words_and(xs):
+    return xs[0] if len(xs) == 1 else ', '.join(xs[:-1]) + ' and ' + xs[-1]
+
+
+def attributes_fact(a):
+    """The line of a page about attributes, or None when the steps already cover them."""
+    asks, picks, left = attributes(a)
+    if not asks:
+        return None
+    t = f"{words_and([f'{need} {n}' for n, need, _ in asks])}. Your class and these passives give you {words_and([str(had) for _, _, had in asks])}."
+    if picks:
+        t += f" On the way {'is 1 small passive that gives' if picks == 1 else f'are {picks} small passives that each give'} 5 of whichever you pick."
+        t += f" Pick well and gear has to bring only {left} more." if left else ' Pick well and you need none from gear.'
+    else:
+        t += f' Gear has to bring {left} more.'
+    return ['The weapon and gems ask for', t]
+
+
 ADDS_LEAST = 3  # percent: under this a passive's share of the damage is not worth a line
 
 
@@ -913,6 +949,27 @@ def make_builds():
                 for x in b['parts']:
                     if x['name'] == h['name']:
                         x.setdefault('adds', []).append([y['name'], h['gain']])
+        # a part, a passive or a second weapon that was tried after the finished steps (tools/sums/extras.json)
+        ex = {}
+        for y in b['parts']:
+            k = re.sub(r'[^a-z0-9]+', '-', y['name'].lower().replace("'", ''))
+            f = os.path.join(ROOT, 'data', 'sums', 'extras', k + '.json')
+            if not os.path.exists(f):
+                continue
+            q = J('data', 'sums', 'extras', k + '.json')
+            last = J('data', 'sums', k + '.json')['levels']['65']['rows'][-1]['dps']
+            assert abs(q['plain'] - last) <= last * 0.01, ('run run-extras.sh again', k)
+            for r in q['rows']:
+                g = round((r['dps'] / r['way'] - 1) * 100)
+                ex[f"{r['id']}.{k}"] = dict(r, gain=g)
+                for x in b['parts'] + b['nodes']:
+                    if x['name'] == r['name']:
+                        x.setdefault('adds', []).append([y['name'], g])
+        b['weapon'] = re.sub(r'\{([\w.-]+)\.(\w+)\}', lambda m: f"{ex[m[1]][m[2]]:,}", b['weapon'])
+        if 'second-sword.eviscerate' in ex:
+            need, picks, left = attributes(ex['second-sword.eviscerate']['asks'])
+            b['weapon'] = b['weapon'].replace('{asks}', words_and([f'{q} {n}' for n, q, _ in need])).replace('{left}', str(left))
+        assert '{' not in b['weapon'], b['weapon']
     d['jewels'] = {k: card(k) for k in ('From Nothing', 'Controlled Metamorphosis')}
     d['gameVersion'] = GAME
     json.dump(d, open(os.path.join(ROOT, 'data', 'builds.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))

@@ -203,6 +203,9 @@ One row per decision. "Owner" is the person the project belongs to. Rows dated "
 | 28 Dec 2026 | The worked-out list can be narrowed by what you hold: one tag per weapon, one at a time, kept in the address so it can be shared. | 42 rows is long to read down, and the owner wants lists browsed by tag | builder |
 | 28 Dec 2026 | A second independent check, of the seven newest pages: six findings, all fixed. The game charges Cyclone, Snipe and Flameblast more Mana as they get faster, and the calculator leaves that out: `tools/sums/mana.lua` now adds it (Cyclone's Mana at level 65: 45 seconds, not 116). Killing Palm no longer advises Accuracy it can't use. | Checked against the game's own text; the new times match the checker's own estimate | reviewer |
 | 28 Dec 2026 | Flameblast worked out, counted at all ten stages. The calculator leaves out the 0.6 seconds the release takes, so it is added as 0.06 seconds a stage. | Without it the figure would be about a quarter too high | builder |
+| 28 Dec 2026 | Every skill page now says how much Strength, Dexterity or Intelligence the weapon and gems ask for, what the steps give and what gear must bring. Before this a reader could buy the weapon and not be able to hold it. | The steps never said it, and on Sunder at level 65 the gap was large | builder |
+| 28 Dec 2026 | Builds page: a second big sword (Giant's Blood), Infernal Cry and Price of Power are now worked out (`tools/sums/extras.lua`). | They stood under "not worked out yet"; the first is on the most played build | builder |
+| 28 Dec 2026 | Perfect Strike, Detonating Arrow and Supercharged Slam looked at and left out. | The game's data does not say clearly how long the hold lasts, so a figure could be off by three times | builder |
 
 ## Snapshots
 

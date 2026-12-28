@@ -101,7 +101,8 @@
      "name": "Infernal Cry",
      "share": 60,
      "text": "A warcry. It strengthens your next melee attacks, and used near the pillars it shatters them.",
-     "early": false
+     "early": false,
+     "say": "That is an attack it has empowered, on a boss. It adds Fire damage, and Brutality II in our steps halves that, so it does less here than you would think."
     },
     {
      "name": "Forge Hammer",
@@ -144,7 +145,7 @@
     ]
    },
    "missing": [
-    "What Infernal Cry and Forge Hammer add",
+    "What Forge Hammer adds",
     "Staying alive in maps"
    ],
    "uniques": [],
@@ -199,7 +200,8 @@
     {
      "name": "Price of Power",
      "text": "Spends a Power Charge on a spell for 40% more damage.",
-     "share": null
+     "share": null,
+     "say": "That is a cast with a Power Charge to spend. Our steps give you none."
     }
    ],
    "weapon": "Not worked out yet.",
@@ -214,7 +216,7 @@
     ]
    },
    "missing": [
-    "What Price of Power adds. It needs Power Charges, and our sums have none",
+    "How to keep Power Charges coming for Price of Power",
     "What to put in Dark Effigy: Path of Building shows no damage for it",
     "Staying alive in maps"
    ],
@@ -279,14 +281,14 @@
      "share": null
     }
    ],
-   "weapon": "Two two-handed swords, on 64% of them.",
+   "weapon": "Two two-handed swords, on 64% of them. The passive Giant’s Blood lets you hold one in each hand. By our sums a second sword like the first adds {second-sword.eviscerate.gain}% to Eviscerate, which strikes with both, and {second-sword.engage.gain}% to Engage. From the end of Eviscerate’s steps the passive is {second-sword.eviscerate.points} more points. It also triples what a sword asks for: the one in our sums then needs {asks}. Even with every choice on the way spent on those, gear has to bring {left} of that.",
    "older": {
     "kept": false,
     "text": "None to look for. The Duelist class was added in 1.0, so nobody could play this before.",
     "links": []
    },
    "missing": [
-    "What a second big sword adds: our sums hold one. Two swords at once also give you Parry, which Engage needs for its Frenzy Charge",
+    "Where to find the Strength and Dexterity two big swords ask for",
     "How fast you gain Frenzy Charges, so how often you can use Eviscerate",
     "Sandblast’s damage: Path of Building shows none for it",
     "Staying alive in maps"
