@@ -63,6 +63,11 @@ const GLOSSARY = {
   linesToLookFor: 'The lines to look for, as the game words them',
   slotWithAtLeast: slot => `${/^[aeiou]/i.test(slot) ? 'An' : 'A'} ${slot} with at least`,
   plays: 'How it plays',
+  tabs: {
+    head: n => (n > 1 ? 'The parts inside the skill' : 'What the skill itself says'),
+    note: (n, level) => `${n > 1 ? 'The same tabs you see on the skill in game, in' : 'In'} the game\u2019s own words, at gem level ${level} with no supports.`,
+    counted: 'our numbers count this one',
+  },
   alive: 'Staying alive',
   sure: 'How sure are we?',
   tradeNote: 'Opens the official trade site in a new tab, with the search filled in.',

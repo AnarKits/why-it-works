@@ -1,0 +1,611 @@
+[{
+    "gemLevel":14,
+    "name":"Arc",
+    "part":1,
+    "tabs":[{
+        "label":"Arc",
+        "lines":["Deals 14 to 263 Lightning Damage","Chains 6 additional times when Lightning Infused","100% more damage when Lightning Infused","Chains 7 times","50% increased Magnitude of Shock inflicted"],
+        "n":1,
+        "skill":"Arc"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Armour Breaker",
+    "part":1,
+    "tabs":[{
+        "label":"Armour Breaker",
+        "lines":["Attack Damage: 125%","Hits Break 1156 Armour","30% more attack speed while Dual Wielding","Knocks Back Enemies"],
+        "n":1,
+        "skill":"Armour Breaker"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Boneshatter",
+    "part":1,
+    "tabs":[{
+        "label":"Initial Strike",
+        "lines":["Attack Damage: 233%","Cannot cause Stun Buildup","While Dual Wielding, both weapons Hit separately with 30% less damage","Normal and Magic monsters grant 1 Endurance Charge Rare monsters grant 2 Endurance Charges Unique monsters grant 3 Endurance Charges"],
+        "n":1,
+        "skill":"Boneshatter"
+      },{
+        "label":"Shockwave",
+        "lines":["Attack Damage: 498%","Cannot cause Stun Buildup","While Dual Wielding, both weapons Hit separately with 30% less damage","Shockwave radius is 2 metres","50% more damage with Hits for Shockwaves originating from a Unique enemy"],
+        "n":2,
+        "skill":"Boneshatter"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Charged Slash",
+    "part":1,
+    "tabs":[{
+        "label":"Base",
+        "lines":["Attack Damage: 151%","15% more Attack Speed","Converts 75% of Physical damage to Lightning damage","+0.5 metres to Melee Strike Range","325% more chance to Shock","While Dual Wielding, both weapons Hit separately with 30% less damage"],
+        "n":1,
+        "skill":"Charged Slash"
+      },{
+        "label":"Readied Spin",
+        "lines":["Attack Damage: 151%","40% less Attack Speed","Converts 75% of Physical damage to Lightning damage","+1 metre to Melee Strike Range","Performs 2 additional Hits while Dual Wielding","20% less damage while Dual Wielding","Cannot Shock"],
+        "n":2,
+        "skill":"Charged Slash"
+      },{
+        "label":"Projectiles",
+        "lines":["Attack Damage: 140%","Converts 100% of Physical damage to Lightning damage","Fires 5 Projectiles","Cannot Shock","Chains 3 times"],
+        "n":3,
+        "skill":"Charged Slash"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Cobra Lash",
+    "part":1,
+    "tabs":[{
+        "label":"Cobra Lash",
+        "lines":["Attack Damage: 151%","30% more attack speed while Dual Wielding","Chains +5 times after Hitting a Poisoned target","Cannot otherwise inflict Poison"],
+        "n":1,
+        "skill":"Cobra Lash"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Comet",
+    "part":1,
+    "tabs":[{
+        "label":"Comet",
+        "lines":["Deals 335 to 503 Cold Damage","Impact radius is 2.8 metres"],
+        "n":1,
+        "skill":"Comet"
+      },{
+        "label":"Fire-Infused",
+        "lines":["Deals 335 to 503 Fire Damage","Deals 335 to 503 Cold Damage","Impact radius is 3.4 metres"],
+        "n":2,
+        "skill":"Comet"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Contagion",
+    "part":1,
+    "tabs":[{
+        "label":"Contagion",
+        "lines":["Deals 38 Chaos damage per second","Inflicts 19 Decay per second","Modifiers to Spell Damage apply to Debuff's Damage over Time","Debuff deals 100% more Damage for each time it has spread, up to 300%","Spread radius is 1.7 metres","Debuff duration is 5 seconds","Spreads Poison to 4 enemies"],
+        "n":1,
+        "skill":"Contagion"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Cyclone",
+    "part":1,
+    "tabs":[{
+        "label":"Cyclone",
+        "lines":["Attack Damage: 54%","While Dual Wielding, 35% less attack speed and both weapons Hit separately Other modifiers to Attack speed also affect this Skill's cost","Blood and Sand enhancements last 6 seconds","Cannot be Knocked Back while Channelling","Elemental cyclones Gain 50% of damage as damage of the corresponding Type"],
+        "n":1,
+        "skill":"Cyclone"
+      },{
+        "label":"Sand-Enhanced",
+        "lines":["Attack Damage: 23%","While Dual Wielding, 35% less attack speed and both weapons Hit separately","Sends out 1 Disk every 0.33 seconds","Disks Hit every 0.15 seconds","Disk radius is 0.9 metres","Disk duration is 1.2 seconds","Disks gain up to 150% more area of effect over their base duration"],
+        "n":2,
+        "skill":"Cyclone"
+      },{
+        "label":"Blood-Enhanced",
+        "lines":["Attack Damage: 163%","Inflicts Bleeding","While Dual Wielding, 35% less attack speed and both weapons Hit separately","Wave radius is 2.5 metres","Sends out 1 wave every 0.62 seconds in a spiral","Modifiers to Attack Speed also apply to wave creation rate"],
+        "n":3,
+        "skill":"Cyclone"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Earthshatter",
+    "part":1,
+    "tabs":[{
+        "label":"Slam",
+        "lines":["Attack Damage: 105%","While Dual Wielding, 30% less attack speed and both weapons Hit separately","Deals damage along the fissure's path and in a 1 metre radius around the emerging spike","Earthen Pillar duration is 8 seconds","Limit 8 Earthen Pillars"],
+        "n":1,
+        "skill":"Earthshatter"
+      },{
+        "label":"Explosion",
+        "lines":["Attack Damage: 349%","While Dual Wielding, 30% less attack speed and both weapons Hit separately","Explosion radius is 2 metres"],
+        "n":2,
+        "skill":"Earthshatter"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Electrocuting Arrow",
+    "part":1,
+    "tabs":[{
+        "label":"Electrocuting Arrow",
+        "lines":["Attack Damage: 186%","Converts 80% of Physical damage to Lightning damage","Cannot Chain","Cannot Pierce","Hits against targets with attached Rods Gain 20% of Damage as extra Lightning Damage","Arrow duration is 25 seconds"],
+        "n":1,
+        "skill":"Electrocuting Arrow"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Engage",
+    "part":1,
+    "tabs":[{
+        "label":"Engage",
+        "lines":["Attack Damage: 140%","+0.8 metres to Melee Strike Range","100% more Stun buildup","200% more Knockback Distance","Consumes Parried on Hit to grant 2 Frenzy Charges","While Dual Wielding, both weapons Hit separately with 35% less damage","Knocks Back Enemies"],
+        "n":1,
+        "skill":"Engage"
+      },{
+        "label":"Explosion",
+        "lines":["Attack Damage: 240%","100% more Stun buildup","200% more Knockback Distance","Explosion radius is 2 metres"],
+        "n":2,
+        "skill":"Engage"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Essence Drain",
+    "part":2,
+    "tabs":[{
+        "label":"Projectile",
+        "lines":["Deals 62 to 115 Chaos Damage"],
+        "n":1,
+        "skill":"Essence Drain"
+      },{
+        "label":"Damage over Time",
+        "lines":["Deals 170.3 Chaos damage per second","Inflicts 85.1 Decay per second","Modifiers to Spell Damage apply to Debuff's Damage over Time","Debuff duration is 4 seconds"],
+        "n":2,
+        "skill":"Essence Drain"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Eviscerate",
+    "part":1,
+    "tabs":[{
+        "label":"Eviscerate",
+        "lines":["Attack Damage: 173%","You cannot gain Frenzy Charges while using this Skill","Both weapons Hit separately while Dual Wielding","Killing Blows Dismember targets","Requires 1 Frenzy Charge to use this Skill","Killing Blows grant Additional Strikes","Base Zone radius is 6 metres","Strikes 3 times per Frenzy Charge Consumed, with 480% more Attack Speed","Zone radius is increased by 10% per Killing Blow with this Skill during its use, up to 100%","Deals 5% more damage per previous Strike during Skill use"],
+        "n":1,
+        "skill":"Eviscerate"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Explosive Shot",
+    "part":2,
+    "tabs":[{
+        "label":"Ammunition",
+        "lines":["30% less Reload speed","+1 Bolt loaded per clip"],
+        "n":1,
+        "skill":"Load Explosive Shot"
+      },{
+        "label":"Projectile",
+        "lines":["Attack Damage: 303%","Converts 30% of Physical damage to Fire damage","Cannot Ignite"],
+        "n":1,
+        "skill":"Explosive Shot"
+      },{
+        "label":"Explosion",
+        "lines":["Converts 80% of Physical damage to Fire damage","Cannot Ignite","Explosion radius is 2.8 metres","Causes Secondary Explosion on hitting an Ignited target"],
+        "n":2,
+        "skill":"Explosive Shot"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Falling Thunder",
+    "part":1,
+    "tabs":[{
+        "label":"Melee",
+        "lines":["Attack Damage: 326%","Converts 60% of Physical damage to Lightning damage","Cone length is 4 metres"],
+        "n":1,
+        "skill":"Falling Thunder"
+      },{
+        "label":"Projectile",
+        "lines":["Converts 100% of Physical damage to Lightning damage","Pierces all Targets","50% more Damage per Power Charge Consumed","100% more Damage if a Power Charge was Consumed","Fires 3 Projectiles per Power Charge Consumed"],
+        "n":2,
+        "skill":"Falling Thunder"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Fangs of Frost",
+    "part":1,
+    "tabs":[{
+        "label":"Stab",
+        "lines":["Attack Damage: 221%","Converts 80% of Physical damage to Cold damage","139% more Magnitude of Chill inflicted","+0.4 metres to Melee Strike Range","139% more Freeze Buildup"],
+        "n":1,
+        "skill":"Fangs of Frost"
+      },{
+        "label":"Explosion",
+        "lines":["Attack Damage: 293%","Converts 100% of Physical damage to Cold damage","278% more Magnitude of Chill inflicted","278% more Freeze Buildup","Explosion and Chilled Ground radius are 2.2 metres"],
+        "n":2,
+        "skill":"Fangs of Frost"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Fireball",
+    "part":2,
+    "tabs":[{
+        "label":"Projectile",
+        "lines":["Deals 119 to 179 Fire Damage"],
+        "n":1,
+        "skill":"Fireball"
+      },{
+        "label":"Explosion",
+        "lines":["Deals 119 to 179 Fire Damage","Explosion radius is 1.7 metres"],
+        "n":2,
+        "skill":"Fireball"
+      },{
+        "label":"Firebolts",
+        "lines":["Deals 119 to 179 Fire Damage","Number of Projectiles cannot be modified","Fires 12 Projectiles","Inflicts 100% more Flammability Magnitude"],
+        "n":3,
+        "skill":"Fireball"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Flameblast",
+    "part":1,
+    "tabs":[{
+        "label":"Flameblast",
+        "lines":["Deals 104 to 156 Fire Damage","75% more damage per Stage","Modifiers to cast speed also affect this skill's cost","10 maximum Stages","Explosion radius is 0.6 metres per Stage"],
+        "n":1,
+        "skill":"Flameblast"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Frostbolt",
+    "part":1,
+    "tabs":[{
+        "label":"Projectile",
+        "lines":["Deals 67 to 100 Cold Damage","165% more Magnitude of Chill inflicted","Pierces all Targets"],
+        "n":1,
+        "skill":"Frostbolt"
+      },{
+        "label":"Explosion",
+        "lines":["Deals 109 to 163 Cold Damage","165% more Magnitude of Chill inflicted","Explosion radius is 2.4 metres"],
+        "n":2,
+        "skill":"Frostbolt"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Furious Slam",
+    "part":1,
+    "tabs":[{
+        "label":"Base",
+        "lines":["Attack Damage: 174%","60% more Stun buildup","+0.4 seconds to base attack time if not standing","+0.4 seconds to base use time when Shapeshifting","Shockwave radius is 2 metres","Spends 10 Rage to perform enraged slam if possible"],
+        "n":1,
+        "skill":"Furious Slam"
+      },{
+        "label":"Enraged",
+        "lines":["Attack Damage: 274%","60% more Stun buildup","+0.4 seconds to base attack time if not standing","+0.4 seconds to base use time when Shapeshifting","Shockwave radius is 3 metres","Jagged Ground duration is 4 seconds"],
+        "n":2,
+        "skill":"Furious Slam"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Galvanic Rounds",
+    "part":1,
+    "tabs":[{
+        "label":"Ammunition",
+        "lines":["20% less Reload speed","16 Bolts loaded per clip"],
+        "n":1,
+        "skill":"Load Galvanic Rounds"
+      },{
+        "label":"Projectile",
+        "lines":["Attack Damage: 75%","Converts 70% of Physical damage to Lightning damage","400% more chance to Shock","Cannot Chain"],
+        "n":1,
+        "skill":"Galvanic Rounds"
+      },{
+        "label":"Beam",
+        "lines":["Converts 100% of Physical damage to Lightning damage","280% more chance to Shock","Beam Chains to 2 enemies"],
+        "n":2,
+        "skill":"Galvanic Rounds"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Glacial Lance",
+    "part":1,
+    "tabs":[{
+        "label":"Spear",
+        "lines":["Attack Damage: 303%","Number of Projectiles cannot be modified","Converts 80% of Physical damage to Cold damage","139% more Magnitude of Chill inflicted","139% more Freeze Buildup","Pierces all Targets","Projectiles cannot Fork","Projectiles cannot Split","Chilling radius is 1.2 metres","Frenzy-Charged fragment duration is 1 second","Fragment duration is 6 seconds"],
+        "n":1,
+        "skill":"Glacial Lance"
+      },{
+        "label":"Explosion",
+        "lines":["Attack Damage: 492%","Converts 100% of Physical damage to Cold damage","189% more Magnitude of Chill inflicted","189% more Freeze Buildup","Explosion length is 2.6 metres"],
+        "n":2,
+        "skill":"Glacial Lance"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"High Velocity Rounds",
+    "part":1,
+    "tabs":[{
+        "label":"Ammunition",
+        "lines":["+1 Bolt loaded per clip"],
+        "n":1,
+        "skill":"Load High Velocity Rounds"
+      },{
+        "label":"Projectile",
+        "lines":["Attack Damage: 360%","Bolts Pierce 6 Targets"],
+        "n":1,
+        "skill":"High Velocity Rounds"
+      },{
+        "label":"Vs Armour Broken",
+        "lines":["Attack Damage: 471%","Bolts Pierce 6 Targets","Applies Riven Armour on Hit Riven Armour lasts until Fully Broken Armour is removed"],
+        "n":2,
+        "skill":"High Velocity Rounds"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Ice Nova",
+    "part":1,
+    "tabs":[{
+        "label":"Ice Nova",
+        "lines":["Deals 61 to 91 Cold Damage","139% more Magnitude of Chill inflicted","139% more Freeze Buildup","Knocks Back Enemies","Nova radius is 3.2 metres"],
+        "n":1,
+        "skill":"Ice Nova"
+      },{
+        "label":"Cold-Infused",
+        "lines":["Deals 201 to 302 Cold Damage","139% more Magnitude of Chill inflicted","139% more Freeze Buildup","Knocks Back Enemies","Explosion and Chilled Ground radius are 4.8 metres","Chilled Ground duration is 8 seconds"],
+        "n":2,
+        "skill":"Ice Nova"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Ice Shot",
+    "part":1,
+    "tabs":[{
+        "label":"Arrow",
+        "lines":["Attack Damage: 237%","Converts 80% of Physical damage to Cold damage","50% more Magnitude of Chill inflicted","25% more Freeze Buildup"],
+        "n":1,
+        "skill":"Ice Shot"
+      },{
+        "label":"Shards",
+        "lines":["Number of Projectiles cannot be modified","Converts 100% of Physical damage to Cold damage","Fires 7 Projectiles"],
+        "n":2,
+        "skill":"Ice Shot"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Ice Strike",
+    "part":1,
+    "tabs":[{
+        "label":"Normal Strikes",
+        "lines":["Attack Damage: 140%","Converts 80% of Physical damage to Cold damage"],
+        "n":1,
+        "skill":"Ice Strike"
+      },{
+        "label":"Third Strike",
+        "lines":["Attack Damage: 303%","50% less Attack Speed","Converts 80% of Physical damage to Cold damage","+0.7 metres to Melee Strike Range"],
+        "n":2,
+        "skill":"Ice Strike"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Killing Palm",
+    "part":1,
+    "tabs":[{
+        "label":"Killing Palm",
+        "lines":["Attack Damage: 209%","Culling Strike","Can't be Evaded","Dashes and Strikes 4 additional Cullable targets","Normal and Magic monsters grant 1 Power Charge Rare monsters grant 2 Power Charges Unique monsters grant 3 Power Charges"],
+        "n":1,
+        "skill":"Killing Palm"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Leap Slam",
+    "part":1,
+    "tabs":[{
+        "label":"Leap Slam",
+        "lines":["Attack Damage: 293%","Up to +0.5 seconds to Attack Time based on distance travelled","Minimum Use Time is 0.65 seconds","76% more Stun buildup","While Dual Wielding, both weapons Hit separately with 30% less damage","Impact radius is 2.5 metres","Consumes Fully Broken Armour on enemies to cause 500% more Stun buildup"],
+        "n":1,
+        "skill":"Leap Slam"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Lightning Arrow",
+    "part":1,
+    "tabs":[{
+        "label":"Projectile",
+        "lines":["Attack Damage: 186%","Converts 80% of Physical damage to Lightning damage","Cannot Chain","Beam targeting radius is 3.2 metres","Fires beams at up to 3 additional Enemies near the target"],
+        "n":1,
+        "skill":"Lightning Arrow"
+      },{
+        "label":"Beam",
+        "lines":["Converts 100% of Physical damage to Lightning damage","Chains 2 times"],
+        "n":2,
+        "skill":"Lightning Arrow"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Lightning Spear",
+    "part":1,
+    "tabs":[{
+        "label":"Spear",
+        "lines":["Attack Damage: 256%","Converts 80% of Physical damage to Lightning damage","100% more chance to Shock","Projectiles can Split from hitting terrain","Projectiles cannot Fork","Spear cannot Pierce, Fork, Chain or Return Modifiers to the number of Projectiles fired only affect the maximum number of lightning bolt Projectiles","Splits towards 3 targets when Consuming a Frenzy Charge"],
+        "n":1,
+        "skill":"Lightning Spear"
+      },{
+        "label":"Lightning Bolts",
+        "lines":["Attack Damage: 175%","Converts 100% of Physical damage to Lightning damage","200% more chance to Shock","Fires lightning bolts at targets within 5 metre radius","Fires 5 bolts"],
+        "n":2,
+        "skill":"Lightning Spear"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Lunar Assault",
+    "part":1,
+    "tabs":[{
+        "label":"Base",
+        "lines":["Attack Damage: 93%","Converts 80% of Physical damage to Cold damage","422% more Magnitude of Chill inflicted","422% more Freeze Buildup"],
+        "n":1,
+        "skill":"Lunar Assault"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Molten Blast",
+    "part":1,
+    "tabs":[{
+        "label":"Projectile",
+        "lines":["Attack Damage: 173%","Converts 60% of Physical damage to Fire damage","Inflicts 200% more Flammability Magnitude","100% more Ignite duration","Ignite inflicted also Breaks Armour equal to 50% of Ignite damage","While Dual Wielding, fires twice as many Projectiles distributed between your weapons, with 15% less attack speed","Explosion radius is 1.6 metres"],
+        "n":1,
+        "skill":"Molten Blast"
+      },{
+        "label":"Shrapnel",
+        "lines":["Attack Damage: 173%","Number of Projectiles cannot be modified","Converts 100% of Physical damage to Fire damage","Fires 8 Projectiles","Inflicts 200% more Flammability Magnitude","100% more Ignite duration","Ignite inflicted also Breaks Armour equal to 50% of Ignite damage"],
+        "n":2,
+        "skill":"Molten Blast"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Rolling Magma",
+    "part":1,
+    "tabs":[{
+        "label":"Rolling Magma",
+        "lines":["Attack Damage: 163%","Converts 100% of Physical damage to Fire damage","Inflicts 100% more Flammability Magnitude","100% more Ignite Magnitude","Chains 4 times","Impact radius is 1.6 metres"],
+        "n":1,
+        "skill":"Rolling Magma"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Rolling Slam",
+    "part":3,
+    "tabs":[{
+        "label":"Rolling Slam",
+        "lines":["While Dual Wielding, both weapons Hit separately with 30% less damage"],
+        "n":1,
+        "skill":"Rolling Slam"
+      },{
+        "label":"First Slam",
+        "lines":["Attack Damage: 187%","50% more Stun buildup","While Dual Wielding, both weapons Hit separately with 30% less damage","Impact radius is 1.4 metres"],
+        "n":2,
+        "skill":"Rolling Slam"
+      },{
+        "label":"Second Slam",
+        "lines":["Attack Damage: 374%","50% more Damage against Heavy Stunned Enemies","While Dual Wielding, both weapons Hit separately with 30% less damage","Impact radius is 1.8 metres"],
+        "n":3,
+        "skill":"Rolling Slam"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Snipe",
+    "part":2,
+    "tabs":[{
+        "label":"Arrow",
+        "lines":["Attack Damage: 233%","Does not break Stealth until released","Modifiers to Attack speed also affect this Skill's cost"],
+        "n":1,
+        "skill":"Snipe"
+      },{
+        "label":"Explosion",
+        "lines":["Attack Damage: 997%","Explosion radius is 2.5 metres"],
+        "n":2,
+        "skill":"Snipe"
+      },{
+        "label":"Icy Blast",
+        "lines":["Attack Damage: 1370%","Converts 100% of Physical damage to Cold damage","Explosion radius is 3 metres"],
+        "n":3,
+        "skill":"Snipe"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Storm Wave",
+    "part":1,
+    "tabs":[{
+        "label":"Storm Wave",
+        "lines":["Attack Damage: 256%","Converts 80% of Physical damage to Lightning damage","100% more chance to Shock","Wave length is 8 metres","Wave width is 1 metre"],
+        "n":1,
+        "skill":"Storm Wave"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Stormcaller Arrow",
+    "part":2,
+    "tabs":[{
+        "label":"Arrow",
+        "lines":["Attack Damage: 47%","Converts 80% of Physical damage to Lightning damage","Arrow duration is 1.5 seconds"],
+        "n":1,
+        "skill":"Stormcaller Arrow"
+      },{
+        "label":"Bolt",
+        "lines":["Attack Damage: 240%","Converts 100% of Physical damage to Lightning damage","Shocks Enemies as though dealing 50% more Damage","500% more chance to Shock","Impact radius is 2.1 metres","If any target Hit by Bolt is Shocked, also Shocks all Enemies within a 2.5 metre radius","Arrow duration is 1.5 seconds"],
+        "n":2,
+        "skill":"Stormcaller Arrow"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Sunder",
+    "part":1,
+    "tabs":[{
+        "label":"Wave",
+        "lines":["Attack Damage: 426%","+0.2 metres to wave length for each wave in the Sequence","While Dual Wielding, both weapons Hit separately with 30% less damage","Wave length is 0.9 metres","Wave causes Shockwaves from up to 7 Enemies in each Area","Inflicts Sundered Armour on hitting Fully Armour Broken targets, causing 25% additional increased Physical damage taken"],
+        "n":1,
+        "skill":"Sunder"
+      },{
+        "label":"Shockwave",
+        "lines":["Attack Damage: 173%","While Dual Wielding, both weapons Hit separately with 30% less damage","Shockwave radius is 1.2 metres"],
+        "n":2,
+        "skill":"Sunder"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Vaulting Impact",
+    "part":1,
+    "tabs":[{
+        "label":"Vaulting Impact",
+        "lines":["Attack Damage: 343%","Minimum Use Time is 0.6 seconds","Cannot inflict Daze","Impact radius is 2.4 metres"],
+        "n":1,
+        "skill":"Vaulting Impact"
+      },{
+        "label":"Vs Dazed",
+        "lines":["Attack Damage: 160%","Minimum Use Time is 0.6 seconds","Applies Broken Stance on Hit against Dazed enemies","Broken Stance is removed after the affected enemy takes 10 Hits"],
+        "n":2,
+        "skill":"Vaulting Impact"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Viper Strike",
+    "part":1,
+    "tabs":[{
+        "label":"Viper Strike",
+        "lines":["Attack Damage: 150%","+0.3 metres to Melee Strike Range","Hits inflict Poison","120% more Magnitude of Poison inflicted","While Dual Wielding, both weapons Hit separately with 30% less damage","Targets can be affected by +1 Poison from this Skill at the same time while you are Dual Wielding","Ambushing an enemy Empowers your next 4 Melee Attacks to Trigger Virulent Burst on Hit"],
+        "n":1,
+        "skill":"Viper Strike"
+      },{
+        "label":"Virulent Burst",
+        "lines":["Attack Damage: 48%","Hits inflict Poison","200% more Magnitude of Poison inflicted","Explosion radius is 1.5 metres"],
+        "n":1,
+        "skill":"Virulent Burst"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Volcanic Fissure",
+    "part":1,
+    "tabs":[{
+        "label":"Volcanic Fissure",
+        "lines":["Attack Damage: 135%","Converts 80% of Physical damage to Fire damage","Aftershocks deal 40% less damage","While Dual Wielding, 30% less attack speed and both weapons Hit separately","Fissures branch 2 times","Fissure duration is 12 seconds","Limit 8 Fissures"],
+        "n":1,
+        "skill":"Volcanic Fissure"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Wave of Frost",
+    "part":1,
+    "tabs":[{
+        "label":"Wave of Frost",
+        "lines":["Attack Damage: 187%","Converts 80% of Physical damage to Cold damage","445% more Magnitude of Chill inflicted","445% more Freeze Buildup","Wave length is 6 metres"],
+        "n":1,
+        "skill":"Wave of Frost"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Wind Blast",
+    "part":1,
+    "tabs":[{
+        "label":"Wind Blast",
+        "lines":["Attack Damage: 221%","150% more Stun buildup","Knocks Back Enemies","Cone length is 6 metres","Dazes on Hit"],
+        "n":1,
+        "skill":"Wind Blast"
+      }]
+  }]

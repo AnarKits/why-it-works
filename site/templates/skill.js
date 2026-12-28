@@ -338,6 +338,14 @@ function endsPanel(page, ctx) {
   return panel('ends', W.endsUp, body);
 }
 
+// The parts inside the skill's own tooltip in the game, letter for letter, and which of them our numbers count.
+function tabsList(page) {
+  const T = page.tabs;
+  const rows = T.rows.map(t => `<details class="q tab"><summary><span>${esc(t.label)}${t.counted ? ` <span class="tab-counted">${esc(W.tabs.counted)}</span>` : ''}</span></summary>` +
+    `<div class="q-a tab-lines">${t.lines.map(l => `<p>${esc(l)}</p>`).join('')}</div></details>`).join('\n');
+  return `<div class="tabs"><h3 class="tabs-h">${esc(W.tabs.head(T.rows.length))}</h3><p class="tabs-note">${esc(W.tabs.note(T.rows.length, T.gemLevel))}</p>\n${rows}</div>`;
+}
+
 function playsPanel(page, ctx) {
   const pl = page.plays;
   if (!pl || !pl.steps || !pl.steps.length) return '';
@@ -346,7 +354,7 @@ function playsPanel(page, ctx) {
     return `<li class="play"><span class="play-n">${i + 1}</span><span class="play-name">${P.markedName(s.card || s.name, s.name, ctx, { mark: m })}</span><span class="play-text">${P.rich(s.text, ctx)}</span></li>`;
   }).join('');
   const body = `<ol class="plays">${cells}</ol>${pl.note ? `<p class="plays-note">${P.rich(pl.note, ctx)}</p>` : ''}`;
-  return panel('plays', W.plays, body);
+  return panel('plays', W.plays, body + tabsList(page));
 }
 
 /* ---------- the page ---------- */

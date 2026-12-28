@@ -387,6 +387,13 @@ h1 .is-unique { color: var(--unique-text); }
 @media (max-width: 719px) { .facts > .panel-head { display: none; } }
 .q { border-bottom: 1px solid var(--line); }
 .q:last-child { border-bottom: 0; }
+.tabs { border-top: 1px solid var(--line); }
+.tabs-h { padding: var(--s4) var(--s4) 0; font: 600 15px/22px var(--sans); }
+.tabs-note { padding: 0 var(--s4) var(--s3); font: 400 13px/18px var(--sans); color: var(--text-2); }
+.tab { border-top: 1px solid var(--line); }
+.tab-counted { margin-left: var(--s2); font: 400 13px/18px var(--sans); color: var(--text-2); }
+.tab-lines { font-family: var(--serif); }
+.tab-lines p + p { margin-top: var(--s1, 4px); }
 .q summary { display: flex; justify-content: space-between; align-items: center; gap: var(--s4); min-height: 44px; padding: var(--s3) var(--s4); font-weight: 500; cursor: pointer; list-style: none; }
 .q summary::-webkit-details-marker { display: none; }
 .q summary::after { content: "+"; flex: 0 0 24px; text-align: center; font-weight: 400; color: var(--text-3); }

@@ -90,6 +90,16 @@ def piece(name, kinds):
     return None
 
 
+TABS = {x['name']: x for x in J('data', 'sums', 'tabs.json')}
+
+
+def tabs_of(name):
+    """The parts inside a worked skill's own tooltip, in the game's words, and which of them our sums count."""
+    x = TABS[name]
+    return {'gemLevel': x['gemLevel'], 'rows': [{'label': t['label'] if t['skill'] == name else (t['label'] if t['label'] in t['skill'] else f"{t['label']} ({t['skill']})"),
+             'lines': t['lines'], 'counted': t['skill'] == name and t['n'] == x['part']} for t in x['tabs']]}
+
+
 def card_of(x):
     """The game's own words for one thing on our list, taken from its own record (two things can share a name)."""
     name = x['name']
@@ -717,7 +727,7 @@ def make_skill(c):
             'status': {'label': 'paper', 'workedOn': c.get('workedOn', WORKED_ON), 'gameVersion': GAME, 'review': c.get('review', 'light'), 'note': c.get('statusNote'),
                        'except': [{'n': x['n'], 'label': x['status']} for x in out_steps if x['status'] != 'paper']},
             'levels': levels, 'weaponWord': c['weaponWord'], 'steps': out_steps, 'byLevel': by_level,
-            'sockets': sockets, 'gear': gear, 'gearNote': c.get('gearNote'), 'uniques': uniques, 'helps': {'level': 65, 'rows': [x for x in helps]}, 'plays': c.get('plays'),
+            'sockets': sockets, 'gear': gear, 'gearNote': c.get('gearNote'), 'uniques': uniques, 'helps': {'level': 65, 'rows': [x for x in helps]}, 'plays': c.get('plays'), 'tabs': tabs_of(c['name']),
             'tree': tree_part(paths, top['startNode'], c['class'], over), 'words': words, 'league': LEAGUE,
             'prices': {'source': PRICES['source'], 'date': PRICES['made'][:10], 'league': PRICES['league']},
             'counts': c.get('counts'),

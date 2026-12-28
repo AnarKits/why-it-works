@@ -743,3 +743,15 @@ test('thrown and shot skills say how far off the boss stands, and what a longer 
   }
   assert.strictEqual(n, 13);
 });
+
+test('every worked skill shows each part of its own tooltip, and says which one the numbers count', () => {
+  const all = JSON.parse(fs.readFileSync(path.join(DATA, 'sums', 'tabs.json'), 'utf8'));
+  assert.strictEqual(all.length, 43);
+  for (const x of all) {
+    const page = html[x.name.toLowerCase().replace(/ /g, '-') + '.html'];
+    const own = page.slice(page.indexOf('class="tabs"'));
+    assert.strictEqual((own.match(/class="q tab"/g) || []).length, x.tabs.length, x.name);
+    assert.strictEqual((own.match(/class="tab-counted"/g) || []).length, 1, x.name);
+    for (const t of x.tabs) for (const l of t.lines) assert.ok(own.includes(P.esc(l)), x.name + ': ' + l);
+  }
+});
