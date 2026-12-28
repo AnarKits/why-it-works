@@ -75,6 +75,16 @@
       }]
   },{
     "gemLevel":14,
+    "name":"Bone Cage",
+    "part":1,
+    "tabs":[{
+        "label":"Bone Cage",
+        "lines":["Deals 148 to 222 Physical Damage","Hits are Pinning","Pins Enemies as though dealing 50% more Damage","Cage radius is 1.8 metres","Explosion radius is 1 metre","Cage duration is 1.6 seconds"],
+        "n":1,
+        "skill":"Bone Cage"
+      }]
+  },{
+    "gemLevel":14,
     "name":"Boneshatter",
     "part":1,
     "tabs":[{
@@ -142,6 +152,16 @@
         "lines":["Deals 38 Chaos damage per second","Inflicts 19 Decay per second","Modifiers to Spell Damage apply to Debuff's Damage over Time","Debuff deals 100% more Damage for each time it has spread, up to 300%","Spread radius is 1.7 metres","Debuff duration is 5 seconds","Spreads Poison to 4 enemies"],
         "n":1,
         "skill":"Contagion"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Cull The Weak",
+    "part":1,
+    "tabs":[{
+        "label":"Cull the Weak",
+        "lines":["Attack Damage: 209%","Culling Strike","Can't be Evaded","Normal and Magic monsters grant 1 Frenzy Charge Rare monsters grant 2 Frenzy Charges Unique monsters grant 3 Frenzy Charges","Dashes and Strikes 4 additional Cullable targets"],
+        "n":1,
+        "skill":"Cull the Weak"
       }]
   },{
     "gemLevel":14,
@@ -227,6 +247,21 @@
         "lines":["Attack Damage: 240%","100% more Stun buildup","200% more Knockback Distance","Explosion radius is 2 metres"],
         "n":2,
         "skill":"Engage"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Escape Shot",
+    "part":1,
+    "tabs":[{
+        "label":"Escape Shot",
+        "lines":["Attack Damage: 173%","Number of Projectiles cannot be modified","Converts 80% of Physical damage to Cold damage","Minimum Use Time is 0.5 seconds","495% more Magnitude of Chill inflicted","495% more Freeze Buildup","Impact radius is 2.4 metres"],
+        "n":1,
+        "skill":"Escape Shot"
+      },{
+        "label":"Ice Fragments",
+        "lines":["Attack Damage: 160%","Detonation Time is 2.5 seconds","Converts 100% of Physical damage to Cold damage","Fires 10 Projectiles","80% more Projectile Speed","Explosion radius is 2 metres"],
+        "n":1,
+        "skill":"Ice Fragments"
       }]
   },{
     "gemLevel":14,
@@ -595,6 +630,31 @@
       }]
   },{
     "gemLevel":14,
+    "name":"Perforate",
+    "part":1,
+    "tabs":[{
+        "label":"Strikes",
+        "lines":["Attack Damage: 105%","+0.5 metres to Melee Strike Range","Second and third Attack Hit separately with both weapons while Dual Wielding","20% less damage while Dual Wielding"],
+        "n":1,
+        "skill":"Perforate"
+      },{
+        "label":"Drill",
+        "lines":["Attack Damage: 37%","400% more Magnitude of Bleeding inflicted","Inflicts Bleeding","20% less damage while Dual Wielding","Drill Length is 3.2 metres","100% more Area of Effect with Two-Handed Weapons","Drill Hits every 0.15 seconds"],
+        "n":2,
+        "skill":"Perforate"
+      },{
+        "label":"Blood Waves",
+        "lines":["Attack Damage: 198%","Inflicts Bleeding","While Dual Wielding, both weapons Hit separately with 20% less damage","Wave radius is 1 metre","Sends out 5 waves in a nova"],
+        "n":3,
+        "skill":"Perforate"
+      },{
+        "label":"Sand Disks",
+        "lines":["Attack Damage: 116%","While Dual Wielding, both weapons Hit separately with 20% less damage","Disks Hit every 0.15 seconds","Disk radius is 0.5 metres","Disk duration is 0.4 seconds","Sends out 1 Disk per side","Disks gain up to 150% more area of effect over their base duration"],
+        "n":4,
+        "skill":"Perforate"
+      }]
+  },{
+    "gemLevel":14,
     "name":"Plasma Blast",
     "part":1,
     "tabs":[{
@@ -695,6 +755,26 @@
       }]
   },{
     "gemLevel":14,
+    "name":"Sand Scour",
+    "part":1,
+    "tabs":[{
+        "label":"Strike",
+        "lines":["Attack Damage: 140%","Blind enemies on Hit","+1.9 metres to Melee Strike Range","While Dual Wielding, both weapons Hit separately with 35% less damage"],
+        "n":1,
+        "skill":"Sand Scour"
+      },{
+        "label":"Sand Disks",
+        "lines":["Attack Damage: 47%","Sends out 3 Disks","Disks Hit every 0.15 seconds","Disk radius is 0.7 metres","Disk duration is 1.4 seconds","Disks gain up to 150% more area of effect over their base duration"],
+        "n":2,
+        "skill":"Sand Scour"
+      },{
+        "label":"Ready Stance",
+        "lines":[],
+        "n":1,
+        "skill":"Ready Stance"
+      }]
+  },{
+    "gemLevel":14,
     "name":"Sandblast",
     "part":2,
     "tabs":[{
@@ -722,6 +802,36 @@
         "lines":["Attack Damage: 209%","Both weapons Hit separately while Dual Wielding"],
         "n":1,
         "skill":"Shade Dash"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Shadow Extraction",
+    "part":1,
+    "tabs":[{
+        "label":"Shadow Extraction",
+        "lines":["Attack Damage: 140%","Performs an additional main hand Hit while Dual Wielding","Shades have 740 maximum Life"],
+        "n":1,
+        "skill":"Shadow Extraction"
+      },{
+        "label":"Backstab",
+        "lines":["Attack Damage: 279%","While Dual Wielding, both weapons Hit separately with 35% less damage"],
+        "n":1,
+        "skill":"Backstab"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Siphoning Strike",
+    "part":1,
+    "tabs":[{
+        "label":"Dash",
+        "lines":["Attack Damage: 175%","+0.6 metres to Melee Strike Range","50% more Stun buildup","Knocks Back Enemies"],
+        "n":1,
+        "skill":"Siphoning Strike"
+      },{
+        "label":"Shockwave",
+        "lines":["Attack Damage: 498%","Converts 100% of Physical damage to Lightning damage","50% more Stun buildup","Shockwave radius is 3 metres"],
+        "n":2,
+        "skill":"Siphoning Strike"
       }]
   },{
     "gemLevel":15,
@@ -932,6 +1042,21 @@
         "lines":["Attack Damage: 48%","Hits inflict Poison","200% more Magnitude of Poison inflicted","Explosion radius is 1.5 metres"],
         "n":1,
         "skill":"Virulent Burst"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Viper's Bite",
+    "part":1,
+    "tabs":[{
+        "label":"Strike",
+        "lines":["Attack Damage: 233%","While Dual Wielding, both weapons Hit separately with 35% less damage","Inflicting Necrotic Poison with total predicted damage of at least 10% of target's Ailment Threshold lures a serpent"],
+        "n":1,
+        "skill":"Viper's Bite"
+      },{
+        "label":"Serpent",
+        "lines":["Attack Damage: 163%","Hits inflict Poison","Poison inflicted is Necrotic","50% more Magnitude of Poison inflicted","While Dual Wielding, both weapons Hit separately with 35% less damage","Bite radius is 1.8 metres","Serpent gains 5% more area of effect for each enemy it has killed in this area, up to 50%"],
+        "n":2,
+        "skill":"Viper's Bite"
       }]
   },{
     "gemLevel":14,

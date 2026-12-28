@@ -114,8 +114,9 @@ BOTH_PARTS = {'Poisonburst Arrow'}  # its arrow and its burst are counted togeth
 def tabs_of(name):
     """The parts inside a worked skill's own tooltip, in the game's words, and which of them our sums count."""
     x = TABS[name]
-    return {'gemLevel': x['gemLevel'], 'rows': [{'label': t['label'] if t['skill'] == name else (t['label'] if t['label'] in t['skill'] else f"{t['label']} ({t['skill']})"),
-             'lines': t['lines'], 'counted': t['skill'] == name and (t['n'] == x['part'] or name in BOTH_PARTS)} for t in x['tabs'] if t['lines']]}
+    own = lambda t: t['skill'].lower() == name.lower()   # the game writes "Cull The Weak" on the gem and "Cull the Weak" in its tooltip
+    return {'gemLevel': x['gemLevel'], 'rows': [{'label': t['label'] if own(t) else (t['label'] if t['label'] in t['skill'] else f"{t['label']} ({t['skill']})"),
+             'lines': t['lines'], 'counted': own(t) and (t['n'] == x['part'] or name in BOTH_PARTS)} for t in x['tabs'] if t['lines']]}
 
 
 def card_of(x):
@@ -327,7 +328,10 @@ def make_sum(r, prev, skill, weapon_word, use, step_names, other=None, armour=No
         run *= main['resist']['mult']
     else:
         run = main['avg']
-    link('resist', 'Boss resists', '×', main['resist']['mult'], fac(main['resist']['mult']), main['resist']['note'])
+    share, note = main['resist']['mult'], main['resist']['note']
+    if main['simple'] and run and abs(main['avg'] / run - 1) > 0.005:   # a hit so small that its rounding shows in the total
+        share, note, run = main['avg'] / (run / share), note + '. On a hit this small, rounding shows too', main['avg']
+    link('resist', 'Boss resists', '×', share, fac(share), note)
     for t in extra:
         run += t['avg']
         bits = f"{n(t['lo'])} to {n(t['hi'])}"

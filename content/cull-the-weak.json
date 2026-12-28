@@ -1,0 +1,237 @@
+{
+ "slug": "cull-the-weak",
+ "kind": "skill",
+ "name": "Cull The Weak",
+ "class": "Huntress",
+ "type": "physical",
+ "use": "attack",
+ "weaponWord": "spear",
+ "review": "light",
+ "statusNote": "Lightly reviewed: the steps come from a ranking and were read through once.",
+ "lead": "Finish what is nearly dead, and dash on to the next one.",
+ "facts": [
+  [
+   "Kind",
+   "Physical spear attack. It never misses. {w:Cull The Weak|Read it in the game’s words}"
+  ],
+  [
+   "One strike",
+   "takes {first.time} seconds"
+  ],
+  [
+   "Damage before",
+   "{first.dps} a second, with the spear in step 1 and nothing else helping"
+  ],
+  [
+   "Damage after",
+   "{r9.dps} a second once every step is done, or {last.dps} with a costly fifth socket, if the game counts the strike as area damage. We haven’t seen that it does"
+  ],
+  [
+   "The steps take",
+   "a spear, four support gems, {points} passive points and about {exBefore} Exalted in orbs"
+  ],
+  [
+   "They leave out",
+   "staying alive, the Frenzy Charges, and every enemy it finishes at once"
+  ]
+ ],
+ "steps": [
+  {
+   "id": "weapon",
+   "kind": "weapon",
+   "name": "Get a spear with Physical Damage",
+   "short": "The start",
+   "adds": "the start",
+   "why": "An attack hits with its weapon’s damage, so every later step multiplies the spear’s Physical lines. With this spear one strike carries {lo} to {hi} Physical damage, before the boss’s Armour takes its share.",
+   "catch": null,
+   "costs": "What a spear like this costs changes by the day. The search shows it.",
+   "get": "The search under “What you wear” finds one for your level."
+  },
+  {
+   "kind": "support",
+   "name": "Brutality II",
+   "why": "Adds 30% of the hit again as Physical damage. A harder hit also loses less to Armour, so you gain more than that.",
+   "catch": "It halves Elemental damage. This skill deals none of its own, so only Fire, Cold or Lightning lines on your weapon would lose by it. One attack now costs {cost} Mana, up from {prev.cost}.",
+   "short": "A little more Mana"
+  },
+  {
+   "kind": "support",
+   "name": "Rapid Attacks I",
+   "why": "You attack 15% faster, before your other speed is counted in.",
+   "catch": "Your Mana goes 15% faster too."
+  },
+  {
+   "kind": "support",
+   "name": "Chaos Attunement",
+   "why": "Adds a fifth of the hit again as Chaos damage. The boss’s Armour stops much of your Physical damage and none of this, so you gain more than a fifth.",
+   "catch": "One attack now costs {cost} Mana, up from {prev.cost}.",
+   "orb": "lesser"
+  },
+  {
+   "kind": "support",
+   "name": "Close Combat I",
+   "why": "More damage the closer the enemy stands: 20% more within 1 metre, falling to nothing at 3.5 metres. The sums count 12% more: the calculator’s figure at its usual distance.",
+   "catch": "Worth nothing against an enemy you can’t stand next to. One attack now costs {cost} Mana, up from {prev.cost}.",
+   "orb": "greater"
+  },
+  {
+   "kind": "passive",
+   "name": "Eagle Eye",
+   "note": "Cull The Weak never misses, so its Accuracy adds nothing here. The passives on the way to it are what you gain."
+  },
+  {
+   "kind": "passive",
+   "name": "Blinding Strike",
+   "note": "Its Stun Buildup and Blind lines are not in the numbers."
+  },
+  {
+   "kind": "passive",
+   "name": "Honed Blade",
+   "why": "50% increased damage, but only against Rare and Unique enemies. The boss on this page is one, so it counts in full.",
+   "catch": "Its 50% does nothing against ordinary enemies. If packs are your trouble, take this one last."
+  },
+  {
+   "kind": "passive",
+   "name": "Agile Succession",
+   "note": "Its Evasion line needs a recent hit and is not in the numbers."
+  },
+  {
+   "kind": "support",
+   "name": "Concentrated Area",
+   "why": "The game’s line reads “Supported Skills deal 30% more Area Damage”. Cull The Weak carries the Area tag, and the calculator counts its strike as area damage.",
+   "catch": "This step is Theory: we haven’t seen in game that an ordinary strike counts as area damage. It also halves the skill’s area.",
+   "status": "theory",
+   "orb": "perfect",
+   "optional": true
+  }
+ ],
+ "sockets": [
+  {
+   "skill": "Cull The Weak",
+   "type": "physical",
+   "supports": "steps"
+  }
+ ],
+ "gear": [
+  {
+   "slot": "weapon",
+   "label": "Weapon",
+   "text": "Spear with Physical Damage",
+   "sub": "Step {wstep}.",
+   "trade": "weapon"
+  },
+  {
+   "slot": "offhand",
+   "label": "Off hand",
+   "text": "Not worked out yet"
+  },
+  {
+   "slot": "body",
+   "label": "Body armour",
+   "text": "Life and Resistances",
+   "life": "armour.chest",
+   "linkWord": "body armour"
+  },
+  {
+   "slot": "helmet",
+   "label": "Helmet",
+   "text": "Life and Resistances",
+   "life": "armour.helmet",
+   "linkWord": "helmets"
+  },
+  {
+   "slot": "gloves",
+   "label": "Gloves",
+   "text": "Life and Resistances",
+   "life": "armour.gloves",
+   "linkWord": "gloves"
+  },
+  {
+   "slot": "boots",
+   "label": "Boots",
+   "text": "Life and Resistances",
+   "life": "armour.boots",
+   "linkWord": "boots"
+  },
+  {
+   "slot": "belt",
+   "label": "Belt",
+   "text": "Life and Resistances",
+   "life": "accessory.belt",
+   "linkWord": "belts"
+  },
+  {
+   "slot": "amulet",
+   "label": "Amulet",
+   "text": "Life and Resistances",
+   "life": "accessory.amulet",
+   "linkWord": "amulets"
+  },
+  {
+   "slot": "ring1",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  },
+  {
+   "slot": "ring2",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  }
+ ],
+ "gearNote": "The searches ask only for Life and at least one Resistance. Accuracy does nothing for this skill: it never misses.",
+ "plays": {
+  "steps": [
+   {
+    "name": "Glacial Lance",
+    "card": "Glacial Lance",
+    "mark": {
+     "shape": "gem",
+     "type": "cold"
+    },
+    "text": "Wear them down with your main attack. This one has its own page."
+   },
+   {
+    "name": "Cull The Weak",
+    "card": "Cull The Weak",
+    "mark": {
+     "shape": "gem",
+     "type": "physical"
+    },
+    "text": "Enemies you can finish are lit up. Dash to one and it dies at once, then you go straight on to others that are lit. Each kill gives you a Frenzy Charge."
+   }
+  ],
+  "note": "Finishing an enemy isn’t in the numbers, and it is the point of the skill. An ordinary enemy dies at once below 35% of its Life, a Magic one below 20%, a Rare one below 10% and a boss below 5%."
+ },
+ "fixes": [
+  {
+   "symptom": "It hits but nothing dies",
+   "fix": "That enemy still has too much Life. Wait until the game lights it up.",
+   "step": null
+  },
+  {
+   "symptom": "You run out of Mana",
+   "fix": "Drink a Mana flask between fights. One strike costs {last.cost} Mana by the end, up from {first.cost}, and no step here adds Mana. You can keep going for {last.lasts} seconds without stopping.",
+   "step": null
+  },
+  {
+   "symptom": "You keep dying",
+   "fix": "See Staying alive, below. The steps here add barely any Life and no Resistances.",
+   "step": null
+  }
+ ],
+ "sure": [
+  "Every number here is a sum, not a test. Nobody has played these steps through for us yet. Open any step to see how its number is made.",
+  "The sums are done with Path of Building, a free calculator, for a level {level} {class} with a level {gem} Cull The Weak, against a boss with 50% Resistances. The spear is the least the search asks for. Your Mana is counted as {mana} in all, part of it from stand-in gear. Orb prices are poe.ninja’s, from {priceDate}.",
+  "The calculator ranked what helps most. We picked these steps from its ranking and read them through once. Comet’s page was gone over step by step. This one hasn’t been yet, so treat the order as a first answer."
+ ],
+ "words": [
+  "Cull The Weak",
+  "Culling Strike"
+ ],
+ "counts": "the strike itself on one enemy, used over and over. Finishing off weak enemies is not in the numbers.",
+ "workedOn": "2026-12-28"
+}
