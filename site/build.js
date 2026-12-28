@@ -24,12 +24,13 @@ const { skillPage } = require('./templates/skill');
 const { homePage, namePage } = require('./templates/home');
 const { itemPage } = require('./templates/item');
 const { howPage, notFoundPage } = require('./templates/pages');
+const { jewelsPage } = require('./templates/jewels');
 const { buildsPage, buildPage, hrefOf } = require('./templates/builds');
 const P = require('./templates/parts');
 
 const ROOT = path.join(__dirname, '..');
 const FILE_LIMIT = 250; // the private preview serves a flat folder with fewer files than this
-const RESERVED = new Set(['index', 'name', '404', 'assets', 'how', 'builds']);
+const RESERVED = new Set(['index', 'name', '404', 'assets', 'how', 'builds', 'jewels']);
 // Where the site lives on GitHub Pages. Only 404.html uses it: every other page's links are relative.
 const SITE_BASE = '/why-it-works/';
 const MAKERS = { skill: skillPage, item: itemPage };
@@ -185,6 +186,7 @@ function build(opts) {
   const builds = readJson(path.join(dataDir, 'builds.json'));
   write(path.join(outDir, 'builds.html'), buildsPage(builds, site));
   for (const b of builds.builds) write(path.join(outDir, hrefOf(b)), buildPage(b, builds, site, pages));
+  write(path.join(outDir, 'jewels.html'), jewelsPage(readJson(path.join(dataDir, 'jewels.json'))));
 
   write(path.join(outDir, 'index.html'), homePage(site));
   write(path.join(outDir, 'name.html'), namePage(site));

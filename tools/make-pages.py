@@ -839,6 +839,33 @@ def make_builds():
     print('builds', len(d['builds']))
 
 
+def make_jewels():
+    """The jewels page: what From Nothing is worth to each worked skill, and what each version of it opens."""
+    rows, rings = [], {}
+    folder = os.path.join(ROOT, 'data', 'sums', 'jewel')
+    for f in sorted(os.listdir(folder)):
+        d = J('data', 'sums', 'jewel', f)
+        page = J('data', 'pages', d['id'] + '.json')
+        level = page['byLevel'][str(d['level'])]
+        assert abs(level['totals']['dps'] - d['start']) <= d['start'] * 0.01, ('run run-jewel.sh again', d['id'])
+        best = d['rings'][0]
+        for r in d['rings']:
+            rings[r['keystone']] = r['notables']
+        pct = lambda a, b: round((round(a) / round(b) - 1) * 100)  # from the figures as shown, so a reader gets the same
+        rows.append({'slug': d['id'], 'name': d['skill'], 'type': page['mark']['type'], 'keystone': best['keystone'],
+                     'notables': [t['name'] for t in best['took'] if t['type'] == 'Notable'], 'small': sum(1 for t in best['took'] if t['type'] != 'Notable'),
+                     'points': len(best['took']), 'toSocket': d['toSocket'], 'all': d['points'],
+                     'owned': {'jewel': round(best['dps']), 'plain': round(d['owned']['plain']['dps']), 'gain': pct(best['dps'], d['owned']['plain']['dps'])},
+                     'fresh': {'jewel': round(best['dps']), 'plain': round(d['plain']['dps']), 'gain': pct(best['dps'], d['plain']['dps'])}})
+    rows.sort(key=lambda r: (-r['owned']['gain'], r['name']))
+    out = {'level': 65, 'gameVersion': GAME, 'workedOn': WORKED_ON, 'rows': rows, 'rings': [{'keystone': k, 'notables': rings[k]} for k in sorted(rings)],
+           'words': {k: card(k) for k in ('From Nothing', 'Controlled Metamorphosis')},
+           'trade': {'label': 'Find From Nothing on the trade site', 'query': unique_query('From Nothing', 'Diamond')}}
+    add_urls(out)
+    json.dump(out, open(os.path.join(ROOT, 'data', 'jewels.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    print('jewels', len(rows), 'skills', len(rings), 'versions')
+
+
 def main():
     os.makedirs(os.path.join(ROOT, 'data', 'pages'), exist_ok=True)
     want = sys.argv[1:]
@@ -856,6 +883,7 @@ def main():
         json.dump(page, open(os.path.join(ROOT, 'data', 'pages', c['slug'] + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
         print('wrote data/pages/' + c['slug'] + '.json', os.path.getsize(os.path.join(ROOT, 'data', 'pages', c['slug'] + '.json')))
     make_builds()
+    make_jewels()
     names, words, also = make_names(worked)
     json.dump({'made': WORKED_ON, 'gameVersion': GAME, 'league': LEAGUE, 'names': names, 'also': also, 'words': 'names-words.json'},
               open(os.path.join(ROOT, 'data', 'names.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))

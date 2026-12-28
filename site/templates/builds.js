@@ -31,7 +31,7 @@ function buildsPage(data, site) {
   const by = data.builds.slice().sort((a, b) => b.chars - a.chars);
   const list = (id, head, line, rows) => rows.length ? panel(id, head, `<p class="panel-line">${esc(line)}</p>\n<ul class="wrows">${rows.map(b => row(b, site)).join('')}</ul>`, String(rows.length)) : '';
   const ctx = { words: data.jewels, types: {}, used: new Set() };
-  const jewels = panel('jewels', B.jewelsHead, `<div class="sure"><p>${P.rich(B.jewels, ctx)}</p></div>`);
+  const jewels = panel('jewels', B.jewelsHead, `<div class="sure"><p>${P.rich(B.jewels, ctx)}</p><p><a href="jewels.html">${esc(B.jewelsLink)}</a></p></div>`);
   const cards = [...ctx.used].sort().map(name => P.wordingCard(ctx.words[name], { id: 'card-' + P.slug(name) })).join('\n');
   const main = `<div class="builds">
 <div class="page-head"><h1><span>${esc(B.title)}</span></h1>

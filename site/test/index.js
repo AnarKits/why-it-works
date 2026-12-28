@@ -472,7 +472,7 @@ test('every page links the tab icon with a relative link, the file is in the fol
   }
   const icon = fs.readFileSync(path.join(OUT, 'assets/icon.svg'), 'utf8');
   assert.ok(icon.includes('#f1ead9') && icon.includes('#11100e') && !/<text|href|<image|<script/.test(icon), 'our own mark: two colours, no letters, nothing fetched');
-  assert.strictEqual(files.length, 18 + pages.length + BUILDS.builds.length + 1, files.length + ' files');
+  assert.strictEqual(files.length, 19 + pages.length + BUILDS.builds.length + 1, files.length + ' files');
 });
 
 test('unique items that share a name show their base after it on the home page; every other row stays as it is', () => {
@@ -544,4 +544,17 @@ test('damage over time: its sums have no critical hits, chance to hit or cast ti
   assert.ok(over.length >= 2);
   for (const page of over) for (const { sum } of sumsIn(page, page.slug, []).filter(s => !/\.alive\b/.test(s.where)))
     assert.ok(!sum.links.some(l => ['crit', 'hitChance', 'time', 'hit'].includes(l.key)), page.slug);
+});
+
+test('jewels: each worked skill is there once, on the skill\u2019s own figures, and no verdict is better than its sums', () => {
+  const J = JSON.parse(fs.readFileSync(path.join(DATA, 'jewels.json'), 'utf8'));
+  const text = html['jewels.html'];
+  assert.deepStrictEqual(J.rows.map(r => r.slug).sort(), pages.filter(p => p.kind === 'skill').map(p => p.slug).sort());
+  for (const r of J.rows) {
+    assert.strictEqual(r.owned.gain, Math.round((r.owned.jewel / r.owned.plain - 1) * 100), r.slug);
+    assert.ok(r.fresh.jewel < r.fresh.plain, `${r.slug}: the page says walking to a socket loses on every skill`);
+    assert.ok(r.toSocket >= 4 && r.toSocket <= 9, `${r.slug}: the page says 4 to 9 points`);
+    assert.ok(text.includes(`href="${r.slug}.html"`));
+  }
+  assert.ok(text.includes(`for ${J.rows.filter(r => r.owned.gain > 0).length} of the ${J.rows.length} skills`));
 });

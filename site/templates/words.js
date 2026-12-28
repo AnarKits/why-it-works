@@ -288,8 +288,9 @@ const BUILDS = {
   keptLine: 'We found guides for these from earlier versions, and people still play them.',
   nowHead: 'Popular now',
   nowLine: 'Some use classes that came with 1.0, so they have no past to check. The rest we haven’t traced back yet.',
-  jewelsHead: 'Coming later: jewels',
-  jewels: 'Some jewels let you take passives without connecting them to your tree: {w:From Nothing} and {w:Controlled Metamorphosis}. Which builds gain from them isn’t worked out yet.',
+  jewelsHead: 'Jewels that skip the path',
+  jewels: 'Some jewels let you take passives without connecting them to your tree: {w:From Nothing} and {w:Controlled Metamorphosis}. For most skills we worked out, From Nothing pays only once your tree has a jewel socket.',
+  jewelsLink: 'See which skills gain from them',
   status: 'The parts are counted from what people play. Only the skills with steps below have sums of ours.',
   cls: 'Class',
   weapon: 'Weapon',
@@ -309,4 +310,30 @@ const BUILDS = {
   missing: 'Not worked out yet:',
 };
 
-module.exports = Object.assign({}, GLOSSARY, WORKING, STAND_IN, { BUILDS, GLOSSARY, WORKING, STAND_IN, HOW, PLAYED, ASK, NOT_FOUND });
+// The page of jewels that free passives from their paths (writing.md 13).
+const JEWELS = {
+  title: 'Jewels that skip the path',
+  lead: 'Some jewels let you take passives without connecting them to your tree. Here is when that beats spending the points the usual way.',
+  shortHead: 'The short answer',
+  short: (won, all) => `Already have a jewel socket on your tree? {w:From Nothing} beat ordinary passives for ${won} of the ${all} skills we worked out.`,
+  fresh: 'Don’t have one? Leave it. Walking to the nearest socket just for this jewel lost to ordinary passives on every skill, because that walk costs 4 to 9 points.',
+  other: 'Another jewel could sit in that socket instead. We haven’t compared those.',
+  status: level => `Adds up on paper. Level ${level}, damage only, on top of each skill’s own steps.`,
+  rowsHead: 'With a socket already on your tree',
+  rowsNote: 'damage, against ordinary passives',
+  points: n => `Both sides spend the same ${n} points.`,
+  version: k => `The ${k} version`,
+  takes: (names, small) => [names.join(', '), small ? `${small} small passive${small === 1 ? '' : 's'}` : ''].filter(Boolean).join(' and '),
+  against: (a, b) => `${a} a second, against ${b}`,
+  same: 'about even',
+  opensHead: 'What each version opens',
+  opensLine: 'Each From Nothing names one keystone. These are the notable passives around it. You don’t need the keystone itself.',
+  opensAll: n => `All ${n} versions`,
+  getHead: 'Finding one',
+  get: 'The search shows every version, so check the keystone in its text before you buy. We don’t know which are common.',
+  metaHead: 'Controlled Metamorphosis',
+  meta: '{w:Controlled Metamorphosis} works around the socket it sits in, not around a keystone, and it costs you Resistances. What it is worth isn’t worked out yet.',
+  sure: ['Every number here is a sum, not a test. Nobody has played it for us yet.', 'Path of Building picked the best passives one at a time, for damage alone. A tree that has already taken the good ones nearby gains less.', 'Only the nearest socket was tried for each skill, and only our own short trees of 14 to 27 points. A full endgame tree may come out differently.'],
+};
+
+module.exports = Object.assign({}, GLOSSARY, WORKING, STAND_IN, { BUILDS, JEWELS, GLOSSARY, WORKING, STAND_IN, HOW, PLAYED, ASK, NOT_FOUND });
