@@ -313,12 +313,13 @@ const BUILDS = {
 };
 
 // The page of jewels that free passives from their paths (writing.md 13).
+const list = names => names.length < 2 ? names.join('') : names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1];
 const JEWELS = {
   title: 'Jewels that skip the path',
   lead: 'Some jewels let you take passives without connecting them to your tree. Here is when that beats spending the points the usual way.',
   shortHead: 'The short answer',
   short: (won, all) => `Already have a jewel socket on your tree? {w:From Nothing} beat ordinary passives for ${won} of the ${all} skills we worked out.`,
-  fresh: (won, lo, hi) => `Don’t have one? Leave it. Walking to the nearest socket just for this jewel costs ${lo} to ${hi} points, and that lost to ordinary passives on ${won.length ? 'every skill but ' + won.join(' and ') : 'every skill'}.`,
+  fresh: (won, lo, hi) => `Don’t have one? Leave it. Walking to the nearest socket just for this jewel costs ${lo} to ${hi} points, and that lost to ordinary passives on ${won.length ? 'every skill but ' + list(won) : 'every skill'}.`,
   few: (won, all) => `It is best for a few points. With 8 to spend in place of 4, it beat ordinary passives on only ${won} of the ${all}.`,
   other: 'Another jewel could sit in that socket instead. We haven’t compared those.',
   status: level => `Adds up on paper. Level ${level}, damage only, on top of each skill’s own steps.`,
@@ -336,7 +337,7 @@ const JEWELS = {
   getHead: 'Finding one',
   get: 'The search shows every version, so check the keystone in its text before you buy. We don’t know which are common.',
   metaHead: 'Controlled Metamorphosis',
-  meta: (won, all, best) => `{w:Controlled Metamorphosis} opens a ring around its own socket, so what it reaches depends on where that socket is. It beat ordinary passives for only ${won} of the ${all} skills, by ${best}% at most, and never once the walk to a socket is counted.`,
+  meta: (won, all, best, walked) => `{w:Controlled Metamorphosis} opens a ring around its own socket, so what it reaches depends on where that socket is. It beat ordinary passives for only ${won} of the ${all} skills, by ${best}% at most. Once the walk to a socket is counted, ${walked.length ? 'it wins only for ' + list(walked) : 'it never wins'}.`,
   metaCost: 'It also takes 5% to 20% off your Fire, Cold and Lightning Resistances. If you sit at the usual 75% limit with nothing spare, losing 5% means those hits land a fifth harder. Losing 20% means they land four fifths harder.',
   metaAll: n => `All ${n} skills, with a socket already on your tree`,
   ring: size => `${size} ring`,

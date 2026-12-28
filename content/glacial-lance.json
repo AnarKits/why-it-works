@@ -1,0 +1,236 @@
+{
+ "slug": "glacial-lance",
+ "kind": "skill",
+ "name": "Glacial Lance",
+ "class": "Huntress",
+ "type": "cold",
+ "use": "attack",
+ "weaponWord": "spear",
+ "review": "light",
+ "statusNote": "Lightly reviewed: the steps come from a ranking and were read through once.",
+ "lead": "Throw a lance of ice that leaves a freezing trail behind it.",
+ "facts": [
+  [
+   "Kind",
+   "Cold spear throw that passes through enemies. {w:Glacial Lance|Read it in the game’s words}"
+  ],
+  [
+   "One throw",
+   "takes {first.time} seconds"
+  ],
+  [
+   "Damage before",
+   "{first.dps} a second, with the spear in step 1 and nothing else helping"
+  ],
+  [
+   "Damage after",
+   "{r10.dps} a second once every step is done, or {last.dps} with a costly fifth socket"
+  ],
+  [
+   "The steps take",
+   "a spear, four support gems, {points} passive points and about {exBefore} Exalted in orbs"
+  ],
+  [
+   "They leave out",
+   "staying alive, the bursting ice, and Accuracy from gear: {last.hitChance} in 100 throws land"
+  ]
+ ],
+ "steps": [
+  {
+   "id": "weapon",
+   "kind": "weapon",
+   "name": "Get a spear with Physical Damage",
+   "short": "The start",
+   "adds": "the start",
+   "why": "An attack hits with its weapon’s damage, so every later step multiplies the spear’s Physical lines. Glacial Lance turns 80% of that Physical damage into Cold: with this spear one lance carries {lo} to {hi} Cold, and the rest stays Physical.",
+   "catch": null,
+   "costs": "What a spear like this costs changes by the day. The search shows it.",
+   "get": "The search under “What you wear” finds one for your level."
+  },
+  {
+   "kind": "support",
+   "name": "Elemental Penetration",
+   "short": "A little more Mana",
+   "why": "The boss shrugs off half your Cold damage. This cuts through 30 of that 50%, so four fifths lands instead of half.",
+   "catch": "One attack now costs {cost} Mana, up from {prev.cost}. Against enemies with less Resistance it adds less."
+  },
+  {
+   "kind": "support",
+   "name": "Cold Attunement",
+   "why": "Adds a quarter of the hit again as Cold damage.",
+   "catch": "It halves Fire and Lightning damage, so only Fire or Lightning lines on your spear would lose by it."
+  },
+  {
+   "kind": "support",
+   "name": "Deliberation",
+   "why": "A fifth more damage.",
+   "catch": "You move slower while you attack. The game’s line reads “30% more Movement Speed penalty while using Supported Skills”.",
+   "orb": "lesser"
+  },
+  {
+   "kind": "support",
+   "name": "Chaos Attunement",
+   "why": "Adds a fifth of the hit again as Chaos damage, which this page’s boss doesn’t resist.",
+   "catch": "One attack now costs {cost} Mana, up from {prev.cost}.",
+   "orb": "greater"
+  },
+  {
+   "kind": "passive",
+   "name": "Heavy Ammunition",
+   "note": "You throw a little slower with it, and that is counted. Its Stun Buildup line is not in the numbers."
+  },
+  {
+   "kind": "passive",
+   "name": "Careful Aim"
+  },
+  {
+   "kind": "passive",
+   "name": "Ricochet",
+   "note": "Its chance to Chain off walls is not in the numbers."
+  },
+  {
+   "kind": "passive",
+   "name": "Unerring Impact",
+   "note": "A spear counts as a melee weapon, so its Accuracy line works for throws too."
+  },
+  {
+   "kind": "passive",
+   "name": "Primal Instinct"
+  },
+  {
+   "kind": "support",
+   "name": "Elemental Armament II",
+   "why": "25% more Elemental damage from the lance.",
+   "catch": "One throw now costs {cost} Mana, up from {prev.cost}. The Physical part and the added Chaos gain nothing.",
+   "orb": "perfect",
+   "optional": true
+  }
+ ],
+ "sockets": [
+  {
+   "skill": "Glacial Lance",
+   "type": "cold",
+   "supports": "steps"
+  }
+ ],
+ "gear": [
+  {
+   "slot": "weapon",
+   "label": "Weapon",
+   "text": "Spear with Physical Damage",
+   "sub": "Step {wstep}.",
+   "trade": "weapon"
+  },
+  {
+   "slot": "offhand",
+   "label": "Off hand",
+   "text": "Not worked out yet"
+  },
+  {
+   "slot": "body",
+   "label": "Body armour",
+   "text": "Life and Resistances",
+   "life": "armour.chest",
+   "linkWord": "body armour"
+  },
+  {
+   "slot": "helmet",
+   "label": "Helmet",
+   "text": "Life and Resistances",
+   "life": "armour.helmet",
+   "linkWord": "helmets"
+  },
+  {
+   "slot": "gloves",
+   "label": "Gloves",
+   "text": "Life and Resistances",
+   "life": "armour.gloves",
+   "linkWord": "gloves"
+  },
+  {
+   "slot": "boots",
+   "label": "Boots",
+   "text": "Life and Resistances",
+   "life": "armour.boots",
+   "linkWord": "boots"
+  },
+  {
+   "slot": "belt",
+   "label": "Belt",
+   "text": "Life and Resistances",
+   "life": "accessory.belt",
+   "linkWord": "belts"
+  },
+  {
+   "slot": "amulet",
+   "label": "Amulet",
+   "text": "Life and Resistances",
+   "life": "accessory.amulet",
+   "linkWord": "amulets"
+  },
+  {
+   "slot": "ring1",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  },
+  {
+   "slot": "ring2",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  }
+ ],
+ "gearNote": "Unique items for Glacial Lance aren’t worked out yet. The searches ask only for Life and at least one Resistance. Accuracy on your gear would land more attacks: the sums count none.",
+ "plays": {
+  "steps": [
+   {
+    "name": "Glacial Lance",
+    "card": "Glacial Lance",
+    "mark": {
+     "shape": "gem",
+     "type": "cold"
+    },
+    "text": "Throw it through a line of enemies. The ice it leaves behind Chills whatever comes close."
+   }
+  ],
+  "note": "With a Frenzy Charge the ice behind the lance bursts, and each burst hits about 1.6 times as hard as the lance. How many bursts reach one enemy isn’t something we can count, so none are in the numbers."
+ },
+ "fixes": [
+  {
+   "symptom": "You miss a lot",
+   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 throws land. These steps bring that to {last.hitChance}, and Accuracy on gear raises it further. The sums count none.",
+   "step": 9
+  },
+  {
+   "symptom": "You run out of Mana",
+   "fix": "Leave out the fifth socket. With it you can keep throwing for {last.lasts} seconds, and without it for {r10.lasts}.",
+   "step": null
+  },
+  {
+   "symptom": "The ice never bursts",
+   "fix": "That needs a Frenzy Charge. {w:Combat Frenzy} gives you one when you Freeze, Pin or Electrocute an enemy.",
+   "step": null
+  },
+  {
+   "symptom": "You keep dying",
+   "fix": "See Staying alive, below. The steps here add barely any Life and no Resistances.",
+   "step": null
+  }
+ ],
+ "sure": [
+  "Every number here is a sum, not a test. Nobody has played these steps through for us yet. Open any step to see how its number is made.",
+  "The sums are done with Path of Building, a free calculator, for a level {level} {class} with a level {gem} Glacial Lance, against a boss with 50% Resistances. The spear is the least the search asks for. The sums count no Accuracy from gear, so once you have some, more of your attacks will land than they say. Your Mana is counted as {mana} in all, part of it from stand-in gear. Orb prices are poe.ninja’s, from {priceDate}.",
+  "The calculator ranked what helps most. We picked these steps from its ranking and read them through once. Comet’s page was gone over step by step. This one hasn’t been yet, so treat the order as a first answer."
+ ],
+ "words": [
+  "Glacial Lance",
+  "Combat Frenzy",
+  "Accuracy",
+  "Chill"
+ ],
+ "counts": "the lance hitting one enemy once. The ice bursting with a Frenzy Charge is not in the numbers.",
+ "workedOn": "2026-12-28"
+}

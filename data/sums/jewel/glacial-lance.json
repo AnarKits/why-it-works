@@ -1,0 +1,1151 @@
+{
+  "class":"Huntress",
+  "fresh":{
+    "jewel":2355.9858998443,
+    "plain":{
+      "dps":2666.6278227693,
+      "spare":0,
+      "took":[{
+          "after":2018.2258053183,
+          "name":"Attack Damage",
+          "points":2,
+          "type":"Normal"
+        },{
+          "after":2098.3740956002,
+          "name":"Projectile Damage",
+          "points":1,
+          "type":"Normal"
+        },{
+          "after":2178.2563711309,
+          "name":"Melee and Projectile Damage",
+          "points":1,
+          "type":"Normal"
+        },{
+          "after":2258.2591789681,
+          "name":"Projectile Damage",
+          "points":1,
+          "type":"Normal"
+        },{
+          "after":2324.0337181613,
+          "name":"Attack Speed",
+          "points":1,
+          "type":"Normal"
+        },{
+          "after":2390.9275924411,
+          "name":"Attack Damage",
+          "points":1,
+          "type":"Normal"
+        },{
+          "after":2526.2631165416,
+          "name":"Attack Speed",
+          "points":2,
+          "type":"Normal"
+        },{
+          "after":2666.6278227693,
+          "name":"Projectile Damage",
+          "points":2,
+          "type":"Normal"
+        }]
+    }
+  },
+  "id":"glacial-lance",
+  "level":65,
+  "meta":{
+    "fresh":{
+      "jewel":2396.9821281848,
+      "plain":{
+        "dps":2666.6278227693,
+        "spare":0,
+        "took":[{
+            "after":2018.2258053183,
+            "name":"Attack Damage",
+            "points":2,
+            "type":"Normal"
+          },{
+            "after":2098.3740956002,
+            "name":"Projectile Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":2178.2563711309,
+            "name":"Melee and Projectile Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":2258.2591789681,
+            "name":"Projectile Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":2324.0337181613,
+            "name":"Attack Speed",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":2390.9275924411,
+            "name":"Attack Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":2526.2631165416,
+            "name":"Attack Speed",
+            "points":2,
+            "type":"Normal"
+          },{
+            "after":2666.6278227693,
+            "name":"Projectile Damage",
+            "points":2,
+            "type":"Normal"
+          }]
+      }
+    },
+    "plain":{
+      "dps":2194.4744047665,
+      "spare":0,
+      "took":[{
+          "after":2114.1761053838,
+          "name":"Prolonged Assault",
+          "points":3,
+          "type":"Notable"
+        },{
+          "after":2194.4744047665,
+          "name":"Projectile Damage",
+          "points":1,
+          "type":"Normal"
+        }]
+    },
+    "rings":[{
+        "dps":2396.9821281848,
+        "keystone":"Small",
+        "notables":["Catapult","Non Lethal","Primal Sundering","Prolonged Assault","Splinters","Strike Fast","Wasting"],
+        "spare":0,
+        "took":[{
+            "after":2082.0875458843,
+            "lines":["Damage Penetrates 12% Elemental Resistances","8% increased Area of Effect for Attacks"],
+            "name":"Primal Sundering",
+            "type":"Notable"
+          },{
+            "after":2224.9485738152,
+            "lines":["16% increased Attack Damage","16% increased Skill Effect Duration","Buffs on you expire 10% slower"],
+            "name":"Prolonged Assault",
+            "type":"Notable"
+          },{
+            "after":2311.1899378856,
+            "lines":["12% increased Elemental Damage with Attacks"],
+            "name":"Elemental Attack Damage",
+            "type":"Normal"
+          },{
+            "after":2396.9821281848,
+            "lines":["12% increased Elemental Damage with Attacks"],
+            "name":"Elemental Attack Damage",
+            "type":"Normal"
+          }]
+      },{
+        "dps":2378.5061496687,
+        "keystone":"Very Small",
+        "notables":["Catapult","Intense Dose","Non Lethal","Primal Sundering","Prolonged Assault","Strike Fast"],
+        "spare":0,
+        "took":[{
+            "after":2082.0875458843,
+            "lines":["Damage Penetrates 12% Elemental Resistances","8% increased Area of Effect for Attacks"],
+            "name":"Primal Sundering",
+            "type":"Notable"
+          },{
+            "after":2224.9485738152,
+            "lines":["16% increased Attack Damage","16% increased Skill Effect Duration","Buffs on you expire 10% slower"],
+            "name":"Prolonged Assault",
+            "type":"Notable"
+          },{
+            "after":2311.1899378856,
+            "lines":["12% increased Elemental Damage with Attacks"],
+            "name":"Elemental Attack Damage",
+            "type":"Normal"
+          },{
+            "after":2378.5061496687,
+            "lines":["3% increased Attack Speed","5% increased Magnitude of Bleeding for each time you have Hit an Enemy Recently, up to 50%"],
+            "name":"Strike Fast",
+            "type":"Notable"
+          }]
+      },{
+        "dps":2178.2563711309,
+        "keystone":"Medium-Large",
+        "notables":["Counterstancing","Fast Acting Toxins","Fearful Paralysis"],
+        "spare":0,
+        "took":[{
+            "after":1937.8695173339,
+            "lines":["10% increased Projectile Damage"],
+            "name":"Projectile Damage",
+            "type":"Normal"
+          },{
+            "after":2018.2258053183,
+            "lines":["10% increased Attack Damage"],
+            "name":"Attack Damage",
+            "type":"Normal"
+          },{
+            "after":2098.3740956002,
+            "lines":["10% increased Attack Damage"],
+            "name":"Attack Damage",
+            "type":"Normal"
+          },{
+            "after":2178.2563711309,
+            "lines":["10% increased Projectile Damage"],
+            "name":"Projectile Damage",
+            "type":"Normal"
+          }]
+      },{
+        "dps":2145.8360322127,
+        "keystone":"Medium",
+        "notables":["Counterstancing","Fast Acting Toxins","Spreading Shocks","Strike True"],
+        "spare":0,
+        "took":[{
+            "after":1937.8695173339,
+            "lines":["10% increased Projectile Damage"],
+            "name":"Projectile Damage",
+            "type":"Normal"
+          },{
+            "after":2018.2258053183,
+            "lines":["10% increased Attack Damage"],
+            "name":"Attack Damage",
+            "type":"Normal"
+          },{
+            "after":2082.1869060172,
+            "lines":["8% increased Attack Damage","8% increased Skill Effect Duration"],
+            "name":"Attack Damage and Skill Duration",
+            "type":"Normal"
+          },{
+            "after":2145.8360322127,
+            "lines":["8% increased Attack Damage","8% increased Skill Effect Duration"],
+            "name":"Attack Damage and Skill Duration",
+            "type":"Normal"
+          }]
+      },{
+        "dps":2018.2258053183,
+        "keystone":"Large",
+        "notables":["Fearful Paralysis"],
+        "spare":2,
+        "took":[{
+            "after":1937.8695173339,
+            "lines":["10% increased Attack Damage"],
+            "name":"Attack Damage",
+            "type":"Normal"
+          },{
+            "after":2018.2258053183,
+            "lines":["10% increased Projectile Damage"],
+            "name":"Projectile Damage",
+            "type":"Normal"
+          }]
+      },{
+        "dps":2007.3106455628,
+        "keystone":"Massive",
+        "notables":["Deep Chalice","Grounded Chalice","Reinvigoration","Savagery","Swift Blocking","Tempered Chalice"],
+        "spare":2,
+        "took":[{
+            "after":1948.1825282096,
+            "lines":["5% increased Skill Speed","20% increased Flask Effect Duration","Regenerate 1% of maximum Life per Second if you've used a Life Flask in the past 10 seconds"],
+            "name":"Reinvigoration",
+            "type":"Notable"
+          },{
+            "after":2007.3106455628,
+            "lines":["2% increased Attack Speed","5% increased Accuracy Rating"],
+            "name":"Accuracy and Attack Speed",
+            "type":"Normal"
+          }]
+      },{
+        "dps":2007.3106455628,
+        "keystone":"Very Large",
+        "notables":["Adaptable Assault","Emergency Cork","Glancing Deflection","Grounded Chalice","Reinvigoration","Swift Blocking","Tempered Chalice","The Cup Runneth Over"],
+        "spare":2,
+        "took":[{
+            "after":1948.1825282096,
+            "lines":["5% increased Skill Speed","20% increased Flask Effect Duration","Regenerate 1% of maximum Life per Second if you've used a Life Flask in the past 10 seconds"],
+            "name":"Reinvigoration",
+            "type":"Notable"
+          },{
+            "after":2007.3106455628,
+            "lines":["2% increased Attack Speed","5% increased Accuracy Rating"],
+            "name":"Accuracy and Attack Speed",
+            "type":"Normal"
+          }]
+      },{
+        "dps":2003.5788345183,
+        "keystone":"Medium-Small",
+        "notables":["Splinters","Spreading Shocks","Strike True","Wasting"],
+        "spare":1,
+        "took":[{
+            "after":1932.5907972523,
+            "lines":["12% increased Elemental Damage with Attacks"],
+            "name":"Elemental Attack Damage",
+            "type":"Normal"
+          },{
+            "after":1996.3392538167,
+            "lines":["8% increased Attack Damage","8% increased Skill Effect Duration"],
+            "name":"Attack Damage and Skill Duration",
+            "type":"Normal"
+          },{
+            "after":2003.5788345183,
+            "lines":["12% increased Attack Physical Damage"],
+            "name":"Physical Attack Damage",
+            "type":"Normal"
+          }]
+      }]
+  },
+  "more":{
+    "fresh":{
+      "meta":2466.7971416271,
+      "nothing":2605.4726358043,
+      "plain":{
+        "dps":2971.3367770128,
+        "spare":0,
+        "took":[{
+            "after":2018.2258053183,
+            "name":"Attack Damage",
+            "points":2,
+            "type":"Normal"
+          },{
+            "after":2098.3740956002,
+            "name":"Projectile Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":2178.2563711309,
+            "name":"Melee and Projectile Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":2258.2591789681,
+            "name":"Projectile Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":2881.2757638036,
+            "name":"Primal Sundering",
+            "points":9,
+            "type":"Notable"
+          },{
+            "after":2971.3367770128,
+            "name":"Accuracy and Attack Speed",
+            "points":1,
+            "type":"Normal"
+          }]
+      }
+    },
+    "meta":{
+      "jewel":{
+        "dps":2466.7971416271,
+        "keystone":"Small",
+        "notables":["Catapult","Non Lethal","Primal Sundering","Prolonged Assault","Splinters","Strike Fast","Wasting"],
+        "spare":3,
+        "took":[{
+            "after":2082.0875458843,
+            "lines":["Damage Penetrates 12% Elemental Resistances","8% increased Area of Effect for Attacks"],
+            "name":"Primal Sundering",
+            "type":"Notable"
+          },{
+            "after":2224.9485738152,
+            "lines":["16% increased Attack Damage","16% increased Skill Effect Duration","Buffs on you expire 10% slower"],
+            "name":"Prolonged Assault",
+            "type":"Notable"
+          },{
+            "after":2311.1899378856,
+            "lines":["12% increased Elemental Damage with Attacks"],
+            "name":"Elemental Attack Damage",
+            "type":"Normal"
+          },{
+            "after":2396.9821281848,
+            "lines":["12% increased Elemental Damage with Attacks"],
+            "name":"Elemental Attack Damage",
+            "type":"Normal"
+          },{
+            "after":2466.7971416271,
+            "lines":["3% increased Attack Speed","5% increased Magnitude of Bleeding for each time you have Hit an Enemy Recently, up to 50%"],
+            "name":"Strike Fast",
+            "type":"Notable"
+          }]
+      },
+      "plain":{
+        "dps":2516.8092910447,
+        "spare":0,
+        "took":[{
+            "after":2114.1761053838,
+            "name":"Prolonged Assault",
+            "points":3,
+            "type":"Notable"
+          },{
+            "after":2274.8924175192,
+            "name":"Attack Damage",
+            "points":2,
+            "type":"Normal"
+          },{
+            "after":2355.0357303495,
+            "name":"Projectile Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":2436.0499982885,
+            "name":"Melee and Projectile Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":2516.8092910447,
+            "name":"Projectile Damage",
+            "points":1,
+            "type":"Normal"
+          }]
+      }
+    },
+    "nothing":{
+      "jewel":{
+        "dps":2605.4726358043,
+        "keystone":"Arcane Archery",
+        "notables":["Conjurer's Catalyst","Distilled Power","Frenetic","Harness the Elements","Piercing Ice","Preemptive Strike","Surging Currents"],
+        "spare":0,
+        "took":[{
+            "after":2138.1122091943,
+            "lines":["Damage Penetrates 15% Cold Resistance","+10 to Intelligence"],
+            "name":"Piercing Ice",
+            "type":"Notable"
+          },{
+            "after":2231.4866480443,
+            "lines":["Damage Penetrates 6% Cold Resistance"],
+            "name":"Cold Penetration",
+            "type":"Normal"
+          },{
+            "after":2293.9803901243,
+            "lines":["10% increased Freeze Buildup","8% increased Elemental Damage"],
+            "name":"Elemental Damage and Freeze Buildup",
+            "type":"Normal"
+          },{
+            "after":2355.9858998443,
+            "lines":["10% increased chance to Shock","8% increased Elemental Damage"],
+            "name":"Elemental Damage and Shock Chance",
+            "type":"Normal"
+          },{
+            "after":2418.4796419243,
+            "lines":["20% increased Flammability Magnitude","8% increased Elemental Damage"],
+            "name":"Elemental Damage and Flammability Magnitude",
+            "type":"Normal"
+          },{
+            "after":2480.4851516443,
+            "lines":["20% increased Flammability Magnitude","8% increased Elemental Damage"],
+            "name":"Elemental Damage and Flammability Magnitude",
+            "type":"Normal"
+          },{
+            "after":2542.9788937243,
+            "lines":["10% increased Freeze Buildup","8% increased Elemental Damage"],
+            "name":"Elemental Damage and Freeze Buildup",
+            "type":"Normal"
+          },{
+            "after":2605.4726358043,
+            "lines":["10% increased Freeze Buildup","8% increased Elemental Damage"],
+            "name":"Elemental Damage and Freeze Buildup",
+            "type":"Normal"
+          }]
+      },
+      "plain":{
+        "dps":2516.8092910447,
+        "spare":0,
+        "took":[{
+            "after":2114.1761053838,
+            "name":"Prolonged Assault",
+            "points":3,
+            "type":"Notable"
+          },{
+            "after":2274.8924175192,
+            "name":"Attack Damage",
+            "points":2,
+            "type":"Normal"
+          },{
+            "after":2355.0357303495,
+            "name":"Projectile Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":2436.0499982885,
+            "name":"Melee and Projectile Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":2516.8092910447,
+            "name":"Projectile Damage",
+            "points":1,
+            "type":"Normal"
+          }]
+      }
+    },
+    "points":8
+  },
+  "owned":{
+    "plain":{
+      "dps":2194.4744047665,
+      "spare":0,
+      "took":[{
+          "after":2114.1761053838,
+          "name":"Prolonged Assault",
+          "points":3,
+          "type":"Notable"
+        },{
+          "after":2194.4744047665,
+          "name":"Projectile Damage",
+          "points":1,
+          "type":"Normal"
+        }]
+    },
+    "start":1857.9888926443
+  },
+  "points":11,
+  "radius":"Small",
+  "rings":[{
+      "dps":2355.9858998443,
+      "keystone":"Arcane Archery",
+      "notables":["Conjurer's Catalyst","Distilled Power","Frenetic","Harness the Elements","Piercing Ice","Preemptive Strike","Surging Currents"],
+      "spare":0,
+      "took":[{
+          "after":2138.1122091943,
+          "lines":["Damage Penetrates 15% Cold Resistance","+10 to Intelligence"],
+          "name":"Piercing Ice",
+          "type":"Notable"
+        },{
+          "after":2231.4866480443,
+          "lines":["Damage Penetrates 6% Cold Resistance"],
+          "name":"Cold Penetration",
+          "type":"Normal"
+        },{
+          "after":2293.9803901243,
+          "lines":["10% increased Freeze Buildup","8% increased Elemental Damage"],
+          "name":"Elemental Damage and Freeze Buildup",
+          "type":"Normal"
+        },{
+          "after":2355.9858998443,
+          "lines":["10% increased chance to Shock","8% increased Elemental Damage"],
+          "name":"Elemental Damage and Shock Chance",
+          "type":"Normal"
+        }]
+    },{
+      "dps":2275.3247163523,
+      "keystone":"Resonance",
+      "notables":["Chakra of Thought","Event Horizon","Finish the Job","Seeing Stars","Stylebender"],
+      "spare":0,
+      "took":[{
+          "after":2128.5697993401,
+          "lines":["8% of Damage is taken from Mana before Life","15% increased Attack Speed while not on Low Mana"],
+          "name":"Chakra of Thought",
+          "type":"Notable"
+        },{
+          "after":2200.7239059801,
+          "lines":["53% increased Chaos Damage","Lose 3% of maximum Life and Energy Shield when you use a Chaos Skill"],
+          "name":"Event Horizon",
+          "type":"Notable"
+        },{
+          "after":2238.0243111662,
+          "lines":["2% increased Attack Speed","5% increased Mana Regeneration Rate"],
+          "name":"Mana Regeneration and Attack Speed",
+          "type":"Normal"
+        },{
+          "after":2275.3247163523,
+          "lines":["2% increased Attack Speed","5% increased Mana Regeneration Rate"],
+          "name":"Mana Regeneration and Attack Speed",
+          "type":"Normal"
+        }]
+    },{
+      "dps":2178.2563711309,
+      "keystone":"Glancing Blows",
+      "notables":["Close Confines","Doomsayer","Escape Strategy","Short Shot","Short Temper","Trained Turrets"],
+      "spare":1,
+      "took":[{
+          "after":2018.2258053183,
+          "lines":["10% reduced Projectile Speed","20% increased Projectile Damage"],
+          "name":"Short Shot",
+          "type":"Notable"
+        },{
+          "after":2098.3740956002,
+          "lines":["10% increased Projectile Damage"],
+          "name":"Projectile Damage",
+          "type":"Normal"
+        },{
+          "after":2178.2563711309,
+          "lines":["10% increased Projectile Damage"],
+          "name":"Projectile Damage",
+          "type":"Normal"
+        }]
+    },{
+      "dps":2157.1776828523,
+      "keystone":"Chaos Inoculation",
+      "notables":["Fortified Flask","Heavy Frost","Tempered Mind","Veil Beyond Death"],
+      "spare":0,
+      "took":[{
+          "after":1932.5907972523,
+          "lines":["12% increased Cold Damage"],
+          "name":"Cold Damage",
+          "type":"Normal"
+        },{
+          "after":2007.5832877483,
+          "lines":["12% increased Cold Damage"],
+          "name":"Cold Damage",
+          "type":"Normal"
+        },{
+          "after":2082.1851923563,
+          "lines":["12% increased Cold Damage"],
+          "name":"Cold Damage",
+          "type":"Normal"
+        },{
+          "after":2157.1776828523,
+          "lines":["12% increased Cold Damage"],
+          "name":"Cold Damage",
+          "type":"Normal"
+        }]
+    },{
+      "dps":2116.3614575563,
+      "keystone":"Elemental Equilibrium",
+      "notables":["Harmony of Elements","Infused Limits","Left Hand of Darkness","Resurging Archon","Right Hand of Darkness","Sanguimantic Rituals"],
+      "spare":0,
+      "took":[{
+          "after":1929.2708172043,
+          "lines":["Attacks Gain 5% of Damage as extra Chaos Damage","Minions have 20% additional Physical Damage Reduction","Minions have +23% to Chaos Resistance"],
+          "name":"Left Hand of Darkness",
+          "type":"Notable"
+        },{
+          "after":1991.7645592843,
+          "lines":["10% increased Elemental Damage"],
+          "name":"Elemental Damage",
+          "type":"Normal"
+        },{
+          "after":2053.8677154763,
+          "lines":["10% increased Elemental Damage"],
+          "name":"Elemental Damage",
+          "type":"Normal"
+        },{
+          "after":2116.3614575563,
+          "lines":["10% increased Elemental Damage"],
+          "name":"Elemental Damage",
+          "type":"Normal"
+        }]
+    },{
+      "dps":2114.1761053838,
+      "keystone":"Lord of the Wilds",
+      "notables":["Cirel of Tarth's Light","Emboldening Casts","Enhancing Attacks"],
+      "spare":0,
+      "took":[{
+          "after":1921.7373492087,
+          "lines":["8% increased Spell Damage","8% increased Attack Damage"],
+          "name":"Attack and Spell Damage",
+          "type":"Normal"
+        },{
+          "after":1985.9100103592,
+          "lines":["8% increased Spell Damage","8% increased Attack Damage"],
+          "name":"Attack and Spell Damage",
+          "type":"Normal"
+        },{
+          "after":2050.5639584032,
+          "lines":["8% increased Spell Damage","8% increased Attack Damage"],
+          "name":"Attack and Spell Damage",
+          "type":"Normal"
+        },{
+          "after":2114.1761053838,
+          "lines":["8% increased Spell Damage","8% increased Attack Damage"],
+          "name":"Attack and Spell Damage",
+          "type":"Normal"
+        }]
+    },{
+      "dps":2114.1761053838,
+      "keystone":"Zealot's Oath",
+      "notables":["Emboldening Casts","Melting Flames","Thirst for Endurance","Thirst for Power"],
+      "spare":0,
+      "took":[{
+          "after":1921.7373492087,
+          "lines":["8% increased Spell Damage","8% increased Attack Damage"],
+          "name":"Attack and Spell Damage",
+          "type":"Normal"
+        },{
+          "after":1985.9100103592,
+          "lines":["8% increased Spell Damage","8% increased Attack Damage"],
+          "name":"Attack and Spell Damage",
+          "type":"Normal"
+        },{
+          "after":2050.5639584032,
+          "lines":["8% increased Spell Damage","8% increased Attack Damage"],
+          "name":"Attack and Spell Damage",
+          "type":"Normal"
+        },{
+          "after":2114.1761053838,
+          "lines":["8% increased Spell Damage","8% increased Attack Damage"],
+          "name":"Attack and Spell Damage",
+          "type":"Normal"
+        }]
+    },{
+      "dps":2098.3740956002,
+      "keystone":"Pain Attunement",
+      "notables":["Heart of the Brave","Holy Protector","Mystical Rage","Pack Encouragement","Rallying Form"],
+      "spare":1,
+      "took":[{
+          "after":1937.8695173339,
+          "lines":["10% increased Damage","Minions deal 10% increased Damage"],
+          "name":"Sentinels",
+          "type":"Normal"
+        },{
+          "after":2018.2258053183,
+          "lines":["10% increased Damage","Minions deal 10% increased Damage"],
+          "name":"Sentinels",
+          "type":"Normal"
+        },{
+          "after":2098.3740956002,
+          "lines":["10% increased Damage","Minions deal 10% increased Damage"],
+          "name":"Sentinels",
+          "type":"Normal"
+        }]
+    },{
+      "dps":2050.5639584032,
+      "keystone":"Trusted Kinship",
+      "notables":["Bond of the Mamba","Bond of the Viper","Coming Calamity","Conductive Embrace","Electrocution"],
+      "spare":0,
+      "took":[{
+          "after":1906.3360611719,
+          "lines":["6% increased Attack Damage","Companions gain 4% Damage as Extra Chaos Damage"],
+          "name":"Attack Damage and Companion Damage as Chaos",
+          "type":"Normal"
+        },{
+          "after":1953.6168891259,
+          "lines":["6% increased Attack Damage","Companions gain 4% Damage as Extra Chaos Damage"],
+          "name":"Attack Damage and Companion Damage as Chaos",
+          "type":"Normal"
+        },{
+          "after":2002.4556793773,
+          "lines":["6% increased Attack Damage","Companions gain 4% Damage as Extra Chaos Damage"],
+          "name":"Attack Damage and Companion Damage as Chaos",
+          "type":"Normal"
+        },{
+          "after":2050.5639584032,
+          "lines":["6% increased Attack Damage","Companions gain 4% Damage as Extra Chaos Damage"],
+          "name":"Attack Damage and Companion Damage as Chaos",
+          "type":"Normal"
+        }]
+    },{
+      "dps":2035.467716337,
+      "keystone":"Bulwark",
+      "notables":["Combat Prowess","Mass Rejuvenation","Rallying Icon","Searing Heat"],
+      "spare":0,
+      "took":[{
+          "after":1912.1050739835,
+          "lines":["3% increased Attack Speed"],
+          "name":"Attack Speed",
+          "type":"Normal"
+        },{
+          "after":1953.1912413449,
+          "lines":["5% increased Attack Damage","8% increased Glory generation"],
+          "name":"Glory Generation and Attack Damage",
+          "type":"Normal"
+        },{
+          "after":1994.3123188096,
+          "lines":["5% increased Attack Damage","8% increased Glory generation"],
+          "name":"Glory Generation and Attack Damage",
+          "type":"Normal"
+        },{
+          "after":2035.467716337,
+          "lines":["5% increased Attack Damage","8% increased Glory generation"],
+          "name":"Glory Generation",
+          "type":"Normal"
+        }]
+    },{
+      "dps":2034.3921065857,
+      "keystone":"Giant's Blood",
+      "notables":["Brute Strength","Enraged Reaver","Glorious Anticipation","Shockproof"],
+      "spare":0,
+      "took":[{
+          "after":1906.3360611719,
+          "lines":["10% increased Presence Area of Effect","6% increased Attack Damage"],
+          "name":"Attack Damage and Presence Area",
+          "type":"Normal"
+        },{
+          "after":1953.6168891259,
+          "lines":["10% increased Presence Area of Effect","6% increased Attack Damage"],
+          "name":"Attack Damage and Presence Area",
+          "type":"Normal"
+        },{
+          "after":1993.6212404807,
+          "lines":["5% increased Attack Damage","8% increased Glory generation"],
+          "name":"Glory Generation and Attack Damage",
+          "type":"Normal"
+        },{
+          "after":2034.3921065857,
+          "lines":["5% increased Attack Damage","8% increased Glory generation"],
+          "name":"Glory Generation and Attack Damage",
+          "type":"Normal"
+        }]
+    },{
+      "dps":2018.2258053183,
+      "keystone":"Crimson Assault",
+      "notables":["Careful Consideration","Nourishing Ally","Perfectly Placed Knife","Wary Dodging"],
+      "spare":2,
+      "took":[{
+          "after":1937.8695173339,
+          "lines":["10% increased Damage"],
+          "name":"Damage",
+          "type":"Normal"
+        },{
+          "after":2018.2258053183,
+          "lines":["10% increased Damage"],
+          "name":"Damage",
+          "type":"Normal"
+        }]
+    },{
+      "dps":2018.2258053183,
+      "keystone":"Oasis",
+      "notables":["Deep Chalice","Grounded Chalice","Sic 'Em","Tempered Chalice","The Cup Runneth Over","The Frenzied Bear"],
+      "spare":2,
+      "took":[{
+          "after":1937.8695173339,
+          "lines":["10% increased Damage"],
+          "name":"Damage",
+          "type":"Normal"
+        },{
+          "after":2018.2258053183,
+          "lines":["10% increased Damage"],
+          "name":"Damage",
+          "type":"Normal"
+        }]
+    },{
+      "dps":2018.2258053183,
+      "keystone":"Scarred Faith",
+      "notables":["Anger Management","Arcane Nature","Focused Channel","Lasting Incantations","Replenishing Horde","Surging Beast"],
+      "spare":2,
+      "took":[{
+          "after":1937.8695173339,
+          "lines":["10% increased Projectile Damage"],
+          "name":"Projectile Damage",
+          "type":"Normal"
+        },{
+          "after":2018.2258053183,
+          "lines":["10% increased Projectile Damage"],
+          "name":"Projectile Damage",
+          "type":"Normal"
+        }]
+    },{
+      "dps":2013.3444295963,
+      "keystone":"Blackflame Covenant",
+      "notables":["Entropic Incarnation","Grip of Evil","Potent Port","Vile Mending"],
+      "spare":0,
+      "took":[{
+          "after":1920.4826347243,
+          "lines":["10% increased Elemental Damage"],
+          "name":"Elemental Damage",
+          "type":"Normal"
+        },{
+          "after":1982.5857909163,
+          "lines":["10% increased Elemental Damage"],
+          "name":"Elemental Damage",
+          "type":"Normal"
+        },{
+          "after":1997.7209940763,
+          "lines":["13% increased Chaos Damage"],
+          "name":"Chaos Damage",
+          "type":"Normal"
+        },{
+          "after":2013.3444295963,
+          "lines":["13% increased Chaos Damage"],
+          "name":"Chaos Damage",
+          "type":"Normal"
+        }]
+    },{
+      "dps":2007.3879948043,
+      "keystone":"Mind Over Matter",
+      "notables":["Breaking Point","Pyromancer","Ruinic Helm","Touch the Arcane"],
+      "spare":2,
+      "took":[{
+          "after":1932.6884437243,
+          "lines":["Damage Penetrates 4% of Enemy Elemental Resistances"],
+          "name":"Elemental Penetration",
+          "type":"Normal"
+        },{
+          "after":2007.3879948043,
+          "lines":["Damage Penetrates 4% of Enemy Elemental Resistances"],
+          "name":"Elemental Penetration",
+          "type":"Normal"
+        }]
+    },{
+      "dps":1992.7701107105,
+      "keystone":"Hollow Palm Technique",
+      "notables":["Forcewave","Immortal Thirst","Shatter Palm","Staggering Palm"],
+      "spare":0,
+      "took":[{
+          "after":1937.8695173339,
+          "lines":["10% increased Projectile Damage"],
+          "name":"Projectile Damage",
+          "type":"Normal"
+        },{
+          "after":1964.4635947459,
+          "lines":["30% increased Critical Damage Bonus","30% increased Stun Buildup"],
+          "name":"Shatter Palm",
+          "type":"Notable"
+        },{
+          "after":1979.8387749991,
+          "lines":["25% increased Knockback Distance","25% increased Magnitude of Daze","25% increased Physical Damage"],
+          "name":"Staggering Palm",
+          "type":"Notable"
+        },{
+          "after":1992.7701107105,
+          "lines":["20% increased Stun Buildup","20% increased Knockback Distance","20% increased Physical Damage"],
+          "name":"Forcewave",
+          "type":"Notable"
+        }]
+    },{
+      "dps":1982.5857909163,
+      "keystone":"Ritual Cadence",
+      "notables":["Ice Walls","Infusion of Power","Invocated Limit","Shattered Crystal"],
+      "spare":2,
+      "took":[{
+          "after":1920.4826347243,
+          "lines":["10% increased Cold Damage"],
+          "name":"Cold Damage",
+          "type":"Normal"
+        },{
+          "after":1982.5857909163,
+          "lines":["10% increased Cold Damage"],
+          "name":"Cold Damage",
+          "type":"Normal"
+        }]
+    },{
+      "dps":1966.114385874,
+      "keystone":"Iron Reflexes",
+      "notables":["Blade Capacitor","Blade Transistor","Gem Enthusiast","General's Bindings"],
+      "spare":0,
+      "took":[{
+          "after":1901.1771460867,
+          "lines":["+8 to Dexterity"],
+          "name":"Dexterity",
+          "type":"Normal"
+        },{
+          "after":1922.8022447327,
+          "lines":["+8 to Dexterity"],
+          "name":"Dexterity",
+          "type":"Normal"
+        },{
+          "after":1944.4479913284,
+          "lines":["+3 to all Attributes"],
+          "name":"All Attributes",
+          "type":"Normal"
+        },{
+          "after":1966.114385874,
+          "lines":["+3 to all Attributes"],
+          "name":"All Attributes",
+          "type":"Normal"
+        }]
+    },{
+      "dps":1957.5882940843,
+      "keystone":"Whispers of Doom",
+      "notables":["Eternal Agony","Lingering Whispers","Living Death","Lust for Sacrifice","Master of Hexes","Unbothering Cold"],
+      "spare":2,
+      "took":[{
+          "after":1907.9838863083,
+          "lines":["8% increased Mana Regeneration Rate","8% increased Elemental Damage"],
+          "name":"Elemental Damage and Mana Regeneration",
+          "type":"Normal"
+        },{
+          "after":1957.5882940843,
+          "lines":["8% increased Mana Regeneration Rate","8% increased Elemental Damage"],
+          "name":"Elemental Damage and Mana Regeneration",
+          "type":"Normal"
+        }]
+    },{
+      "dps":1951.2412734043,
+      "keystone":"Embrace the Night",
+      "notables":["Distant Dreamer","Embracing Frost","Icebreaker","Overflowing Power","Slippery Ice"],
+      "spare":1,
+      "took":[{
+          "after":1929.2708172043,
+          "lines":["Gain 5% of Damage as Extra Chaos Damage","+10% to Chaos Resistance","50% reduced effect of Withered on you"],
+          "name":"Distant Dreamer",
+          "type":"Notable"
+        },{
+          "after":1943.9177880043,
+          "lines":["10% increased Chaos Damage"],
+          "name":"Chaos Damage",
+          "type":"Normal"
+        },{
+          "after":1951.2412734043,
+          "lines":["5% increased Chaos Damage","+3% to Chaos Resistance"],
+          "name":"Chaos Damage and Resistance",
+          "type":"Normal"
+        }]
+    },{
+      "dps":1942.2996438002,
+      "keystone":"Emergency Aid",
+      "notables":["Brother in Arms","Engineered Blaze","Passthrough Rounds","Tainted Strike"],
+      "spare":0,
+      "took":[{
+          "after":1912.1050739835,
+          "lines":["3% increased Attack Speed"],
+          "name":"Attack Speed",
+          "type":"Normal"
+        },{
+          "after":1925.2027241396,
+          "lines":["15% increased Critical Damage Bonus"],
+          "name":"Critical Hit Damage",
+          "type":"Normal"
+        },{
+          "after":1937.4134704057,
+          "lines":["Projectiles Pierce enemies with Fully Broken Armour","20% increased Physical Damage"],
+          "name":"Passthrough Rounds",
+          "type":"Notable"
+        },{
+          "after":1942.2996438002,
+          "lines":["5% increased Projectile Speed","8% increased Physical Damage"],
+          "name":"Projectile Speed and Physical Damage",
+          "type":"Normal"
+        }]
+    },{
+      "dps":1919.5061700043,
+      "keystone":"Withering Disintegration",
+      "notables":["Dark Entries","Ingenuity","Patient Barrier","Unbothering Cold"],
+      "spare":0,
+      "took":[{
+          "after":1873.1240958043,
+          "lines":["13% increased Chaos Damage"],
+          "name":"Chaos Damage",
+          "type":"Normal"
+        },{
+          "after":1888.7475313243,
+          "lines":["13% increased Chaos Damage"],
+          "name":"Chaos Damage",
+          "type":"Normal"
+        },{
+          "after":1904.3709668443,
+          "lines":["13% increased Chaos Damage"],
+          "name":"Chaos Damage",
+          "type":"Normal"
+        },{
+          "after":1919.5061700043,
+          "lines":["13% increased Chaos Damage"],
+          "name":"Chaos Damage",
+          "type":"Normal"
+        }]
+    },{
+      "dps":1914.4760357035,
+      "keystone":"Heartstopper",
+      "notables":["Fervour","The Winter Owl"],
+      "spare":1,
+      "took":[{
+          "after":1879.5726953906,
+          "lines":["3% increased Evasion Rating per 10 Intelligence","Gain Accuracy Rating equal to your Intelligence","+10 to Intelligence"],
+          "name":"The Winter Owl",
+          "type":"Notable"
+        },{
+          "after":1901.1771460867,
+          "lines":["8% increased Accuracy Rating"],
+          "name":"Accuracy Rating",
+          "type":"Normal"
+        },{
+          "after":1914.4760357035,
+          "lines":["15% increased Critical Damage Bonus"],
+          "name":"Critical Damage",
+          "type":"Normal"
+        }]
+    },{
+      "dps":1893.5322084523,
+      "keystone":"Primal Hunger",
+      "notables":["Adaptive Skin","Ancestral Boon","Craving Slaughter","Fleshcrafting","Molten Being"],
+      "spare":3,
+      "took":[{
+          "after":1893.5322084523,
+          "lines":["Gain 5% of Damage as Extra Fire Damage","5% of Physical Damage taken as Fire Damage"],
+          "name":"Molten Being",
+          "type":"Notable"
+        }]
+    },{
+      "dps":1872.6581762128,
+      "keystone":"Necromantic Talisman",
+      "notables":["Enduring Archon","Gigantic Following","Glazed Flesh","Ossification","Regenerative Flesh","Resurging Archon","Shredding Force"],
+      "spare":3,
+      "took":[{
+          "after":1872.6581762128,
+          "lines":["Gain 15% of Damage as Extra Physical Damage against Pinned Enemies","25% increased Physical Damage"],
+          "name":"Ossification",
+          "type":"Notable"
+        }]
+    },{
+      "dps":1864.8562460779,
+      "keystone":"Vaal Pact",
+      "notables":["Aggravation","Bannerman","Fuel the Fight","Unfettered"],
+      "spare":3,
+      "took":[{
+          "after":1864.8562460779,
+          "lines":["12% increased Physical Damage"],
+          "name":"Physical Damage",
+          "type":"Normal"
+        }]
+    },{
+      "dps":1857.9888926443,
+      "keystone":"Ancestral Bond",
+      "notables":["Expendable Army","Scales of the Wyvern","Well of Power"],
+      "spare":4,
+      "took":[]
+    },{
+      "dps":1857.9888926443,
+      "keystone":"Avatar of Fire",
+      "notables":["Heavy Armour","Roaring Cries","Skullcrusher"],
+      "spare":4,
+      "took":[]
+    },{
+      "dps":1857.9888926443,
+      "keystone":"Blood Magic",
+      "notables":["Flamekeeper","Prism Guard","Stormkeeper"],
+      "spare":4,
+      "took":[]
+    },{
+      "dps":1857.9888926443,
+      "keystone":"Conduit",
+      "notables":["Blood Transfusion","Crystalline Flesh","Mental Perseverance","Restless Dead","Sacrificial Blood"],
+      "spare":4,
+      "took":[]
+    },{
+      "dps":1857.9888926443,
+      "keystone":"Eldritch Battery",
+      "notables":["Branching Bolts","Dreamcatcher","Echoing Pulse","Effervescent","Energising Archon","Ether Flow","Lightning Quick","Mystic Avalanche"],
+      "spare":4,
+      "took":[]
+    },{
+      "dps":1857.9888926443,
+      "keystone":"Eternal Youth",
+      "notables":["A Debt to Darkness","Chakra of Life","Necrosectomy"],
+      "spare":4,
+      "took":[]
+    },{
+      "dps":1857.9888926443,
+      "keystone":"Indomitable Will",
+      "notables":["Adverse Growth","At your Command","Crypt Acolyte","Excruciation","Prize of the Hunt","Slow Burn"],
+      "spare":4,
+      "took":[]
+    },{
+      "dps":1857.9888926443,
+      "keystone":"Resolute Technique",
+      "notables":["Breaking Blows","Chillproof","Guts","Honourless"],
+      "spare":4,
+      "took":[]
+    },{
+      "dps":1857.9888926443,
+      "keystone":"Trarthan Ingenuity",
+      "notables":["Danger Close","Insulated Treads","Rapid Reload","Stopping Power","Tolerant Equipment"],
+      "spare":4,
+      "took":[]
+    },{
+      "dps":1857.9888926443,
+      "keystone":"Unwavering Stance",
+      "notables":["Hefty Unit","Unbending","Unforgiving","Vigilance"],
+      "spare":4,
+      "took":[]
+    },{
+      "dps":1857.9888926443,
+      "keystone":"Wildsurge Incantation",
+      "notables":["Crystalline Flesh","Growing Swarm","Profane Commander","Repulsion"],
+      "spare":4,
+      "took":[]
+    }],
+  "skill":"Glacial Lance",
+  "sockets":[{
+      "meta":2396.9821281848,
+      "nothing":2355.9858998443,
+      "plain":2194.4744047665,
+      "socket":60735,
+      "start":1857.9888926443
+    }],
+  "start":1857.9888926443,
+  "toSocket":7
+}

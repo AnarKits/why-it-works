@@ -38,7 +38,7 @@ ${panel('short', T.shortHead, `<div class="sure"><p>${P.rich(T.short(won, data.r
 ${panel('skills', T.rowsHead, `<p class="panel-line">${esc(T.points(points))}</p>\n<ul class="suits">${rows}</ul>\n<p class="panel-foot">${esc(T.costs)}</p>`, T.rowsNote)}
 ${panel('opens', T.opensHead, `<p class="panel-line">${esc(T.opensLine)}</p>\n<details class="q"><summary><span>${esc(T.opensAll(data.rings.length))}</span></summary><div class="q-a"><dl class="lv">${rings}</dl></div></details>`)}
 ${panel('get', T.getHead, `<div class="sure"><p>${esc(T.get)}</p><p>${P.outLink(data.trade.url, data.trade.label)}</p></div>`)}
-${panel('meta', T.metaHead, `<div class="sure"><p>${P.rich(T.meta(count(r => r.ring.gain > 0), data.rows.length, Math.max(...data.rows.map(r => r.ring.gain))), ctx)}</p><p>${esc(T.metaCost)}</p></div>
+${panel('meta', T.metaHead, `<div class="sure"><p>${P.rich(T.meta(count(r => r.ring.gain > 0), data.rows.length, Math.max(...data.rows.map(r => r.ring.gain)), data.rows.filter(r => r.ring.fresh > 0).map(r => r.name)), ctx)}</p><p>${esc(T.metaCost)}</p></div>
 <details class="q"><summary><span>${esc(T.metaAll(data.rows.length))}</span></summary><div class="q-a"><ul class="suits">${ring}</ul><p>${P.outLink(data.tradeRing.url, data.tradeRing.label)}</p></div></details>`)}
 ${panel('sure', W.sure, `<div class="sure">${T.sure.map(x => `<p>${esc(x)}</p>`).join('')}</div>`)}
 </div>

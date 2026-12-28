@@ -595,6 +595,196 @@
    ],
    "uniques": [],
    "caution": null
+  },
+  {
+   "slug": "comet-stormweaver",
+   "name": "Comet Stormweaver",
+   "cls": "Sorceress",
+   "asc": "Stormweaver",
+   "plural": "Stormweavers",
+   "pct": 2,
+   "chars": 2339,
+   "lead": "Freeze the pack, then drop a mass of ice on it.",
+   "parts": [
+    {
+     "name": "Comet",
+     "share": 80,
+     "text": "The big hit. It takes a while to cast, so make room first.",
+     "early": false
+    },
+    {
+     "name": "Frost Bomb",
+     "share": 91,
+     "text": "Wears down Fire, Cold and Lightning Resistance while it pulses, and leaves a Cold Infusion behind.",
+     "early": false
+    },
+    {
+     "name": "Firestorm",
+     "share": 66,
+     "text": "A storm of flaming bolts. It grows if you hold an Infusion when you cast it.",
+     "early": false
+    },
+    {
+     "name": "Snap",
+     "share": 50,
+     "text": "Spends a Freeze, Shock or Ignite on an enemy for a blast, and leaves an Infusion behind.",
+     "early": false
+    }
+   ],
+   "nodes": [
+    {
+     "name": "Refracted Infusion",
+     "text": "Each Infusion you pick up gives you a second one, of another kind.",
+     "share": null
+    },
+    {
+     "name": "Constant Gale",
+     "text": "You always have Arcane Surge.",
+     "share": null
+    }
+   ],
+   "weapon": "Not counted for this build by our source. Our Comet sums use a staff.",
+   "older": {
+    "kept": true,
+    "text": "The pairing did; the way to play it changed. Guides from 0.4 let critical hits set Comet off by itself. MetaRoad lists the Frostbolt version of that as one that didn’t survive 1.0, and people now cast Comet themselves. We have the older guide’s title and version only.",
+    "links": [
+     [
+      "The 0.4 guide, on Mobalytics",
+      "https://mobalytics.gg/poe-2/builds/cast-on-crit-comet-stormweaver"
+     ]
+    ]
+   },
+   "missing": [
+    "What the Stormweaver passives add: our sums stop at the ordinary passive tree",
+    "Which skill feeds Comet its Fire Infusion here. Our Comet steps use Living Bomb",
+    "Unique items",
+    "Staying alive in maps"
+   ],
+   "uniques": [],
+   "caution": null
+  },
+  {
+   "slug": "gas-arrow-pathfinder",
+   "name": "Gas Arrow Pathfinder",
+   "cls": "Ranger",
+   "asc": "Pathfinder",
+   "plural": "Pathfinders",
+   "pct": 2,
+   "chars": 2197,
+   "lead": "Poison and gas from a bow, while you keep moving.",
+   "parts": [
+    {
+     "name": "Gas Arrow",
+     "share": 35,
+     "text": "A cloud of poison gas that explodes when a Detonator skill hits it.",
+     "early": false
+    },
+    {
+     "name": "Blazing Vortex",
+     "share": 35,
+     "text": "A fiery whirl on the ground that burns and slows what stands in it.",
+     "early": false
+    },
+    {
+     "name": "Poisonburst Arrow",
+     "share": 30,
+     "text": "Bursts on a hit and poisons everyone near.",
+     "early": false
+    },
+    {
+     "name": "Toxic Growth",
+     "share": 30,
+     "text": "A rain of pustules that burst after a moment, sooner if they are Poisoned.",
+     "early": false
+    }
+   ],
+   "nodes": [
+    {
+     "name": "Overwhelming Toxicity",
+     "text": "Twice as many of your Poisons can work on one enemy, but each lasts half as long.",
+     "share": null
+    },
+    {
+     "name": "Running Assault",
+     "text": "You lose less speed when you use a skill on the move.",
+     "share": null
+    }
+   ],
+   "weapon": "Not counted for this build by our source. Gas Arrow needs a bow.",
+   "older": {
+    "kept": true,
+    "text": "Yes, going by the guides: this pairing has one from January 2025, the game’s first weeks of Early Access. In 1.0 the exploding cloud hits far harder than before, says MetaRoad. We have the guide’s title and date only.",
+    "links": [
+     [
+      "The 2025 guide, on Odealo",
+      "https://odealo.com/articles/gas-arrow-pathfinder-poe2-build"
+     ]
+    ]
+   },
+   "missing": [
+    "The damage. The cloud, the explosion and the poison each work differently, and we haven’t settled how often each one lands",
+    "Support gems and passives",
+    "Unique items",
+    "Staying alive in maps"
+   ],
+   "uniques": [],
+   "caution": "MetaRoad finds no single build that most Pathfinders play, so the shares are low. This is the most common mix, not a set recipe."
+  },
+  {
+   "slug": "whirling-assault-martial-artist",
+   "name": "Whirling Assault Martial Artist",
+   "cls": "Monk",
+   "asc": "Martial Artist",
+   "plural": "Martial Artists",
+   "pct": 0.9,
+   "chars": 1072,
+   "lead": "Spin through the pack with a quarterstaff, with bells that ring when you hit them.",
+   "parts": [
+    {
+     "name": "Whirling Assault",
+     "share": 36,
+     "text": "Your main attack: you move forward, hitting everything around you.",
+     "early": false
+    },
+    {
+     "name": "Hollow Focus",
+     "share": 65,
+     "text": "Ghostly bells appear near you. Hit one and it sends out a shockwave.",
+     "early": false
+    },
+    {
+     "name": "Charged Staff",
+     "share": 43,
+     "text": "Spends your Power Charges to add Lightning damage and a shockwave to your attacks.",
+     "early": false
+    }
+   ],
+   "nodes": [
+    {
+     "name": "Hollow Focus Technique",
+     "text": "Where Hollow Focus comes from.",
+     "share": null
+    },
+    {
+     "name": "Way of the Stonefist",
+     "text": "Turns the gloves you wear into stronger ones.",
+     "share": null
+    }
+   ],
+   "weapon": "A quarterstaff. Whirling Assault and Charged Staff both need one.",
+   "older": {
+    "kept": true,
+    "text": "Yes, going by the guides: there is one for this pairing titled for 0.5. It is played less now: MetaRoad counted 2% when 1.0 was new and 0.9% on 26 December, and says each Whirling Assault takes longer than it did.",
+    "links": []
+   },
+   "missing": [
+    "What the bells add",
+    "What the Martial Artist passives add",
+    "Unique items",
+    "Staying alive in maps"
+   ],
+   "uniques": [],
+   "caution": null
   }
  ]
 }

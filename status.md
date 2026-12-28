@@ -169,6 +169,9 @@ One row per decision. "Owner" is the person the project belongs to. Rows dated "
 | 28 Dec 2026 | Five more skills: Arc, Fireball, Frostbolt, Falling Thunder and High Velocity Rounds (18 skills now, 20 pages). Fireball counts its blast only: whether one enemy takes the ball and the blast is not settled. The leftover 1 in 100 on Physical skills is now named on every step but one: critical hits get through more Armour, and a hit never keeps less than a quarter. | The owner's list of skills people play; one more class, the Mercenary, has a first skill | producer |
 | 28 Dec 2026 | Controlled Metamorphosis worked out for all 18 skills, and From Nothing tried again with 8 points. The first is rarely worth it and costs Resistances; the second is best for a few points. | Asked for by the owner | producer |
 | 28 Dec 2026 | The home page's worked-out list is grouped by what the skills hit with, and a row names its status only when it differs from the rest. | The owner does not want lists in alphabetical order, and twenty identical status lines were noise | producer |
+| 28 Dec 2026 | Three more builds (Comet Stormweaver, Gas Arrow Pathfinder, Whirling Assault Martial Artist; 13 now). Spirit Walker and Shaman were left out: our source prints the same count for both, so one of them must be wrong. | Library asked for by the owner; no doubtful counts | producer |
+| 28 Dec 2026 | Three more skills: Storm Wave, Glacial Lance and Rolling Magma, the first Druid skill (21 skills, 23 pages). Each counts one hit on one enemy: the bursting ice, the other bounces and burning are left out and said to be. Controlled Metamorphosis now pays for the walk to a socket on two skills, so that sentence comes from the sums. | A test caught the old sentence | producer |
+| 28 Dec 2026 | Names on the passive tree picture no longer print over each other. | It happened on five of the 21 trees | producer |
 
 ## Snapshots
 

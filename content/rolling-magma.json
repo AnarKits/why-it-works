@@ -1,0 +1,236 @@
+{
+ "slug": "rolling-magma",
+ "kind": "skill",
+ "name": "Rolling Magma",
+ "class": "Druid",
+ "type": "fire",
+ "use": "attack",
+ "weaponWord": "talisman",
+ "review": "light",
+ "statusNote": "Lightly reviewed: the steps come from a ranking and were read through once.",
+ "lead": "Turn into a wyvern and spit a ball of magma that bounces through the pack.",
+ "facts": [
+  [
+   "Kind",
+   "Fire attack, used as a Wyvern. {w:Rolling Magma|Read it in the game’s words}"
+  ],
+  [
+   "One attack",
+   "takes {first.time} seconds"
+  ],
+  [
+   "Damage before",
+   "{first.dps} a second, with the talisman in step 1 and nothing else helping"
+  ],
+  [
+   "Damage after",
+   "{r10.dps} a second once every step is done, or {last.dps} with a costly fifth socket"
+  ],
+  [
+   "The steps take",
+   "a talisman, four support gems, {points} passive points and about {exBefore} Exalted in orbs"
+  ],
+  [
+   "They leave out",
+   "staying alive, the other bounces, any burning, and Accuracy from gear: {last.hitChance} in 100 attacks land"
+  ]
+ ],
+ "steps": [
+  {
+   "id": "weapon",
+   "kind": "weapon",
+   "name": "Get a talisman with Physical Damage",
+   "short": "The start",
+   "adds": "the start",
+   "why": "An attack hits with its weapon’s damage, so every later step multiplies the talisman’s Physical lines. Rolling Magma turns all of that Physical damage into Fire: with this talisman one impact carries {lo} to {hi} Fire.",
+   "catch": null,
+   "costs": "What a talisman like this costs changes by the day. The search shows it.",
+   "get": "The search under “What you wear” finds one for your level."
+  },
+  {
+   "kind": "support",
+   "name": "Elemental Penetration",
+   "short": "A little more Mana",
+   "why": "The boss shrugs off half your Fire damage. This cuts through 30 of that 50%, so four fifths lands instead of half.",
+   "catch": "One attack now costs {cost} Mana, up from {prev.cost}. Against enemies with less Resistance it adds less."
+  },
+  {
+   "kind": "support",
+   "name": "Concentrated Area",
+   "short": "Half the area",
+   "why": "Packs each impact into a smaller space, for 30% more damage.",
+   "catch": "Half the area, so more of the bounces can miss."
+  },
+  {
+   "kind": "support",
+   "name": "Fire Attunement",
+   "why": "Adds a quarter of the hit again as Fire damage.",
+   "catch": "It halves Cold and Lightning damage, so only Cold or Lightning lines on your talisman would lose by it.",
+   "orb": "lesser"
+  },
+  {
+   "kind": "support",
+   "name": "Chaos Attunement",
+   "why": "Adds a fifth of the hit again as Chaos damage, which this page’s boss doesn’t resist.",
+   "catch": "One attack now costs {cost} Mana, up from {prev.cost}.",
+   "orb": "greater"
+  },
+  {
+   "kind": "passive",
+   "name": "Guardian of the Wilds",
+   "note": "Its extra damage of a random Element is counted as an average."
+  },
+  {
+   "kind": "passive",
+   "name": "Harbinger of Disaster"
+  },
+  {
+   "kind": "passive",
+   "name": "Personal Touch"
+  },
+  {
+   "kind": "passive",
+   "name": "Primal Spirit",
+   "note": "It works only while you’re Shapeshifted, and this skill Shapeshifts you."
+  },
+  {
+   "kind": "passive",
+   "name": "Sling Shots",
+   "note": "Its Ailment line is not in the numbers."
+  },
+  {
+   "kind": "support",
+   "name": "Deliberation",
+   "why": "A fifth more damage.",
+   "catch": "You move slower while you attack. The game’s line reads “30% more Movement Speed penalty while using Supported Skills”.",
+   "orb": "perfect",
+   "optional": true
+  }
+ ],
+ "sockets": [
+  {
+   "skill": "Rolling Magma",
+   "type": "fire",
+   "supports": "steps"
+  }
+ ],
+ "gear": [
+  {
+   "slot": "weapon",
+   "label": "Weapon",
+   "text": "Talisman with Physical Damage",
+   "sub": "Step {wstep}.",
+   "trade": "weapon"
+  },
+  {
+   "slot": "offhand",
+   "label": "Off hand",
+   "text": "Taken by the talisman"
+  },
+  {
+   "slot": "body",
+   "label": "Body armour",
+   "text": "Life and Resistances",
+   "life": "armour.chest",
+   "linkWord": "body armour"
+  },
+  {
+   "slot": "helmet",
+   "label": "Helmet",
+   "text": "Life and Resistances",
+   "life": "armour.helmet",
+   "linkWord": "helmets"
+  },
+  {
+   "slot": "gloves",
+   "label": "Gloves",
+   "text": "Life and Resistances",
+   "life": "armour.gloves",
+   "linkWord": "gloves"
+  },
+  {
+   "slot": "boots",
+   "label": "Boots",
+   "text": "Life and Resistances",
+   "life": "armour.boots",
+   "linkWord": "boots"
+  },
+  {
+   "slot": "belt",
+   "label": "Belt",
+   "text": "Life and Resistances",
+   "life": "accessory.belt",
+   "linkWord": "belts"
+  },
+  {
+   "slot": "amulet",
+   "label": "Amulet",
+   "text": "Life and Resistances",
+   "life": "accessory.amulet",
+   "linkWord": "amulets"
+  },
+  {
+   "slot": "ring1",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  },
+  {
+   "slot": "ring2",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  }
+ ],
+ "gearNote": "Unique items for Rolling Magma aren’t worked out yet. The searches ask only for Life and at least one Resistance. Accuracy on your gear would land more attacks: the sums count none.",
+ "plays": {
+  "steps": [
+   {
+    "name": "Rolling Magma",
+    "card": "Rolling Magma",
+    "mark": {
+     "shape": "gem",
+     "type": "fire"
+    },
+    "text": "Lob it at the front of the pack. It bounces forward 3 to 5 times, more as the gem levels up."
+   }
+  ],
+  "note": "The numbers count one impact on one enemy. A big enemy, or one with others behind it, can be in the way of more than one bounce."
+ },
+ "fixes": [
+  {
+   "symptom": "You run out of Mana",
+   "fix": "This skill empties your Mana fast: about {last.lasts} seconds of attacking with every step done. Carry a Mana flask, and look for Mana Regeneration on your gear.",
+   "step": null
+  },
+  {
+   "symptom": "You miss a lot",
+   "fix": "Look for Accuracy on your gear. With none, only {last.hitChance} in 100 attacks land, and none of these steps change that. The sums count none.",
+   "step": null
+  },
+  {
+   "symptom": "Nothing burns",
+   "fix": "It should {w:Ignite} often: its game text gives it 100% more Flammability Magnitude. Look for passives with Flammability or Ignite Magnitude if you want the burning to matter. We haven’t worked those out.",
+   "step": null
+  },
+  {
+   "symptom": "You keep dying",
+   "fix": "See Staying alive, below. The steps here add barely any Life and no Resistances.",
+   "step": null
+  }
+ ],
+ "sure": [
+  "Every number here is a sum, not a test. Nobody has played these steps through for us yet. Open any step to see how its number is made.",
+  "The sums are done with Path of Building, a free calculator, for a level {level} {class} with a level {gem} Rolling Magma, against a boss with 50% Resistances. The talisman is the least the search asks for. The sums count no Accuracy from gear, so once you have some, more of your attacks will land than they say. Your Mana is counted as {mana} in all, part of it from stand-in gear. Orb prices are poe.ninja’s, from {priceDate}.",
+  "The calculator ranked what helps most. We picked these steps from its ranking and read them through once. Comet’s page was gone over step by step. This one hasn’t been yet, so treat the order as a first answer."
+ ],
+ "words": [
+  "Rolling Magma",
+  "Ignite",
+  "Accuracy"
+ ],
+ "counts": "one impact on one enemy. The other bounces and any burning are not in the numbers.",
+ "workedOn": "2026-12-28"
+}

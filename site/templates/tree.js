@@ -39,21 +39,22 @@ function placeLabels(wanted, view, obstacles) {
   const left = (view.w - view.side) / 2 / u + 4, right = left + view.side / u - 8;
   const boxes = obstacles.map(n => { const p = px(n); return [p[0] - 7, p[1] - 7, 14, 14]; });
   const hits = (b, list) => list.filter(o => b[0] < o[0] + o[2] && b[0] + b[2] > o[0] && b[1] < o[1] + o[3] && b[1] + b[3] > o[1]).length;
+  const names = []; // a name over a name is worse than a name over the path
   return wanted.map(item => {
-    const p = px(item.node), w = item.text.length * 6.6 + 6, h = 16;
+    const p = px(item.node), w = item.text.length * 6.6 + 6, h = 18;
     const sides = [
-      ['r', [p[0] + 10, p[1] - h / 2, w, h]], ['l', [p[0] - 10 - w, p[1] - h / 2, w, h]],
-      ['b', [p[0] - w / 2, p[1] + 9, w, h]], ['a', [p[0] - w / 2, p[1] - 9 - h, w, h]],
+      ['r', [p[0] + 16, p[1] - h / 2, w, h]], ['l', [p[0] - 16 - w, p[1] - h / 2, w, h]],
+      ['b', [p[0] - w / 2, p[1] + 14, w, h]], ['a', [p[0] - w / 2, p[1] - 14 - h, w, h]],
     ];
     const order = item.prefer ? sides.slice().sort((x, y) => (y[0] === item.prefer) - (x[0] === item.prefer)) : sides;
     let best = null;
     for (const [side, box] of order) {
       const outside = box[0] < left || box[0] + box[2] > right || box[1] < 2 || box[1] + box[3] > 558;
-      const score = hits(box, boxes) + (outside ? 100 : 0);
+      const score = hits(box, boxes) + 20 * hits(box, names) + (outside ? 100 : 0);
       if (!best || score < best.score) best = { side, box, score };
       if (score === 0) break;
     }
-    boxes.push(best.box);
+    names.push(best.box);
     return Object.assign({}, item, { side: best.side });
   });
 }

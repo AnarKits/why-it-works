@@ -83,7 +83,7 @@ for (const page of pages) {
 
 test('build: one page for each skill file and each item file, all listed as worked out on the home page', () => {
   const all = pages.map(p => p.slug).sort();
-  assert.strictEqual(all.length, 20, 'twenty page files');
+  assert.strictEqual(all.length, 23, 'twenty-three page files');
   assert.deepStrictEqual(made.built.slice().sort(), all);
   assert.deepStrictEqual(made.skipped, []);
   assert.deepStrictEqual(made.warnings, []);
@@ -555,7 +555,7 @@ test('jewels: each worked skill is there once, on the skill\u2019s own figures, 
   for (const r of J.rows) {
     assert.strictEqual(r.owned.gain, Math.round((r.owned.jewel / r.owned.plain - 1) * 100), r.slug);
     assert.strictEqual(r.ring.gain, Math.round((r.ring.jewel / r.ring.plain - 1) * 100) + 0, r.slug);
-    assert.ok(r.ring.fresh < 0, `${r.slug}: the page says Controlled Metamorphosis never pays for a walk to a socket`);
+    if (r.ring.fresh > 0) assert.ok(new RegExp('it wins only for [^.]*' + r.name).test(text), `${r.slug}: Controlled Metamorphosis wins with the walk counted, and the page must say so`);
     if (r.fresh.gain > 0) assert.ok(new RegExp('every skill but [^.]*' + r.name).test(text), `${r.slug}: walking to a socket wins, and the page must say so`);
     assert.ok(text.includes(`costs ${Math.min(...J.rows.map(x => x.toSocket))} to ${Math.max(...J.rows.map(x => x.toSocket))} points`));
     assert.ok(text.includes(`href="${r.slug}.html"`));

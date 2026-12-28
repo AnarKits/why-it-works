@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<!-- Gas Arrow Pathfinder: what the build is made of, and which parts of it are worked out. Made by site/build.js from the files in data/. Do not edit it by hand: change the data or the page maker, then run "node site/build.js". -->
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gas Arrow Pathfinder: Why it works</title>
+<script>document.documentElement.className = 'js' + (window.matchMedia && window.matchMedia('(max-width: 719px)').matches ? ' narrow' : '');</script>
+<link rel="stylesheet" href="assets/app.css">
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+<script type="application/json" id="site-words">{"base":"","site":"Why it works","worked":"Worked out","notWorked":"Not worked out yet","allOnHome":"All {n}, on the home page","empty":"No skill or unique item is called “{q}”. Search by the name the game gives it, such as Comet.","close":"Close","gamesWords":"The game's own words","noWording":"The data we use holds no lines for it.","matchOne":"1 name matches.","matchMany":"{n} names match.","isNotWorked":"{name} is not worked out yet.","notChecked":"We have not checked these lines against a build, and nothing here says whether {name} is worth using.","noPage":"There is no page at this address.","allSkills":"All skills","allItems":"All unique items","title":"{name}: Why it works","kindItem":"Unique item","clear":"Clear","askTitle":"Asked for: {name}","askOpened":"Opened","titleNoName":"Not worked out yet. Why it works","kindSupport":"Support gem","kindPassive":"Passive","stepOnPage":"Step {n} on {page}’s page","usedOnePre":"{name} is ","usedOneLink":"step {n} on {page}’s page","usedManyPre":"{name} is a step on {n} pages: ","usedEach":"{page} (step {n})","usedAnd":" and ","usedWearPre":"{name} is in ","usedWearLink":"what you wear on {page}’s page"}</script>
+<script src="assets/names.js" defer></script>
+<script src="assets/app.js" defer></script>
+</head>
+<body class="page-build">
+<header class="bar">
+<div class="wrap bar-in">
+<a class="site-name" href="index.html">Why it works</a>
+<form class="search" role="search" action="index.html" method="get">
+<label class="vh" for="q">Find a skill or an item</label>
+<div class="search-box">
+<input id="q" name="q" type="text" maxlength="60" placeholder="A skill, or an item you found" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="q-list" aria-autocomplete="list">
+<button type="button" class="search-clear" aria-label="Clear the search" hidden>Clear</button>
+</div>
+<ul class="search-list" id="q-list" role="listbox" aria-label="Find a skill or an item" hidden></ul>
+</form>
+<a class="search-off" href="index.html">Find a skill or an item on the home page</a>
+<a class="bar-builds" href="builds.html">Builds</a>
+<a class="bar-how" href="how.html">How we work it out</a>
+</div>
+</header>
+<main class="wrap">
+<div class="build">
+<div class="page-head">
+<p class="back"><a href="builds.html">Builds</a></p>
+<h1><svg class="mk t-fire" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 .8 9.2 5 5 9.2.8 5z" fill="currentColor"/></svg><span>Gas Arrow Pathfinder</span></h1>
+<p class="lead">Poison and gas from a bow, while you keep moving.</p>
+<p class="status">The parts are counted from what people play. Only the skills with steps below have sums of ours.</p>
+</div>
+<section class="panel facts" id="build-facts" aria-labelledby="build-facts-h">
+<header class="panel-head"><h2 id="build-facts-h">What you need</h2></header>
+<dl class="lv"><div><dt>Class</dt><dd>Ranger, Pathfinder</dd></div><div><dt>Weapon</dt><dd>Not counted for this build by our source. Gas Arrow needs a bow.</dd></div></dl>
+</section>
+<section class="panel" id="build-skills" aria-labelledby="build-skills-h">
+<header class="panel-head"><h2 id="build-skills-h">The skills</h2><span class="panel-note">share of Pathfinders using it</span></header>
+<ul class="suits"><li class="suit"><span class="suit-mark"><svg class="mk t-fire" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 .8 9.2 5 5 9.2.8 5z" fill="currentColor"/></svg></span><span class="suit-name"><button type="button" class="wn" data-card="card-gas-arrow" aria-expanded="false" aria-haspopup="dialog"><span class="wn-t">Gas Arrow</span><span class="vh">. Read it in the game&#39;s words</span></button></span><span class="suit-gain">35%</span><span class="suit-text">A cloud of poison gas that explodes when a Detonator skill hits it. <span class="suit-state">Not worked out yet</span></span></li>
+<li class="suit"><span class="suit-mark"><svg class="mk" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 .8 9.2 5 5 9.2.8 5z" fill="currentColor"/></svg></span><span class="suit-name"><button type="button" class="wn" data-card="card-blazing-vortex" aria-expanded="false" aria-haspopup="dialog"><span class="wn-t">Blazing Vortex</span><span class="vh">. Read it in the game&#39;s words</span></button></span><span class="suit-gain">35%</span><span class="suit-text">A fiery whirl on the ground that burns and slows what stands in it. <span class="suit-state">Not worked out yet</span></span></li>
+<li class="suit"><span class="suit-mark"><svg class="mk t-chaos" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 .8 9.2 5 5 9.2.8 5z" fill="currentColor"/></svg></span><span class="suit-name"><button type="button" class="wn" data-card="card-poisonburst-arrow" aria-expanded="false" aria-haspopup="dialog"><span class="wn-t">Poisonburst Arrow</span><span class="vh">. Read it in the game&#39;s words</span></button></span><span class="suit-gain">30%</span><span class="suit-text">Bursts on a hit and poisons everyone near. <span class="suit-state">Not worked out yet</span></span></li>
+<li class="suit"><span class="suit-mark"><svg class="mk t-chaos" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 .8 9.2 5 5 9.2.8 5z" fill="currentColor"/></svg></span><span class="suit-name"><button type="button" class="wn" data-card="card-toxic-growth" aria-expanded="false" aria-haspopup="dialog"><span class="wn-t">Toxic Growth</span><span class="vh">. Read it in the game&#39;s words</span></button></span><span class="suit-gain">30%</span><span class="suit-text">A rain of pustules that burst after a moment, sooner if they are Poisoned. <span class="suit-state">Not worked out yet</span></span></li></ul>
+</section>
+
+<section class="panel" id="build-nodes" aria-labelledby="build-nodes-h">
+<header class="panel-head"><h2 id="build-nodes-h">From the Pathfinder tree</h2></header>
+<ul class="suits"><li class="suit"><span class="suit-mark"><svg class="mk" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><circle cx="5" cy="5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span><span class="suit-name"><button type="button" class="wn" data-card="card-overwhelming-toxicity" aria-expanded="false" aria-haspopup="dialog"><span class="wn-t">Overwhelming Toxicity</span><span class="vh">. Read it in the game&#39;s words</span></button></span><span class="suit-gain"></span><span class="suit-text">Twice as many of your Poisons can work on one enemy, but each lasts half as long.</span></li>
+<li class="suit"><span class="suit-mark"><svg class="mk" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><circle cx="5" cy="5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span><span class="suit-name"><button type="button" class="wn" data-card="card-running-assault" aria-expanded="false" aria-haspopup="dialog"><span class="wn-t">Running Assault</span><span class="vh">. Read it in the game&#39;s words</span></button></span><span class="suit-gain"></span><span class="suit-text">You lose less speed when you use a skill on the move.</span></li></ul>
+</section>
+
+<section class="panel" id="build-older" aria-labelledby="build-older-h">
+<header class="panel-head"><h2 id="build-older-h">Did it work before 1.0?</h2></header>
+<div class="sure"><p>Yes, going by the guides: this pairing has one from January 2025, the game’s first weeks of Early Access. In 1.0 the exploding cloud hits far harder than before, says MetaRoad. We have the guide’s title and date only.</p><p><a class="out" href="https://odealo.com/articles/gas-arrow-pathfinder-poe2-build" target="_blank" rel="noopener noreferrer">The 2025 guide, on Odealo<span class="vh"> (opens in a new tab)</span></a></p></div>
+</section>
+<section class="panel" id="build-sure" aria-labelledby="build-sure-h">
+<header class="panel-head"><h2 id="build-sure-h">How sure are we?</h2></header>
+<div class="sure"><p>2,197 characters were Pathfinders on 26 December 2026, 2% of those counted. The skills above are the ones we picked out, with the share using each, so few will match this list exactly.</p><p><a class="out" href="https://metaroad.gg/poe2/meta/poe2-1-0-league-starter-tier-list" target="_blank" rel="noopener noreferrer">MetaRoad<span class="vh"> (opens in a new tab)</span></a></p><p>MetaRoad finds no single build that most Pathfinders play, so the shares are low. This is the most common mix, not a set recipe.</p><p>Not worked out yet:</p><ul class="build-miss"><li>The damage. The cloud, the explosion and the poison each work differently, and we haven’t settled how often each one lands</li><li>Support gems and passives</li><li>Unique items</li><li>Staying alive in maps</li></ul></div>
+</section>
+</div>
+<div class="cards" hidden>
+<div class="gcard gcard-gem" id="card-blazing-vortex" data-name="Blazing Vortex"><div class="gcard-band"><div class="gcard-name">Blazing Vortex</div><div class="gcard-kind">Area, Attack, Duration, Physical, Projectile, Repeatable, Wind</div></div><div class="gcard-lines"><p class="gl gl-prop">Fire a skyward shot that whips up a fiery Vortex where it lands, dealing Fire damage over time and Hindering enemies standing in it. Arrows, thrown Spears and Crossbow bolts fired at the Vortex are sucked into it, causing the Vortex to spit out a ring of copied Projectiles. Vortices last for a duration, or until they have copied a number of Projectiles. Copied Projectiles can be copied by other Vortices. Returning Projectile|Projectiles] cannot be copied.</p></div><div class="gcard-foot">The game&#39;s own words</div></div>
+<div class="gcard gcard-gem" id="card-gas-arrow" data-name="Gas Arrow"><div class="gcard-band"><div class="gcard-name">Gas Arrow</div><div class="gcard-kind">Area, Attack, Chaos, Duration, Fire, Projectile, Repeatable</div></div><div class="gcard-lines"><p class="gl gl-prop">Fire a noxious arrow at the ground, creating a cloud of flammable gas that inflicts Necrotic Poison on enemies within it. The cloud will detonate if hit by a Detonator Skill, creating a fiery blast.</p></div><div class="gcard-foot">The game&#39;s own words</div></div>
+<div class="gcard gcard-passive" id="card-overwhelming-toxicity" data-name="Overwhelming Toxicity"><div class="gcard-band"><div class="gcard-name">Overwhelming Toxicity</div><div class="gcard-kind">Pathfinder</div></div><div class="gcard-lines"><p class="gl">Double the number of your Poisons that targets can be affected by at the same time</p><p class="gl">50% less Poison Duration</p></div><div class="gcard-foot">The game&#39;s own words</div></div>
+<div class="gcard gcard-gem" id="card-poisonburst-arrow" data-name="Poisonburst Arrow"><div class="gcard-band"><div class="gcard-name">Poisonburst Arrow</div><div class="gcard-kind">Area, Attack, Chaos, Duration, Projectile, Repeatable</div></div><div class="gcard-lines"><p class="gl gl-prop">Fire a virulent arrow that creates a burst of Poison on hit, affecting all enemies in an area.</p></div><div class="gcard-foot">The game&#39;s own words</div></div>
+<div class="gcard gcard-passive" id="card-running-assault" data-name="Running Assault"><div class="gcard-band"><div class="gcard-name">Running Assault</div><div class="gcard-kind">Pathfinder</div></div><div class="gcard-lines"><p class="gl">Cannot be Heavy Stunned while Sprinting</p><p class="gl">40% less Movement Speed Penalty from using Skills while moving</p></div><div class="gcard-foot">The game&#39;s own words</div></div>
+<div class="gcard gcard-gem" id="card-toxic-growth" data-name="Toxic Growth"><div class="gcard-band"><div class="gcard-name">Toxic Growth</div><div class="gcard-kind">Area, Attack, Chaos, Plant, Projectile, Repeatable</div></div><div class="gcard-lines"><p class="gl gl-prop">Fire a rain of Toxic Pustules into the air. The Pustules deal damage on impact, then Detonate after a delay. They can also be Poisoned, causing them to Detonate faster and more violently.</p></div><div class="gcard-foot">The game&#39;s own words</div></div>
+</div>
+</main>
+<footer class="wrap foot">
+<p class="foot-notice">This product isn&#39;t affiliated with or endorsed by Grinding Gear Games in any way.</p>
+<p>The sums are done with Path of Building. Its data is used under the MIT licence.</p>
+<p class="foot-links"><a href="builds.html">Builds people play</a> <a href="how.html">How we work it out</a> <a class="out" href="https://github.com/AnarKits/why-it-works" target="_blank" rel="noopener noreferrer">Our files, free to reuse, on GitHub<span class="vh"> (opens in a new tab)</span></a></p>
+</footer>
+</body>
+</html>

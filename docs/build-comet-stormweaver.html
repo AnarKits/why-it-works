@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<!-- Comet Stormweaver: what the build is made of, and which parts of it are worked out. Made by site/build.js from the files in data/. Do not edit it by hand: change the data or the page maker, then run "node site/build.js". -->
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comet Stormweaver: Why it works</title>
+<script>document.documentElement.className = 'js' + (window.matchMedia && window.matchMedia('(max-width: 719px)').matches ? ' narrow' : '');</script>
+<link rel="stylesheet" href="assets/app.css">
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+<script type="application/json" id="site-words">{"base":"","site":"Why it works","worked":"Worked out","notWorked":"Not worked out yet","allOnHome":"All {n}, on the home page","empty":"No skill or unique item is called “{q}”. Search by the name the game gives it, such as Comet.","close":"Close","gamesWords":"The game's own words","noWording":"The data we use holds no lines for it.","matchOne":"1 name matches.","matchMany":"{n} names match.","isNotWorked":"{name} is not worked out yet.","notChecked":"We have not checked these lines against a build, and nothing here says whether {name} is worth using.","noPage":"There is no page at this address.","allSkills":"All skills","allItems":"All unique items","title":"{name}: Why it works","kindItem":"Unique item","clear":"Clear","askTitle":"Asked for: {name}","askOpened":"Opened","titleNoName":"Not worked out yet. Why it works","kindSupport":"Support gem","kindPassive":"Passive","stepOnPage":"Step {n} on {page}’s page","usedOnePre":"{name} is ","usedOneLink":"step {n} on {page}’s page","usedManyPre":"{name} is a step on {n} pages: ","usedEach":"{page} (step {n})","usedAnd":" and ","usedWearPre":"{name} is in ","usedWearLink":"what you wear on {page}’s page"}</script>
+<script src="assets/names.js" defer></script>
+<script src="assets/app.js" defer></script>
+</head>
+<body class="page-build">
+<header class="bar">
+<div class="wrap bar-in">
+<a class="site-name" href="index.html">Why it works</a>
+<form class="search" role="search" action="index.html" method="get">
+<label class="vh" for="q">Find a skill or an item</label>
+<div class="search-box">
+<input id="q" name="q" type="text" maxlength="60" placeholder="A skill, or an item you found" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="q-list" aria-autocomplete="list">
+<button type="button" class="search-clear" aria-label="Clear the search" hidden>Clear</button>
+</div>
+<ul class="search-list" id="q-list" role="listbox" aria-label="Find a skill or an item" hidden></ul>
+</form>
+<a class="search-off" href="index.html">Find a skill or an item on the home page</a>
+<a class="bar-builds" href="builds.html">Builds</a>
+<a class="bar-how" href="how.html">How we work it out</a>
+</div>
+</header>
+<main class="wrap">
+<div class="build">
+<div class="page-head">
+<p class="back"><a href="builds.html">Builds</a></p>
+<h1><svg class="mk t-cold" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 .8 9.2 5 5 9.2.8 5z" fill="currentColor"/></svg><span>Comet Stormweaver</span></h1>
+<p class="lead">Freeze the pack, then drop a mass of ice on it.</p>
+<p class="status">The parts are counted from what people play. Only the skills with steps below have sums of ours.</p>
+</div>
+<section class="panel facts" id="build-facts" aria-labelledby="build-facts-h">
+<header class="panel-head"><h2 id="build-facts-h">What you need</h2></header>
+<dl class="lv"><div><dt>Class</dt><dd>Sorceress, Stormweaver</dd></div><div><dt>Weapon</dt><dd>Not counted for this build by our source. Our Comet sums use a staff.</dd></div></dl>
+</section>
+<section class="panel" id="build-skills" aria-labelledby="build-skills-h">
+<header class="panel-head"><h2 id="build-skills-h">The skills</h2><span class="panel-note">share of Stormweavers using it</span></header>
+<ul class="suits"><li class="suit"><span class="suit-mark"><svg class="mk t-cold" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 .8 9.2 5 5 9.2.8 5z" fill="currentColor"/></svg></span><span class="suit-name"><button type="button" class="wn" data-card="card-comet" aria-expanded="false" aria-haspopup="dialog"><span class="wn-t">Comet</span><span class="vh">. Read it in the game&#39;s words</span></button></span><span class="suit-gain">80%</span><span class="suit-text">The big hit. It takes a while to cast, so make room first. <a href="comet.html">See the steps for Comet</a></span></li>
+<li class="suit"><span class="suit-mark"><svg class="mk t-cold" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 .8 9.2 5 5 9.2.8 5z" fill="currentColor"/></svg></span><span class="suit-name"><button type="button" class="wn" data-card="card-frost-bomb" aria-expanded="false" aria-haspopup="dialog"><span class="wn-t">Frost Bomb</span><span class="vh">. Read it in the game&#39;s words</span></button></span><span class="suit-gain">91%</span><span class="suit-text">Wears down Fire, Cold and Lightning Resistance while it pulses, and leaves a Cold Infusion behind. <span class="suit-state">Not worked out yet</span></span></li>
+<li class="suit"><span class="suit-mark"><svg class="mk t-fire" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 .8 9.2 5 5 9.2.8 5z" fill="currentColor"/></svg></span><span class="suit-name"><button type="button" class="wn" data-card="card-firestorm" aria-expanded="false" aria-haspopup="dialog"><span class="wn-t">Firestorm</span><span class="vh">. Read it in the game&#39;s words</span></button></span><span class="suit-gain">66%</span><span class="suit-text">A storm of flaming bolts. It grows if you hold an Infusion when you cast it. <span class="suit-state">Not worked out yet</span></span></li>
+<li class="suit"><span class="suit-mark"><svg class="mk t-cold" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 .8 9.2 5 5 9.2.8 5z" fill="currentColor"/></svg></span><span class="suit-name"><button type="button" class="wn" data-card="card-snap" aria-expanded="false" aria-haspopup="dialog"><span class="wn-t">Snap</span><span class="vh">. Read it in the game&#39;s words</span></button></span><span class="suit-gain">50%</span><span class="suit-text">Spends a Freeze, Shock or Ignite on an enemy for a blast, and leaves an Infusion behind. <span class="suit-state">Not worked out yet</span></span></li></ul>
+</section>
+<section class="panel" id="build-steps" aria-labelledby="build-steps-h">
+<header class="panel-head"><h2 id="build-steps-h">Worked out so far</h2></header>
+<div class="build-steps"><h3><a href="comet.html">Comet</a></h3>
+<p>From 98.6 to 2,688 damage a second at level 65, with this skill alone.</p>
+<dl class="lv"><div><dt>Support gems</dt><dd>Elemental Penetration, Concentrated Area, Elemental Focus, Chaos Attunement</dd></div><div><dt>Passives</dt><dd>Elemental Force, Breath of Ice, Potent Incantation, Practiced Signs, Efficient Casting</dd></div></dl></div>
+</section>
+<section class="panel" id="build-nodes" aria-labelledby="build-nodes-h">
+<header class="panel-head"><h2 id="build-nodes-h">From the Stormweaver tree</h2></header>
+<ul class="suits"><li class="suit"><span class="suit-mark"><svg class="mk" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><circle cx="5" cy="5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span><span class="suit-name"><button type="button" class="wn" data-card="card-refracted-infusion" aria-expanded="false" aria-haspopup="dialog"><span class="wn-t">Refracted Infusion</span><span class="vh">. Read it in the game&#39;s words</span></button></span><span class="suit-gain"></span><span class="suit-text">Each Infusion you pick up gives you a second one, of another kind.</span></li>
+<li class="suit"><span class="suit-mark"><svg class="mk" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><circle cx="5" cy="5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span><span class="suit-name"><button type="button" class="wn" data-card="card-constant-gale" aria-expanded="false" aria-haspopup="dialog"><span class="wn-t">Constant Gale</span><span class="vh">. Read it in the game&#39;s words</span></button></span><span class="suit-gain"></span><span class="suit-text">You always have Arcane Surge.</span></li></ul>
+</section>
+
+<section class="panel" id="build-older" aria-labelledby="build-older-h">
+<header class="panel-head"><h2 id="build-older-h">Did it work before 1.0?</h2></header>
+<div class="sure"><p>The pairing did; the way to play it changed. Guides from 0.4 let critical hits set Comet off by itself. MetaRoad lists the Frostbolt version of that as one that didn’t survive 1.0, and people now cast Comet themselves. We have the older guide’s title and version only.</p><p><a class="out" href="https://mobalytics.gg/poe-2/builds/cast-on-crit-comet-stormweaver" target="_blank" rel="noopener noreferrer">The 0.4 guide, on Mobalytics<span class="vh"> (opens in a new tab)</span></a></p></div>
+</section>
+<section class="panel" id="build-sure" aria-labelledby="build-sure-h">
+<header class="panel-head"><h2 id="build-sure-h">How sure are we?</h2></header>
+<div class="sure"><p>2,339 characters were Stormweavers on 26 December 2026, 2% of those counted. The skills above are the ones we picked out, with the share using each, so few will match this list exactly.</p><p><a class="out" href="https://metaroad.gg/poe2/meta/poe2-1-0-league-starter-tier-list" target="_blank" rel="noopener noreferrer">MetaRoad<span class="vh"> (opens in a new tab)</span></a></p><p>Not worked out yet:</p><ul class="build-miss"><li>What the Stormweaver passives add: our sums stop at the ordinary passive tree</li><li>Which skill feeds Comet its Fire Infusion here. Our Comet steps use Living Bomb</li><li>Unique items</li><li>Staying alive in maps</li></ul></div>
+</section>
+</div>
+<div class="cards" hidden>
+<div class="gcard gcard-gem" id="card-comet" data-name="Comet"><div class="gcard-band"><div class="gcard-name">Comet</div><div class="gcard-kind">Area, Cold, Repeatable, Spell</div></div><div class="gcard-lines"><p class="gl gl-prop">Call down a mass of ice from the sky, dealing high damage at the targeted location. Targeting close to you will cause you to jump back as you cast. Consumes a Fire Infusion if possible to cause a devastating blast of ice and fire.</p></div><div class="gcard-foot">The game&#39;s own words</div></div>
+<div class="gcard gcard-passive" id="card-constant-gale" data-name="Constant Gale"><div class="gcard-band"><div class="gcard-name">Constant Gale</div><div class="gcard-kind">Stormweaver</div></div><div class="gcard-lines"><p class="gl">You have Arcane Surge</p></div><div class="gcard-foot">The game&#39;s own words</div></div>
+<div class="gcard gcard-gem" id="card-firestorm" data-name="Firestorm"><div class="gcard-band"><div class="gcard-name">Firestorm</div><div class="gcard-kind">Area, Duration, Fire, Repeatable, Spell, Storm, Sustained</div></div><div class="gcard-lines"><p class="gl gl-prop">Rain a storm of flaming bolts over the targeted area. Can Consume all three types of Elemental Infusion, creating a much larger storm when Fire-Infused, causing lightning bolts when Lightning-Infused, and raining ice bolts when Cold-Infused.</p></div><div class="gcard-foot">The game&#39;s own words</div></div>
+<div class="gcard gcard-gem" id="card-frost-bomb" data-name="Frost Bomb"><div class="gcard-band"><div class="gcard-name">Frost Bomb</div><div class="gcard-kind">Area, Cold, Duration, Orb, Remnant, Spell</div></div><div class="gcard-lines"><p class="gl gl-prop">Create a pulsing Orb of frost. Each pulse inflicts Elemental Exposure on nearby enemies. When the Orb&#39;s duration ends, it Detonates, dealing Cold damage to surrounding enemies and leaving behind a Cold Infusion.</p></div><div class="gcard-foot">The game&#39;s own words</div></div>
+<div class="gcard gcard-passive" id="card-refracted-infusion" data-name="Refracted Infusion"><div class="gcard-band"><div class="gcard-name">Refracted Infusion</div><div class="gcard-kind">Stormweaver</div></div><div class="gcard-lines"><p class="gl">When collecting an Elemental Infusion, gain another different Elemental Infusion</p></div><div class="gcard-foot">The game&#39;s own words</div></div>
+<div class="gcard gcard-gem" id="card-snap" data-name="Snap"><div class="gcard-band"><div class="gcard-name">Snap</div><div class="gcard-kind">Area, Cold, Fire, Lightning, Payoff, Remnant, Repeatable, Spell</div></div><div class="gcard-lines"><p class="gl gl-prop">Consume the elemental energy from a Frozen, Shocked or Ignited enemy, creating an elemental blast that leaves behind an Infusion Remnant. The blast will spread to other enemies affected by the same Ailment, but those blasts cannot spread further. Can also be cast on a Frostbolt to create a larger cold blast.</p></div><div class="gcard-foot">The game&#39;s own words</div></div>
+</div>
+</main>
+<footer class="wrap foot">
+<p class="foot-notice">This product isn&#39;t affiliated with or endorsed by Grinding Gear Games in any way.</p>
+<p>The sums are done with Path of Building. Its data is used under the MIT licence.</p>
+<p class="foot-links"><a href="builds.html">Builds people play</a> <a href="how.html">How we work it out</a> <a class="out" href="https://github.com/AnarKits/why-it-works" target="_blank" rel="noopener noreferrer">Our files, free to reuse, on GitHub<span class="vh"> (opens in a new tab)</span></a></p>
+</footer>
+</body>
+</html>
