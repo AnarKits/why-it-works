@@ -1050,7 +1050,7 @@ def make_builds():
                 continue
             q, full = J('data', 'sums', 'treeasc', k + '.json'), J('data', 'sums', 'tree', k + '.json')['plans'][0]['figures']['d']
             assert q['ascendancy'] == b['asc'] and abs(q['before']['d'] - full) < 1e-6 * full and sorted(q['names'] + list(q['over'])) == sorted(x['name'] for x in b['nodes']), ('run run-treeasc.sh again', k)
-            b['onTree'].append({'name': y['name'], 'd': full, 'with': q['after']['d'], 'points': q['points'], 'over': list(q['over'])})
+            b['onTree'].append({'name': y['name'], 'd': full, 'with': q['after']['d'], 'points': q['points'], 'over': list(q['over']), 'choice': q.get('choice'), 'uncounted': q.get('uncounted')})
         # a part that makes the build's worked skills stronger says by how much
         for y in b['parts']:
             k = re.sub(r'[^a-z0-9]+', '-', y['name'].lower().replace("'", ''))
