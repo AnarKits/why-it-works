@@ -1,0 +1,522 @@
+{
+ "level": 65,
+ "spiritHad": 256,
+ "measured": 642,
+ "kept": 380,
+ "top": [
+  {
+   "name": "Vaal Guard",
+   "spirit": 50,
+   "count": 5,
+   "d": 1842.0,
+   "life": 1907,
+   "attack": "Explosive Grenade",
+   "key": "MMSVaalGuardGrenade",
+   "far": true,
+   "radius": 1.8,
+   "cooldown": 2.013,
+   "where": [
+    "Library of Kamasa (Act 3)",
+    "Found in Maps",
+    "Utzaal (Act 3)"
+   ]
+  },
+  {
+   "name": "Bearer of Penitence",
+   "spirit": 77,
+   "count": 3,
+   "d": 1122.1,
+   "life": 3432,
+   "attack": "Slam",
+   "key": "BurdenedWretchSlamUnique",
+   "far": false,
+   "radius": null,
+   "cooldown": null,
+   "where": [
+    "Cemetery of the Eternals (Act 1)",
+    "Found in Maps"
+   ]
+  },
+  {
+   "name": "Sun Clan Scavenger",
+   "spirit": 84,
+   "count": 3,
+   "d": 976.0,
+   "life": 3814,
+   "attack": "Basic Attack",
+   "key": "HyenaCentaurMeleeStab",
+   "far": false,
+   "radius": null,
+   "cooldown": null,
+   "where": [
+    "Mesa (Map)",
+    "Precursor Tower (Map)",
+    "Savannah (Map)",
+    "The Bone Pits (Act 2)",
+    "Found in Maps",
+    "Vastiri Outskirts (Act 2)",
+    "Wetlands (Map)"
+   ]
+  },
+  {
+   "name": "Burdened Wretch",
+   "spirit": 59,
+   "count": 4,
+   "d": 912.4,
+   "life": 2383,
+   "attack": "Slam",
+   "key": "BurdenedWretchSlam",
+   "far": false,
+   "radius": null,
+   "cooldown": null,
+   "where": [
+    "Cemetery of the Eternals (Act 1)",
+    "Found in Maps"
+   ]
+  },
+  {
+   "name": "Serpent Shaman",
+   "spirit": 84,
+   "count": 3,
+   "d": 880.8,
+   "life": 3623,
+   "attack": "Basic Attack",
+   "key": "MeleeAtAnimationSpeed",
+   "far": false,
+   "radius": null,
+   "cooldown": null,
+   "where": [
+    "Keth (Act 2)",
+    "Ornate Chambers (Map)",
+    "Serpent Clan Stronghold (Act 2)",
+    "The Lost City (Act 2)",
+    "Found in Maps",
+    "Trial of the Sekhemas (Floor 1)",
+    "Trial of the Sekhemas (Floor 3)"
+   ]
+  },
+  {
+   "name": "Lost Men Zealot",
+   "spirit": 62,
+   "count": 4,
+   "d": 848.7,
+   "life": 2188,
+   "attack": "Lightning Storm",
+   "key": "BoneCultistZealotLightningstorm",
+   "far": true,
+   "radius": null,
+   "cooldown": null,
+   "where": [
+    "Lightless Passage (Act 2)",
+    "Lost Men Ritual Site (Act 4)",
+    "Mastodon Badlands (Act 2)",
+    "Penitentiary (Map)",
+    "The Bone Pits (Act 2)",
+    "Found in Maps",
+    "Wayward Isle (Map)"
+   ]
+  },
+  {
+   "name": "Gargoyle Demon",
+   "spirit": 84,
+   "count": 3,
+   "d": 807.8,
+   "life": 3814,
+   "attack": "Basic Attack",
+   "key": "MeleeAtAnimationSpeed",
+   "far": false,
+   "radius": null,
+   "cooldown": null,
+   "where": [
+    "Crimson Cemetery (Act 1)",
+    "Noble Necropolis (Map)",
+    "The Manor Ramparts (Act 1)",
+    "Found in Maps"
+   ]
+  },
+  {
+   "name": "Druid of the Broken Circle",
+   "spirit": 67,
+   "count": 3,
+   "d": 760.4,
+   "life": 2860,
+   "attack": "Basic Spell (Cold)",
+   "key": "MPSExpeditionBoneCultistProjectiles",
+   "far": true,
+   "radius": null,
+   "cooldown": null,
+   "where": [
+    "Mystic Refuge (Act 3)",
+    "Runic Catacombs",
+    "Sprawling Jungle"
+   ]
+  },
+  {
+   "name": "Sandflesh Mage",
+   "spirit": 50,
+   "count": 5,
+   "d": 706.2,
+   "life": 1907,
+   "attack": "Basic Spell (Cold)",
+   "key": "MPSRedSkeletonCaster",
+   "far": true,
+   "radius": null,
+   "cooldown": null,
+   "where": [
+    "Ashlands (Map)",
+    "The Titan Grotto (Act 2)",
+    "Found in Maps",
+    "Trial of the Sekhemas (Floor 4)"
+   ]
+  },
+  {
+   "name": "Lost Men Necromancer",
+   "spirit": 57,
+   "count": 4,
+   "d": 694.0,
+   "life": 1830,
+   "attack": "Basic Spell (Lightning)",
+   "key": "MPSBoneCultistNecromancerLightning",
+   "far": true,
+   "radius": null,
+   "cooldown": null,
+   "where": [
+    "Lost Men Ritual Site (Act 4)",
+    "Mastodon Badlands (Act 2)",
+    "The Bone Pits (Act 2)",
+    "Found in Maps",
+    "Wayward Isle (Map)"
+   ]
+  },
+  {
+   "name": "Antlion Charger",
+   "spirit": 84,
+   "count": 3,
+   "d": 657.9,
+   "life": 3814,
+   "attack": "Basic Attack",
+   "key": "MeleeAtAnimationSpeed",
+   "far": false,
+   "radius": null,
+   "cooldown": null,
+   "where": [
+    "Infested Barrens (Act 3)",
+    "Jungle Ruins (Act 3)",
+    "Found in Maps",
+    "Woodland (Map)"
+   ]
+  },
+  {
+   "name": "Crag Leaper",
+   "spirit": 34,
+   "count": 7,
+   "d": 653.3,
+   "life": 1144,
+   "attack": "Basic Attack",
+   "key": "MeleeAtAnimationSpeed",
+   "far": false,
+   "radius": null,
+   "cooldown": null,
+   "where": [
+    "Found in Maps",
+    "Vastiri Outskirts (Act 2)"
+   ]
+  },
+  {
+   "name": "Lightning Wraith",
+   "spirit": 71,
+   "count": 3,
+   "d": 636.5,
+   "life": 1983,
+   "attack": "Basic Spell",
+   "key": "SpookyGhostLightningBounce",
+   "far": true,
+   "radius": null,
+   "cooldown": null,
+   "where": [
+    "Mausoleum of the Praetor (Act 1)",
+    "Found in Maps",
+    "Willow (Map)"
+   ]
+  },
+  {
+   "name": "Rattling Gibbet",
+   "spirit": 84,
+   "count": 3,
+   "d": 633.7,
+   "life": 3814,
+   "attack": "Basic Attack",
+   "key": "MeleeAtAnimationSpeedComboTEMP",
+   "far": false,
+   "radius": null,
+   "cooldown": null,
+   "where": [
+    "Abandoned Prison (Act 4)",
+    "Stronghold (Map)",
+    "Found in Maps"
+   ]
+  },
+  {
+   "name": "Blood Priestess",
+   "spirit": 113,
+   "count": 2,
+   "d": 632.1,
+   "life": 3775,
+   "attack": "Basic Attack",
+   "key": "MeleeAtAnimationSpeed",
+   "far": false,
+   "radius": null,
+   "cooldown": null,
+   "where": [
+    "Aggorat (Act 3)",
+    "Lost Towers (Map)",
+    "Sealed Vault (Map)",
+    "Found in Maps"
+   ]
+  },
+  {
+   "name": "Giant Maw",
+   "spirit": 99,
+   "count": 2,
+   "d": 632.1,
+   "life": 4767,
+   "attack": "Basic Attack",
+   "key": "MeleeGiantStarfishTentacle1",
+   "far": false,
+   "radius": null,
+   "cooldown": null,
+   "where": [
+    "Rugosa (Map)",
+    "Singing Caverns (Act 4)",
+    "Found in Maps"
+   ]
+  }
+ ],
+ "known": [
+  {
+   "name": "Skeletal Storm Mage",
+   "spirit": 39,
+   "count": 6,
+   "d": 1343.4,
+   "life": 859
+  },
+  {
+   "name": "Skeletal Brute",
+   "spirit": 48,
+   "count": 5,
+   "d": 730.1,
+   "life": 2288
+  },
+  {
+   "name": "Skeletal Frost Mage",
+   "spirit": 39,
+   "count": 6,
+   "d": 507.5,
+   "life": 859
+  },
+  {
+   "name": "Skeletal Arsonist",
+   "spirit": 39,
+   "count": 6,
+   "d": 504.0,
+   "life": 943
+  },
+  {
+   "name": "Skeletal Sniper",
+   "spirit": 30,
+   "count": 8,
+   "d": 387.7,
+   "life": 1048
+  }
+ ],
+ "unsure": [
+  {
+   "name": "Zealous Excavator",
+   "spirit": 60,
+   "count": 4,
+   "d": 2496.2,
+   "life": 2479,
+   "attack": "Orb Explosion",
+   "key": "GSExcavatorOrbExplosion",
+   "far": true,
+   "radius": null,
+   "cooldown": null,
+   "where": [
+    "Digsite (Map)",
+    "Enslavement Quarry (Act 5)",
+    "The Excavation (Act 4)",
+    "Found in Maps"
+   ]
+  },
+  {
+   "name": "Nymph Wasp",
+   "spirit": 59,
+   "count": 4,
+   "d": 1883.3,
+   "life": 2383,
+   "attack": "Laser",
+   "key": "GSTwilightOrderPlagueNymphLaser",
+   "far": true,
+   "radius": null,
+   "cooldown": null,
+   "where": [
+    "Arastas (Act 4)",
+    "Enslavement Quarry (Act 5)",
+    "Mournful Cliffside"
+   ]
+  },
+  {
+   "name": "Crawler Sentinel",
+   "spirit": 42,
+   "count": 6,
+   "d": 1738.8,
+   "life": 1296,
+   "attack": "Grenade Explosion",
+   "key": "GSVaalConstructSkitterbotGrenadeExplode",
+   "far": true,
+   "radius": null,
+   "cooldown": null,
+   "where": [
+    "Jiquani's Machinarium (Act 3)"
+   ]
+  },
+  {
+   "name": "Tombshrieker",
+   "spirit": 62,
+   "count": 4,
+   "d": 1577.1,
+   "life": 2574,
+   "attack": "Sonic Projectile",
+   "key": "GSCaveDwellerSuperProjectile",
+   "far": true,
+   "radius": null,
+   "cooldown": null,
+   "where": [
+    "Ancient Gateway (Map)",
+    "Eastern Gateway (Map)",
+    "Skull of the Titan (Act 2)",
+    "The Matriarch Halls (Map)",
+    "The Patriarch Halls (Map)",
+    "The Undercroft (Act 5)",
+    "Found in Maps",
+    "Traitor's Passage (Act 2)",
+    "Trial of the Sekhemas (Floor 1)",
+    "Western Gateway (Map)"
+   ]
+  },
+  {
+   "name": "Filthy First-born",
+   "spirit": 99,
+   "count": 2,
+   "d": 1546.0,
+   "life": 4767,
+   "attack": "Death Explosion",
+   "key": "GSCenobiteBloaterOnDeath",
+   "far": true,
+   "radius": null,
+   "cooldown": null,
+   "where": [
+    "Apex of Filth (Act 3)",
+    "Backwash (Map)",
+    "The Drowned City (Act 3)",
+    "Found in Maps"
+   ]
+  },
+  {
+   "name": "Cultist Witch",
+   "spirit": 84,
+   "count": 3,
+   "d": 1529.6,
+   "life": 3051,
+   "attack": "Chaos Bolt",
+   "key": "MPSAzmeriPictStaffProj",
+   "far": true,
+   "radius": null,
+   "cooldown": null,
+   "where": [
+    "Crux of Nothingness (Map)",
+    "Deforestation (Map)",
+    "Freythorn (Act 1)",
+    "The Viridian Wildwood (Map)",
+    "Found in Maps"
+   ]
+  },
+  {
+   "name": "Sun Clan Scavenger",
+   "spirit": 84,
+   "count": 3,
+   "d": 1281.3,
+   "life": 3814,
+   "attack": "Spear Throw",
+   "key": "HyenaCentaurSpearThrowCliff",
+   "far": true,
+   "radius": null,
+   "cooldown": null,
+   "where": [
+    "Mesa (Map)",
+    "Precursor Tower (Map)",
+    "Savannah (Map)",
+    "The Bone Pits (Act 2)",
+    "Found in Maps",
+    "Vastiri Outskirts (Act 2)",
+    "Wetlands (Map)"
+   ]
+  },
+  {
+   "name": "Zealous Courser",
+   "spirit": 55,
+   "count": 4,
+   "d": 1267.1,
+   "life": 2193,
+   "attack": "Slam",
+   "key": "GSExcavatorRaptorTriangleSlam",
+   "far": true,
+   "radius": null,
+   "cooldown": null,
+   "where": [
+    "Digsite (Map)",
+    "Enslavement Quarry (Act 5)",
+    "The Excavation (Act 4)",
+    "Found in Maps"
+   ]
+  },
+  {
+   "name": "Vaal Skeletal Priest",
+   "spirit": 50,
+   "count": 5,
+   "d": 1113.0,
+   "life": 1716,
+   "attack": "Mortar",
+   "key": "MMSBoneRabbleMortar",
+   "far": true,
+   "radius": null,
+   "cooldown": null,
+   "where": [
+    "Fortress (Map)",
+    "Greenhouse (Map)",
+    "Jiquani's Machinarium (Act 3)",
+    "Jiquani's Sanctum (Act 3)",
+    "Found in Maps"
+   ]
+  },
+  {
+   "name": "Adorned Beetle",
+   "spirit": 44,
+   "count": 5,
+   "d": 952.7,
+   "life": 1620,
+   "attack": "Lightning Nova",
+   "key": "GSBeetleLightningNova",
+   "far": true,
+   "radius": null,
+   "cooldown": null,
+   "where": [
+    "Spring (Map)",
+    "The Lost City (Act 2)",
+    "Found in Maps",
+    "Trial of the Sekhemas (Floor 2)",
+    "Trial of the Sekhemas (Floor 3)"
+   ]
+  }
+ ]
+}

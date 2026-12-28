@@ -15,6 +15,7 @@ const { fullPanel } = require('./fulltree');
 const { starPanel, badge } = require('./star');
 const { wearPanel } = require('./skill');
 const { rate } = require('../static/rate');
+const MIN = require('./minions');
 
 const esc = P.esc;
 const B = W.BUILDS;
@@ -37,10 +38,13 @@ function mixedTree(list) {
 
 // a build is rated on its main worked skill. Where that would mislead, content/ratings.json says why there is no tier
 const ratedOn = (b, site) => { const x = site.ratings && site.ratings.builds[b.slug]; return typeof x === 'string' ? site.ratings.skills[x] : null; };
-const tierOf = (b, site) => { const e = ratedOn(b, site); return e ? ' ' + badge(rate(e)) : ''; };
+const MIN_OF = { 'Summon Squire': 'squire', 'Demon Magus': 'magus' };
+const setupOf = (b, site) => { const x = site.ratings && site.ratings.builds[b.slug]; return x && x.setup; };
+const tierOf = (b, site) => { const e = ratedOn(b, site), who = setupOf(b, site); if (who) return W.MINIONS[who].noTier ? '' : ' ' + MIN.badge(MIN.bestOf(site.setups, who).s); return e ? ' ' + badge(rate(e)) : ''; };
 function buildStar(b, site) {
   const e = ratedOn(b, site), x = site.ratings && site.ratings.builds[b.slug];
   if (!x) return '';
+  if (x.setup) return MIN.setupPanel(site.setups, x.setup, site, {}) + '\n' + MIN.givePanel(site.setups, x.setup, site, 'give', 5) + `\n<p class="np-out"><a href="minions.html#${esc(x.setup)}-give">${esc(W.MINIONS.toBuild)}</a></p>`;
   if (!e) return starPanel(b.name, { skip: x.no });
   const cls = site.classOf[x];
   return starPanel(b.name, e, { line: cls === b.cls ? W.RATE.build(e.skill) : W.RATE.buildOther(e.skill, cls, b.cls) });
@@ -78,7 +82,7 @@ function buildPage(b, data, site, pages) {
   const near = (b.near ? b.near.slugs : []).map(s => pages.find(p => p.slug === s)).filter(Boolean);
   const skills = b.parts.map(x => {
     const page = worked.find(p => p.name === x.name);
-    const link = page ? `<a href="${esc(page.slug)}.html">${esc(B.toSteps(x.name))}</a>` : `<span class="suit-state">${esc(W.notWorked)}</span>`;
+    const link = page ? `<a href="${esc(page.slug)}.html">${esc(B.toSteps(x.name))}</a>` : MIN_OF[x.name] ? `<a href="#give">${esc(W.MINIONS[MIN_OF[x.name]].giveHead)}</a>` : `<span class="suit-state">${esc(W.notWorked)}</span>`;
     return li(P.mark('gem', { type: types[x.name] }), x, `${esc(x.text)} ${x.adds ? `${esc(B.partAdds(x.adds))} ` : ''}${x.say ? `${esc(x.say)} ` : ''}${x.from ? `${esc(B.from(x.from.item, b.asc))} ${P.markedName(x.from.name, null, ctx, { mark: '' })}. ` : ''}${link}`);
   }).join('\n');
   const facts = [[B.cls, `${b.cls}, ${b.asc}`], [B.weapon, b.weapon]];

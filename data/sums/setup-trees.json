@@ -1,0 +1,51 @@
+{
+ "_": "What a full tree of Minion passives does for one Minion. A skeleton stands in for the squire (a Brute, on a Duelist) and for the Demon Magus (a Frost Mage, on a Witch): Path of Building has neither. before: damage a second with the sceptre and five supports and no passives. inc: the sceptre's own 65% increased Damage, which before already holds. Made with tools/sums/setups/*.json and WIW_ONE=1, which counts one Minion instead of an army.",
+ "squire": {
+  "before": 494.1,
+  "inc": 1.65,
+  "plans": [
+   {
+    "key": "hard",
+    "d": 2861.5,
+    "alive": 5509,
+    "phys": 2389,
+    "elem": 8367,
+    "mana": 824,
+    "regen": 49.4
+   },
+   {
+    "key": "tough",
+    "d": 2448.2,
+    "alive": 6367,
+    "phys": 2755,
+    "elem": 9695,
+    "mana": 824,
+    "regen": 46.1
+   }
+  ]
+ },
+ "magus": {
+  "before": 309.5,
+  "inc": 1.65,
+  "plans": [
+   {
+    "key": "hard",
+    "d": 1602.1,
+    "alive": 6444,
+    "phys": 3066,
+    "elem": 10950,
+    "mana": 738,
+    "regen": 41.3
+   },
+   {
+    "key": "tough",
+    "d": 971.4,
+    "alive": 9580,
+    "phys": 4463,
+    "elem": 15938,
+    "mana": 747,
+    "regen": 49
+   }
+  ]
+ }
+}

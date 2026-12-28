@@ -507,7 +507,7 @@ test('every page links the tab icon with a relative link, the file is in the fol
   const icon = fs.readFileSync(path.join(OUT, 'assets/icon.svg'), 'utf8');
   assert.ok(icon.includes('#f1ead9') && icon.includes('#11100e') && !/<text|href|<image|<script/.test(icon), 'our own mark: two colours, no letters, nothing fetched');
   const planner = files.filter(f => f.startsWith('planner/') && f.endsWith('.build')).length; // the trees' own files are counted by their own test
-  assert.strictEqual(files.length - planner, 20 + pages.length + BUILDS.builds.length + 1, files.length + ' files');
+  assert.strictEqual(files.length - planner, 21 + pages.length + BUILDS.builds.length + 1, files.length + ' files');
 });
 
 test('unique items that share a name show their base after it on the home page; every other row stays as it is', () => {
@@ -900,6 +900,7 @@ test('a support that adds far more than its line says gives the reason: the boss
 /* ---------- the star, the tiers and the gear lines ---------- */
 
 const RATE = require('../static/rate');
+const W = require('../templates/words');
 const RATINGS = JSON.parse(fs.readFileSync(path.join(DATA, 'ratings.json'), 'utf8'));
 const WEAR = JSON.parse(fs.readFileSync(path.join(DATA, 'wear.json'), 'utf8'));
 const rated = Object.entries(RATINGS.skills).filter(([, e]) => !e.skip).map(([slug, e]) => [slug, e, RATE.rate(e)]);
@@ -980,6 +981,7 @@ test('tiers: each build is rated on a skill it uses, or says why it has no tier'
     const x = RATINGS.builds[b.slug], page = html[`build-${b.slug}.html`];
     assert.ok(x, b.slug);
     if (x.no) { assert.ok(page.includes(P.esc(x.no)), b.slug); continue; }
+    if (x.setup) { assert.ok(page.includes(P.esc(W.MINIONS[x.setup].basis)) && page.includes('id="give"'), b.slug); continue; }
     assert.ok(b.parts.some(p => p.name === RATINGS.skills[x].skill), b.slug);
     assert.ok(page.includes(`Rated on ${RATINGS.skills[x].skill} alone`), b.slug);
   }
@@ -1032,4 +1034,45 @@ test('gear: at the ranked level each search asks for the lines on the page, by t
 
 test('no page shows a broken character code to its reader', () => {
   for (const [f, t] of Object.entries(html)) assert.ok(!/&amp;(#\d|amp;|quot;|lt;|gt;)|isnsee|(^|[^&])#39;/.test(t), f);
+});
+
+/* ---------- the Minions a player sets up ---------- */
+const SETUPS = JSON.parse(fs.readFileSync(path.join(DATA, 'setups.json'), 'utf8'));
+const MIN = require('../templates/minions');
+
+test('Minions you set up: every choice is the skill\u2019s own sum times the tree and the game\u2019s bonus, and none claims a tier we cannot give', () => {
+  const raw = JSON.parse(fs.readFileSync(path.join(DATA, 'sums', 'loadouts.json'), 'utf8')), trees = JSON.parse(fs.readFileSync(path.join(DATA, 'sums', 'setup-trees.json'), 'utf8'));
+  for (const who of ['squire', 'magus']) {
+    const t = trees[who], b = SETUPS.bonus[who];
+    assert.ok(SETUPS[who].length >= 8, who);
+    for (const x of SETUPS[who]) {
+      const f = raw[who][x.slug], base = Math.max(f.with.d * (1 + b), f.less.d * (1 + 2 * b)) * t.inc * t.plans[0].d / t.before;
+      assert.ok(Math.abs(base / x.rated.plans[0].d - 1) < 0.001, `${who} ${x.slug}`);
+      assert.ok(x.supports.length <= SETUPS.sockets - 1 && x.supports.length >= 1, `${who} ${x.slug}`);
+      assert.ok(html[x.slug + '.html'], x.slug);
+      assert.strictEqual(!!x.unsure, RATINGS.skills[x.slug].needs.length > 0, `${x.slug}: a skill you must hold or charge gets no tier here`);
+    }
+    // supports the game keeps for skills "you use yourself", or bars from Minions, never help a skill a Minion uses
+    for (const x of SETUPS[who]) for (const s of ['Acrimony', 'Considered Casting', 'Deliberation', 'Aftershock I', 'Aftershock II']) assert.ok(!x.supports.includes(s), `${who} ${x.slug}: ${s}`);
+    const ranked = MIN.ranked(SETUPS[who]), at = t2 => RATE.TIERS.findIndex(y => y[0] === t2);
+    assert.ok(ranked.every((a, i) => !i || at(ranked[i - 1].s.mid.tier) <= at(a.s.mid.tier)), `${who}: best first`);
+    for (const a of ranked) assert.ok(at(a.s.high) <= at(a.s.mid.tier) && at(a.s.mid.tier) <= at(a.s.low), a.x.slug);
+  }
+});
+
+test('Minions you set up: a Spectre is listed only with a place to find it and a pace that is known', () => {
+  const S = SETUPS.spectres, page = html['minions.html'];
+  for (const x of S.top) assert.ok(x.where.length && x.count === Math.floor(S.spirit / x.spirit) && x.d > 0, x.name);
+  assert.deepStrictEqual(S.top.map(x => x.d), S.top.map(x => x.d).sort((a, b) => b - a));
+  for (const x of S.unsure) assert.ok(!page.includes(`<span>${P.esc(x.name)}</span><span class="give-sub">`) || S.top.some(y => y.name === x.name), x.name);
+  assert.ok(page.includes('An estimate, not a sum') && page.includes(P.esc(W.MINIONS.sureHead)));
+});
+
+test('popularity: shown beside a tier as a count, on the cards of the skills those builds lead with', () => {
+  for (const b of BUILDS.builds) { const x = RATINGS.builds[b.slug]; if (typeof x === 'string') assert.ok(html['tiers.html'].includes(P.esc(W.RATE.playedAs(b.pct, b.asc))), b.slug); }
+});
+
+test('search: the squire, the Demon Magus and Spectres are found, and lead to their place', () => {
+  const names = html['minions.html'];
+  for (const p of P.PLACES) assert.ok(names.includes(`id="${p.href.split('#')[1]}"`), p.name);
 });

@@ -515,6 +515,7 @@ const RATE = {
   next: (n, avg) => `Its average is ${num1(avg)}. ${n.tier} asks for ${n.avg}, and no score under ${n.least}.`,
   low: (n, list) => { const l = (n.short ? ['the average'] : []).concat(list); return ` Too low for that: ${and(l)}.`; },
   trees: (key, tier, other) => `Rated on our tree for ${key === 'tough' ? 'staying alive' : 'damage'}. On the one for ${key === 'tough' ? 'damage' : 'staying alive'} it’s ${other === tier ? 'also ' : ''}tier ${other}.`,
+  playedAs: (pct, asc) => `Played by ${pct}%, as ${asc}`,
   good: { boss: 'Good for bosses', map: 'Good for maps' },
   orBetter: t => `${t} or better`,
   gear: k => `Leans on gear: ${k < 1 / 3 ? 'a lot' : k < 1 / 2 ? 'some' : 'a little'}`,
@@ -551,4 +552,62 @@ const and = l => l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} and $
 const num1 = n => (Math.round(n * 10) / 10).toString();
 const dmg = n => Math.round(n).toLocaleString('en-US');
 const TIER_ASKS = t => { const x = require('../static/rate').TIERS.find(y => y[0] === t); return `${x[1]} on average and no score under ${x[2]}`; };
-module.exports = Object.assign({}, GLOSSARY, WORKING, STAND_IN, { BUILDS, RATE, WEAR, FULL, JEWELS, HELPS, TRIED, GLOSSARY, WORKING, STAND_IN, HOW, PLAYED, ASK, NOT_FOUND });
+
+// the Minions a player sets up: the squire, the Demon Magus, Spectres (minions.js)
+const MINIONS = {
+  title: 'Minions you set up',
+  link: 'The squire, the Demon Magus and Spectres',
+  lead: 'These Minions are only as good as what you give them. So we rate each choice, not the Minion.',
+  estimate: 'estimate',
+  range: (a, b) => `${a} to ${b}`,
+  starName: (who, skill) => `${who} using ${skill}`,
+  hits: n => (n <= 1 ? 'Hits one enemy' : `Hits about ${Math.round(n)} of a pack of 6`),
+  atLeast: 'Part of its damage isn’t counted',
+  share: n => `${n}%`,
+  shareNote: 'tier, and damage beside the strongest',
+  shareOnly: 'damage beside the strongest',
+  rest: n => `The other ${n}`,
+  played: (pct, plural) => `${pct}% play ${plural}`,
+  ratedWith: (who, skill, sup) => `Rated with the best choice we found: ${skill}, with ${and(sup)} in the other sockets.`,
+  dashed: tier => `The dashed outline is a plain start: the same skill with no support gems. That would be tier ${tier}.`,
+  unsure: (names, who) => `${and(names)} would be near the top on paper, but you have to hold it to full strength, and we don’t know whether ${who} does.`,
+  toBuild: 'See every choice, ranked',
+  using: skill => `Using ${skill}`,
+  cardLine: tier => tier.includes(' ') ? `An estimate, from ${tier}` : 'An estimate',
+  squire: {
+    name: 'your squire', card: 'Squire', short: 'The squire', head: 'The squire at their best',
+    ease: 'They fight on their own. You only have to stay alive', move: 'They fight while you walk',
+    giveHead: 'What to give your squire',
+    giveLine: 'Give them one of these attacks, the weapon it needs, and support gems in the other sockets.',
+    basis: 'For a Duelist with a sceptre and every passive placed for Minions. An estimate, not a sum: Path of Building’s released version has no squire.',
+    missing: 'Players report five sockets for skills and support gems together. A second skill used in turn earns a bonus, but on our sums it is worth about the same as a fourth support gem. Support gems for skills “you use yourself”, such as Aftershock, are left out. So are War Banner and other help from you.',
+  },
+  magus: {
+    name: 'the demon', card: 'Demon Magus', short: 'The Demon Magus', head: 'The Demon Magus',
+    noTier: 'Guides mostly give the demon Living Bomb and Detonate Dead, and we haven’t worked those two out. A tier made from the spells we have would sell it short.',
+    giveHead: 'What to give the Demon Magus',
+    giveLine: 'Put one of these spells in its sockets, with support gems in the rest.',
+    basis: 'For a Witch with a sceptre and every passive placed for Minions. An estimate, not a sum: Path of Building’s released version has no Demon Magus.',
+    missing: 'Your own staff, curses and Pyromantic Pact aren’t counted. The best choice may not be on this list.',
+  },
+  spectres: {
+    short: 'Spectres', head: 'Which monster to bind as a Spectre',
+    note: 'tier, and damage a second',
+    lead: (beat, best) => beat.length ? `${beat.length === 1 ? 'Only the ' : ''}${and(beat)} clearly beat${beat.length === 1 ? 's' : ''} an army of ${best}s, which need no hunting.` : `None of them clearly beats an army of ${best}s, which need no hunting.`,
+    compare: n => `${n} of them, for comparison. No monster to find`,
+    fuse: 'Its grenades take a second and a half to go off, so some will miss.',
+    line: (n, spirit, far) => `${n} of them, ${spirit} Spirit each. ${far ? 'Fights from range' : 'Fights up close'}.`,
+    where: list => { const l = list.filter(x => x !== 'Found in Maps').slice(0, 2).map(x => x.replace(' (Map)', ' map')); return l.length ? `Found in ${and(l)}${list.length > l.length ? ', among others' : ''}` : 'Found in maps'; },
+    how: 'Two other monsters are called Vaal Guard and carry spears. The one ranked here throws grenades and takes 50 Spirit.',
+    kept: (all, kept, names) => `We measured all ${all} monsters Path of Building lists and kept the ${kept} whose place and pace of attack are known. The 16 strongest of those were worked out in full. ${and(names)} read higher, but how often they really attack isn’t known, so they are left out.`,
+basis: spirit => `Plain sums: a level 65 Witch with ${spirit} Spirit, five support gems and a full tree made for skeletons. We count each monster’s best attack alone, as if every hit lands. Nobody has played them to check.`,
+  },
+  sureHead: 'How sure this is',
+  sure: S => [
+    `Nobody has played these to check. For the squire and the Demon Magus we take the skill’s own damage, with the support gems a Minion’s skill can use and no passives, then multiply it by what a sceptre and a full tree of Minion passives add to one skeleton: ${num1(S.lift.squire[0])} times for the squire and ${num1(S.lift.magus[0])} for the demon. The game’s own bonus for one skill in use is on top.`,
+    'A range such as “A to S” runs from the tier with 40% less damage than we worked out to the tier with half as much again. It could still be further off: we can’t count what we can’t see, such as how often they stop to choose a target.',
+    'Popularity is kept apart from the tier. Many people play the squire, which shows it works for them. It doesn’t change the score.',
+  ],
+};
+
+module.exports = Object.assign({}, GLOSSARY, WORKING, STAND_IN, { BUILDS, RATE, MINIONS, WEAR, FULL, JEWELS, HELPS, TRIED, GLOSSARY, WORKING, STAND_IN, HOW, PLAYED, ASK, NOT_FOUND });

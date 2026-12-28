@@ -12,13 +12,13 @@
    "no": "Its big hit, Eviscerate, spends Frenzy Charges, and we can’t count how fast you earn them."
   },
   "squire-knight": {
-   "no": "The squire’s damage isn’t worked out, and the squire is most of the build."
+   "setup": "squire"
   },
   "oil-grenade-gemling": {
    "no": "The burning oil is most of its damage, and the calculator counts only a sliver of that."
   },
   "demon-magus-infernalist": {
-   "no": "The demon’s damage isn’t worked out."
+   "setup": "magus"
   },
   "dagger-chayula": {
    "no": "What we read doesn’t say which attack most of them lead with."
@@ -3141,8 +3141,8 @@
      "d": 9104.9,
      "alive": 6859,
      "each": 0.962,
-     "mana": 468,
-     "regen": 18.7,
+     "mana": 738,
+     "regen": 41.3,
      "dry": null,
      "wait": null,
      "phys": 3251,
@@ -3153,8 +3153,8 @@
      "d": 5625.5,
      "alive": 9472,
      "each": 0.962,
-     "mana": 472,
-     "regen": 25.3,
+     "mana": 742,
+     "regen": 51.6,
      "dry": null,
      "wait": null,
      "phys": 4414,

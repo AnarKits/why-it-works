@@ -917,11 +917,11 @@ h1 .is-unique { color: var(--unique-text); }
 .rated-why > div { display: grid; grid-template-columns: 72px minmax(0, 1fr); column-gap: var(--s4); padding: 5px 0; font: 400 13px/18px var(--sans); }
 .rated-why dt { color: var(--text-3); }
 .rated .panel-foot b { font-weight: 600; color: var(--text); }
-.build .rated .rated-top { max-width: 320px; }
+.build .rated .rated-top, .minions .rated .rated-top { max-width: 320px; }
 @media (min-width: 720px) {
-  .build .rated { display: grid; grid-template-columns: 304px minmax(0, 1fr); }
-  .build .rated > .panel-head, .build .rated > .panel-foot, .build .rated > .sure { grid-column: 1 / -1; }
-  .build .rated .rated-why { align-self: center; }
+  .build .rated, .minions .rated { display: grid; grid-template-columns: 304px minmax(0, 1fr); }
+  .build .rated > .panel-head, .build .rated > .panel-foot, .build .rated > .sure, .minions .rated > .panel-head, .minions .rated > .panel-foot { grid-column: 1 / -1; }
+  .build .rated .rated-why, .minions .rated .rated-why { align-self: center; }
 }
 .tl-by { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); margin-top: var(--s4); font: 400 13px/18px var(--sans); color: var(--text-2); }
 .tl-by[hidden] { display: none; }
@@ -959,3 +959,22 @@ h1 .is-unique { color: var(--unique-text); }
 .page-build .wear-wrap { max-width: 900px; }
 .rated-good { display: block; margin-top: 4px; font: 500 13px/18px var(--sans); color: var(--text-2); }
 .tcard-good { color: var(--text); font-weight: 500; }
+
+/* ---------- Minions you set up: the choices, ranked ---------- */
+.tier-span { white-space: nowrap; }
+.rated-tier .tier-span b { font-size: 32px; line-height: 40px; }
+.gives { list-style: none; margin: 0; padding: 0; }
+.give { display: grid; grid-template-columns: 56px minmax(0, 1fr) 88px; column-gap: var(--s3); align-items: center; padding: var(--s3) var(--s4); border-top: 1px solid var(--line); }
+.give-tier { font: 600 13px/18px var(--sans); color: var(--text); white-space: nowrap; }
+.give-t { display: flex; flex-direction: column; min-width: 0; font: 500 15px/22px var(--sans); }
+.give-sub { font: 400 13px/18px var(--sans); color: var(--text-2); }
+.give-n { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; font: 400 13px/18px var(--sans); color: var(--text-2); font-variant-numeric: tabular-nums; }
+.give-bar { display: block; width: 100%; height: 6px; background: var(--raise); }
+.give-bar span { display: block; height: 100%; background: var(--edge); }
+
+.give.give-plain { grid-template-columns: minmax(0, 1fr) 88px; }
+.give-known { background: var(--raise); }
+.give-known .give-bar { background: var(--line); }
+@media (min-width: 720px) { .give { grid-template-columns: 64px minmax(0, 1fr) 200px; } .give.give-plain { grid-template-columns: minmax(0, 1fr) 200px; } }
+.tcard-played { color: var(--text); }
+.build-src a + a { margin-left: var(--s4); }

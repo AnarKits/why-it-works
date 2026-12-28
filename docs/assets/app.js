@@ -126,7 +126,9 @@
   // Support gems and named passives that are a step on a worked page. They are not names of their own.
   var ALSO = (window.WIW_NAMES && window.WIW_NAMES.also) || [];
   ALSO.forEach(prep);
-  function alsoKind(a) { return a.kind === 'Support gem' ? WORDS.kindSupport : WORDS.kindPassive; }
+  var PLACES = (window.WIW_NAMES && window.WIW_NAMES.places) || [];
+  PLACES.forEach(prep);
+  function alsoKind(a) { return a.href ? a.kind : a.kind === 'Support gem' ? WORDS.kindSupport : WORDS.kindPassive; }
   // One result for each page such a name is a step on, so that a result always says where its press goes.
   function findAlso(typed) {
     var q = norm(typed), out = [];
@@ -136,10 +138,11 @@
       if (r === -1) return;
       (a.usedOn || []).forEach(function (u) { if (u.step !== null && u.step !== undefined) out.push({ a: a, u: u, rank: r }); });
     });
+    PLACES.forEach(function (a) { var r = rankOf(a, q); if (r !== -1) out.push({ a: a, u: a, rank: r }); });
     out.sort(function (x, y) { return x.rank - y.rank || (x.a._n < y.a._n ? -1 : x.a._n > y.a._n ? 1 : 0); });
     return out;
   }
-  function whereOf(x) { return fill(fill(WORDS.stepOnPage, 'n', x.u.step), 'page', x.u.name); }
+  function whereOf(x) { return x.a.href ? '' : fill(fill(WORDS.stepOnPage, 'n', x.u.step), 'page', x.u.name); }
 
   function find(typed) { return ranked(NAMES, typed); }
   // On the page shown for a missing address every link is written in full, so the search's are too.

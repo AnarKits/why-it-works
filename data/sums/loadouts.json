@@ -1,0 +1,1160 @@
+{
+ "level": 65,
+ "sockets": 5,
+ "squire": {
+  "armour-breaker": {
+   "with": {
+    "d": 381.48736708187,
+    "cost": 36,
+    "speed": 1.0169491525424,
+    "supports": [
+     "Chaos Attunement",
+     "Concentrated Area",
+     "Brutality II",
+     "Heightened Accuracy I"
+    ]
+   },
+   "less": {
+    "d": 317.22857990134,
+    "cost": 33,
+    "speed": 1.0169491525424,
+    "supports": [
+     "Chaos Attunement",
+     "Concentrated Area",
+     "Brutality II"
+    ]
+   },
+   "bare": {
+    "d": 104.71978439882,
+    "cost": 23,
+    "speed": 1.0169491525424,
+    "supports": []
+   }
+  },
+  "boneshatter": {
+   "with": {
+    "d": 675.47723666995,
+    "cost": 58,
+    "speed": 0.77922077922078,
+    "supports": [
+     "Brutality II",
+     "Concentrated Area",
+     "Chaos Attunement",
+     "Heightened Accuracy I"
+    ]
+   },
+   "less": {
+    "d": 562.26064878169,
+    "cost": 53,
+    "speed": 0.77922077922078,
+    "supports": [
+     "Brutality II",
+     "Concentrated Area",
+     "Chaos Attunement"
+    ]
+   },
+   "bare": {
+    "d": 213.19714506862,
+    "cost": 37,
+    "speed": 0.77922077922078,
+    "supports": []
+   }
+  },
+  "charged-slash": {
+   "with": {
+    "d": 523.1305863,
+    "cost": 28,
+    "speed": 1.656,
+    "supports": [
+     "Elemental Penetration",
+     "Chaos Attunement",
+     "Concentrated Area",
+     "Lightning Attunement"
+    ]
+   },
+   "less": {
+    "d": 424.7492823,
+    "cost": 28,
+    "speed": 1.656,
+    "supports": [
+     "Elemental Penetration",
+     "Chaos Attunement",
+     "Concentrated Area"
+    ]
+   },
+   "bare": {
+    "d": 165.868479,
+    "cost": 20,
+    "speed": 1.656,
+    "supports": []
+   }
+  },
+  "cull-the-weak": {
+   "with": {
+    "d": 543.86684219197,
+    "cost": 43,
+    "speed": 1.26,
+    "supports": [
+     "Chaos Attunement",
+     "Concentrated Area",
+     "Brutality II",
+     "Close Combat I"
+    ]
+   },
+   "less": {
+    "d": 462.97028336404,
+    "cost": 36,
+    "speed": 1.26,
+    "supports": [
+     "Chaos Attunement",
+     "Concentrated Area",
+     "Brutality II"
+    ]
+   },
+   "bare": {
+    "d": 146.60142505515,
+    "cost": 25,
+    "speed": 1.26,
+    "supports": []
+   }
+  },
+  "cyclone": {
+   "with": {
+    "d": 344.04696647951,
+    "cost": 8.2070707070707,
+    "speed": 4.752,
+    "supports": [
+     "Chaos Attunement",
+     "Concentrated Area",
+     "Cold Attunement",
+     "Heightened Accuracy I"
+    ]
+   },
+   "less": {
+    "d": 291.91296700619,
+    "cost": 7.5757575757576,
+    "speed": 4.752,
+    "supports": [
+     "Chaos Attunement",
+     "Concentrated Area",
+     "Cold Attunement"
+    ]
+   },
+   "bare": {
+    "d": 97.259778,
+    "cost": 6.3131313131313,
+    "speed": 4.752,
+    "supports": []
+   }
+  },
+  "earthrend": {
+   "with": {
+    "d": 149.14375724878,
+    "cost": 27,
+    "speed": 1.584,
+    "supports": [
+     "Chaos Attunement",
+     "Concentrated Area",
+     "Cold Attunement",
+     "Heightened Accuracy I"
+    ]
+   },
+   "less": {
+    "d": 126.41324035084,
+    "cost": 25,
+    "speed": 1.584,
+    "supports": [
+     "Chaos Attunement",
+     "Concentrated Area",
+     "Cold Attunement"
+    ]
+   },
+   "bare": {
+    "d": 42.219138335395,
+    "cost": 21,
+    "speed": 1.584,
+    "supports": []
+   }
+  },
+  "earthshatter": {
+   "with": {
+    "d": 315.0221865656,
+    "cost": 49,
+    "speed": 1.0714285714286,
+    "supports": [
+     "Chaos Attunement",
+     "Concentrated Area",
+     "Brutality II",
+     "Heightened Accuracy I"
+    ]
+   },
+   "less": {
+    "d": 261.88824281498,
+    "cost": 44,
+    "speed": 1.0714285714286,
+    "supports": [
+     "Chaos Attunement",
+     "Concentrated Area",
+     "Brutality II"
+    ]
+   },
+   "bare": {
+    "d": 82.421301770919,
+    "cost": 31,
+    "speed": 1.0714285714286,
+    "supports": []
+   }
+  },
+  "engage": {
+   "with": {
+    "d": 332.32878707943,
+    "cost": 72,
+    "speed": 1.44,
+    "supports": [
+     "Chaos Attunement",
+     "Concentrated Area",
+     "Brutality II",
+     "Close Combat I"
+    ]
+   },
+   "less": {
+    "d": 281.36693282106,
+    "cost": 60,
+    "speed": 1.44,
+    "supports": [
+     "Chaos Attunement",
+     "Concentrated Area",
+     "Brutality II"
+    ]
+   },
+   "bare": {
+    "d": 84.417236271204,
+    "cost": 42,
+    "speed": 1.44,
+    "supports": []
+   }
+  },
+  "falling-thunder": {
+   "with": {
+    "d": 628.09565061872,
+    "cost": 66,
+    "speed": 0.972,
+    "supports": [
+     "Chaos Attunement",
+     "Concentrated Area",
+     "Elemental Penetration",
+     "Lightning Attunement"
+    ]
+   },
+   "less": {
+    "d": 503.16604581872,
+    "cost": 66,
+    "speed": 0.972,
+    "supports": [
+     "Chaos Attunement",
+     "Concentrated Area",
+     "Elemental Penetration"
+    ]
+   },
+   "bare": {
+    "d": 195.39039113414,
+    "cost": 46,
+    "speed": 0.972,
+    "supports": []
+   }
+  },
+  "fangs-of-frost": {
+   "with": {
+    "d": 556.872841728,
+    "cost": 27,
+    "speed": 1.428,
+    "supports": [
+     "Elemental Penetration",
+     "Concentrated Area",
+     "Chaos Attunement",
+     "Cold Attunement"
+    ]
+   },
+   "less": {
+    "d": 455.042230272,
+    "cost": 27,
+    "speed": 1.428,
+    "supports": [
+     "Elemental Penetration",
+     "Concentrated Area",
+     "Chaos Attunement"
+    ]
+   },
+   "bare": {
+    "d": 176.95199088,
+    "cost": 19,
+    "speed": 1.428,
+    "supports": []
+   }
+  },
+  "glacial-cascade": {
+   "with": {
+    "d": 853.5400272,
+    "cost": 54,
+    "speed": 1.296,
+    "supports": [
+     "Elemental Penetration",
+     "Concentrated Area",
+     "Chaos Attunement",
+     "Cold Attunement"
+    ]
+   },
+   "less": {
+    "d": 711.04068,
+    "cost": 54,
+    "speed": 1.296,
+    "supports": [
+     "Elemental Penetration",
+     "Concentrated Area",
+     "Chaos Attunement"
+    ]
+   },
+   "bare": {
+    "d": 273.495852,
+    "cost": 38,
+    "speed": 1.296,
+    "supports": []
+   }
+  },
+  "hand-of-chayula": {
+   "with": {
+    "d": 519.68436464088,
+    "cost": 69,
+    "speed": 1.0292817679558,
+    "supports": [
+     "Concentrated Area",
+     "Chaos Attunement",
+     "Rapid Attacks I",
+     "Close Combat I"
+    ]
+   },
+   "less": {
+    "d": 462.64928867403,
+    "cost": 57,
+    "speed": 1.0292817679558,
+    "supports": [
+     "Concentrated Area",
+     "Chaos Attunement",
+     "Rapid Attacks I"
+    ]
+   },
+   "bare": {
+    "d": 247.36325966851,
+    "cost": 48,
+    "speed": 0.89502762430939,
+    "supports": []
+   }
+  },
+  "ice-strike": {
+   "with": {
+    "d": 680.6394441,
+    "cost": 31,
+    "speed": 2.268,
+    "supports": [
+     "Elemental Penetration",
+     "Concentrated Area",
+     "Chaos Attunement",
+     "Cold Attunement"
+    ]
+   },
+   "less": {
+    "d": 555.6127689,
+    "cost": 31,
+    "speed": 2.268,
+    "supports": [
+     "Elemental Penetration",
+     "Concentrated Area",
+     "Chaos Attunement"
+    ]
+   },
+   "bare": {
+    "d": 215.9513055,
+    "cost": 22,
+    "speed": 2.268,
+    "supports": []
+   }
+  },
+  "killing-palm": {
+   "with": {
+    "d": 731.03681998863,
+    "cost": 43,
+    "speed": 1.215,
+    "supports": [
+     "Chaos Attunement",
+     "Concentrated Area",
+     "Brutality II",
+     "Close Combat I"
+    ]
+   },
+   "less": {
+    "d": 623.41676493178,
+    "cost": 36,
+    "speed": 1.215,
+    "supports": [
+     "Chaos Attunement",
+     "Concentrated Area",
+     "Brutality II"
+    ]
+   },
+   "bare": {
+    "d": 210.98443743141,
+    "cost": 25,
+    "speed": 1.215,
+    "supports": []
+   }
+  },
+  "leap-slam": {
+   "with": {
+    "d": 782.91047227829,
+    "cost": 93,
+    "speed": 0.67415730337079,
+    "supports": [
+     "Brutality II",
+     "Concentrated Area",
+     "Chaos Attunement",
+     "Heightened Accuracy I"
+    ]
+   },
+   "less": {
+    "d": 651.90614781908,
+    "cost": 84,
+    "speed": 0.67415730337079,
+    "supports": [
+     "Brutality II",
+     "Concentrated Area",
+     "Chaos Attunement"
+    ]
+   },
+   "bare": {
+    "d": 258.21362864156,
+    "cost": 59,
+    "speed": 0.67415730337079,
+    "supports": []
+   }
+  },
+  "perforate": {
+   "with": {
+    "d": 285.60749882887,
+    "cost": 31,
+    "speed": 1.872,
+    "supports": [
+     "Chaos Attunement",
+     "Concentrated Area",
+     "Brutality II",
+     "Close Combat I"
+    ]
+   },
+   "less": {
+    "d": 241.45591879655,
+    "cost": 25,
+    "speed": 1.872,
+    "supports": [
+     "Chaos Attunement",
+     "Concentrated Area",
+     "Brutality II"
+    ]
+   },
+   "bare": {
+    "d": 76.489265681282,
+    "cost": 18,
+    "speed": 1.872,
+    "supports": []
+   }
+  },
+  "rolling-slam": {
+   "with": {
+    "d": 857.17411023424,
+    "cost": 93,
+    "speed": 0.54545454545455,
+    "supports": [
+     "Brutality II",
+     "Concentrated Area",
+     "Chaos Attunement",
+     "Heightened Accuracy I"
+    ]
+   },
+   "less": {
+    "d": 713.97401477011,
+    "cost": 84,
+    "speed": 0.54545454545455,
+    "supports": [
+     "Brutality II",
+     "Concentrated Area",
+     "Chaos Attunement"
+    ]
+   },
+   "bare": {
+    "d": 294.62459555662,
+    "cost": 59,
+    "speed": 0.54545454545455,
+    "supports": []
+   }
+  },
+  "sand-scour": {
+   "with": {
+    "d": 244.35940226429,
+    "cost": 57,
+    "speed": 1.0588235294118,
+    "supports": [
+     "Chaos Attunement",
+     "Concentrated Area",
+     "Brutality II",
+     "Close Combat I"
+    ]
+   },
+   "less": {
+    "d": 206.88745060372,
+    "cost": 47,
+    "speed": 1.0588235294118,
+    "supports": [
+     "Chaos Attunement",
+     "Concentrated Area",
+     "Brutality II"
+    ]
+   },
+   "bare": {
+    "d": 62.071497258238,
+    "cost": 33,
+    "speed": 1.0588235294118,
+    "supports": []
+   }
+  },
+  "siphoning-strike": {
+   "with": {
+    "d": 519.37040994527,
+    "cost": 45,
+    "speed": 1.62,
+    "supports": [
+     "Chaos Attunement",
+     "Concentrated Area",
+     "Brutality II",
+     "Heightened Accuracy I"
+    ]
+   },
+   "less": {
+    "d": 435.87058888186,
+    "cost": 41,
+    "speed": 1.62,
+    "supports": [
+     "Chaos Attunement",
+     "Concentrated Area",
+     "Brutality II"
+    ]
+   },
+   "bare": {
+    "d": 139.84919651986,
+    "cost": 29,
+    "speed": 1.62,
+    "supports": []
+   }
+  },
+  "staggering-palm": {
+   "with": {
+    "d": 623.41676493178,
+    "cost": 50,
+    "speed": 1.215,
+    "supports": [
+     "Chaos Attunement",
+     "Concentrated Area",
+     "Brutality II",
+     "Close Combat I"
+    ]
+   },
+   "less": {
+    "d": 530.61451895524,
+    "cost": 41,
+    "speed": 1.215,
+    "supports": [
+     "Chaos Attunement",
+     "Concentrated Area",
+     "Brutality II"
+    ]
+   },
+   "bare": {
+    "d": 174.84966455371,
+    "cost": 29,
+    "speed": 1.215,
+    "supports": []
+   }
+  },
+  "storm-wave": {
+   "with": {
+    "d": 666.99000872683,
+    "cost": 47,
+    "speed": 1.215,
+    "supports": [
+     "Elemental Penetration",
+     "Concentrated Area",
+     "Chaos Attunement",
+     "Lightning Attunement"
+    ]
+   },
+   "less": {
+    "d": 544.68130472683,
+    "cost": 47,
+    "speed": 1.215,
+    "supports": [
+     "Elemental Penetration",
+     "Concentrated Area",
+     "Chaos Attunement"
+    ]
+   },
+   "bare": {
+    "d": 211.924400625,
+    "cost": 33,
+    "speed": 1.215,
+    "supports": []
+   }
+  },
+  "sunder": {
+   "with": {
+    "d": 1199.4890794011,
+    "cost": 102,
+    "speed": 0.65217391304348,
+    "supports": [
+     "Brutality II",
+     "Concentrated Area",
+     "Chaos Attunement",
+     "Heightened Accuracy I"
+    ]
+   },
+   "less": {
+    "d": 999.25703426295,
+    "cost": 93,
+    "speed": 0.65217391304348,
+    "supports": [
+     "Brutality II",
+     "Concentrated Area",
+     "Chaos Attunement"
+    ]
+   },
+   "bare": {
+    "d": 420.76136685132,
+    "cost": 65,
+    "speed": 0.65217391304348,
+    "supports": []
+   }
+  },
+  "tempest-flurry": {
+   "with": {
+    "d": 459.0398547,
+    "cost": 31,
+    "speed": 2.268,
+    "supports": [
+     "Chaos Attunement",
+     "Concentrated Area",
+     "Elemental Penetration",
+     "Lightning Attunement"
+    ]
+   },
+   "less": {
+    "d": 365.2698483,
+    "cost": 31,
+    "speed": 2.268,
+    "supports": [
+     "Chaos Attunement",
+     "Concentrated Area",
+     "Elemental Penetration"
+    ]
+   },
+   "bare": {
+    "d": 143.967537,
+    "cost": 22,
+    "speed": 2.268,
+    "supports": []
+   }
+  },
+  "thunderous-leap": {
+   "with": {
+    "d": 289.92133786883,
+    "cost": 66,
+    "speed": 0.58988764044944,
+    "supports": [
+     "Elemental Penetration",
+     "Chaos Attunement",
+     "Concentrated Area",
+     "Lightning Attunement"
+    ]
+   },
+   "less": {
+    "d": 234.12819809355,
+    "cost": 66,
+    "speed": 0.58988764044944,
+    "supports": [
+     "Elemental Penetration",
+     "Chaos Attunement",
+     "Concentrated Area"
+    ]
+   },
+   "bare": {
+    "d": 91.540936452002,
+    "cost": 46,
+    "speed": 0.58988764044944,
+    "supports": []
+   }
+  },
+  "vaulting-impact": {
+   "with": {
+    "d": 493.96483289843,
+    "cost": 80,
+    "speed": 0.61832061068702,
+    "supports": [
+     "Brutality II",
+     "Concentrated Area",
+     "Chaos Attunement",
+     "Heightened Accuracy I"
+    ]
+   },
+   "less": {
+    "d": 415.29552344319,
+    "cost": 73,
+    "speed": 0.61832061068702,
+    "supports": [
+     "Brutality II",
+     "Concentrated Area",
+     "Chaos Attunement"
+    ]
+   },
+   "bare": {
+    "d": 155.48381227934,
+    "cost": 51,
+    "speed": 0.61832061068702,
+    "supports": []
+   }
+  },
+  "viper-strike": {
+   "with": {
+    "d": 558.12478457232,
+    "cost": 34,
+    "speed": 1.785,
+    "supports": [
+     "Chaos Attunement",
+     "Escalating Poison",
+     "Concentrated Area",
+     "Brutality II"
+    ]
+   },
+   "less": {
+    "d": 449.81604877114,
+    "cost": 28,
+    "speed": 1.785,
+    "supports": [
+     "Chaos Attunement",
+     "Escalating Poison",
+     "Concentrated Area"
+    ]
+   },
+   "bare": {
+    "d": 188.76064329328,
+    "cost": 24,
+    "speed": 1.785,
+    "supports": []
+   }
+  },
+  "vipers-bite": {
+   "with": {
+    "d": 312.42025365405,
+    "cost": 60,
+    "speed": 1.47,
+    "supports": [
+     "Chaos Attunement",
+     "Concentrated Area",
+     "Brutality II",
+     "Heightened Accuracy I"
+    ]
+   },
+   "less": {
+    "d": 260.04449064715,
+    "cost": 54,
+    "speed": 1.47,
+    "supports": [
+     "Chaos Attunement",
+     "Concentrated Area",
+     "Brutality II"
+    ]
+   },
+   "bare": {
+    "d": 79.512906971037,
+    "cost": 38,
+    "speed": 1.47,
+    "supports": []
+   }
+  },
+  "volcanic-fissure": {
+   "with": {
+    "d": 455.35362101695,
+    "cost": 36,
+    "speed": 1.0169491525424,
+    "supports": [
+     "Elemental Penetration",
+     "Concentrated Area",
+     "Chaos Attunement",
+     "Fire Attunement"
+    ]
+   },
+   "less": {
+    "d": 371.55125084746,
+    "cost": 36,
+    "speed": 1.0169491525424,
+    "supports": [
+     "Elemental Penetration",
+     "Concentrated Area",
+     "Chaos Attunement"
+    ]
+   },
+   "bare": {
+    "d": 144.61629152542,
+    "cost": 25,
+    "speed": 1.0169491525424,
+    "supports": []
+   }
+  },
+  "wave-of-frost": {
+   "with": {
+    "d": 357.654372075,
+    "cost": 87,
+    "speed": 0.891,
+    "supports": [
+     "Elemental Penetration",
+     "Concentrated Area",
+     "Chaos Attunement",
+     "Cold Attunement"
+    ]
+   },
+   "less": {
+    "d": 291.719302875,
+    "cost": 87,
+    "speed": 0.891,
+    "supports": [
+     "Elemental Penetration",
+     "Concentrated Area",
+     "Chaos Attunement"
+    ]
+   },
+   "bare": {
+    "d": 113.367610125,
+    "cost": 61,
+    "speed": 0.891,
+    "supports": []
+   }
+  },
+  "whirling-slash": {
+   "with": {
+    "d": 252.03464726758,
+    "cost": 41,
+    "speed": 1.176,
+    "supports": [
+     "Chaos Attunement",
+     "Concentrated Area",
+     "Brutality II",
+     "Close Combat I"
+    ]
+   },
+   "less": {
+    "d": 213.1821361825,
+    "cost": 34,
+    "speed": 1.176,
+    "supports": [
+     "Chaos Attunement",
+     "Concentrated Area",
+     "Brutality II"
+    ]
+   },
+   "bare": {
+    "d": 62.883652629058,
+    "cost": 24,
+    "speed": 1.176,
+    "supports": []
+   }
+  },
+  "wind-blast": {
+   "with": {
+    "d": 538.97873008783,
+    "cost": 60,
+    "speed": 1.215,
+    "supports": [
+     "Chaos Attunement",
+     "Concentrated Area",
+     "Brutality II",
+     "Heightened Accuracy I"
+    ]
+   },
+   "less": {
+    "d": 452.60480212693,
+    "cost": 54,
+    "speed": 1.215,
+    "supports": [
+     "Chaos Attunement",
+     "Concentrated Area",
+     "Brutality II"
+    ]
+   },
+   "bare": {
+    "d": 153.80754052596,
+    "cost": 38,
+    "speed": 1.215,
+    "supports": []
+   }
+  }
+ },
+ "magus": {
+  "arc": {
+   "with": {
+    "d": 199.37090909091,
+    "cost": 63,
+    "speed": 0.90909090909091,
+    "supports": [
+     "Elemental Penetration",
+     "Chaos Attunement",
+     "Elemental Focus",
+     "Lightning Attunement"
+    ]
+   },
+   "less": {
+    "d": 165.28363636364,
+    "cost": 63,
+    "speed": 0.90909090909091,
+    "supports": [
+     "Elemental Penetration",
+     "Chaos Attunement",
+     "Elemental Focus"
+    ]
+   },
+   "bare": {
+    "d": 68.620454545455,
+    "cost": 44,
+    "speed": 0.90909090909091,
+    "supports": []
+   }
+  },
+  "bone-cage": {
+   "with": {
+    "d": 198.74855705805,
+    "cost": 61,
+    "speed": 1,
+    "supports": [
+     "Chaos Attunement",
+     "Concentrated Area",
+     "Brutality II",
+     "Controlled Destruction"
+    ]
+   },
+   "less": {
+    "d": 170.33104595881,
+    "cost": 61,
+    "speed": 1,
+    "supports": [
+     "Chaos Attunement",
+     "Concentrated Area",
+     "Brutality II"
+    ]
+   },
+   "bare": {
+    "d": 56.769781305789,
+    "cost": 43,
+    "speed": 1,
+    "supports": []
+   }
+  },
+  "comet": {
+   "with": {
+    "d": 307.6425,
+    "cost": 133,
+    "speed": 0.41666666666667,
+    "supports": [
+     "Elemental Penetration",
+     "Concentrated Area",
+     "Chaos Attunement",
+     "Cold Attunement"
+    ]
+   },
+   "less": {
+    "d": 256.60416666667,
+    "cost": 133,
+    "speed": 0.41666666666667,
+    "supports": [
+     "Elemental Penetration",
+     "Concentrated Area",
+     "Chaos Attunement"
+    ]
+   },
+   "bare": {
+    "d": 98.639583333333,
+    "cost": 93,
+    "speed": 0.41666666666667,
+    "supports": []
+   }
+  },
+  "essence-drain": {
+   "with": {
+    "d": 255.45,
+    "cost": 30,
+    "speed": 1.25,
+    "supports": [
+     "Swift Affliction I",
+     "Heavy Projectiles II"
+    ]
+   },
+   "less": {
+    "d": 255.45,
+    "cost": 30,
+    "speed": 1.25,
+    "supports": [
+     "Swift Affliction I",
+     "Heavy Projectiles II"
+    ]
+   },
+   "bare": {
+    "d": 170.3,
+    "cost": 30,
+    "speed": 1.25,
+    "supports": []
+   }
+  },
+  "fireball": {
+   "with": {
+    "d": 210.08333333333,
+    "cost": 80,
+    "speed": 0.83333333333333,
+    "supports": [
+     "Elemental Penetration",
+     "Concentrated Area",
+     "Chaos Attunement",
+     "Controlled Destruction"
+    ]
+   },
+   "less": {
+    "d": 173.16166666667,
+    "cost": 80,
+    "speed": 0.83333333333333,
+    "supports": [
+     "Elemental Penetration",
+     "Concentrated Area",
+     "Chaos Attunement"
+    ]
+   },
+   "bare": {
+    "d": 66.429166666667,
+    "cost": 56,
+    "speed": 0.83333333333333,
+    "supports": []
+   }
+  },
+  "flameblast": {
+   "with": {
+    "d": 602.54838709677,
+    "cost": 13.64,
+    "speed": 3.2258064516129,
+    "supports": [
+     "Elemental Penetration",
+     "Concentrated Area",
+     "Chaos Attunement",
+     "Controlled Destruction"
+    ]
+   },
+   "less": {
+    "d": 500.52774193548,
+    "cost": 13.64,
+    "speed": 3.2258064516129,
+    "supports": [
+     "Elemental Penetration",
+     "Concentrated Area",
+     "Chaos Attunement"
+    ]
+   },
+   "bare": {
+    "d": 192.48387096774,
+    "cost": 9.3,
+    "speed": 3.2258064516129,
+    "supports": []
+   }
+  },
+  "frostbolt": {
+   "with": {
+    "d": 169.26,
+    "cost": 46,
+    "speed": 1.25,
+    "supports": [
+     "Elemental Penetration",
+     "Chaos Attunement",
+     "Cold Attunement",
+     "Elemental Focus"
+    ]
+   },
+   "less": {
+    "d": 140.14,
+    "cost": 46,
+    "speed": 1.25,
+    "supports": [
+     "Elemental Penetration",
+     "Chaos Attunement",
+     "Cold Attunement"
+    ]
+   },
+   "bare": {
+    "d": 58.45,
+    "cost": 32,
+    "speed": 1.25,
+    "supports": []
+   }
+  },
+  "ice-nova": {
+   "with": {
+    "d": 133.056,
+    "cost": 57,
+    "speed": 1,
+    "supports": [
+     "Elemental Penetration",
+     "Concentrated Area",
+     "Chaos Attunement",
+     "Cold Attunement"
+    ]
+   },
+   "less": {
+    "d": 110.656,
+    "cost": 57,
+    "speed": 1,
+    "supports": [
+     "Elemental Penetration",
+     "Concentrated Area",
+     "Chaos Attunement"
+    ]
+   },
+   "bare": {
+    "d": 42.56,
+    "cost": 40,
+    "speed": 1,
+    "supports": []
+   }
+  },
+  "tornado": {
+   "with": {
+    "d": 115.35333333333,
+    "cost": 59,
+    "speed": 1.3333333333333,
+    "supports": [
+     "Swift Affliction I"
+    ]
+   },
+   "less": {
+    "d": 115.35333333333,
+    "cost": 59,
+    "speed": 1.3333333333333,
+    "supports": [
+     "Swift Affliction I"
+    ]
+   },
+   "bare": {
+    "d": 88.733333333333,
+    "cost": 59,
+    "speed": 1.3333333333333,
+    "supports": []
+   }
+  }
+ }
+}

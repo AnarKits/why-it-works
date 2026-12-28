@@ -26,12 +26,13 @@ const { itemPage } = require('./templates/item');
 const { howPage, notFoundPage } = require('./templates/pages');
 const { jewelsPage } = require('./templates/jewels');
 const { tiersPage } = require('./templates/star');
+const { minionsPage } = require('./templates/minions');
 const { buildsPage, buildPage, hrefOf } = require('./templates/builds');
 const P = require('./templates/parts');
 
 const ROOT = path.join(__dirname, '..');
 const FILE_LIMIT = 900; // a guard against a runaway build; the private preview takes 256 files at a time, so a big change goes up in parts
-const RESERVED = new Set(['index', 'name', '404', 'assets', 'how', 'builds', 'tiers', 'jewels']);
+const RESERVED = new Set(['index', 'name', '404', 'assets', 'how', 'builds', 'tiers', 'jewels', 'minions']);
 // Where the site lives on GitHub Pages. Only 404.html uses it: every other page's links are relative.
 const SITE_BASE = '/why-it-works/';
 const MAKERS = { skill: skillPage, item: itemPage };
@@ -173,7 +174,8 @@ function build(opts) {
   const worked = names.filter(n => n.worked).sort((a, b) => (a.kind === b.kind ? a.name.localeCompare(b.name) : a.kind === 'Skill' ? -1 : 1))
     .map(n => { const p = pages.find(x => x.slug === n.slug); return Object.assign({}, n, { lead: p.lead, weapon: p.weaponWord || null }); }); // only the home list shows these
   const ratings = readJson(path.join(dataDir, 'ratings.json'));
-  const site = { wear: readJson(path.join(dataDir, 'wear.json')), ratings, classOf: Object.fromEntries(pages.map(p => [p.slug, p.class])), names, worked, tried: tried.items, byName: new Map(names.map(n => [n.name, n])) };
+  const setups = readJson(path.join(dataDir, 'setups.json'));
+  const site = { setups, wear: readJson(path.join(dataDir, 'wear.json')), ratings, classOf: Object.fromEntries(pages.map(p => [p.slug, p.class])), names, worked, tried: tried.items, byName: new Map(names.map(n => [n.name, n])) };
 
   // the pages
   for (const page of pages) {
@@ -186,7 +188,7 @@ function build(opts) {
 
   write(path.join(outDir, 'assets', 'names.js'),
     '/* The list of every name the site knows: the skills a player picks as a gem, and the unique items. Made by site/build.js from data/names.json. It sets one global for the search. */\n' +
-    'window.WIW_NAMES = ' + JSON.stringify({ made: namesFile.made, gameVersion: namesFile.gameVersion, league: namesFile.league, names: names.map(({ tags, ...n }) => n), also }) + ';\n');
+    'window.WIW_NAMES = ' + JSON.stringify({ made: namesFile.made, gameVersion: namesFile.gameVersion, league: namesFile.league, names: names.map(({ tags, ...n }) => n), also, places: P.PLACES }) + ';\n');
   const cards = {};
   for (const n of names.concat(also)) {
     const c = words[n.slug];
@@ -203,7 +205,8 @@ function build(opts) {
   const jewelRows = readJson(path.join(dataDir, 'jewels.json'));
   write(path.join(outDir, 'builds.html'), buildsPage(builds, site));
   for (const b of builds.builds) write(path.join(outDir, hrefOf(b)), buildPage(b, builds, site, pages));
-  write(path.join(outDir, 'tiers.html'), tiersPage(ratings, pages));
+  write(path.join(outDir, 'tiers.html'), tiersPage(ratings, pages, builds, setups));
+  write(path.join(outDir, 'minions.html'), minionsPage(setups, builds, site));
   write(path.join(outDir, 'jewels.html'), jewelsPage(jewelRows, pages));
 
   write(path.join(outDir, 'index.html'), homePage(site));

@@ -1,0 +1,5287 @@
+{
+ "level": 65,
+ "sockets": 5,
+ "bonus": {
+  "squire": 0.2,
+  "magus": 0.15
+ },
+ "lift": {
+  "squire": [
+   9.56,
+   8.18
+  ],
+  "magus": [
+   8.54,
+   5.18
+  ]
+ },
+ "squire": [
+  {
+   "slug": "sunder",
+   "name": "Sunder",
+   "base": 1439.4,
+   "second": 0.97,
+   "weapon": "two-handed mace",
+   "floor": false,
+   "supports": [
+    "Brutality II",
+    "Concentrated Area",
+    "Chaos Attunement",
+    "Heightened Accuracy I"
+   ],
+   "rated": {
+    "skill": "Sunder",
+    "kind": "army",
+    "reach": 4,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": false,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 13754.4,
+      "alive": 5509,
+      "each": 1.533,
+      "mana": 824,
+      "regen": 49.4,
+      "dry": null,
+      "wait": null,
+      "phys": 2389,
+      "elem": 8367
+     },
+     {
+      "key": "tough",
+      "d": 11767.8,
+      "alive": 6367,
+      "each": 1.533,
+      "mana": 824,
+      "regen": 46.1,
+      "dry": null,
+      "wait": null,
+      "phys": 2755,
+      "elem": 9695
+     }
+    ]
+   },
+   "plain": {
+    "skill": "Sunder",
+    "kind": "army",
+    "reach": 4,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": false,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 4824.8,
+      "alive": 5509,
+      "each": 1.533,
+      "mana": 824,
+      "regen": 49.4,
+      "dry": null,
+      "wait": null,
+      "phys": 2389,
+      "elem": 8367
+     },
+     {
+      "key": "tough",
+      "d": 4127.9,
+      "alive": 6367,
+      "each": 1.533,
+      "mana": 824,
+      "regen": 46.1,
+      "dry": null,
+      "wait": null,
+      "phys": 2755,
+      "elem": 9695
+     }
+    ]
+   }
+  },
+  {
+   "slug": "rolling-slam",
+   "name": "Rolling Slam",
+   "base": 1028.6,
+   "second": 0.97,
+   "weapon": "two-handed mace",
+   "floor": false,
+   "supports": [
+    "Brutality II",
+    "Concentrated Area",
+    "Chaos Attunement",
+    "Heightened Accuracy I"
+   ],
+   "rated": {
+    "skill": "Rolling Slam",
+    "kind": "army",
+    "reach": 2,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": false,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 9829.1,
+      "alive": 5509,
+      "each": 1.833,
+      "mana": 824,
+      "regen": 49.4,
+      "dry": null,
+      "wait": null,
+      "phys": 2389,
+      "elem": 8367
+     },
+     {
+      "key": "tough",
+      "d": 8409.4,
+      "alive": 6367,
+      "each": 1.833,
+      "mana": 824,
+      "regen": 46.1,
+      "dry": null,
+      "wait": null,
+      "phys": 2755,
+      "elem": 9695
+     }
+    ]
+   },
+   "plain": {
+    "skill": "Rolling Slam",
+    "kind": "army",
+    "reach": 2,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": false,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 3378.4,
+      "alive": 5509,
+      "each": 1.833,
+      "mana": 824,
+      "regen": 49.4,
+      "dry": null,
+      "wait": null,
+      "phys": 2389,
+      "elem": 8367
+     },
+     {
+      "key": "tough",
+      "d": 2890.5,
+      "alive": 6367,
+      "each": 1.833,
+      "mana": 824,
+      "regen": 46.1,
+      "dry": null,
+      "wait": null,
+      "phys": 2755,
+      "elem": 9695
+     }
+    ]
+   }
+  },
+  {
+   "slug": "glacial-cascade",
+   "name": "Glacial Cascade",
+   "base": 1024.2,
+   "second": 0.97,
+   "weapon": "quarterstaff",
+   "floor": true,
+   "supports": [
+    "Elemental Penetration",
+    "Concentrated Area",
+    "Chaos Attunement",
+    "Cold Attunement"
+   ],
+   "rated": {
+    "skill": "Glacial Cascade",
+    "kind": "army",
+    "reach": 3,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": true,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 9787.4,
+      "alive": 5509,
+      "each": 0.772,
+      "mana": 824,
+      "regen": 49.4,
+      "dry": null,
+      "wait": null,
+      "phys": 2389,
+      "elem": 8367
+     },
+     {
+      "key": "tough",
+      "d": 8373.8,
+      "alive": 6367,
+      "each": 0.772,
+      "mana": 824,
+      "regen": 46.1,
+      "dry": null,
+      "wait": null,
+      "phys": 2755,
+      "elem": 9695
+     }
+    ]
+   },
+   "plain": {
+    "skill": "Glacial Cascade",
+    "kind": "army",
+    "reach": 3,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": true,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 3136.1,
+      "alive": 5509,
+      "each": 0.772,
+      "mana": 824,
+      "regen": 49.4,
+      "dry": null,
+      "wait": null,
+      "phys": 2389,
+      "elem": 8367
+     },
+     {
+      "key": "tough",
+      "d": 2683.2,
+      "alive": 6367,
+      "each": 0.772,
+      "mana": 824,
+      "regen": 46.1,
+      "dry": null,
+      "wait": null,
+      "phys": 2755,
+      "elem": 9695
+     }
+    ]
+   }
+  },
+  {
+   "slug": "leap-slam",
+   "name": "Leap Slam",
+   "base": 939.5,
+   "second": 0.97,
+   "weapon": "two-handed mace",
+   "floor": false,
+   "supports": [
+    "Brutality II",
+    "Concentrated Area",
+    "Chaos Attunement",
+    "Heightened Accuracy I"
+   ],
+   "rated": {
+    "skill": "Leap Slam",
+    "kind": "army",
+    "reach": 1.9,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": false,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 8977.5,
+      "alive": 5509,
+      "each": 1.483,
+      "mana": 824,
+      "regen": 49.4,
+      "dry": null,
+      "wait": null,
+      "phys": 2389,
+      "elem": 8367
+     },
+     {
+      "key": "tough",
+      "d": 7680.9,
+      "alive": 6367,
+      "each": 1.483,
+      "mana": 824,
+      "regen": 46.1,
+      "dry": null,
+      "wait": null,
+      "phys": 2755,
+      "elem": 9695
+     }
+    ]
+   },
+   "plain": {
+    "skill": "Leap Slam",
+    "kind": "army",
+    "reach": 1.9,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": false,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 2960.9,
+      "alive": 5509,
+      "each": 1.483,
+      "mana": 824,
+      "regen": 49.4,
+      "dry": null,
+      "wait": null,
+      "phys": 2389,
+      "elem": 8367
+     },
+     {
+      "key": "tough",
+      "d": 2533.2,
+      "alive": 6367,
+      "each": 1.483,
+      "mana": 824,
+      "regen": 46.1,
+      "dry": null,
+      "wait": null,
+      "phys": 2755,
+      "elem": 9695
+     }
+    ]
+   }
+  },
+  {
+   "slug": "killing-palm",
+   "name": "Killing Palm",
+   "base": 877.2,
+   "second": 0.99,
+   "weapon": "quarterstaff",
+   "floor": false,
+   "supports": [
+    "Chaos Attunement",
+    "Concentrated Area",
+    "Brutality II",
+    "Close Combat I"
+   ],
+   "rated": {
+    "skill": "Killing Palm",
+    "kind": "army",
+    "reach": 1,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": false,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 8382.7,
+      "alive": 5509,
+      "each": 0.823,
+      "mana": 824,
+      "regen": 49.4,
+      "dry": null,
+      "wait": null,
+      "phys": 2389,
+      "elem": 8367
+     },
+     {
+      "key": "tough",
+      "d": 7171.9,
+      "alive": 6367,
+      "each": 0.823,
+      "mana": 824,
+      "regen": 46.1,
+      "dry": null,
+      "wait": null,
+      "phys": 2755,
+      "elem": 9695
+     }
+    ]
+   },
+   "plain": {
+    "skill": "Killing Palm",
+    "kind": "army",
+    "reach": 1,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": false,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 2419.3,
+      "alive": 5509,
+      "each": 0.823,
+      "mana": 824,
+      "regen": 49.4,
+      "dry": null,
+      "wait": null,
+      "phys": 2389,
+      "elem": 8367
+     },
+     {
+      "key": "tough",
+      "d": 2069.9,
+      "alive": 6367,
+      "each": 0.823,
+      "mana": 824,
+      "regen": 46.1,
+      "dry": null,
+      "wait": null,
+      "phys": 2755,
+      "elem": 9695
+     }
+    ]
+   }
+  },
+  {
+   "slug": "ice-strike",
+   "name": "Ice Strike",
+   "base": 816.8,
+   "second": 0.95,
+   "weapon": "quarterstaff",
+   "floor": true,
+   "supports": [
+    "Elemental Penetration",
+    "Concentrated Area",
+    "Chaos Attunement",
+    "Cold Attunement"
+   ],
+   "rated": {
+    "skill": "Ice Strike",
+    "kind": "army",
+    "reach": 1,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": true,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 7804.8,
+      "alive": 5509,
+      "each": 0.441,
+      "mana": 824,
+      "regen": 49.4,
+      "dry": null,
+      "wait": null,
+      "phys": 2389,
+      "elem": 8367
+     },
+     {
+      "key": "tough",
+      "d": 6677.5,
+      "alive": 6367,
+      "each": 0.441,
+      "mana": 824,
+      "regen": 46.1,
+      "dry": null,
+      "wait": null,
+      "phys": 2755,
+      "elem": 9695
+     }
+    ]
+   },
+   "plain": {
+    "skill": "Ice Strike",
+    "kind": "army",
+    "reach": 1,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": true,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 2476.3,
+      "alive": 5509,
+      "each": 0.441,
+      "mana": 824,
+      "regen": 49.4,
+      "dry": null,
+      "wait": null,
+      "phys": 2389,
+      "elem": 8367
+     },
+     {
+      "key": "tough",
+      "d": 2118.6,
+      "alive": 6367,
+      "each": 0.441,
+      "mana": 824,
+      "regen": 46.1,
+      "dry": null,
+      "wait": null,
+      "phys": 2755,
+      "elem": 9695
+     }
+    ]
+   }
+  },
+  {
+   "slug": "boneshatter",
+   "name": "Boneshatter",
+   "base": 810.6,
+   "second": 0.97,
+   "weapon": "two-handed mace",
+   "floor": true,
+   "supports": [
+    "Brutality II",
+    "Concentrated Area",
+    "Chaos Attunement",
+    "Heightened Accuracy I"
+   ],
+   "rated": {
+    "skill": "Boneshatter",
+    "kind": "army",
+    "reach": 1,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": true,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 7745.6,
+      "alive": 5509,
+      "each": 1.283,
+      "mana": 824,
+      "regen": 49.4,
+      "dry": null,
+      "wait": null,
+      "phys": 2389,
+      "elem": 8367
+     },
+     {
+      "key": "tough",
+      "d": 6626.9,
+      "alive": 6367,
+      "each": 1.283,
+      "mana": 824,
+      "regen": 46.1,
+      "dry": null,
+      "wait": null,
+      "phys": 2755,
+      "elem": 9695
+     }
+    ]
+   },
+   "plain": {
+    "skill": "Boneshatter",
+    "kind": "army",
+    "reach": 1,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": true,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 2444.7,
+      "alive": 5509,
+      "each": 1.283,
+      "mana": 824,
+      "regen": 49.4,
+      "dry": null,
+      "wait": null,
+      "phys": 2389,
+      "elem": 8367
+     },
+     {
+      "key": "tough",
+      "d": 2091.6,
+      "alive": 6367,
+      "each": 1.283,
+      "mana": 824,
+      "regen": 46.1,
+      "dry": null,
+      "wait": null,
+      "phys": 2755,
+      "elem": 9695
+     }
+    ]
+   }
+  },
+  {
+   "slug": "storm-wave",
+   "name": "Storm Wave",
+   "base": 800.4,
+   "second": 0.95,
+   "weapon": "quarterstaff",
+   "floor": false,
+   "supports": [
+    "Elemental Penetration",
+    "Concentrated Area",
+    "Chaos Attunement",
+    "Lightning Attunement"
+   ],
+   "rated": {
+    "skill": "Storm Wave",
+    "kind": "army",
+    "reach": 3,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": false,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 7648.3,
+      "alive": 5509,
+      "each": 0.823,
+      "mana": 824,
+      "regen": 49.4,
+      "dry": null,
+      "wait": null,
+      "phys": 2389,
+      "elem": 8367
+     },
+     {
+      "key": "tough",
+      "d": 6543.6,
+      "alive": 6367,
+      "each": 0.823,
+      "mana": 824,
+      "regen": 46.1,
+      "dry": null,
+      "wait": null,
+      "phys": 2755,
+      "elem": 9695
+     }
+    ]
+   },
+   "plain": {
+    "skill": "Storm Wave",
+    "kind": "army",
+    "reach": 3,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": false,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 2430.1,
+      "alive": 5509,
+      "each": 0.823,
+      "mana": 824,
+      "regen": 49.4,
+      "dry": null,
+      "wait": null,
+      "phys": 2389,
+      "elem": 8367
+     },
+     {
+      "key": "tough",
+      "d": 2079.1,
+      "alive": 6367,
+      "each": 0.823,
+      "mana": 824,
+      "regen": 46.1,
+      "dry": null,
+      "wait": null,
+      "phys": 2755,
+      "elem": 9695
+     }
+    ]
+   }
+  },
+  {
+   "slug": "falling-thunder",
+   "name": "Falling Thunder",
+   "base": 753.7,
+   "second": 0.93,
+   "weapon": "quarterstaff",
+   "floor": false,
+   "supports": [
+    "Chaos Attunement",
+    "Concentrated Area",
+    "Elemental Penetration",
+    "Lightning Attunement"
+   ],
+   "rated": {
+    "skill": "Falling Thunder",
+    "kind": "army",
+    "reach": 4,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": false,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 7202.3,
+      "alive": 5509,
+      "each": 1.029,
+      "mana": 824,
+      "regen": 49.4,
+      "dry": null,
+      "wait": null,
+      "phys": 2389,
+      "elem": 8367
+     },
+     {
+      "key": "tough",
+      "d": 6162.0,
+      "alive": 6367,
+      "each": 1.029,
+      "mana": 824,
+      "regen": 46.1,
+      "dry": null,
+      "wait": null,
+      "phys": 2755,
+      "elem": 9695
+     }
+    ]
+   },
+   "plain": {
+    "skill": "Falling Thunder",
+    "kind": "army",
+    "reach": 4,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": false,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 2240.5,
+      "alive": 5509,
+      "each": 1.029,
+      "mana": 824,
+      "regen": 49.4,
+      "dry": null,
+      "wait": null,
+      "phys": 2389,
+      "elem": 8367
+     },
+     {
+      "key": "tough",
+      "d": 1916.9,
+      "alive": 6367,
+      "each": 1.029,
+      "mana": 824,
+      "regen": 46.1,
+      "dry": null,
+      "wait": null,
+      "phys": 2755,
+      "elem": 9695
+     }
+    ]
+   }
+  },
+  {
+   "slug": "staggering-palm",
+   "name": "Staggering Palm",
+   "base": 748.1,
+   "second": 0.99,
+   "weapon": "quarterstaff",
+   "floor": false,
+   "supports": [
+    "Chaos Attunement",
+    "Concentrated Area",
+    "Brutality II",
+    "Close Combat I"
+   ],
+   "rated": {
+    "skill": "Staggering Palm",
+    "kind": "army",
+    "reach": 1,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": false,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 7148.6,
+      "alive": 5509,
+      "each": 0.823,
+      "mana": 824,
+      "regen": 49.4,
+      "dry": null,
+      "wait": null,
+      "phys": 2389,
+      "elem": 8367
+     },
+     {
+      "key": "tough",
+      "d": 6116.1,
+      "alive": 6367,
+      "each": 0.823,
+      "mana": 824,
+      "regen": 46.1,
+      "dry": null,
+      "wait": null,
+      "phys": 2755,
+      "elem": 9695
+     }
+    ]
+   },
+   "plain": {
+    "skill": "Staggering Palm",
+    "kind": "army",
+    "reach": 1,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": false,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 2005.0,
+      "alive": 5509,
+      "each": 0.823,
+      "mana": 824,
+      "regen": 49.4,
+      "dry": null,
+      "wait": null,
+      "phys": 2389,
+      "elem": 8367
+     },
+     {
+      "key": "tough",
+      "d": 1715.4,
+      "alive": 6367,
+      "each": 0.823,
+      "mana": 824,
+      "regen": 46.1,
+      "dry": null,
+      "wait": null,
+      "phys": 2755,
+      "elem": 9695
+     }
+    ]
+   }
+  },
+  {
+   "slug": "viper-strike",
+   "name": "Viper Strike",
+   "base": 669.7,
+   "second": 0.94,
+   "weapon": "dagger",
+   "floor": true,
+   "supports": [
+    "Chaos Attunement",
+    "Escalating Poison",
+    "Concentrated Area",
+    "Brutality II"
+   ],
+   "rated": {
+    "skill": "Viper Strike",
+    "kind": "army",
+    "reach": 1,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": true,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 6399.9,
+      "alive": 5509,
+      "each": 0.56,
+      "mana": 824,
+      "regen": 49.4,
+      "dry": null,
+      "wait": null,
+      "phys": 2389,
+      "elem": 8367
+     },
+     {
+      "key": "tough",
+      "d": 5475.6,
+      "alive": 6367,
+      "each": 0.56,
+      "mana": 824,
+      "regen": 46.1,
+      "dry": null,
+      "wait": null,
+      "phys": 2755,
+      "elem": 9695
+     }
+    ]
+   },
+   "plain": {
+    "skill": "Viper Strike",
+    "kind": "army",
+    "reach": 1,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": true,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 2164.5,
+      "alive": 5509,
+      "each": 0.56,
+      "mana": 824,
+      "regen": 49.4,
+      "dry": null,
+      "wait": null,
+      "phys": 2389,
+      "elem": 8367
+     },
+     {
+      "key": "tough",
+      "d": 1851.9,
+      "alive": 6367,
+      "each": 0.56,
+      "mana": 824,
+      "regen": 46.1,
+      "dry": null,
+      "wait": null,
+      "phys": 2755,
+      "elem": 9695
+     }
+    ]
+   }
+  },
+  {
+   "slug": "fangs-of-frost",
+   "name": "Fangs of Frost",
+   "base": 668.2,
+   "second": 0.95,
+   "weapon": "spear",
+   "floor": true,
+   "supports": [
+    "Elemental Penetration",
+    "Concentrated Area",
+    "Chaos Attunement",
+    "Cold Attunement"
+   ],
+   "rated": {
+    "skill": "Fangs of Frost",
+    "kind": "army",
+    "reach": 1,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": true,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 6385.6,
+      "alive": 5509,
+      "each": 0.7,
+      "mana": 824,
+      "regen": 49.4,
+      "dry": null,
+      "wait": null,
+      "phys": 2389,
+      "elem": 8367
+     },
+     {
+      "key": "tough",
+      "d": 5463.3,
+      "alive": 6367,
+      "each": 0.7,
+      "mana": 824,
+      "regen": 46.1,
+      "dry": null,
+      "wait": null,
+      "phys": 2755,
+      "elem": 9695
+     }
+    ]
+   },
+   "plain": {
+    "skill": "Fangs of Frost",
+    "kind": "army",
+    "reach": 1,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": true,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 2029.1,
+      "alive": 5509,
+      "each": 0.7,
+      "mana": 824,
+      "regen": 49.4,
+      "dry": null,
+      "wait": null,
+      "phys": 2389,
+      "elem": 8367
+     },
+     {
+      "key": "tough",
+      "d": 1736.0,
+      "alive": 6367,
+      "each": 0.7,
+      "mana": 824,
+      "regen": 46.1,
+      "dry": null,
+      "wait": null,
+      "phys": 2755,
+      "elem": 9695
+     }
+    ]
+   }
+  },
+  {
+   "slug": "cull-the-weak",
+   "name": "Cull The Weak",
+   "base": 652.6,
+   "second": 0.99,
+   "weapon": "spear",
+   "floor": false,
+   "supports": [
+    "Chaos Attunement",
+    "Concentrated Area",
+    "Brutality II",
+    "Close Combat I"
+   ],
+   "rated": {
+    "skill": "Cull The Weak",
+    "kind": "army",
+    "reach": 1,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": false,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 6236.4,
+      "alive": 5509,
+      "each": 0.794,
+      "mana": 824,
+      "regen": 49.4,
+      "dry": null,
+      "wait": null,
+      "phys": 2389,
+      "elem": 8367
+     },
+     {
+      "key": "tough",
+      "d": 5335.7,
+      "alive": 6367,
+      "each": 0.794,
+      "mana": 824,
+      "regen": 46.1,
+      "dry": null,
+      "wait": null,
+      "phys": 2755,
+      "elem": 9695
+     }
+    ]
+   },
+   "plain": {
+    "skill": "Cull The Weak",
+    "kind": "army",
+    "reach": 1,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": false,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 1681.1,
+      "alive": 5509,
+      "each": 0.794,
+      "mana": 824,
+      "regen": 49.4,
+      "dry": null,
+      "wait": null,
+      "phys": 2389,
+      "elem": 8367
+     },
+     {
+      "key": "tough",
+      "d": 1438.3,
+      "alive": 6367,
+      "each": 0.794,
+      "mana": 824,
+      "regen": 46.1,
+      "dry": null,
+      "wait": null,
+      "phys": 2755,
+      "elem": 9695
+     }
+    ]
+   }
+  },
+  {
+   "slug": "hand-of-chayula",
+   "name": "Hand of Chayula",
+   "base": 647.7,
+   "second": 1.04,
+   "weapon": "quarterstaff",
+   "floor": false,
+   "supports": [
+    "Concentrated Area",
+    "Chaos Attunement",
+    "Rapid Attacks I"
+   ],
+   "rated": {
+    "skill": "Hand of Chayula",
+    "kind": "army",
+    "reach": 1,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": false,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 6189.3,
+      "alive": 5509,
+      "each": 0.972,
+      "mana": 824,
+      "regen": 49.4,
+      "dry": null,
+      "wait": null,
+      "phys": 2389,
+      "elem": 8367
+     },
+     {
+      "key": "tough",
+      "d": 5295.4,
+      "alive": 6367,
+      "each": 0.972,
+      "mana": 824,
+      "regen": 46.1,
+      "dry": null,
+      "wait": null,
+      "phys": 2755,
+      "elem": 9695
+     }
+    ]
+   },
+   "plain": {
+    "skill": "Hand of Chayula",
+    "kind": "army",
+    "reach": 1,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": false,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 2836.5,
+      "alive": 5509,
+      "each": 1.117,
+      "mana": 824,
+      "regen": 49.4,
+      "dry": null,
+      "wait": null,
+      "phys": 2389,
+      "elem": 8367
+     },
+     {
+      "key": "tough",
+      "d": 2426.8,
+      "alive": 6367,
+      "each": 1.117,
+      "mana": 824,
+      "regen": 46.1,
+      "dry": null,
+      "wait": null,
+      "phys": 2755,
+      "elem": 9695
+     }
+    ]
+   }
+  },
+  {
+   "slug": "wind-blast",
+   "name": "Wind Blast",
+   "base": 646.8,
+   "second": 0.98,
+   "weapon": "quarterstaff",
+   "floor": false,
+   "supports": [
+    "Chaos Attunement",
+    "Concentrated Area",
+    "Brutality II",
+    "Heightened Accuracy I"
+   ],
+   "rated": {
+    "skill": "Wind Blast",
+    "kind": "army",
+    "reach": 4,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": false,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 6180.4,
+      "alive": 5509,
+      "each": 0.823,
+      "mana": 824,
+      "regen": 49.4,
+      "dry": null,
+      "wait": null,
+      "phys": 2389,
+      "elem": 8367
+     },
+     {
+      "key": "tough",
+      "d": 5287.7,
+      "alive": 6367,
+      "each": 0.823,
+      "mana": 824,
+      "regen": 46.1,
+      "dry": null,
+      "wait": null,
+      "phys": 2755,
+      "elem": 9695
+     }
+    ]
+   },
+   "plain": {
+    "skill": "Wind Blast",
+    "kind": "army",
+    "reach": 4,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": false,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 1763.7,
+      "alive": 5509,
+      "each": 0.823,
+      "mana": 824,
+      "regen": 49.4,
+      "dry": null,
+      "wait": null,
+      "phys": 2389,
+      "elem": 8367
+     },
+     {
+      "key": "tough",
+      "d": 1509.0,
+      "alive": 6367,
+      "each": 0.823,
+      "mana": 824,
+      "regen": 46.1,
+      "dry": null,
+      "wait": null,
+      "phys": 2755,
+      "elem": 9695
+     }
+    ]
+   }
+  },
+  {
+   "slug": "charged-slash",
+   "name": "Charged Slash",
+   "base": 627.8,
+   "second": 0.95,
+   "weapon": "two-handed sword",
+   "floor": true,
+   "supports": [
+    "Elemental Penetration",
+    "Chaos Attunement",
+    "Concentrated Area",
+    "Lightning Attunement"
+   ],
+   "rated": {
+    "skill": "Charged Slash",
+    "kind": "army",
+    "reach": 2,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": true,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 5998.7,
+      "alive": 5509,
+      "each": 0.604,
+      "mana": 824,
+      "regen": 49.4,
+      "dry": null,
+      "wait": null,
+      "phys": 2389,
+      "elem": 8367
+     },
+     {
+      "key": "tough",
+      "d": 5132.2,
+      "alive": 6367,
+      "each": 0.604,
+      "mana": 824,
+      "regen": 46.1,
+      "dry": null,
+      "wait": null,
+      "phys": 2755,
+      "elem": 9695
+     }
+    ]
+   },
+   "plain": {
+    "skill": "Charged Slash",
+    "kind": "army",
+    "reach": 2,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": true,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 1902.0,
+      "alive": 5509,
+      "each": 0.604,
+      "mana": 824,
+      "regen": 49.4,
+      "dry": null,
+      "wait": null,
+      "phys": 2389,
+      "elem": 8367
+     },
+     {
+      "key": "tough",
+      "d": 1627.3,
+      "alive": 6367,
+      "each": 0.604,
+      "mana": 824,
+      "regen": 46.1,
+      "dry": null,
+      "wait": null,
+      "phys": 2755,
+      "elem": 9695
+     }
+    ]
+   }
+  },
+  {
+   "slug": "siphoning-strike",
+   "name": "Siphoning Strike",
+   "base": 623.2,
+   "second": 0.98,
+   "weapon": "quarterstaff",
+   "floor": true,
+   "supports": [
+    "Chaos Attunement",
+    "Concentrated Area",
+    "Brutality II",
+    "Heightened Accuracy I"
+   ],
+   "rated": {
+    "skill": "Siphoning Strike",
+    "kind": "army",
+    "reach": 1,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": true,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 5955.5,
+      "alive": 5509,
+      "each": 0.617,
+      "mana": 824,
+      "regen": 49.4,
+      "dry": null,
+      "wait": null,
+      "phys": 2389,
+      "elem": 8367
+     },
+     {
+      "key": "tough",
+      "d": 5095.4,
+      "alive": 6367,
+      "each": 0.617,
+      "mana": 824,
+      "regen": 46.1,
+      "dry": null,
+      "wait": null,
+      "phys": 2755,
+      "elem": 9695
+     }
+    ]
+   },
+   "plain": {
+    "skill": "Siphoning Strike",
+    "kind": "army",
+    "reach": 1,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": true,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 1603.6,
+      "alive": 5509,
+      "each": 0.617,
+      "mana": 824,
+      "regen": 49.4,
+      "dry": null,
+      "wait": null,
+      "phys": 2389,
+      "elem": 8367
+     },
+     {
+      "key": "tough",
+      "d": 1372.0,
+      "alive": 6367,
+      "each": 0.617,
+      "mana": 824,
+      "regen": 46.1,
+      "dry": null,
+      "wait": null,
+      "phys": 2755,
+      "elem": 9695
+     }
+    ]
+   }
+  },
+  {
+   "slug": "vaulting-impact",
+   "name": "Vaulting Impact",
+   "base": 592.8,
+   "second": 0.98,
+   "weapon": "quarterstaff",
+   "floor": false,
+   "supports": [
+    "Brutality II",
+    "Concentrated Area",
+    "Chaos Attunement",
+    "Heightened Accuracy I"
+   ],
+   "rated": {
+    "skill": "Vaulting Impact",
+    "kind": "army",
+    "reach": 1.7,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": false,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 5664.2,
+      "alive": 5509,
+      "each": 1.617,
+      "mana": 824,
+      "regen": 49.4,
+      "dry": null,
+      "wait": null,
+      "phys": 2389,
+      "elem": 8367
+     },
+     {
+      "key": "tough",
+      "d": 4846.1,
+      "alive": 6367,
+      "each": 1.617,
+      "mana": 824,
+      "regen": 46.1,
+      "dry": null,
+      "wait": null,
+      "phys": 2755,
+      "elem": 9695
+     }
+    ]
+   },
+   "plain": {
+    "skill": "Vaulting Impact",
+    "kind": "army",
+    "reach": 1.7,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": false,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 1782.9,
+      "alive": 5509,
+      "each": 1.617,
+      "mana": 824,
+      "regen": 49.4,
+      "dry": null,
+      "wait": null,
+      "phys": 2389,
+      "elem": 8367
+     },
+     {
+      "key": "tough",
+      "d": 1525.4,
+      "alive": 6367,
+      "each": 1.617,
+      "mana": 824,
+      "regen": 46.1,
+      "dry": null,
+      "wait": null,
+      "phys": 2755,
+      "elem": 9695
+     }
+    ]
+   }
+  },
+  {
+   "slug": "tempest-flurry",
+   "name": "Tempest Flurry",
+   "base": 550.8,
+   "second": 0.93,
+   "weapon": "quarterstaff",
+   "floor": true,
+   "supports": [
+    "Chaos Attunement",
+    "Concentrated Area",
+    "Elemental Penetration",
+    "Lightning Attunement"
+   ],
+   "rated": {
+    "skill": "Tempest Flurry",
+    "kind": "army",
+    "reach": 1,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": true,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 5263.7,
+      "alive": 5509,
+      "each": 0.441,
+      "mana": 824,
+      "regen": 49.4,
+      "dry": null,
+      "wait": null,
+      "phys": 2389,
+      "elem": 8367
+     },
+     {
+      "key": "tough",
+      "d": 4503.5,
+      "alive": 6367,
+      "each": 0.441,
+      "mana": 824,
+      "regen": 46.1,
+      "dry": null,
+      "wait": null,
+      "phys": 2755,
+      "elem": 9695
+     }
+    ]
+   },
+   "plain": {
+    "skill": "Tempest Flurry",
+    "kind": "army",
+    "reach": 1,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": true,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 1650.9,
+      "alive": 5509,
+      "each": 0.441,
+      "mana": 824,
+      "regen": 49.4,
+      "dry": null,
+      "wait": null,
+      "phys": 2389,
+      "elem": 8367
+     },
+     {
+      "key": "tough",
+      "d": 1412.4,
+      "alive": 6367,
+      "each": 0.441,
+      "mana": 824,
+      "regen": 46.1,
+      "dry": null,
+      "wait": null,
+      "phys": 2755,
+      "elem": 9695
+     }
+    ]
+   }
+  },
+  {
+   "slug": "volcanic-fissure",
+   "name": "Volcanic Fissure",
+   "base": 546.4,
+   "second": 0.95,
+   "weapon": "two-handed mace",
+   "floor": false,
+   "supports": [
+    "Elemental Penetration",
+    "Concentrated Area",
+    "Chaos Attunement",
+    "Fire Attunement"
+   ],
+   "rated": {
+    "skill": "Volcanic Fissure",
+    "kind": "army",
+    "reach": 4,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": false,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 5221.5,
+      "alive": 5509,
+      "each": 0.983,
+      "mana": 824,
+      "regen": 49.4,
+      "dry": null,
+      "wait": null,
+      "phys": 2389,
+      "elem": 8367
+     },
+     {
+      "key": "tough",
+      "d": 4467.3,
+      "alive": 6367,
+      "each": 0.983,
+      "mana": 824,
+      "regen": 46.1,
+      "dry": null,
+      "wait": null,
+      "phys": 2755,
+      "elem": 9695
+     }
+    ]
+   },
+   "plain": {
+    "skill": "Volcanic Fissure",
+    "kind": "army",
+    "reach": 4,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": false,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 1658.3,
+      "alive": 5509,
+      "each": 0.983,
+      "mana": 824,
+      "regen": 49.4,
+      "dry": null,
+      "wait": null,
+      "phys": 2389,
+      "elem": 8367
+     },
+     {
+      "key": "tough",
+      "d": 1418.8,
+      "alive": 6367,
+      "each": 0.983,
+      "mana": 824,
+      "regen": 46.1,
+      "dry": null,
+      "wait": null,
+      "phys": 2755,
+      "elem": 9695
+     }
+    ]
+   }
+  },
+  {
+   "slug": "armour-breaker",
+   "name": "Armour Breaker",
+   "base": 457.8,
+   "second": 0.97,
+   "weapon": "two-handed mace",
+   "floor": false,
+   "supports": [
+    "Chaos Attunement",
+    "Concentrated Area",
+    "Brutality II",
+    "Heightened Accuracy I"
+   ],
+   "rated": {
+    "skill": "Armour Breaker",
+    "kind": "army",
+    "reach": 1,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": false,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 4374.5,
+      "alive": 5509,
+      "each": 0.983,
+      "mana": 824,
+      "regen": 49.4,
+      "dry": null,
+      "wait": null,
+      "phys": 2389,
+      "elem": 8367
+     },
+     {
+      "key": "tough",
+      "d": 3742.6,
+      "alive": 6367,
+      "each": 0.983,
+      "mana": 824,
+      "regen": 46.1,
+      "dry": null,
+      "wait": null,
+      "phys": 2755,
+      "elem": 9695
+     }
+    ]
+   },
+   "plain": {
+    "skill": "Armour Breaker",
+    "kind": "army",
+    "reach": 1,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": false,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 1200.8,
+      "alive": 5509,
+      "each": 0.983,
+      "mana": 824,
+      "regen": 49.4,
+      "dry": null,
+      "wait": null,
+      "phys": 2389,
+      "elem": 8367
+     },
+     {
+      "key": "tough",
+      "d": 1027.4,
+      "alive": 6367,
+      "each": 0.983,
+      "mana": 824,
+      "regen": 46.1,
+      "dry": null,
+      "wait": null,
+      "phys": 2755,
+      "elem": 9695
+     }
+    ]
+   }
+  },
+  {
+   "slug": "wave-of-frost",
+   "name": "Wave of Frost",
+   "base": 429.2,
+   "second": 0.95,
+   "weapon": "quarterstaff",
+   "floor": false,
+   "supports": [
+    "Elemental Penetration",
+    "Concentrated Area",
+    "Chaos Attunement",
+    "Cold Attunement"
+   ],
+   "rated": {
+    "skill": "Wave of Frost",
+    "kind": "army",
+    "reach": 4,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": false,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 4101.2,
+      "alive": 5509,
+      "each": 1.122,
+      "mana": 824,
+      "regen": 49.4,
+      "dry": null,
+      "wait": null,
+      "phys": 2389,
+      "elem": 8367
+     },
+     {
+      "key": "tough",
+      "d": 3508.8,
+      "alive": 6367,
+      "each": 1.122,
+      "mana": 824,
+      "regen": 46.1,
+      "dry": null,
+      "wait": null,
+      "phys": 2755,
+      "elem": 9695
+     }
+    ]
+   },
+   "plain": {
+    "skill": "Wave of Frost",
+    "kind": "army",
+    "reach": 4,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": false,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 1300.0,
+      "alive": 5509,
+      "each": 1.122,
+      "mana": 824,
+      "regen": 49.4,
+      "dry": null,
+      "wait": null,
+      "phys": 2389,
+      "elem": 8367
+     },
+     {
+      "key": "tough",
+      "d": 1112.2,
+      "alive": 6367,
+      "each": 1.122,
+      "mana": 824,
+      "regen": 46.1,
+      "dry": null,
+      "wait": null,
+      "phys": 2755,
+      "elem": 9695
+     }
+    ]
+   }
+  },
+  {
+   "slug": "cyclone",
+   "name": "Cyclone",
+   "base": 412.9,
+   "second": 0.99,
+   "weapon": "two-handed sword",
+   "floor": false,
+   "supports": [
+    "Chaos Attunement",
+    "Concentrated Area",
+    "Cold Attunement",
+    "Heightened Accuracy I"
+   ],
+   "rated": {
+    "skill": "Cyclone",
+    "kind": "army",
+    "reach": 4,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": false,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 3945.1,
+      "alive": 5509,
+      "each": 0.21,
+      "mana": 824,
+      "regen": 49.4,
+      "dry": null,
+      "wait": null,
+      "phys": 2389,
+      "elem": 8367
+     },
+     {
+      "key": "tough",
+      "d": 3375.3,
+      "alive": 6367,
+      "each": 0.21,
+      "mana": 824,
+      "regen": 46.1,
+      "dry": null,
+      "wait": null,
+      "phys": 2755,
+      "elem": 9695
+     }
+    ]
+   },
+   "plain": {
+    "skill": "Cyclone",
+    "kind": "army",
+    "reach": 4,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": false,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 1115.3,
+      "alive": 5509,
+      "each": 0.21,
+      "mana": 824,
+      "regen": 49.4,
+      "dry": null,
+      "wait": null,
+      "phys": 2389,
+      "elem": 8367
+     },
+     {
+      "key": "tough",
+      "d": 954.2,
+      "alive": 6367,
+      "each": 0.21,
+      "mana": 824,
+      "regen": 46.1,
+      "dry": null,
+      "wait": null,
+      "phys": 2755,
+      "elem": 9695
+     }
+    ]
+   }
+  },
+  {
+   "slug": "engage",
+   "name": "Engage",
+   "base": 398.8,
+   "second": 0.99,
+   "weapon": "two-handed sword",
+   "floor": true,
+   "supports": [
+    "Chaos Attunement",
+    "Concentrated Area",
+    "Brutality II",
+    "Close Combat I"
+   ],
+   "rated": {
+    "skill": "Engage",
+    "kind": "army",
+    "reach": 1,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": true,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 3810.8,
+      "alive": 5509,
+      "each": 0.694,
+      "mana": 824,
+      "regen": 49.4,
+      "dry": null,
+      "wait": null,
+      "phys": 2389,
+      "elem": 8367
+     },
+     {
+      "key": "tough",
+      "d": 3260.4,
+      "alive": 6367,
+      "each": 0.694,
+      "mana": 824,
+      "regen": 46.1,
+      "dry": null,
+      "wait": null,
+      "phys": 2755,
+      "elem": 9695
+     }
+    ]
+   },
+   "plain": {
+    "skill": "Engage",
+    "kind": "army",
+    "reach": 1,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": true,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 968.0,
+      "alive": 5509,
+      "each": 0.694,
+      "mana": 824,
+      "regen": 49.4,
+      "dry": null,
+      "wait": null,
+      "phys": 2389,
+      "elem": 8367
+     },
+     {
+      "key": "tough",
+      "d": 828.2,
+      "alive": 6367,
+      "each": 0.694,
+      "mana": 824,
+      "regen": 46.1,
+      "dry": null,
+      "wait": null,
+      "phys": 2755,
+      "elem": 9695
+     }
+    ]
+   }
+  },
+  {
+   "slug": "earthshatter",
+   "name": "Earthshatter",
+   "base": 378.0,
+   "second": 0.97,
+   "weapon": "two-handed mace",
+   "floor": false,
+   "supports": [
+    "Chaos Attunement",
+    "Concentrated Area",
+    "Brutality II",
+    "Heightened Accuracy I"
+   ],
+   "rated": {
+    "skill": "Earthshatter",
+    "kind": "army",
+    "reach": 3,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": false,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 3612.3,
+      "alive": 5509,
+      "each": 0.933,
+      "mana": 824,
+      "regen": 49.4,
+      "dry": null,
+      "wait": null,
+      "phys": 2389,
+      "elem": 8367
+     },
+     {
+      "key": "tough",
+      "d": 3090.6,
+      "alive": 6367,
+      "each": 0.933,
+      "mana": 824,
+      "regen": 46.1,
+      "dry": null,
+      "wait": null,
+      "phys": 2755,
+      "elem": 9695
+     }
+    ]
+   },
+   "plain": {
+    "skill": "Earthshatter",
+    "kind": "army",
+    "reach": 3,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": false,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 945.1,
+      "alive": 5509,
+      "each": 0.933,
+      "mana": 824,
+      "regen": 49.4,
+      "dry": null,
+      "wait": null,
+      "phys": 2389,
+      "elem": 8367
+     },
+     {
+      "key": "tough",
+      "d": 808.6,
+      "alive": 6367,
+      "each": 0.933,
+      "mana": 824,
+      "regen": 46.1,
+      "dry": null,
+      "wait": null,
+      "phys": 2755,
+      "elem": 9695
+     }
+    ]
+   }
+  },
+  {
+   "slug": "vipers-bite",
+   "name": "Viper's Bite",
+   "base": 374.9,
+   "second": 0.97,
+   "weapon": "dagger",
+   "floor": true,
+   "supports": [
+    "Chaos Attunement",
+    "Concentrated Area",
+    "Brutality II",
+    "Heightened Accuracy I"
+   ],
+   "rated": {
+    "skill": "Viper's Bite",
+    "kind": "army",
+    "reach": 1,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": true,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 3582.5,
+      "alive": 5509,
+      "each": 0.68,
+      "mana": 824,
+      "regen": 49.4,
+      "dry": null,
+      "wait": null,
+      "phys": 2389,
+      "elem": 8367
+     },
+     {
+      "key": "tough",
+      "d": 3065.0,
+      "alive": 6367,
+      "each": 0.68,
+      "mana": 824,
+      "regen": 46.1,
+      "dry": null,
+      "wait": null,
+      "phys": 2755,
+      "elem": 9695
+     }
+    ]
+   },
+   "plain": {
+    "skill": "Viper's Bite",
+    "kind": "army",
+    "reach": 1,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": true,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 911.8,
+      "alive": 5509,
+      "each": 0.68,
+      "mana": 824,
+      "regen": 49.4,
+      "dry": null,
+      "wait": null,
+      "phys": 2389,
+      "elem": 8367
+     },
+     {
+      "key": "tough",
+      "d": 780.1,
+      "alive": 6367,
+      "each": 0.68,
+      "mana": 824,
+      "regen": 46.1,
+      "dry": null,
+      "wait": null,
+      "phys": 2755,
+      "elem": 9695
+     }
+    ]
+   }
+  },
+  {
+   "slug": "thunderous-leap",
+   "name": "Thunderous Leap",
+   "base": 347.9,
+   "second": 0.94,
+   "weapon": "spear",
+   "floor": false,
+   "supports": [
+    "Elemental Penetration",
+    "Chaos Attunement",
+    "Concentrated Area",
+    "Lightning Attunement"
+   ],
+   "rated": {
+    "skill": "Thunderous Leap",
+    "kind": "army",
+    "reach": 2.2,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": false,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 3324.5,
+      "alive": 5509,
+      "each": 1.695,
+      "mana": 824,
+      "regen": 49.4,
+      "dry": null,
+      "wait": null,
+      "phys": 2389,
+      "elem": 8367
+     },
+     {
+      "key": "tough",
+      "d": 2844.3,
+      "alive": 6367,
+      "each": 1.695,
+      "mana": 824,
+      "regen": 46.1,
+      "dry": null,
+      "wait": null,
+      "phys": 2755,
+      "elem": 9695
+     }
+    ]
+   },
+   "plain": {
+    "skill": "Thunderous Leap",
+    "kind": "army",
+    "reach": 2.2,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": false,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 1049.7,
+      "alive": 5509,
+      "each": 1.695,
+      "mana": 824,
+      "regen": 49.4,
+      "dry": null,
+      "wait": null,
+      "phys": 2389,
+      "elem": 8367
+     },
+     {
+      "key": "tough",
+      "d": 898.1,
+      "alive": 6367,
+      "each": 1.695,
+      "mana": 824,
+      "regen": 46.1,
+      "dry": null,
+      "wait": null,
+      "phys": 2755,
+      "elem": 9695
+     }
+    ]
+   }
+  },
+  {
+   "slug": "perforate",
+   "name": "Perforate",
+   "base": 342.7,
+   "second": 0.99,
+   "weapon": "two-handed sword",
+   "floor": true,
+   "supports": [
+    "Chaos Attunement",
+    "Concentrated Area",
+    "Brutality II",
+    "Close Combat I"
+   ],
+   "rated": {
+    "skill": "Perforate",
+    "kind": "army",
+    "reach": 1,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": true,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 3275.0,
+      "alive": 5509,
+      "each": 0.534,
+      "mana": 824,
+      "regen": 49.4,
+      "dry": null,
+      "wait": null,
+      "phys": 2389,
+      "elem": 8367
+     },
+     {
+      "key": "tough",
+      "d": 2802.0,
+      "alive": 6367,
+      "each": 0.534,
+      "mana": 824,
+      "regen": 46.1,
+      "dry": null,
+      "wait": null,
+      "phys": 2755,
+      "elem": 9695
+     }
+    ]
+   },
+   "plain": {
+    "skill": "Perforate",
+    "kind": "army",
+    "reach": 1,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": true,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 877.1,
+      "alive": 5509,
+      "each": 0.534,
+      "mana": 824,
+      "regen": 49.4,
+      "dry": null,
+      "wait": null,
+      "phys": 2389,
+      "elem": 8367
+     },
+     {
+      "key": "tough",
+      "d": 750.4,
+      "alive": 6367,
+      "each": 0.534,
+      "mana": 824,
+      "regen": 46.1,
+      "dry": null,
+      "wait": null,
+      "phys": 2755,
+      "elem": 9695
+     }
+    ]
+   }
+  },
+  {
+   "slug": "whirling-slash",
+   "name": "Whirling Slash",
+   "base": 302.4,
+   "second": 0.99,
+   "weapon": "spear",
+   "floor": true,
+   "supports": [
+    "Chaos Attunement",
+    "Concentrated Area",
+    "Brutality II",
+    "Close Combat I"
+   ],
+   "rated": {
+    "skill": "Whirling Slash",
+    "kind": "army",
+    "reach": 3,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": true,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 2890.0,
+      "alive": 5509,
+      "each": 0.85,
+      "mana": 824,
+      "regen": 49.4,
+      "dry": null,
+      "wait": null,
+      "phys": 2389,
+      "elem": 8367
+     },
+     {
+      "key": "tough",
+      "d": 2472.6,
+      "alive": 6367,
+      "each": 0.85,
+      "mana": 824,
+      "regen": 46.1,
+      "dry": null,
+      "wait": null,
+      "phys": 2755,
+      "elem": 9695
+     }
+    ]
+   },
+   "plain": {
+    "skill": "Whirling Slash",
+    "kind": "army",
+    "reach": 3,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": true,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 721.1,
+      "alive": 5509,
+      "each": 0.85,
+      "mana": 824,
+      "regen": 49.4,
+      "dry": null,
+      "wait": null,
+      "phys": 2389,
+      "elem": 8367
+     },
+     {
+      "key": "tough",
+      "d": 616.9,
+      "alive": 6367,
+      "each": 0.85,
+      "mana": 824,
+      "regen": 46.1,
+      "dry": null,
+      "wait": null,
+      "phys": 2755,
+      "elem": 9695
+     }
+    ]
+   }
+  },
+  {
+   "slug": "sand-scour",
+   "name": "Sand Scour",
+   "base": 293.2,
+   "second": 0.99,
+   "weapon": "two-handed sword",
+   "floor": false,
+   "supports": [
+    "Chaos Attunement",
+    "Concentrated Area",
+    "Brutality II",
+    "Close Combat I"
+   ],
+   "rated": {
+    "skill": "Sand Scour",
+    "kind": "army",
+    "reach": 2,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": false,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 2802.0,
+      "alive": 5509,
+      "each": 0.944,
+      "mana": 824,
+      "regen": 49.4,
+      "dry": null,
+      "wait": null,
+      "phys": 2389,
+      "elem": 8367
+     },
+     {
+      "key": "tough",
+      "d": 2397.3,
+      "alive": 6367,
+      "each": 0.944,
+      "mana": 824,
+      "regen": 46.1,
+      "dry": null,
+      "wait": null,
+      "phys": 2755,
+      "elem": 9695
+     }
+    ]
+   },
+   "plain": {
+    "skill": "Sand Scour",
+    "kind": "army",
+    "reach": 2,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": false,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 711.8,
+      "alive": 5509,
+      "each": 0.944,
+      "mana": 824,
+      "regen": 49.4,
+      "dry": null,
+      "wait": null,
+      "phys": 2389,
+      "elem": 8367
+     },
+     {
+      "key": "tough",
+      "d": 609.0,
+      "alive": 6367,
+      "each": 0.944,
+      "mana": 824,
+      "regen": 46.1,
+      "dry": null,
+      "wait": null,
+      "phys": 2755,
+      "elem": 9695
+     }
+    ]
+   }
+  },
+  {
+   "slug": "earthrend",
+   "name": "Earthrend",
+   "base": 179.0,
+   "second": 0.99,
+   "weapon": "two-handed sword",
+   "floor": true,
+   "supports": [
+    "Chaos Attunement",
+    "Concentrated Area",
+    "Cold Attunement",
+    "Heightened Accuracy I"
+   ],
+   "rated": {
+    "skill": "Earthrend",
+    "kind": "army",
+    "reach": 2,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": true,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 1710.2,
+      "alive": 5509,
+      "each": 0.631,
+      "mana": 824,
+      "regen": 49.4,
+      "dry": null,
+      "wait": null,
+      "phys": 2389,
+      "elem": 8367
+     },
+     {
+      "key": "tough",
+      "d": 1463.2,
+      "alive": 6367,
+      "each": 0.631,
+      "mana": 824,
+      "regen": 46.1,
+      "dry": null,
+      "wait": null,
+      "phys": 2755,
+      "elem": 9695
+     }
+    ]
+   },
+   "plain": {
+    "skill": "Earthrend",
+    "kind": "army",
+    "reach": 2,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": true,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 484.1,
+      "alive": 5509,
+      "each": 0.631,
+      "mana": 824,
+      "regen": 49.4,
+      "dry": null,
+      "wait": null,
+      "phys": 2389,
+      "elem": 8367
+     },
+     {
+      "key": "tough",
+      "d": 414.2,
+      "alive": 6367,
+      "each": 0.631,
+      "mana": 824,
+      "regen": 46.1,
+      "dry": null,
+      "wait": null,
+      "phys": 2755,
+      "elem": 9695
+     }
+    ]
+   }
+  }
+ ],
+ "magus": [
+  {
+   "slug": "flameblast",
+   "name": "Flameblast",
+   "base": 692.9,
+   "second": 0.94,
+   "weapon": "staff",
+   "floor": false,
+   "supports": [
+    "Elemental Penetration",
+    "Concentrated Area",
+    "Chaos Attunement",
+    "Controlled Destruction"
+   ],
+   "unsure": true,
+   "rated": {
+    "skill": "Flameblast",
+    "kind": "army",
+    "reach": 6,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": false,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 5918.4,
+      "alive": 6444,
+      "each": 0.31,
+      "mana": 738,
+      "regen": 41.3,
+      "dry": null,
+      "wait": null,
+      "phys": 3066,
+      "elem": 10950
+     },
+     {
+      "key": "tough",
+      "d": 3588.5,
+      "alive": 9580,
+      "each": 0.31,
+      "mana": 747,
+      "regen": 49,
+      "dry": null,
+      "wait": null,
+      "phys": 4463,
+      "elem": 15938
+     }
+    ]
+   },
+   "plain": {
+    "skill": "Flameblast",
+    "kind": "army",
+    "reach": 6,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": false,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 1890.6,
+      "alive": 6444,
+      "each": 0.31,
+      "mana": 738,
+      "regen": 41.3,
+      "dry": null,
+      "wait": null,
+      "phys": 3066,
+      "elem": 10950
+     },
+     {
+      "key": "tough",
+      "d": 1146.3,
+      "alive": 9580,
+      "each": 0.31,
+      "mana": 747,
+      "regen": 49,
+      "dry": null,
+      "wait": null,
+      "phys": 4463,
+      "elem": 15938
+     }
+    ]
+   }
+  },
+  {
+   "slug": "comet",
+   "name": "Comet",
+   "base": 353.8,
+   "second": 0.94,
+   "weapon": "staff",
+   "floor": true,
+   "supports": [
+    "Elemental Penetration",
+    "Concentrated Area",
+    "Chaos Attunement",
+    "Cold Attunement"
+   ],
+   "rated": {
+    "skill": "Comet",
+    "kind": "army",
+    "reach": 2.4,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": true,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 3021.7,
+      "alive": 6444,
+      "each": 2.4,
+      "mana": 738,
+      "regen": 41.3,
+      "dry": null,
+      "wait": null,
+      "phys": 3066,
+      "elem": 10950
+     },
+     {
+      "key": "tough",
+      "d": 1832.2,
+      "alive": 9580,
+      "each": 2.4,
+      "mana": 747,
+      "regen": 49,
+      "dry": null,
+      "wait": null,
+      "phys": 4463,
+      "elem": 15938
+     }
+    ]
+   },
+   "plain": {
+    "skill": "Comet",
+    "kind": "army",
+    "reach": 2.4,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": true,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 968.9,
+      "alive": 6444,
+      "each": 2.4,
+      "mana": 738,
+      "regen": 41.3,
+      "dry": null,
+      "wait": null,
+      "phys": 3066,
+      "elem": 10950
+     },
+     {
+      "key": "tough",
+      "d": 587.4,
+      "alive": 9580,
+      "each": 2.4,
+      "mana": 747,
+      "regen": 49,
+      "dry": null,
+      "wait": null,
+      "phys": 4463,
+      "elem": 15938
+     }
+    ]
+   }
+  },
+  {
+   "slug": "essence-drain",
+   "name": "Essence Drain",
+   "base": 332.1,
+   "second": 1.13,
+   "weapon": "staff",
+   "floor": false,
+   "supports": [
+    "Swift Affliction I",
+    "Heavy Projectiles II"
+   ],
+   "rated": {
+    "skill": "Essence Drain",
+    "kind": "army",
+    "reach": 4,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": false,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 2836.4,
+      "alive": 6444,
+      "each": 0.8,
+      "mana": 738,
+      "regen": 41.3,
+      "dry": null,
+      "wait": null,
+      "phys": 3066,
+      "elem": 10950
+     },
+     {
+      "key": "tough",
+      "d": 1719.8,
+      "alive": 9580,
+      "each": 0.8,
+      "mana": 747,
+      "regen": 49,
+      "dry": null,
+      "wait": null,
+      "phys": 4463,
+      "elem": 15938
+     }
+    ]
+   },
+   "plain": {
+    "skill": "Essence Drain",
+    "kind": "army",
+    "reach": 4,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": false,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 1672.7,
+      "alive": 6444,
+      "each": 0.8,
+      "mana": 738,
+      "regen": 41.3,
+      "dry": null,
+      "wait": null,
+      "phys": 3066,
+      "elem": 10950
+     },
+     {
+      "key": "tough",
+      "d": 1014.2,
+      "alive": 9580,
+      "each": 0.8,
+      "mana": 747,
+      "regen": 49,
+      "dry": null,
+      "wait": null,
+      "phys": 4463,
+      "elem": 15938
+     }
+    ]
+   }
+  },
+  {
+   "slug": "fireball",
+   "name": "Fireball",
+   "base": 241.6,
+   "second": 0.93,
+   "weapon": "staff",
+   "floor": false,
+   "supports": [
+    "Elemental Penetration",
+    "Concentrated Area",
+    "Chaos Attunement",
+    "Controlled Destruction"
+   ],
+   "rated": {
+    "skill": "Fireball",
+    "kind": "army",
+    "reach": 3,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": false,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 2063.5,
+      "alive": 6444,
+      "each": 1.2,
+      "mana": 738,
+      "regen": 41.3,
+      "dry": null,
+      "wait": null,
+      "phys": 3066,
+      "elem": 10950
+     },
+     {
+      "key": "tough",
+      "d": 1251.2,
+      "alive": 9580,
+      "each": 1.2,
+      "mana": 747,
+      "regen": 49,
+      "dry": null,
+      "wait": null,
+      "phys": 4463,
+      "elem": 15938
+     }
+    ]
+   },
+   "plain": {
+    "skill": "Fireball",
+    "kind": "army",
+    "reach": 3,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": false,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 652.5,
+      "alive": 6444,
+      "each": 1.2,
+      "mana": 738,
+      "regen": 41.3,
+      "dry": null,
+      "wait": null,
+      "phys": 3066,
+      "elem": 10950
+     },
+     {
+      "key": "tough",
+      "d": 395.6,
+      "alive": 9580,
+      "each": 1.2,
+      "mana": 747,
+      "regen": 49,
+      "dry": null,
+      "wait": null,
+      "phys": 4463,
+      "elem": 15938
+     }
+    ]
+   }
+  },
+  {
+   "slug": "arc",
+   "name": "Arc",
+   "base": 229.3,
+   "second": 0.94,
+   "weapon": "staff",
+   "floor": true,
+   "supports": [
+    "Elemental Penetration",
+    "Chaos Attunement",
+    "Elemental Focus",
+    "Lightning Attunement"
+   ],
+   "rated": {
+    "skill": "Arc",
+    "kind": "army",
+    "reach": 6,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": true,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 1958.3,
+      "alive": 6444,
+      "each": 1.1,
+      "mana": 738,
+      "regen": 41.3,
+      "dry": null,
+      "wait": null,
+      "phys": 3066,
+      "elem": 10950
+     },
+     {
+      "key": "tough",
+      "d": 1187.4,
+      "alive": 9580,
+      "each": 1.1,
+      "mana": 747,
+      "regen": 49,
+      "dry": null,
+      "wait": null,
+      "phys": 4463,
+      "elem": 15938
+     }
+    ]
+   },
+   "plain": {
+    "skill": "Arc",
+    "kind": "army",
+    "reach": 6,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": true,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 674.0,
+      "alive": 6444,
+      "each": 1.1,
+      "mana": 738,
+      "regen": 41.3,
+      "dry": null,
+      "wait": null,
+      "phys": 3066,
+      "elem": 10950
+     },
+     {
+      "key": "tough",
+      "d": 408.7,
+      "alive": 9580,
+      "each": 1.1,
+      "mana": 747,
+      "regen": 49,
+      "dry": null,
+      "wait": null,
+      "phys": 4463,
+      "elem": 15938
+     }
+    ]
+   }
+  },
+  {
+   "slug": "bone-cage",
+   "name": "Bone Cage",
+   "base": 228.6,
+   "second": 0.97,
+   "weapon": "staff",
+   "floor": false,
+   "supports": [
+    "Chaos Attunement",
+    "Concentrated Area",
+    "Brutality II",
+    "Controlled Destruction"
+   ],
+   "rated": {
+    "skill": "Bone Cage",
+    "kind": "army",
+    "reach": 2,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": false,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 1952.2,
+      "alive": 6444,
+      "each": 1.0,
+      "mana": 738,
+      "regen": 41.3,
+      "dry": null,
+      "wait": null,
+      "phys": 3066,
+      "elem": 10950
+     },
+     {
+      "key": "tough",
+      "d": 1183.6,
+      "alive": 9580,
+      "each": 1.0,
+      "mana": 747,
+      "regen": 49,
+      "dry": null,
+      "wait": null,
+      "phys": 4463,
+      "elem": 15938
+     }
+    ]
+   },
+   "plain": {
+    "skill": "Bone Cage",
+    "kind": "army",
+    "reach": 2,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": false,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 557.6,
+      "alive": 6444,
+      "each": 1.0,
+      "mana": 738,
+      "regen": 41.3,
+      "dry": null,
+      "wait": null,
+      "phys": 3066,
+      "elem": 10950
+     },
+     {
+      "key": "tough",
+      "d": 338.1,
+      "alive": 9580,
+      "each": 1.0,
+      "mana": 747,
+      "regen": 49,
+      "dry": null,
+      "wait": null,
+      "phys": 4463,
+      "elem": 15938
+     }
+    ]
+   }
+  },
+  {
+   "slug": "frostbolt",
+   "name": "Frostbolt",
+   "base": 194.6,
+   "second": 0.94,
+   "weapon": "staff",
+   "floor": false,
+   "supports": [
+    "Elemental Penetration",
+    "Chaos Attunement",
+    "Cold Attunement",
+    "Elemental Focus"
+   ],
+   "rated": {
+    "skill": "Frostbolt",
+    "kind": "army",
+    "reach": 3,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": false,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 1662.5,
+      "alive": 6444,
+      "each": 0.8,
+      "mana": 738,
+      "regen": 41.3,
+      "dry": null,
+      "wait": null,
+      "phys": 3066,
+      "elem": 10950
+     },
+     {
+      "key": "tough",
+      "d": 1008.0,
+      "alive": 9580,
+      "each": 0.8,
+      "mana": 747,
+      "regen": 49,
+      "dry": null,
+      "wait": null,
+      "phys": 4463,
+      "elem": 15938
+     }
+    ]
+   },
+   "plain": {
+    "skill": "Frostbolt",
+    "kind": "army",
+    "reach": 3,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": false,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 574.1,
+      "alive": 6444,
+      "each": 0.8,
+      "mana": 738,
+      "regen": 41.3,
+      "dry": null,
+      "wait": null,
+      "phys": 3066,
+      "elem": 10950
+     },
+     {
+      "key": "tough",
+      "d": 348.1,
+      "alive": 9580,
+      "each": 0.8,
+      "mana": 747,
+      "regen": 49,
+      "dry": null,
+      "wait": null,
+      "phys": 4463,
+      "elem": 15938
+     }
+    ]
+   }
+  },
+  {
+   "slug": "ice-nova",
+   "name": "Ice Nova",
+   "base": 153.0,
+   "second": 0.94,
+   "weapon": "staff",
+   "floor": false,
+   "supports": [
+    "Elemental Penetration",
+    "Concentrated Area",
+    "Chaos Attunement",
+    "Cold Attunement"
+   ],
+   "rated": {
+    "skill": "Ice Nova",
+    "kind": "army",
+    "reach": 3.2,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": false,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 1306.9,
+      "alive": 6444,
+      "each": 1.0,
+      "mana": 738,
+      "regen": 41.3,
+      "dry": null,
+      "wait": null,
+      "phys": 3066,
+      "elem": 10950
+     },
+     {
+      "key": "tough",
+      "d": 792.4,
+      "alive": 9580,
+      "each": 1.0,
+      "mana": 747,
+      "regen": 49,
+      "dry": null,
+      "wait": null,
+      "phys": 4463,
+      "elem": 15938
+     }
+    ]
+   },
+   "plain": {
+    "skill": "Ice Nova",
+    "kind": "army",
+    "reach": 3.2,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": false,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 418.0,
+      "alive": 6444,
+      "each": 1.0,
+      "mana": 738,
+      "regen": 41.3,
+      "dry": null,
+      "wait": null,
+      "phys": 3066,
+      "elem": 10950
+     },
+     {
+      "key": "tough",
+      "d": 253.5,
+      "alive": 9580,
+      "each": 1.0,
+      "mana": 747,
+      "regen": 49,
+      "dry": null,
+      "wait": null,
+      "phys": 4463,
+      "elem": 15938
+     }
+    ]
+   }
+  },
+  {
+   "slug": "tornado",
+   "name": "Tornado",
+   "base": 150.0,
+   "second": 1.13,
+   "weapon": "staff",
+   "floor": false,
+   "supports": [
+    "Swift Affliction I"
+   ],
+   "rated": {
+    "skill": "Tornado",
+    "kind": "army",
+    "reach": 6,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": false,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 1280.8,
+      "alive": 6444,
+      "each": 0.75,
+      "mana": 738,
+      "regen": 41.3,
+      "dry": null,
+      "wait": null,
+      "phys": 3066,
+      "elem": 10950
+     },
+     {
+      "key": "tough",
+      "d": 776.6,
+      "alive": 9580,
+      "each": 0.75,
+      "mana": 747,
+      "regen": 49,
+      "dry": null,
+      "wait": null,
+      "phys": 4463,
+      "elem": 15938
+     }
+    ]
+   },
+   "plain": {
+    "skill": "Tornado",
+    "kind": "army",
+    "reach": 6,
+    "reachFrom": "ours",
+    "radius": null,
+    "moving": 100,
+    "cooldown": 0,
+    "lasts": 0,
+    "carries": null,
+    "also": [],
+    "needs": [],
+    "floor": false,
+    "skip": null,
+    "kept": null,
+    "plans": [
+     {
+      "key": "hard",
+      "d": 871.6,
+      "alive": 6444,
+      "each": 0.75,
+      "mana": 738,
+      "regen": 41.3,
+      "dry": null,
+      "wait": null,
+      "phys": 3066,
+      "elem": 10950
+     },
+     {
+      "key": "tough",
+      "d": 528.5,
+      "alive": 9580,
+      "each": 0.75,
+      "mana": 747,
+      "regen": 49,
+      "dry": null,
+      "wait": null,
+      "phys": 4463,
+      "elem": 15938
+     }
+    ]
+   }
+  }
+ ],
+ "spectres": {
+  "spirit": 256,
+  "measured": 642,
+  "kept": 380,
+  "known": [
+   {
+    "slug": "skeletal-sniper",
+    "name": "Skeletal Sniper",
+    "d": 16374,
+    "count": 8,
+    "rated": {
+     "skill": "Skeletal Sniper",
+     "kind": "army",
+     "reach": 1,
+     "reachFrom": "ours",
+     "radius": null,
+     "moving": 100,
+     "cooldown": 0,
+     "lasts": 0,
+     "carries": null,
+     "also": [
+      "Gas Arrow"
+     ],
+     "needs": [],
+     "floor": false,
+     "skip": null,
+     "kept": 0.59,
+     "plans": [
+      {
+       "key": "hard",
+       "d": 16374.4,
+       "alive": 6114,
+       "each": 1.261,
+       "mana": 820,
+       "regen": 45.9,
+       "dry": null,
+       "wait": null,
+       "phys": 2785,
+       "elem": 9947
+      },
+      {
+       "key": "tough",
+       "d": 8994.0,
+       "alive": 9242,
+       "each": 1.261,
+       "mana": 734,
+       "regen": 41.1,
+       "dry": null,
+       "wait": null,
+       "phys": 4312,
+       "elem": 15401
+      }
+     ]
+    }
+   },
+   {
+    "slug": "skeletal-brute",
+    "name": "Skeletal Brute",
+    "d": 14106,
+    "count": 5,
+    "rated": {
+     "skill": "Skeletal Brute",
+     "kind": "army",
+     "reach": 1,
+     "reachFrom": "ours",
+     "radius": null,
+     "moving": 100,
+     "cooldown": 0,
+     "lasts": 0,
+     "carries": null,
+     "also": [
+      "Shattering Roar"
+     ],
+     "needs": [],
+     "floor": false,
+     "skip": null,
+     "kept": 0.6,
+     "plans": [
+      {
+       "key": "hard",
+       "d": 14105.7,
+       "alive": 7140,
+       "each": 1.471,
+       "mana": 738,
+       "regen": 44.3,
+       "dry": null,
+       "wait": null,
+       "phys": 3376,
+       "elem": 12057
+      },
+      {
+       "key": "tough",
+       "d": 9305.8,
+       "alive": 9366,
+       "each": 1.471,
+       "mana": 747,
+       "regen": 52,
+       "dry": null,
+       "wait": null,
+       "phys": 4367,
+       "elem": 15597
+      }
+     ]
+    }
+   },
+   {
+    "slug": "skeletal-storm-mage",
+    "name": "Skeletal Storm Mage",
+    "d": 10729,
+    "count": 6,
+    "rated": {
+     "skill": "Skeletal Storm Mage",
+     "kind": "army",
+     "reach": 3,
+     "reachFrom": "ours",
+     "radius": null,
+     "moving": 100,
+     "cooldown": 0,
+     "lasts": 0,
+     "carries": null,
+     "also": [
+      "Death Storm"
+     ],
+     "needs": [],
+     "floor": false,
+     "skip": null,
+     "kept": 0.69,
+     "plans": [
+      {
+       "key": "hard",
+       "d": 10729.0,
+       "alive": 7689,
+       "each": 1.202,
+       "mana": 738,
+       "regen": 44.3,
+       "dry": null,
+       "wait": null,
+       "phys": 3620,
+       "elem": 12929
+      },
+      {
+       "key": "tough",
+       "d": 6762.6,
+       "alive": 10128,
+       "each": 1.202,
+       "mana": 734,
+       "regen": 41.1,
+       "dry": null,
+       "wait": null,
+       "phys": 4707,
+       "elem": 16810
+      }
+     ]
+    }
+   },
+   {
+    "slug": "skeletal-arsonist",
+    "name": "Skeletal Arsonist",
+    "d": 9105,
+    "count": 6,
+    "rated": {
+     "skill": "Skeletal Arsonist",
+     "kind": "army",
+     "reach": 2,
+     "reachFrom": "ours",
+     "radius": null,
+     "moving": 100,
+     "cooldown": 0,
+     "lasts": 0,
+     "carries": null,
+     "also": [
+      "Explosive Demise"
+     ],
+     "needs": [],
+     "floor": false,
+     "skip": null,
+     "kept": 0.68,
+     "plans": [
+      {
+       "key": "hard",
+       "d": 9104.9,
+       "alive": 6859,
+       "each": 0.962,
+       "mana": 738,
+       "regen": 41.3,
+       "dry": null,
+       "wait": null,
+       "phys": 3251,
+       "elem": 11610
+      },
+      {
+       "key": "tough",
+       "d": 5625.5,
+       "alive": 9472,
+       "each": 0.962,
+       "mana": 742,
+       "regen": 51.6,
+       "dry": null,
+       "wait": null,
+       "phys": 4414,
+       "elem": 15766
+      }
+     ]
+    }
+   },
+   {
+    "slug": "skeletal-frost-mage",
+    "name": "Skeletal Frost Mage",
+    "d": 8266,
+    "count": 6,
+    "rated": {
+     "skill": "Skeletal Frost Mage",
+     "kind": "army",
+     "reach": 1,
+     "reachFrom": "ours",
+     "radius": null,
+     "moving": 100,
+     "cooldown": 0,
+     "lasts": 0,
+     "carries": null,
+     "also": [
+      "Ice Armour"
+     ],
+     "needs": [],
+     "floor": false,
+     "skip": null,
+     "kept": 0.7,
+     "plans": [
+      {
+       "key": "hard",
+       "d": 8266.0,
+       "alive": 7701,
+       "each": 1.202,
+       "mana": 816,
+       "regen": 49,
+       "dry": null,
+       "wait": null,
+       "phys": 3626,
+       "elem": 12948
+      },
+      {
+       "key": "tough",
+       "d": 4918.9,
+       "alive": 10219,
+       "each": 1.202,
+       "mana": 747,
+       "regen": 49,
+       "dry": null,
+       "wait": null,
+       "phys": 4747,
+       "elem": 16955
+      }
+     ]
+    }
+   }
+  ],
+  "top": [
+   {
+    "name": "Vaal Guard",
+    "spirit": 50,
+    "count": 5,
+    "life": 1907,
+    "attack": "Explosive Grenade",
+    "far": true,
+    "where": [
+     "Library of Kamasa (Act 3)",
+     "Found in Maps",
+     "Utzaal (Act 3)"
+    ],
+    "d": 28368,
+    "supports": [
+     "Concentrated Area",
+     "Feeding Frenzy I",
+     "Brutality II",
+     "Chaos Attunement",
+     "Heavy Projectiles II"
+    ],
+    "tree": "skeletal-brute",
+    "rated": {
+     "skill": "Vaal Guard",
+     "kind": "army",
+     "reach": 2.2,
+     "reachFrom": "ours",
+     "radius": null,
+     "moving": 100,
+     "cooldown": 0,
+     "lasts": 0,
+     "carries": null,
+     "also": [],
+     "needs": [],
+     "floor": false,
+     "skip": null,
+     "kept": null,
+     "plans": [
+      {
+       "key": "hard",
+       "d": 28368.2,
+       "alive": 7140,
+       "each": 1,
+       "mana": 738,
+       "regen": 44.3,
+       "dry": null,
+       "wait": null,
+       "phys": 3376,
+       "elem": 12057
+      },
+      {
+       "key": "tough",
+       "d": 20509.8,
+       "alive": 9366,
+       "each": 1,
+       "mana": 747,
+       "regen": 52,
+       "dry": null,
+       "wait": null,
+       "phys": 4367,
+       "elem": 15597
+      }
+     ]
+    }
+   },
+   {
+    "name": "Sun Clan Scavenger",
+    "spirit": 84,
+    "count": 3,
+    "life": 3814,
+    "attack": "Basic Attack",
+    "far": false,
+    "where": [
+     "Mesa (Map)",
+     "Precursor Tower (Map)",
+     "Savannah (Map)",
+     "The Bone Pits (Act 2)",
+     "Found in Maps",
+     "Vastiri Outskirts (Act 2)",
+     "Wetlands (Map)"
+    ],
+    "d": 17281,
+    "supports": [
+     "Feeding Frenzy I",
+     "Brutality II",
+     "Chaos Attunement",
+     "Rapid Attacks I",
+     "Cold Attunement"
+    ],
+    "tree": "skeletal-brute",
+    "rated": {
+     "skill": "Sun Clan Scavenger",
+     "kind": "army",
+     "reach": 1,
+     "reachFrom": "ours",
+     "radius": null,
+     "moving": 100,
+     "cooldown": 0,
+     "lasts": 0,
+     "carries": null,
+     "also": [],
+     "needs": [],
+     "floor": false,
+     "skip": null,
+     "kept": null,
+     "plans": [
+      {
+       "key": "hard",
+       "d": 17280.7,
+       "alive": 7140,
+       "each": 1,
+       "mana": 738,
+       "regen": 44.3,
+       "dry": null,
+       "wait": null,
+       "phys": 3376,
+       "elem": 12057
+      },
+      {
+       "key": "tough",
+       "d": 11517.8,
+       "alive": 9366,
+       "each": 1,
+       "mana": 747,
+       "regen": 52,
+       "dry": null,
+       "wait": null,
+       "phys": 4367,
+       "elem": 15597
+      }
+     ]
+    }
+   },
+   {
+    "name": "Crag Leaper",
+    "spirit": 34,
+    "count": 7,
+    "life": 1144,
+    "attack": "Basic Attack",
+    "far": false,
+    "where": [
+     "Found in Maps",
+     "Vastiri Outskirts (Act 2)"
+    ],
+    "d": 17079,
+    "supports": [
+     "Feeding Frenzy I",
+     "Brutality II",
+     "Chaos Attunement",
+     "Rapid Attacks I",
+     "Cold Attunement"
+    ],
+    "tree": "skeletal-sniper",
+    "rated": {
+     "skill": "Crag Leaper",
+     "kind": "army",
+     "reach": 1,
+     "reachFrom": "ours",
+     "radius": null,
+     "moving": 100,
+     "cooldown": 0,
+     "lasts": 0,
+     "carries": null,
+     "also": [],
+     "needs": [],
+     "floor": false,
+     "skip": null,
+     "kept": null,
+     "plans": [
+      {
+       "key": "hard",
+       "d": 17078.8,
+       "alive": 6114,
+       "each": 1,
+       "mana": 820,
+       "regen": 45.9,
+       "dry": null,
+       "wait": null,
+       "phys": 2785,
+       "elem": 9947
+      },
+      {
+       "key": "tough",
+       "d": 10953.7,
+       "alive": 9242,
+       "each": 1,
+       "mana": 734,
+       "regen": 41.1,
+       "dry": null,
+       "wait": null,
+       "phys": 4312,
+       "elem": 15401
+      }
+     ]
+    }
+   },
+   {
+    "name": "Serpent Shaman",
+    "spirit": 84,
+    "count": 3,
+    "life": 3623,
+    "attack": "Basic Attack",
+    "far": false,
+    "where": [
+     "Keth (Act 2)",
+     "Ornate Chambers (Map)",
+     "Serpent Clan Stronghold (Act 2)",
+     "The Lost City (Act 2)",
+     "Found in Maps",
+     "Trial of the Sekhemas (Floor 1)",
+     "Trial of the Sekhemas (Floor 3)"
+    ],
+    "d": 16501,
+    "supports": [
+     "Feeding Frenzy I",
+     "Brutality II",
+     "Chaos Attunement",
+     "Rapid Attacks I",
+     "Cold Attunement"
+    ],
+    "tree": "skeletal-brute",
+    "rated": {
+     "skill": "Serpent Shaman",
+     "kind": "army",
+     "reach": 1,
+     "reachFrom": "ours",
+     "radius": null,
+     "moving": 100,
+     "cooldown": 0,
+     "lasts": 0,
+     "carries": null,
+     "also": [],
+     "needs": [],
+     "floor": false,
+     "skip": null,
+     "kept": null,
+     "plans": [
+      {
+       "key": "hard",
+       "d": 16500.6,
+       "alive": 7140,
+       "each": 1,
+       "mana": 738,
+       "regen": 44.3,
+       "dry": null,
+       "wait": null,
+       "phys": 3376,
+       "elem": 12057
+      },
+      {
+       "key": "tough",
+       "d": 10882.3,
+       "alive": 9366,
+       "each": 1,
+       "mana": 747,
+       "regen": 52,
+       "dry": null,
+       "wait": null,
+       "phys": 4367,
+       "elem": 15597
+      }
+     ]
+    }
+   },
+   {
+    "name": "Bearer of Penitence",
+    "spirit": 77,
+    "count": 3,
+    "life": 3432,
+    "attack": "Slam",
+    "far": false,
+    "where": [
+     "Cemetery of the Eternals (Act 1)",
+     "Found in Maps"
+    ],
+    "d": 15426,
+    "supports": [
+     "Feeding Frenzy I",
+     "Brutality II",
+     "Chaos Attunement",
+     "Rapid Attacks I",
+     "Cold Attunement"
+    ],
+    "tree": "skeletal-brute",
+    "rated": {
+     "skill": "Bearer of Penitence",
+     "kind": "army",
+     "reach": 1,
+     "reachFrom": "ours",
+     "radius": null,
+     "moving": 100,
+     "cooldown": 0,
+     "lasts": 0,
+     "carries": null,
+     "also": [],
+     "needs": [],
+     "floor": false,
+     "skip": null,
+     "kept": null,
+     "plans": [
+      {
+       "key": "hard",
+       "d": 15425.7,
+       "alive": 7140,
+       "each": 1,
+       "mana": 738,
+       "regen": 44.3,
+       "dry": null,
+       "wait": null,
+       "phys": 3376,
+       "elem": 12057
+      },
+      {
+       "key": "tough",
+       "d": 10480.1,
+       "alive": 9366,
+       "each": 1,
+       "mana": 747,
+       "regen": 52,
+       "dry": null,
+       "wait": null,
+       "phys": 4367,
+       "elem": 15597
+      }
+     ]
+    }
+   },
+   {
+    "name": "Burdened Wretch",
+    "spirit": 59,
+    "count": 4,
+    "life": 2383,
+    "attack": "Slam",
+    "far": false,
+    "where": [
+     "Cemetery of the Eternals (Act 1)",
+     "Found in Maps"
+    ],
+    "d": 13962,
+    "supports": [
+     "Feeding Frenzy I",
+     "Brutality II",
+     "Chaos Attunement",
+     "Rapid Attacks I",
+     "Cold Attunement"
+    ],
+    "tree": "skeletal-brute",
+    "rated": {
+     "skill": "Burdened Wretch",
+     "kind": "army",
+     "reach": 1,
+     "reachFrom": "ours",
+     "radius": null,
+     "moving": 100,
+     "cooldown": 0,
+     "lasts": 0,
+     "carries": null,
+     "also": [],
+     "needs": [],
+     "floor": false,
+     "skip": null,
+     "kept": null,
+     "plans": [
+      {
+       "key": "hard",
+       "d": 13962.1,
+       "alive": 7140,
+       "each": 1,
+       "mana": 738,
+       "regen": 44.3,
+       "dry": null,
+       "wait": null,
+       "phys": 3376,
+       "elem": 12057
+      },
+      {
+       "key": "tough",
+       "d": 9411.1,
+       "alive": 9366,
+       "each": 1,
+       "mana": 747,
+       "regen": 52,
+       "dry": null,
+       "wait": null,
+       "phys": 4367,
+       "elem": 15597
+      }
+     ]
+    }
+   },
+   {
+    "name": "Gargoyle Demon",
+    "spirit": 84,
+    "count": 3,
+    "life": 3814,
+    "attack": "Basic Attack",
+    "far": false,
+    "where": [
+     "Crimson Cemetery (Act 1)",
+     "Noble Necropolis (Map)",
+     "The Manor Ramparts (Act 1)",
+     "Found in Maps"
+    ],
+    "d": 13896,
+    "supports": [
+     "Feeding Frenzy I",
+     "Brutality II",
+     "Chaos Attunement",
+     "Rapid Attacks I",
+     "Cold Attunement"
+    ],
+    "tree": "skeletal-brute",
+    "rated": {
+     "skill": "Gargoyle Demon",
+     "kind": "army",
+     "reach": 1,
+     "reachFrom": "ours",
+     "radius": null,
+     "moving": 100,
+     "cooldown": 0,
+     "lasts": 0,
+     "carries": null,
+     "also": [],
+     "needs": [],
+     "floor": false,
+     "skip": null,
+     "kept": null,
+     "plans": [
+      {
+       "key": "hard",
+       "d": 13895.9,
+       "alive": 7140,
+       "each": 1,
+       "mana": 738,
+       "regen": 44.3,
+       "dry": null,
+       "wait": null,
+       "phys": 3376,
+       "elem": 12057
+      },
+      {
+       "key": "tough",
+       "d": 9279.7,
+       "alive": 9366,
+       "each": 1,
+       "mana": 747,
+       "regen": 52,
+       "dry": null,
+       "wait": null,
+       "phys": 4367,
+       "elem": 15597
+      }
+     ]
+    }
+   },
+   {
+    "name": "Lost Men Necromancer",
+    "spirit": 57,
+    "count": 4,
+    "life": 1830,
+    "attack": "Basic Spell (Lightning)",
+    "far": true,
+    "where": [
+     "Lost Men Ritual Site (Act 4)",
+     "Mastodon Badlands (Act 2)",
+     "The Bone Pits (Act 2)",
+     "Found in Maps",
+     "Wayward Isle (Map)"
+    ],
+    "d": 12963,
+    "supports": [
+     "Elemental Penetration",
+     "Feeding Frenzy I",
+     "Chaos Attunement",
+     "Controlled Destruction",
+     "Lightning Attunement"
+    ],
+    "tree": "skeletal-storm-mage",
+    "rated": {
+     "skill": "Lost Men Necromancer",
+     "kind": "army",
+     "reach": 1,
+     "reachFrom": "ours",
+     "radius": null,
+     "moving": 100,
+     "cooldown": 0,
+     "lasts": 0,
+     "carries": null,
+     "also": [],
+     "needs": [],
+     "floor": false,
+     "skip": null,
+     "kept": null,
+     "plans": [
+      {
+       "key": "hard",
+       "d": 12963.3,
+       "alive": 7689,
+       "each": 1,
+       "mana": 738,
+       "regen": 44.3,
+       "dry": null,
+       "wait": null,
+       "phys": 3620,
+       "elem": 12929
+      },
+      {
+       "key": "tough",
+       "d": 8176.7,
+       "alive": 10128,
+       "each": 1,
+       "mana": 734,
+       "regen": 41.1,
+       "dry": null,
+       "wait": null,
+       "phys": 4707,
+       "elem": 16810
+      }
+     ]
+    }
+   },
+   {
+    "name": "Antlion Charger",
+    "spirit": 84,
+    "count": 3,
+    "life": 3814,
+    "attack": "Basic Attack",
+    "far": false,
+    "where": [
+     "Infested Barrens (Act 3)",
+     "Jungle Ruins (Act 3)",
+     "Found in Maps",
+     "Woodland (Map)"
+    ],
+    "d": 12733,
+    "supports": [
+     "Feeding Frenzy I",
+     "Brutality II",
+     "Chaos Attunement",
+     "Rapid Attacks I",
+     "Cold Attunement"
+    ],
+    "tree": "skeletal-brute",
+    "rated": {
+     "skill": "Antlion Charger",
+     "kind": "army",
+     "reach": 1,
+     "reachFrom": "ours",
+     "radius": null,
+     "moving": 100,
+     "cooldown": 0,
+     "lasts": 0,
+     "carries": null,
+     "also": [],
+     "needs": [],
+     "floor": false,
+     "skip": null,
+     "kept": null,
+     "plans": [
+      {
+       "key": "hard",
+       "d": 12733.2,
+       "alive": 7140,
+       "each": 1,
+       "mana": 738,
+       "regen": 44.3,
+       "dry": null,
+       "wait": null,
+       "phys": 3376,
+       "elem": 12057
+      },
+      {
+       "key": "tough",
+       "d": 8424.8,
+       "alive": 9366,
+       "each": 1,
+       "mana": 747,
+       "regen": 52,
+       "dry": null,
+       "wait": null,
+       "phys": 4367,
+       "elem": 15597
+      }
+     ]
+    }
+   },
+   {
+    "name": "Lost Men Zealot",
+    "spirit": 62,
+    "count": 4,
+    "life": 2188,
+    "attack": "Lightning Storm",
+    "far": true,
+    "where": [
+     "Lightless Passage (Act 2)",
+     "Lost Men Ritual Site (Act 4)",
+     "Mastodon Badlands (Act 2)",
+     "Penitentiary (Map)",
+     "The Bone Pits (Act 2)",
+     "Found in Maps",
+     "Wayward Isle (Map)"
+    ],
+    "d": 12572,
+    "supports": [
+     "Elemental Penetration",
+     "Feeding Frenzy I",
+     "Chaos Attunement",
+     "Controlled Destruction",
+     "Lightning Attunement"
+    ],
+    "tree": "skeletal-brute",
+    "rated": {
+     "skill": "Lost Men Zealot",
+     "kind": "army",
+     "reach": 1,
+     "reachFrom": "ours",
+     "radius": null,
+     "moving": 100,
+     "cooldown": 0,
+     "lasts": 0,
+     "carries": null,
+     "also": [],
+     "needs": [],
+     "floor": false,
+     "skip": null,
+     "kept": null,
+     "plans": [
+      {
+       "key": "hard",
+       "d": 12572.2,
+       "alive": 7140,
+       "each": 1,
+       "mana": 738,
+       "regen": 44.3,
+       "dry": null,
+       "wait": null,
+       "phys": 3376,
+       "elem": 12057
+      },
+      {
+       "key": "tough",
+       "d": 9050.7,
+       "alive": 9366,
+       "each": 1,
+       "mana": 747,
+       "regen": 52,
+       "dry": null,
+       "wait": null,
+       "phys": 4367,
+       "elem": 15597
+      }
+     ]
+    }
+   },
+   {
+    "name": "Lightning Wraith",
+    "spirit": 71,
+    "count": 3,
+    "life": 1983,
+    "attack": "Basic Spell",
+    "far": true,
+    "where": [
+     "Mausoleum of the Praetor (Act 1)",
+     "Found in Maps",
+     "Willow (Map)"
+    ],
+    "d": 12572,
+    "supports": [
+     "Elemental Penetration",
+     "Feeding Frenzy I",
+     "Chaos Attunement",
+     "Controlled Destruction",
+     "Lightning Attunement"
+    ],
+    "tree": "skeletal-storm-mage",
+    "rated": {
+     "skill": "Lightning Wraith",
+     "kind": "army",
+     "reach": 1,
+     "reachFrom": "ours",
+     "radius": null,
+     "moving": 100,
+     "cooldown": 0,
+     "lasts": 0,
+     "carries": null,
+     "also": [],
+     "needs": [],
+     "floor": false,
+     "skip": null,
+     "kept": null,
+     "plans": [
+      {
+       "key": "hard",
+       "d": 12572.2,
+       "alive": 7689,
+       "each": 1,
+       "mana": 738,
+       "regen": 44.3,
+       "dry": null,
+       "wait": null,
+       "phys": 3620,
+       "elem": 12929
+      },
+      {
+       "key": "tough",
+       "d": 7927.4,
+       "alive": 10128,
+       "each": 1,
+       "mana": 734,
+       "regen": 41.1,
+       "dry": null,
+       "wait": null,
+       "phys": 4707,
+       "elem": 16810
+      }
+     ]
+    }
+   },
+   {
+    "name": "Rattling Gibbet",
+    "spirit": 84,
+    "count": 3,
+    "life": 3814,
+    "attack": "Basic Attack",
+    "far": false,
+    "where": [
+     "Abandoned Prison (Act 4)",
+     "Stronghold (Map)",
+     "Found in Maps"
+    ],
+    "d": 11603,
+    "supports": [
+     "Feeding Frenzy I",
+     "Brutality II",
+     "Chaos Attunement",
+     "Rapid Attacks I",
+     "Cold Attunement"
+    ],
+    "tree": "skeletal-brute",
+    "rated": {
+     "skill": "Rattling Gibbet",
+     "kind": "army",
+     "reach": 1,
+     "reachFrom": "ours",
+     "radius": null,
+     "moving": 100,
+     "cooldown": 0,
+     "lasts": 0,
+     "carries": null,
+     "also": [],
+     "needs": [],
+     "floor": false,
+     "skip": null,
+     "kept": null,
+     "plans": [
+      {
+       "key": "hard",
+       "d": 11603.3,
+       "alive": 7140,
+       "each": 1,
+       "mana": 738,
+       "regen": 44.3,
+       "dry": null,
+       "wait": null,
+       "phys": 3376,
+       "elem": 12057
+      },
+      {
+       "key": "tough",
+       "d": 7711.3,
+       "alive": 9366,
+       "each": 1,
+       "mana": 747,
+       "regen": 52,
+       "dry": null,
+       "wait": null,
+       "phys": 4367,
+       "elem": 15597
+      }
+     ]
+    }
+   },
+   {
+    "name": "Druid of the Broken Circle",
+    "spirit": 67,
+    "count": 3,
+    "life": 2860,
+    "attack": "Basic Spell (Cold)",
+    "far": true,
+    "where": [
+     "Mystic Refuge (Act 3)",
+     "Runic Catacombs",
+     "Sprawling Jungle"
+    ],
+    "d": 11317,
+    "supports": [
+     "Feeding Frenzy I",
+     "Chaos Attunement",
+     "Controlled Destruction",
+     "Elemental Penetration",
+     "Cold Attunement"
+    ],
+    "tree": "skeletal-storm-mage",
+    "rated": {
+     "skill": "Druid of the Broken Circle",
+     "kind": "army",
+     "reach": 1,
+     "reachFrom": "ours",
+     "radius": null,
+     "moving": 100,
+     "cooldown": 0,
+     "lasts": 0,
+     "carries": null,
+     "also": [],
+     "needs": [],
+     "floor": false,
+     "skip": null,
+     "kept": null,
+     "plans": [
+      {
+       "key": "hard",
+       "d": 11317.4,
+       "alive": 7689,
+       "each": 1,
+       "mana": 738,
+       "regen": 44.3,
+       "dry": null,
+       "wait": null,
+       "phys": 3620,
+       "elem": 12929
+      },
+      {
+       "key": "tough",
+       "d": 7137.3,
+       "alive": 10128,
+       "each": 1,
+       "mana": 734,
+       "regen": 41.1,
+       "dry": null,
+       "wait": null,
+       "phys": 4707,
+       "elem": 16810
+      }
+     ]
+    }
+   },
+   {
+    "name": "Blood Priestess",
+    "spirit": 113,
+    "count": 2,
+    "life": 3775,
+    "attack": "Basic Attack",
+    "far": false,
+    "where": [
+     "Aggorat (Act 3)",
+     "Lost Towers (Map)",
+     "Sealed Vault (Map)",
+     "Found in Maps"
+    ],
+    "d": 10441,
+    "supports": [
+     "Feeding Frenzy I",
+     "Brutality II",
+     "Chaos Attunement",
+     "Rapid Attacks I",
+     "Cold Attunement"
+    ],
+    "tree": "skeletal-brute",
+    "rated": {
+     "skill": "Blood Priestess",
+     "kind": "army",
+     "reach": 1,
+     "reachFrom": "ours",
+     "radius": null,
+     "moving": 100,
+     "cooldown": 0,
+     "lasts": 0,
+     "carries": null,
+     "also": [],
+     "needs": [],
+     "floor": false,
+     "skip": null,
+     "kept": null,
+     "plans": [
+      {
+       "key": "hard",
+       "d": 10441.4,
+       "alive": 7140,
+       "each": 1,
+       "mana": 738,
+       "regen": 44.3,
+       "dry": null,
+       "wait": null,
+       "phys": 3376,
+       "elem": 12057
+      },
+      {
+       "key": "tough",
+       "d": 6996.9,
+       "alive": 9366,
+       "each": 1,
+       "mana": 747,
+       "regen": 52,
+       "dry": null,
+       "wait": null,
+       "phys": 4367,
+       "elem": 15597
+      }
+     ]
+    }
+   },
+   {
+    "name": "Giant Maw",
+    "spirit": 99,
+    "count": 2,
+    "life": 4767,
+    "attack": "Basic Attack",
+    "far": false,
+    "where": [
+     "Rugosa (Map)",
+     "Singing Caverns (Act 4)",
+     "Found in Maps"
+    ],
+    "d": 10441,
+    "supports": [
+     "Feeding Frenzy I",
+     "Brutality II",
+     "Chaos Attunement",
+     "Rapid Attacks I",
+     "Cold Attunement"
+    ],
+    "tree": "skeletal-brute",
+    "rated": {
+     "skill": "Giant Maw",
+     "kind": "army",
+     "reach": 1,
+     "reachFrom": "ours",
+     "radius": null,
+     "moving": 100,
+     "cooldown": 0,
+     "lasts": 0,
+     "carries": null,
+     "also": [],
+     "needs": [],
+     "floor": false,
+     "skip": null,
+     "kept": null,
+     "plans": [
+      {
+       "key": "hard",
+       "d": 10441.4,
+       "alive": 7140,
+       "each": 1,
+       "mana": 738,
+       "regen": 44.3,
+       "dry": null,
+       "wait": null,
+       "phys": 3376,
+       "elem": 12057
+      },
+      {
+       "key": "tough",
+       "d": 6996.9,
+       "alive": 9366,
+       "each": 1,
+       "mana": 747,
+       "regen": 52,
+       "dry": null,
+       "wait": null,
+       "phys": 4367,
+       "elem": 15597
+      }
+     ]
+    }
+   },
+   {
+    "name": "Sandflesh Mage",
+    "spirit": 50,
+    "count": 5,
+    "life": 1907,
+    "attack": "Basic Spell (Cold)",
+    "far": true,
+    "where": [
+     "Ashlands (Map)",
+     "The Titan Grotto (Act 2)",
+     "Found in Maps",
+     "Trial of the Sekhemas (Floor 4)"
+    ],
+    "d": 10350,
+    "supports": [
+     "Elemental Penetration",
+     "Feeding Frenzy I",
+     "Chaos Attunement",
+     "Controlled Destruction",
+     "Cold Attunement"
+    ],
+    "tree": "skeletal-brute",
+    "rated": {
+     "skill": "Sandflesh Mage",
+     "kind": "army",
+     "reach": 1,
+     "reachFrom": "ours",
+     "radius": null,
+     "moving": 100,
+     "cooldown": 0,
+     "lasts": 0,
+     "carries": null,
+     "also": [],
+     "needs": [],
+     "floor": false,
+     "skip": null,
+     "kept": null,
+     "plans": [
+      {
+       "key": "hard",
+       "d": 10350.5,
+       "alive": 7140,
+       "each": 1,
+       "mana": 738,
+       "regen": 44.3,
+       "dry": null,
+       "wait": null,
+       "phys": 3376,
+       "elem": 12057
+      },
+      {
+       "key": "tough",
+       "d": 7454.8,
+       "alive": 9366,
+       "each": 1,
+       "mana": 747,
+       "regen": 52,
+       "dry": null,
+       "wait": null,
+       "phys": 4367,
+       "elem": 15597
+      }
+     ]
+    }
+   }
+  ],
+  "unsure": [
+   {
+    "name": "Zealous Excavator",
+    "attack": "Orb Explosion",
+    "d": 2496.2
+   },
+   {
+    "name": "Nymph Wasp",
+    "attack": "Laser",
+    "d": 1883.3
+   },
+   {
+    "name": "Crawler Sentinel",
+    "attack": "Grenade Explosion",
+    "d": 1738.8
+   },
+   {
+    "name": "Tombshrieker",
+    "attack": "Sonic Projectile",
+    "d": 1577.1
+   },
+   {
+    "name": "Filthy First-born",
+    "attack": "Death Explosion",
+    "d": 1546.0
+   },
+   {
+    "name": "Cultist Witch",
+    "attack": "Chaos Bolt",
+    "d": 1529.6
+   },
+   {
+    "name": "Sun Clan Scavenger",
+    "attack": "Spear Throw",
+    "d": 1281.3
+   },
+   {
+    "name": "Zealous Courser",
+    "attack": "Slam",
+    "d": 1267.1
+   },
+   {
+    "name": "Vaal Skeletal Priest",
+    "attack": "Mortar",
+    "d": 1113.0
+   },
+   {
+    "name": "Adorned Beetle",
+    "attack": "Lightning Nova",
+    "d": 952.7
+   }
+  ]
+ }
+}

@@ -6,6 +6,6 @@ calcs.perform=function(env,...) local a,b,c=perform(env,...) local o=env.player 
   local as=env.player and env.player.mainSkill local m=o and o.Minion
   if o then o.ArmyDPS=0 if m and as then
     local each=as.skillData.SpiritReservedBase or 0 local free=(o.Spirit or 0)-math.max((o.SpiritReserved or 0)-each,0)
-    o.ArmyEach=m.TotalDPS or 0 o.ArmySpirit=each o.ArmyCount=each>0 and math.floor(free/each+1e-6) or 0 o.ArmyDPS=o.ArmyEach*o.ArmyCount end end
+    o.ArmyEach=m.TotalDPS or 0 o.ArmySpirit=each o.ArmyCount=os.getenv("WIW_ONE") and 1 or each>0 and math.floor(free/each+1e-6) or 0 o.ArmyDPS=o.ArmyEach*o.ArmyCount end end
   return a,b,c end
 return "ArmyDPS"

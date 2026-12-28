@@ -454,8 +454,11 @@ ${tags ? weaponTags(worked) + '\n' : ''}<div class="wlist">${workedGroups(worked
 </section>`;
 }
 
+// names a player may search for that have a place on a page of their own kind, not a page each
+const PLACES = [['Summon Squire', 'squire'], ['Demon Magus', 'magus'], ['Spectres', 'spectres']].map(([name, id]) => ({ name, kind: W.MINIONS.title, slug: id, href: `minions.html#${id}` }));
+
 module.exports = {
-  esc, num, dmg, dec, lasts, date, spent, slug, statusLabel, statusLine, mark, markForStep, shapeForCard, markedName, rich, plain,
+  PLACES, esc, num, dmg, dec, lasts, date, spent, slug, statusLabel, statusLine, mark, markForStep, shapeForCard, markedName, rich, plain,
   wordingCard, bandFor, tape, sumNote, notWorkedPanel, outLink, frame, workedRows, workedPanel, SOURCE_URL, NINJA_URL,
   ISSUES_URL, statusNote, playedLink, playedTemplate,
 };

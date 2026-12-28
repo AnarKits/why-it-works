@@ -51,22 +51,33 @@ ${r.kept ? `<p><b>${esc(T.gear(r.kept))}.</b> ${esc(T.gearLine(r.kept, r.white.t
 </section>`;
 }
 
-function tiersPage(data, pages) {
+function tiersPage(data, pages, builds, setups) {
+  const MIN = require('./minions');
+  // the builds whose main attack this is: how many people play them is shown beside the tier, never in it
+  const played = slug => builds.builds.filter(b => data.builds[b.slug] === slug).map(b => T.playedAs(b.pct, b.asc)).join('. ');
   const all = pages.filter(p => data.skills[p.slug]).map(p => ({ p, e: data.skills[p.slug], r: RATE.rate(data.skills[p.slug]) }));
   const rated = all.filter(x => !x.r.skip).sort((a, b) => b.r.avg - a.r.avg || a.p.name.localeCompare(b.p.name));
   const card = ({ p, r }) => `<li class="tcard"${AXES.map(k => ` data-${k}="${r.scores[k]}"`).join('')}><a href="${esc(p.slug)}.html#rated">${star(p.name, r, { size: 84 })}` +
     `<span class="tcard-t"><span class="tcard-name">${P.mark('gem', { type: p.mark && p.mark.type })} ${esc(p.name)}</span><span class="tcard-sub">${esc(`${p.class}, ${p.weaponWord || ''}`.replace(/, $/, ''))}</span>` +
-    `<span class="tcard-sub">${esc(r.kept ? T.gear(r.kept) : '')}</span>${r.good.map(g => `<span class="tcard-sub tcard-good">${esc(T.good[g])}</span>`).join('')}</span><span class="tcard-s">${r.floor ? `<span>${esc(T.orBetter(r.tier))}</span>` : ''}</span></a></li>`;
+    `<span class="tcard-sub">${esc(r.kept ? T.gear(r.kept) : '')}</span>${played(p.slug) ? `<span class="tcard-sub tcard-played">${esc(played(p.slug))}</span>` : ''}${r.good.map(g => `<span class="tcard-sub tcard-good">${esc(T.good[g])}</span>`).join('')}</span><span class="tcard-s">${r.floor ? `<span>${esc(T.orBetter(r.tier))}</span>` : ''}</span></a></li>`;
+  // the squire and the Demon Magus stand on the list too, with the best choice we found for each. Their tier is an estimate, and the card says so
+  const own = [['squire', 'squire-knight'], ['magus', 'demon-magus-infernalist']].filter(x => !W.MINIONS[x[0]].noTier).map(([who, slug]) => {
+    const best = MIN.bestOf(setups, who), b = builds.builds.find(x => x.slug === slug), r = best.s.mid, M = W.MINIONS[who];
+    return { r, html: `<li class="tcard"${AXES.map(k => ` data-${k}="${r.scores[k]}"`).join('')}><a href="minions.html#${who}">${star(M.short, r, { size: 84 })}` +
+      `<span class="tcard-t"><span class="tcard-name">${esc(M.card)}</span><span class="tcard-sub">${esc(W.MINIONS.using(best.x.name))}</span><span class="tcard-sub">${esc(W.MINIONS.cardLine(best.s.text))}</span>` +
+      `<span class="tcard-sub tcard-played">${esc(T.playedAs(b.pct, b.asc))}</span></span><span class="tcard-s"></span></a></li>` };
+  });
   const tiers = RATE.TIERS.map(([t]) => {
+    const mine = own.filter(x => x.r.tier === t).map(x => x.html);
     const list = rated.filter(x => x.r.tier === t), id = 'tier-' + (t === 'S+' ? 's-plus' : t.toLowerCase());
-    return `<section class="panel tl-tier" id="${id}" aria-labelledby="${id}-h"><header class="panel-head"><h2 class="tl-letter" id="${id}-h">${esc(t)}</h2><span class="panel-note">${esc(t === 'E' || !list.length ? '' : T.asks(t))}</span></header>
-${list.length ? `<ul class="tcards">${list.map(card).join('')}</ul>` : `<p class="panel-line">${esc(T.empty(t))}</p>`}</section>`;
+    return `<section class="panel tl-tier" id="${id}" aria-labelledby="${id}-h"><header class="panel-head"><h2 class="tl-letter" id="${id}-h">${esc(t)}</h2><span class="panel-note">${esc(t === 'E' || !list.length && !mine.length ? '' : T.asks(t))}</span></header>
+${list.length || mine.length ? `<ul class="tcards">${list.map(card).concat(mine).join('')}</ul>` : `<p class="panel-line">${esc(T.empty(t))}</p>`}</section>`;
   }).join('\n');
   const skipped = all.filter(x => x.r.skip).sort((a, b) => a.p.name.localeCompare(b.p.name));
   const main = `<div class="tiers">
 <div class="page-head"><h1><span>${esc(T.title)}</span></h1>
 <p class="lead">${esc(T.lead)}</p>
-<p class="build-src"><a href="how.html#how-tiers">${esc(T.how)}</a></p>
+<p class="build-src"><a href="how.html#how-tiers">${esc(T.how)}</a> <a href="minions.html">${esc(W.MINIONS.link)}</a></p>
 <div class="tl-by" role="group" aria-label="${esc(T.by)}" hidden><span>${esc(T.by)}</span>${['all'].concat(AXES).map(k => `<button type="button" data-by="${k}" aria-pressed="${k === 'all'}">${esc(k === 'all' ? T.all : T.axes[k])}</button>`).join('')}</div></div>
 <section class="panel" id="tl-flat" hidden><ul class="tcards"></ul></section>
 <div id="tl-tiers">
