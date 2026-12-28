@@ -115,7 +115,7 @@ def tabs_of(name):
     """The parts inside a worked skill's own tooltip, in the game's words, and which of them our sums count."""
     x = TABS[name]
     return {'gemLevel': x['gemLevel'], 'rows': [{'label': t['label'] if t['skill'] == name else (t['label'] if t['label'] in t['skill'] else f"{t['label']} ({t['skill']})"),
-             'lines': t['lines'], 'counted': t['skill'] == name and (t['n'] == x['part'] or name in BOTH_PARTS)} for t in x['tabs']]}
+             'lines': t['lines'], 'counted': t['skill'] == name and (t['n'] == x['part'] or name in BOTH_PARTS)} for t in x['tabs'] if t['lines']]}
 
 
 def card_of(x):
@@ -276,7 +276,10 @@ def make_sum(r, prev, skill, weapon_word, use, step_names, other=None, armour=No
     # our arithmetic, kept beside the calculator's figure so a test can hold the two together
     dot = bool(r.get('dot'))  # damage over time: a figure for each second already, so no critical hits, no chance to hit and no cast time
     strikes = round(r.get('strikes') or 1, 2)  # one use that strikes many times
+    army = r.get('army')  # Minions: the sum is one of them, then how many you have
     mine = sum(t['avg'] for t in types) * r['other'] if dot else sum(t['avg'] for t in types) * s['crit']['effect'] * s['hitChance'] / 100 / r['time'] * strikes * r['other'] if r['time'] else 0
+    if army:
+        mine *= army['n']
     mine += r.get('poison') or 0
     s['check'] = round(mine, 1)
     ch = []
@@ -311,7 +314,7 @@ def make_sum(r, prev, skill, weapon_word, use, step_names, other=None, armour=No
         v = float(shown.replace(',', ''))
         keyed[0] = v if sign == 'start' else keyed[0] * v if sign == '×' else keyed[0] / v if sign == '÷' else keyed[0] + v
         links.append({'key': key, 'label': label, 'sign': sign, 'value': value, 'shown': shown, 'detail': detail, 'total': dv(keyed[0]), 'betterHigh': better_high})
-    with_weapon = '' if use == 'cast' else f', with this {weapon_word}'
+    with_weapon = '' if use == 'cast' or weapon_word == 'sceptre' else f', with this {weapon_word}'
     if dot:
         link('dot', 'Each second', 'start', round(run, 1), amt(run), f"{amt(run)} {main['type']} a second, {skill} at level {r.get('gemLevel')}")
     else:
@@ -368,6 +371,8 @@ def make_sum(r, prev, skill, weapon_word, use, step_names, other=None, armour=No
         # how far our own shot-by-shot check fell short of the calculator's estimate, by skill
         shots, high = {'dagger': ('stabs', '3% to 9%'), 'bow': ('shots', '1% to 7%')}[weapon_word]
         link('poison', 'Poison on top', '+', round(r['poison'], 1), amt(r['poison']), f"What the {'two strongest Poisons do' if two else 'strongest Poison does'} to the boss each second, while you keep attacking. Each lasts {round(r['poisonLasts'], 1):g} seconds, and only {'two count' if two else 'one counts'} at a time. The game’s rule: every second a Poison deals a fifth of the Physical and Chaos damage of the hit that left it, before Armour. Here it is ×{r['poisonMore']:.2f} for stronger Poisons, and the best of your latest {shots}, critical hits included, are the ones that count. This is Path of Building’s estimate, and our own check found it a little high: the whole figure is too high by {high}, most at the first steps.")
+    if army:
+        link('army', 'How many you have', '×', army['n'], str(army['n']), f"{round(army['spirit'])} Spirit, at {round(army['cost'])} for each one")
     s['keyed'] = round(keyed[0], 2)
     links[-1]['total'] = s['result']
     pl = {l['key']: l for l in (prev or {}).get('links', [])}
@@ -381,7 +386,7 @@ def make_sum(r, prev, skill, weapon_word, use, step_names, other=None, armour=No
     s['links'] = links
     inner = ' × '.join(l['shown'] for l in links if l['key'] in ('hit', 'dot', 'inc', 'more', 'resist'))
     ex = ''.join(' + ' + l['shown'] for l in links if l['key'].startswith('extra:'))
-    tail = ''.join(f" {l['sign']} {l['shown']}" for l in links if l['key'] in ('crit', 'hitChance', 'time', 'strikes', 'other', 'poison'))
+    tail = ''.join(f" {l['sign']} {l['shown']}" for l in links if l['key'] in ('crit', 'hitChance', 'time', 'strikes', 'other', 'poison', 'army'))
     s['oneLine'] = (f"({inner}{ex})" if ex else inner) + tail + f" = {nd(s['result'])}"
     s['before'] = prev['result'] if prev else None
     return s
@@ -445,6 +450,9 @@ def fill(text, ctx):
             return f'{v:.1f}'.rstrip('0').rstrip('.') if (v := row['duration']) else '?'
         if field == 'pen':
             return str(round(max(row['types'], key=lambda t: t['avg']).get('pen') or 0))
+        if field in ('army', 'each', 'spirit', 'spiritEach'):
+            a = row['army']
+            return str(a['n']) if field == 'army' else nd(a['each']) if field == 'each' else str(round(a['spirit' if field == 'spirit' else 'cost']))
         if field == 'useTime':
             return secs(row['useTime'])
         if field == 'hitChance':
@@ -735,6 +743,13 @@ def make_skill(c):
                    'get': s.get('get') or ({'support': f"You make a support gem from an Uncut Support Gem, and socket it into {c['name']}.", 'passive': 'You’ll find it on the passive tree.'}.get(s['kind'])),
                    'life': round(r['life']), 'res': round(r['res']['Fire']), 'hitChance': round(r['hitChance']),
                    'sum': sm}
+            if r.get('army'):
+                a = r['army']
+                row['army'] = {'n': a['n'], 'each': dv(a['each']), 'cost': round(a['cost']), 'spirit': round(a['spirit'])}
+            if s['kind'] == 'item':
+                q = jl['also'][s['item']]
+                row['item'] = {'word': s['word'], 'lines': [l for l in jl['items'][s['item']].split('\n')[4:] if l.strip()],
+                               'trade': {'label': f"Find {s['wordPlain']} like this on the trade site", 'query': weapon_query(q, lv)}}
             if sm:
                 assert abs(sm['check'] - r['dps']) <= max(1.0, r['dps'] * 0.01), (c['slug'], lv, i, sm['check'], r['dps'])
                 if abs(sm['keyed'] - sm['result']) > sm['result'] * 0.01:
@@ -749,6 +764,9 @@ def make_skill(c):
             weapon = {'lines': lines, 'base': jl.get('base'),
                       'trade': {'label': f"Find a {c['weaponWord']} like this on the trade site", 'query': weapon_query(jl['search'], lv)}}
         gear_trade = {g['slot']: {'label': f"Search {g['linkWord']} on the trade site", 'query': life_query(g['life'], lv)} for g in c.get('gear', []) if g.get('life')}
+        for row in out_rows:
+            if row.get('item') and row['item']['word'] in ITEM_SLOT:
+                gear_trade[ITEM_SLOT[row['item']['word']]] = row['item']['trade']
         by_level[str(lv)] = {'gemLevel': rows[0].get('gemLevel'), 'gemLevelEnd': rows[-1].get('gemLevel'), 'weapon': weapon, 'rows': out_rows,
                              'alive': alive(L, rows[-1], c['class']), 'gearTrade': gear_trade,
                              'facts': [['Worked out for', f"a level {lv} {c['class']}. The passives are counted from where a {c['class']} starts."]]
@@ -819,7 +837,7 @@ def make_skill(c):
         del tree['ids']
     return {'slug': c['slug'], 'kind': 'skill', 'name': c['name'], 'class': c['class'],
             'mark': {'shape': 'gem', 'type': c['type']}, 'lead': c['lead'], 'use': c.get('use', 'attack'),
-            'given': c.get('given'), 'listNote': c.get('listNote'), 'upFor': rows[-1].get('upFor'), 'overTime': bool(rows[-1].get('dot')), 'burst': round(rows[-1]['strikes']) if rows[-1].get('strikes') else None,
+            'given': c.get('given'), 'listNote': c.get('listNote'), 'upFor': rows[-1].get('upFor'), 'overTime': bool(rows[-1].get('dot')), 'army': bool(rows[-1].get('army')), 'burst': round(rows[-1]['strikes']) if rows[-1].get('strikes') else None,
             'status': {'label': 'paper', 'workedOn': c.get('workedOn', WORKED_ON), 'gameVersion': GAME, 'review': c.get('review', 'light'), 'note': c.get('statusNote'),
                        'except': [{'n': x['n'], 'label': x['status']} for x in out_steps if x['status'] != 'paper']},
             'levels': levels, 'weaponWord': c['weaponWord'], 'steps': out_steps, 'byLevel': by_level,
@@ -828,6 +846,9 @@ def make_skill(c):
             'prices': {'source': PRICES['source'], 'date': PRICES['made'][:10], 'league': PRICES['league']},
             'counts': c.get('counts'),
             'pob': sums.get('pob')}
+
+
+ITEM_SLOT = {'body armour': 'body'}
 
 
 def make_item(c):
@@ -1139,8 +1160,7 @@ def tried_sums(level='65'):
 
 
 def tried_shown(name, r):
-    c = J('content', TRIED_FILE)
-    return name not in c['leaveOut'] and r['variants'] < 20
+    return r['variants'] < 20
 
 
 def tried_on_page(c, words, start, level):
@@ -1183,6 +1203,8 @@ def helps_of(c, start):
     for r in d['rows']:
         x, g = say[r['name']], round((r['dps'] / d['plain'] - 1) * 100)
         only = x.get('only') or {}
+        if (c.get('ownMind') or {}).get(r['name']) is False:  # this skill's player can't use it
+            continue
         if g < HELPS_LEAST or ('type' in only and c['type'] not in only['type']) or ('slug' in only and c['slug'] not in only['slug']):
             continue
         out.append({'name': r['name'], 'type': x['type'], 'gain': g, 'text': (c.get('ownMind') or {}).get(r['name'], x['text'])})
@@ -1213,8 +1235,8 @@ def make_tried(names):
             continue
         t, cd = tried.get(e['name']), card(e['name'])
         lv = re.search(r'Level (\d+)', (cd or {}).get('req') or '')
-        if e['name'] in c['leaveOut'] or (t and t['many']):
-            out[e['slug']] = {'why': 'sceptre' if e['name'] in c['leaveOut'] else 'many'}
+        if t and t['many']:
+            out[e['slug']] = {'why': 'many'}
         elif t:
             on = sorted(t['on'], key=lambda x: (-x['gain'], x['name']))
             out[e['slug']] = {'n': t['n'], 'on': on, 'mind': ((c['mind'][e['name']] if on else c['mind'].get(e['name'])) or None), 'unread': t['unread'], 'weapon': t['slot'] == 'Weapon 1'}

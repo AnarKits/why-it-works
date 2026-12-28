@@ -270,6 +270,7 @@ function sumNote(sum, use) {
     else if (l.key === 'hitChance') then.push(N.hitChance);
     else if (l.key === 'time') then.push(l.label === 'Between hits' ? N.between : N.time(use));
     else if (l.key === 'strikes') then.push(N.strikes);
+    else if (l.key === 'army') then.push(N.army);
     else if (l.key === 'other' && !['Not explained', 'Armour on crits'].includes(l.label)) then.push(N.named(l.label)); // a factor of ours with a line of its own
     else if (l.key === 'other') gap = true;
     else return W.sumNoteEnd; // a figure we have no words for: say only the line on rounding

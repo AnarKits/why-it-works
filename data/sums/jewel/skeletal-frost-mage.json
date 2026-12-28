@@ -1,0 +1,771 @@
+{
+  "class":"Witch",
+  "fresh":{
+    "jewel":4237.9872,
+    "plain":{
+      "dps":5840.64,
+      "spare":3,
+      "took":[{
+          "after":3805.4016,
+          "name":"Gemrot Skull",
+          "points":1,
+          "type":"Normal"
+        },{
+          "after":4349.0304,
+          "name":"Gembloom Skull",
+          "points":1,
+          "type":"Normal"
+        },{
+          "after":4892.6592,
+          "name":"Gemcrust Skull",
+          "points":1,
+          "type":"Normal"
+        },{
+          "after":5072.3712,
+          "name":"Minion Damage",
+          "points":1,
+          "type":"Normal"
+        },{
+          "after":5242.3488,
+          "name":"Spell and Minion Damage",
+          "points":1,
+          "type":"Normal"
+        },{
+          "after":5419.0656,
+          "name":"Spell and Minion Damage",
+          "points":1,
+          "type":"Normal"
+        },{
+          "after":5562.0864,
+          "name":"Spell and Minion Damage",
+          "points":1,
+          "type":"Normal"
+        },{
+          "after":5701.3632,
+          "name":"Spell and Minion Damage",
+          "points":1,
+          "type":"Normal"
+        },{
+          "after":5840.64,
+          "name":"Spell and Minion Damage",
+          "points":1,
+          "type":"Normal"
+        }]
+    }
+  },
+  "id":"skeletal-frost-mage",
+  "level":65,
+  "meta":{
+    "fresh":{
+      "jewel":3763.7376,
+      "plain":{
+        "dps":5840.64,
+        "spare":3,
+        "took":[{
+            "after":3805.4016,
+            "name":"Gemrot Skull",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":4349.0304,
+            "name":"Gembloom Skull",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":4892.6592,
+            "name":"Gemcrust Skull",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":5072.3712,
+            "name":"Minion Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":5242.3488,
+            "name":"Spell and Minion Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":5419.0656,
+            "name":"Spell and Minion Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":5562.0864,
+            "name":"Spell and Minion Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":5701.3632,
+            "name":"Spell and Minion Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":5840.64,
+            "name":"Spell and Minion Damage",
+            "points":1,
+            "type":"Normal"
+          }]
+      }
+    },
+    "plain":{
+      "dps":5645.6064,
+      "spare":0,
+      "took":[{
+          "after":4248.6528,
+          "name":"Gemrot Skull",
+          "points":1,
+          "type":"Normal"
+        },{
+          "after":4855.6032,
+          "name":"Gembloom Skull",
+          "points":1,
+          "type":"Normal"
+        },{
+          "after":5462.5536,
+          "name":"Gemcrust Skull",
+          "points":1,
+          "type":"Normal"
+        },{
+          "after":5645.6064,
+          "name":"Minion Damage",
+          "points":1,
+          "type":"Normal"
+        }]
+    },
+    "rings":[{
+        "dps":3763.7376,
+        "keystone":"Medium-Small",
+        "notables":["Empowering Remnants"],
+        "spare":3,
+        "took":[{
+            "after":3763.7376,
+            "lines":["Minions deal 10% increased Damage"],
+            "name":"Minion Damage",
+            "type":"Normal"
+          }]
+      },{
+        "dps":3763.7376,
+        "keystone":"Small",
+        "notables":["Necrotised Flesh","Roil"],
+        "spare":3,
+        "took":[{
+            "after":3763.7376,
+            "lines":["Minions deal 10% increased Damage"],
+            "name":"Minion Damage",
+            "type":"Normal"
+          }]
+      },{
+        "dps":3763.7376,
+        "keystone":"Very Small",
+        "notables":["Necrotised Flesh","Roil"],
+        "spare":3,
+        "took":[{
+            "after":3763.7376,
+            "lines":["Minions deal 10% increased Damage"],
+            "name":"Minion Damage",
+            "type":"Normal"
+          }]
+      },{
+        "dps":3641.7024,
+        "keystone":"Large",
+        "notables":["Asceticism","Efficient Casting","Lingering Horror","Self Mortification","Taut Flesh"],
+        "spare":4,
+        "took":[]
+      },{
+        "dps":3641.7024,
+        "keystone":"Massive",
+        "notables":["Anticipation","Efficient Killing","Infusion of Power","Sudden Escalation","Zone of Control"],
+        "spare":4,
+        "took":[]
+      },{
+        "dps":3641.7024,
+        "keystone":"Medium",
+        "notables":["Empowering Remnants","Ice Walls","Loose Flesh","Madness in the Bones","Psychic Fragmentation","Shattered Crystal","Stigmata","Stripped Defences"],
+        "spare":4,
+        "took":[]
+      },{
+        "dps":3641.7024,
+        "keystone":"Medium-Large",
+        "notables":["Asceticism","Ice Walls","Loose Flesh","Madness in the Bones","Psychic Fragmentation","Self Mortification","Shattered Crystal","Stigmata","Stripped Defences"],
+        "spare":4,
+        "took":[]
+      },{
+        "dps":3641.7024,
+        "keystone":"Very Large",
+        "notables":["Arcane Blossom","Dominion","Efficient Killing","Sudden Escalation"],
+        "spare":4,
+        "took":[]
+      }]
+  },
+  "more":{
+    "fresh":{
+      "meta":3763.7376,
+      "nothing":4237.9872,
+      "plain":{
+        "dps":6480.2304,
+        "spare":0,
+        "took":[{
+            "after":3805.4016,
+            "name":"Gemrot Skull",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":4349.0304,
+            "name":"Gembloom Skull",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":4892.6592,
+            "name":"Gemcrust Skull",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":5072.3712,
+            "name":"Minion Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":5242.3488,
+            "name":"Spell and Minion Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":5419.0656,
+            "name":"Spell and Minion Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":5562.0864,
+            "name":"Spell and Minion Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":5701.3632,
+            "name":"Spell and Minion Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":5840.64,
+            "name":"Spell and Minion Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":6480.2304,
+            "name":"Relentless Fallen",
+            "points":7,
+            "type":"Notable"
+          }]
+      }
+    },
+    "meta":{
+      "jewel":{
+        "dps":3763.7376,
+        "keystone":"Medium-Small",
+        "notables":["Empowering Remnants"],
+        "spare":7,
+        "took":[{
+            "after":3763.7376,
+            "lines":["Minions deal 10% increased Damage"],
+            "name":"Minion Damage",
+            "type":"Normal"
+          }]
+      },
+      "plain":{
+        "dps":6399.5904,
+        "spare":0,
+        "took":[{
+            "after":4248.6528,
+            "name":"Gemrot Skull",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":4855.6032,
+            "name":"Gembloom Skull",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":5462.5536,
+            "name":"Gemcrust Skull",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":5835.9168,
+            "name":"Minion Damage",
+            "points":2,
+            "type":"Normal"
+          },{
+            "after":6026.2272,
+            "name":"Minion Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":6213.312,
+            "name":"Spell and Minion Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":6399.5904,
+            "name":"Spell and Minion Damage",
+            "points":1,
+            "type":"Normal"
+          }]
+      }
+    },
+    "nothing":{
+      "jewel":{
+        "dps":4237.9872,
+        "keystone":"Indomitable Will",
+        "notables":["Adverse Growth","At your Command","Crypt Acolyte","Excruciation","Prize of the Hunt","Slow Burn"],
+        "spare":4,
+        "took":[{
+            "after":3804.2784,
+            "lines":["Minions have 5% increased Attack and Cast Speed"],
+            "name":"Minion Attack and Cast Speed",
+            "type":"Normal"
+          },{
+            "after":3966.8544,
+            "lines":["Minions have 5% increased Attack and Cast Speed"],
+            "name":"Minion Attack and Cast Speed",
+            "type":"Normal"
+          },{
+            "after":4099.7856,
+            "lines":["Minions deal 10% increased Damage"],
+            "name":"Minion Damage",
+            "type":"Normal"
+          },{
+            "after":4237.9872,
+            "lines":["Minions deal 10% increased Damage"],
+            "name":"Minion Damage",
+            "type":"Normal"
+          }]
+      },
+      "plain":{
+        "dps":6399.5904,
+        "spare":0,
+        "took":[{
+            "after":4248.6528,
+            "name":"Gemrot Skull",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":4855.6032,
+            "name":"Gembloom Skull",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":5462.5536,
+            "name":"Gemcrust Skull",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":5835.9168,
+            "name":"Minion Damage",
+            "points":2,
+            "type":"Normal"
+          },{
+            "after":6026.2272,
+            "name":"Minion Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":6213.312,
+            "name":"Spell and Minion Damage",
+            "points":1,
+            "type":"Normal"
+          },{
+            "after":6399.5904,
+            "name":"Spell and Minion Damage",
+            "points":1,
+            "type":"Normal"
+          }]
+      }
+    },
+    "points":8
+  },
+  "owned":{
+    "plain":{
+      "dps":5645.6064,
+      "spare":0,
+      "took":[{
+          "after":4248.6528,
+          "name":"Gemrot Skull",
+          "points":1,
+          "type":"Normal"
+        },{
+          "after":4855.6032,
+          "name":"Gembloom Skull",
+          "points":1,
+          "type":"Normal"
+        },{
+          "after":5462.5536,
+          "name":"Gemcrust Skull",
+          "points":1,
+          "type":"Normal"
+        },{
+          "after":5645.6064,
+          "name":"Minion Damage",
+          "points":1,
+          "type":"Normal"
+        }]
+    },
+    "start":3641.7024
+  },
+  "points":12,
+  "radius":"Small",
+  "rings":[{
+      "dps":4237.9872,
+      "keystone":"Indomitable Will",
+      "notables":["Adverse Growth","At your Command","Crypt Acolyte","Excruciation","Prize of the Hunt","Slow Burn"],
+      "spare":0,
+      "took":[{
+          "after":3804.2784,
+          "lines":["Minions have 5% increased Attack and Cast Speed"],
+          "name":"Minion Attack and Cast Speed",
+          "type":"Normal"
+        },{
+          "after":3966.8544,
+          "lines":["Minions have 5% increased Attack and Cast Speed"],
+          "name":"Minion Attack and Cast Speed",
+          "type":"Normal"
+        },{
+          "after":4099.7856,
+          "lines":["Minions deal 10% increased Damage"],
+          "name":"Minion Damage",
+          "type":"Normal"
+        },{
+          "after":4237.9872,
+          "lines":["Minions deal 10% increased Damage"],
+          "name":"Minion Damage",
+          "type":"Normal"
+        }]
+    },{
+      "dps":4093.2864,
+      "keystone":"Elemental Equilibrium",
+      "notables":["Harmony of Elements","Infused Limits","Left Hand of Darkness","Resurging Archon","Right Hand of Darkness","Sanguimantic Rituals"],
+      "spare":1,
+      "took":[{
+          "after":3790.6176,
+          "lines":["Minions deal 12% increased Damage"],
+          "name":"Minion Damage",
+          "type":"Normal"
+        },{
+          "after":3939.5328,
+          "lines":["Minions deal 12% increased Damage"],
+          "name":"Minion Damage",
+          "type":"Normal"
+        },{
+          "after":4093.2864,
+          "lines":["Minions deal 12% increased Damage"],
+          "name":"Minion Damage",
+          "type":"Normal"
+        }]
+    },{
+      "dps":4017.4848,
+      "keystone":"Blackflame Covenant",
+      "notables":["Entropic Incarnation","Grip of Evil","Potent Port","Vile Mending"],
+      "spare":1,
+      "took":[{
+          "after":3763.7376,
+          "lines":["Minions deal 10% increased Damage"],
+          "name":"Minion Damage",
+          "type":"Normal"
+        },{
+          "after":3890.6112,
+          "lines":["Minions deal 10% increased Damage"],
+          "name":"Minion Damage",
+          "type":"Normal"
+        },{
+          "after":4017.4848,
+          "lines":["Minions deal 10% increased Damage"],
+          "name":"Minion Damage",
+          "type":"Normal"
+        }]
+    },{
+      "dps":4017.4848,
+      "keystone":"Pain Attunement",
+      "notables":["Heart of the Brave","Holy Protector","Mystical Rage","Pack Encouragement","Rallying Form"],
+      "spare":1,
+      "took":[{
+          "after":3763.7376,
+          "lines":["10% increased Damage","Minions deal 10% increased Damage"],
+          "name":"Sentinels",
+          "type":"Normal"
+        },{
+          "after":3890.6112,
+          "lines":["10% increased Damage","Minions deal 10% increased Damage"],
+          "name":"Sentinels",
+          "type":"Normal"
+        },{
+          "after":4017.4848,
+          "lines":["10% increased Damage","Minions deal 10% increased Damage"],
+          "name":"Sentinels",
+          "type":"Normal"
+        }]
+    },{
+      "dps":3915.3408,
+      "keystone":"Ancestral Bond",
+      "notables":["Expendable Army","Scales of the Wyvern","Well of Power"],
+      "spare":2,
+      "took":[{
+          "after":3841.6896,
+          "lines":["Minions deal 16% increased Damage"],
+          "name":"Minion Damage",
+          "type":"Normal"
+        },{
+          "after":3915.3408,
+          "lines":["Minions deal 6% increased Damage","6% increased Minion Duration"],
+          "name":"Minion Damage and Duration",
+          "type":"Normal"
+        }]
+    },{
+      "dps":3890.6112,
+      "keystone":"Conduit",
+      "notables":["Blood Transfusion","Crystalline Flesh","Mental Perseverance","Restless Dead","Sacrificial Blood"],
+      "spare":2,
+      "took":[{
+          "after":3763.7376,
+          "lines":["Minions deal 10% increased Damage"],
+          "name":"Minion Damage",
+          "type":"Normal"
+        },{
+          "after":3890.6112,
+          "lines":["Minions deal 10% increased Damage"],
+          "name":"Minion Damage",
+          "type":"Normal"
+        }]
+    },{
+      "dps":3863.7312,
+      "keystone":"Necromantic Talisman",
+      "notables":["Enduring Archon","Gigantic Following","Glazed Flesh","Ossification","Regenerative Flesh","Resurging Archon","Shredding Force"],
+      "spare":1,
+      "took":[{
+          "after":3715.3536,
+          "lines":["Minions have 6% increased maximum Life","Minions deal 6% increased Damage"],
+          "name":"Minion Damage and Life",
+          "type":"Normal"
+        },{
+          "after":3790.6176,
+          "lines":["Minions have 6% increased maximum Life","Minions deal 6% increased Damage"],
+          "name":"Minion Damage and Life",
+          "type":"Normal"
+        },{
+          "after":3863.7312,
+          "lines":["Minions have 6% increased maximum Life","Minions deal 6% increased Damage"],
+          "name":"Minion Damage and Life",
+          "type":"Normal"
+        }]
+    },{
+      "dps":3836.7936,
+      "keystone":"Lord of the Wilds",
+      "notables":["Cirel of Tarth's Light","Emboldening Casts","Enhancing Attacks"],
+      "spare":3,
+      "took":[{
+          "after":3836.7936,
+          "lines":["3% reduced Skill Speed","Allies in your Presence have 6% increased Attack Speed","Allies in your Presence have 6% increased Cast Speed"],
+          "name":"Ally Attack and Cast Speed",
+          "type":"Normal"
+        }]
+    },{
+      "dps":3836.7936,
+      "keystone":"Zealot's Oath",
+      "notables":["Emboldening Casts","Melting Flames","Thirst for Endurance","Thirst for Power"],
+      "spare":3,
+      "took":[{
+          "after":3836.7936,
+          "lines":["3% reduced Skill Speed","Allies in your Presence have 6% increased Attack Speed","Allies in your Presence have 6% increased Cast Speed"],
+          "name":"Ally Attack and Cast Speed",
+          "type":"Normal"
+        }]
+    },{
+      "dps":3763.7376,
+      "keystone":"Wildsurge Incantation",
+      "notables":["Crystalline Flesh","Growing Swarm","Profane Commander","Repulsion"],
+      "spare":3,
+      "took":[{
+          "after":3763.7376,
+          "lines":["Minions deal 10% increased Damage"],
+          "name":"Minion Damage",
+          "type":"Normal"
+        }]
+    },{
+      "dps":3641.7024,
+      "keystone":"Arcane Archery",
+      "notables":["Conjurer's Catalyst","Distilled Power","Frenetic","Harness the Elements","Piercing Ice","Preemptive Strike","Surging Currents"],
+      "spare":4,
+      "took":[]
+    },{
+      "dps":3641.7024,
+      "keystone":"Avatar of Fire",
+      "notables":["Heavy Armour","Roaring Cries","Skullcrusher"],
+      "spare":4,
+      "took":[]
+    },{
+      "dps":3641.7024,
+      "keystone":"Blood Magic",
+      "notables":["Flamekeeper","Prism Guard","Stormkeeper"],
+      "spare":4,
+      "took":[]
+    },{
+      "dps":3641.7024,
+      "keystone":"Bulwark",
+      "notables":["Combat Prowess","Mass Rejuvenation","Rallying Icon","Searing Heat"],
+      "spare":4,
+      "took":[]
+    },{
+      "dps":3641.7024,
+      "keystone":"Chaos Inoculation",
+      "notables":["Fortified Flask","Heavy Frost","Tempered Mind","Veil Beyond Death"],
+      "spare":4,
+      "took":[]
+    },{
+      "dps":3641.7024,
+      "keystone":"Crimson Assault",
+      "notables":["Careful Consideration","Nourishing Ally","Perfectly Placed Knife","Wary Dodging"],
+      "spare":4,
+      "took":[]
+    },{
+      "dps":3641.7024,
+      "keystone":"Eldritch Battery",
+      "notables":["Branching Bolts","Dreamcatcher","Echoing Pulse","Effervescent","Energising Archon","Ether Flow","Lightning Quick","Mystic Avalanche"],
+      "spare":4,
+      "took":[]
+    },{
+      "dps":3641.7024,
+      "keystone":"Embrace the Night",
+      "notables":["Distant Dreamer","Embracing Frost","Icebreaker","Overflowing Power","Slippery Ice"],
+      "spare":4,
+      "took":[]
+    },{
+      "dps":3641.7024,
+      "keystone":"Emergency Aid",
+      "notables":["Brother in Arms","Engineered Blaze","Passthrough Rounds","Tainted Strike"],
+      "spare":4,
+      "took":[]
+    },{
+      "dps":3641.7024,
+      "keystone":"Eternal Youth",
+      "notables":["A Debt to Darkness","Chakra of Life","Necrosectomy"],
+      "spare":4,
+      "took":[]
+    },{
+      "dps":3641.7024,
+      "keystone":"Giant's Blood",
+      "notables":["Brute Strength","Enraged Reaver","Glorious Anticipation","Shockproof"],
+      "spare":4,
+      "took":[]
+    },{
+      "dps":3641.7024,
+      "keystone":"Glancing Blows",
+      "notables":["Close Confines","Doomsayer","Escape Strategy","Short Shot","Short Temper","Trained Turrets"],
+      "spare":4,
+      "took":[]
+    },{
+      "dps":3641.7024,
+      "keystone":"Heartstopper",
+      "notables":["Fervour","The Winter Owl"],
+      "spare":4,
+      "took":[]
+    },{
+      "dps":3641.7024,
+      "keystone":"Hollow Palm Technique",
+      "notables":["Forcewave","Immortal Thirst","Shatter Palm","Staggering Palm"],
+      "spare":4,
+      "took":[]
+    },{
+      "dps":3641.7024,
+      "keystone":"Iron Reflexes",
+      "notables":["Blade Capacitor","Blade Transistor","Gem Enthusiast","General's Bindings"],
+      "spare":4,
+      "took":[]
+    },{
+      "dps":3641.7024,
+      "keystone":"Mind Over Matter",
+      "notables":["Breaking Point","Pyromancer","Ruinic Helm","Touch the Arcane"],
+      "spare":4,
+      "took":[]
+    },{
+      "dps":3641.7024,
+      "keystone":"Oasis",
+      "notables":["Deep Chalice","Grounded Chalice","Sic 'Em","Tempered Chalice","The Cup Runneth Over","The Frenzied Bear"],
+      "spare":4,
+      "took":[]
+    },{
+      "dps":3641.7024,
+      "keystone":"Primal Hunger",
+      "notables":["Adaptive Skin","Ancestral Boon","Craving Slaughter","Fleshcrafting","Molten Being"],
+      "spare":4,
+      "took":[]
+    },{
+      "dps":3641.7024,
+      "keystone":"Resolute Technique",
+      "notables":["Breaking Blows","Chillproof","Guts","Honourless"],
+      "spare":4,
+      "took":[]
+    },{
+      "dps":3641.7024,
+      "keystone":"Resonance",
+      "notables":["Chakra of Thought","Event Horizon","Finish the Job","Seeing Stars","Stylebender"],
+      "spare":4,
+      "took":[]
+    },{
+      "dps":3641.7024,
+      "keystone":"Ritual Cadence",
+      "notables":["Ice Walls","Infusion of Power","Invocated Limit","Shattered Crystal"],
+      "spare":4,
+      "took":[]
+    },{
+      "dps":3641.7024,
+      "keystone":"Scarred Faith",
+      "notables":["Anger Management","Arcane Nature","Focused Channel","Lasting Incantations","Replenishing Horde","Surging Beast"],
+      "spare":4,
+      "took":[]
+    },{
+      "dps":3641.7024,
+      "keystone":"Trarthan Ingenuity",
+      "notables":["Danger Close","Insulated Treads","Rapid Reload","Stopping Power","Tolerant Equipment"],
+      "spare":4,
+      "took":[]
+    },{
+      "dps":3641.7024,
+      "keystone":"Trusted Kinship",
+      "notables":["Bond of the Mamba","Bond of the Viper","Coming Calamity","Conductive Embrace","Electrocution"],
+      "spare":4,
+      "took":[]
+    },{
+      "dps":3641.7024,
+      "keystone":"Unwavering Stance",
+      "notables":["Hefty Unit","Unbending","Unforgiving","Vigilance"],
+      "spare":4,
+      "took":[]
+    },{
+      "dps":3641.7024,
+      "keystone":"Vaal Pact",
+      "notables":["Aggravation","Bannerman","Fuel the Fight","Unfettered"],
+      "spare":4,
+      "took":[]
+    },{
+      "dps":3641.7024,
+      "keystone":"Whispers of Doom",
+      "notables":["Eternal Agony","Lingering Whispers","Living Death","Lust for Sacrifice","Master of Hexes","Unbothering Cold"],
+      "spare":4,
+      "took":[]
+    },{
+      "dps":3641.7024,
+      "keystone":"Withering Disintegration",
+      "notables":["Dark Entries","Ingenuity","Patient Barrier","Unbothering Cold"],
+      "spare":4,
+      "took":[]
+    }],
+  "skill":"Skeletal Frost Mage",
+  "sockets":[{
+      "meta":3763.7376,
+      "nothing":4237.9872,
+      "plain":5645.6064,
+      "socket":28544,
+      "start":3641.7024
+    }],
+  "start":3261.7728,
+  "toSocket":8
+}

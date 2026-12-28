@@ -1,0 +1,262 @@
+{
+ "slug": "skeletal-brute",
+ "kind": "skill",
+ "name": "Skeletal Brute",
+ "class": "Witch",
+ "type": "physical",
+ "use": "attack",
+ "weaponWord": "sceptre",
+ "review": "light",
+ "statusNote": "Lightly reviewed: the steps come from a ranking and were read through once.",
+ "lead": "A few big skeletons with two-handed maces that run in and hit hard.",
+ "facts": [
+  [
+   "Kind",
+   "Minions that stay with you and come back when they die. {w:Skeletal Brute|Read it in the game’s words}"
+  ],
+  [
+   "How many",
+   "{last.army} with the gear in steps 1 and 2. Each keeps {last.spiritEach} {w:Spirit}"
+  ],
+  [
+   "One of them",
+   "swings every {first.time} seconds, until steps make it faster"
+  ],
+  [
+   "Damage before",
+   "{first.dps} a second from {first.army} of them, with the sceptre in step 1 and nothing else helping"
+  ],
+  [
+   "Damage after",
+   "{r8.dps} a second once every step is done, or {last.dps} with a costly fifth socket"
+  ],
+  [
+   "The steps take",
+   "a sceptre, body armour, four support gems, {points} passive points and about {exBefore} Exalted in orbs"
+  ],
+  [
+   "They leave out",
+   "staying alive, Bonebreaker, Shattering Roar, and the time they spend walking"
+  ]
+ ],
+ "steps": [
+  {
+   "id": "sceptre",
+   "kind": "weapon",
+   "name": "Get a sceptre for Minions",
+   "short": "The start",
+   "adds": "the start",
+   "why": "Two things make an army: how many you have, and how hard each one hits. A sceptre does both. It is the weapon that gives you {w:Spirit}, and each Brute keeps {spiritEach} of it while it is with you. With this sceptre you have {spirit}, enough for {army}. Its other two lines raise their damage and their level.",
+   "catch": "The damage line works only while they are in your {w:Presence}, 4 metres around you. Stay close behind them. We count the 60 Spirit that two campaign quests give, and nothing else spending any. Leave the sceptre’s own skill off if it keeps Spirit.",
+   "costs": "What a sceptre like this costs changes by the day. The search shows it."
+  },
+  {
+   "id": "spirit",
+   "kind": "item",
+   "item": "Body Armour",
+   "word": "body armour",
+   "wordPlain": "body armour",
+   "name": "Wear body armour with Spirit",
+   "short": "More of them",
+   "why": "That makes {spirit} Spirit, up from {prev.spirit}, so you have {army} of them in place of {prev.army}. Each one hits as hard as before.",
+   "catch": "The line takes the place of another you might want there. Look for Life and Resistances beside it.",
+   "costs": "What body armour like this costs changes by the day. The search shows it.",
+   "get": "The search finds one for your level."
+  },
+  {
+   "kind": "support",
+   "name": "Feeding Frenzy I",
+   "why": "30% more damage from each one.",
+   "catch": "They also take 20% more damage, so more of them die in a hard fight."
+  },
+  {
+   "kind": "support",
+   "name": "Brutality II",
+   "why": "Adds 30% of the hit again as Physical damage.",
+   "catch": "It halves Fire, Cold and Lightning damage. They deal none."
+  },
+  {
+   "kind": "support",
+   "name": "Chaos Attunement",
+   "why": "Adds a fifth of the hit again as Chaos damage, which this page’s boss doesn’t resist.",
+   "orb": "lesser"
+  },
+  {
+   "kind": "support",
+   "name": "Rapid Attacks I",
+   "why": "They attack 15% faster.",
+   "orb": "greater"
+  },
+  {
+   "kind": "passive",
+   "name": "Power of the Dead",
+   "why": "The passives on the way and this one add to your Minions’ damage, and it makes them a little faster: each now takes {time} seconds, down from {prev.time}."
+  },
+  {
+   "kind": "passive",
+   "name": "Emboldening Lead",
+   "why": "The passive itself is the big part: it adds 30% to their increased damage.",
+   "catch": "That 30% counts only if you yourself have hit something in the last 4 seconds. Your Minions’ hits don’t count. A weak spell of your own is enough."
+  },
+  {
+   "kind": "support",
+   "name": "Muster",
+   "why": "7% more damage for each kind of undead Minion that comes back when it dies. Brutes alone are one kind.",
+   "catch": "It’s a small gain for the price. A second kind of skeleton adds another 7%, but it takes Spirit from your Brutes.",
+   "orb": "perfect",
+   "optional": true
+  }
+ ],
+ "sockets": [
+  {
+   "skill": "Skeletal Brute",
+   "type": "physical",
+   "supports": "steps"
+  }
+ ],
+ "gear": [
+  {
+   "slot": "weapon",
+   "label": "Weapon",
+   "text": "Sceptre with Spirit and Minion damage",
+   "sub": "Step {wstep}.",
+   "trade": "weapon"
+  },
+  {
+   "slot": "offhand",
+   "label": "Off hand",
+   "text": "A focus or a shield. Which one isn’t worked out yet."
+  },
+  {
+   "slot": "body",
+   "label": "Body armour",
+   "text": "Spirit, then Life and Resistances",
+   "life": "armour.chest",
+   "linkWord": "body armour",
+   "sub": "Step 2."
+  },
+  {
+   "slot": "belt",
+   "label": "Belt",
+   "text": "Life and Resistances",
+   "life": "accessory.belt",
+   "linkWord": "belts"
+  },
+  {
+   "slot": "boots",
+   "label": "Boots",
+   "text": "Life and Resistances",
+   "life": "armour.boots",
+   "linkWord": "boots"
+  },
+  {
+   "slot": "amulet",
+   "label": "Amulet",
+   "text": "Life and Resistances. It can also carry Spirit, or levels for Minion skills",
+   "life": "accessory.amulet",
+   "linkWord": "amulets"
+  },
+  {
+   "slot": "ring2",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  },
+  {
+   "slot": "helmet",
+   "label": "Helmet",
+   "text": "Life and Resistances. It can also carry levels for Minion skills",
+   "life": "armour.helmet",
+   "linkWord": "helmets"
+  },
+  {
+   "slot": "gloves",
+   "label": "Gloves",
+   "text": "Life and Resistances",
+   "life": "armour.gloves",
+   "linkWord": "gloves"
+  },
+  {
+   "slot": "ring1",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  }
+ ],
+ "gearNote": "The searches ask only for Life and at least one Resistance, except the one for body armour, which asks for the Spirit in step 2.",
+ "plays": {
+  "steps": [
+   {
+    "name": "Skeletal Brute",
+    "card": "Skeletal Brute",
+    "mark": {
+     "shape": "gem",
+     "type": "physical"
+    },
+    "text": "Summon as many as your Spirit allows. They follow you and fight on their own. When one dies it comes back after a short wait."
+   },
+   {
+    "name": "Shattering Roar",
+    "mark": {
+     "shape": "gem",
+     "type": "physical"
+    },
+    "text": "The skill your Brutes get for you to order: a shout that {w:Intimidate|Intimidates} enemies near it. It isn’t in the numbers."
+   }
+  ],
+  "note": "Your part is to stay near them, keep out of trouble and hit something now and then. Read {w:Reviving Minions} for how long they take to come back."
+ },
+ "fixes": [
+  {
+   "symptom": "You can’t summon as many as this page says",
+   "fix": "Something else is using your {w:Spirit}. The skill that comes on your sceptre can be one. Or you wield a weapon that gives none. A sceptre gives 100 before its own line. No other kind of weapon gives any on its own.",
+   "step": 1
+  },
+  {
+   "symptom": "They keep dying",
+   "fix": "Take Feeding Frenzy I out until you’re stronger: with it they take 20% more damage. Minion Life on the passive tree and on your sceptre helps too.",
+   "step": 3
+  },
+  {
+   "symptom": "The damage feels lower than here",
+   "fix": "Stay within 4 metres of them, and hit something yourself every few seconds. The sceptre’s line and Emboldening Lead both need it.",
+   "step": 8
+  },
+  {
+   "symptom": "They spend the fight running",
+   "fix": "Brutes only hit what they can reach. Against something that keeps moving, Snipers or Storm Mages lose less.",
+   "step": null
+  },
+  {
+   "symptom": "You keep dying",
+   "fix": "See Staying alive, below. The steps here add barely any Life and no Resistances. Stand behind your Minions, not in front.",
+   "step": null
+  }
+ ],
+ "sure": [
+  "Every number here is a sum, not a test. Nobody has played these steps through for us yet. Open any step to see how its number is made.",
+  "The sums are done with Path of Building, a free calculator, for a level {level} Witch with a level {gem} Skeletal Brute gem, against a boss with 50% Resistances, and none to Chaos. The sceptre and the body armour are the least the searches ask for. Orb prices are poe.ninja’s, from {priceDate}.",
+  "Path of Building works out one Minion. We multiply by how many your Spirit pays for. That takes all of them as alive, in reach of the boss and beside you, the whole time. In a real fight some are dead or walking, so expect less.",
+  "Brutes also have Bonebreaker, a strike for enemies that are about to be stunned. It sends out a wave of damage we don’t count."
+ ],
+ "words": [
+  "Skeletal Brute",
+  "Spirit",
+  "Presence",
+  "Intimidate",
+  "Reviving Minions"
+ ],
+ "counts": "one plain swing after another from every Brute, on one enemy they can reach. Bonebreaker and Shattering Roar are not in the numbers.",
+ "workedOn": "2026-12-28",
+ "ownMind": {
+  "Bonemeld": "It gives them one or two more levels, and we count two. With one, expect about half. They come back 30% to 50% slower when they die.",
+  "Idol of Uldurn": "The figure is its Spirit, which pays for more of them. It also shrinks your Presence, and the sceptre’s damage line works only inside that.",
+  "Pariah's Embrace": "The figure is its Spirit, which pays for more of them.",
+  "Crown of the Victor": "The figure is one more level for them.",
+  "War Banner": false,
+  "Fireflower": "The figure is its Spirit, which pays for more of them. Its levels are for Fire skills, so they do nothing here.",
+  "Xoph's Blood": "The figure is the Fire Resistance it takes off enemies near you. Its Avatar of Fire line changes your own damage, not theirs."
+ }
+}

@@ -30,7 +30,7 @@ const GLOSSARY = {
   levelLine: 'The steps stay the same. The numbers follow your level.',
   fixes: "If yours isn't working",
   stepsHead: 'What to do, in order',
-  kind: { partner: 'Partner skill', weapon: 'Weapon', support: 'Support gem', passive: 'Passive' },
+  kind: { partner: 'Partner skill', weapon: 'Weapon', support: 'Support gem', passive: 'Passive', item: 'Gear' },
   adds: 'adds',
   damage: 'damage',
   damageASecond: 'damage a second',
@@ -49,6 +49,12 @@ const GLOSSARY = {
   listNoteOverTime: 'Damage is what one enemy takes each second while it lasts, against a boss. Each number counts the steps above it as done. Mana lasts: how long you can go on casting it again each time it runs out, with no flask and no other skill.',
   // a skill that spends something it has to earn back: its figure holds only while the strikes last
   listNoteBurst: n => `Damage is per second while the ${n} strikes last, against a boss. Then you need new Frenzy Charges, and until you have them this skill does nothing. So don’t set these numbers beside a skill you can use without stopping. Each number counts the steps above it as done. Mana lasts: how long you could go on using it, if the charges never ran out.`,
+  // Minions: the figure is all of them together, and how many you have takes the place of how long your Mana lasts
+  listNoteArmy: 'Damage is what all of them do together each second, against a boss. Each number counts the steps above it as done. How many: what your Spirit pays for, if you spend it on nothing else.',
+  howMany: 'How many',
+  eachOne: 'Each one',
+  eachDoes: d => `${d} a second`,
+  armyIs: (n, spirit) => `${n}, with ${spirit} Spirit`,
   oneUse: 'One use',
   aUse: 'a use',
   listNote: 'Damage is per second, against a boss. Each number counts the steps above it as done. Mana lasts: how long you can cast without stopping before your own Mana runs out, with no flask.',
@@ -61,7 +67,7 @@ const GLOSSARY = {
   gamesWords: "The game's own words",
   readInWords: "Read it in the game's words",
   linesToLookFor: 'The lines to look for, as the game words them',
-  slotWithAtLeast: slot => `${/^[aeiou]/i.test(slot) ? 'An' : 'A'} ${slot} with at least`,
+  slotWithAtLeast: slot => slot === 'body armour' ? 'Body armour with at least' : `${/^[aeiou]/i.test(slot) ? 'An' : 'A'} ${slot} with at least`,
   plays: 'How it plays',
   tabs: {
     head: n => (n > 1 ? 'The parts inside the skill' : 'What the skill itself says'),
@@ -158,6 +164,7 @@ const WORKING = {
     crit: 'times critical hits', hitChance: 'times chance to hit',
     between: 'divided by the time from one hit to the next',
     strikes: 'times the strikes in one use',
+    army: 'times how many you have',
     time: use => `divided by the ${use === 'cast' ? 'cast' : 'attack'} time`,
     named: label => `times ${label[0].toLowerCase()}${label.slice(1)}`,
     gap: 'The last figure is the gap between our lines and Path of Building\u2019s own result.',
@@ -404,7 +411,7 @@ const TRIED = {
   head: 'Unique items that raise it',
   note: 'counted at level 65',
   noteAt: level => `counted at level ${level}`,
-  line: 'Each is tried alone after every step above, in a slot that’s otherwise empty. A weapon replaces the one in the steps. Two together don’t add up to both figures. This is damage only: a plain item with Life and Resistances may keep you alive better.',
+  line: 'Each is tried alone after every step above, in a slot that’s otherwise empty. A weapon, or body armour where the steps have one, replaces theirs. Two together don’t add up to both figures. This is damage only: a plain item with Life and Resistances may keep you alive better.',
   wear: 'We haven’t checked that you have the Strength, Dexterity or Intelligence to wear them.',
   lasts: (a, b) => `Your Mana lasts ${b} seconds${a ? ` instead of ${a}` : ' with it'}.`,
   none: 'None raises it by a tenth or more.',
@@ -434,7 +441,6 @@ const TRIED = {
     jewel: 'We haven’t tried it: what a jewel does depends on where it sits on your tree.',
     flask: 'We haven’t tried it: a flask or charm works only for a few seconds at a time.',
     many: 'We haven’t tried it: it comes in too many versions to give one figure.',
-    sceptre: 'We haven’t tried it: none of the skills we’ve worked out is played with a sceptre.',
   },
 };
 const JEWELS = {

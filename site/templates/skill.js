@@ -47,6 +47,7 @@ function kindLine(step, row) {
 }
 
 function oneUse(page, row, short) {
+  if (row.army) return W.eachDoes(P.dmg(row.army.each));
   if (row.time === null || row.time === undefined) return null;
   if (short) return `${P.dec(row.time)} s`;
   const mana = (row.cost === null || row.cost === undefined) ? '' : `, ${P.num(row.cost)} Mana`;
@@ -61,7 +62,7 @@ function readingFor(page, L, row, title) {
     dps: row.dps === null || row.dps === undefined ? W.notWorkedInline : P.dmg(row.dps),
     cast: oneUse(page, row, false) || W.notWorkedInline,
     castS: oneUse(page, row, true) || W.notWorkedInline,
-    lasts: P.lasts(row.lasts) || W.notWorkedInline,
+    lasts: row.army ? W.armyIs(row.army.n, row.army.spirit) : P.lasts(row.lasts) || W.notWorkedInline,
     spent: P.spent(row.points, row.ex, false),
     spentS: P.spent(row.points, row.ex, true),
   };
@@ -77,7 +78,7 @@ function stepItem(page, L, top, step, row, ctx, maxDps) {
   const adds = row.adds ? `<span class="${/^\+/.test(row.adds) ? 'gain' : ''}">${esc(row.adds).replace(/ ×/g, '\u00a0×')}</span>` : nwo(); // "×2" never starts a line
   const hasDps = row.dps !== null && row.dps !== undefined;
   const share = hasDps && maxDps ? Math.max(2, Math.round(row.dps / maxDps * 100)) : 0;
-  const lasts = P.lasts(row.lasts);
+  const lasts = row.army ? String(row.army.n) : P.lasts(row.lasts); // Minions cost no Mana to use: how many you have goes there instead
 
   // the open step: why, costs, the catch, the game's words, the sum, how sure
   const way = row.onTheWay && row.onTheWay.length ? [
@@ -93,6 +94,8 @@ function stepItem(page, L, top, step, row, ctx, maxDps) {
   const isWeapon = step.kind === 'weapon' || step.kind === 'item';
   if (step.card && ctx.words[step.card]) {
     card = P.wordingCard(ctx.words[step.card]);
+  } else if (row.item) {
+    card = P.wordingCard({ name: '', kind: null, sub: null, lines: row.item.lines }, { head: W.slotWithAtLeast(row.item.word), foot: W.linesToLookFor, band: 'plain' });
   } else if (isWeapon && B.weapon && B.weapon.lines && B.weapon.lines.length) {
     card = P.wordingCard({ name: '', kind: null, sub: B.weapon.base, lines: B.weapon.lines },
       { head: W.slotWithAtLeast(page.weaponWord || 'weapon'), foot: W.linesToLookFor, band: 'plain' });
@@ -112,8 +115,9 @@ function stepItem(page, L, top, step, row, ctx, maxDps) {
     btns.push(`<a class="btn" href="#tree" data-show-tree="${step.n}">${esc(W.showOnTree)}</a>`);
   }
   let tradeNote = '';
-  if (isWeapon && B.weapon && B.weapon.trade) {
-    btns.push(P.outLink(B.weapon.trade.url, B.weapon.trade.label, 'btn'));
+  const shop = row.item || B.weapon;
+  if (isWeapon && shop && shop.trade) {
+    btns.push(P.outLink(shop.trade.url, shop.trade.label, 'btn'));
     tradeNote = `<p class="trade-note">${esc(W.tradeNote)}</p>`;
   }
 
@@ -126,7 +130,7 @@ function stepItem(page, L, top, step, row, ctx, maxDps) {
 <span class="c-kind">${P.plain(kindLine(step, row))}</span>
 <span class="c-adds"><span class="vh">${esc(W.adds)} </span>${adds}</span>
 <span class="c-dps">${share ? `<span class="share" style="width:${share}%"></span>` : ''}<span class="vh">${esc(W.damageASecond)} </span><span class="c-fig">${hasDps ? P.dmg(row.dps) : nwo()}</span></span>
-<span class="c-lasts${row.lasts === -1 ? ' is-quiet' : ''}"><span class="vh">${esc(W.manaLasts)} </span>${lasts ? esc(lasts) : nwo()}</span>
+<span class="c-lasts${row.lasts === -1 && !row.army ? ' is-quiet' : ''}"><span class="vh">${esc(page.army ? W.howMany : W.manaLasts)} </span>${lasts ? esc(lasts) : nwo()}</span>
 <span class="c-status">${esc(P.statusLabel(step.status))}</span>
 <span class="c-pm" aria-hidden="true"></span>
 </button>
@@ -158,11 +162,11 @@ function stepsPanel(page, L, top, ctx) {
   const prices = page.prices ? W.pricesFrom(page.prices.source, P.date(page.prices.date), page.prices.league) : '';
   const body = `<p class="panel-line">${esc(W.startAtFirst)}</p>
 <div class="steps">
-<div class="steps-cols" aria-hidden="true"><span>${esc(W.colNumber)}</span><span></span><span>${esc(W.colStep)}</span><span class="h-kind">${esc(W.colKindCosts)}</span><span class="h-adds">${esc(W.adds)}</span><span class="h-dps">${esc(W.damage)}</span><span class="h-lasts">${esc(W.manaLasts)}</span><span class="h-status">${esc(W.colStatus)}</span><span></span></div>
+<div class="steps-cols" aria-hidden="true"><span>${esc(W.colNumber)}</span><span></span><span>${esc(W.colStep)}</span><span class="h-kind">${esc(W.colKindCosts)}</span><span class="h-adds">${esc(W.adds)}</span><span class="h-dps">${esc(W.damage)}</span><span class="h-lasts">${esc(page.army ? W.howMany : W.manaLasts)}</span><span class="h-status">${esc(W.colStatus)}</span><span></span></div>
 <ol class="steps-list">${main.join('\n')}</ol>
 ${totals}
 ${extra.length ? `<h4 class="steps-group">${esc(W.ifAfford)}</h4><ol class="steps-list" start="${main.length + 1}">${extra.join('\n')}</ol>` : ''}
-<div class="panel-foot"><p>${esc(page.listNote ? page.listNote : page.overTime ? W.listNoteOverTime : page.burst ? W.listNoteBurst(page.burst) : W.listNote)}</p>
+<div class="panel-foot"><p>${esc(page.listNote ? page.listNote : page.overTime ? W.listNoteOverTime : page.burst ? W.listNoteBurst(page.burst) : page.army ? W.listNoteArmy : W.listNote)}</p>
 <p>${B.assumes ? esc(W.theseNumbersFor(B.assumes)) + ' ' : ''}${page.counts ? esc(W.theseCount(page.counts)) : ''}</p>
 ${prices ? `<p>${esc(prices)}</p>` : ''}</div>
 </div>`;
@@ -291,8 +295,8 @@ function readingBlock(page, L, top) {
 <p class="rd-head"><span class="long" data-k="t">${esc(last.t)}</span><span class="short" data-k="ts">${esc(last.ts)}</span><span class="rd-level long">${esc(W.levelHead(L).toLowerCase())}</span></p>
 <dl class="rd-rows">
 <div class="rd-dps"><dt><span class="long">${esc(W.damageASecond)}</span><span class="short">${esc(W.damage)}</span></dt><dd data-k="dps">${esc(last.dps)}</dd></div>
-<div><dt><span class="long">${esc(use ? W.oneCast : page.burst || page.upFor ? W.oneUse : W.oneAttack)}</span><span class="short">${esc(use ? W.aCast : page.burst || page.upFor ? W.aUse : W.anAttack)}</span></dt><dd><span class="long" data-k="cast">${esc(last.cast)}</span><span class="short" data-k="castS">${esc(last.castS)}</span></dd></div>
-<div><dt>${esc(W.manaLasts)}</dt><dd data-k="lasts">${esc(last.lasts)}</dd></div>
+<div><dt><span class="long">${esc(page.army ? W.eachOne : use ? W.oneCast : page.burst || page.upFor ? W.oneUse : W.oneAttack)}</span><span class="short">${esc(page.army ? W.eachOne : use ? W.aCast : page.burst || page.upFor ? W.aUse : W.anAttack)}</span></dt><dd><span class="long" data-k="cast">${esc(last.cast)}</span><span class="short" data-k="castS">${esc(last.castS)}</span></dd></div>
+<div><dt>${esc(page.army ? W.howMany : W.manaLasts)}</dt><dd data-k="lasts">${esc(last.lasts)}</dd></div>
 <div><dt><span class="long">${esc(W.spentSoFar)}</span><span class="short">${esc(W.spent)}</span></dt><dd><span class="long" data-k="spent">${P.plain(last.spent)}</span><span class="short" data-k="spentS">${esc(last.spentS)}</span></dd></div>
 </dl>
 </div>`;
@@ -355,7 +359,7 @@ function playsPanel(page, ctx) {
     return `<li class="play"><span class="play-n">${i + 1}</span><span class="play-name">${P.markedName(s.card || s.name, s.name, ctx, { mark: m })}</span><span class="play-text">${P.rich(s.text, ctx)}</span></li>`;
   }).join('');
   const body = `<ol class="plays">${cells}</ol>${pl.note ? `<p class="plays-note">${P.rich(pl.note, ctx)}</p>` : ''}`;
-  return panel('plays', W.plays, body + tabsList(page));
+  return panel('plays', W.plays, body + (page.tabs.rows.length ? tabsList(page) : ''));
 }
 
 /* ---------- the page ---------- */

@@ -12,6 +12,7 @@ local json=require("dkjson")
 local f=assert(io.open(file)) local J=assert(json.decode(f:read("*a"))) f:close()
 local L=assert(J.levels[tostring(level)],"no such level in the job: "..tostring(level))
 if J.measure=="poison" then dofile((debug.getinfo(1,"S").source:match("@(.*/)") or "").."poison.lua") end -- a second part's Poison put beside the first part's hits
+if J.measure=="minion" then dofile((debug.getinfo(1,"S").source:match("@(.*/)") or "").."minion.lua") end -- Minions counted as an army
 newBuild()
 for id,cl in pairs(build.spec.tree.classes) do if cl.name==J.class then build.spec:SelectClass(id) end end
 build.characterLevel=tonumber(level) build.characterLevelAutoMode=false
@@ -81,6 +82,10 @@ local function stage(step)
   r.res={Fire=o.FireResist,Cold=o.ColdResist,Lightning=o.LightningResist,Chaos=o.ChaosResist}
   r.maxHit={} for _,t in ipairs(TYPES) do r.maxHit[t]=o[t.."MaximumHitTaken"] end
   r.bossHit={} for _,t in ipairs(TYPES) do r.bossHit[t]=o[t.."EnemyDamage"] end
+  -- an army: the hit, the crits and the pace belong to one Minion, so its own figures are read from here on. Your Life and Mana stay above.
+  if J.measure=="minion" then local mn,cn=build.calcsTab.mainEnv.minion,env.minion assert(mn and o.Minion,"the calculator gives this skill no Minion")
+    r.army={n=o.ArmyCount,each=o.ArmyEach,cost=o.ArmySpirit,spirit=o.Spirit} if r.army.n<1 then warn[#warn+1]="not enough Spirit for one" end
+    o=mn.output bd=cn and cn.breakdown or {} ms=mn.mainSkill cfg=ms.skillCfg r.rate=o.Speed or 0 r.time=r.rate>0 and 1/r.rate or 0 r.dps=o.TotalDPS or 0 end
   r.types={}
   local sumAvg=0
   -- an attack keeps its figures under the hand that swings
@@ -124,10 +129,11 @@ local function stage(step)
     r.sumAvg=sum r.other=sum>0 and r.dps/sum or 1
     -- it is cast again only when it runs out, so that is how often the Mana is paid
     local every=math.max(r.duration or 0,r.time) local net=every>0 and r.cost/every-r.regen or 0 r.lasts=net>0 and r.pool/net or -1 end
+  if r.army then r.dps=r.army.each*r.army.n end
   local sp={} for _,x in ipairs(ms.skillModList:Tabulate("INC",cfg,"Speed")) do if x.value~=0 then local nm,k=srcName(x.mod.source) sp[#sp+1]={name=nm,kind=k,value=x.value} end end
   for _,x in ipairs(ms.skillModList:Tabulate("MORE",cfg,"Speed")) do if x.value~=0 then local nm,k=srcName(x.mod.source) sp[#sp+1]={name=nm,kind=k,value=x.value,more=true} end end
   r.speedParts=sp
-  local mo=o.Minion if mo then r.minion={avgHit=mo.AverageHit,rate=mo.Speed,dps=mo.TotalDPS,combined=mo.CombinedDPS,life=mo.Life} end
+  local mo=o.Minion if mo and not r.army then r.minion={avgHit=mo.AverageHit,rate=mo.Speed,dps=mo.TotalDPS,combined=mo.CombinedDPS,life=mo.Life} end
   if J.probe then local ks={} for k,v in pairs(o) do if type(v)=="number" and (k:match("MaximumHit") or k:match("EHP") or k:match("Enemy") or k:match("Resist") or k:match("Taken") or k:match("DPS") or k:match("Dot")) and v~=0 then ks[#ks+1]=k.."="..string.format("%.4g",v) end end table.sort(ks) r.probe=ks end
   return r end
 local rows={} local tree={steps={}}

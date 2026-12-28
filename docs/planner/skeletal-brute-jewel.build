@@ -1,0 +1,664 @@
+{
+ "name": "Skeletal Brute: full tree with From Nothing",
+ "author": "Why it works",
+ "description": "Witch. 88 passive points, all you have at level 65: the tree with one jewel in it, in the order to take them. Worked out with Path of Building, not yet played. No ascendancy passives and no keystones are in it.",
+ "passives": [
+  {
+   "id": "spells18",
+   "level_interval": [
+    2,
+    100
+   ]
+  },
+  {
+   "id": "spells15",
+   "level_interval": [
+    9,
+    100
+   ]
+  },
+  {
+   "id": "spell_criticals2__",
+   "level_interval": [
+    9,
+    100
+   ]
+  },
+  {
+   "id": "spell_criticals1",
+   "level_interval": [
+    9,
+    100
+   ]
+  },
+  {
+   "id": "witch_sorceress_notable1",
+   "level_interval": [
+    9,
+    100
+   ]
+  },
+  {
+   "id": "elemental14",
+   "level_interval": [
+    9,
+    100
+   ]
+  },
+  {
+   "id": "cold2",
+   "level_interval": [
+    9,
+    100
+   ]
+  },
+  {
+   "id": "cold34",
+   "level_interval": [
+    9,
+    100
+   ]
+  },
+  {
+   "id": "sorcerer_start2",
+   "level_interval": [
+    10,
+    100
+   ]
+  },
+  {
+   "id": "elemental15",
+   "level_interval": [
+    11,
+    100
+   ]
+  },
+  {
+   "id": "intelligence15",
+   "level_interval": [
+    15,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "intelligence35_",
+   "level_interval": [
+    15,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "spells53",
+   "level_interval": [
+    15,
+    100
+   ]
+  },
+  {
+   "id": "spells55",
+   "level_interval": [
+    15,
+    100
+   ]
+  },
+  {
+   "id": "spells57",
+   "level_interval": [
+    16,
+    100
+   ]
+  },
+  {
+   "id": "intelligence16",
+   "level_interval": [
+    22,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "intelligence6",
+   "level_interval": [
+    22,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "attributes21",
+   "level_interval": [
+    22,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "attributes57",
+   "level_interval": [
+    22,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "intelligence46",
+   "level_interval": [
+    22,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "intelligence47",
+   "level_interval": [
+    22,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "minion_reservation1",
+   "level_interval": [
+    22,
+    100
+   ]
+  },
+  {
+   "id": "minion_reservation5",
+   "level_interval": [
+    22,
+    100
+   ]
+  },
+  {
+   "id": "minion_reservation4",
+   "level_interval": [
+    22,
+    100
+   ]
+  },
+  {
+   "id": "minion_reservation14",
+   "level_interval": [
+    22,
+    100
+   ]
+  },
+  {
+   "id": "intelligence43",
+   "level_interval": [
+    30,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "intelligence44",
+   "level_interval": [
+    30,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "attributes77_",
+   "level_interval": [
+    30,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "intelligence36_",
+   "level_interval": [
+    30,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "minion_offence20",
+   "level_interval": [
+    30,
+    100
+   ]
+  },
+  {
+   "id": "minion_offence26",
+   "level_interval": [
+    30,
+    100
+   ]
+  },
+  {
+   "id": "minion_offence25",
+   "level_interval": [
+    30,
+    100
+   ]
+  },
+  {
+   "id": "minion_offence21_",
+   "level_interval": [
+    30,
+    100
+   ]
+  },
+  {
+   "id": "minion_offence23",
+   "level_interval": [
+    32,
+    100
+   ]
+  },
+  {
+   "id": "minion_offence15",
+   "level_interval": [
+    32,
+    100
+   ]
+  },
+  {
+   "id": "intelligence83",
+   "level_interval": [
+    37,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "intelligence37",
+   "level_interval": [
+    37,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "intelligence38",
+   "level_interval": [
+    37,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "intelligence2",
+   "level_interval": [
+    37,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "intelligence49",
+   "level_interval": [
+    37,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "minion_offence41",
+   "level_interval": [
+    37,
+    100
+   ]
+  },
+  {
+   "id": "minion_offence42",
+   "level_interval": [
+    37,
+    100
+   ]
+  },
+  {
+   "id": "minion_offence46",
+   "level_interval": [
+    37,
+    100
+   ]
+  },
+  {
+   "id": "minion_offence48",
+   "level_interval": [
+    37,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield42__",
+   "level_interval": [
+    40,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield43",
+   "level_interval": [
+    40,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield38",
+   "level_interval": [
+    40,
+    100
+   ]
+  },
+  {
+   "id": "attributes14",
+   "level_interval": [
+    46,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "attributes13",
+   "level_interval": [
+    46,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "attributes83",
+   "level_interval": [
+    46,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "intelligence51",
+   "level_interval": [
+    46,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "minion_offence7",
+   "level_interval": [
+    46,
+    100
+   ]
+  },
+  {
+   "id": "minion_offence9",
+   "level_interval": [
+    46,
+    100
+   ]
+  },
+  {
+   "id": "minion_offence10_",
+   "level_interval": [
+    46,
+    100
+   ]
+  },
+  {
+   "id": "minion_offence11",
+   "level_interval": [
+    46,
+    100
+   ]
+  },
+  {
+   "id": "minion_offence12_",
+   "level_interval": [
+    46,
+    100
+   ]
+  },
+  {
+   "id": "intelligence52",
+   "level_interval": [
+    51,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "energy_shield9",
+   "level_interval": [
+    51,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield22",
+   "level_interval": [
+    51,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield36",
+   "level_interval": [
+    51,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield23",
+   "level_interval": [
+    51,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield24",
+   "level_interval": [
+    51,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield15",
+   "level_interval": [
+    54,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield14",
+   "level_interval": [
+    54,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield21",
+   "level_interval": [
+    54,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield27",
+   "level_interval": [
+    54,
+    100
+   ]
+  },
+  {
+   "id": "witch_sorceress_notable2",
+   "level_interval": [
+    54,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield41",
+   "level_interval": [
+    54,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield29",
+   "level_interval": [
+    54,
+    100
+   ]
+  },
+  {
+   "id": "intelligence41__",
+   "level_interval": [
+    61,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "intelligence71",
+   "level_interval": [
+    61,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "attributes3",
+   "level_interval": [
+    61,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "sentinels5",
+   "level_interval": [
+    61,
+    100
+   ]
+  },
+  {
+   "id": "sentinels4",
+   "level_interval": [
+    61,
+    100
+   ]
+  },
+  {
+   "id": "sentinels1",
+   "level_interval": [
+    61,
+    100
+   ]
+  },
+  {
+   "id": "sentinels2",
+   "level_interval": [
+    61,
+    100
+   ]
+  },
+  {
+   "id": "sentinels10",
+   "level_interval": [
+    61,
+    100
+   ]
+  },
+  {
+   "id": "minion_reservation6",
+   "level_interval": [
+    61,
+    100
+   ]
+  },
+  {
+   "id": "sentinels3",
+   "level_interval": [
+    61,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield10_",
+   "level_interval": [
+    62,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield37",
+   "level_interval": [
+    62,
+    100
+   ]
+  },
+  {
+   "id": "intelligence17",
+   "level_interval": [
+    65,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "intelligence84",
+   "level_interval": [
+    65,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "energy_shield12",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield16",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield35",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "jewel_slot2006",
+   "level_interval": [
+    65,
+    100
+   ],
+   "additional_text": "The jewel From Nothing goes here (Primal Hunger)"
+  },
+  {
+   "id": "minion_defence22_",
+   "level_interval": [
+    65,
+    100
+   ],
+   "additional_text": "Needs the jewel From Nothing (Primal Hunger)"
+  }
+ ],
+ "skills": [
+  {
+   "id": "Metadata/Items/Gems/SkillGemSkeletalBrute",
+   "support_skills": [
+    "Metadata/Items/Gems/SupportGemFeedingFrenzy",
+    "Metadata/Items/Gems/SupportGemBrutalityTwo",
+    "Metadata/Items/Gems/SupportGemChaosInfusion",
+    "Metadata/Items/Gems/SupportGemMartialTempo",
+    "Metadata/Items/Gem/SupportGemMuster"
+   ]
+  }
+ ]
+}
