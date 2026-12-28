@@ -724,3 +724,7 @@ test('Viper Strike: the hits and the Poison add up to the figure, and the Poison
   }
   assert.ok(html['viper-strike.html'].includes('Poison on top'));
 });
+
+test('the dagger builds lead to the dagger attacks that are worked out', () => {
+  for (const slug of ['dagger-chayula', 'dagger-assassin']) for (const to of ['viper-strike.html', 'cobra-lash.html']) assert.ok(html[`build-${slug}.html`].includes(`href="${to}"`), slug + ' to ' + to);
+});

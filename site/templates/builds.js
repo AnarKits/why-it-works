@@ -56,6 +56,8 @@ function buildPage(b, data, site, pages, jewels) {
   const li = (mark, x, text) => `<li class="suit"><span class="suit-mark">${mark}</span><span class="suit-name">${P.markedName(x.name, null, ctx, { mark: '' })}</span>` +
     `<span class="suit-gain">${x.share ? esc(`${x.share}%${x.early ? '*' : ''}`) : ''}</span><span class="suit-text">${text}</span></li>`;
   const worked = b.parts.map(x => pages.find(p => p.kind === 'skill' && p.name === x.name)).filter(Boolean);
+  // worked skills that fit the build's weapon, where its source doesn't say which attack people use
+  const near = (b.near ? b.near.slugs : []).map(s => pages.find(p => p.slug === s)).filter(Boolean);
   const skills = b.parts.map(x => {
     const page = worked.find(p => p.name === x.name);
     const link = page ? `<a href="${esc(page.slug)}.html">${esc(B.toSteps(x.name))}</a>` : `<span class="suit-state">${esc(W.notWorked)}</span>`;
@@ -94,6 +96,7 @@ ${panel('build-facts', B.factsHead, `<dl class="lv">${facts.map(f => `<div><dt>$
 ${panel('build-skills', B.skillsHead, `<ul class="suits">${skills}</ul>${early ? `<p class="panel-foot">${esc(B.early(data.early.date))} ${P.outLink(data.early.url, data.source.name)}</p>` : ''}`, B.shareNote(b.plural))}
 ${b.second ? panel('build-second', b.second.head, `<div class="sure">${b.second.lines.map(t => `<p>${P.rich(t, ctx)}</p>`).join('')}</div>`) : ''}
 ${steps ? panel('build-steps', B.stepsHead, steps) : ''}
+${near.length ? panel('build-near', b.near.head, `<div class="sure"><p>${esc(b.near.text)}</p>${near.map(p => `<p><a href="${esc(p.slug)}.html">${esc(p.name)}</a>. ${esc(p.lead)}</p>`).join('')}</div>`) : ''}
 ${nodes ? panel('build-nodes', B.nodesHead(b.asc), `<ul class="suits">${nodes}</ul>${counted ? `<p class="panel-foot">${esc(bare ? `${B.addsLine} ${B.addsNone}` : B.addsLine)}</p>` : ''}`) : ''}
 ${uniques ? panel('build-items', B.itemsHead, `<ul class="suits">${uniques}</ul>`) : ''}
 ${panel('build-older', B.olderHead, `<div class="sure"><p>${esc(b.older.text)}</p>${b.older.links.map(l => `<p>${P.outLink(l[1], l[0])}</p>`).join('')}</div>`)}
