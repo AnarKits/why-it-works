@@ -104,7 +104,7 @@ function buildPage(b, data, site, pages) {
 ${panel('build-facts', B.factsHead, `<dl class="lv">${facts.map(f => `<div><dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd></div>`).join('')}</dl>`).replace('class="panel"', 'class="panel facts"')}
 ${panel('build-skills', B.skillsHead, `<ul class="suits">${skills}</ul>${early ? `<p class="panel-foot">${esc(B.early(data.early.date))} ${P.outLink(data.early.url, data.source.name)}</p>` : ''}`, B.shareNote(b.plural))}
 ${b.second ? panel('build-second', b.second.head, `<div class="sure">${b.second.lines.map(t => `<p>${P.rich(t, ctx)}</p>`).join('')}</div>`) : ''}
-${steps ? panel('build-steps', B.stepsHead, steps) : ''}
+${steps ? panel('build-steps', B.stepsHead, (b.stepsNote ? `<p class="panel-line">${esc(b.stepsNote)}</p>` : '') + steps) : ''}
 ${full}
 ${near.length ? panel('build-near', b.near.head, `<div class="sure"><p>${esc(b.near.text)}</p>${near.map(p => `<p><a href="${esc(p.slug)}.html">${esc(p.name)}</a></p><p class="near-lead">${esc(p.lead)}${p.full ? ` ${esc(B.tree(P.dmg(p.full.plans[0].d), p.full.points, p.burst, p.given))} <a href="${esc(p.slug)}.html#full">${esc(B.seeTree)}</a>` : ''}</p>`).join('')}</div>`) : ''}
 ${nodes ? panel('build-nodes', B.nodesHead(b.asc), `<ul class="suits">${nodes}</ul>${b.onTree.length ? `<p class="panel-line">${esc(B.onTree(b.onTree.map(x => [x.name, P.dmg(x.d), P.dmg(x.with)]), b.onTree[0].points, b.onTree[0].over, b.nodes.length, b.onTree[0].choice, b.onTree[0].uncounted, b.onTree.every(x => x.with < x.d), mixedTree(b.onTree)))}</p>` : ''}${counted ? `<p class="panel-foot">${esc(bare ? `${B.addsLine} ${B.addsNone}` : B.addsLine)}</p>` : ''}`) : ''}

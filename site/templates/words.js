@@ -200,6 +200,8 @@ const STAND_IN = {
   onTheWay: 'On the way',
   oneAttack: 'One attack',
   anAttack: 'an attack',
+  readyEvery: 'Ready every',
+  untilReady: 'until ready',
   newTab: 'opens in a new tab',
   stepWord: 'Step',
   signWord: { '\u00d7': 'times', '+': 'plus', '\u00f7': 'divided by', '\u2212': 'minus' },

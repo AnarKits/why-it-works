@@ -8,7 +8,7 @@
  "weaponWord": "crossbow",
  "review": "light",
  "statusNote": "Lightly reviewed: the steps come from a ranking and were read through once.",
- "lead": "Cover them in oil. They slow down, and the next fire you throw catches.",
+ "lead": "Cover them in oil. It slows them, and the right fire sets it burning.",
  "facts": [
   [
    "Kind",
@@ -24,7 +24,7 @@
   ],
   [
    "Damage after",
-   "{r9.dps} a second once every step is done, or {last.dps} with a costly fifth socket"
+   "{r9.dps} a second once every step is done, or {last.dps} with a costly fifth socket. That is the grenade’s own hit, without the burning oil"
   ],
   [
    "The steps take",
@@ -45,7 +45,8 @@
    "why": "An attack hits with its weapon’s damage, so every later step multiplies the crossbow’s Physical lines. With this crossbow one grenade carries {lo} to {hi} Physical damage, before the boss’s Armour takes its share.",
    "catch": null,
    "costs": "What a crossbow like this costs changes by the day. The search shows it.",
-   "get": "The search under “What you wear” finds one for your level."
+   "get": "The search under “What you wear” finds one for your level.",
+   "note": "Attack Speed on it does nothing for this skill, because you wait for the cooldown. It helps your other attacks."
   },
   {
    "kind": "support",
@@ -58,7 +59,7 @@
    "kind": "support",
    "name": "Brutality II",
    "why": "Adds 30% of the hit again as Physical damage. A harder hit also loses less to Armour, so you gain more than that.",
-   "catch": "It halves Elemental damage. This skill deals none of its own, so only Fire, Cold or Lightning lines on your crossbow would lose by it. One grenade now costs {cost} Mana, up from {prev.cost}.",
+   "catch": "It halves Elemental damage, and burning oil is Fire damage. The grenade’s own hit gets stronger, but by the game’s words the burning gets weaker. Leave this out if you throw it to burn them. One grenade now costs {cost} Mana, up from {prev.cost}.",
    "short": "A little more Mana"
   },
   {
@@ -190,7 +191,7 @@
      "shape": "gem",
      "type": "physical"
     },
-    "text": "Throw it first. Everything in the oil moves 40% slower and loses Elemental Resistance, which the game calls {w:Exposure}."
+    "text": "Throw it first. Enemies in the oil move up to 40% slower, a boss about 20%, and lose Elemental Resistance, which the game calls {w:Exposure}."
    },
    {
     "name": "Explosive Grenade",
@@ -199,7 +200,7 @@
      "shape": "gem",
      "type": "fire"
     },
-    "text": "Then throw this. Its blast sets the oil on fire. It has its own page."
+    "text": "Then throw this. It goes off 3 seconds later and sets the oil on fire. The oil lasts 6 seconds. Once it burns it no longer slows them, but the lost Resistance stays. It has its own page."
    }
   ],
   "note": "You start with three grenades ready. The numbers count the grenade’s own small hit. The burning oil, and the 30% Resistance it takes off (half of that on a boss), are what it is for, and they aren’t in them."

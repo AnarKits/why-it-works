@@ -45,7 +45,8 @@
    "why": "An attack hits with its weapon’s damage, so every later step multiplies the crossbow’s Physical lines. With this crossbow one grenade carries {lo} to {hi} Physical damage, before the boss’s Armour takes its share.",
    "catch": null,
    "costs": "What a crossbow like this costs changes by the day. The search shows it.",
-   "get": "The search under “What you wear” finds one for your level."
+   "get": "The search under “What you wear” finds one for your level.",
+   "note": "Attack Speed on it does nothing for this skill, because you wait for the cooldown. It helps your other attacks."
   },
   {
    "kind": "support",
@@ -199,10 +200,10 @@
      "shape": "gem",
      "type": "physical"
     },
-    "text": "Then shoot them while they can’t see or move. This one has its own page."
+    "text": "Then shoot them. Blinded enemies miss more and are easier to hit, and stunned ones can’t act. This one has its own page."
    }
   ],
-  "note": "It builds up {w:Stun} five or six times faster than its damage would, and {w:Blind|Blinds} everything it hits. None of that is in the numbers, and it is what you throw this for."
+  "note": "It builds up {w:Stun} six times faster than its damage would, and {w:Blind|Blinds} everything it hits. None of that is in the numbers, and it is what you throw this for."
  },
  "fixes": [
   {

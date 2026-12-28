@@ -7,22 +7,27 @@
     "bannerPlanted": true
    },
    "text": "Plant it and stay near it. For 10 seconds you hit harder, faster and more often. Your attacks have to build up its Glory before you can plant it again. It takes 30 Spirit. Attacking faster also spends your Mana faster.",
-   "type": null
+   "type": null,
+   "ready": "Plant it and stay near it. For 10 seconds you hit harder and miss less. Its Attack Speed does nothing here, because you wait for the cooldown. Your attacks have to build up its Glory before you can plant it again. It takes 30 Spirit.",
+   "never": "Plant it and stay near it. For 10 seconds you hit harder and faster. Your attacks have to build up its Glory before you can plant it again. It takes 30 Spirit. Attacking faster also spends your Mana faster."
   },
   {
    "name": "Elemental Weakness",
    "text": "A curse. It lands 1.5 seconds after you cast it and lasts 8.6. Each cast costs 126 Mana at gem level 14, a fifth of all you have in these sums. At that level it does nothing to monsters above level 72, so keep raising the gem.",
-   "type": "cold"
+   "type": "cold",
+   "cast": true
   },
   {
    "name": "Vulnerability",
    "text": "A curse. It lands 1.5 seconds after you cast it and lasts 8.6. Each cast costs 126 Mana at gem level 14, a fifth of all you have in these sums. At that level it does nothing to monsters above level 72, so keep raising the gem.",
-   "type": "physical"
+   "type": "physical",
+   "cast": true
   },
   {
    "name": "Frost Bomb",
    "text": "Its pulses lower Fire, Cold and Lightning Resistance on enemies near it. You can place one every 6 seconds, for 53 Mana. Its own blast isn’t counted. At gem level 14 it lowers nothing on monsters above level 72, so keep raising the gem.",
-   "type": "cold"
+   "type": "cold",
+   "cast": true
   },
   {
    "name": "Freezing Mark",
@@ -32,7 +37,8 @@
     ]
    },
    "text": "Only after you Freeze the enemy you marked. Then you deal extra Cold damage for 10 seconds. Marking another enemy in that time ends it. The Mark costs 56 Mana.",
-   "type": "cold"
+   "type": "cold",
+   "cast": true
   },
   {
    "name": "Voltaic Mark",
@@ -42,7 +48,9 @@
     ]
    },
    "text": "Only after you Electrocute the enemy you marked. Then you deal extra Lightning damage for 10 seconds. Marking another enemy in that time ends it. The Mark costs 56 Mana.",
-   "type": "lightning"
+   "type": "lightning",
+   "cast": true
   }
- ]
+ ],
+ "talisman": "You can’t cast it with a talisman in hand. It has to come from your second weapon set, with another weapon in it."
 }

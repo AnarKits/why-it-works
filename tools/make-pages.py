@@ -843,7 +843,7 @@ def make_skill(c):
         del tree['ids']
     return {'slug': c['slug'], 'kind': 'skill', 'name': c['name'], 'class': c['class'],
             'mark': {'shape': 'gem', 'type': c['type']}, 'lead': c['lead'], 'use': c.get('use', 'attack'),
-            'given': c.get('given'), 'listNote': c.get('listNote'), 'upFor': rows[-1].get('upFor'), 'overTime': bool(rows[-1].get('dot')), 'army': bool(rows[-1].get('army')), 'burst': round(rows[-1]['strikes']) if rows[-1].get('strikes') else None,
+            'given': c.get('given'), **({'ready': True} if c.get('ready') else {}), 'listNote': c.get('listNote'), 'upFor': rows[-1].get('upFor'), 'overTime': bool(rows[-1].get('dot')), 'army': bool(rows[-1].get('army')), 'burst': round(rows[-1]['strikes']) if rows[-1].get('strikes') else None,
             'status': {'label': 'paper', 'workedOn': c.get('workedOn', WORKED_ON), 'gameVersion': GAME, 'review': c.get('review', 'light'), 'note': c.get('statusNote'),
                        'except': [{'n': x['n'], 'label': x['status']} for x in out_steps if x['status'] != 'paper']},
             'levels': levels, 'weaponWord': c['weaponWord'], 'steps': out_steps, 'byLevel': by_level,
@@ -1216,6 +1216,7 @@ def helps_of(c, start):
     assert os.path.exists(path), ('run run-helpers.sh', c['slug'])
     d, say = J('data', 'sums', 'helpers', c['slug'] + '.json'), {x['name']: x for x in J('content', 'helpers.json')['skills']}
     assert abs(start - d['plain']) <= start * 0.01, ('run run-helpers.sh again', c['slug'], start, d['plain'])
+    never = J('data', 'sums', c['slug'] + '.json')['levels']['65']['rows'][0]['hitChance'] >= 100
     out = []
     for r in d['rows']:
         x, g = say[r['name']], round((r['dps'] / d['plain'] - 1) * 100)
@@ -1224,7 +1225,10 @@ def helps_of(c, start):
             continue
         if g < HELPS_LEAST or ('type' in only and c['type'] not in only['type']) or ('slug' in only and c['slug'] not in only['slug']):
             continue
-        out.append({'name': r['name'], 'type': x['type'], 'gain': g, 'text': (c.get('ownMind') or {}).get(r['name'], x['text'])})
+        text = x['ready'] if c.get('ready') and 'ready' in x else x['never'] if never and 'never' in x else x['text']
+        if x.get('cast') and c.get('weaponWord') == 'talisman':   # the game: a skill that can't be used in a Shapeshift form can't be used with a talisman
+            text = J('content', 'helpers.json')['talisman'] + ' ' + text
+        out.append({'name': r['name'], 'type': x['type'], 'gain': g, 'text': (c.get('ownMind') or {}).get(r['name'], text)})
     return sorted(out, key=lambda x: (-x['gain'], x['name']))
 
 

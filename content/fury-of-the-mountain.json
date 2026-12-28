@@ -32,7 +32,7 @@
   ],
   [
    "They leave out",
-   "staying alive, Rage, cracks that miss, and Accuracy from gear: {r9.hitChance} in 100 hits land"
+   "staying alive, Rage, the damage the cracks deal again, cracks that miss, and Accuracy from gear: {r9.hitChance} in 100 hits land"
   ]
  ],
  "steps": [
@@ -65,7 +65,7 @@
    "kind": "support",
    "name": "Fire Attunement",
    "why": "Adds a quarter of the hit again as Fire damage.",
-   "catch": "It halves Cold and Lightning damage, so only Cold or Lightning lines on your talisman would lose by it.",
+   "catch": "It halves Cold and Lightning damage, and you have little of either. Only such lines on your talisman, and part of what step 6 adds, lose by it.",
    "orb": "lesser"
   },
   {
@@ -198,7 +198,7 @@
      "shape": "gem",
      "type": "physical"
     },
-    "text": "Your hits give you 3 {w:Rage} at a time, at most twice a second. Spend 10 of it on this for a much bigger slam. It has its own page."
+    "text": "Your hits give you 3 {w:Rage} at a time, at most twice a second. Spend 10 of it on this for a much bigger slam. Slam on the cracks: the game says that makes them deal their damage again, at 40% less. It has its own page."
    }
   ],
   "note": "The numbers count one hit on one enemy for each pound. The cracks wander, so on a small enemy some will miss and on a big one you may do better. How often isn’t something we have seen."

@@ -295,7 +295,7 @@ function readingBlock(page, L, top) {
 <p class="rd-head"><span class="long" data-k="t">${esc(last.t)}</span><span class="short" data-k="ts">${esc(last.ts)}</span><span class="rd-level long">${esc(W.levelHead(L).toLowerCase())}</span></p>
 <dl class="rd-rows">
 <div class="rd-dps"><dt><span class="long">${esc(W.damageASecond)}</span><span class="short">${esc(W.damage)}</span></dt><dd data-k="dps">${esc(last.dps)}</dd></div>
-<div><dt><span class="long">${esc(page.army ? W.eachOne : use ? W.oneCast : page.burst || page.upFor ? W.oneUse : W.oneAttack)}</span><span class="short">${esc(page.army ? W.eachOne : use ? W.aCast : page.burst || page.upFor ? W.aUse : W.anAttack)}</span></dt><dd><span class="long" data-k="cast">${esc(last.cast)}</span><span class="short" data-k="castS">${esc(last.castS)}</span></dd></div>
+<div><dt><span class="long">${esc(page.army ? W.eachOne : page.ready ? W.readyEvery : use ? W.oneCast : page.burst || page.upFor ? W.oneUse : W.oneAttack)}</span><span class="short">${esc(page.army ? W.eachOne : page.ready ? W.untilReady : use ? W.aCast : page.burst || page.upFor ? W.aUse : W.anAttack)}</span></dt><dd><span class="long" data-k="cast">${esc(last.cast)}</span><span class="short" data-k="castS">${esc(last.castS)}</span></dd></div>
 <div><dt>${esc(page.army ? W.howMany : W.manaLasts)}</dt><dd data-k="lasts">${esc(last.lasts)}</dd></div>
 <div><dt><span class="long">${esc(W.spentSoFar)}</span><span class="short">${esc(W.spent)}</span></dt><dd><span class="long" data-k="spent">${P.plain(last.spent)}</span><span class="short" data-k="spentS">${esc(last.spentS)}</span></dd></div>
 </dl>
