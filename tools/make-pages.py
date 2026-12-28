@@ -335,7 +335,7 @@ def make_sum(r, prev, skill, weapon_word, use, step_names, other=None, armour=No
         link('other', label, '×', round(r['other'], 3), fac(r['other']), detail)
     if r.get('poison'):
         two = r['poisonAtOnce'] >= 2
-        link('poison', 'Poison on top', '+', round(r['poison'], 1), amt(r['poison']), f"What the {'two strongest Poisons do' if two else 'strongest Poison does'} to the boss each second, while you keep attacking. Each lasts {round(r['poisonLasts'], 1):g} seconds, and only {'two count' if two else 'one counts'} at a time.")
+        link('poison', 'Poison on top', '+', round(r['poison'], 1), amt(r['poison']), f"What the {'two strongest Poisons do' if two else 'strongest Poison does'} to the boss each second, while you keep attacking. Each lasts {round(r['poisonLasts'], 1):g} seconds, and only {'two count' if two else 'one counts'} at a time. The game’s rule: every second a Poison deals a fifth of the Physical and Chaos damage of the hit that left it, before Armour. Here it is ×{r['poisonMore']:.2f} for stronger Poisons, and the best of your latest stabs, critical hits included, are the ones that count.")
     s['keyed'] = round(keyed[0], 2)
     links[-1]['total'] = s['result']
     pl = {l['key']: l for l in (prev or {}).get('links', [])}

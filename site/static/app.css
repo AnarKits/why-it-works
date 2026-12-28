@@ -335,6 +335,7 @@ h1 .is-unique { color: var(--unique-text); }
   .lk-detail { padding-bottom: var(--s3); }
   .lk-run { margin-top: auto; padding-top: 2px; border-top: 1px dotted var(--line); }
   .is-lit .lk-run { border-top-color: var(--ink-2); }
+  .lk.is-wide { grid-column: 1 / -1; }
   .tape-result { grid-column: 1 / -1; margin-top: var(--s2); padding: var(--s3) 0 0; }
   .res-val { font: 600 30px/34px var(--sans); }
   .sum-small .res-val { font: 600 20px/26px var(--sans); }

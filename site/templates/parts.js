@@ -293,6 +293,7 @@ function tape(sum, opts) {
     const cls = ['lk'];
     if (l.changed) cls.push('is-lit');
     if (l.key === 'other') cls.push('is-hatch');
+    if (l.key === 'poison') cls.push('is-wide');
     let was = '';
     if (l.changed && l.was !== null && l.was !== undefined) {
       const turn = l.better === false ? 'worse' : 'better';
