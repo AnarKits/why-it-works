@@ -1,0 +1,246 @@
+{
+ "slug": "primal-strikes",
+ "kind": "skill",
+ "name": "Primal Strikes",
+ "class": "Huntress",
+ "type": "lightning",
+ "use": "attack",
+ "weaponWord": "spear",
+ "review": "light",
+ "statusNote": "Lightly reviewed: the steps come from a ranking and were read through once.",
+ "lead": "Stab a Shocked enemy, and a spirit beast charges through it.",
+ "facts": [
+  [
+   "Kind",
+   "Lightning spear attack. {w:Primal Strikes|Read it in the game’s words}"
+  ],
+  [
+   "One attack",
+   "takes {first.time} seconds"
+  ],
+  [
+   "Damage before",
+   "{first.dps} a second, with the spear in step 1 and nothing else helping"
+  ],
+  [
+   "Damage after",
+   "{r9.dps} a second once every step is done, or {last.dps} with a costly fifth socket"
+  ],
+  [
+   "The steps take",
+   "a spear, four support gems, {points} passive points and about {exBefore} Exalted in orbs"
+  ],
+  [
+   "They leave out",
+   "staying alive, every spirit, the third strike, and Accuracy from gear: {r9.hitChance} in 100 stabs land"
+  ]
+ ],
+ "steps": [
+  {
+   "id": "weapon",
+   "kind": "weapon",
+   "name": "Get a spear with Physical Damage",
+   "short": "The start",
+   "adds": "the start",
+   "why": "An attack hits with its weapon’s damage, so every later step multiplies the spear’s Physical lines. Primal Strikes turns 40% of that Physical damage into Lightning: with this spear one ordinary stab carries {lo} to {hi} Lightning, and the rest stays Physical.",
+   "catch": null,
+   "costs": "What a spear like this costs changes by the day. The search shows it.",
+   "get": "The search under “What you wear” finds one for your level."
+  },
+  {
+   "kind": "support",
+   "name": "Elemental Penetration",
+   "short": "A little more Mana",
+   "why": "The boss shrugs off half your Lightning damage. This cuts through 30 of that 50%, so four fifths lands instead of half.",
+   "catch": "One stab now costs {cost} Mana, up from {prev.cost}. Against enemies with less Resistance it adds less."
+  },
+  {
+   "kind": "support",
+   "name": "Lightning Attunement",
+   "why": "Adds a quarter of the hit again as Lightning damage.",
+   "catch": "It halves Cold and Fire damage, so only Cold or Fire lines on your spear would lose by it."
+  },
+  {
+   "kind": "support",
+   "name": "Chaos Attunement",
+   "why": "Adds a fifth of the hit again as Chaos damage, which this page’s boss doesn’t resist.",
+   "catch": "One stab now costs {cost} Mana, up from {prev.cost}.",
+   "orb": "lesser"
+  },
+  {
+   "kind": "support",
+   "name": "Elemental Armament II",
+   "why": "A quarter more damage from the Lightning in every stab.",
+   "catch": "One stab now costs {cost} Mana, up from {prev.cost}. The Physical part and the added Chaos gain nothing.",
+   "orb": "greater"
+  },
+  {
+   "kind": "passive",
+   "name": "Eagle Eye"
+  },
+  {
+   "kind": "passive",
+   "name": "Blinding Strike",
+   "note": "Its Stun Buildup and Blind lines are not in the numbers."
+  },
+  {
+   "kind": "passive",
+   "name": "Honed Blade",
+   "why": "50% increased damage, but only against Rare and Unique enemies. The boss on this page is one, so it counts in full.",
+   "catch": "Its 50% does nothing against ordinary enemies. If packs are your trouble, take this one last."
+  },
+  {
+   "kind": "passive",
+   "name": "General Electric",
+   "note": "Its chance to Shock is not in the numbers. The speed it gives Lightning skills is."
+  },
+  {
+   "kind": "support",
+   "name": "Heightened Accuracy I",
+   "why": "Half as much Accuracy again, so {hitChance} in 100 attacks land instead of {prev.hitChance}.",
+   "catch": "Probably worth less once your gear has Accuracy of its own. One attack now costs {cost} Mana.",
+   "orb": "perfect",
+   "optional": true
+  }
+ ],
+ "sockets": [
+  {
+   "skill": "Primal Strikes",
+   "type": "lightning",
+   "supports": "steps"
+  }
+ ],
+ "gear": [
+  {
+   "slot": "weapon",
+   "label": "Weapon",
+   "text": "Spear with Physical Damage",
+   "sub": "Step {wstep}.",
+   "trade": "weapon"
+  },
+  {
+   "slot": "offhand",
+   "label": "Off hand",
+   "text": "Buckler or targe",
+   "sub": "It gives you Parry. An enemy you have Parried takes 50% more Attack Damage for 2 seconds. That isn’t in the numbers."
+  },
+  {
+   "slot": "body",
+   "label": "Body armour",
+   "text": "Life and Resistances",
+   "life": "armour.chest",
+   "linkWord": "body armour"
+  },
+  {
+   "slot": "helmet",
+   "label": "Helmet",
+   "text": "Life and Resistances",
+   "life": "armour.helmet",
+   "linkWord": "helmets"
+  },
+  {
+   "slot": "gloves",
+   "label": "Gloves",
+   "text": "Life and Resistances",
+   "life": "armour.gloves",
+   "linkWord": "gloves"
+  },
+  {
+   "slot": "boots",
+   "label": "Boots",
+   "text": "Life and Resistances",
+   "life": "armour.boots",
+   "linkWord": "boots"
+  },
+  {
+   "slot": "belt",
+   "label": "Belt",
+   "text": "Life and Resistances",
+   "life": "accessory.belt",
+   "linkWord": "belts"
+  },
+  {
+   "slot": "amulet",
+   "label": "Amulet",
+   "text": "Life and Resistances",
+   "life": "accessory.amulet",
+   "linkWord": "amulets"
+  },
+  {
+   "slot": "ring1",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  },
+  {
+   "slot": "ring2",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  }
+ ],
+ "gearNote": "The searches ask only for Life and at least one Resistance. Accuracy on your gear would land more attacks: the sums count none.",
+ "plays": {
+  "steps": [
+   {
+    "name": "Lightning Spear",
+    "card": "Lightning Spear",
+    "mark": {
+     "shape": "gem",
+     "type": "lightning"
+    },
+    "text": "{w:Shock} them first with this. It has its own page."
+   },
+   {
+    "name": "Primal Strikes",
+    "card": "Primal Strikes",
+    "mark": {
+     "shape": "gem",
+     "type": "lightning"
+    },
+    "text": "Then stab three times. The first two each send a spirit charging if the enemy is Shocked. The third is a wide swipe that uses up the Shock for a whole stampede."
+   }
+  ],
+  "note": "The numbers count the first two stabs and no spirits. A spirit hits harder than the stab that calls it, so against Shocked enemies this skill does much better than its page says. The third strike also lowers Elemental Resistances, which the game calls {w:Exposure}."
+ },
+ "fixes": [
+  {
+   "symptom": "No spirits come",
+   "fix": "They come only when you hit a Shocked enemy. Shock it first with another Lightning skill.",
+   "step": null
+  },
+  {
+   "symptom": "You miss a lot",
+   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land. The first nine steps bring that to {r9.hitChance}, and the costly tenth to {last.hitChance}. Accuracy on gear raises it further. The sums count none.",
+   "step": 6
+  },
+  {
+   "symptom": "You run out of Mana",
+   "fix": "Drink a Mana flask between fights. One stab costs {last.cost} Mana by the end, up from {first.cost}, and no step here adds Mana. You can keep going for {last.lasts} seconds without stopping.",
+   "step": null
+  },
+  {
+   "symptom": "You keep dying",
+   "fix": "See Staying alive, below. The steps here add barely any Life and no Resistances.",
+   "step": null
+  }
+ ],
+ "sure": [
+  "Every number here is a sum, not a test. Nobody has played these steps through for us yet. Open any step to see how its number is made.",
+  "The sums are done with Path of Building, a free calculator, for a level {level} {class} with a level {gem} Primal Strikes, against a boss with 50% Resistances. The spear is the least the search asks for. The sums count no Accuracy from gear, so once you have some, more of your attacks will land than they say. Your Mana is counted as {mana} in all, part of it from stand-in gear. Orb prices are poe.ninja’s, from {priceDate}.",
+  "The calculator ranked what helps most. We picked these steps from its ranking and read them through once. Comet’s page was gone over step by step. This one hasn’t been yet, so treat the order as a first answer."
+ ],
+ "words": [
+  "Primal Strikes",
+  "Shock",
+  "Exposure",
+  "Accuracy"
+ ],
+ "counts": "the first two stabs on one enemy, over and over. The third strike and the spirits are not in the numbers.",
+ "workedOn": "2026-12-28",
+ "ownMind": {
+  "Palm of the Dreamer": "The figure is its extra Chaos damage. It takes your other hand."
+ }
+}

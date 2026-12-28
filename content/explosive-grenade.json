@@ -1,0 +1,241 @@
+{
+ "slug": "explosive-grenade",
+ "kind": "skill",
+ "name": "Explosive Grenade",
+ "class": "Mercenary",
+ "type": "fire",
+ "use": "attack",
+ "weaponWord": "crossbow",
+ "review": "light",
+ "statusNote": "Lightly reviewed: the steps come from a ranking and were read through once.",
+ "lead": "Bounce a grenade into the pack and count to three.",
+ "facts": [
+  [
+   "Kind",
+   "Fire crossbow attack with a cooldown. {w:Explosive Grenade|Read it in the game’s words}"
+  ],
+  [
+   "One grenade",
+   "takes {first.time} seconds"
+  ],
+  [
+   "Damage before",
+   "{first.dps} a second, with the crossbow in step 1 and nothing else helping"
+  ],
+  [
+   "Damage after",
+   "{r9.dps} a second once every step is done, or {last.dps} with a costly fifth socket"
+  ],
+  [
+   "The steps take",
+   "a crossbow, four support gems, {points} passive points and about {exBefore} Exalted in orbs"
+  ],
+  [
+   "They leave out",
+   "staying alive, Heat, the grenades you start a fight with, and Accuracy from gear: {last.hitChance} in 100 grenades land"
+  ]
+ ],
+ "steps": [
+  {
+   "id": "weapon",
+   "kind": "weapon",
+   "name": "Get a crossbow with Physical Damage",
+   "short": "The start",
+   "adds": "the start",
+   "why": "An attack hits with its weapon’s damage, so every later step multiplies the crossbow’s Physical lines. Explosive Grenade turns 80% of that Physical damage into Fire: with this crossbow one grenade carries {lo} to {hi} Fire, and the rest stays Physical.",
+   "catch": null,
+   "costs": "What a crossbow like this costs changes by the day. The search shows it.",
+   "get": "The search under “What you wear” finds one for your level."
+  },
+  {
+   "kind": "support",
+   "name": "Elemental Penetration",
+   "short": "A little more Mana",
+   "why": "The boss shrugs off half your Fire damage. This cuts through 30 of that 50%, so four fifths lands instead of half.",
+   "catch": "One grenade now costs {cost} Mana, up from {prev.cost}. Against enemies with less Resistance it adds less."
+  },
+  {
+   "kind": "support",
+   "name": "Concentrated Area",
+   "short": "Half the area",
+   "why": "Half the area, for 30% more damage from the blast.",
+   "catch": "The blast reaches less far, so it’s easier for them to walk out of."
+  },
+  {
+   "kind": "support",
+   "name": "Cooldown Recovery I",
+   "why": "A new grenade is ready every {time} seconds instead of every {prev.time}.",
+   "catch": "It makes no single grenade stronger. One grenade now costs {cost} Mana, up from {prev.cost}.",
+   "orb": "lesser"
+  },
+  {
+   "kind": "support",
+   "name": "Chaos Attunement",
+   "why": "Adds a fifth of the hit again as Chaos damage, which this page’s boss doesn’t resist.",
+   "catch": "One grenade now costs {cost} Mana, up from {prev.cost}.",
+   "orb": "greater"
+  },
+  {
+   "kind": "passive",
+   "name": "Ricochet",
+   "note": "Its chance to Chain off walls is not in the numbers."
+  },
+  {
+   "kind": "passive",
+   "name": "Volatile Catalyst",
+   "why": "Your grenades come back 10% faster, so there is one every {time} seconds. The blast is a little wider too."
+  },
+  {
+   "kind": "passive",
+   "name": "Careful Aim"
+  },
+  {
+   "kind": "passive",
+   "name": "Heavy Ammunition",
+   "note": "Its Stun Buildup line is not in the numbers."
+  },
+  {
+   "kind": "support",
+   "name": "Fire Attunement",
+   "why": "Adds a quarter of the hit again as Fire damage.",
+   "catch": "It halves Cold and Lightning damage, so only Cold or Lightning lines on your crossbow would lose by it.",
+   "orb": "perfect",
+   "optional": true
+  }
+ ],
+ "sockets": [
+  {
+   "skill": "Explosive Grenade",
+   "type": "fire",
+   "supports": "steps"
+  }
+ ],
+ "gear": [
+  {
+   "slot": "weapon",
+   "label": "Weapon",
+   "text": "Crossbow with Physical Damage",
+   "sub": "Step {wstep}.",
+   "trade": "weapon"
+  },
+  {
+   "slot": "offhand",
+   "label": "Off hand",
+   "text": "Taken by the crossbow"
+  },
+  {
+   "slot": "body",
+   "label": "Body armour",
+   "text": "Life and Resistances",
+   "life": "armour.chest",
+   "linkWord": "body armour"
+  },
+  {
+   "slot": "helmet",
+   "label": "Helmet",
+   "text": "Life and Resistances",
+   "life": "armour.helmet",
+   "linkWord": "helmets"
+  },
+  {
+   "slot": "gloves",
+   "label": "Gloves",
+   "text": "Life and Resistances",
+   "life": "armour.gloves",
+   "linkWord": "gloves"
+  },
+  {
+   "slot": "boots",
+   "label": "Boots",
+   "text": "Life and Resistances",
+   "life": "armour.boots",
+   "linkWord": "boots"
+  },
+  {
+   "slot": "belt",
+   "label": "Belt",
+   "text": "Life and Resistances",
+   "life": "accessory.belt",
+   "linkWord": "belts"
+  },
+  {
+   "slot": "amulet",
+   "label": "Amulet",
+   "text": "Life and Resistances",
+   "life": "accessory.amulet",
+   "linkWord": "amulets"
+  },
+  {
+   "slot": "ring1",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  },
+  {
+   "slot": "ring2",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  }
+ ],
+ "gearNote": "The searches ask only for Life and at least one Resistance. Accuracy on your gear would land more attacks: the sums count none.",
+ "plays": {
+  "steps": [
+   {
+    "name": "Explosive Grenade",
+    "card": "Explosive Grenade",
+    "mark": {
+     "shape": "gem",
+     "type": "fire"
+    },
+    "text": "Throw it where they will be in 3 seconds. You can hold three, so open the fight with all of them."
+   },
+   {
+    "name": "Rapid Shot",
+    "card": "Rapid Shot",
+    "mark": {
+     "shape": "gem",
+     "type": "fire"
+    },
+    "text": "Fire this while the grenades come back. It builds {w:Heat}, and a grenade spends 5 Heat to add half its damage again as Fire. It has its own page."
+   }
+  ],
+  "note": "The numbers are one grenade for each cooldown, thrown the moment it is ready. The three you start with and Heat aren’t in them. It makes a fine second skill and a poor only one."
+ },
+ "fixes": [
+  {
+   "symptom": "They walk away before it goes off",
+   "fix": "It takes 3 seconds. Throw it at your own feet when a pack runs at you, or at something that stands still.",
+   "step": null
+  },
+  {
+   "symptom": "You miss a lot",
+   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land. These steps bring that to {last.hitChance}, and Accuracy on gear raises it further. The sums count none.",
+   "step": 8
+  },
+  {
+   "symptom": "You have no grenades left",
+   "fix": "One comes back every {last.time} seconds by the end. Use another skill in between.",
+   "step": null
+  },
+  {
+   "symptom": "You keep dying",
+   "fix": "See Staying alive, below. The steps here add barely any Life and no Resistances.",
+   "step": null
+  }
+ ],
+ "sure": [
+  "Every number here is a sum, not a test. Nobody has played these steps through for us yet. Open any step to see how its number is made.",
+  "The sums are done with Path of Building, a free calculator, for a level {level} {class} with a level {gem} Explosive Grenade, against a boss with 50% Resistances. The crossbow is the least the search asks for. The sums count no Accuracy from gear, so once you have some, more of your attacks will land than they say. Your Mana is counted as {mana} in all, part of it from stand-in gear. Orb prices are poe.ninja’s, from {priceDate}.",
+  "The calculator ranked what helps most. We picked these steps from its ranking and read them through once. Comet’s page was gone over step by step. This one hasn’t been yet, so treat the order as a first answer."
+ ],
+ "words": [
+  "Explosive Grenade",
+  "Heat",
+  "Accuracy"
+ ],
+ "counts": "one grenade on one enemy each time the cooldown is over. Heat and the grenades you start with are not in the numbers.",
+ "workedOn": "2026-12-28"
+}

@@ -1,0 +1,241 @@
+{
+ "slug": "freezing-salvo",
+ "kind": "skill",
+ "name": "Freezing Salvo",
+ "class": "Ranger",
+ "type": "cold",
+ "use": "attack",
+ "weaponWord": "bow",
+ "review": "light",
+ "statusNote": "Lightly reviewed: the steps come from a ranking and were read through once.",
+ "lead": "Wait, and it loads itself. Then let a whole volley of ice go at once.",
+ "facts": [
+  [
+   "Kind",
+   "Cold bow attack. {w:Freezing Salvo|Read it in the game’s words}"
+  ],
+  [
+   "One shot",
+   "takes {first.time} seconds"
+  ],
+  [
+   "Damage before",
+   "{first.dps} a second, with the bow in step 1 and nothing else helping"
+  ],
+  [
+   "Damage after",
+   "{r9.dps} a second once every step is done, or {last.dps} with a costly fifth socket"
+  ],
+  [
+   "The steps take",
+   "a bow, four support gems, {points} passive points and about {exBefore} Exalted in orbs"
+  ],
+  [
+   "They leave out",
+   "staying alive, every Seal, Freezing, and Accuracy from gear: {last.hitChance} in 100 missiles land"
+  ]
+ ],
+ "steps": [
+  {
+   "id": "weapon",
+   "kind": "weapon",
+   "name": "Get a bow with Physical Damage",
+   "short": "The start",
+   "adds": "the start",
+   "why": "An attack hits with its weapon’s damage, so every later step multiplies the bow’s Physical lines. Freezing Salvo turns 80% of that Physical damage into Cold: with this bow one missile carries {lo} to {hi} Cold, and the rest stays Physical.",
+   "catch": null,
+   "costs": "What a bow like this costs changes by the day. The search shows it.",
+   "get": "The search under “What you wear” finds one for your level."
+  },
+  {
+   "kind": "support",
+   "name": "Elemental Penetration",
+   "why": "The boss shrugs off half your Cold damage. This cuts through 30 of that 50%, so four fifths lands instead of half.",
+   "catch": "One attack now costs {cost} Mana, up from {prev.cost}. Against enemies with less Resistance it adds less.",
+   "short": "A little more Mana"
+  },
+  {
+   "kind": "support",
+   "name": "Concentrated Area",
+   "short": "Half the area",
+   "why": "Half the area, for 30% more damage from every missile.",
+   "catch": "Each missile hits a smaller spot. Swap it out for clearing."
+  },
+  {
+   "kind": "support",
+   "name": "Cold Attunement",
+   "why": "Adds a quarter of the hit again as Cold damage.",
+   "catch": "It halves Fire and Lightning damage. Freezing Salvo deals neither, so only Fire or Lightning lines on your bow would lose by it.",
+   "short": "No extra Mana",
+   "orb": "lesser"
+  },
+  {
+   "kind": "support",
+   "name": "Elemental Armament II",
+   "why": "A quarter more damage from the Cold in every missile.",
+   "catch": "It does nothing for the Physical part. One attack now costs {cost} Mana, up from {prev.cost}.",
+   "orb": "greater"
+  },
+  {
+   "kind": "passive",
+   "name": "Clean Shot",
+   "note": "Its Pierce line is not in the numbers."
+  },
+  {
+   "kind": "passive",
+   "name": "Eagle Eye"
+  },
+  {
+   "kind": "passive",
+   "name": "Careful Aim"
+  },
+  {
+   "kind": "passive",
+   "name": "Heavy Ammunition",
+   "note": "Its Stun Buildup line is not in the numbers."
+  },
+  {
+   "kind": "support",
+   "name": "Deliberation",
+   "why": "A fifth more damage from every hit.",
+   "catch": "You move slower while you attack. The game’s line reads “30% more Movement Speed penalty while using Supported Skills”.",
+   "orb": "perfect",
+   "optional": true
+  }
+ ],
+ "sockets": [
+  {
+   "skill": "Freezing Salvo",
+   "type": "cold",
+   "supports": "steps"
+  }
+ ],
+ "gear": [
+  {
+   "slot": "weapon",
+   "label": "Weapon",
+   "text": "Bow with Physical Damage",
+   "sub": "Step {wstep}.",
+   "trade": "weapon"
+  },
+  {
+   "slot": "offhand",
+   "label": "Off hand",
+   "text": "A quiver. Which one isn’t worked out yet."
+  },
+  {
+   "slot": "body",
+   "label": "Body armour",
+   "text": "Life and Resistances",
+   "life": "armour.chest",
+   "linkWord": "body armour"
+  },
+  {
+   "slot": "helmet",
+   "label": "Helmet",
+   "text": "Life and Resistances",
+   "life": "armour.helmet",
+   "linkWord": "helmets"
+  },
+  {
+   "slot": "gloves",
+   "label": "Gloves",
+   "text": "Life and Resistances",
+   "life": "armour.gloves",
+   "linkWord": "gloves"
+  },
+  {
+   "slot": "boots",
+   "label": "Boots",
+   "text": "Life and Resistances",
+   "life": "armour.boots",
+   "linkWord": "boots"
+  },
+  {
+   "slot": "belt",
+   "label": "Belt",
+   "text": "Life and Resistances",
+   "life": "accessory.belt",
+   "linkWord": "belts"
+  },
+  {
+   "slot": "amulet",
+   "label": "Amulet",
+   "text": "Life and Resistances",
+   "life": "accessory.amulet",
+   "linkWord": "amulets"
+  },
+  {
+   "slot": "ring1",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  },
+  {
+   "slot": "ring2",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  }
+ ],
+ "gearNote": "The searches ask only for Life and at least one Resistance. Accuracy on your gear would land more attacks: the sums count none.",
+ "plays": {
+  "steps": [
+   {
+    "name": "Freezing Salvo",
+    "card": "Freezing Salvo",
+    "mark": {
+     "shape": "gem",
+     "type": "cold"
+    },
+    "text": "Leave it alone while you run between packs. It gains a Seal every 0.75 seconds, up to 10, and each Seal is one more missile when you shoot."
+   },
+   {
+    "name": "Ice Shot",
+    "card": "Ice Shot",
+    "mark": {
+     "shape": "gem",
+     "type": "cold"
+    },
+    "text": "Shoot with this while the Seals come back. It has its own page."
+   }
+  ],
+  "note": "The numbers count one missile a shot, with no Seals at all. A full ten makes the first shot of a fight far bigger than this page says. It also builds up {w:Freeze} faster than its damage suggests."
+ },
+ "fixes": [
+  {
+   "symptom": "It feels weak",
+   "fix": "You are probably shooting it too often. Without Seals it is one small missile. Let them build up first.",
+   "step": null
+  },
+  {
+   "symptom": "You miss a lot",
+   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land. These steps bring that to {last.hitChance}, and Accuracy on gear raises it further. The sums count none.",
+   "step": 8
+  },
+  {
+   "symptom": "You run out of Mana",
+   "fix": "Drink a Mana flask between fights. One shot costs {last.cost} Mana by the end, up from {first.cost}, and no step here adds Mana. You can keep going for {last.lasts} seconds without stopping.",
+   "step": null
+  },
+  {
+   "symptom": "You keep dying",
+   "fix": "See Staying alive, below. The steps here add barely any Life and no Resistances.",
+   "step": null
+  }
+ ],
+ "sure": [
+  "Every number here is a sum, not a test. Nobody has played these steps through for us yet. Open any step to see how its number is made.",
+  "The sums are done with Path of Building, a free calculator, for a level {level} {class} with a level {gem} Freezing Salvo, against a boss with 50% Resistances. The bow is the least the search asks for. The sums count no Accuracy from gear, so once you have some, more of your attacks will land than they say. Your Mana is counted as {mana} in all, part of it from stand-in gear. Orb prices are poe.ninja’s, from {priceDate}.",
+  "The calculator ranked what helps most. We picked these steps from its ranking and read them through once. Comet’s page was gone over step by step. This one hasn’t been yet, so treat the order as a first answer."
+ ],
+ "words": [
+  "Freezing Salvo",
+  "Freeze",
+  "Accuracy"
+ ],
+ "counts": "one missile a shot hitting one enemy. Seals are not in the numbers.",
+ "workedOn": "2026-12-28"
+}

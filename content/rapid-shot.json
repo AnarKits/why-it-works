@@ -1,0 +1,245 @@
+{
+ "slug": "rapid-shot",
+ "kind": "skill",
+ "name": "Rapid Shot",
+ "class": "Mercenary",
+ "type": "fire",
+ "use": "attack",
+ "weaponWord": "crossbow",
+ "review": "light",
+ "statusNote": "Lightly reviewed: the steps come from a ranking and were read through once.",
+ "lead": "A huge clip of hot bolts, fired as fast as your crossbow can go.",
+ "facts": [
+  [
+   "Kind",
+   "Fire crossbow attack. {w:Rapid Shot|Read it in the game’s words}"
+  ],
+  [
+   "One bolt",
+   "takes {first.time} seconds"
+  ],
+  [
+   "Damage before",
+   "{first.dps} a second, with the crossbow in step 1 and nothing else helping"
+  ],
+  [
+   "Damage after",
+   "{r9.dps} a second once every step is done, or {last.dps} with a costly fifth socket"
+  ],
+  [
+   "The steps take",
+   "a crossbow, four support gems, {points} passive points and about {exBefore} Exalted in orbs"
+  ],
+  [
+   "They leave out",
+   "staying alive, Heat, and Accuracy from gear: {last.hitChance} in 100 bolts land"
+  ]
+ ],
+ "steps": [
+  {
+   "id": "weapon",
+   "kind": "weapon",
+   "name": "Get a crossbow with Physical Damage",
+   "short": "The start",
+   "adds": "the start",
+   "why": "An attack hits with its weapon’s damage, so every later step multiplies the crossbow’s Physical lines. Rapid Shot turns 60% of that Physical damage into Fire: with this crossbow one bolt carries {lo} to {hi} Fire, and the rest stays Physical. Each bolt is small. You fire about ten a second.",
+   "catch": null,
+   "costs": "What a crossbow like this costs changes by the day. The search shows it.",
+   "get": "The search under “What you wear” finds one for your level."
+  },
+  {
+   "kind": "support",
+   "name": "Elemental Penetration",
+   "short": "A little more Mana",
+   "why": "The boss shrugs off half your Fire damage. This cuts through 30 of that 50%, so four fifths lands instead of half.",
+   "catch": "One bolt now costs {cost} Mana, up from {prev.cost}. Against enemies with less Resistance it adds less."
+  },
+  {
+   "kind": "support",
+   "name": "Fresh Clip",
+   "short": "Better as you go",
+   "why": "Every bolt you reload adds 1% more damage for 8 seconds, and this clip is a big one. Counted as the average over a long fight.",
+   "catch": "Your first clip of a fight gets little from it, so packs feel less of this than a boss does."
+  },
+  {
+   "kind": "support",
+   "name": "Fire Attunement",
+   "why": "Adds a quarter of the hit again as Fire damage.",
+   "catch": "It halves Cold and Lightning damage, so only Cold or Lightning lines on your crossbow would lose by it.",
+   "orb": "lesser"
+  },
+  {
+   "kind": "support",
+   "name": "Chaos Attunement",
+   "why": "Adds a fifth of the hit again as Chaos damage, which this page’s boss doesn’t resist.",
+   "catch": "One bolt now costs {cost} Mana, up from {prev.cost}.",
+   "orb": "greater"
+  },
+  {
+   "kind": "passive",
+   "name": "Ricochet",
+   "note": "Its chance to Chain off walls is not in the numbers."
+  },
+  {
+   "kind": "passive",
+   "name": "Careful Aim"
+  },
+  {
+   "kind": "passive",
+   "name": "Heavy Ammunition",
+   "note": "You shoot a little slower with it, and that is counted. Its Stun Buildup line is not in the numbers."
+  },
+  {
+   "kind": "passive",
+   "name": "Eagle Eye"
+  },
+  {
+   "kind": "support",
+   "name": "Rapid Attacks I",
+   "why": "You shoot and reload 15% faster, before your other speed is counted in.",
+   "catch": "More bolts a second also spend your Mana faster: it lasts {lasts} seconds, down from {prev.lasts}.",
+   "orb": "perfect",
+   "optional": true
+  }
+ ],
+ "sockets": [
+  {
+   "skill": "Rapid Shot",
+   "type": "fire",
+   "supports": "steps"
+  }
+ ],
+ "gear": [
+  {
+   "slot": "weapon",
+   "label": "Weapon",
+   "text": "Crossbow with Physical Damage",
+   "sub": "Step {wstep}.",
+   "trade": "weapon"
+  },
+  {
+   "slot": "offhand",
+   "label": "Off hand",
+   "text": "Taken by the crossbow"
+  },
+  {
+   "slot": "body",
+   "label": "Body armour",
+   "text": "Life and Resistances",
+   "life": "armour.chest",
+   "linkWord": "body armour"
+  },
+  {
+   "slot": "helmet",
+   "label": "Helmet",
+   "text": "Life and Resistances",
+   "life": "armour.helmet",
+   "linkWord": "helmets"
+  },
+  {
+   "slot": "gloves",
+   "label": "Gloves",
+   "text": "Life and Resistances",
+   "life": "armour.gloves",
+   "linkWord": "gloves"
+  },
+  {
+   "slot": "boots",
+   "label": "Boots",
+   "text": "Life and Resistances",
+   "life": "armour.boots",
+   "linkWord": "boots"
+  },
+  {
+   "slot": "belt",
+   "label": "Belt",
+   "text": "Life and Resistances",
+   "life": "accessory.belt",
+   "linkWord": "belts"
+  },
+  {
+   "slot": "amulet",
+   "label": "Amulet",
+   "text": "Life and Resistances",
+   "life": "accessory.amulet",
+   "linkWord": "amulets"
+  },
+  {
+   "slot": "ring1",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  },
+  {
+   "slot": "ring2",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  }
+ ],
+ "gearNote": "The searches ask only for Life and at least one Resistance. Accuracy on your gear would land more attacks: the sums count none.",
+ "plays": {
+  "steps": [
+   {
+    "name": "Rapid Shot",
+    "card": "Rapid Shot",
+    "mark": {
+     "shape": "gem",
+     "type": "fire"
+    },
+    "text": "Press it once to load the clip. Then hold your crossbow’s normal attack and keep the stream on them."
+   },
+   {
+    "name": "Explosive Grenade",
+    "card": "Explosive Grenade",
+    "mark": {
+     "shape": "gem",
+     "type": "fire"
+    },
+    "text": "Now and then lob one of these. It spends 5 of the Heat you built up to hit harder. It has its own page."
+   }
+  ],
+  "note": "Firing builds {w:Heat}, which other crossbow skills can spend. That isn’t in the numbers."
+ },
+ "fixes": [
+  {
+   "symptom": "You press the button and nothing fires",
+   "fix": "Press the gem’s button once to load the bolts. After that it’s your crossbow’s normal attack button that fires them. Pressing the gem’s button again only reloads.",
+   "step": null
+  },
+  {
+   "symptom": "You miss a lot",
+   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land. These steps bring that to {last.hitChance}, and Accuracy on gear raises it further. The sums count none.",
+   "step": 9
+  },
+  {
+   "symptom": "You get caught while reloading",
+   "fix": "Load before the fight: using the skill again reloads the clip. Then back away while it loads.",
+   "step": null
+  },
+  {
+   "symptom": "You run out of Mana",
+   "fix": "Drink a Mana flask between fights. One bolt costs {last.cost} Mana by the end, up from {first.cost}, and no step here adds Mana. You can keep going for {last.lasts} seconds without stopping.",
+   "step": null
+  },
+  {
+   "symptom": "You keep dying",
+   "fix": "See Staying alive, below. The steps here add barely any Life and no Resistances.",
+   "step": null
+  }
+ ],
+ "sure": [
+  "Every number here is a sum, not a test. Nobody has played these steps through for us yet. Open any step to see how its number is made.",
+  "The sums are done with Path of Building, a free calculator, for a level {level} {class} with a level {gem} Rapid Shot, against a boss with 50% Resistances. The crossbow is the least the search asks for. The sums count no Accuracy from gear, so once you have some, more of your attacks will land than they say. Your Mana is counted as {mana} in all, part of it from stand-in gear. Orb prices are poe.ninja’s, from {priceDate}.",
+  "The calculator ranked what helps most. We picked these steps from its ranking and read them through once. Comet’s page was gone over step by step. This one hasn’t been yet, so treat the order as a first answer."
+ ],
+ "words": [
+  "Rapid Shot",
+  "Heat",
+  "Accuracy"
+ ],
+ "counts": "the bolts on one enemy, reloads included. What Heat does for other skills is not in the numbers.",
+ "workedOn": "2026-12-28"
+}

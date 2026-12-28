@@ -35,6 +35,46 @@
       }]
   },{
     "gemLevel":14,
+    "name":"Blade of Night",
+    "part":1,
+    "tabs":[{
+        "label":"Normal Strikes",
+        "lines":["Attack Damage: 128%","+0.5 metres to Melee Strike Range","30% more attack speed while Dual Wielding"],
+        "n":1,
+        "skill":"Blade of Night"
+      },{
+        "label":"Ambushing",
+        "lines":["40% more Attack Speed","+0.5 metres to Melee Strike Range","While Dual Wielding, both weapons Hit separately with 35% less damage"],
+        "n":2,
+        "skill":"Blade of Night"
+      },{
+        "label":"Grasp of Darkness",
+        "lines":["Attack Damage: 67%","Remnants last for 12 seconds","Explosion radius is 1.8 metres","Engulfed in Darkness duration is 6 seconds"],
+        "n":1,
+        "skill":"Grasp of Darkness"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Bloodied Blade",
+    "part":1,
+    "tabs":[{
+        "label":"Strikes",
+        "lines":["Attack Damage: 140%","1% increased Stun Threshold while Channelling","+0.8 metres to Melee Strike Range","Performs an additional main hand Hit while Dual Wielding"],
+        "n":1,
+        "skill":"Bloodied Blade"
+      },{
+        "label":"Explosion",
+        "lines":["Attack Damage: 173%","Inflicts Bleeding","Explosion radius is 1.5 metres"],
+        "n":2,
+        "skill":"Bloodied Blade"
+      },{
+        "label":"Ready Stance",
+        "lines":[],
+        "n":1,
+        "skill":"Ready Stance"
+      }]
+  },{
+    "gemLevel":14,
     "name":"Boneshatter",
     "part":1,
     "tabs":[{
@@ -125,6 +165,31 @@
       }]
   },{
     "gemLevel":14,
+    "name":"Earthrend",
+    "part":1,
+    "tabs":[{
+        "label":"Fissures",
+        "lines":["Attack Damage: 70%","10% more Attack Speed","Triggers Buried Blade at fissure end location"],
+        "n":1,
+        "skill":"Earthrend"
+      },{
+        "label":"Earthrend",
+        "lines":["Attack Damage: 70%"],
+        "n":2,
+        "skill":"Earthrend"
+      },{
+        "label":"Eruption",
+        "lines":["Attack Damage: 58%","Eruption radius is 1 metre","Blade duration is 8 seconds","Limit 12 active Blades","Blades charge for 4 seconds when Hit by Lightning beams"],
+        "n":1,
+        "skill":"Buried Blade"
+      },{
+        "label":"Charged Blades",
+        "lines":["Attack Damage: 30%","Converts 100% of Physical damage to Lightning damage","Zaps every 0.8 seconds","Zaps targets within 3.5 metre radius","Zaps 3 targets"],
+        "n":2,
+        "skill":"Buried Blade"
+      }]
+  },{
+    "gemLevel":14,
     "name":"Earthshatter",
     "part":1,
     "tabs":[{
@@ -187,6 +252,16 @@
         "lines":["Attack Damage: 173%","You cannot gain Frenzy Charges while using this Skill","Both weapons Hit separately while Dual Wielding","Killing Blows Dismember targets","Requires 1 Frenzy Charge to use this Skill","Killing Blows grant Additional Strikes","Base Zone radius is 6 metres","Strikes 3 times per Frenzy Charge Consumed, with 480% more Attack Speed","Zone radius is increased by 10% per Killing Blow with this Skill during its use, up to 100%","Deals 5% more damage per previous Strike during Skill use"],
         "n":1,
         "skill":"Eviscerate"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Explosive Grenade",
+    "part":1,
+    "tabs":[{
+        "label":"Explosive Grenade",
+        "lines":["Attack Damage: 572%","Detonation Time is 3 seconds","Converts 80% of Physical damage to Fire damage","Consumes 5 Heat if possible to Gain 50% of damage as Fire damage","Spends a Cooldown use per Projectile fired","Projectiles cannot Fork","Explosion radius is 2.3 metres"],
+        "n":1,
+        "skill":"Explosive Grenade"
       }]
   },{
     "gemLevel":14,
@@ -267,6 +342,16 @@
         "lines":["Deals 104 to 156 Fire Damage","75% more damage per Stage","Modifiers to cast speed also affect this skill's cost","10 maximum Stages","Explosion radius is 0.6 metres per Stage"],
         "n":1,
         "skill":"Flameblast"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Freezing Salvo",
+    "part":1,
+    "tabs":[{
+        "label":"Freezing Salvo",
+        "lines":["Attack Damage: 112%","Modifiers to number of Projectiles instead apply to the number of times this skill Repeats","Converts 80% of Physical damage to Cold damage","56% more Magnitude of Chill inflicted","56% more Freeze Buildup","Maximum 10 Seals","Gains a Seal every 0.75 seconds","Impact radius is 1.2 metres"],
+        "n":1,
+        "skill":"Freezing Salvo"
       }]
   },{
     "gemLevel":14,
@@ -542,6 +627,41 @@
         "lines":["Poison inflicted by this Skill is affected by Modifiers to Skill Effect Duration","Does not Hit, but Poisons targets as though Hitting them","Burst radius is 2.1 metres","Poison duration is 4 seconds"],
         "n":2,
         "skill":"Poisonburst Arrow"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Primal Strikes",
+    "part":1,
+    "tabs":[{
+        "label":"Normal Strikes",
+        "lines":["Attack Damage: 186%","Converts 40% of Physical damage to Lightning damage","+0.5 metres to Melee Strike Range"],
+        "n":1,
+        "skill":"Primal Strikes"
+      },{
+        "label":"Spirits",
+        "lines":["Attack Damage: 299%","Converts 100% of Physical damage to Lightning damage","Charge length is 8.6 metres","Charge width is 1.8 metres"],
+        "n":2,
+        "skill":"Primal Strikes"
+      },{
+        "label":"Final Strike",
+        "lines":["Attack Damage: 233%","Inflict Elemental Exposure on Hit, lowering Total Elemental Resistances by 50%","35% less Attack Speed","Converts 60% of Physical damage to Lightning damage","+1.8 metres to Melee Strike Range","Consume Shock on Hit"],
+        "n":3,
+        "skill":"Primal Strikes"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Rapid Shot",
+    "part":1,
+    "tabs":[{
+        "label":"Ammunition",
+        "lines":["100 Bolts loaded per clip"],
+        "n":1,
+        "skill":"Load Rapid Shot"
+      },{
+        "label":"Projectile",
+        "lines":["Attack Damage: 65%","Converts 60% of Physical damage to Fire damage","Maximum 39 Heat"],
+        "n":1,
+        "skill":"Rapid Shot"
       }]
   },{
     "gemLevel":14,

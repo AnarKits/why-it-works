@@ -1370,21 +1370,6 @@
       }]
   },{
     "gemLevel":14,
-    "name":"Glacial Cascade",
-    "part":1,
-    "tabs":[{
-        "label":"Wave",
-        "lines":["Attack Damage: 93%","Converts 80% of Physical damage to Cold damage","Burst radius is 0.6 metres","Wave length is 4.8 metres","Causes 8 Bursts"],
-        "n":1,
-        "skill":"Glacial Cascade"
-      },{
-        "label":"Final Burst",
-        "lines":["Attack Damage: 279%","Converts 100% of Physical damage to Cold damage","Consumes Freeze on enemies to deal 315% more Damage","Cannot Knock Enemies Back","Burst radius is 0.9 metres"],
-        "n":2,
-        "skill":"Glacial Cascade"
-      }]
-  },{
-    "gemLevel":14,
     "name":"Gladiator's Prowess",
     "part":1,
     "tabs":[{
@@ -2395,21 +2380,6 @@
       }]
   },{
     "gemLevel":14,
-    "name":"Shadow Assault",
-    "part":1,
-    "tabs":[{
-        "label":"Strikes",
-        "lines":["Attack Damage: 93%","First and third Attack Hit separately with both weapons while Dual Wielding","Shades have 740 maximum Life"],
-        "n":1,
-        "skill":"Shadow Assault"
-      },{
-        "label":"Shade Dash",
-        "lines":["Attack Damage: 209%","Both weapons Hit separately while Dual Wielding"],
-        "n":1,
-        "skill":"Shade Dash"
-      }]
-  },{
-    "gemLevel":14,
     "name":"Shadow Extraction",
     "part":1,
     "tabs":[{
@@ -2640,16 +2610,6 @@
       }]
   },{
     "gemLevel":14,
-    "name":"Skewer",
-    "part":1,
-    "tabs":[{
-        "label":"Skewer",
-        "lines":["Attack Damage: 209%","While Dual Wielding, both weapons Hit separately with 30% more damage","Inflicts a Weakness equal to 8% of the target's maximum Life, or 16% if they are Heavy Stunned","Applies Immune to Weakness on Hit Immune to Weakness is removed when the target is Heavy Stunned"],
-        "n":1,
-        "skill":"Skewer"
-      }]
-  },{
-    "gemLevel":14,
     "name":"Slicing Winds",
     "part":1,
     "tabs":[{
@@ -2790,21 +2750,6 @@
       }]
   },{
     "gemLevel":14,
-    "name":"Staggering Palm",
-    "part":1,
-    "tabs":[{
-        "label":"Staggering Palm",
-        "lines":["Attack Damage: 186%","Can't be Evaded","Buff duration is 7.5 seconds","Dashes and Strikes additional valid targets","Maximum Buff duration is 30 seconds"],
-        "n":1,
-        "skill":"Staggering Palm"
-      },{
-        "label":"Projectile",
-        "lines":["Attack Damage: 133%","Pierces all Targets"],
-        "n":1,
-        "skill":"Projectile"
-      }]
-  },{
-    "gemLevel":14,
     "name":"Stampede",
     "part":1,
     "tabs":[{
@@ -2915,26 +2860,6 @@
       }]
   },{
     "gemLevel":14,
-    "name":"Tempest Flurry",
-    "part":1,
-    "tabs":[{
-        "label":"Normal Strikes",
-        "lines":["Attack Damage: 105%","Converts 60% of Physical damage to Lightning damage","+0.4 metres to Melee Strike Range"],
-        "n":1,
-        "skill":"Tempest Flurry"
-      },{
-        "label":"Third Strike",
-        "lines":["35% less Attack Speed","Converts 60% of Physical damage to Lightning damage","+0.4 metres to Melee Strike Range"],
-        "n":2,
-        "skill":"Tempest Flurry"
-      },{
-        "label":"Fourth Strike",
-        "lines":["Attack Damage: 337%","45% less Attack Speed","Converts 100% of Physical damage to Lightning damage","+0.6 metres to Melee Strike Range","100% more chance to Shock","100% increased Magnitude of Shock inflicted"],
-        "n":3,
-        "skill":"Tempest Flurry"
-      }]
-  },{
-    "gemLevel":14,
     "name":"Temporal Chains",
     "part":1,
     "tabs":[{
@@ -2952,16 +2877,6 @@
         "lines":["Deals 70 to 105 Physical Damage","Overgrown vines deal 50% more damage","Vine length is 2.5 metres","Vine growth area radius is 4 metres","Overgrown vines are 50% larger","Vines grow for 8 second duration","Time between vine growths is 50% of this Skill's Cast Time","Vines grow facing nearby targets, no more than once per 0.5 seconds for each target","Modifiers to Cast Speed also apply to per-target vine facing interval","Limit 1 vine growth area"],
         "n":1,
         "skill":"Thrashing Vines"
-      }]
-  },{
-    "gemLevel":14,
-    "name":"Thunderous Leap",
-    "part":1,
-    "tabs":[{
-        "label":"Thunderous Leap",
-        "lines":["Attack Damage: 293%","Converts 70% of Physical damage to Lightning damage","Minimum Use Time is 0.7 seconds","100% more chance to Shock","Shockwave radius is 2.5 metres"],
-        "n":1,
-        "skill":"Thunderous Leap"
       }]
   },{
     "gemLevel":14,
@@ -3227,21 +3142,6 @@
         "lines":["Attack Damage: 68%","Fires 20 Projectiles","Fires an additional Projectile per Darkness expended when Ambushing","Fires 35% more Projectiles while Dual Wielding, distributed between your weapons","Impales on Hit","200% more Impale Magnitude"],
         "n":1,
         "skill":"Whirling Blades"
-      }]
-  },{
-    "gemLevel":14,
-    "name":"Whirling Slash",
-    "part":1,
-    "tabs":[{
-        "label":"Melee",
-        "lines":["Attack Damage: 163%","Knocks Back Enemies"],
-        "n":1,
-        "skill":"Whirling Slash"
-      },{
-        "label":"Whirlwind",
-        "lines":["Attack Damage: 150%","Knocks Back Enemies","Slows enemy movement speed by 30%","Maximum 3 stages","Collapse deals 150% more damage per additional stage","10% more Knockback distance per stage","Whirlwind radius is 1.8 metres","+0.3m to Radius per additional stage","Elemental Whirlwinds Gain 50% of damage as damage of the corresponding Type"],
-        "n":2,
-        "skill":"Whirling Slash"
       }]
   },{
     "gemLevel":14,
