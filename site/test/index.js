@@ -885,3 +885,14 @@ test('a skill that brings Minions counts them: one of them times how many the Sp
     assert.ok(!/Mana lasts/.test(html[p.slug + '.html']), p.slug + ': Minions cost no Mana to use, so nothing on their page counts it');
   }
 });
+
+test('a support that adds far more than its line says gives the reason: the boss\u2019s Armour', () => {
+  for (const p of pages.filter(p => p.kind === 'skill' && !p.army)) {
+    const rows = JSON.parse(fs.readFileSync(path.join(DATA, 'sums', p.slug + '.json'), 'utf8')).levels['65'].rows;
+    rows.forEach((r, i) => {
+      if (!i || !/Attunement/.test(r.name) || r.dps / rows[i - 1].dps < 1.3) return;
+      const k = p.steps.findIndex(x => x.name === r.name);
+      assert.ok(/Armour/.test(p.byLevel['65'].rows[k].why), `${p.slug}: ${r.name}`);
+    });
+  }
+});

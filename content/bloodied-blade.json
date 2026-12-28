@@ -8,7 +8,7 @@
  "weaponWord": "two-handed sword",
  "review": "light",
  "statusNote": "Lightly reviewed: the steps come from a ranking and were read through once.",
- "lead": "Whirl forward and cut twice. After a parry, it bursts.",
+ "lead": "Whirl forward and cut twice. With a Frenzy Charge to spend, it bursts.",
  "facts": [
   [
    "Kind",
@@ -50,7 +50,7 @@
   {
    "kind": "support",
    "name": "Brutality II",
-   "why": "Adds 30% of the hit again as Physical damage.",
+   "why": "Adds 30% of the hit again as Physical damage. A harder hit also loses less to Armour, so you gain more than that.",
    "catch": "It halves Elemental damage. This skill deals none of its own, so only Fire, Cold or Lightning lines on your weapon would lose by it. One use now costs {cost} Mana, up from {prev.cost}.",
    "short": "A little more Mana"
   },
@@ -72,7 +72,7 @@
   {
    "kind": "support",
    "name": "Chaos Attunement",
-   "why": "Adds a fifth of the hit again as Chaos damage, which this page’s boss doesn’t resist.",
+   "why": "Adds a fifth of the hit again as Chaos damage. The boss’s Armour stops much of your Physical damage and none of this, so you gain more than a fifth.",
    "catch": "One use now costs {cost} Mana, up from {prev.cost}.",
    "orb": "greater"
   },
@@ -192,7 +192,7 @@
      "shape": "gem",
      "type": "physical"
     },
-    "text": "Use it on an enemy you have {w:Parried}, or with a Frenzy Charge ready. Then every cut also bursts and makes them Bleed."
+    "text": "With a Frenzy Charge to spend, every enemy you hit also bursts and Bleeds. On an enemy you have {w:Parried} the first hit does that too, once, and uses the parry up."
    },
    {
     "name": "Engage",
@@ -201,7 +201,7 @@
      "shape": "gem",
      "type": "physical"
     },
-    "text": "This is what gives you Frenzy Charges. It has its own page."
+    "text": "Stab a Parried enemy with this to gain Frenzy Charges. Most two-handed swords can’t parry: see “If yours isnsee What goes wrong.#39;t working”, below. It has its own page."
    }
   ],
   "note": "You can hold the button to stay ready for the next move. The numbers count one cut a use. The skill makes two, but we haven’t seen in game whether both can hit the same enemy."
@@ -209,7 +209,7 @@
  "fixes": [
   {
    "symptom": "No burst, no Bleeding",
-   "fix": "Both need an enemy that is {w:Parried}, or a Frenzy Charge to spend. A two-handed sword can’t parry by itself, so use Engage or another source of charges.",
+   "fix": "Both need an enemy that is {w:Parried}, or a Frenzy Charge to spend. Most two-handed swords can’t parry. A Flourished Longsword can, from level 33, and so can two swords held at once. Engage gives charges only when it hits a Parried enemy.",
    "step": null
   },
   {

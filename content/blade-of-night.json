@@ -42,7 +42,7 @@
    "name": "Get a dagger with Physical Damage",
    "short": "The start",
    "adds": "the start",
-   "why": "An attack hits with its weapon’s damage, so every later step multiplies the dagger’s Physical lines. With this dagger one cut carries {lo} to {hi} Physical damage, before the boss’s Armour takes its cut.",
+   "why": "An attack hits with its weapon’s damage, so every later step multiplies the dagger’s Physical lines. With this dagger one cut carries {lo} to {hi} Physical damage, before the boss’s Armour takes its share.",
    "catch": null,
    "costs": "What a dagger like this costs changes by the day. The search shows it.",
    "get": "The search under “What you wear” finds one for your level."
@@ -50,7 +50,7 @@
   {
    "kind": "support",
    "name": "Fire Attunement",
-   "why": "Adds a quarter of the hit again as Fire damage.",
+   "why": "Adds a quarter of the hit again as Fire damage. The boss’s Armour stops much of your Physical damage and none of this, so you gain more than a quarter.",
    "catch": "It halves Cold and Lightning damage, so only Cold or Lightning lines on your dagger would lose by it."
   },
   {
@@ -69,7 +69,7 @@
   {
    "kind": "support",
    "name": "Chaos Attunement",
-   "why": "Adds a fifth of the hit again as Chaos damage, which this page’s boss doesn’t resist.",
+   "why": "Adds a fifth of the hit again as Chaos damage. The boss’s Armour stops much of your Physical damage and none of this, so you gain more than a fifth.",
    "catch": "One attack now costs {cost} Mana, up from {prev.cost}.",
    "orb": "greater"
   },
@@ -122,7 +122,7 @@
    "slot": "offhand",
    "label": "Off hand",
    "text": "A second dagger like the first",
-   "sub": "We haven’t worked out how much a second one adds. This page counts one."
+   "sub": "The game gives this skill 30% more attack speed with two. This page counts one."
   },
   {
    "slot": "body",
@@ -203,7 +203,7 @@
     "text": "Then stay on the toughest one with this. It has its own page."
    }
   ],
-  "note": "The numbers count the cut and nothing it sets off. Each enemy it hits also sets off Grasp of Darkness, which isn’t worked out yet."
+  "note": "The numbers count the cut and nothing it sets off. Each enemy it hits is also marked by Grasp of Darkness, and bursts when it dies or can’t move. That isn’t worked out yet."
  },
  "fixes": [
   {

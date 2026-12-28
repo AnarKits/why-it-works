@@ -32,7 +32,7 @@
   ],
   [
    "They leave out",
-   "staying alive, every spirit, the third strike, and Accuracy from gear: {r9.hitChance} in 100 stabs land"
+   "staying alive, every spirit, the third strike’s own damage, and Accuracy from gear: {r9.hitChance} in 100 stabs land"
   ]
  ],
  "steps": [
@@ -51,13 +51,13 @@
    "kind": "support",
    "name": "Elemental Penetration",
    "short": "A little more Mana",
-   "why": "The boss shrugs off half your Lightning damage. This cuts through 30 of that 50%, so four fifths lands instead of half.",
+   "why": "The skill’s own third strike cuts the boss’s Lightning Resistance from 50% to 25%, and the sums count that. This support cuts through the rest, so all your Lightning damage lands.",
    "catch": "One stab now costs {cost} Mana, up from {prev.cost}. Against enemies with less Resistance it adds less."
   },
   {
    "kind": "support",
    "name": "Lightning Attunement",
-   "why": "Adds a quarter of the hit again as Lightning damage.",
+   "why": "Adds a quarter of the hit again as Lightning damage. The boss’s Armour stops much of your Physical damage and none of this, so you gain more than a quarter.",
    "catch": "It halves Cold and Fire damage, so only Cold or Fire lines on your spear would lose by it."
   },
   {
@@ -92,7 +92,7 @@
   {
    "kind": "passive",
    "name": "General Electric",
-   "note": "Its chance to Shock is not in the numbers. The speed it gives Lightning skills is."
+   "note": "Primal Strikes can’t Shock, so that line helps only the skill you Shock them with. The speed it gives Lightning skills is counted."
   },
   {
    "kind": "support",
@@ -203,7 +203,7 @@
     "text": "Then stab three times. The first two each send a spirit charging if the enemy is Shocked. The third is a wide swipe that uses up the Shock for a whole stampede."
    }
   ],
-  "note": "The numbers count the first two stabs and no spirits. A spirit hits harder than the stab that calls it, so against Shocked enemies this skill does much better than its page says. The third strike also lowers Elemental Resistances, which the game calls {w:Exposure}."
+  "note": "The numbers count the first two stabs and no spirits. A spirit hits harder than the stab that calls it, so against Shocked enemies this skill does much better than its page says. The third strike also lowers their Elemental Resistances, which the game calls {w:Exposure}: the boss’s 50% becomes 25%. That is in the numbers, so your first round on each enemy does less. Every third use is that slower swipe, so the two stabs come a little less often than counted."
  },
  "fixes": [
   {
@@ -229,7 +229,7 @@
  ],
  "sure": [
   "Every number here is a sum, not a test. Nobody has played these steps through for us yet. Open any step to see how its number is made.",
-  "The sums are done with Path of Building, a free calculator, for a level {level} {class} with a level {gem} Primal Strikes, against a boss with 50% Resistances. The spear is the least the search asks for. The sums count no Accuracy from gear, so once you have some, more of your attacks will land than they say. Your Mana is counted as {mana} in all, part of it from stand-in gear. Orb prices are poe.ninja’s, from {priceDate}.",
+  "The sums are done with Path of Building, a free calculator, for a level {level} {class} with a level {gem} Primal Strikes, against a boss with 50% Resistances, with the Elemental ones brought down to 25% by the skill’s own third strike. The spear is the least the search asks for. The sums count no Accuracy from gear, so once you have some, more of your attacks will land than they say. Your Mana is counted as {mana} in all, part of it from stand-in gear. Orb prices are poe.ninja’s, from {priceDate}.",
   "The calculator ranked what helps most. We picked these steps from its ranking and read them through once. Comet’s page was gone over step by step. This one hasn’t been yet, so treat the order as a first answer."
  ],
  "words": [
@@ -238,7 +238,7 @@
   "Exposure",
   "Accuracy"
  ],
- "counts": "the first two stabs on one enemy, over and over. The third strike and the spirits are not in the numbers.",
+ "counts": "the first two stabs on an enemy the third strike has already hit, over and over. The third strike’s own damage and the spirits are not in the numbers.",
  "workedOn": "2026-12-28",
  "ownMind": {
   "Palm of the Dreamer": "The figure is its extra Chaos damage. It takes your other hand."

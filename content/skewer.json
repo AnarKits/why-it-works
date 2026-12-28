@@ -43,14 +43,14 @@
    "short": "The start",
    "adds": "the start",
    "why": "An attack hits with its weapon’s damage, so every later step multiplies the two-handed sword’s Physical lines. With this sword one thrust carries {lo} to {hi} Physical damage.",
-   "catch": "Both hands, so no shield and no Parry. With two one-handed swords Skewer hits with each and leaves a second Weakness. We haven’t worked that out yet.",
+   "catch": "Both hands, so no shield, and most of them can’t parry. With two one-handed swords Skewer hits with each and leaves a second Weakness. We haven’t worked that out yet.",
    "costs": "What a two-handed sword like this costs changes by the day. The search shows it.",
    "get": "The search under “What you wear” finds one for your level."
   },
   {
    "kind": "support",
    "name": "Brutality II",
-   "why": "Adds 30% of the hit again as Physical damage.",
+   "why": "Adds 30% of the hit again as Physical damage. A harder hit also loses less to Armour, so you gain more than that.",
    "catch": "It halves Elemental damage. This skill deals none of its own, so only Fire, Cold or Lightning lines on your weapon would lose by it. One attack now costs {cost} Mana, up from {prev.cost}.",
    "short": "A little more Mana"
   },
@@ -63,7 +63,7 @@
   {
    "kind": "support",
    "name": "Chaos Attunement",
-   "why": "Adds a fifth of the hit again as Chaos damage, which this page’s boss doesn’t resist.",
+   "why": "Adds a fifth of the hit again as Chaos damage. The boss’s Armour stops much of your Physical damage and none of this, so you gain more than a fifth.",
    "catch": "One attack now costs {cost} Mana, up from {prev.cost}.",
    "orb": "lesser"
   },

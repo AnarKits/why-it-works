@@ -58,7 +58,7 @@
    "kind": "support",
    "name": "Brutality II",
    "why": "Adds 30% of the hit again as Physical damage.",
-   "catch": "It halves Elemental damage. This skill deals none of its own, so only Fire, Cold or Lightning lines on your weapon would lose by it. One attack now costs {cost} Mana, up from {prev.cost}.",
+   "catch": "It halves Elemental damage. The line deals none, but charged blades zap with Lightning, so their zaps should lose half. Skip this one if you play for the zaps. One attack now costs {cost} Mana, up from {prev.cost}.",
    "short": "A little more Mana"
   },
   {
@@ -71,7 +71,7 @@
   {
    "kind": "support",
    "name": "Chaos Attunement",
-   "why": "Adds a fifth of the hit again as Chaos damage, which this page’s boss doesn’t resist.",
+   "why": "Adds a fifth of the hit again as Chaos damage. The boss’s Armour stops much of your Physical damage and none of this, so you gain more than a fifth.",
    "catch": "One attack now costs {cost} Mana, up from {prev.cost}.",
    "orb": "greater"
   },
@@ -93,7 +93,7 @@
   {
    "kind": "passive",
    "name": "Unerring Impact",
-   "note": "Its extra Strike range is not in the numbers."
+   "note": "Its extra Strike range does nothing here: Earthrend isn’t a Strike."
   },
   {
    "kind": "support",
@@ -191,7 +191,7 @@
      "shape": "gem",
      "type": "physical"
     },
-    "text": "Rip a few lines so that they end in the middle of the pack. Each leaves a {w:Buried Blade} standing there for 8 seconds, up to 12 of them."
+    "text": "Rip a few lines so that they end in the middle of the pack. From {w:Ready Stance}, one line leaves a whole row of blades. Each leaves a {w:Buried Blade} standing there for 8 seconds, up to 12 of them."
    },
    {
     "name": "Charged Slash",
@@ -200,7 +200,7 @@
      "shape": "gem",
      "type": "lightning"
     },
-    "text": "Then use Lightning near the blades. Beams that Chain charge them up, and charged blades zap whatever comes close. This one has its own page."
+    "text": "Then hit the blades with this. For 4 seconds each one zaps whatever comes close. Lightning beams that Chain charge them too. This one has its own page."
    }
   ],
   "note": "The numbers count the line itself. The blade that comes up at the end hits too, and that isn’t in them."
@@ -208,7 +208,7 @@
  "fixes": [
   {
    "symptom": "The blades do nothing",
-   "fix": "A blade hits once as it comes up, and then stands there. Only a Chaining Lightning beam wakes it up.",
+   "fix": "A blade hits once as it comes up, and then stands there. Charge it: hit it with Charged Slash, or with a Lightning beam that Chains.",
    "step": null
   },
   {

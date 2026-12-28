@@ -57,15 +57,15 @@
   {
    "kind": "support",
    "name": "Fresh Clip",
-   "short": "Better as you go",
+   "short": "Best just after a reload",
    "why": "Every bolt you reload adds 1% more damage for 8 seconds, and this clip is a big one. Counted as the average over a long fight.",
-   "catch": "Your first clip of a fight gets little from it, so packs feel less of this than a boss does."
+   "catch": "It lasts 8 seconds from the reload, so the end of a long clip gets little or nothing."
   },
   {
    "kind": "support",
    "name": "Lightning Attunement",
    "short": "No extra Mana",
-   "why": "Adds a quarter of the hit again as Lightning damage.",
+   "why": "Adds a quarter of the hit again as Lightning damage. The boss’s Armour stops much of your Physical damage and none of this, so you gain more than a quarter.",
    "catch": "It halves Cold and Fire damage, so only Cold or Fire lines on your crossbow would lose by it.",
    "orb": "lesser"
   },
@@ -208,7 +208,7 @@
   },
   {
    "symptom": "You get caught while reloading",
-   "fix": "Load before the fight: using the skill again reloads the clip. Then back away while it loads.",
+   "fix": "Load just before the fight: using the skill again reloads the clip. Then back away while it loads.",
    "step": null
   },
   {

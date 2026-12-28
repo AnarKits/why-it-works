@@ -50,21 +50,21 @@
   {
    "kind": "support",
    "name": "Elemental Penetration",
-   "short": "A little more Mana",
+   "short": "No extra Mana",
    "why": "The boss shrugs off half your Fire damage. This cuts through 30 of that 50%, so four fifths lands instead of half.",
-   "catch": "One bolt now costs {cost} Mana, up from {prev.cost}. Against enemies with less Resistance it adds less."
+   "catch": "Against enemies with less Resistance it adds less."
   },
   {
    "kind": "support",
    "name": "Fresh Clip",
-   "short": "Better as you go",
+   "short": "Best just after a reload",
    "why": "Every bolt you reload adds 1% more damage for 8 seconds, and this clip is a big one. Counted as the average over a long fight.",
-   "catch": "Your first clip of a fight gets little from it, so packs feel less of this than a boss does."
+   "catch": "It lasts 8 seconds from the reload, so the end of a long clip gets little or nothing."
   },
   {
    "kind": "support",
    "name": "Fire Attunement",
-   "why": "Adds a quarter of the hit again as Fire damage.",
+   "why": "Adds a quarter of the hit again as Fire damage. The boss’s Armour stops much of your Physical damage and none of this, so you gain more than a quarter.",
    "catch": "It halves Cold and Lightning damage, so only Cold or Lightning lines on your crossbow would lose by it.",
    "orb": "lesser"
   },
@@ -216,7 +216,7 @@
   },
   {
    "symptom": "You get caught while reloading",
-   "fix": "Load before the fight: using the skill again reloads the clip. Then back away while it loads.",
+   "fix": "Load just before the fight: using the skill again reloads the clip. Then back away while it loads.",
    "step": null
   },
   {
