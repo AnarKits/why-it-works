@@ -686,13 +686,16 @@ def make_skill(c):
         else:
             print('  no wording found for', w)
     uniques = tried_on_page(c, words, rows[-1]['dps'])
+    helps = helps_of(c, rows[-1]['dps'])
+    for x in helps:
+        words[x['name']] = card(x['name'])
     return {'slug': c['slug'], 'kind': 'skill', 'name': c['name'], 'class': c['class'],
             'mark': {'shape': 'gem', 'type': c['type']}, 'lead': c['lead'], 'use': c.get('use', 'attack'),
             'overTime': bool(rows[-1].get('dot')), 'burst': round(rows[-1]['strikes']) if rows[-1].get('strikes') else None,
             'status': {'label': 'paper', 'workedOn': c.get('workedOn', WORKED_ON), 'gameVersion': GAME, 'review': c.get('review', 'light'), 'note': c.get('statusNote'),
                        'except': [{'n': x['n'], 'label': x['status']} for x in out_steps if x['status'] != 'paper']},
             'levels': levels, 'weaponWord': c['weaponWord'], 'steps': out_steps, 'byLevel': by_level,
-            'sockets': sockets, 'gear': gear, 'gearNote': c.get('gearNote'), 'uniques': uniques, 'plays': c.get('plays'),
+            'sockets': sockets, 'gear': gear, 'gearNote': c.get('gearNote'), 'uniques': uniques, 'helps': {'level': 65, 'rows': [x for x in helps]}, 'plays': c.get('plays'),
             'tree': tree_part(paths, top['startNode'], c['class'], over), 'words': words, 'league': LEAGUE,
             'prices': {'source': PRICES['source'], 'date': PRICES['made'][:10], 'league': PRICES['league']},
             'counts': c.get('counts'),
@@ -901,6 +904,15 @@ def make_builds():
             w[x['name']] = {'name': x['name'], 'kind': 'Ascendancy passive', 'sub': b['asc'], 'lines': p['lines']}
         b['words'] = w
         ascendancy_adds(b, tried_sum)
+        # a part that makes the build's worked skills stronger says by how much
+        for y in b['parts']:
+            k = re.sub(r'[^a-z0-9]+', '-', y['name'].lower().replace("'", ''))
+            if not os.path.exists(os.path.join(ROOT, 'content', k + '.json')):
+                continue
+            for h in helps_of(J('content', k + '.json'), J('data', 'sums', k + '.json')['levels']['65']['rows'][-1]['dps']):
+                for x in b['parts']:
+                    if x['name'] == h['name']:
+                        x.setdefault('adds', []).append([y['name'], h['gain']])
     d['jewels'] = {k: card(k) for k in ('From Nothing', 'Controlled Metamorphosis')}
     d['gameVersion'] = GAME
     json.dump(d, open(os.path.join(ROOT, 'data', 'builds.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
@@ -908,6 +920,7 @@ def make_builds():
 
 
 TRIED_FILE = 'uniques-tried.json'
+NOT_PAGES = (TRIED_FILE, 'helpers.json')
 TRIED_LEAST = 10  # a gain under a tenth is not shown: other rolls or other gear could turn it round
 
 
@@ -951,6 +964,25 @@ def tried_on_page(c, words, start):
         if len(out) == 5:
             break
     return {'level': 65, 'rows': out}
+
+
+HELPS_LEAST = 5  # a second skill worth less than this is not shown
+
+
+def helps_of(c, start):
+    """Which other skills raise a worked skill, best first: [{name, gain, text}]."""
+    path = os.path.join(ROOT, 'data', 'sums', 'helpers', c['slug'] + '.json')
+    assert os.path.exists(path), ('run run-helpers.sh', c['slug'])
+    d, say = J('data', 'sums', 'helpers', c['slug'] + '.json'), {x['name']: x for x in J('content', 'helpers.json')['skills']}
+    assert abs(start - d['plain']) <= start * 0.01, ('run run-helpers.sh again', c['slug'], start, d['plain'])
+    out = []
+    for r in d['rows']:
+        x, g = say[r['name']], round((r['dps'] / d['plain'] - 1) * 100)
+        only = x.get('only') or {}
+        if g < HELPS_LEAST or ('type' in only and c['type'] not in only['type']) or ('slug' in only and c['slug'] not in only['slug']):
+            continue
+        out.append({'name': r['name'], 'type': x['type'], 'gain': g, 'text': x['text']})
+    return sorted(out, key=lambda x: (-x['gain'], x['name']))
 
 
 def make_tried(names):
@@ -1026,7 +1058,7 @@ def make_jewels():
 def main():
     os.makedirs(os.path.join(ROOT, 'data', 'pages'), exist_ok=True)
     want = sys.argv[1:]
-    all_content = sorted(f[:-5] for f in os.listdir(os.path.join(ROOT, 'content')) if f.endswith('.json') and f not in ('terms.json', TRIED_FILE))
+    all_content = sorted(f[:-5] for f in os.listdir(os.path.join(ROOT, 'content')) if f.endswith('.json') and f not in ('terms.json', *NOT_PAGES))
     worked = set()
     for sl in all_content:
         c = J('content', sl + '.json')

@@ -575,6 +575,18 @@ test('builds: each figure on an ascendancy passive is the sums\u2019 own, and st
   assert.ok(seen >= 10, seen + ' figures');
 });
 
+test('skills that help: every worked skill was tried with them, the banner raises every attack and no spell, and each says its catch', () => {
+  for (const p of pages.filter(p => p.kind === 'skill')) {
+    const banner = p.helps.rows.find(r => r.name === 'War Banner');
+    if (p.use === 'attack') assert.ok(banner && banner.gain > 50, p.slug); else assert.ok(!banner, p.slug);
+    for (const r of p.helps.rows) {
+      assert.ok(r.gain >= 5 && r.text, `${p.slug}: ${r.name}`);
+      assert.ok(!p.steps.some(s => s.name.includes(r.name)), `${p.slug}: ${r.name} is already a step`);
+    }
+    assert.equal(html[p.slug + '.html'].includes('id="l65-helps"'), p.helps.rows.length > 0, p.slug);
+  }
+});
+
 test('a skill that spends charges says its damage lasts only as long as its strikes', () => {
   const burst = pages.filter(p => p.burst);
   assert.ok(burst.length, 'Eviscerate is one');

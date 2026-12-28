@@ -317,6 +317,7 @@ const BUILDS = {
   uniques: 'Unique items',
   jewel: 'Jewel',
   jewelGain: (small, n) => `(the one that names ${small}): +${n}%, if your tree already has a jewel socket.`,
+  partAdds: list => `While it works it adds ${list.map(([name, n]) => `${n}% to ${name}`).join(' and ')}.`,
   adds: list => `Adds ${list.every(x => x[1] === list[0][1]) ? `${list[0][1]}% to ${list.map(x => x[0]).join(' and ')}` : list.map(([name, n]) => `${n}% to ${name}`).join(' and ')}.`,
   addsLine: 'The percentages are ours: one enemy, level 65, each passive alone after all of the skill’s steps.',
   addsNone: 'A passive with no figure isn’t useless. It may help in a way our sums don’t count, like Life or a bigger area.',
@@ -330,6 +331,13 @@ const BUILDS = {
 // The page of jewels that free passives from their paths (writing.md 13).
 const list = names => names.length < 2 ? names.join('') : names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1];
 // The unique items tried on a worked skill (content/uniques-tried.json), on its page and on the item's own.
+// The curses, marks and banners tried beside a worked skill (content/helpers.json), on its page.
+const HELPS = {
+  head: 'Skills that help it',
+  line: 'Each is a second skill gem of its own, tried alone after every step above, with no support gems. Two together don’t add up to both figures. The numbers count it as working the whole time, so expect less over a long fight.',
+  gain: n => `+${n}%`,
+};
+
 const TRIED = {
   head: 'Unique items that raise it',
   note: 'counted at level 65',
@@ -389,4 +397,4 @@ const JEWELS = {
   sureTrees: (from, to) => `Only the nearest sockets were tried for each skill, and only our own short trees of ${from} to ${to} points. A full endgame tree may come out differently.`,
 };
 
-module.exports = Object.assign({}, GLOSSARY, WORKING, STAND_IN, { BUILDS, JEWELS, TRIED, GLOSSARY, WORKING, STAND_IN, HOW, PLAYED, ASK, NOT_FOUND });
+module.exports = Object.assign({}, GLOSSARY, WORKING, STAND_IN, { BUILDS, JEWELS, HELPS, TRIED, GLOSSARY, WORKING, STAND_IN, HOW, PLAYED, ASK, NOT_FOUND });

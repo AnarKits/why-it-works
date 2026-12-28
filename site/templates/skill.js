@@ -260,6 +260,15 @@ function uniquesPanel(page, L, ctx) {
   return panel(`l${L}-uniques`, T.head, body, { cls: 'wear-panel tried-wear', note: T.note });
 }
 
+// The curses, marks and banners that raise the skill, best first. Counted at one level, like the unique items.
+function helpsPanel(page, L, ctx) {
+  const h = page.helps, T = W.HELPS;
+  if (!h || !h.rows.length || Number(L) !== h.level) return '';
+  const rows = h.rows.map(r => `<li class="suit"><span class="suit-mark">${P.mark('gem', { type: r.type })}</span><span class="suit-name">${P.markedName(r.name, null, ctx, { mark: '' })}</span>` +
+    `<span class="suit-gain"><span class="gain">${esc(T.gain(r.gain))}</span></span><span class="suit-text">${esc(r.text)}</span></li>`).join('\n');
+  return panel(`l${L}-helps`, T.head, `<ul class="suits">${rows}</ul><div class="panel-foot"><p>${esc(T.line)}</p></div>`, { note: W.TRIED.note });
+}
+
 function surePanel(page, L, ctx) {
   const sure = page.byLevel[L].sure || [];
   const body = `<div class="sure">${P.statusLine(page.status.label, page.status, page.status.except)}` +
@@ -292,7 +301,7 @@ function onThisPage(page, L, has) {
   const tried = page.uniques && Number(L) === page.uniques.level;
   const links = [
     has.fixes && [`l${L}-fixes`, W.fixes], has.ends && ['ends', W.endsUp], has.tree && ['tree', W.tree],
-    has.wear && [`l${L}-wear`, W.wear], tried && [`l${L}-uniques`, W.TRIED.head], has.plays && ['plays', W.plays], [`l${L}-sure`, W.sure],
+    has.wear && [`l${L}-wear`, W.wear], page.helps && page.helps.rows.length && Number(L) === page.helps.level && [`l${L}-helps`, W.HELPS.head], tried && [`l${L}-uniques`, W.TRIED.head], has.plays && ['plays', W.plays], [`l${L}-sure`, W.sure],
   ].filter(Boolean);
   return `<nav class="onpage" aria-labelledby="l${L}-onpage-h"><h3 id="l${L}-onpage-h">${esc(W.onThisPage)}</h3><ul>` +
     links.map(l => `<li><a href="#${esc(l[0])}" data-jump="${esc(l[0])}">${esc(l[1])}</a></li>`).join('') + '</ul></nav>';
@@ -374,6 +383,7 @@ ${fixes}
 <div class="slot" data-slot="ends"></div>
 <div class="slot" data-slot="tree"></div>
 ${wear}
+${helpsPanel(page, L, ctx)}
 ${uniquesPanel(page, L, ctx)}
 <div class="slot" data-slot="plays"></div>
 ${surePanel(page, L, ctx)}
