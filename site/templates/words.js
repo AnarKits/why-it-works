@@ -359,7 +359,7 @@ const TRIED = {
   no: 'We tried it on {all} skills. None hits a tenth harder with it. It may still be worth wearing for something other than damage.',
   noUnread: 'We tried it on {all} skills. None hits a tenth harder with the lines we could count.',
   basis: 'Damage only, on top of each skill’s own steps and with nothing else in that slot.',
-  basisSkill: 'Damage only, at level 65, on top of each skill’s own steps, and counted as working the whole time.',
+  basisSkill: 'Damage only, on top of each skill’s own steps, and counted as working the whole time.',
   basisWeapon: 'Damage only, on top of each skill’s own steps and instead of the weapon in them.',
   at65: 'At level 65.',
   early: 'We tried it at level 41 and up. You can use this weapon from level {level}, and we haven’t tried it that early.',
