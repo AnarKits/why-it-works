@@ -1,6 +1,6 @@
 # What the builds that work have in common
 
-Read off the 27 builds in `content/builds/play.json`, 29 December 2026. Our reading, not proof. It is here to make new builds from.
+Read off the 28 builds in `content/builds/play.json`, 29 December 2026. Our reading, not proof. It is here to make new builds from.
 
 ## Every one of them answers five questions
 
@@ -27,7 +27,7 @@ Read off the 27 builds in `content/builds/play.json`, 29 December 2026. Our read
 
 1. Name the shape, then its usual break, and fix that break first.
 2. If the fuel comes from kills, find a second source that works on a lone boss.
-3. No more than four presses on a boss. Only two of the 27 take five: Kelari and Shrapnel Trap.
+3. No more than four presses on a boss. Only two of the 28 take five: Kelari and Shrapnel Trap.
 4. Bring a pool and a second layer. Of the 12 builds we could read in Hardcore, six do as well as others or better, and five of those have both. Whirling Blades holds up without a pool. Agnar has a pool and healing and still does poorly, so healing is the weaker second layer.
 5. A skill that is safe and easy but clears slowly is a helper, not a build. This is why Skeletal Brutes no longer rank.
 6. Try the pair the shapes haven't shared yet: a spread build with a stand-in to hold the boss, or an ambush whose opening is a trap that was already lying there.

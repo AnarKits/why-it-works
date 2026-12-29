@@ -906,7 +906,7 @@ test('builds: the ascendancy passives on the full tree are the sums\u2019 own fi
     else assert.strictEqual(x.with < x.d, html.includes('on the full tree, they cost damage'), x.name + ': a loss is called one');
     assert.ok(html.replace(/ (up|down) from/g, ' from').includes(`${x.name} from ${Math.round(x.d).toLocaleString('en-US')} to ${Math.round(x.with).toLocaleString('en-US')}`), x.name);
   }
-  assert.equal(seen, 13);
+  assert.equal(seen, 15);
 });
 
 test('a skill that brings Minions counts them: one of them times how many the Spirit pays for', () => {

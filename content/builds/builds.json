@@ -2230,6 +2230,79 @@
    "uniques": [],
    "caution": null,
    "sums": false
+  },
+  {
+   "slug": "cyclone-master-at-arms",
+   "name": "Cyclone Master at Arms",
+   "cls": "Duelist",
+   "asc": "Master at Arms",
+   "plural": "Masters at Arms",
+   "pct": 23,
+   "chars": 28145,
+   "lead": "Hold one button and spin through the map with a sword in each hand.",
+   "parts": [
+    {
+     "name": "Cyclone",
+     "share": null,
+     "text": "Your main attack: hold it to spin and move. In Blood or Sand Stance it throws out blood waves or sand disks for the first few seconds.",
+     "early": false
+    },
+    {
+     "name": "Gladiator's Prowess",
+     "share": null,
+     "text": "A whirl with both swords. Hit a Parried enemy with it and you enter Blood Stance.",
+     "early": false
+    },
+    {
+     "name": "Engage",
+     "share": null,
+     "text": "For bosses. With Greentusk in the off hand it leaves the enemy Parried.",
+     "early": false
+    },
+    {
+     "name": "Blood of the Arena",
+     "share": 79,
+     "text": "Heals you from the blood your Physical hits draw.",
+     "early": false
+    },
+    {
+     "name": "Herald of Blood",
+     "share": 61,
+     "text": "Enemies with Blood Loss explode when they die.",
+     "early": false
+    }
+   ],
+   "nodes": [
+    {
+     "name": "Formative Years",
+     "text": "Where Blood of the Arena comes from: you pick it from a short list.",
+     "share": null
+    },
+    {
+     "name": "Manifold Master",
+     "text": "One more Weapon Set, and a free Weapon Mastery for each.",
+     "share": null
+    },
+    {
+     "name": "Weapon Mastery: Conviction",
+     "text": "Your Physical damage is rolled twice and the higher roll counts.",
+     "share": null
+    }
+   ],
+   "weapon": "Two swords, with Greentusk in the off hand of another Weapon Set",
+   "older": {
+    "kept": false,
+    "text": "None to look for. The Duelist class was added in 1.0, so nobody could play this before.",
+    "links": []
+   },
+   "missing": [
+    "What the blood waves and sand disks add",
+    "What a second sword adds to the spin",
+    "How long the stances hold up in a real fight",
+    "Staying alive in maps"
+   ],
+   "uniques": [],
+   "caution": "The guide levels with Charged Slash and changes over only once Greentusk, Wake of Destruction and Ancestral Call are in hand."
   }
  ]
 }
