@@ -12,7 +12,7 @@
       "+1 to Level of all Melee Skills"
      ],
      "kind": "Suffix",
-     "d": 1.0779,
+     "d": 1.0802,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -23,7 +23,7 @@
       "+168 to Accuracy Rating"
      ],
      "kind": "Prefix",
-     "d": 1.056,
+     "d": 1.0618,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -34,7 +34,7 @@
       "+21 to Dexterity"
      ],
      "kind": "Suffix",
-     "d": 1.0448,
+     "d": 1.0494,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -45,7 +45,7 @@
       "+14 to all Attributes"
      ],
      "kind": "Suffix",
-     "d": 1.0336,
+     "d": 1.037,
      "alive": 1.0075,
      "walk": 0.0,
      "mana": 1.046,
@@ -56,7 +56,7 @@
       "25% increased Critical Damage Bonus"
      ],
      "kind": "Suffix",
-     "d": 1.0127,
+     "d": 1.012,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -67,7 +67,7 @@
       "25% increased Critical Hit Chance"
      ],
      "kind": "Suffix",
-     "d": 1.0127,
+     "d": 1.0119,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -79,7 +79,7 @@
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.0643,
+     "alive": 1.0646,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -90,7 +90,7 @@
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.03,
+     "alive": 1.0302,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -101,7 +101,7 @@
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.0208,
+     "alive": 1.0209,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -112,18 +112,7 @@
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.0193,
-     "walk": 0.0,
-     "mana": 1.0,
-     "regen": 1.0
-    },
-    {
-     "t": [
-      "+12% to Chaos Resistance"
-     ],
-     "kind": "Suffix",
-     "d": 1.0,
-     "alive": 1.0115,
+     "alive": 1.0177,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -141,11 +130,22 @@
     },
     {
      "t": [
+      "+12% to Chaos Resistance"
+     ],
+     "kind": "Suffix",
+     "d": 1.0,
+     "alive": 1.0112,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
       "33% increased Armour"
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.006,
+     "alive": 1.0061,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -162,18 +162,7 @@
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.075,
-     "walk": 0.0,
-     "mana": 1.0,
-     "regen": 1.0
-    },
-    {
-     "t": [
-      "+12% to Chaos Resistance"
-     ],
-     "kind": "Suffix",
-     "d": 1.0,
-     "alive": 1.0115,
+     "alive": 1.0753,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -191,11 +180,22 @@
     },
     {
      "t": [
+      "+12% to Chaos Resistance"
+     ],
+     "kind": "Suffix",
+     "d": 1.0,
+     "alive": 1.0112,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
       "+187 to Armour"
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.0089,
+     "alive": 1.0035,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -211,7 +211,7 @@
       "+21 to Dexterity"
      ],
      "kind": "Suffix",
-     "d": 1.0448,
+     "d": 1.0494,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -223,7 +223,7 @@
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.075,
+     "alive": 1.0753,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -234,7 +234,7 @@
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.045,
+     "alive": 1.0301,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -246,7 +246,7 @@
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.03,
+     "alive": 1.0228,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -258,18 +258,7 @@
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.0251,
-     "walk": 0.0,
-     "mana": 1.0,
-     "regen": 1.0
-    },
-    {
-     "t": [
-      "+12% to Chaos Resistance"
-     ],
-     "kind": "Suffix",
-     "d": 1.0,
-     "alive": 1.0115,
+     "alive": 1.0147,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -287,11 +276,22 @@
     },
     {
      "t": [
+      "+12% to Chaos Resistance"
+     ],
+     "kind": "Suffix",
+     "d": 1.0,
+     "alive": 1.0112,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
       "+26% of Armour also applies to Elemental Damage"
      ],
      "kind": "Suffix",
      "d": 1.0,
-     "alive": 1.0078,
+     "alive": 1.0049,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -302,7 +302,7 @@
      ],
      "kind": "Suffix",
      "d": 1.0,
-     "alive": 1.0061,
+     "alive": 1.004,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -318,7 +318,7 @@
       "+21 to Dexterity"
      ],
      "kind": "Suffix",
-     "d": 1.0448,
+     "d": 1.0494,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -330,7 +330,7 @@
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.0643,
+     "alive": 1.0646,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -341,18 +341,7 @@
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.0251,
-     "walk": 0.0,
-     "mana": 1.0,
-     "regen": 1.0
-    },
-    {
-     "t": [
-      "+12% to Chaos Resistance"
-     ],
-     "kind": "Suffix",
-     "d": 1.0,
-     "alive": 1.0115,
+     "alive": 1.0147,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -370,12 +359,23 @@
     },
     {
      "t": [
+      "+12% to Chaos Resistance"
+     ],
+     "kind": "Suffix",
+     "d": 1.0,
+     "alive": 1.0112,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
       "+47 to Armour",
       "+42 to Evasion Rating"
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.0091,
+     "alive": 1.0061,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -387,7 +387,7 @@
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.009,
+     "alive": 1.0061,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -398,7 +398,7 @@
      ],
      "kind": "Suffix",
      "d": 1.0,
-     "alive": 1.0078,
+     "alive": 1.0049,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -409,7 +409,7 @@
      ],
      "kind": "Suffix",
      "d": 1.0,
-     "alive": 1.0061,
+     "alive": 1.004,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -436,7 +436,7 @@
       "11% increased Attack Speed"
      ],
      "kind": "Suffix",
-     "d": 1.0896,
+     "d": 1.1034,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -447,18 +447,7 @@
       "+1 to Level of all Melee Skills"
      ],
      "kind": "Suffix",
-     "d": 1.0779,
-     "alive": 1.0,
-     "walk": 0.0,
-     "mana": 1.0,
-     "regen": 1.0
-    },
-    {
-     "t": [
-      "Adds 7 to 14 Physical Damage to Attacks"
-     ],
-     "kind": "Prefix",
-     "d": 1.0563,
+     "d": 1.0802,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -469,7 +458,18 @@
       "+168 to Accuracy Rating"
      ],
      "kind": "Prefix",
-     "d": 1.056,
+     "d": 1.0618,
+     "alive": 1.0,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "Adds 7 to 14 Physical Damage to Attacks"
+     ],
+     "kind": "Prefix",
+     "d": 1.058,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -480,29 +480,7 @@
       "Adds 1 to 41 Lightning damage to Attacks"
      ],
      "kind": "Prefix",
-     "d": 1.0543,
-     "alive": 1.0,
-     "walk": 0.0,
-     "mana": 1.0,
-     "regen": 1.0
-    },
-    {
-     "t": [
-      "Adds 13 to 27 Fire damage to Attacks"
-     ],
-     "kind": "Prefix",
-     "d": 1.0518,
-     "alive": 1.0,
-     "walk": 0.0,
-     "mana": 1.0,
-     "regen": 1.0
-    },
-    {
-     "t": [
-      "Adds 14 to 22 Cold damage to Attacks"
-     ],
-     "kind": "Prefix",
-     "d": 1.0466,
+     "d": 1.0513,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -513,7 +491,29 @@
       "+21 to Dexterity"
      ],
      "kind": "Suffix",
-     "d": 1.0448,
+     "d": 1.0494,
+     "alive": 1.0,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "Adds 13 to 27 Fire damage to Attacks"
+     ],
+     "kind": "Prefix",
+     "d": 1.0488,
+     "alive": 1.0,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "Adds 14 to 22 Cold damage to Attacks"
+     ],
+     "kind": "Prefix",
+     "d": 1.044,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -524,7 +524,7 @@
       "25% increased Critical Hit Chance"
      ],
      "kind": "Suffix",
-     "d": 1.0127,
+     "d": 1.0119,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -536,7 +536,7 @@
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.0643,
+     "alive": 1.0646,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -548,29 +548,7 @@
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.0229,
-     "walk": 0.0,
-     "mana": 1.0,
-     "regen": 1.0
-    },
-    {
-     "t": [
-      "80% increased Armour and Evasion"
-     ],
-     "kind": "Prefix",
-     "d": 1.0,
-     "alive": 1.0158,
-     "walk": 0.0,
-     "mana": 1.0,
-     "regen": 1.0
-    },
-    {
-     "t": [
-      "+12% to Chaos Resistance"
-     ],
-     "kind": "Suffix",
-     "d": 1.0,
-     "alive": 1.0115,
+     "alive": 1.0201,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -588,12 +566,34 @@
     },
     {
      "t": [
+      "+12% to Chaos Resistance"
+     ],
+     "kind": "Suffix",
+     "d": 1.0,
+     "alive": 1.0112,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "80% increased Armour and Evasion"
+     ],
+     "kind": "Prefix",
+     "d": 1.0,
+     "alive": 1.0063,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
       "+47 to Armour",
       "+42 to Evasion Rating"
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.0091,
+     "alive": 1.0061,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -604,7 +604,7 @@
      ],
      "kind": "Suffix",
      "d": 1.0,
-     "alive": 1.0078,
+     "alive": 1.0049,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -615,7 +615,7 @@
      ],
      "kind": "Suffix",
      "d": 1.0,
-     "alive": 1.0061,
+     "alive": 1.004,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -631,7 +631,7 @@
       "+168 to Accuracy Rating"
      ],
      "kind": "Prefix",
-     "d": 1.056,
+     "d": 1.0618,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -642,18 +642,7 @@
       "+21 to Dexterity"
      ],
      "kind": "Suffix",
-     "d": 1.0448,
-     "alive": 1.0,
-     "walk": 0.0,
-     "mana": 1.0,
-     "regen": 1.0
-    },
-    {
-     "t": [
-      "25% increased Critical Hit Chance"
-     ],
-     "kind": "Suffix",
-     "d": 1.0127,
+     "d": 1.0494,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -665,7 +654,18 @@
       "10% increased Light Radius"
      ],
      "kind": "Suffix",
-     "d": 1.0112,
+     "d": 1.0123,
+     "alive": 1.0,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "25% increased Critical Hit Chance"
+     ],
+     "kind": "Suffix",
+     "d": 1.0119,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -677,18 +677,7 @@
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.075,
-     "walk": 0.0,
-     "mana": 1.0,
-     "regen": 1.0
-    },
-    {
-     "t": [
-      "80% increased Armour and Evasion"
-     ],
-     "kind": "Prefix",
-     "d": 1.0,
-     "alive": 1.0255,
+     "alive": 1.0753,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -700,30 +689,18 @@
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.0232,
+     "alive": 1.0202,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
     },
     {
      "t": [
-      "+72 to Armour",
-      "+65 to Evasion Rating"
+      "80% increased Armour and Evasion"
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.0158,
-     "walk": 0.0,
-     "mana": 1.0,
-     "regen": 1.0
-    },
-    {
-     "t": [
-      "+12% to Chaos Resistance"
-     ],
-     "kind": "Suffix",
-     "d": 1.0,
-     "alive": 1.0115,
+     "alive": 1.015,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -741,12 +718,35 @@
     },
     {
      "t": [
+      "+12% to Chaos Resistance"
+     ],
+     "kind": "Suffix",
+     "d": 1.0,
+     "alive": 1.0112,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "+72 to Armour",
+      "+65 to Evasion Rating"
+     ],
+     "kind": "Prefix",
+     "d": 1.0,
+     "alive": 1.0063,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
       "27% increased Armour and Evasion",
       "+21 to maximum Mana"
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.0091,
+     "alive": 1.0061,
      "walk": 0.0,
      "mana": 1.035,
      "regen": 1.036
@@ -757,7 +757,7 @@
      ],
      "kind": "Suffix",
      "d": 1.0,
-     "alive": 1.0078,
+     "alive": 1.0049,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -768,7 +768,7 @@
      ],
      "kind": "Suffix",
      "d": 1.0,
-     "alive": 1.0061,
+     "alive": 1.004,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -781,10 +781,10 @@
    "lines": [
     {
      "t": [
-      "Adds 7 to 14 Physical Damage to Attacks"
+      "+168 to Accuracy Rating"
      ],
      "kind": "Prefix",
-     "d": 1.0563,
+     "d": 1.0618,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -792,10 +792,10 @@
     },
     {
      "t": [
-      "+168 to Accuracy Rating"
+      "Adds 7 to 14 Physical Damage to Attacks"
      ],
      "kind": "Prefix",
-     "d": 1.056,
+     "d": 1.058,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -806,29 +806,7 @@
       "Adds 1 to 41 Lightning damage to Attacks"
      ],
      "kind": "Prefix",
-     "d": 1.0543,
-     "alive": 1.0,
-     "walk": 0.0,
-     "mana": 1.0,
-     "regen": 1.0
-    },
-    {
-     "t": [
-      "Adds 13 to 27 Fire damage to Attacks"
-     ],
-     "kind": "Prefix",
-     "d": 1.0518,
-     "alive": 1.0,
-     "walk": 0.0,
-     "mana": 1.0,
-     "regen": 1.0
-    },
-    {
-     "t": [
-      "Adds 14 to 22 Cold damage to Attacks"
-     ],
-     "kind": "Prefix",
-     "d": 1.0466,
+     "d": 1.0513,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -839,7 +817,29 @@
       "+21 to Dexterity"
      ],
      "kind": "Suffix",
-     "d": 1.0448,
+     "d": 1.0494,
+     "alive": 1.0,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "Adds 13 to 27 Fire damage to Attacks"
+     ],
+     "kind": "Prefix",
+     "d": 1.0488,
+     "alive": 1.0,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "Adds 14 to 22 Cold damage to Attacks"
+     ],
+     "kind": "Prefix",
+     "d": 1.044,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -850,7 +850,7 @@
       "+8 to all Attributes"
      ],
      "kind": "Suffix",
-     "d": 1.0224,
+     "d": 1.0247,
      "alive": 1.0043,
      "walk": 0.0,
      "mana": 1.026,
@@ -858,10 +858,10 @@
     },
     {
      "t": [
-      "24% increased Chaos Damage"
+      "24% increased Fire Damage"
      ],
      "kind": "Prefix",
-     "d": 1.005,
+     "d": 1.0022,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -873,7 +873,7 @@
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.0536,
+     "alive": 1.0538,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -884,18 +884,7 @@
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.0259,
-     "walk": 0.0,
-     "mana": 1.0,
-     "regen": 1.0
-    },
-    {
-     "t": [
-      "+12% to Chaos Resistance"
-     ],
-     "kind": "Suffix",
-     "d": 1.0,
-     "alive": 1.0115,
+     "alive": 1.0117,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -907,6 +896,17 @@
      "kind": "Suffix",
      "d": 1.0,
      "alive": 1.0113,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "+12% to Chaos Resistance"
+     ],
+     "kind": "Suffix",
+     "d": 1.0,
+     "alive": 1.0112,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -923,7 +923,7 @@
      ],
      "kind": "Prefix",
      "on": true,
-     "d": 1.407,
+     "d": 1.4207,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -934,7 +934,7 @@
       "+3 to Level of all Melee Skills"
      ],
      "kind": "Suffix",
-     "d": 1.2598,
+     "d": 1.2682,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -946,7 +946,7 @@
      ],
      "kind": "Prefix",
      "on": true,
-     "d": 1.1885,
+     "d": 1.1947,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -958,7 +958,7 @@
       "+98 to Accuracy Rating"
      ],
      "kind": "Prefix",
-     "d": 1.1419,
+     "d": 1.1479,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -981,7 +981,7 @@
       "Adds 51 to 77 Fire Damage"
      ],
      "kind": "Prefix",
-     "d": 1.0829,
+     "d": 1.0781,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -992,7 +992,7 @@
       "Adds 1 to 117 Lightning Damage"
      ],
      "kind": "Prefix",
-     "d": 1.0764,
+     "d": 1.072,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -1003,7 +1003,7 @@
       "Adds 42 to 64 Cold Damage"
      ],
      "kind": "Prefix",
-     "d": 1.0687,
+     "d": 1.0647,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -1014,7 +1014,7 @@
       "+21 to Dexterity"
      ],
      "kind": "Suffix",
-     "d": 1.0448,
+     "d": 1.0494,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -1025,7 +1025,7 @@
       "+168 to Accuracy Rating"
      ],
      "kind": "Prefix",
-     "d": 1.028,
+     "d": 1.0309,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -1036,7 +1036,18 @@
       "37% increased Critical Hit Chance"
      ],
      "kind": "Suffix",
-     "d": 1.0094,
+     "d": 1.0088,
+     "alive": 1.0,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "86% increased Elemental Damage with Attacks"
+     ],
+     "kind": "Prefix",
+     "d": 1.0079,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -1048,7 +1059,7 @@
       "10% increased Light Radius"
      ],
      "kind": "Suffix",
-     "d": 1.0056,
+     "d": 1.0062,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -1059,7 +1070,7 @@
       "+17% to Critical Damage Bonus"
      ],
      "kind": "Suffix",
-     "d": 1.0043,
+     "d": 1.0041,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -1088,7 +1099,7 @@
      ],
      "kind": "Prefix",
      "on": true,
-     "d": 1.407,
+     "d": 1.4207,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -1099,7 +1110,7 @@
       "+3 to Level of all Melee Skills"
      ],
      "kind": "Suffix",
-     "d": 1.2598,
+     "d": 1.2682,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -1111,7 +1122,7 @@
      ],
      "kind": "Prefix",
      "on": true,
-     "d": 1.1885,
+     "d": 1.1947,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -1123,7 +1134,7 @@
       "+98 to Accuracy Rating"
      ],
      "kind": "Prefix",
-     "d": 1.1419,
+     "d": 1.1479,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -1146,7 +1157,7 @@
       "Adds 51 to 77 Fire Damage"
      ],
      "kind": "Prefix",
-     "d": 1.0829,
+     "d": 1.0781,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -1157,7 +1168,7 @@
       "Adds 1 to 117 Lightning Damage"
      ],
      "kind": "Prefix",
-     "d": 1.0764,
+     "d": 1.072,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -1168,7 +1179,7 @@
       "Adds 42 to 64 Cold Damage"
      ],
      "kind": "Prefix",
-     "d": 1.0687,
+     "d": 1.0647,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -1179,7 +1190,7 @@
       "+21 to Dexterity"
      ],
      "kind": "Suffix",
-     "d": 1.0448,
+     "d": 1.0494,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -1190,7 +1201,7 @@
       "+168 to Accuracy Rating"
      ],
      "kind": "Prefix",
-     "d": 1.028,
+     "d": 1.0309,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -1201,7 +1212,18 @@
       "37% increased Critical Hit Chance"
      ],
      "kind": "Suffix",
-     "d": 1.0094,
+     "d": 1.0088,
+     "alive": 1.0,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "86% increased Elemental Damage with Attacks"
+     ],
+     "kind": "Prefix",
+     "d": 1.0079,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -1213,7 +1235,7 @@
       "10% increased Light Radius"
      ],
      "kind": "Suffix",
-     "d": 1.0056,
+     "d": 1.0062,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -1224,7 +1246,7 @@
       "+17% to Critical Damage Bonus"
      ],
      "kind": "Suffix",
-     "d": 1.0043,
+     "d": 1.0041,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,

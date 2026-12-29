@@ -4,20 +4,6 @@
  "description": "Monk. 88 passive points, all you have at level 65: damage and staying alive counted the same, in the order to take them. Worked out with Path of Building, not yet played. No ascendancy passives and no keystones are in it.",
  "passives": [
   {
-   "id": "attack_speed25",
-   "level_interval": [
-    2,
-    100
-   ]
-  },
-  {
-   "id": "attack_speed27",
-   "level_interval": [
-    3,
-    100
-   ]
-  },
-  {
    "id": "evasion_and_energy_shield1",
    "level_interval": [
     16,
@@ -62,7 +48,7 @@
     16,
     100
    ],
-   "additional_text": "Allocate Dexterity"
+   "additional_text": "Allocate Intelligence"
   },
   {
    "id": "attributes66",
@@ -134,29 +120,42 @@
    ]
   },
   {
-   "id": "dexterity11",
+   "id": "poison33",
    "level_interval": [
-    18,
+    16,
     100
-   ],
-   "additional_text": "Allocate Intelligence"
+   ]
   },
   {
-   "id": "attack13_",
+   "id": "poison31",
+   "level_interval": [
+    16,
+    100
+   ]
+  },
+  {
+   "id": "physical47",
    "level_interval": [
     18,
     100
    ]
   },
   {
-   "id": "attack14",
+   "id": "physical46",
    "level_interval": [
     18,
     100
    ]
   },
   {
-   "id": "attack16",
+   "id": "physical49",
+   "level_interval": [
+    18,
+    100
+   ]
+  },
+  {
+   "id": "physical40",
    "level_interval": [
     18,
     100
@@ -215,226 +214,52 @@
    ]
   },
   {
-   "id": "physical47",
-   "level_interval": [
-    29,
-    100
-   ]
-  },
-  {
-   "id": "physical46",
-   "level_interval": [
-    29,
-    100
-   ]
-  },
-  {
-   "id": "physical49",
-   "level_interval": [
-    29,
-    100
-   ]
-  },
-  {
-   "id": "physical40",
-   "level_interval": [
-    29,
-    100
-   ]
-  },
-  {
-   "id": "poison33",
-   "level_interval": [
-    30,
-    100
-   ]
-  },
-  {
-   "id": "poison31",
-   "level_interval": [
-    31,
-    100
-   ]
-  },
-  {
    "id": "poison24_",
    "level_interval": [
-    33,
+    29,
     100
    ]
   },
   {
    "id": "poison22",
    "level_interval": [
-    33,
+    29,
     100
    ]
   },
   {
    "id": "poison25",
    "level_interval": [
-    33,
+    29,
     100
    ]
   },
   {
    "id": "poison27",
    "level_interval": [
-    33,
-    100
-   ]
-  },
-  {
-   "id": "attributes27",
-   "level_interval": [
-    39,
-    100
-   ],
-   "additional_text": "Allocate Intelligence"
-  },
-  {
-   "id": "attributes34",
-   "level_interval": [
-    39,
-    100
-   ],
-   "additional_text": "Allocate Intelligence"
-  },
-  {
-   "id": "dexterity48",
-   "level_interval": [
-    39,
-    100
-   ],
-   "additional_text": "Allocate Intelligence"
-  },
-  {
-   "id": "poison7",
-   "level_interval": [
-    39,
-    100
-   ]
-  },
-  {
-   "id": "poison10",
-   "level_interval": [
-    39,
-    100
-   ]
-  },
-  {
-   "id": "poison12",
-   "level_interval": [
-    39,
-    100
-   ]
-  },
-  {
-   "id": "poison11",
-   "level_interval": [
-    39,
-    100
-   ]
-  },
-  {
-   "id": "poison16",
-   "level_interval": [
-    39,
-    100
-   ]
-  },
-  {
-   "id": "unarmed1",
-   "level_interval": [
-    43,
-    100
-   ]
-  },
-  {
-   "id": "unarmed3",
-   "level_interval": [
-    43,
-    100
-   ]
-  },
-  {
-   "id": "unarmed4_",
-   "level_interval": [
-    43,
-    100
-   ]
-  },
-  {
-   "id": "unarmed5",
-   "level_interval": [
-    43,
-    100
-   ]
-  },
-  {
-   "id": "poison2",
-   "level_interval": [
-    44,
-    100
-   ]
-  },
-  {
-   "id": "poison4",
-   "level_interval": [
-    45,
+    29,
     100
    ]
   },
   {
    "id": "poison23",
    "level_interval": [
-    46,
+    30,
     100
    ]
   },
   {
-   "id": "poison32",
+   "id": "dexterity38",
    "level_interval": [
-    46,
-    100
-   ]
-  },
-  {
-   "id": "dexterity14",
-   "level_interval": [
-    52,
+    33,
     100
    ],
    "additional_text": "Allocate Intelligence"
-  },
-  {
-   "id": "dexterity15",
-   "level_interval": [
-    52,
-    100
-   ],
-   "additional_text": "Allocate Intelligence"
-  },
-  {
-   "id": "dexterity18",
-   "level_interval": [
-    52,
-    100
-   ],
-   "additional_text": "Allocate Intelligence"
-  },
-  {
-   "id": "dexterity19",
-   "level_interval": [
-    52,
-    100
-   ],
-   "additional_text": "Allocate Dexterity"
   },
   {
    "id": "dexterity36",
    "level_interval": [
-    52,
+    33,
     100
    ],
    "additional_text": "Allocate Dexterity"
@@ -442,71 +267,51 @@
   {
    "id": "poison17",
    "level_interval": [
-    52,
+    33,
     100
    ]
   },
   {
    "id": "poison13",
    "level_interval": [
-    52,
+    33,
     100
    ]
   },
   {
    "id": "poison14",
    "level_interval": [
-    52,
+    33,
     100
    ]
   },
   {
    "id": "poison18",
    "level_interval": [
-    52,
+    33,
     100
    ]
   },
   {
-   "id": "ranged6",
+   "id": "dexterity19",
    "level_interval": [
-    54,
-    100
-   ]
-  },
-  {
-   "id": "projectiles17",
-   "level_interval": [
-    54,
-    100
-   ]
-  },
-  {
-   "id": "projectiles23",
-   "level_interval": [
-    54,
-    100
-   ]
-  },
-  {
-   "id": "projectiles16",
-   "level_interval": [
-    54,
-    100
-   ]
-  },
-  {
-   "id": "dexterity20",
-   "level_interval": [
-    60,
+    40,
     100
    ],
    "additional_text": "Allocate Dexterity"
   },
   {
+   "id": "dexterity20",
+   "level_interval": [
+    40,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
    "id": "attributes29",
    "level_interval": [
-    60,
+    40,
     100
    ],
    "additional_text": "Allocate Dexterity"
@@ -514,23 +319,79 @@
   {
    "id": "dexterity34",
    "level_interval": [
-    60,
+    40,
     100
    ],
    "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "poison3",
+   "level_interval": [
+    40,
+    100
+   ]
+  },
+  {
+   "id": "poison19",
+   "level_interval": [
+    40,
+    100
+   ]
+  },
+  {
+   "id": "poison37",
+   "level_interval": [
+    40,
+    100
+   ]
+  },
+  {
+   "id": "poison30",
+   "level_interval": [
+    40,
+    100
+   ]
+  },
+  {
+   "id": "poison28",
+   "level_interval": [
+    41,
+    100
+   ]
+  },
+  {
+   "id": "ranged6",
+   "level_interval": [
+    44,
+    100
+   ]
+  },
+  {
+   "id": "projectiles17",
+   "level_interval": [
+    44,
+    100
+   ]
+  },
+  {
+   "id": "projectiles23",
+   "level_interval": [
+    44,
+    100
+   ]
   },
   {
    "id": "attributes36",
    "level_interval": [
-    60,
+    46,
     100
    ],
-   "additional_text": "Allocate Dexterity"
+   "additional_text": "Allocate Intelligence"
   },
   {
    "id": "dexterity12_",
    "level_interval": [
-    60,
+    46,
     100
    ],
    "additional_text": "Allocate Intelligence"
@@ -538,63 +399,150 @@
   {
    "id": "projectiles26",
    "level_interval": [
-    60,
+    46,
     100
    ]
   },
   {
    "id": "projectiles27",
    "level_interval": [
-    60,
+    46,
     100
    ]
   },
   {
    "id": "projectiles29",
    "level_interval": [
-    60,
+    46,
     100
    ]
   },
   {
-   "id": "poison3",
+   "id": "attributes27",
    "level_interval": [
-    61,
+    53,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "attributes34",
+   "level_interval": [
+    53,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "dexterity48",
+   "level_interval": [
+    53,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "poison7",
+   "level_interval": [
+    53,
     100
    ]
   },
   {
-   "id": "poison19",
+   "id": "poison10",
    "level_interval": [
-    61,
+    53,
     100
    ]
   },
   {
-   "id": "poison28",
+   "id": "poison12",
    "level_interval": [
-    61,
+    53,
     100
    ]
   },
   {
-   "id": "poison37",
+   "id": "poison11",
    "level_interval": [
-    61,
+    53,
     100
    ]
   },
   {
-   "id": "poison30",
+   "id": "poison16",
    "level_interval": [
-    61,
+    53,
+    100
+   ]
+  },
+  {
+   "id": "poison2",
+   "level_interval": [
+    54,
+    100
+   ]
+  },
+  {
+   "id": "poison4",
+   "level_interval": [
+    54,
+    100
+   ]
+  },
+  {
+   "id": "unarmed1",
+   "level_interval": [
+    55,
+    100
+   ]
+  },
+  {
+   "id": "unarmed3",
+   "level_interval": [
+    55,
+    100
+   ]
+  },
+  {
+   "id": "unarmed4_",
+   "level_interval": [
+    55,
+    100
+   ]
+  },
+  {
+   "id": "unarmed5",
+   "level_interval": [
+    55,
+    100
+   ]
+  },
+  {
+   "id": "attack35",
+   "level_interval": [
+    58,
+    100
+   ]
+  },
+  {
+   "id": "attack36",
+   "level_interval": [
+    58,
+    100
+   ]
+  },
+  {
+   "id": "physical27_",
+   "level_interval": [
+    58,
     100
    ]
   },
   {
    "id": "dexterity54",
    "level_interval": [
-    65,
+    61,
     100
    ],
    "additional_text": "Allocate Dexterity"
@@ -602,47 +550,98 @@
   {
    "id": "attack6",
    "level_interval": [
-    65,
+    61,
     100
    ]
   },
   {
    "id": "attack3",
    "level_interval": [
-    65,
+    61,
     100
    ]
   },
   {
    "id": "attack5",
    "level_interval": [
-    65,
+    61,
     100
    ]
   },
   {
-   "id": "attack35",
+   "id": "dexterity55",
+   "level_interval": [
+    61,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "poison39_",
+   "level_interval": [
+    61,
+    100
+   ]
+  },
+  {
+   "id": "poison40",
+   "level_interval": [
+    61,
+    100
+   ]
+  },
+  {
+   "id": "dexterity52",
+   "level_interval": [
+    65,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "companions67",
    "level_interval": [
     65,
     100
    ]
   },
   {
-   "id": "attack36",
+   "id": "companions63",
    "level_interval": [
     65,
     100
    ]
   },
   {
-   "id": "physical27_",
+   "id": "companions62__",
    "level_interval": [
     65,
     100
    ]
   },
   {
-   "id": "physical38",
+   "id": "companions52",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "companions68",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "companions53",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "poison32",
    "level_interval": [
     65,
     100

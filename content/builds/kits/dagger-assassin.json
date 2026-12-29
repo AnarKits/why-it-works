@@ -1,0 +1,28 @@
+{
+ "level": 52,
+ "sets": [
+  {
+   "main": "Dagger",
+   "off": "Dagger"
+  }
+ ],
+ "wear": [],
+ "gems": {
+  "Shroud": [
+   "Conceal"
+  ]
+ },
+ "needs": [
+  {
+   "by": "Eclipse",
+   "need": "Darkness",
+   "from": [
+    "Conceal"
+   ]
+  }
+ ],
+ "spirit": [],
+ "sources": [
+  "No guide notes. Two daggers as the page had them: Shroud asks for a Dagger (data/game-rules.json). Level: Eclipse is Tier 13 (level 52). Darkness for Eclipse's Glory: Conceal's own wording (\"Gain 10 Darkness when you enter Stealth with Supported Skills\"), the way the Whirling Blades Infiltrator page runs it in Shroud; the count of players does not show support gems. The Assassin passive Dark Fortune (\"Regenerate 3 Darkness per second\") is the other source in the game's wording, and the page does not list it. Shadow Assault is out of the loops: the page says it does not know which attack these players lead with."
+ ]
+}

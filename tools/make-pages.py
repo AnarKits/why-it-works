@@ -8,7 +8,7 @@ It joins three things and computes no game number of its own:
 
 usage: python3 tools/make-pages.py [slug ...]
 """
-import json, os, re, sys
+import json, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 J = lambda *p: json.load(open(os.path.join(ROOT, *p), encoding='utf-8'))
@@ -560,14 +560,12 @@ def full_part(c, words, start_id, over, at=(), jobs='jobs'):
             w = r.pop('w')
             r['else'] = None if w['d'] > last['d'] * 1.005 else 'es' if w['es'] > last['es'] * 1.02 + 1 else 'alive' if w['ehp'] > last['ehp'] * 1.005 else 'mana' if w['dry'] > last['dry'] * 1.02 else 'way'
             last = w
+        nodes = {name(i): over.get(i) or NODE[i] for w in p['order'] for i in w if NODE[i]['t'] in ('Notable', 'Keystone')}  # the passives taken, with the wording this class gets: two can share a name
         for r in rows:
+            for k in ('named', 'free'):
+                r[k] = [f'{x} (passive)' if words.get(x, {}).get('kind') in ('Skill', 'Support gem') else x for x in r[k]]
             for x in r['named']:
-                own = next((over[i] for i in over if over[i]['n'] == x), None)  # the wording this class gets, where the tree changes with the class
-                cd = {'name': x, 'kind': 'Notable passive', 'sub': None, 'lines': own['sd']} if own else notable_card(x)
-                assert cd, ('no wording for', x)
-                if words.get(x) and words[x]['kind'] != cd['kind']:
-                    print('  two things called', x, 'on', c['slug'])
-                words.setdefault(x, cd)
+                words[x] = {'name': x, 'kind': 'Notable passive', 'sub': None, 'lines': nodes[x.replace(' (passive)', '')]['sd']}
         if by:
             words[by['name']] = card(by['name'])
         ATTR = ['Strength', 'Dexterity', 'Intelligence']
@@ -583,6 +581,10 @@ def full_part(c, words, start_id, over, at=(), jobs='jobs'):
     if tj and tj['alive'] > tough['alive']:
         out[-1]['better'] = {'name': tj['by']['name'], 'what': tj['by']['what'], 'd': tj['figures']['d']}
         words[tj['by']['name']] = card(tj['by']['name'])
+    # the steps' passives this tree does not hold: following one after the other means taking those points back
+    steps = {i for q in J('data', 'sums', *at, c['slug'] + '.json')['levels'][str(d['level'])]['treeSteps'] for i in q['path']}
+    back = len(steps - {i for w in hard['order'] for i in w})
+    stones = sorted({NODE[i]['n'] for p in d['plans'] for w in p['order'] for i in w if NODE[i]['t'] == 'Keystone'})
     # the two keystones that move our sums, where they are near enough to be worth the walk
     keys, kb = [], J('data', 'sums', *at, 'treekeys', c['slug'] + '.json')
     assert abs(kb['before']['d'] / hard['figures']['d'] - 1) < 1e-9, ('run run-treekeys.sh again', c['slug'])
@@ -594,7 +596,7 @@ def full_part(c, words, start_id, over, at=(), jobs='jobs'):
         if r['name'] == 'Resolute Technique' and a['d'] >= b['d'] * 1.03 or r['name'] == 'Mind Over Matter' and r['points'] <= 3 and a['hit'] >= b['hit'] * 1.05:
             keys.append({'name': r['name'], 'points': r['points'], 'd': [b['d'], a['d']], 'hit': [round(b['hit']), round(a['hit'])], 'chance': round(b['chance'])})
             words[r['name']] = card(r['name']); assert words[r['name']], r['name']
-    return {'level': d['level'], 'points': d['budget'], 'keys': keys, 'gear': gear, 'far': d['far'], 'mana': 'from Mana before Life' in said, 'boss': 'Unique Enem' in said, 'strike': 'Area Damage' in said and 'strike' in ((piece(c['name'], ('skill',)) or {}).get('tags') or []), 'after': 'to cause an Aftershock' in said and d['id'] in ('sunder', 'earthshatter', 'rolling-slam', 'furious-slam', 'volcanic-fissure', 'leap-slam', 'falling-thunder', 'vaulting-impact'), 'now': {'points': d['page']['points'], 'pick': d['page']['pick'], **big(d['page']['figures'])}, 'plans': out}
+    return {'level': d['level'], 'points': d['budget'], 'back': back, 'stones': stones, 'keys': keys, 'gear': gear, 'far': d['far'], 'mana': 'from Mana before Life' in said, 'boss': 'Unique Enem' in said, 'strike': 'Area Damage' in said and 'strike' in ((piece(c['name'], ('skill',)) or {}).get('tags') or []), 'after': 'to cause an Aftershock' in said and d['id'] in ('sunder', 'earthshatter', 'rolling-slam', 'furious-slam', 'volcanic-fissure', 'leap-slam', 'falling-thunder', 'vaulting-impact'), 'now': {'points': d['page']['points'], 'pick': d['page']['pick'], **big(d['page']['figures'])}, 'plans': out}
 
 
 def alive(level_out, last, cls):
@@ -663,7 +665,8 @@ def far_off(c, last):
 def make_skill(c):
     sums = J('data', 'sums', c['slug'] + '.json')
     job = J('tools', 'sums', 'jobs', c['slug'] + '.json')
-    levels = sorted(int(k) for k in sums['levels'])
+    # a skill of Tier 13 is first cut from a level 13 gem, which asks for level 52: no tab for a level that can't use it
+    levels = sorted(int(k) for k in sums['levels'] if int(k) >= (first_level(c['name']) if c['kind'] == 'skill' else 1))
     steps_c = c['steps']
     assert len(steps_c) == len(job['steps']), (c['slug'], len(steps_c), len(job['steps']))
     for a, b in zip(steps_c, job['steps']):
@@ -856,7 +859,7 @@ def make_skill(c):
             words[w] = cd
         else:
             print('  no wording found for', w)
-    uniques = {L: tried_on_page(c, words, sums['levels'][L]['rows'][-1]['dps'], L) for L in TRIED_AT}
+    uniques = {L: tried_on_page(c, words, sums['levels'][L]['rows'][-1]['dps'], L, sums['levels'][L]['asks']) for L in TRIED_AT if int(L) in levels}
     helps = helps_of(c, rows[-1]['dps'])
     for x in helps:
         words[x['name']] = card(x['name'])
@@ -945,28 +948,33 @@ def make_item(c):
             'sure': c.get('sure', []), 'words': words, 'league': LEAGUE, 'pob': J('data', 'sums', main_job + '.json').get('pob') if main_job else None}
 
 
-def two_hands(b, y):
-    """What can't be worn together. Says which slot each unique item takes, and stops the build of the site where a pair of hands is asked for more than it can hold."""
-    slot = {n: piece(n, ('unique',))['slot'] for n in y['items']}
-    b['slots'] = slot
-    said = [x['has'] for x in b['sets']] if b.get('sets') else [b['weapon']]
-    for t in said:
-        for n in y['items']:
-            if n in t:
-                assert not slot[n].startswith(('Two Hand', 'Staff', 'Bow', 'Quarterstaff')) or not re.search(r' and | with ', t), ('takes both hands', b['slug'], t)
-        if re.search(r'[Tt]wo two-handed', t):
-            assert "Giant's Blood" in y.get('keystones', []) or 'The Bringer of Rain' in y['items'], ('needs a way to hold two', b['slug'])
-    # every skill the build names has to work with a weapon the build names
-    kinds = {'two-handed sword': 'Two Hand Sword', 'greatsword': 'Two Hand Sword', 'sword': 'One Hand Sword', 'two-handed mace': 'Two Hand Mace', 'one-handed mace': 'One Hand Mace', 'dagger': 'Dagger', 'spear': 'Spear', 'quarterstaff': 'Quarterstaff',
-             'crossbow': 'Crossbow', 'bow': 'Bow', 'talisman': 'Talisman', 'shield': 'Targe'}
-    text = ' '.join(said).lower()
-    have = {v for k, v in kinds.items() if re.search(r'\b' + k + r's?\b', text)} | {slot[n] for n in y['items'] if n in ' '.join(said)}
-    for x in b['parts']:
-        need = J('data', 'weapon-types.json').get(x['name'])
-        assert not need or 'None' in need or have & set(need), ('no weapon for it', b['slug'], x['name'], said, need)
-    for n in y['items']:
-        if re.match(r'(One|Two) Hand|Staff|Bow|Quarterstaff|Dagger|Spear|Wand|Sceptre|Shield|Focus', slot[n]) and b.get('sets'):
-            assert any(n in t for t in said) or slot[n] in ('Bow', 'Spear', 'Staff'), ('in no Weapon Set', b['slug'], n)
+def kit_into(b, y, facts):
+    """The build's kit (content/builds/kits/<build>.json) onto its page: the one list of what is held, worn and socketed, which the sums wear too.
+    site/checks/kit.js holds it to the game's rules (the site's tests run it on every build); facts is what tools/kit-facts.js says of it."""
+    k = J('content', 'builds', 'kits', b['slug'] + '.json')
+    assert not facts['diff'], ('the page and the sums wear different things: run tools/sums/dress.py and run-build-trees.sh', b['slug'], facts['diff'][:4])
+    for x in ('weapon', 'sets'):
+        assert not b.get(x), ('the weapon line is written from the kit', b['slug'])
+    for x in ('gems', 'items', 'level', 'wornBy', 'swaps'):
+        assert x not in y, ('this comes from the kit now', b['slug'], x)
+    main, unique = facts['main'], lambda n: n and piece(n, ('unique',))
+    held = [n for q in k['sets'] for h in [q] + q.get('alt', []) for n in (h['main'], h.get('off')) if unique(n)]
+    y['main'], y['gems'], y['level'] = main, k['gems'].get(main, []), k['level']
+    y['items'] = list(dict.fromkeys(held + [w['item'] for w in k.get('wear', [])]))
+    if k.get('others'):
+        y['wornBy'] = [[o['who'], [w['item'] for w in o['wear']]] for o in k['others']] + ([['You wear', y['items']]] if y['items'] else [])
+    pressed = [set(y['loop'].get(l, [])) for l in ('pack', 'boss')]
+    # a swap: one fight asks for skills of both weapon sets
+    y['swaps'] = 1 if len(k['sets']) > 1 and any(all(p & set(q.get('skills', [])) for q in k['sets']) for p in pressed) else 0
+    b['slots'] = {n: unique(n)['slot'] for n in y['items'] + [o['item'] for o in k.get('optional', [])] + [w['item'] for o in k.get('others', []) for w in o['wear']]}
+    b['kit'] = {x: k[x] for x in ('sets', 'wear', 'optional', 'others', 'arrive', 'later', 'spiritFrom') if k.get(x)}
+    b['kit']['same'] = facts['same']
+    if len(k['sets']) > 1:  # the weapon set the main skill is not used from
+        at = next((i for i, q in enumerate(k['sets']) if main in q.get('skills', [])), 0)
+        u = next((n for n in (k['sets'][1 - at].get('off'), k['sets'][1 - at]['main']) if unique(n)), None)
+        b['kit']['other'] = {'n': 1 - at, **({'trade': {'label': 'Find it on the trade site', 'query': unique_query(u, unique(u)['base'])}} if u else {})}
+    # where a figure comes from: this build's own sums, its skill's page, or nowhere yet. One answer for the whole page
+    b['figures'] = facts['from']
 
 
 def add_urls(o):
@@ -1058,6 +1066,12 @@ def make_names(worked):
 ATTRS = (('Str', 'Strength'), ('Dex', 'Dexterity'), ('Int', 'Intelligence'))
 
 
+def first_level(name):
+    """The character level a skill can first be had at: a gem of Tier N is cut from an uncut gem of level N."""
+    t = (RULES['gems'].get(name) or {}).get('tier') or 1
+    return max(1, RULES['gemLevel'][t - 1])
+
+
 def attributes(a):
     """What the weapon and gems ask for, what the steps give, and what is left for gear: (needed, had, small passives with a choice, left)."""
     have = {k: a['have'][k] - (5 * a['picks'] if k == 'Str' else 0) for k, _ in ATTRS}  # the calculator took Strength on every choice
@@ -1093,18 +1107,11 @@ def attributes_fact(a):
 ADDS_LEAST = 3  # percent: under this a passive's share of the damage is not worth a line
 
 
-def own_class(b, k):
-    """Is this skill worked out, and for the class that plays this build? The passives of another class can't be added to its sums."""
-    return os.path.exists(os.path.join(ROOT, 'content', k + '.json')) and J('content', k + '.json')['class'] == b['cls']
-
-
 def ascendancy_adds(b, sums):
     """What each ascendancy passive of a build adds to its worked skills, in whole percent, less what the passives on the way add."""
     worked = [(x['name'], re.sub(r'[^a-z0-9]+', '-', x['name'].lower().replace("'", ''))) for x in b['parts']]
-    f = os.path.join(ROOT, 'tools', 'sums', 'builds', b['slug'] + '.json')
-    if os.path.exists(f) and J('tools', 'sums', 'builds', b['slug'] + '.json').get('ownJob'):
-        return  # its sums rest on an item the skill's own page doesn't wear
-    worked = [(n, k) for n, k in worked if own_class(b, k)] if b.get('sums', True) else []  # sums: false, a build we have only the shape of
+    # only on skills whose own page counts them as this build plays them: the same class, the same weapon
+    worked = [(n, k) for n, k in worked if n in b['kit']['same'] or n == b['play']['main'] and b['figures'] == 'page']
     shown = {x['name']: x for x in b['nodes']}
     for name, k in worked:
         d = sums.get(k)
@@ -1117,7 +1124,8 @@ def ascendancy_adds(b, sums):
             g = round((r['dps'] / r['way'] - 1) * 100)
             if g < ADDS_LEAST:
                 continue
-            assert r['name'] in shown, ('adds to a worked skill and is not on the build', b['slug'], r['name'], g)
+            if r['name'] not in shown:
+                continue  # a passive this build leaves: 8 points don't reach every one that would add
             x = shown[r['name']]
             x.setdefault('adds', []).append([name, g])
             if r.get('with'):
@@ -1138,9 +1146,12 @@ def make_builds():
     d = J('content', 'builds', 'builds.json')
     play = J('content', 'builds', 'play.json')['builds']
     assert sorted(play) == sorted(b['slug'] for b in d['builds']), 'content/builds/play.json and builds.json name different builds'
+    facts = json.loads(subprocess.run(['node', os.path.join(ROOT, 'tools', 'kit-facts.js')], capture_output=True, text=True, check=True).stdout)
     tried_sum = {q['id']: q for q in (J('data', 'sums', 'ascendancy', f) for f in sorted(os.listdir(os.path.join(ROOT, 'data', 'sums', 'ascendancy'))))}
+    noted = J('content', 'ratings.json')['builds']
     for b in d['builds']:
         w = {}
+        held = {n for q in J('content', 'builds', 'kits', b['slug'] + '.json')['sets'] for n in (q['main'], q.get('off'))}
         for x in b['parts'] + b['uniques']:
             p = piece(x['name'], ('skill', 'unique'))
             assert p, ('no such skill or item', b['slug'], x['name'])
@@ -1151,8 +1162,8 @@ def make_builds():
                 continue
             # tier 0: no gem of it drops. A passive of this ascendancy or an item gives it.
             src = [q for q in PIECES if q['kind'] in ('ascendancy', 'unique') and q.get('ascendancy') in (None, b['asc']) and any(l.startswith('Grants Skill') and l.endswith(x['name']) for l in q['lines'])]
-            if not src and not b.get('sums', True):
-                continue  # a trap weapon gives it: its base isn't on our list of pieces
+            if not src and any((q.get('grants') or '').endswith(x['name']) for q in RULES['bases'].values() if q['t'] in held):
+                continue  # every weapon of the kind held gives it
             assert len(src) == 1, ('not a gem, and no one source of it found', b['slug'], x['name'], [q['name'] for q in src])
             q = src[0]
             x['from'] = {'name': q['name'], 'item': q['kind'] == 'unique'}
@@ -1164,6 +1175,7 @@ def make_builds():
         # how it plays: every skill in the loop, every support gem and item must be in the game
         y = b['play'] = play[b['slug']]
         y.pop('check')
+        kit_into(b, y, facts[b['slug']])
         for n in y['loop'].get('on', []) + y['loop']['pack'] + y['loop']['boss'] + y.get('gives', []):
             p = piece(n, ('skill',)) or piece(n, ('ascendancy',))
             assert p, ('in the loop and not in the game', b['slug'], n)
@@ -1175,26 +1187,38 @@ def make_builds():
             assert w[n]['lines'], ('no wording for', n)
         for n in y.get('keystones', []):
             w[n] = {'name': n, 'kind': 'Keystone passive', 'sub': None, 'lines': piece(n, ('passive_keystone',))['lines']}
-        two_hands(b, y)
+        for n in {n for n in b['slots']} - set(w):
+            w[n] = card_of(piece(n, ('unique',)))
         b['words'] = w
         why_rests(b)
         ascendancy_adds(b, tried_sum)
         # the same passives together, on the skill's full tree
+        # is there any figure of ours behind it: its own sums, a skill page that counts it as it is played here, or the squire's and the Demon Magus's own
+        assert 'sums' not in b, ('whether a build is worked out follows from its kit and its sums', b['slug'])
+        b['sums'] = bool(b['figures'] or b['kit']['same'] or isinstance(noted.get(b['slug']), dict) and noted[b['slug']].get('setup'))
+        if isinstance(noted.get(b['slug']), dict) and noted[b['slug']].get('no'):
+            b['mind'] = noted[b['slug']]['no']  # what the figure leaves out or takes for granted: said beside it
         b['onTree'] = []
+        mine = lambda n: n == b['play']['main'] and b['figures'] or (n in b['kit']['same'] and 'page')  # whose sums a skill's figures come from in this build
         for y in b['parts']:
             k = re.sub(r'[^a-z0-9]+', '-', y['name'].lower().replace("'", ''))
-            if not b.get('sums', True) or not b['nodes'] or not own_class(b, k) or not os.path.exists(os.path.join(ROOT, 'data', 'sums', 'treeasc', k + '.json')):
+            at = (('builds', 'treeasc', b['slug'] + '.json'), ('builds', 'tree', b['slug'] + '.json')) if mine(y['name']) == 'own' else (('treeasc', k + '.json'), ('tree', k + '.json'))
+            if not b['nodes'] or not mine(y['name']) or not os.path.exists(os.path.join(ROOT, 'data', 'sums', *at[0])):
                 continue
-            q, full = J('data', 'sums', 'treeasc', k + '.json'), J('data', 'sums', 'tree', k + '.json')['plans'][0]['figures']['d']
-            if q['ascendancy'] != b['asc'] and y['name'] != b['play']['main'] or q['after']['d'] == q['before']['d']:
+            q, full = J('data', 'sums', *at[0]), J('data', 'sums', *at[1])['plans'][0]['figures']['d']
+            if q['ascendancy'] != b['asc'] or q['after']['d'] == q['before']['d']:
                 continue  # another build's ascendancy, or passives whose worth isn't damage the calculator counts
-            assert q['ascendancy'] == b['asc'] and abs(q['before']['d'] - full) < 1e-6 * full and sorted(q['names'] + list(q['over'])) == sorted(x['name'] for x in b['nodes']), ('run run-treeasc.sh again', k)
-            b['onTree'].append({'name': y['name'], 'slug': k, 'ids': q['ids'], 'd': full, 'with': q['after']['d'], 'points': q['points'], 'over': list(q['over']), 'choice': q.get('choice'), 'uncounted': q.get('uncounted')})
+            # WIW_FIRST=1: the first of two passes after a build's passives change (run-treeasc.sh reads the builds this writes)
+            assert os.environ.get('WIW_FIRST') or abs(q['before']['d'] - full) < 1e-6 * full and sorted(q['names'] + list(q['over'])) == sorted(x['name'] for x in b['nodes']), ('run run-treeasc.sh again', b['slug'], k)
+            assert sorted(q['over']) == sorted(b['kit'].get('later', [])), ('the kit and the sums leave different passives for later', b['slug'], q['over'])
+            b['onTree'].append({'name': y['name'], 'slug': k, 'ids': q['ids'], 'd': full, 'with': q['after']['d'], 'points': q['points'], 'over': list(q['over']), 'choice': q.get('choice'), 'uncounted': q.get('uncounted'), **({'own': True} if mine(y['name']) == 'own' else {})})
         # a part that makes the build's worked skills stronger says by how much
         for y in b['parts']:
             k = re.sub(r'[^a-z0-9]+', '-', y['name'].lower().replace("'", ''))
             if not os.path.exists(os.path.join(ROOT, 'content', k + '.json')):
                 continue
+            if mine(y['name']) != 'page':
+                continue  # counted with another weapon, or as another class
             for h in helps_of(J('content', k + '.json'), J('data', 'sums', k + '.json')['levels']['65']['rows'][-1]['dps']):
                 for x in b['parts']:
                     if x['name'] == h['name']:
@@ -1212,7 +1236,7 @@ def make_builds():
             for r in q['rows']:
                 g = round((r['dps'] / r['way'] - 1) * 100)
                 ex[f"{r['id']}.{k}"] = dict(r, gain=g)
-                for x in b['parts'] + b['nodes']:
+                for x in b['parts'] + b['nodes'] if mine(y['name']) == 'page' else []:
                     if x['name'] == r['name']:
                         x.setdefault('adds', []).append([y['name'], g])
         if b.get('second'):
@@ -1223,32 +1247,34 @@ def make_builds():
                     k = next(x for x in J('data', 'tree.json')['nodes'] if x.get('n') == nm and x.get('t') == 'Keystone')
                     b['words'][nm] = {'name': nm, 'kind': 'Keystone passive', 'sub': None, 'lines': k['sd']}
             b['second']['lines'] = [re.sub(r'\{((?!w:)[\w.-]+)\}', lambda m: told.get(m[1]) or f"{ex[m[1].rsplit('.', 1)[0]][m[1].rsplit('.', 1)[1]]:,}", t) for t in b['second']['lines']]
-    # a tree of its own, where the build plays a worked skill as another class than the skill's page (tools/sums/run-build-trees.sh)
+    # sums of its own, where the build wears, holds or sockets other things than its main skill's page, or plays it as another class (tools/sums/dress.py, then run-build-trees.sh)
+    GEAR = {'Weapon 1': 'weapon', 'Weapon 2': 'offhand', 'Helmet': 'helmet', 'Body Armour': 'body', 'Gloves': 'gloves', 'Boots': 'boots', 'Belt': 'belt', 'Amulet': 'amulet', 'Ring 1': 'ring1', 'Ring 2': 'ring2'}
     for b in d['builds']:
-        if os.path.exists(os.path.join(ROOT, 'data', 'sums', 'builds', 'tree', b['slug'] + '.json')):
+        if b['figures'] == 'own':
             job, sums = J('tools', 'sums', 'builds', b['slug'] + '.json'), J('data', 'sums', 'builds', b['slug'] + '.json')
-            assert job['class'] == b['cls'], ('tree made for another class', b['slug'])
             top, w = sums['levels']['65'], {}
-            b['own'] = {'skill': job['skill'], 'full': full_part({'slug': b['slug'], 'name': job['skill'], 'class': b['cls']}, w, top['startNode'], {x['id']: x for x in top.get('classNodes') or []}, ('builds',), 'builds'), 'words': w, 'gearTrade': {}}
-            if job.get('ownJob'):  # it rests on unique items: its own gems, and those items by name in the gear list
-                b['own']['gems'] = [x['name'] for x in job['steps'] if x['kind'] == 'support'][:4]
-                b['own']['holds'] = {}
-                for n in b['own']['gems']:
-                    w[n] = {'name': n, 'kind': 'Support gem', 'sub': None, 'lines': piece(n, ('support',))['lines']}
-                own_items = job['levels']['65']['items']
-                if own_items.get('Weapon 2') and own_items['Weapon 2'] == own_items.get('Weapon 1'):
-                    b['own']['pair'] = True
-                for slot, raw in own_items.items():
-                    r = raw.split('\n')
-                    if r[0] == 'Rarity: UNIQUE':
-                        w[r[1]] = card_of(piece(r[1], ('unique',)))
-                        b['own']['holds'][{'Weapon 1': 'weapon', 'Ring 1': 'ring1'}[slot]] = {'name': r[1], 'trade': {'label': 'Find it on the trade site', 'query': unique_query(r[1], r[2])}}
-            c, best = next(x for x in (J('content', f) for f in sorted(os.listdir(os.path.join(ROOT, 'content'))) if f.endswith('.json')) if x.get('name') == job['skill']), WEAR['builds'][b['slug']]
-            for g in c['gear']:
+            assert [r['name'] for r in top['rows']] == [x['name'] for x in job['steps'] if not (x.get('late') and (x.get('key') or x['slot']) not in job['levels']['65']['items'])], ('run run-build-trees.sh again', b['slug'])
+            b['own'] = {'skill': job['skill'], 'full': full_part({'slug': b['slug'], 'name': job['skill'], 'class': b['cls']}, w, top['startNode'], {x['id']: x for x in top.get('classNodes') or []}, ('builds',), 'builds'), 'words': w, 'gearTrade': {}, 'holds': {}}
+            for n in b['play']['gems']:
+                w[n] = {'name': n, 'kind': 'Support gem', 'sub': None, 'lines': piece(n, ('support',))['lines']}
+            # a gem that moves none of the damage we count is worth having for something else: the page says which those are
+            was = {r['name']: r['dps'] / q['dps'] if q['dps'] else 1 for q, r in zip(top['rows'], top['rows'][1:]) if r['kind'] == 'support'}
+            b['own']['still'] = [n for n in b['play']['gems'] if abs(was.get(n, 1) - 1) < 0.002]
+            items = job['levels']['65']['items']
+            if items.get('Weapon 2') and items['Weapon 2'] == items.get('Weapon 1'):
+                b['own']['pair'] = True
+            for slot, raw in items.items():
+                r = raw.split('\n')
+                if r[0] == 'Rarity: UNIQUE':
+                    w[r[1]] = card_of(piece(r[1], ('unique',)))
+                    b['own']['holds'][GEAR[slot]] = {'name': r[1], 'trade': {'label': 'Find it on the trade site', 'query': unique_query(r[1], r[2])}}
+            best = WEAR['builds'][b['slug']]
+            for g in J('content', re.sub(r'[^a-z0-9]+', '-', job['skill'].lower().replace("'", '')) + '.json')['gear']:
                 s = (best.get('ring1' if g['slot'] == 'ring2' else g['slot']) or {}).get('search')
                 if g.get('life') and s and s[1]:
                     b['own']['gearTrade'][g['slot']] = {'label': f"Search {g['linkWord']} on the trade site", 'query': best_query(g['life'], 65, s)}
             add_urls(b['own'])
+        add_urls(b['kit'])
     d['jewels'] = {k: card(k) for k in ('From Nothing', 'Controlled Metamorphosis')}
     d['gameVersion'] = GAME
     json.dump(d, open(os.path.join(ROOT, 'data', 'builds.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
@@ -1257,6 +1283,7 @@ def make_builds():
 
 TRIED_FILE = 'uniques-tried.json'
 WEAR = J('data', 'wear.json')
+RULES = J('data', 'game-rules.json')
 NOT_PAGES = (TRIED_FILE, 'helpers.json', 'ratings.json')
 TRIED_LEAST = 10  # a gain under a tenth is not shown: other rolls or other gear could turn it round
 
@@ -1289,7 +1316,19 @@ def own_note(c, name):
     return None
 
 
-def tried_on_page(c, words, start, level):
+GEAR_CAN = 60  # Strength, Dexterity or Intelligence a few pieces can bring: an item asking for more than that past the passives is left out
+
+
+def tried_asks(name, a):
+    """What an item asks for beyond the class and the steps: [[attribute, asked, had]], and how much gear must bring once the passives with a choice are used on it."""
+    q = RULES['uniques'].get(name, {}).get('q', [0, 0, 0, 0])
+    need = {k: max(a['need'].get(k) or 0, v) for (k, _), v in zip(ATTRS, q[1:])}
+    asks, _, left = attributes({**a, 'need': need})
+    mine = {n for (_, n), v in zip(ATTRS, q[1:]) if v}
+    return [[n, want, had] for n, want, had in asks if n in mine and want in q[1:]], left
+
+
+def tried_on_page(c, words, start, level, asks):
     """The unique items a skill page lists: the best for each place on the body, five at most, less the ones its gear table has."""
     path = os.path.join(ROOT, 'data', 'sums', TRIED_AT[level], c['slug'] + '.json')
     assert os.path.exists(path), ('run run-uniques.sh', c['slug'], level)
@@ -1303,12 +1342,15 @@ def tried_on_page(c, words, start, level):
         g = tried_gain(r, d)
         if g < TRIED_LEAST or r['slot'] in seen or r['slot'] in taken or r['name'] in have or not tried_shown(r['name'], r):
             continue
+        short, left = tried_asks(r['name'], asks)
+        if short and left > GEAR_CAN:
+            continue
         assert r['name'] in mind, ('content/' + TRIED_FILE + ' says nothing about', r['name'])
         seen.add(r['slot'])
         cd = card(r['name'])
         assert cd and cd['kind'] == 'Unique item', ('no wording for', r['name'])
         words[r['name']] = cd
-        out.append({'name': r['name'], 'slot': 'Quiver' if r['type'] == 'Quiver' else place.get(r['slot'], r['slot']), 'gain': f'+{g}%', 'mind': (c.get('ownMind') or {}).get(r['name'], own_note(c, r['name']) or mind[r['name']]) or None,
+        out.append({'name': r['name'], 'slot': 'Quiver' if r['type'] == 'Quiver' else place.get(r['slot'], r['slot']), 'gain': f'+{g}%', 'asks': short, 'left': left if short else 0, 'mind': (c.get('ownMind') or {}).get(r['name'], own_note(c, r['name']) or mind[r['name']]) or None,
                     'lasts': [round(d['lasts']) if 0 < d['lasts'] < 90 else None, round(r['lasts'])] if 0 < r['lasts'] <= 60 and (d['lasts'] < 0 or r['lasts'] < d['lasts'] * 0.7) else None,
                     'trade': {'label': 'Find it on the trade site', 'query': unique_query(r['name'], r['base'])}})
         if len(out) == 5:
@@ -1348,6 +1390,8 @@ def make_tried(names):
     for lv2 in ('41', '52'):
         lower[lv2] = {}
         for d in tried_sums(lv2):
+            if first_level(J('content', d['id'] + '.json')['name']) > int(lv2):
+                continue
             for r in d['rows']:
                 if tried_gain(r, d) >= TRIED_LEAST:
                     lower[lv2].setdefault(r['name'], []).append({'slug': d['id'], 'name': J('content', d['id'] + '.json')['name'], 'gain': tried_gain(r, d)})

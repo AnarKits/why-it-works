@@ -1,0 +1,43 @@
+{
+ "level": 31,
+ "sets": [
+  {
+   "main": "Crossbow",
+   "off": null,
+   "skills": [
+    "Incendiary Shot"
+   ]
+  },
+  {
+   "main": "Crossbow",
+   "off": null,
+   "skills": [
+    "Oil Grenade"
+   ]
+  }
+ ],
+ "wear": [],
+ "optional": [
+  {
+   "item": "Redemption",
+   "why": "for Oil Grenade only, in Weapon Set 2: it can’t fire Incendiary Shot"
+  }
+ ],
+ "gems": {
+  "Incendiary Shot": [
+   "Searing Flame III",
+   "Ignite III",
+   "Swift Affliction II",
+   "Fire Attunement",
+   "Elemental Armament II"
+  ]
+ },
+ "later": [
+  "Enhanced Effectiveness"
+ ],
+ "needs": [],
+ "spirit": [],
+ "sources": [
+  "metaroad.gg guide, read 29 Dec 2026 (notes): Incendiary Shot in Weapon Set 1 and Oil Grenade in Weapon Set 2, one rare crossbow shared by both, and the five Incendiary Shot supports. That guide was last updated for 1.0.0b. Redemption is from our own sums for Oil Grenade, not from the guide. Weapon lines: data/game-rules.json"
+ ]
+}

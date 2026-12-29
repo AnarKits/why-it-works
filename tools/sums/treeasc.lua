@@ -7,12 +7,14 @@ local jobf,planf,buildsf,ascf,outf=...
 CHECK=function(json,KEY,read) local ALL=read(planf) local P=ALL.plans[1] local spec=build.spec local id=ALL.id
   local function refresh() build.buildFlag=true runCallback("OnFrame") end
   local function die(why) io.stdout:write(id..": "..why.."\n") os.exit(1) end
-  local A=read(ascf)[id] or die("not in ascendancies.json")
+  -- a build with a tree of its own is counted on that one, with its own passives; what its skill's row says of a passive ("with") holds where the ascendancy is the same
+  local J=read(jobf) local B for _,b in ipairs(read(buildsf).builds) do if b.slug==id then B=b end end
+  local A=read(ascf)[B and J.skill:lower():gsub("'",""):gsub("[^a-z0-9]+","-") or id] if B and not (A and A.ascendancy==B.asc) then A={ascendancy=B.asc} end if not A then die("not in ascendancies.json") end
   if P.far then build.configTab.input.enemyDistance=61 build.configTab:BuildModList() end
   for _,way in ipairs(P.order) do for _,i in ipairs(way) do spec.attributeIndex=P.attributes[tostring(i)] or 1 spec:AllocNode(spec.nodes[i]) end end
   refresh() refresh() local function figures() local o=build.calcsTab.mainOutput return {d=o[KEY] or 0,life=o.Life,es=o.EnergyShield,hit=o.PhysicalMaximumHitTaken,mh=o.FireMaximumHitTaken} end
   local before=figures() if math.abs(before.d/P.figures.d-1)>1e-9 then die("not the tree's own figure: "..before.d.." for "..P.figures.d) end
-  local names for _,b in ipairs(read(buildsf).builds) do if b.asc==A.ascendancy then for _,p in ipairs(b.parts) do if p.name:lower():gsub("'",""):gsub("[^a-z0-9]+","-")==id then names=b.nodes end end end end
+  local names=B and B.nodes for _,b in ipairs(B and {} or read(buildsf).builds) do if b.asc==A.ascendancy then for _,p in ipairs(b.parts) do if p.name:lower():gsub("'",""):gsub("[^a-z0-9]+","-")==id then names=b.nodes end end end end
   if not names then die("in no build of its ascendancy") end
   for k,c in pairs(spec.curClass.classes) do if c.name==A.ascendancy then spec:SelectAscendClass(k) end end refresh() refresh()
   if math.abs(build.calcsTab.mainOutput[KEY]/before.d-1)>1e-9 then die("choosing the ascendancy alone moved the damage") end

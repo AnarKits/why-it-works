@@ -49,7 +49,7 @@ function fullPanel(page, ctx, o) {
   const table = `<div class="ft-wrap"><table class="ft-table"><thead><tr><td></td>${cols.map(c => `<th scope="col">${esc(c[0])}</th>`).join('')}</tr></thead><tbody>` +
     [['d', P.dmg], ['life', P.num], ['es', P.num], ['hit', P.num], ['ele', P.num]].map(([k, say], i) => cols.some(c => c[1][k])
       ? `<tr><th scope="row">${esc(F.cols[i])}</th>${cols.map(c => `<td>${esc(say(c[1][k]))}</td>`).join('')}</tr>` : '').join('') + '</tbody></table></div>';
-  const lead = o && o.build ? F.leadBuild(page.name, f.points, a, b, f.level) : F.lead(f.now.points, f.points, a, b, f.level);
+  const lead = o && o.build ? F.leadBuild(page.name, f.points, a, b, f.level) : F.lead(f.now.points, f.points, a, b, f.level, f.back);
   // the same steps can come to another figure here than on the page: say why
   const top = page.byLevel[Math.max(...page.levels)].totals.dps, off = Math.abs(f.now.d / top - 1) > 0.01;
   const why = off ? (f.far ? F.farNote(P.dmg(top), a, f.now.pick) : F.attrNote(f.now.pick, P.dmg(top), a)) : '';

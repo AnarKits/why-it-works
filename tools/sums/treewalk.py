@@ -75,7 +75,7 @@ def work(sid):
         what = {'': 'damage and staying alive counted the same', '-tough': 'staying alive counted three times over', '-jewel': 'the tree with one jewel in it'}[end]
         title = f"{page['name']}: {dict([('', 'full tree'), ('-tough', 'sturdier tree'), ('-jewel', 'full tree with ' + (p['by'] or {}).get('name', ''))])[end]}"
         says = (f"{page['class']}. {len(have)} passive points, all you have at level {d['level']}: {what}, in the order to take them. "
-                f"{page.get('stand', '')}Worked out with Path of Building, not yet played. No ascendancy passives and no keystones are in it.")
+                f"{page.get('stand', '')}Worked out with Path of Building, not yet played. " + (f"No ascendancy passives are in it, and one keystone: {keys[0]}." if (keys := [n['name'] for n in T.values() if n.get('isKeystone') and n.get('skill') in have]) else 'No ascendancy passives and no keystones are in it.'))
         assert not re.search(r'[{}<>]', title + says)
         json.dump(build_file(page, p, title, says, IDS, GEMS), open(f'{ROOT}/data/planner/{sid}{end}.build', 'w'), indent=1)
     pob.close(); json.dump(d, open(f, 'w'), separators=(',', ':'))

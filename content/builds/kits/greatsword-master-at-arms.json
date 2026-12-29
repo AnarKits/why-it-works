@@ -1,0 +1,93 @@
+{
+ "level": 52,
+ "flags": [
+  "Giant's Blood"
+ ],
+ "sets": [
+  {
+   "main": "Two Hand Sword",
+   "off": "Two Hand Sword",
+   "skills": [
+    "Eviscerate",
+    "Sandblast",
+    "Herald of Blood"
+   ]
+  },
+  {
+   "main": "Greentusk",
+   "off": "Greentusk",
+   "skills": [
+    "Engage"
+   ],
+   "alt": [
+    {
+     "main": "One Hand Sword",
+     "off": "Greentusk"
+    }
+   ]
+  }
+ ],
+ "wear": [],
+ "gems": {
+  "Eviscerate": [
+   "Close Combat II",
+   "Heightened Charges",
+   "Vampirism",
+   "Rageforged II"
+  ],
+  "Engage": [
+   "Charge Profusion II",
+   "Rapid Attacks II",
+   "Rage III",
+   "Ancestral Advantage"
+  ],
+  "Sandblast": [
+   "Eroding Sands"
+  ]
+ },
+ "also": [
+  "War Banner"
+ ],
+ "needs": [
+  {
+   "by": "Eviscerate",
+   "need": "Frenzy Charges",
+   "from": [
+    "Engage"
+   ]
+  },
+  {
+   "by": "Engage",
+   "need": "a Parried enemy",
+   "from": [
+    "Greentusk"
+   ]
+  },
+  {
+   "by": "Eviscerate",
+   "need": "Rage for Rageforged II",
+   "from": [
+    "Rage III"
+   ]
+  },
+  {
+   "by": "Herald of Blood",
+   "need": "Blood Loss",
+   "from": [
+    "Blood of the Arena"
+   ]
+  },
+  {
+   "by": "Herald of Blood",
+   "need": "Bleeding",
+   "skip": "it goes off on Blood Loss, which Blood of the Arena brings"
+  }
+ ],
+ "spirit": [
+  "Herald of Blood",
+  "War Banner"
+ ],
+ "sources": [
+  "Eviscerate Master at Arms metaroad.gg guide, read 29 Dec 2026: two big swords with Giant's Blood in one set, two Greentusk in the other, War Banner for bosses, and the supports on Engage and Sandblast. Levels, fits and wording from data/game-rules.json and concept/lists/pieces.json."
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "level": 22,
+ "sets": [
+  {
+   "main": "Spear",
+   "off": "Sceptre",
+   "skills": [
+    "Glacial Lance"
+   ]
+  },
+  {
+   "main": "Greentusk",
+   "off": "Greentusk",
+   "skills": [
+    "Engage"
+   ],
+   "alt": [
+    {
+     "main": "One Hand Sword",
+     "off": "Greentusk"
+    }
+   ]
+  }
+ ],
+ "wear": [],
+ "optional": [
+  {
+   "item": "Riptide",
+   "why": "a cheap spear from level 51, but it asks for 50 Intelligence, so your gear has to bring some"
+  }
+ ],
+ "gems": {
+  "Glacial Lance": [
+   "Elemental Armament II",
+   "Magnified Area II",
+   "Retreat III",
+   "Close Combat II"
+  ]
+ },
+ "needs": [
+  {
+   "by": "Glacial Lance",
+   "need": "Frenzy Charges",
+   "from": [
+    "Engage"
+   ]
+  },
+  {
+   "by": "Engage",
+   "need": "a Parried enemy",
+   "from": [
+    "Greentusk"
+   ]
+  }
+ ],
+ "spirit": [
+  "War Banner"
+ ],
+ "sources": [
+  "Glacial Lance Tactician metaroad.gg guide, read 29 Dec 2026: two Greentusk in one set, a spear and a sceptre in the other, and the supports. Levels, fits and wording from data/game-rules.json and concept/lists/pieces.json."
+ ]
+}

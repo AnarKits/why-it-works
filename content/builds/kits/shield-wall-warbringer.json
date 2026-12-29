@@ -1,0 +1,58 @@
+{
+ "level": 31,
+ "sets": [
+  {
+   "main": "One Hand Mace",
+   "off": "Tower Shield"
+  }
+ ],
+ "wear": [],
+ "gems": {
+  "Shield Wall": [
+   "Rapid Attacks II",
+   "Heft",
+   "Rageforged II"
+  ],
+  "Fortifying Cry": [
+   "Raging Cry"
+  ],
+  "Infernal Cry": [
+   "Raging Cry"
+  ]
+ },
+ "needs": [
+  {
+   "by": "Shield Wall",
+   "need": "Rage for Rageforged II",
+   "from": [
+    "Raging Cry"
+   ]
+  },
+  {
+   "by": "Fortifying Cry",
+   "need": "Endurance Charges",
+   "skip": "they only let you shout again early, and with Warcaller's Bellow a shout never goes on cooldown"
+  },
+  {
+   "by": "Infernal Cry",
+   "need": "Endurance Charges",
+   "skip": "they only let you shout again early, and with Warcaller's Bellow a shout never goes on cooldown"
+  },
+  {
+   "by": "Sunder",
+   "need": "Fully Broken Armour",
+   "from": [
+    "Anvil's Weight"
+   ]
+  },
+  {
+   "by": "Leap Slam",
+   "need": "Fully Broken Armour",
+   "skip": "it only adds Stun, and the build leaps to move and to set walls off"
+  }
+ ],
+ "spirit": [],
+ "sources": [
+  "Shield Wall Warbringer metaroad.gg guide, read 29 Dec 2026: the one-hand mace and tower shield, the supports, Raging Cry on both shouts, and the four ascendancy passives it ends on. Levels, fits and wording from data/game-rules.json and concept/lists/pieces.json."
+ ]
+}

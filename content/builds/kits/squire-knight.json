@@ -1,0 +1,54 @@
+{
+ "level": 55,
+ "sets": [
+  {
+   "main": "Sceptre",
+   "off": "Tower Shield",
+   "skills": [
+    "Summon Squire",
+    "War Banner"
+   ]
+  },
+  {
+   "main": "Two Hand Sword",
+   "off": null,
+   "skills": [
+    "Charged Slash"
+   ]
+  }
+ ],
+ "wear": [
+  {
+   "slot": "Helmet",
+   "item": "The Hallowed Monarch"
+  },
+  {
+   "slot": "Body Armour",
+   "item": "The Fallen Formation"
+  }
+ ],
+ "others": [
+  {
+   "who": "Your squire wears",
+   "wear": [
+    {
+     "slot": "Body Armour",
+     "item": "Irongrasp"
+    },
+    {
+     "slot": "Helmet",
+     "item": "Crown of Eyes"
+    }
+   ]
+  }
+ ],
+ "gems": {},
+ "needs": [],
+ "spirit": [
+  "Summon Squire",
+  "War Banner"
+ ],
+ "sources": [
+  "No guide notes. data/squire-played.json (the site's own reading of 29 Dec 2026): a sceptre and a shield on 53% of Knights, The Hallowed Monarch worn by you for Holyflame Link, Irongrasp and Crown of Eyes on the squire, you doing the killing yourself until about level 55 (the most-followed guide hands over at 56), and one guide that swings a two-handed sword with Charged Slash, as the Charged Slash page's sums do (tools/sums/jobs/charged-slash.json). The kind of shield is not in that reading: Tower Shield is the draft's, it and the Crest Shield give Raise Shield, and it asks for Strength only (data/game-rules.json). Spirit: War Banner keeps 30; in The Fallen Formation's Enduring Legacy a banner keeps 60, which that armour's own +60 Spirit covers (concept/lists/pieces.json). What Summon Squire keeps is not in the data."
+ ]
+}

@@ -51,7 +51,6 @@
      "share": null
     }
    ],
-   "weapon": "A bow and a quiver",
    "older": {
     "kept": true,
     "text": "Yes. It was on a list of the best endgame builds for 0.5, and the same site says it is still the main Deadeye build in 1.0. It did lose something: Ice Shot’s shards are now 7 at every gem level, where they were 8 to 11 from gem level 9.",
@@ -172,7 +171,6 @@
      "share": null
     }
    ],
-   "weapon": "A two-handed mace",
    "older": {
     "kept": true,
     "text": "Yes, going by the guides: one for this same pairing is titled for 0.5, and Sunder is still what most Titans use in 1.0. We have its title and date only, and haven’t read it.",
@@ -194,7 +192,7 @@
     "breaks": [
      {
       "when": "You face one enemy alone.",
-      "then": "The shockwaves have nobody else to hit. Break its Armour fully first: Sunder then makes it take more Physical damage."
+      "then": "The shockwaves have nobody else to hit. Sunder makes an enemy with Fully Broken Armour take more Physical damage, but nothing in this build breaks Armour."
      },
      {
       "when": "The enemy walks away after the first slam.",
@@ -290,7 +288,6 @@
      "say": "That is a cast with a Power Charge to spend. Our steps give you none."
     }
    ],
-   "weapon": "A staff",
    "older": {
     "kept": true,
     "text": "Yes, going by the guides: the pairing has a Lich guide on the official forum titled for 0.3, and it is still played in 1.0, though by fewer people than the other builds here. We have the guide’s title only. What 1.0 changed in it, we haven’t checked.",
@@ -365,7 +362,7 @@
     {
      "name": "Engage",
      "share": 84,
-     "text": "Use it from Weapon Set 2. With Greentusk in the second slot the first stab leaves the enemy Parried, and the next turns that into Frenzy Charges.",
+     "text": "Use it from Weapon Set 2, with a Greentusk in each hand. The one in the second slot leaves the enemy Parried on the first stab, and the next stab turns that into Frenzy Charges.",
      "early": false
     },
     {
@@ -417,7 +414,7 @@
    },
    "missing": [
     "Where to find the Strength and Dexterity two big swords ask for",
-    "Where the Rage for Rageforged II comes from",
+    "Whether Rage III on Engage brings enough Rage for Rageforged II",
     "How fast you gain Frenzy Charges, so how often you can use Eviscerate",
     "How often Sandblast’s disk is up in a real fight. Against a lone boss we count about half the time",
     "Staying alive in maps"
@@ -441,7 +438,7 @@
      },
      {
       "when": "You wait too long after the parry.",
-      "then": "Parried lasts 2 seconds, and Engage gives charges only while it is there."
+      "then": "Parried lasts 2 seconds, a little longer with Greentusk, and Engage gives charges only while it is there."
      },
      {
       "when": "You fight one enemy alone.",
@@ -478,17 +475,7 @@
       "Parried lasts 2 seconds by default."
      ]
     ]
-   },
-   "sets": [
-    {
-     "has": "Two two-handed swords",
-     "for": "Eviscerate"
-    },
-    {
-     "has": "A one-handed sword, and Greentusk in the second slot",
-     "for": "Engage"
-    }
-   ]
+   }
   },
   {
    "slug": "dagger-chayula",
@@ -509,13 +496,13 @@
     {
      "name": "Shroud",
      "share": 44,
-     "text": "A dash into Stealth that leaves a Shade behind.",
+     "text": "A dash into Stealth that leaves a Shade behind. Put Conceal in it for Darkness: 10 each time you enter Stealth. We found this in the game’s text, not in a count of players.",
      "early": false
     },
     {
      "name": "Whirling Blades",
      "share": 38,
-     "text": "Spin forward, throwing knives around you.",
+     "text": "Spin forward, throwing knives around you. From Stealth it throws one more for each Darkness you have.",
      "early": false
     }
    ],
@@ -531,7 +518,6 @@
      "share": null
     }
    ],
-   "weapon": "Two daggers",
    "older": {
     "kept": false,
     "text": "None that we found. Every dagger guide we saw listed for it is for 1.0.",
@@ -604,7 +590,7 @@
     {
      "name": "Blazing Vortex",
      "share": 67,
-     "text": "A fiery whirl on the ground that burns and slows what stands in it.",
+     "text": "A fiery whirl on the ground that burns and slows what stands in it. Arrows shot into it fly back out as a ring of copies. By its tags the whirl itself is neither a Detonator nor a Fire skill, so it shouldn’t set the gas off.",
      "early": false
     },
     {
@@ -629,16 +615,15 @@
     },
     {
      "name": "Expert Planning",
-     "text": "One more use of every skill with a cooldown, and they come back faster.",
+     "text": "One more use of every skill with a cooldown, unless the skill is instant. Cooldowns also come back faster.",
      "share": 84
     },
     {
      "name": "Leave No Trace",
-     "text": "Most Fire skills that hit an area then set gas off. By their tags that takes in Elemental Weakness and Gas Arrow itself, but nobody has tried it for us. What they set off deals 20% more damage, which isn’t in our numbers. We found this in the game’s text, not in a count of players.",
+     "text": "Most Fire skills that hit an area then set gas off. By their tags that takes in Elemental Weakness and Gas Arrow itself, but not Blazing Vortex. Nobody has tried it for us. What they set off deals 20% more damage, which isn’t in our numbers. We found this in the game’s text, not in a count of players.",
      "share": null
     }
    ],
-   "weapon": "A bow and a quiver",
    "older": {
     "kept": false,
     "text": "None to look for. The Shadow class was added in 1.0, so nobody could play this before.",
@@ -660,7 +645,7 @@
    ],
    "caution": null,
    "why": {
-    "text": "The blast does the work: one arrow fills the ground with gas, and any Fire hit on an area sets it off. With Leave No Trace most of your Fire skills can do that, so you no longer need a special one. The gas poisons too, but The Flame of Hope stops you dealing anything but Fire.",
+    "text": "The blast does the work: one arrow fills the ground with gas, and a Detonator skill sets it off. With Leave No Trace, Fire skills that cover an area count as Detonators too, so you no longer need a special one. The gas poisons too, but The Flame of Hope stops you dealing anything but Fire.",
     "breaks": [
      {
       "when": "Nothing sets the gas off.",
@@ -729,7 +714,6 @@
     }
    ],
    "nodes": [],
-   "weapon": "A sceptre and a shield, or a sword if you fight too",
    "older": {
     "kept": false,
     "text": "None to look for. The Duelist class was added in 1.0, so nobody could play this before.",
@@ -803,7 +787,7 @@
     {
      "name": "Oil Grenade",
      "share": 77,
-     "text": "Covers the ground and the enemies on it in oil. It does little damage itself.",
+     "text": "Covers the ground and the enemies on it in oil. It does little damage itself. The same crossbow can go in both Weapon Sets.",
      "early": false
     },
     {
@@ -830,16 +814,6 @@
      "share": null
     }
    ],
-   "sets": [
-    {
-     "has": "A crossbow",
-     "for": "Oil Grenade"
-    },
-    {
-     "has": "Another crossbow",
-     "for": "Incendiary Shot"
-    }
-   ],
    "older": {
     "kept": false,
     "text": "Not settled. We saw guides listed that pair Oil Grenade with Flameblast on a Gemling, but we haven’t read them or checked which version they are for.",
@@ -847,13 +821,13 @@
    },
    "missing": [
     "The burning oil’s damage. Path of Building counts only a sliver of it, so any figure from us would be wrong",
-    "Support gems and passives for Incendiary Shot",
-    "Unique items",
+    "Passives for Incendiary Shot",
+    "Unique items for Incendiary Shot",
     "Staying alive in maps"
    ],
    "uniques": [],
    "caution": "We’ve seen it reported that the guide site Maxroll dropped its Oil Grenade builds for 1.0. We haven’t checked that with Maxroll. Players were still using Oil Grenade on the date above, so treat it with care.",
-   "stepsNote": "These figures are the grenade’s own hit. The burning oil isn’t in them. The support gems and passives were picked for that hit: Concentrated Area halves the ground the oil covers, and Brutality II halves the Fire damage of the burning. And with Redemption in hand you can’t fire Incendiary Shot, only grenades.",
+   "stepsNote": "These figures are the grenade’s own hit. The burning oil isn’t in them. The support gems and passives were picked for that hit: Concentrated Area halves the ground the oil covers, and Brutality II halves the Fire damage of the burning. Redemption can’t fire Incendiary Shot, only grenades, so hold it only in Weapon Set 2.",
    "why": {
     "text": "The oil sets up the fire. It slows enemies, lowers their Resistance to Fire, and makes them far easier to set alight. Then a burning enemy lights the oil on the ground too.",
     "breaks": [
@@ -944,7 +918,6 @@
      "share": null
     }
    ],
-   "weapon": "A sceptre",
    "older": {
     "kept": false,
     "text": "Not this one. The Demon Magus comes from a passive that isn’t on any earlier version’s tree.",
@@ -1015,7 +988,7 @@
     {
      "name": "Shroud",
      "share": 64,
-     "text": "A dash into Stealth that leaves a Shade behind.",
+     "text": "A dash into Stealth that leaves a Shade behind. Put Conceal in it for Darkness: 10 each time you enter Stealth. We found this in the game’s text, not in a count of players.",
      "early": false
     },
     {
@@ -1037,7 +1010,6 @@
      "share": null
     }
    ],
-   "weapon": "Two daggers",
    "older": {
     "kept": false,
     "text": "None to look for. The Shadow class was added in 1.0, so nobody could play this before.",
@@ -1129,7 +1101,7 @@
     {
      "name": "Firestorm",
      "share": 66,
-     "text": "A storm of flaming bolts. It grows if you hold an Infusion when you cast it.",
+     "text": "A storm of flaming bolts. A Fire Infusion makes it much larger. A Cold or Lightning one adds ice or lightning bolts.",
      "early": false
     },
     {
@@ -1151,7 +1123,6 @@
      "share": null
     }
    ],
-   "weapon": "A staff",
    "older": {
     "kept": true,
     "text": "The pairing did; the way to play it changed. Guides from 0.4 let critical hits set Comet off by itself. MetaRoad lists the Frostbolt version of that as one that didn’t survive 1.0, and people now cast Comet themselves. We have the older guide’s title and version only.",
@@ -1226,12 +1197,6 @@
      "early": false
     },
     {
-     "name": "Blazing Vortex",
-     "share": 35,
-     "text": "A fiery whirl on the ground. It comes with The Flame of Hope, and that bow stops your Poison: players who use it run a Fire version.",
-     "early": false
-    },
-    {
      "name": "Poisonburst Arrow",
      "share": 30,
      "text": "Bursts on a hit and poisons everyone near.",
@@ -1262,7 +1227,6 @@
      "share": null
     }
    ],
-   "weapon": "A bow",
    "older": {
     "kept": true,
     "text": "Yes, going by the guides: this pairing has a guide from January 2025, the game’s first weeks of Early Access. In 1.0 the exploding cloud hits far harder than before, says MetaRoad. We have the guide’s title and date only.",
@@ -1274,19 +1238,12 @@
     ]
    },
    "missing": [
-    "What Blazing Vortex’s copies add. They could be a lot, and nobody has counted them for us",
     "Support gems for the other two skills",
     "Staying alive in maps",
     "Whether Fire Trap needs a Trap in your second Weapon Set"
    ],
-   "uniques": [
-    {
-     "name": "The Flame of Hope",
-     "share": null,
-     "text": "The bow that gives Blazing Vortex, from level 50. While you hold it you deal no damage but Fire."
-    }
-   ],
-   "caution": "MetaRoad finds no single build that most Pathfinders play, so the shares are low. This is the most common mix, not a set recipe.",
+   "uniques": [],
+   "caution": "MetaRoad finds no single build that most Pathfinders play, so the shares are low. This is the most common mix, not a set recipe. 35% of Pathfinders also use Blazing Vortex. It comes with a bow that lets you deal only Fire damage, so it isn’t part of this Poison build.",
    "why": {
     "text": "Poison sets up the next blast. Poisonburst Arrow poisons a whole group, and Toxic Growth’s pustules burst sooner and harder when they are Poisoned too. Gas Arrow adds a cloud you can set off.",
     "breaks": [
@@ -1380,7 +1337,6 @@
      "share": null
     }
    ],
-   "weapon": "A quarterstaff",
    "older": {
     "kept": true,
     "text": "Yes, going by the guides: there is one for this pairing titled for 0.5. It is played less now: MetaRoad counted 2% when 1.0 was new and 0.9% on 26 December, and says each Whirling Assault takes longer than it did.",
@@ -1464,7 +1420,7 @@
     {
      "name": "Engage",
      "share": 84,
-     "text": "On bosses: Parry a hit first, then this turns the Parry into Frenzy Charges.",
+     "text": "On bosses, from Weapon Set 2. With Greentusk in the second slot the first stab leaves the enemy Parried, and the next turns that into Frenzy Charges.",
      "early": false
     },
     {
@@ -1472,12 +1428,18 @@
      "share": 81,
      "text": "On bosses: spends them.",
      "early": false
+    },
+    {
+     "name": "Blood of the Arena",
+     "share": 79,
+     "text": "Heals you from the blood your Physical hits draw.",
+     "early": false
     }
    ],
    "nodes": [
     {
      "name": "Formative Years",
-     "text": "",
+     "text": "Pick Pit Fighter from its list: that is where Blood of the Arena comes from.",
      "share": null
     },
     {
@@ -1502,18 +1464,7 @@
     "Gear for more than one attack"
    ],
    "uniques": [],
-   "caution": null,
-   "sums": false,
-   "sets": [
-    {
-     "has": "A two-handed sword",
-     "for": "Charged Slash"
-    },
-    {
-     "has": "Two swords",
-     "for": "Eviscerate"
-    }
-   ]
+   "caution": null
   },
   {
    "slug": "glacial-lance-tactician",
@@ -1572,18 +1523,7 @@
     "A full tree and gear of our own"
    ],
    "uniques": [],
-   "caution": null,
-   "sums": false,
-   "sets": [
-    {
-     "has": "A spear",
-     "for": "Glacial Lance"
-    },
-    {
-     "has": "A one-handed sword, and Greentusk in the second slot",
-     "for": "Engage"
-    }
-   ]
+   "caution": null
   },
   {
    "slug": "shield-wall-warbringer",
@@ -1628,11 +1568,6 @@
    ],
    "nodes": [
     {
-     "name": "Answered Call",
-     "text": "Summon a Totem and spirits come with it. We haven’t picked a Totem skill yet.",
-     "share": null
-    },
-    {
      "name": "Warcaller's Bellow",
      "text": "Shouts never go on cooldown, so you can break every wall. They blow up corpses too.",
      "share": null
@@ -1653,12 +1588,11 @@
      "share": null
     }
    ],
-   "weapon": "A one-handed mace and a big shield",
    "older": null,
    "missing": [
     "The double blast you get for breaking the wall yourself",
     "What the warcries add",
-    "Where the Rage for Rageforged II comes from"
+    "Whether Raging Cry on the two shouts brings enough Rage for Rageforged II"
    ],
    "uniques": [],
    "caution": null
@@ -1694,7 +1628,7 @@
     {
      "name": "Sniper's Mark",
      "share": null,
-     "text": "Marks the one enemy that matters.",
+     "text": "Marks one enemy. The next Critical Hit on it deals extra damage.",
      "early": false
     },
     {
@@ -1724,22 +1658,10 @@
    "older": null,
    "missing": [
     "Its damage",
-    "A full tree and gear of our own",
-    "Whether the sceptre’s Skeletons stay when you swap back"
+    "A full tree and gear of our own"
    ],
    "uniques": [],
-   "caution": null,
-   "sums": false,
-   "sets": [
-    {
-     "has": "A crossbow",
-     "for": "your beasts’ damage"
-    },
-    {
-     "has": "A sceptre",
-     "for": "Pain Offering"
-    }
-   ]
+   "caution": null
   },
   {
    "slug": "plants-oracle",
@@ -1804,7 +1726,6 @@
      "share": null
     }
    ],
-   "weapon": "A staff",
    "older": null,
    "missing": [
     "What the vines add, which is most of its damage",
@@ -1821,12 +1742,12 @@
    "plural": "Disciples of Varashta",
    "pct": 0.8,
    "chars": 989,
-   "lead": "Command a Djinn who strikes from the dark.",
+   "lead": "Command a Djinn who can’t be hurt and strikes when you say.",
    "parts": [
     {
      "name": "Volcano",
      "share": null,
-     "text": "Sprays molten rock at whatever stands near it. Ruzhan strikes too, as he does whenever you use a damaging skill.",
+     "text": "Sprays molten rock at whatever stands near it. Ruzhan strikes too when you use a damaging skill, at most once every 4 seconds.",
      "early": false
     },
     {
@@ -1880,15 +1801,13 @@
      "share": null
     }
    ],
-   "weapon": "A sceptre and a shield or focus",
    "older": null,
    "missing": [
     "Its damage",
     "A full tree and gear of our own"
    ],
    "uniques": [],
-   "caution": null,
-   "sums": false
+   "caution": null
   },
   {
    "slug": "shrapnel-trap-infiltrator",
@@ -1965,18 +1884,7 @@
     "A full tree and gear of our own"
    ],
    "uniques": [],
-   "caution": null,
-   "sums": false,
-   "sets": [
-    {
-     "has": "Traps",
-     "for": "Shrapnel Trap"
-    },
-    {
-     "has": "Two daggers",
-     "for": "Shroud"
-    }
-   ]
+   "caution": null
   },
   {
    "slug": "poisonburst-chayula",
@@ -2034,17 +1942,20 @@
      "name": "Chayula's Gift",
      "text": "",
      "share": null
+    },
+    {
+     "name": "Archon of Chayula",
+     "text": "",
+     "share": null
     }
    ],
-   "weapon": "A bow",
    "older": null,
    "missing": [
     "Its damage",
     "A full tree and gear of our own"
    ],
    "uniques": [],
-   "caution": null,
-   "sums": false
+   "caution": null
   },
   {
    "slug": "rampage-shaman",
@@ -2087,7 +1998,6 @@
      "share": null
     }
    ],
-   "weapon": "A talisman",
    "older": null,
    "missing": [
     "What the freeze and Bhatair’s Vengeance add",
@@ -2143,15 +2053,13 @@
      "share": null
     }
    ],
-   "weapon": "Any that adds levels to Fire Skills",
    "older": null,
    "missing": [
     "Its damage",
     "A full tree and gear of our own"
    ],
    "uniques": [],
-   "caution": null,
-   "sums": false
+   "caution": null
   },
   {
    "slug": "doom-toads-blood-mage",
@@ -2166,26 +2074,24 @@
     {
      "name": "Elemental Weakness",
      "share": null,
-     "text": "Your one button. The gems in it turn a curse into an attack.",
+     "text": "Your one button. The gems in it make a curse deal damage.",
      "early": false
     },
     {
      "name": "Archmage",
      "share": null,
-     "text": "Stays on. Adds Lightning damage for every 100 Mana you have.",
+     "text": "Stays on, and takes 100 Spirit. Adds Lightning damage for every 100 Mana you have.",
      "early": false
     }
    ],
    "nodes": [],
-   "weapon": "A staff or a wand",
    "older": null,
    "missing": [
     "Its damage",
     "A full tree and gear of our own"
    ],
    "uniques": [],
-   "caution": null,
-   "sums": false
+   "caution": null
   },
   {
    "slug": "whirling-blades-infiltrator",
@@ -2217,15 +2123,13 @@
     }
    ],
    "nodes": [],
-   "weapon": "Two daggers",
    "older": null,
    "missing": [
     "Its damage",
     "A full tree and gear of our own"
    ],
    "uniques": [],
-   "caution": "Some players report that Impales don’t come out of bosses since late December 2026. We haven’t tested it.",
-   "sums": false
+   "caution": "Some players report that Impales don’t come out of bosses since late December 2026. We haven’t tested it."
   },
   {
    "slug": "spark-stormweaver",
@@ -2246,7 +2150,7 @@
     {
      "name": "Cast on Elemental Ailment",
      "share": null,
-     "text": "Stays on. A freeze fills it ten times as fast as a shock.",
+     "text": "Stays on, and takes 100 Spirit. A freeze fills it ten times as fast as a shock.",
      "early": false
     },
     {
@@ -2263,7 +2167,6 @@
     }
    ],
    "nodes": [],
-   "weapon": "A staff or a wand",
    "older": null,
    "missing": [
     "Which ascendancy passives to take",
@@ -2304,17 +2207,7 @@
     "How fast you earn Frenzy Charges"
    ],
    "uniques": [],
-   "caution": null,
-   "sets": [
-    {
-     "has": "Agnar",
-     "for": "Eviscerate"
-    },
-    {
-     "has": "A one-handed sword, and Greentusk in the second slot",
-     "for": "Engage"
-    }
-   ]
+   "caution": null
   },
   {
    "slug": "cyclone-master-at-arms",
@@ -2324,7 +2217,7 @@
    "plural": "Masters at Arms",
    "pct": 23,
    "chars": 28145,
-   "lead": "Hold one button and spin through the map with a sword in each hand.",
+   "lead": "Hold one button and spin through the map with one huge sword.",
    "parts": [
     {
      "name": "Cyclone",
@@ -2335,7 +2228,7 @@
     {
      "name": "Gladiator's Prowess",
      "share": null,
-     "text": "A whirl with both swords. Hit a Parried enemy with it and you enter Blood Stance.",
+     "text": "From Weapon Set 2: a whirl with both swords. Hit a Parried enemy with it and you enter Blood Stance.",
      "early": false
     },
     {
@@ -2381,22 +2274,11 @@
    },
    "missing": [
     "What the blood waves and sand disks add",
-    "What a second sword adds to the spin",
     "How long the stances hold up in a real fight",
     "Staying alive in maps"
    ],
    "uniques": [],
-   "caution": "The guide levels with Charged Slash and changes over only once Greentusk, Wake of Destruction and Ancestral Call are in hand.",
-   "sets": [
-    {
-     "has": "Two swords",
-     "for": "Cyclone"
-    },
-    {
-     "has": "A one-handed sword, and Greentusk in the second slot",
-     "for": "Engage"
-    }
-   ]
+   "caution": "The guide levels with Charged Slash and changes over only once Greentusk, Wake of Destruction and Ancestral Call are in hand."
   }
  ]
 }

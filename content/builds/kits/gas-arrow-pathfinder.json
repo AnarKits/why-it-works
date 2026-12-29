@@ -1,0 +1,24 @@
+{
+ "level": 22,
+ "sets": [
+  {
+   "main": "Bow",
+   "off": null
+  }
+ ],
+ "wear": [],
+ "gems": {
+  "Gas Arrow": [
+   "Elemental Penetration",
+   "Concentrated Area",
+   "Fire Attunement",
+   "Elemental Armament II",
+   "Deliberation"
+  ]
+ },
+ "needs": [],
+ "spirit": [],
+ "sources": [
+  "No guide notes. A plain bow and the five supports, as the Gas Arrow page's sums count them (tools/sums/jobs/gas-arrow.json). The Flame of Hope is not held: its Avatar of Fire says \"Deal no Non-Fire Damage\", and Poison deals Chaos damage (content/terms.json), so Blazing Vortex, which only that bow gives, is not a skill of this build. The gas is set off by Fire Trap, tagged Detonator in data/game-rules.json; its wording does not carry the word, so the kit has no needs line for it. No gem in the data asks for a Trap in hand, and whether Fire Trap does is not settled. Level: Gas Arrow is Tier 7 (level 22)."
+ ]
+}

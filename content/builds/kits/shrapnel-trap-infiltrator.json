@@ -1,0 +1,46 @@
+{
+ "level": 52,
+ "sets": [
+  {
+   "main": "Trap",
+   "off": null,
+   "skills": [
+    "Shrapnel Trap",
+    "Cluster Trap",
+    "Freezing Trap",
+    "Detonate"
+   ]
+  },
+  {
+   "main": "Dagger",
+   "off": "Dagger",
+   "skills": [
+    "Shroud",
+    "Despair"
+   ]
+  }
+ ],
+ "wear": [
+  {
+   "slot": "Helmet",
+   "item": "Decree of Acuity"
+  }
+ ],
+ "arrive": {
+  "Decree of Acuity": 65
+ },
+ "gems": {
+  "Shrapnel Trap": [
+   "Rearm II",
+   "Multitrap",
+   "Skitterbots",
+   "Heft",
+   "Brutality II"
+  ]
+ },
+ "needs": [],
+ "spirit": [],
+ "sources": [
+  "metaroad.gg guide, read 29 Dec 2026 (notes): a trap in Weapon Set 1, two daggers in Weapon Set 2 for Shroud and Despair, Decree of Acuity from maps on, and the five supports (Brutality II is the one added last). Traps take both hands and give Shrapnel Trap: data/game-rules.json"
+ ]
+}

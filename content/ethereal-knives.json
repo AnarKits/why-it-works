@@ -32,7 +32,7 @@
   ],
   [
    "They leave out",
-   "staying alive, the other ten knives, the Impales, and Accuracy from gear: {last.hitChance} in 100 knives land"
+   "staying alive, the other knives, the Impales, and Accuracy from gear: {last.hitChance} in 100 knives land"
   ]
  ],
  "steps": [
@@ -63,7 +63,7 @@
   {
    "kind": "support",
    "name": "Chaos Attunement",
-   "why": "Adds a fifth of the hit again as Chaos damage. The boss’s Armour stops much of your Physical damage and none of this, so you gain more than a fifth.",
+   "why": "Adds a fifth of the hit again as Chaos damage. The boss’s Armour stops much of your Physical damage and none of this, so you gain more than a fifth. It takes nothing from your other damage, so it goes with Brutality II or any element.",
    "catch": "One throw now costs {cost} Mana, up from {prev.cost}.",
    "orb": "lesser"
   },
@@ -198,7 +198,7 @@
     "text": "Then hit it with this. Each hit pulls one Impale out and deals that stored damage on top. It has its own page."
    }
   ],
-  "note": "The numbers count one knife of the 11. Several can hit the same enemy, and how many depends on how close you stand, so this page is a floor. The Impales aren’t in the numbers either."
+  "note": "The numbers count one knife of the 10 or more you throw. Several can hit the same enemy, and how many depends on how close you stand, so this page is a floor. The Impales aren’t in the numbers either."
  },
  "fixes": [
   {
@@ -237,6 +237,6 @@
   "Impale",
   "Accuracy"
  ],
- "counts": "one knife of the 11 on one enemy, thrown over and over. The other knives and the Impales are not in the numbers.",
+ "counts": "one knife on one enemy, thrown over and over. The other knives and the Impales are not in the numbers.",
  "workedOn": "2026-12-28"
 }

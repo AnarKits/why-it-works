@@ -1,0 +1,158 @@
+{
+ "id": "rampage-shaman",
+ "class": "Druid",
+ "skill": "Rampage",
+ "weaponWord": "talisman",
+ "levels": {
+  "41": {
+   "gemLevel": 11,
+   "mods": [
+    "+450 to maximum Life",
+    "+150 to maximum Mana",
+    "40% increased Mana Regeneration Rate"
+   ],
+   "items": {
+    "Weapon 1": "Rarity: RARE\nStand-in Weapon\nVicious Talisman\nImplicits: 0\n65% increased Physical Damage\nAdds 7 to 14 Physical Damage\n14% increased Attack Speed",
+    "Ring 1": "Rarity: UNIQUE\nPolcirkeln\nSapphire Ring\nImplicits: 1\n+25% to Cold Resistance\n25% increased Cold Damage\n+50 to maximum Mana\n+13 to Strength\nEnemies Chilled by your Hits can be Shattered as though Frozen"
+   },
+   "base": "Vicious Talisman",
+   "search": {
+    "category": "weapon.talisman",
+    "rarity": "nonunique",
+    "stats": [
+     [
+      "explicit.stat_1509134228",
+      65.0
+     ],
+     [
+      "explicit.stat_1940865751",
+      10.5
+     ],
+     [
+      "explicit.stat_210067635",
+      14.0
+     ]
+    ]
+   }
+  },
+  "52": {
+   "gemLevel": 13,
+   "mods": [
+    "+650 to maximum Life",
+    "+225 to maximum Mana",
+    "40% increased Mana Regeneration Rate"
+   ],
+   "items": {
+    "Weapon 1": "Rarity: RARE\nStand-in Weapon\nLumbering Talisman\nImplicits: 0\n85% increased Physical Damage\nAdds 10 to 18 Physical Damage\n17% increased Attack Speed",
+    "Ring 1": "Rarity: UNIQUE\nPolcirkeln\nSapphire Ring\nImplicits: 1\n+25% to Cold Resistance\n25% increased Cold Damage\n+50 to maximum Mana\n+13 to Strength\nEnemies Chilled by your Hits can be Shattered as though Frozen"
+   },
+   "base": "Lumbering Talisman",
+   "search": {
+    "category": "weapon.talisman",
+    "rarity": "nonunique",
+    "stats": [
+     [
+      "explicit.stat_1509134228",
+      85.0
+     ],
+     [
+      "explicit.stat_1940865751",
+      14.0
+     ],
+     [
+      "explicit.stat_210067635",
+      17.0
+     ]
+    ]
+   }
+  },
+  "65": {
+   "gemLevel": 14,
+   "mods": [
+    "+900 to maximum Life",
+    "+300 to maximum Mana",
+    "40% increased Mana Regeneration Rate"
+   ],
+   "items": {
+    "Weapon 1": "Rarity: RARE\nStand-in Weapon\nCruel Talisman\nImplicits: 0\n110% increased Physical Damage\nAdds 21 to 36 Physical Damage\n20% increased Attack Speed",
+    "Ring 1": "Rarity: UNIQUE\nPolcirkeln\nSapphire Ring\nImplicits: 1\n+25% to Cold Resistance\n25% increased Cold Damage\n+50 to maximum Mana\n+13 to Strength\nEnemies Chilled by your Hits can be Shattered as though Frozen",
+    "Amulet": "Rarity: UNIQUE\nDefiance of Destiny\nJade Amulet\nImplicits: 1\n+13 to Dexterity\n8% increased maximum Life\n+15 to Strength\n33% increased Mana Regeneration Rate\nRecover 25% of Missing Life before being Hit by an Enemy"
+   },
+   "base": "Cruel Talisman",
+   "search": {
+    "category": "weapon.talisman",
+    "rarity": "nonunique",
+    "stats": [
+     [
+      "explicit.stat_1509134228",
+      110.0
+     ],
+     [
+      "explicit.stat_1940865751",
+      28.5
+     ],
+     [
+      "explicit.stat_210067635",
+      20.0
+     ]
+    ]
+   }
+  }
+ },
+ "steps": [
+  {
+   "kind": "item",
+   "slot": "Weapon 1",
+   "name": "A talisman with Physical Damage",
+   "id": "weapon"
+  },
+  {
+   "kind": "item",
+   "slot": "Ring 1",
+   "name": "Polcirkeln"
+  },
+  {
+   "kind": "item",
+   "slot": "Amulet",
+   "name": "Defiance of Destiny",
+   "late": true
+  },
+  {
+   "kind": "support",
+   "name": "Concentrated Area"
+  },
+  {
+   "kind": "support",
+   "name": "Aftershock I"
+  },
+  {
+   "kind": "support",
+   "name": "Chaos Attunement"
+  },
+  {
+   "kind": "support",
+   "name": "Heightened Accuracy I"
+  },
+  {
+   "kind": "passive",
+   "name": "Guardian of the Wilds"
+  },
+  {
+   "kind": "passive",
+   "name": "Harbinger of Disaster"
+  },
+  {
+   "kind": "passive",
+   "name": "Primal Spirit"
+  },
+  {
+   "kind": "passive",
+   "name": "Personal Touch"
+  },
+  {
+   "kind": "passive",
+   "name": "Sturdy Mind"
+  }
+ ],
+ "ownJob": true
+}

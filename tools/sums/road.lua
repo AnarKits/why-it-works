@@ -145,7 +145,8 @@ local rows={} local tree={steps={}}
 skill() local first=true
 for i,st in ipairs(J.steps) do
   if st.brings then build.configTab.input[st.brings]=J.config[st.brings] build.configTab:BuildModList() end
-  if st.kind=="item" then for _,slot in ipairs(type(st.slot)=="table" and st.slot or {st.slot}) do equip(slot,assert(L.items[st.key or slot],"the job has no item "..tostring(st.key or slot).." at level "..level)) end skill()
+  if st.kind=="item" and st.late and not L.items[st.key or st.slot] then -- a unique that asks for a higher level than this one: it joins later
+  elseif st.kind=="item" then for _,slot in ipairs(type(st.slot)=="table" and st.slot or {st.slot}) do equip(slot,assert(L.items[st.key or slot],"the job has no item "..tostring(st.key or slot).." at level "..level)) end skill()
   elseif st.kind=="support" then sup[#sup+1]=st.name skill()
   elseif st.kind=="passive" then local best for id,nd in pairs(build.spec.nodes) do if nd.dn==st.name and (nd.type=="Notable" or nd.type=="Keystone") and nd.path and not nd.ascendancyName then best=nd end end
     if best then local ids={} for _,p in ipairs(best.path) do ids[#ids+1]=p.id end points=points+#best.path tree.steps[#tree.steps+1]={step=st.id or st.name,name=st.name,path=ids,lines=best.sd}

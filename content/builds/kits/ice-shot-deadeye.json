@@ -1,0 +1,54 @@
+{
+ "level": 14,
+ "sets": [
+  {
+   "main": "Bow",
+   "off": "Quiver",
+   "skills": [
+    "Ice Shot",
+    "Snipe",
+    "Tornado Shot"
+   ]
+  },
+  {
+   "main": "The Flame of Hope",
+   "off": "Quiver",
+   "skills": [
+    "Blazing Vortex"
+   ]
+  }
+ ],
+ "wear": [],
+ "arrive": {
+  "Freezing Mark": 22,
+  "Tornado Shot": 41,
+  "The Flame of Hope": 50,
+  "Blazing Vortex": 50
+ },
+ "gems": {
+  "Ice Shot": [
+   "Ricochet II",
+   "Rapid Attacks II",
+   "Ice Bite II",
+   "Elemental Armament II",
+   "Cold Attunement"
+  ]
+ },
+ "also": [
+  "Freezing Mark",
+  "Tornado Shot"
+ ],
+ "needs": [
+  {
+   "by": "Snipe",
+   "need": "a Frozen enemy",
+   "from": [
+    "Ice Shot"
+   ]
+  }
+ ],
+ "spirit": [],
+ "sources": [
+  "metaroad.gg guide, read 29 Dec 2026 (notes): bow and quiver, the five Ice Shot supports, Tornado Shot and Freezing Mark on bosses. The Flame of Hope and Blazing Vortex are not in the guide: they come from the page’s own share of players. Weapon lines, levels and wording: data/game-rules.json and concept/lists/pieces.json"
+ ]
+}

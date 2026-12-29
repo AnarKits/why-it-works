@@ -1,0 +1,49 @@
+{
+ "level": 58,
+ "sets": [
+  {
+   "main": "Staff",
+   "off": null,
+   "alt": [
+    {
+     "main": "Wand",
+     "off": "Focus"
+    }
+   ]
+  }
+ ],
+ "wear": [
+  {
+   "slot": "Ring 1",
+   "item": "Call of the Brotherhood"
+  }
+ ],
+ "gems": {
+  "Spark": [
+   "Elemental Penetration",
+   "Cold Attunement",
+   "Deliberation",
+   "Chaos Attunement",
+   "Controlled Destruction"
+  ]
+ },
+ "spirit": [
+  "Cast on Elemental Ailment"
+ ],
+ "spiritFrom": "the rest from Spirit on the body armour, the amulet or both",
+ "needs": [
+  {
+   "by": "Spark",
+   "need": "a Cold Infusion",
+   "skip": "a bonus the build does not use: nothing in it leaves an Infusion, and the sums count Spark without one"
+  },
+  {
+   "by": "Comet",
+   "need": "a Fire Infusion",
+   "skip": "a bonus the build does not use: nothing in it leaves an Infusion"
+  }
+ ],
+ "sources": [
+  "Weapon, ring and supports: the build's own sums (tools/sums/builds/spark-stormweaver.json: a staff, Call of the Brotherhood, the same five supports). The wand is the page's own other choice; the focus beside it is what the game lets a wand take there, and the page never named it. Level and Spirit: Cast on Elemental Ailment is Tier 14 (level 58) and keeps 100 Spirit (data/game-rules.json); plain Spirit lines roll on body armour and amulets (Path of Building, Data/ModItem.lua, IncreasedSpirit1 to 8). Needs: the game's wording of Spark and Comet."
+ ]
+}

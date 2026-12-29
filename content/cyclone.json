@@ -72,7 +72,7 @@
   {
    "kind": "support",
    "name": "Chaos Attunement",
-   "why": "Adds a fifth of the hit again as Chaos damage, which this page’s boss doesn’t resist and Armour doesn’t stop.",
+   "why": "Adds a fifth of the hit again as Chaos damage, which this page’s boss doesn’t resist and Armour doesn’t stop. It takes nothing from your other damage, so it goes with Brutality II or any element.",
    "catch": "Spinning now costs a fifth more Mana every second.",
    "orb": "greater"
   },
@@ -234,8 +234,5 @@
   "Accuracy"
  ],
  "counts": "the spin on one enemy, held down the whole time. The blood waves, sand disks and Burning, Chilled or Shocked Ground are not in the numbers.",
- "workedOn": "2026-12-28",
- "otherFrom": 4,
- "otherLabel": "Aftershocks",
- "otherDetail": "One slam in four lands again, ×1.25 on average."
+ "workedOn": "2026-12-28"
 }

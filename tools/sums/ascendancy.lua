@@ -48,7 +48,8 @@ local function boost(o,w) local b=o.AncestralEmpowermentDamageEffect or 1 if b~=
 local rows,ways={},{}
 local function try(calcN,when) for _,n in pairs(build.spec.nodes) do local w0=(A.with or {})[n.dn] or false if n.ascendancyName==ASC and (w0==when or not when) and n.type=="Notable" and n.path and not n.alloc then
   local add,way,points={}, {},0
-  for _,p in ipairs(n.path) do if not p.alloc then add[p]=true points=points+1 if p~=n then way[p]=true end end end
+  -- a point is spent as Path of Building spends it (Classes/PassiveSpec.lua): nothing for the start, a free passive or one option of a choice
+  for _,p in ipairs(n.path) do if not p.alloc then add[p]=true if not (p.type=="AscendClassStart" or p.isFreeAllocate~=nil or p.isMultipleChoiceOption) then points=points+1 end if p~=n then way[p]=true end end end
   local o=calcN({addNodes=add}) if not when then ways[n]=next(way) and calcN({addNodes=way}) or a0 end local w=ways[n]
   if w0==when then   rows[#rows+1]={name=n.dn,points=points,dps=(o[KEY] or 0)*boost(o,w),way=w[KEY] or 0,life=o.Life,es=o.EnergyShield,lasts=lasts(o),lines=n.sd,with=when or nil} end end end end
 try(calc2,false)

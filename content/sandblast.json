@@ -50,7 +50,7 @@
   {
    "kind": "support",
    "name": "Eroding Sands",
-   "why": "The boss’s Armour stops three quarters of each small hit. This makes every hit of the disk {w:Armour Break|Break Armour}, and at about five hits a second the boss’s is gone in about 2 seconds. Then nothing is stopped, and Physical hits land 25% harder.",
+   "why": "The boss’s Armour stops three quarters of each small hit. This makes every hit of the disk {w:Armour Break|Break Armour}, and at over six hits a second the boss’s is gone within about 2 seconds. Then nothing is stopped, and Physical hits land 25% harder.",
    "catch": "The first 2 seconds or so of a disk are weaker, until the Armour breaks. It stays broken for 15 seconds, for your other Physical hits too, so it may be back before your next disk. The game’s own words here are for level 1: “Break 1 Armour” grows with your level.",
    "short": "No extra Mana"
   },
@@ -94,7 +94,7 @@
   {
    "kind": "support",
    "name": "Chaos Attunement",
-   "why": "Adds a fifth of the hit again as Chaos damage, which this page’s boss doesn’t resist.",
+   "why": "Adds a fifth of the hit again as Chaos damage, which this page’s boss doesn’t resist. It takes nothing from your other damage, so it goes with Brutality II or any element.",
    "catch": "One use now costs {cost} Mana, up from {prev.cost}. One use pays for the whole disk.",
    "optional": true,
    "orb": "perfect"

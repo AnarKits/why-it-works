@@ -1235,3 +1235,4 @@ h1 .is-unique { color: var(--unique-text); }
 .pn-vals { display: flex; flex-wrap: wrap; gap: 2px 8px; font: 400 15px/22px var(--sans); }
 .pn-was { color: var(--text-3); } .pn-by { color: var(--text-2); }
 @media (max-width: 719px) { .pn-builds li { grid-template-columns: 1fr; } }
+.chips .why { margin-left: 6px; font: 400 13px/18px var(--sans); color: var(--text-2); }

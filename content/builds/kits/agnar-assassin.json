@@ -1,0 +1,64 @@
+{
+ "level": 54,
+ "sets": [
+  {
+   "main": "Agnar",
+   "off": null,
+   "skills": [
+    "Eviscerate"
+   ]
+  },
+  {
+   "main": "One Hand Sword",
+   "off": "Greentusk",
+   "skills": [
+    "Engage"
+   ]
+  }
+ ],
+ "wear": [
+  {
+   "slot": "Amulet",
+   "item": "The Pandemonius"
+  },
+  {
+   "slot": "Gloves",
+   "item": "Essentia Sanguis"
+  }
+ ],
+ "optional": [
+  {
+   "item": "Coward's Legacy",
+   "why": "counts you as on Low Life, but takes away 10 to 20 Strength, which Eviscerate needs, and curses you with Despair"
+  }
+ ],
+ "gems": {
+  "Eviscerate": [
+   "Elemental Penetration",
+   "Chaos Attunement",
+   "Elemental Armament II",
+   "Cold Attunement",
+   "Heightened Accuracy I"
+  ]
+ },
+ "spirit": [],
+ "needs": [
+  {
+   "by": "Engage",
+   "need": "a Parried enemy",
+   "from": [
+    "Greentusk"
+   ]
+  },
+  {
+   "by": "Eviscerate",
+   "need": "Frenzy Charges",
+   "from": [
+    "Engage"
+   ]
+  }
+ ],
+ "sources": [
+  "Weapon and supports: the build's own sums (tools/sums/builds/agnar-assassin.json: Agnar alone, the same five supports). Weapon Set 2: Greentusk's own wording (Engage applies Parried on Hit while in Off-hand). The Pandemonius and Essentia Sanguis: the build's lead and its Energy Shield leech rest on them; the page's level, 54, is the gloves'. Coward's Legacy: its -(20-10) to Strength against the tree's 57 Strength (data/sums/builds/tree/agnar-assassin.json), which is exactly what Eviscerate asks at gem level 14, and no passive on that tree rewards Low Life."
+ ]
+}

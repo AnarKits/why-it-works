@@ -70,7 +70,7 @@
   {
    "kind": "support",
    "name": "Chaos Attunement",
-   "why": "Adds a fifth of the hit again as Chaos damage. The boss’s Armour stops much of your Physical damage and none of this, so you gain more than a fifth.",
+   "why": "Adds a fifth of the hit again as Chaos damage. The boss’s Armour stops much of your Physical damage and none of this, so you gain more than a fifth. It takes nothing from your other damage, so it goes with Brutality II or any element.",
    "catch": "One cast now costs {cost} Mana, up from {prev.cost}.",
    "orb": "greater"
   },
@@ -201,7 +201,7 @@
      "shape": "gem",
      "type": "physical"
     },
-    "text": "Then cast it over the bodies. Each {w:Corpses|corpse} becomes a Bone Construct that fights for you for 15 seconds, up to 16 of them, or 18 once the gem is level 16. Big bodies make more than one."
+    "text": "Then cast it over the bodies. Each {w:Corpses|corpse} becomes a Bone Construct that fights for you for 15 seconds, 8 of them at first and 2 more every three gem levels. Big bodies make more than one."
    }
   ],
   "note": "The numbers count the spikes and nothing else. The Bone Constructs do their own damage, and this page doesn’t have it yet. On a boss there may be no bodies to use, so the spikes are what you can count on there."

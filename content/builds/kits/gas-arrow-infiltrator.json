@@ -1,0 +1,33 @@
+{
+ "level": 50,
+ "sets": [
+  {
+   "main": "The Flame of Hope",
+   "off": "Quiver"
+  }
+ ],
+ "wear": [],
+ "gems": {
+  "Gas Arrow": [
+   "Elemental Penetration",
+   "Concentrated Area",
+   "Fire Attunement",
+   "Elemental Armament II",
+   "Deliberation"
+  ]
+ },
+ "needs": [
+  {
+   "by": "Gas Arrow",
+   "need": "a Detonator Skill to set its cloud off",
+   "word": "detonator",
+   "from": [
+    "Leave No Trace"
+   ]
+  }
+ ],
+ "spirit": [],
+ "sources": [
+  "No guide notes. The Flame of Hope is held because it alone gives Blazing Vortex (concept/lists/pieces.json), which both loops press and 67% of Infiltrators use; it asks for level 50. Supports as the build's own sums count them (tools/sums/builds/gas-arrow-infiltrator.json), which still hold a rare bow and no quiver. What sets the gas off: Gas Arrow's wording (\"The cloud will detonate if hit by a Detonator Skill\"), Leave No Trace's (\"Non-Persistent Area Fire Skills are Detonators\") and the tags in data/game-rules.json: Gas Arrow is AoE and Fire, Blazing Vortex is tagged Physical and is neither Fire nor a Detonator, Fire Trap is a Detonator. Nobody has tried it in the game."
+ ]
+}

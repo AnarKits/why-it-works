@@ -1,0 +1,41 @@
+{
+ "level": 45,
+ "sets": [
+  {
+   "main": "Staff",
+   "off": null,
+   "alt": [
+    {
+     "main": "Wand",
+     "off": "Focus"
+    }
+   ]
+  }
+ ],
+ "wear": [
+  {
+   "slot": "Helmet",
+   "item": "Radiant Grief"
+  },
+  {
+   "slot": "Ring 1",
+   "item": "Blackflame"
+  },
+  {
+   "slot": "Belt",
+   "item": "Solerai's Radiance"
+  }
+ ],
+ "gems": {},
+ "spirit": [],
+ "needs": [
+  {
+   "by": "Incinerate",
+   "need": "a Fire Infusion",
+   "skip": "a bonus the build does not use: nothing in it leaves an Infusion"
+  }
+ ],
+ "sources": [
+  "Weapon, a judgement: no skill here asks for a weapon (Contagion, Elemental Weakness and Incinerate are spells; Radiance comes with the helmet), and the page asked for one that adds levels to Fire Skills. No rare weapon has that line; the nearest, +Level of all Fire Spell Skills, rolls on staves and wands only (Path of Building, Data/ModItem.lua, GlobalFireSpellGemsLevel...Prefix). The focus beside the wand is what the game lets a wand take there; the page never named it. The three uniques: each one's own wording and slot; the page's level, 45, is the belt's. Radiance: Path of Building's data gives it no Spirit to keep. No sums exist for this build."
+ ]
+}

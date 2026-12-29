@@ -1,0 +1,38 @@
+{
+ "level": 40,
+ "sets": [
+  {
+   "main": "Sceptre",
+   "off": "Crest Shield"
+  }
+ ],
+ "wear": [],
+ "gems": {},
+ "also": [
+  "Unearth",
+  "Vulnerability"
+ ],
+ "needs": [
+  {
+   "by": "Unearth",
+   "need": "Corpses",
+   "from": [
+    "slain enemies"
+   ]
+  },
+  {
+   "by": "Pain Offering",
+   "need": "a Skeleton",
+   "word": "skelet",
+   "from": [
+    "Sceptre"
+   ]
+  }
+ ],
+ "spirit": [
+  "Ravenous Swarm"
+ ],
+ "sources": [
+  "MetaRoad’s Minion Army Infernalist guide (26 December 2026): a sceptre throughout, a Crest Shield beside it in maps, Unearth on Corpses, Vulnerability then Pain Offering on bosses. Tiers, Spirit and wording from the game’s data"
+ ]
+}

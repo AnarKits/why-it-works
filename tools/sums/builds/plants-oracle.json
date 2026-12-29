@@ -1,0 +1,141 @@
+{
+ "id": "plants-oracle",
+ "class": "Druid",
+ "skill": "Entangle",
+ "weaponWord": "staff",
+ "levels": {
+  "41": {
+   "gemLevel": 11,
+   "mods": [
+    "+450 to maximum Life",
+    "+150 to maximum Mana",
+    "40% increased Mana Regeneration Rate"
+   ],
+   "items": {
+    "Weapon 1": "Rarity: RARE\nPlain Staff\nChiming Staff\nImplicits: 0\n44% more Spell Damage\n+2 to Level of all Physical Spell Skills\n19% increased Cast Speed"
+   },
+   "search": {
+    "category": "weapon.staff",
+    "rarity": "nonunique",
+    "stats": [
+     [
+      "explicit.stat_1600707273",
+      2
+     ],
+     [
+      "explicit.stat_2886964002",
+      44
+     ],
+     [
+      "explicit.stat_2891184298",
+      19
+     ]
+    ]
+   }
+  },
+  "52": {
+   "gemLevel": 13,
+   "mods": [
+    "+650 to maximum Life",
+    "+225 to maximum Mana",
+    "40% increased Mana Regeneration Rate"
+   ],
+   "items": {
+    "Weapon 1": "Rarity: RARE\nPlain Staff\nChiming Staff\nImplicits: 0\n51% more Spell Damage\n+2 to Level of all Physical Spell Skills\n24% increased Cast Speed"
+   },
+   "search": {
+    "category": "weapon.staff",
+    "rarity": "nonunique",
+    "stats": [
+     [
+      "explicit.stat_1600707273",
+      2
+     ],
+     [
+      "explicit.stat_2886964002",
+      51
+     ],
+     [
+      "explicit.stat_2891184298",
+      24
+     ]
+    ]
+   }
+  },
+  "65": {
+   "gemLevel": 14,
+   "mods": [
+    "+900 to maximum Life",
+    "+300 to maximum Mana",
+    "40% increased Mana Regeneration Rate"
+   ],
+   "items": {
+    "Weapon 1": "Rarity: RARE\nPlain Staff\nChiming Staff\nImplicits: 0\n58% more Spell Damage\n+2 to Level of all Physical Spell Skills\n29% increased Cast Speed"
+   },
+   "search": {
+    "category": "weapon.staff",
+    "rarity": "nonunique",
+    "stats": [
+     [
+      "explicit.stat_1600707273",
+      2
+     ],
+     [
+      "explicit.stat_2886964002",
+      58
+     ],
+     [
+      "explicit.stat_2891184298",
+      29
+     ]
+    ]
+   }
+  }
+ },
+ "steps": [
+  {
+   "kind": "item",
+   "slot": "Weapon 1",
+   "name": "A staff made for it",
+   "id": "weapon"
+  },
+  {
+   "kind": "support",
+   "name": "Rapid Casting II"
+  },
+  {
+   "kind": "support",
+   "name": "Heft"
+  },
+  {
+   "kind": "support",
+   "name": "Physical Mastery"
+  },
+  {
+   "kind": "support",
+   "name": "Zenith II"
+  },
+  {
+   "kind": "support",
+   "name": "Accelerated Growth"
+  },
+  {
+   "kind": "passive",
+   "name": "Guardian of the Wilds"
+  },
+  {
+   "kind": "passive",
+   "name": "Harbinger of Disaster"
+  },
+  {
+   "kind": "passive",
+   "name": "Lasting Incantations"
+  },
+  {
+   "kind": "passive",
+   "name": "Sturdy Mind"
+  }
+ ],
+ "part": 1,
+ "ownJob": true
+}

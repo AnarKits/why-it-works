@@ -1,0 +1,42 @@
+{
+ "level": 58,
+ "sets": [
+  {
+   "main": "Staff",
+   "off": null
+  }
+ ],
+ "wear": [],
+ "optional": [
+  {
+   "item": "Screamcatcher",
+   "why": "more Physical damage for the plants, but you deal no Elemental damage"
+  }
+ ],
+ "gems": {
+  "Entangle": [
+   "Rapid Casting II",
+   "Heft",
+   "Physical Mastery",
+   "Zenith II",
+   "Accelerated Growth"
+  ]
+ },
+ "needs": [
+  {
+   "by": "Cast on Critical",
+   "need": "Critical Hits",
+   "word": "critical",
+   "from": [
+    "Forced Outcome"
+   ]
+  }
+ ],
+ "spirit": [
+  "Cast on Critical"
+ ],
+ "spiritFrom": "the rest from a body armour with Spirit",
+ "sources": [
+  "MetaRoad’s Plants Cast on Critical Oracle guide (26 December 2026), its Cheap Endgame step: a rare staff, a body armour with Spirit and these five supports. Tiers, Spirit and wording from the game’s data"
+ ]
+}

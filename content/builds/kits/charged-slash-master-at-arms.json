@@ -1,0 +1,63 @@
+{
+ "level": 41,
+ "sets": [
+  {
+   "main": "Two Hand Sword",
+   "off": null,
+   "skills": [
+    "Bloodied Blade",
+    "Charged Slash",
+    "Eviscerate"
+   ]
+  },
+  {
+   "main": "Greentusk",
+   "off": "Greentusk",
+   "skills": [
+    "Engage"
+   ]
+  }
+ ],
+ "wear": [],
+ "gems": {
+  "Charged Slash": [
+   "Elemental Armament II",
+   "Ancestral Call II",
+   "Lightning Attunement",
+   "Close Combat II",
+   "Rapid Attacks II"
+  ]
+ },
+ "needs": [
+  {
+   "by": "Engage",
+   "need": "a Parried enemy",
+   "from": [
+    "Greentusk"
+   ]
+  },
+  {
+   "by": "Eviscerate",
+   "need": "Frenzy Charges",
+   "from": [
+    "Engage"
+   ]
+  },
+  {
+   "by": "Bloodied Blade",
+   "need": "Frenzy Charges",
+   "skip": "held for Ready Stance; spending a charge only adds the bleeding explosion"
+  },
+  {
+   "by": "Bloodied Blade",
+   "need": "a Parried enemy",
+   "skip": "held for Ready Stance; using up Parried only adds the bleeding explosion"
+  }
+ ],
+ "spirit": [
+  "War Banner"
+ ],
+ "sources": [
+  "metaroad.gg guide, read 29 Dec 2026 (notes): its second stage, “Upgraded: Eviscerate for bosses”: a two-handed sword in Weapon Set 1, two Greentusk in Weapon Set 2 for Engage, Pit Fighter for Blood of the Arena, no keystone. Wording and weapon lines: data/game-rules.json and concept/lists/pieces.json"
+ ]
+}

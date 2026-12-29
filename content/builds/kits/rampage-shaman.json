@@ -1,0 +1,45 @@
+{
+ "level": 56,
+ "sets": [
+  {
+   "main": "Talisman",
+   "off": null
+  }
+ ],
+ "wear": [
+  {
+   "slot": "Ring 1",
+   "item": "Polcirkeln"
+  },
+  {
+   "slot": "Amulet",
+   "item": "Defiance of Destiny"
+  }
+ ],
+ "gems": {
+  "Rampage": [
+   "Concentrated Area",
+   "Aftershock I",
+   "Chaos Attunement",
+   "Heightened Accuracy I"
+  ],
+  "Lunar Assault": [
+   "Bhatair's Vengeance"
+  ]
+ },
+ "spirit": [
+  "Herald of Ice"
+ ],
+ "needs": [
+  {
+   "by": "Rampage",
+   "need": "Rage",
+   "from": [
+    "Furious Wellspring"
+   ]
+  }
+ ],
+ "sources": [
+  "Weapon: the Rampage sums (tools/sums/jobs/rampage.json: a talisman alone). Supports: the page's own four for Rampage, and Bhatair's Vengeance in Lunar Assault as the build's text has it, each checked to fit; the sums' fifth, Brutality II, is left out (it halves the Elemental damage the build's text leans on). Polcirkeln and Defiance of Destiny: the build's text rests on both (shattering what is only Chilled; Life back before each hit); the page's level, 56, is the amulet's. Rage: the game's wording of Rampage and Furious Wellspring."
+ ]
+}

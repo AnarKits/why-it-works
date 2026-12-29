@@ -1,1 +1,152 @@
-{"id": "glacial-lance-tactician", "class": "Mercenary", "skill": "Glacial Lance", "weaponWord": "spear", "levels": {"41": {"gemLevel": 11, "mods": ["+450 to maximum Life", "+150 to maximum Mana", "40% increased Mana Regeneration Rate"], "items": {"Weapon 1": "Rarity: RARE\nStand-in Weapon\nBroad Spear\nImplicits: 0\n65% increased Physical Damage\nAdds 6 to 11 Physical Damage\n14% increased Attack Speed"}, "base": "Broad Spear", "search": {"category": "weapon.spear", "rarity": "nonunique", "stats": [["explicit.stat_1509134228", 65.0], ["explicit.stat_1940865751", 8.5], ["explicit.stat_210067635", 14.0]]}}, "52": {"gemLevel": 13, "mods": ["+650 to maximum Life", "+225 to maximum Mana", "40% increased Mana Regeneration Rate"], "items": {"Weapon 1": "Rarity: RARE\nStand-in Weapon\nSeaglass Spear\nImplicits: 0\n85% increased Physical Damage\nAdds 8 to 14 Physical Damage\n17% increased Attack Speed"}, "base": "Seaglass Spear", "search": {"category": "weapon.spear", "rarity": "nonunique", "stats": [["explicit.stat_1509134228", 85.0], ["explicit.stat_1940865751", 11.0], ["explicit.stat_210067635", 17.0]]}}, "65": {"gemLevel": 14, "mods": ["+900 to maximum Life", "+300 to maximum Mana", "40% increased Mana Regeneration Rate"], "items": {"Weapon 1": "Rarity: RARE\nStand-in Weapon\nMassive Spear\nImplicits: 0\n110% increased Physical Damage\nAdds 16 to 28 Physical Damage\n20% increased Attack Speed"}, "base": "Massive Spear", "search": {"category": "weapon.spear", "rarity": "nonunique", "stats": [["explicit.stat_1509134228", 110.0], ["explicit.stat_1940865751", 22.0], ["explicit.stat_210067635", 20.0]]}}}, "steps": [{"kind": "item", "slot": "Weapon 1", "name": "A spear with Physical Damage", "id": "weapon"}, {"kind": "support", "name": "Elemental Penetration"}, {"kind": "support", "name": "Cold Attunement"}, {"kind": "support", "name": "Deliberation"}, {"kind": "support", "name": "Chaos Attunement"}, {"kind": "passive", "name": "Heavy Ammunition"}, {"kind": "passive", "name": "Careful Aim"}, {"kind": "passive", "name": "Ricochet"}, {"kind": "passive", "name": "Unerring Impact"}, {"kind": "passive", "name": "Primal Instinct"}, {"kind": "support", "name": "Elemental Armament II"}]}
+{
+ "id": "glacial-lance-tactician",
+ "class": "Mercenary",
+ "skill": "Glacial Lance",
+ "weaponWord": "spear",
+ "levels": {
+  "41": {
+   "gemLevel": 11,
+   "mods": [
+    "+450 to maximum Life",
+    "+150 to maximum Mana",
+    "40% increased Mana Regeneration Rate"
+   ],
+   "items": {
+    "Weapon 1": "Rarity: RARE\nStand-in Weapon\nBroad Spear\nImplicits: 0\n65% increased Physical Damage\nAdds 6 to 11 Physical Damage\n14% increased Attack Speed",
+    "Weapon 2": "Rarity: RARE\nPlain Sceptre\nRattling Sceptre\nImplicits: 0"
+   },
+   "base": "Broad Spear",
+   "search": {
+    "category": "weapon.spear",
+    "rarity": "nonunique",
+    "stats": [
+     [
+      "explicit.stat_1509134228",
+      65.0
+     ],
+     [
+      "explicit.stat_1940865751",
+      8.5
+     ],
+     [
+      "explicit.stat_210067635",
+      14.0
+     ]
+    ]
+   }
+  },
+  "52": {
+   "gemLevel": 13,
+   "mods": [
+    "+650 to maximum Life",
+    "+225 to maximum Mana",
+    "40% increased Mana Regeneration Rate"
+   ],
+   "items": {
+    "Weapon 1": "Rarity: RARE\nStand-in Weapon\nSwift Spear\nImplicits: 0\n85% increased Physical Damage\nAdds 8 to 14 Physical Damage\n17% increased Attack Speed",
+    "Weapon 2": "Rarity: RARE\nPlain Sceptre\nRattling Sceptre\nImplicits: 0"
+   },
+   "base": "Swift Spear",
+   "search": {
+    "category": "weapon.spear",
+    "rarity": "nonunique",
+    "stats": [
+     [
+      "explicit.stat_1509134228",
+      85.0
+     ],
+     [
+      "explicit.stat_1940865751",
+      11.0
+     ],
+     [
+      "explicit.stat_210067635",
+      17.0
+     ]
+    ]
+   }
+  },
+  "65": {
+   "gemLevel": 14,
+   "mods": [
+    "+900 to maximum Life",
+    "+300 to maximum Mana",
+    "40% increased Mana Regeneration Rate"
+   ],
+   "items": {
+    "Weapon 1": "Rarity: RARE\nStand-in Weapon\nMassive Spear\nImplicits: 0\n110% increased Physical Damage\nAdds 16 to 28 Physical Damage\n20% increased Attack Speed",
+    "Weapon 2": "Rarity: RARE\nPlain Sceptre\nRattling Sceptre\nImplicits: 0"
+   },
+   "base": "Massive Spear",
+   "search": {
+    "category": "weapon.spear",
+    "rarity": "nonunique",
+    "stats": [
+     [
+      "explicit.stat_1509134228",
+      110.0
+     ],
+     [
+      "explicit.stat_1940865751",
+      22.0
+     ],
+     [
+      "explicit.stat_210067635",
+      20.0
+     ]
+    ]
+   }
+  }
+ },
+ "steps": [
+  {
+   "kind": "item",
+   "slot": "Weapon 1",
+   "name": "A spear with Physical Damage",
+   "id": "weapon"
+  },
+  {
+   "kind": "item",
+   "slot": "Weapon 2",
+   "name": "A plain sceptre",
+   "id": "offhand"
+  },
+  {
+   "kind": "support",
+   "name": "Elemental Armament II"
+  },
+  {
+   "kind": "support",
+   "name": "Magnified Area II"
+  },
+  {
+   "kind": "support",
+   "name": "Retreat III"
+  },
+  {
+   "kind": "support",
+   "name": "Close Combat II"
+  },
+  {
+   "kind": "passive",
+   "name": "Heavy Ammunition"
+  },
+  {
+   "kind": "passive",
+   "name": "Careful Aim"
+  },
+  {
+   "kind": "passive",
+   "name": "Ricochet"
+  },
+  {
+   "kind": "passive",
+   "name": "Unerring Impact"
+  },
+  {
+   "kind": "passive",
+   "name": "Honed Instincts"
+  }
+ ],
+ "ownJob": true
+}

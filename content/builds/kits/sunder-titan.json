@@ -1,0 +1,38 @@
+{
+ "level": 31,
+ "sets": [
+  {
+   "main": "Two Hand Mace",
+   "off": null
+  }
+ ],
+ "wear": [],
+ "gems": {
+  "Sunder": [
+   "Concentrated Area",
+   "Brutality II",
+   "Aftershock I",
+   "Chaos Attunement",
+   "Heightened Accuracy I"
+  ]
+ },
+ "needs": [
+  {
+   "by": "Sunder",
+   "need": "Fully Broken Armour",
+   "skip": "a bonus the build has no way to get: nothing it presses, sockets or takes breaks Armour, and the wave hits without it"
+  },
+  {
+   "by": "Infernal Cry",
+   "need": "Endurance Charges",
+   "skip": "a charge only lets you shout again before the cooldown is over, and the build gains none"
+  }
+ ],
+ "later": [
+  "Mysterious Lineage"
+ ],
+ "spirit": [],
+ "sources": [
+  "No guide notes. Held and socketed as the Sunder page's sums count them (tools/sums/jobs/sunder.json: a two-handed mace, the same five supports). Mysterious Lineage: the four passives cost 10 points, because Hulking Form lies behind Colossal Capacity (data/game-rules.json), and data/sums/treeasc/sunder.json leaves the same one out. Needs: the wording of Sunder and Infernal Cry (concept/lists/pieces.json); nothing the build presses, sockets or takes, and no passive in data/sums/tree/sunder.json, breaks Armour or gives an Endurance Charge. Level: Sunder and Forge Hammer are Tier 9 (level 31)."
+ ]
+}

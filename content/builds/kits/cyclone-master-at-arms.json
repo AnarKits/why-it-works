@@ -1,0 +1,90 @@
+{
+ "level": 31,
+ "sets": [
+  {
+   "main": "Two Hand Sword",
+   "off": null,
+   "skills": [
+    "Cyclone",
+    "Herald of Blood"
+   ]
+  },
+  {
+   "main": "One Hand Sword",
+   "off": "Greentusk",
+   "skills": [
+    "Engage",
+    "Gladiator's Prowess"
+   ],
+   "alt": [
+    {
+     "main": "Greentusk",
+     "off": "Greentusk"
+    }
+   ]
+  }
+ ],
+ "wear": [
+  {
+   "slot": "Boots",
+   "item": "Wake of Destruction"
+  }
+ ],
+ "optional": [
+  {
+   "item": "Ryslatha's Coil",
+   "why": "a belt for later: a higher top to your Physical hits, and a lower bottom"
+  },
+  {
+   "item": "Blood Price",
+   "why": "a helmet for later, from level 51: with its Blood Magic your skills cost Life, not Mana"
+  }
+ ],
+ "gems": {
+  "Cyclone": [
+   "Burgeon II",
+   "Close Combat II",
+   "Heavy Swing",
+   "Heft"
+  ]
+ },
+ "needs": [
+  {
+   "by": "Gladiator's Prowess",
+   "need": "a Parried enemy",
+   "from": [
+    "Greentusk"
+   ]
+  },
+  {
+   "by": "Gladiator's Prowess",
+   "need": "Frenzy Charges",
+   "skip": "it spends one if it can, and a Parried enemy is enough for Blood Stance"
+  },
+  {
+   "by": "Engage",
+   "need": "a Parried enemy",
+   "from": [
+    "Greentusk"
+   ]
+  },
+  {
+   "by": "Herald of Blood",
+   "need": "Blood Loss",
+   "from": [
+    "Blood of the Arena"
+   ]
+  },
+  {
+   "by": "Herald of Blood",
+   "need": "Bleeding",
+   "skip": "it goes off on Blood Loss, which Blood of the Arena brings"
+  }
+ ],
+ "spirit": [
+  "Herald of Blood"
+ ],
+ "sources": [
+  "Duelist Master at Arms leveling metaroad.gg guide, read 29 Dec 2026: Cyclone with one two-handed sword, Engage and Gladiator's Prowess with Greentusk and another one-handed sword, the boots, and the supports of its last stage. Levels, fits and wording from data/game-rules.json and concept/lists/pieces.json."
+ ]
+}

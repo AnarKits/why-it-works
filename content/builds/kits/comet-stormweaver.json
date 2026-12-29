@@ -1,0 +1,59 @@
+{
+ "level": 41,
+ "sets": [
+  {
+   "main": "Staff",
+   "off": null
+  }
+ ],
+ "wear": [],
+ "gems": {
+  "Comet": [
+   "Elemental Penetration",
+   "Concentrated Area",
+   "Elemental Focus",
+   "Chaos Attunement",
+   "Considered Casting"
+  ]
+ },
+ "spirit": [],
+ "needs": [
+  {
+   "by": "Comet",
+   "need": "a Fire Infusion",
+   "from": [
+    "Refracted Infusion"
+   ]
+  },
+  {
+   "by": "Firestorm",
+   "need": "an Elemental Infusion",
+   "from": [
+    "Frost Bomb",
+    "Snap",
+    "Refracted Infusion"
+   ]
+  },
+  {
+   "by": "Snap",
+   "need": "a Frozen enemy",
+   "word": "cold",
+   "from": [
+    "Frost Bomb"
+   ]
+  },
+  {
+   "by": "Snap",
+   "need": "an Ignited enemy",
+   "skip": "Snap takes any one of the three, and this build brings the Freeze"
+  },
+  {
+   "by": "Snap",
+   "need": "a Shocked enemy",
+   "skip": "Snap takes any one of the three, and this build brings the Freeze"
+  }
+ ],
+ "sources": [
+  "Weapon and supports: the Comet sums (tools/sums/jobs/comet.json: a staff, the same five supports). Needs: the game's wording of Comet, Firestorm, Snap, Frost Bomb and Refracted Infusion, and its glossary on Freeze (Cold damage from Hits builds it up) and on Elemental Infusions. Refracted Infusion adds a second, different Infusion to each one picked up; the game does not say which kind, so the Fire one is not sure. Elemental Focus stops Comet's own Freeze, so the Freeze that Snap spends is Frost Bomb's. Level: Comet and Firestorm are Tier 11 (level 41)."
+ ]
+}

@@ -108,16 +108,9 @@
    ]
   },
   {
-   "id": "evasion_and_energy_shield27",
-   "level_interval": [
-    16,
-    100
-   ]
-  },
-  {
    "id": "attributes28",
    "level_interval": [
-    23,
+    22,
     100
    ],
    "additional_text": "Allocate Strength"
@@ -125,7 +118,7 @@
   {
    "id": "intelligence7",
    "level_interval": [
-    23,
+    22,
     100
    ],
    "additional_text": "Allocate Strength"
@@ -133,7 +126,7 @@
   {
    "id": "attributes41",
    "level_interval": [
-    23,
+    22,
     100
    ],
    "additional_text": "Allocate Strength"
@@ -141,7 +134,7 @@
   {
    "id": "intelligence25",
    "level_interval": [
-    23,
+    22,
     100
    ],
    "additional_text": "Allocate Dexterity"
@@ -149,7 +142,7 @@
   {
    "id": "dexterity9",
    "level_interval": [
-    23,
+    22,
     100
    ],
    "additional_text": "Allocate Dexterity"
@@ -157,15 +150,15 @@
   {
    "id": "dexterity7",
    "level_interval": [
-    23,
+    22,
     100
    ],
-   "additional_text": "Allocate Intelligence"
+   "additional_text": "Allocate Dexterity"
   },
   {
    "id": "intelligence67",
    "level_interval": [
-    23,
+    22,
     100
    ],
    "additional_text": "Allocate Dexterity"
@@ -173,7 +166,7 @@
   {
    "id": "attributes12",
    "level_interval": [
-    23,
+    22,
     100
    ],
    "additional_text": "Allocate Dexterity"
@@ -181,28 +174,28 @@
   {
    "id": "mana23",
    "level_interval": [
-    23,
+    22,
     100
    ]
   },
   {
    "id": "mana14",
    "level_interval": [
-    23,
+    22,
     100
    ]
   },
   {
    "id": "mana19",
    "level_interval": [
-    23,
+    22,
     100
    ]
   },
   {
    "id": "intelligence68",
    "level_interval": [
-    29,
+    28,
     100
    ],
    "additional_text": "Allocate Strength"
@@ -210,7 +203,7 @@
   {
    "id": "intelligence69",
    "level_interval": [
-    29,
+    28,
     100
    ],
    "additional_text": "Allocate Dexterity"
@@ -218,35 +211,35 @@
   {
    "id": "cold65",
    "level_interval": [
-    29,
+    28,
     100
    ]
   },
   {
    "id": "cold63",
    "level_interval": [
-    29,
+    28,
     100
    ]
   },
   {
    "id": "cold64__",
    "level_interval": [
-    29,
+    28,
     100
    ]
   },
   {
    "id": "cold69_",
    "level_interval": [
-    29,
+    28,
     100
    ]
   },
   {
    "id": "attributes86",
    "level_interval": [
-    35,
+    34,
     100
    ],
    "additional_text": "Allocate Dexterity"
@@ -254,7 +247,7 @@
   {
    "id": "attributes1",
    "level_interval": [
-    35,
+    34,
     100
    ],
    "additional_text": "Allocate Strength"
@@ -262,7 +255,7 @@
   {
    "id": "intelligence60",
    "level_interval": [
-    35,
+    34,
     100
    ],
    "additional_text": "Allocate Strength"
@@ -270,7 +263,7 @@
   {
    "id": "intelligence59",
    "level_interval": [
-    35,
+    34,
     100
    ],
    "additional_text": "Allocate Dexterity"
@@ -278,7 +271,7 @@
   {
    "id": "intelligence58",
    "level_interval": [
-    35,
+    34,
     100
    ],
    "additional_text": "Allocate Dexterity"
@@ -286,7 +279,7 @@
   {
    "id": "intelligence45",
    "level_interval": [
-    35,
+    34,
     100
    ],
    "additional_text": "Allocate Dexterity"
@@ -294,70 +287,84 @@
   {
    "id": "cold7",
    "level_interval": [
-    35,
+    34,
     100
    ]
   },
   {
    "id": "cold13",
    "level_interval": [
-    35,
+    34,
     100
    ]
   },
   {
    "id": "cold12",
    "level_interval": [
-    35,
+    34,
     100
    ]
   },
   {
    "id": "cold_penetration26",
    "level_interval": [
-    35,
-    100
-   ]
-  },
-  {
-   "id": "evasion_and_energy_shield16",
-   "level_interval": [
-    38,
-    100
-   ]
-  },
-  {
-   "id": "evasion_and_energy_shield10",
-   "level_interval": [
-    38,
-    100
-   ]
-  },
-  {
-   "id": "evasion_and_energy_shield9_",
-   "level_interval": [
-    38,
+    34,
     100
    ]
   },
   {
    "id": "evasion_and_energy_shield5",
    "level_interval": [
-    41,
+    38,
     100
    ]
   },
   {
    "id": "evasion_and_energy_shield8",
    "level_interval": [
-    41,
+    38,
     100
    ]
   },
   {
    "id": "evasion_and_energy_shield22",
    "level_interval": [
+    38,
+    100
+   ]
+  },
+  {
+   "id": "evasion_and_energy_shield7",
+   "level_interval": [
+    38,
+    100
+   ]
+  },
+  {
+   "id": "evasion_and_energy_shield16",
+   "level_interval": [
+    40,
+    100
+   ]
+  },
+  {
+   "id": "evasion_and_energy_shield10",
+   "level_interval": [
+    40,
+    100
+   ]
+  },
+  {
+   "id": "evasion_and_energy_shield27",
+   "level_interval": [
     41,
+    100
+   ]
+  },
+  {
+   "id": "evasion_and_energy_shield17",
+   "level_interval": [
+    42,
     100
    ]
   },
@@ -399,14 +406,14 @@
    ]
   },
   {
-   "id": "intelligence102",
+   "id": "intelligence103",
    "level_interval": [
     46,
     100
    ]
   },
   {
-   "id": "energy_shield46_",
+   "id": "energy_shield44",
    "level_interval": [
     46,
     100
@@ -422,77 +429,28 @@
   {
    "id": "evasion_and_energy_shield11",
    "level_interval": [
-    46,
-    100
-   ]
-  },
-  {
-   "id": "evasion_and_energy_shield17",
-   "level_interval": [
     47,
     100
    ]
   },
   {
-   "id": "evasion_and_energy_shield7",
+   "id": "evasion_and_energy_shield9_",
    "level_interval": [
     48,
     100
    ]
   },
   {
-   "id": "energy_shield22",
+   "id": "energy_shield46_",
    "level_interval": [
-    50,
-    100
-   ]
-  },
-  {
-   "id": "energy_shield9",
-   "level_interval": [
-    50,
-    100
-   ]
-  },
-  {
-   "id": "energy_shield44",
-   "level_interval": [
-    51,
-    100
-   ]
-  },
-  {
-   "id": "evasion_and_energy_shield1",
-   "level_interval": [
-    54,
-    100
-   ]
-  },
-  {
-   "id": "evasion_and_energy_shield3",
-   "level_interval": [
-    54,
-    100
-   ]
-  },
-  {
-   "id": "evasion_and_energy_shield2",
-   "level_interval": [
-    54,
-    100
-   ]
-  },
-  {
-   "id": "evasion_and_energy_shield4",
-   "level_interval": [
-    54,
+    49,
     100
    ]
   },
   {
    "id": "intelligence52",
    "level_interval": [
-    57,
+    54,
     100
    ],
    "additional_text": "Allocate Dexterity"
@@ -500,7 +458,7 @@
   {
    "id": "intelligence51",
    "level_interval": [
-    57,
+    54,
     100
    ],
    "additional_text": "Allocate Dexterity"
@@ -508,43 +466,50 @@
   {
    "id": "cold57",
    "level_interval": [
-    57,
+    54,
     100
    ]
   },
   {
    "id": "cold56",
    "level_interval": [
-    57,
+    54,
     100
    ]
   },
   {
    "id": "cold55",
    "level_interval": [
-    57,
+    54,
     100
    ]
   },
   {
    "id": "cold59",
    "level_interval": [
-    57,
+    54,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield9",
+   "level_interval": [
+    54,
     100
    ]
   },
   {
    "id": "attributes83",
    "level_interval": [
-    62,
+    61,
     100
    ],
-   "additional_text": "Allocate Intelligence"
+   "additional_text": "Allocate Dexterity"
   },
   {
    "id": "attributes13",
    "level_interval": [
-    62,
+    61,
     100
    ],
    "additional_text": "Allocate Dexterity"
@@ -552,7 +517,7 @@
   {
    "id": "attributes14",
    "level_interval": [
-    62,
+    61,
     100
    ],
    "additional_text": "Allocate Strength"
@@ -560,7 +525,7 @@
   {
    "id": "intelligence49",
    "level_interval": [
-    62,
+    61,
     100
    ],
    "additional_text": "Allocate Strength"
@@ -568,64 +533,71 @@
   {
    "id": "intelligence2",
    "level_interval": [
-    62,
+    61,
     100
    ],
-   "additional_text": "Allocate Intelligence"
+   "additional_text": "Allocate Dexterity"
   },
   {
    "id": "energy_shield42__",
    "level_interval": [
-    62,
+    61,
     100
    ]
   },
   {
    "id": "energy_shield43",
    "level_interval": [
-    62,
+    61,
     100
    ]
   },
   {
    "id": "energy_shield38",
    "level_interval": [
-    62,
+    61,
     100
    ]
   },
   {
    "id": "energy_shield41",
    "level_interval": [
-    62,
+    61,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield29",
+   "level_interval": [
+    61,
     100
    ]
   },
   {
    "id": "mana_regeneration35",
    "level_interval": [
-    65,
+    62,
     100
    ]
   },
   {
    "id": "mana_regeneration37",
    "level_interval": [
-    65,
+    62,
     100
    ]
   },
   {
    "id": "mana_regeneration36_",
    "level_interval": [
-    65,
+    62,
     100
    ]
   },
   {
    "id": "damage_from_mana10",
    "level_interval": [
-    65,
+    62,
     100
    ]
   },
@@ -645,6 +617,35 @@
   },
   {
    "id": "elemental39",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "attributes33",
+   "level_interval": [
+    65,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "mana28",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "damage_from_mana2",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "damage_from_mana1",
    "level_interval": [
     65,
     100

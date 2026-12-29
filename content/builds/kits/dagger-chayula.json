@@ -1,0 +1,30 @@
+{
+ "level": 22,
+ "sets": [
+  {
+   "main": "Dagger",
+   "off": "Dagger"
+  }
+ ],
+ "wear": [],
+ "gems": {
+  "Shroud": [
+   "Conceal"
+  ]
+ },
+ "needs": [
+  {
+   "by": "Whirling Blades",
+   "need": "Darkness",
+   "from": [
+    "Conceal"
+   ]
+  }
+ ],
+ "spirit": [
+  "Herald of Chayula"
+ ],
+ "sources": [
+  "No guide notes. Two daggers as the page had them: Shroud and Whirling Blades ask for a Dagger (data/game-rules.json). Herald of Chayula comes from Herald of the Dreamer; what it keeps of Spirit is not in the data. Darkness: Conceal's own wording (\"Gain 10 Darkness when you enter Stealth with Supported Skills\"), the way the Whirling Blades Infiltrator page runs it in Shroud. Nothing else the build lists gives Darkness, and the count of players does not show support gems. Level: Whirling Blades is Tier 7 (level 22)."
+ ]
+}

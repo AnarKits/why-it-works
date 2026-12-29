@@ -14,8 +14,6 @@
      "Eviscerate"
     ]
    },
-   "swaps": 1,
-   "level": 42,
    "best": [
     "Fast maps",
     "Dense packs"
@@ -54,15 +52,6 @@
     "solo": "usual"
    },
    "main": "Eviscerate",
-   "gems": [
-    "Close Combat II",
-    "Heightened Charges",
-    "Vampirism",
-    "Rageforged II"
-   ],
-   "items": [
-    "Greentusk"
-   ],
    "guide": [
     "https://metaroad.gg/poe2/build-guides/eviscerate-master-at-arms-build-guide"
    ],
@@ -82,17 +71,15 @@
      "Charged Slash"
     ],
     "boss": [
-     "Bloodied Blade",
-     "Charged Slash",
      "Engage",
-     "Eviscerate"
+     "Eviscerate",
+     "Bloodied Blade",
+     "Charged Slash"
     ]
    },
-   "swaps": 1,
-   "level": null,
    "best": [
-    "One attack for packs",
-    "Rare gear only"
+    "Lightning that chains through packs",
+    "Rare gear is enough for packs"
    ],
    "worst": [
     "Chaos damage on you",
@@ -126,14 +113,6 @@
     "solo": "usual"
    },
    "main": "Charged Slash",
-   "gems": [
-    "Elemental Armament II",
-    "Ancestral Call II",
-    "Lightning Attunement",
-    "Close Combat II",
-    "Rapid Attacks II"
-   ],
-   "items": [],
    "guide": [
     "https://metaroad.gg/poe2/build-guides/charged-slash-master-at-arms-endgame-guide-poe2-10"
    ],
@@ -154,8 +133,6 @@
      "Sunder"
     ]
    },
-   "swaps": 0,
-   "level": null,
    "best": [
     "Huge single hits",
     "Taking hits",
@@ -192,8 +169,6 @@
     "solo": "strong"
    },
    "main": "Sunder",
-   "gems": [],
-   "items": [],
    "guide": [],
    "check": null
   },
@@ -206,8 +181,6 @@
     "pack": [],
     "boss": []
    },
-   "swaps": 0,
-   "level": 55,
    "best": [
     "Letting your squire fight",
     "The very top levels"
@@ -245,31 +218,8 @@
     "solo": "weak"
    },
    "main": null,
-   "gems": [],
-   "items": [
-    "Irongrasp",
-    "Crown of Eyes",
-    "The Hallowed Monarch",
-    "The Fallen Formation"
-   ],
    "guide": [],
-   "check": null,
-   "wornBy": [
-    [
-     "Your squire wears",
-     [
-      "Irongrasp",
-      "Crown of Eyes"
-     ]
-    ],
-    [
-     "You wear",
-     [
-      "The Hallowed Monarch",
-      "The Fallen Formation"
-     ]
-    ]
-   ]
+   "check": null
   },
   "ice-shot-deadeye": {
    "loop": {
@@ -283,8 +233,6 @@
      "Snipe"
     ]
    },
-   "swaps": 0,
-   "level": 15,
    "best": [
     "Killing from range",
     "Moving fast",
@@ -324,14 +272,6 @@
     "solo": "weak"
    },
    "main": "Ice Shot",
-   "gems": [
-    "Ricochet II",
-    "Rapid Attacks II",
-    "Ice Bite II",
-    "Elemental Armament II",
-    "Cold Attunement"
-   ],
-   "items": [],
    "guide": [
     "https://metaroad.gg/poe2/build-guides/ice-shot-deadeye-build-guide"
    ],
@@ -354,8 +294,6 @@
      "Gas Arrow"
     ]
    },
-   "swaps": 0,
-   "level": null,
    "best": [
     "Whole packs at once",
     "Killing from range"
@@ -388,10 +326,6 @@
    "cost": [],
    "ladder": null,
    "main": null,
-   "gems": [],
-   "items": [
-    "The Flame of Hope"
-   ],
    "guide": [],
    "check": null
   },
@@ -410,8 +344,6 @@
      "Shrapnel Trap"
     ]
    },
-   "swaps": 1,
-   "level": 53,
    "best": [
     "Bosses",
     "Killing from Stealth"
@@ -447,16 +379,6 @@
    ],
    "ladder": null,
    "main": "Shrapnel Trap",
-   "gems": [
-    "Rearm II",
-    "Multitrap",
-    "Skitterbots",
-    "Heft",
-    "Brutality II"
-   ],
-   "items": [
-    "Decree of Acuity"
-   ],
    "guide": [
     "https://metaroad.gg/poe2/build-guides/shrapnel-trap-infiltrator-build-guide"
    ],
@@ -469,16 +391,14 @@
   "dagger-chayula": {
    "loop": {
     "pack": [
-     "Whirling Blades",
-     "Shroud"
+     "Shroud",
+     "Whirling Blades"
     ],
     "boss": [
      "Shroud",
      "Whirling Blades"
     ]
    },
-   "swaps": 0,
-   "level": null,
    "best": [
     "Chains of explosions",
     "Speed"
@@ -511,8 +431,6 @@
     "solo": "usual"
    },
    "main": null,
-   "gems": [],
-   "items": [],
    "guide": [],
    "check": null
   },
@@ -529,8 +447,6 @@
      "Plague Bearer"
     ]
    },
-   "swaps": 0,
-   "level": 79,
    "best": [
     "Chains of poison",
     "A burst for bosses"
@@ -567,17 +483,6 @@
    "cost": [],
    "ladder": null,
    "main": "Poisonburst Arrow",
-   "gems": [
-    "Bursting Plague",
-    "Escalating Poison",
-    "Deadly Poison II",
-    "Fork",
-    "Swift Affliction II"
-   ],
-   "items": [
-    "Splinterheart",
-    "Plaguefinger"
-   ],
    "guide": [
     "https://metaroad.gg/poe2/build-guides/poisonburst-arrow-acolyte-of-chayula-build-guide"
    ],
@@ -598,8 +503,6 @@
      "Incendiary Shot"
     ]
    },
-   "swaps": 1,
-   "level": null,
    "best": [
     "Cheap gear",
     "Two buttons"
@@ -635,14 +538,6 @@
    ],
    "ladder": null,
    "main": "Incendiary Shot",
-   "gems": [
-    "Searing Flame III",
-    "Ignite III",
-    "Swift Affliction II",
-    "Fire Attunement",
-    "Elemental Armament II"
-   ],
-   "items": [],
    "guide": [
     "https://metaroad.gg/poe2/build-guides/grenades-gemling-legionnaire-build-guide"
    ],
@@ -662,12 +557,9 @@
     ],
     "boss": [
      "Vulnerability",
-     "Pain Offering",
-     "Unearth"
+     "Pain Offering"
     ]
    },
-   "swaps": 0,
-   "level": 40,
    "best": [
     "Fighting from a safe distance",
     "Bosses"
@@ -702,14 +594,12 @@
    ],
    "ladder": null,
    "main": "Demon Magus",
-   "gems": [],
    "gives": [
     "Thunderstorm",
     "Entangle",
     "Detonate Dead",
     "Living Bomb"
    ],
-   "items": [],
    "guide": [
     "https://metaroad.gg/poe2/build-guides/minion-army-infernalist-build-guide"
    ],
@@ -734,8 +624,6 @@
      "Despair"
     ]
    },
-   "swaps": 0,
-   "level": 22,
    "best": [
     "Few buttons",
     "Staying alive",
@@ -772,10 +660,6 @@
     "solo": "strong"
    },
    "main": "Wild Protector",
-   "gems": [],
-   "items": [
-    "Pale Sovereign's Demand"
-   ],
    "guide": [
     "https://metaroad.gg/poe2/build-guides/minion-army-spirit-walker-build-guide"
    ],
@@ -788,17 +672,13 @@
   "dagger-assassin": {
    "loop": {
     "pack": [
-     "Shroud",
-     "Shadow Assault"
+     "Shroud"
     ],
     "boss": [
      "Shroud",
-     "Eclipse",
-     "Shadow Assault"
+     "Eclipse"
     ]
    },
-   "swaps": 0,
-   "level": null,
    "best": [
     "Bursts from Stealth",
     "Speed"
@@ -834,8 +714,6 @@
     "solo": "weak"
    },
    "main": null,
-   "gems": [],
-   "items": [],
    "guide": [],
    "check": null
   },
@@ -852,8 +730,6 @@
      "Contagion"
     ]
    },
-   "swaps": 0,
-   "level": 31,
    "best": [
     "Staying alive",
     "Hands-off clearing"
@@ -896,16 +772,6 @@
     "solo": "usual"
    },
    "main": "Essence Drain",
-   "gems": [
-    "Deliberation",
-    "Considered Casting",
-    "Chain III",
-    "Swift Affliction II",
-    "Zenith II"
-   ],
-   "items": [
-    "Atziri's Disdain"
-   ],
    "guide": [
     "https://metaroad.gg/poe2/build-guides/essence-drain-contagion-lich-build-guide"
    ],
@@ -928,8 +794,6 @@
      "Firestorm"
     ]
    },
-   "swaps": 0,
-   "level": null,
    "best": [
     "One huge hit",
     "Killing from range"
@@ -963,8 +827,6 @@
    "cost": [],
    "ladder": null,
    "main": "Comet",
-   "gems": [],
-   "items": [],
    "guide": [],
    "check": null
   },
@@ -982,8 +844,6 @@
      "Fire Trap"
     ]
    },
-   "swaps": 0,
-   "level": null,
    "best": [
     "Poison that spreads",
     "Killing from range"
@@ -1016,8 +876,6 @@
    "cost": [],
    "ladder": null,
    "main": null,
-   "gems": [],
-   "items": [],
    "guide": [],
    "check": null
   },
@@ -1034,8 +892,6 @@
      "Whirling Assault"
     ]
    },
-   "swaps": 0,
-   "level": 23,
    "best": [
     "Killing on the move",
     "Dense packs"
@@ -1072,13 +928,6 @@
     "solo": "weak"
    },
    "main": "Whirling Assault",
-   "gems": [
-    "Rage III",
-    "Ancestral Call II",
-    "Efficiency II",
-    "Elemental Armament II"
-   ],
-   "items": [],
    "guide": [
     "https://metaroad.gg/poe2/build-guides/whirling-assault-martial-artist-build-guide"
    ],
@@ -1100,8 +949,6 @@
      "Glacial Lance"
     ]
    },
-   "swaps": 1,
-   "level": null,
    "best": [
     "Bosses",
     "Pinning enemies down",
@@ -1137,16 +984,6 @@
    ],
    "ladder": null,
    "main": "Glacial Lance",
-   "gems": [
-    "Elemental Armament II",
-    "Magnified Area II",
-    "Retreat III",
-    "Close Combat II"
-   ],
-   "items": [
-    "Greentusk",
-    "Riptide"
-   ],
    "guide": [
     "https://metaroad.gg/poe2/build-guides/glacial-lance-tactician-build-guide"
    ],
@@ -1169,8 +1006,6 @@
      "Sunder"
     ]
    },
-   "swaps": 0,
-   "level": 22,
    "best": [
     "Staying alive",
     "Cheap gear",
@@ -1210,12 +1045,6 @@
     "solo": "strong"
    },
    "main": "Shield Wall",
-   "gems": [
-    "Rapid Attacks II",
-    "Heft",
-    "Rageforged II"
-   ],
-   "items": [],
    "guide": [
     "https://metaroad.gg/poe2/build-guides/shield-wall-warbringer-build-guide"
    ],
@@ -1236,8 +1065,6 @@
      "Entangle"
     ]
    },
-   "swaps": 0,
-   "level": null,
    "best": [
     "Huge areas",
     "Close to one button"
@@ -1277,16 +1104,6 @@
     "solo": "weak"
    },
    "main": "Entangle",
-   "gems": [
-    "Unleash",
-    "Brutality II",
-    "Rapid Casting II",
-    "Zenith II",
-    "Heft"
-   ],
-   "items": [
-    "Screamcatcher"
-   ],
    "guide": [
     "https://metaroad.gg/poe2/build-guides/plants-cast-on-critical-oracle-build-guide"
    ],
@@ -1310,8 +1127,6 @@
      "Ruzhan's Gambit"
     ]
    },
-   "swaps": 0,
-   "level": null,
    "best": [
     "Bosses",
     "Staying alive"
@@ -1347,8 +1162,6 @@
    ],
    "ladder": null,
    "main": null,
-   "gems": [],
-   "items": [],
    "guide": [
     "https://metaroad.gg/poe2/build-guides/kelari-disciple-of-varashta-build-guide"
    ],
@@ -1369,8 +1182,6 @@
      "Rampage"
     ]
    },
-   "swaps": 0,
-   "level": 56,
    "best": [
     "Clearing while you run",
     "Few buttons"
@@ -1409,16 +1220,6 @@
     "solo": "usual"
    },
    "main": "Rampage",
-   "gems": [
-    "Concentrated Area",
-    "Aftershock I",
-    "Chaos Attunement",
-    "Heightened Accuracy I"
-   ],
-   "items": [
-    "Polcirkeln",
-    "Defiance of Destiny"
-   ],
    "guide": [],
    "check": null
   },
@@ -1432,8 +1233,6 @@
      "Incinerate"
     ]
    },
-   "swaps": 0,
-   "level": 45,
    "best": [
     "Killing by walking past",
     "Dense packs"
@@ -1471,12 +1270,6 @@
     "solo": "weak"
    },
    "main": null,
-   "gems": [],
-   "items": [
-    "Radiant Grief",
-    "Blackflame",
-    "Solerai's Radiance"
-   ],
    "guide": [],
    "check": null
   },
@@ -1489,8 +1282,6 @@
      "Elemental Weakness"
     ]
    },
-   "swaps": 0,
-   "level": 33,
    "best": [
     "One button",
     "The very top levels"
@@ -1524,14 +1315,6 @@
     "solo": "weak"
    },
    "main": "Elemental Weakness",
-   "gems": [
-    "Doedre's Undoing",
-    "Imminent Doom",
-    "Lifetap"
-   ],
-   "items": [
-    "Windscream"
-   ],
    "guide": [],
    "check": null
   },
@@ -1547,8 +1330,6 @@
      "Viper Strike"
     ]
    },
-   "swaps": 0,
-   "level": null,
    "best": [
     "Dense packs",
     "Cheap gear"
@@ -1586,8 +1367,6 @@
     "solo": "usual"
    },
    "main": null,
-   "gems": [],
-   "items": [],
    "guide": [],
    "check": null
   },
@@ -1601,8 +1380,6 @@
      "Spark"
     ]
    },
-   "swaps": 0,
-   "level": 32,
    "best": [
     "Killing from range",
     "Frozen screens"
@@ -1643,10 +1420,6 @@
     "solo": "weak"
    },
    "main": "Spark",
-   "gems": [],
-   "items": [
-    "Call of the Brotherhood"
-   ],
    "guide": [],
    "check": null
   },
@@ -1661,8 +1434,6 @@
      "Eviscerate"
     ]
    },
-   "swaps": 1,
-   "level": 54,
    "best": [
     "Dense packs",
     "A sword that grows with you"
@@ -1700,14 +1471,6 @@
     "solo": "weak"
    },
    "main": "Eviscerate",
-   "gems": [],
-   "items": [
-    "Agnar",
-    "The Pandemonius",
-    "Coward's Legacy",
-    "Essentia Sanguis",
-    "Greentusk"
-   ],
    "guide": [],
    "check": null
   },
@@ -1722,8 +1485,6 @@
      "Cyclone"
     ]
    },
-   "swaps": 1,
-   "level": null,
    "best": [
     "Clearing while you move",
     "One button for packs"
@@ -1753,18 +1514,6 @@
    ],
    "cost": [],
    "main": "Cyclone",
-   "gems": [
-    "Burgeon II",
-    "Close Combat II",
-    "Heavy Swing",
-    "Heft"
-   ],
-   "items": [
-    "Greentusk",
-    "Wake of Destruction",
-    "Ryslatha's Coil",
-    "Blood Price"
-   ],
    "guide": [
     "https://metaroad.gg/poe2/build-guides/duelist-master-at-arms-leveling-guide-poe2-10"
    ],

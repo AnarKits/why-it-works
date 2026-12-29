@@ -12,7 +12,7 @@
       "+1 to Level of all Projectile Skills"
      ],
      "kind": "Suffix",
-     "d": 1.051,
+     "d": 1.0514,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -23,7 +23,7 @@
       "25% increased Critical Hit Chance"
      ],
      "kind": "Suffix",
-     "d": 1.0153,
+     "d": 1.0155,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -34,7 +34,7 @@
       "25% increased Critical Damage Bonus"
      ],
      "kind": "Suffix",
-     "d": 1.0123,
+     "d": 1.0126,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -103,8 +103,8 @@
      "d": 1.0,
      "alive": 1.0152,
      "walk": 0.0,
-     "mana": 1.043,
-     "regen": 1.044
+     "mana": 1.044,
+     "regen": 1.045
     },
     {
      "t": [
@@ -392,18 +392,7 @@
       "Adds 14 to 22 Cold damage to Attacks"
      ],
      "kind": "Prefix",
-     "d": 1.1197,
-     "alive": 1.0,
-     "walk": 0.0,
-     "mana": 1.0,
-     "regen": 1.0
-    },
-    {
-     "t": [
-      "11% increased Attack Speed"
-     ],
-     "kind": "Suffix",
-     "d": 1.084,
+     "d": 1.1253,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -414,7 +403,18 @@
       "Adds 1 to 41 Lightning damage to Attacks"
      ],
      "kind": "Prefix",
-     "d": 1.0792,
+     "d": 1.0847,
+     "alive": 1.0,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "11% increased Attack Speed"
+     ],
+     "kind": "Suffix",
+     "d": 1.0803,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -425,7 +425,7 @@
       "Adds 13 to 27 Fire damage to Attacks"
      ],
      "kind": "Prefix",
-     "d": 1.0755,
+     "d": 1.0696,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -436,7 +436,7 @@
       "Adds 7 to 14 Physical Damage to Attacks"
      ],
      "kind": "Prefix",
-     "d": 1.0646,
+     "d": 1.0654,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -447,7 +447,7 @@
       "25% increased Critical Hit Chance"
      ],
      "kind": "Suffix",
-     "d": 1.0153,
+     "d": 1.0155,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -554,7 +554,7 @@
       "25% increased Critical Hit Chance"
      ],
      "kind": "Suffix",
-     "d": 1.0153,
+     "d": 1.0155,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -637,8 +637,8 @@
      "d": 1.0,
      "alive": 1.0085,
      "walk": 0.0,
-     "mana": 1.032,
-     "regen": 1.033
+     "mana": 1.033,
+     "regen": 1.034
     },
     {
      "t": [
@@ -673,7 +673,7 @@
       "Adds 14 to 22 Cold damage to Attacks"
      ],
      "kind": "Prefix",
-     "d": 1.1197,
+     "d": 1.1253,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -684,7 +684,7 @@
       "Adds 1 to 41 Lightning damage to Attacks"
      ],
      "kind": "Prefix",
-     "d": 1.0792,
+     "d": 1.0847,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -695,7 +695,7 @@
       "Adds 13 to 27 Fire damage to Attacks"
      ],
      "kind": "Prefix",
-     "d": 1.0755,
+     "d": 1.0696,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -706,7 +706,7 @@
       "Adds 7 to 14 Physical Damage to Attacks"
      ],
      "kind": "Prefix",
-     "d": 1.0646,
+     "d": 1.0654,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -717,18 +717,7 @@
       "24% increased Cold Damage"
      ],
      "kind": "Prefix",
-     "d": 1.0336,
-     "alive": 1.0,
-     "walk": 0.0,
-     "mana": 1.0,
-     "regen": 1.0
-    },
-    {
-     "t": [
-      "24% increased Chaos Damage"
-     ],
-     "kind": "Prefix",
-     "d": 1.0051,
+     "d": 1.0384,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -786,7 +775,7 @@
      "d": 1.0,
      "alive": 1.0087,
      "walk": 0.0,
-     "mana": 1.024,
+     "mana": 1.025,
      "regen": 1.025
     }
    ]
@@ -801,7 +790,7 @@
      ],
      "kind": "Prefix",
      "on": true,
-     "d": 2.141,
+     "d": 2.1572,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -813,7 +802,7 @@
      ],
      "kind": "Prefix",
      "on": true,
-     "d": 1.3921,
+     "d": 1.397,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -824,7 +813,7 @@
       "Adds 31 to 47 Cold Damage"
      ],
      "kind": "Prefix",
-     "d": 1.259,
+     "d": 1.2713,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -836,7 +825,7 @@
       "+98 to Accuracy Rating"
      ],
      "kind": "Prefix",
-     "d": 1.2189,
+     "d": 1.2216,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -856,10 +845,10 @@
     },
     {
      "t": [
-      "Adds 35 to 56 Fire Damage"
+      "Adds 1 to 85 Lightning Damage"
      ],
      "kind": "Prefix",
-     "d": 1.1716,
+     "d": 1.1735,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -867,10 +856,10 @@
     },
     {
      "t": [
-      "Adds 1 to 85 Lightning Damage"
+      "Adds 35 to 56 Fire Damage"
      ],
      "kind": "Prefix",
-     "d": 1.1622,
+     "d": 1.1583,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -881,7 +870,7 @@
       "+2 to Level of all Projectile Skills"
      ],
      "kind": "Suffix",
-     "d": 1.1052,
+     "d": 1.1065,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -892,7 +881,7 @@
       "63% increased Elemental Damage with Attacks"
      ],
      "kind": "Prefix",
-     "d": 1.0881,
+     "d": 1.101,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -903,7 +892,7 @@
       "37% increased Critical Hit Chance"
      ],
      "kind": "Suffix",
-     "d": 1.0226,
+     "d": 1.0229,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -914,12 +903,29 @@
       "+17% to Critical Damage Bonus"
      ],
      "kind": "Suffix",
-     "d": 1.0103,
+     "d": 1.0105,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
     },
+    {
+     "t": [
+      "+21 to Strength"
+     ],
+     "kind": "Suffix",
+     "d": 1.0,
+     "alive": 1.0227,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    }
+   ]
+  },
+  "Weapon 2": {
+   "base": "Rattling Sceptre",
+   "tried": 22,
+   "lines": [
     {
      "t": [
       "+21 to Strength"

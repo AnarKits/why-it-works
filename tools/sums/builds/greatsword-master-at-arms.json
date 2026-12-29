@@ -106,20 +106,26 @@
    "id": "weapon"
   },
   {
-   "kind": "support",
-   "name": "Brutality II"
+   "kind": "item",
+   "slot": "Weapon 2",
+   "name": "The same again in the second slot",
+   "id": "offhand"
   },
   {
    "kind": "support",
-   "name": "Heightened Accuracy I"
+   "name": "Close Combat II"
   },
   {
    "kind": "support",
-   "name": "Chaos Attunement"
+   "name": "Heightened Charges"
   },
   {
    "kind": "support",
-   "name": "Close Combat I"
+   "name": "Vampirism"
+  },
+  {
+   "kind": "support",
+   "name": "Rageforged II"
   },
   {
    "kind": "passive",
@@ -132,16 +138,6 @@
   {
    "kind": "passive",
    "name": "Giant's Blood"
-  },
-  {
-   "kind": "item",
-   "slot": "Weapon 2",
-   "name": "The same sword again, in your other hand",
-   "id": "second"
-  },
-  {
-   "kind": "support",
-   "name": "Rapid Attacks I"
   }
  ],
  "config": {
