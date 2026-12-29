@@ -1694,3 +1694,13 @@ test('a step table names how sure it is on each row only where a step differs fr
     assert.strictEqual(html[p.slug + '.html'].includes('class="c-status"'), !same, p.slug);
   }
 });
+
+test('a jewel tree that adds next to no damage says what it is for', () => {
+  let said = 0;
+  for (const p of pages.filter(q => q.full)) {
+    const [hard, ...rest] = p.full.plans, j = rest.find(x => x.by);
+    const want = !!j && j.d < hard.d * 1.02 && j.hit > hard.hit;
+    assert.strictEqual(html[p.slug + '.html'].includes('It adds no damage worth having here.'), want, p.slug); if (want) said++;
+  }
+  assert.ok(said > 10);
+});

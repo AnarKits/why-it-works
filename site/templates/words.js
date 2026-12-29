@@ -398,6 +398,7 @@ const FULL = {
   pictureJewel: name => `The same points with ${name}`,
   alt: (skill, what) => `Our drawing of the passive tree for ${skill}. ${what}.`,
   jewel: (name, what) => `{w:${name}} ${name === 'From Nothing' ? `(the one that names ${what})` : `(the one with the ${what} ring)`} lets you take the ringed passives with no path to them.`,
+  jewelLives: n => `It adds no damage worth having here. You live through a Physical hit ${n}% bigger.`,
   noJewel: 'We tried {w:From Nothing} and {w:Controlled Metamorphosis} in this tree too. None we tried came out more than 2% better.',
   toughJewel: (name, what, d, was) => `In this sturdier tree {w:${name}}${name === 'From Nothing' ? ` (the one that names ${what})` : ''} does better than no jewel, counting staying alive: ${d} damage against ${was}, and harder to kill.`,
   drop: 'It drops from one boss, The King in the Mists, so you may not have it by level 65.',

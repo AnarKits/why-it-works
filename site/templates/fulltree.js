@@ -28,6 +28,9 @@ function body(page, plan, ctx, say) {
   const what = plan.by ? F.pictureJewel(plan.by.name) : F.picture[plan.key];
   const lines = [];
   if (plan.by) lines.push(P.rich(F.jewel(plan.by.name, plan.by.what), ctx) + (plan.by.name === 'From Nothing' ? ' ' + esc(F.drop) : ''));
+  // a jewel that adds next to no damage is there for what it lets you live through: say so
+  const plain = plan.by && !say && page.full && page.full.plans[0];
+  if (plain && plan.d < plain.d * 1.02 && plan.hit > plain.hit) lines.push(esc(F.jewelLives(Math.round((plan.hit / plain.hit - 1) * 100))));
   if (plan.better) lines.push(P.rich(F.toughJewel(plan.better.name, plan.better.what, say ? say(plan.better.d) : P.dmg(plan.better.d), say ? say(plan.d) : P.dmg(plan.d)), ctx));
   if (plan.pick.length) lines.push(esc(plan.pick.length === 1 ? F.pickAll(plan.pick[0][0]) : F.pick(plan.pick)));
   if (plan.lack.length) lines.push(esc(F.lack(plan.lack)));
