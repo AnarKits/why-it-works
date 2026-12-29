@@ -1312,3 +1312,6 @@ main:has(.calc-map.is-full) { view-transition-name: none; } /* a named part of t
 .cx-held-foot { padding: var(--s3) var(--s4); }
 .cx-gearrow { align-content: center; }
 .is-busy.is-draft #c-who { opacity: .6; pointer-events: none; }
+.page-how h2 { font-family: var(--head); font-weight: 600; }
+/* the calculator could not load: the mark and the reason, and nothing that would not answer */
+.calc.is-off :is(.own-pick, #c-start, #c-doors, #c-gems, .calc-map-btn, canvas) { display: none; } .calc.is-off .calc-map-pic { height: min(60vh, 460px); } .calc.is-off .own-logo { inset: 0; place-content: center; } .calc.is-off .calc-state { text-align: center; font-size: 16px; line-height: 24px; color: var(--text); margin-top: var(--s6); }

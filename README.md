@@ -6,7 +6,7 @@ It opens on the passive tree: pick a class and an ascendancy, then spend your ow
 
 You start from one thing you like, a skill gem or a unique item you just found. The site works a build up from there: what to do next, in order, what each step adds, what it costs, and the sum behind every number, so you can check it yourself.
 
-**Where it stands (27 December 2026):** a first version is built and not yet released. Five skills (Comet, Lightning Arrow, Ice Strike, Lightning Spear, Boneshatter) and two unique items (Doedre's Tenure, The Hallowed Monarch) are worked out; the other 790 names are searchable and show the game's own wording. The numbers are sums run in Path of Building for game version 1.0.1. Nobody has played them in the game yet, and the public website is not switched on.
+**Where it stands (29 December 2026):** built and not yet released. 104 skills and two unique items (Doedre's Tenure, The Hallowed Monarch) are worked out, 28 builds have a page, and there is a calculator to change them or plan your own; the other 691 names are searchable and show the game's own wording. The numbers are sums run in Path of Building for game version 1.0.1. Nobody has played them in the game yet, and the public website is not switched on.
 
 To look at it: download this repository and open [`docs/index.html`](docs/index.html) in a browser. [`release-guide.md`](release-guide.md) has the steps.
 

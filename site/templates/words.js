@@ -747,6 +747,7 @@ const CALC = {
   skill: 'Skill', level: 'Your level', tierAt: 'Scores are for level 65. Set that level to see them.', pointsOnly: '{n} of about {all} points spent.', pointsMore: '{n} of about {all} points spent, so take more below.', basis: 'Life and Resistances here come from ordinary gear, listed under Other lines. Change those lines to match yours.', barAlive: 'Staying alive', picks: '{n} of them give +5 to an attribute you pick. Those +5s are left out of these sums.', choose: 'Choose a skill', noWeapon: 'No weapon needed',
   first: 'The calculator loads when you choose a skill. That is about 4 MB, once.',
   loading: 'Loading the calculator. {n}%', starting: 'Starting the calculator. This takes a few seconds.', working: 'Working out {name}.', ready: '{name}, level {n}.',
+  folder: 'The calculator can’t run from a folder on your computer: browsers block it. Every other page works: use the links at the top.',
   failed: 'The calculator could not start here. It needs a recent browser and about half a gigabyte of free memory, so a phone may be too small. The skill pages work everywhere.',
   broke: 'That change could not be worked out, so it was taken back.',
   out: 'What it comes to', tap: 'open one to see why', starLine: 'How it should play', from: 'Compare from here', fromDone: 'Changes are now counted from this build.', lens: 'Show what things are worth for', reset: 'Start again',

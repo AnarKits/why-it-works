@@ -363,6 +363,8 @@ const SCRIPT_WORDS = {
   usedWearPre: W.usedWearPre, usedWearLink: W.usedWearLink,
 };
 
+// the pages one step in: which part of the site they belong to, lit in the bar
+const IN = { 'page-skill': 'skills', 'page-item': 'items', 'page-build': 'builds', 'page-builds page-minions': 'builds', 'page-builds page-tiers': 'builds' };
 // o: {title, bodyClass, main, comment, scripts: [paths], home: true on the home page, how: true on
 // "How we work it out", base: what every in-site address starts with ('' everywhere but 404.html)}
 function frame(o) {
@@ -391,7 +393,7 @@ ${scripts}
 <header class="bar">
 <div class="wrap bar-in">
 <a class="site-name" href="${esc(base)}index.html"${o.calc ? ' aria-current="page"' : ''}>${logo('site-mark', 34)}<span class="site-word"><small><i>A</i>nar<b>K</b>it’s</small> Respe<b>K</b>it</span></a>
-<nav class="bar-nav" aria-label="${esc(W.navName)}">${[['index', W.CALC.title, o.calc], ['builds', W.BUILDS.title, o.builds], ['skills', W.navSkills, o.skills], ['items', W.navItems, o.items], ['patch', W.PATCH.title, o.patch], ['how', W.HOW.title, o.how]].map(([f, t, on]) => `<a href="${esc(base)}${f}.html"${on ? ' aria-current="page"' : ''}>${esc(t)}</a>`).join('')}</nav>
+<nav class="bar-nav" aria-label="${esc(W.navName)}">${[['index', W.CALC.title, o.calc], ['builds', W.BUILDS.title, o.builds], ['skills', W.navSkills, o.skills], ['items', W.navItems, o.items], ['patch', W.PATCH.title, o.patch], ['how', W.HOW.title, o.how]].map(([f, t, on]) => `<a href="${esc(base)}${f}.html"${on ? ' aria-current="page"' : IN[o.bodyClass] === f ? ' aria-current="true"' : ''}>${esc(t)}</a>`).join('')}</nav>
 ${o.calc ? '' : `<form class="search" role="search" action="${esc(base)}skills.html" method="get"${o.home ? ' data-home="1"' : ''}>
 <label class="vh" for="q">${esc(W.searchName)}</label>
 <div class="search-box">

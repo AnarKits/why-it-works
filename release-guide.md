@@ -62,8 +62,10 @@ You need nothing installed to look at the site. It is a folder of ordinary web p
 1. Open github.com/AnarKits/why-it-works in your browser. *You see the list of files.*
 2. Press the green **Code** button, then **Download ZIP**. *A file named `why-it-works-main.zip` lands in Downloads.*
 3. Right-click the zip, **Extract All**, **Extract**. *A folder `why-it-works-main` opens.*
-4. Open the folder `docs` inside it and double-click `index.html`. *The passive tree opens in your browser, with the logo in the middle and the pages along the top.*
+4. Open the folder `docs` inside it and double-click `skills.html`. *The list of skills opens in your browser, with the pages along the top.*
 5. First thing to try: type `comet`, press Enter, then press step 7. *The step opens and shows its sum, ending in 1,355 a second at level 65.*
+
+The calculator does not run this way: browsers do not let a page opened from a folder load it, and the page says so. It runs once the website is switched on, or in the private preview.
 
 To remove it, delete the zip and the folder. Nothing else was put on your PC.
 

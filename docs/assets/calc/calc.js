@@ -506,5 +506,5 @@
     if (moved) leave(); state(w.slug ? C.noSkill : '');
   }
   own = Q.own = window.WIW_OWN(Q); look = Q.look = window.WIW_LOOK(Q); mode(); drawKept(); const got = r => { if (!r.ok) throw Error(r.status); return r.json(); };
-  Promise.all([fetch('assets/calc/skills.json').then(got), fetch('assets/calc/tree.json').then(got)]).then(([s, t]) => { skills = s; own.ready(t); picture.fresh(own.webOf('', '')); route(); }, () => state(C.failed));
+  Promise.all([fetch('assets/calc/skills.json').then(got), fetch('assets/calc/tree.json').then(got)]).then(([s, t]) => { skills = s; own.ready(t); picture.fresh(own.webOf('', '')); route(); }, () => { $('calc').classList.add('is-off'); state(location.protocol === 'file:' ? C.folder : C.failed); });
 })();

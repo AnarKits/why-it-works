@@ -290,6 +290,9 @@
 
   /* ---------- the home page: its lists narrow as you type ---------- */
 
+  // on a phone the bar's links run off the side: the one you are on is brought into view
+  (function () { var nav = $('.bar-nav'), on = nav && nav.querySelector('[aria-current]'); if (on && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = on.offsetLeft - nav.offsetLeft - (nav.clientWidth - on.offsetWidth) / 2; })();
+
   function setUpHome(form, input, clear, showClear) {
     var match = $('#match');
     var say = $('#match-say');
