@@ -15,8 +15,8 @@ J = lambda *p: json.load(open(os.path.join(ROOT, *p)))
 LOAD = J('data', 'sums', 'loadouts.json'); UNIQUE = {u['n']: u for u in J('data', 'unique-items.json')}
 MACE = UNIQUE["Brutus' Lead Sprinkler"]; STAFF = UNIQUE['Pillar of the Caged God']; WEAR = {'Body Armour': UNIQUE['Irongrasp']['raw'], 'Helmet': UNIQUE['Crown of Eyes']['raw']}
 STRENGTH = [100, 200, 300, 400, 500, 600, 800, 1000, 1200]; LEVELS = ['52', '65']; SLOTS = 3  # two skills and three supports in five sockets, as people set the squire up
-OTHER = J('data', 'others.json'); MORE = ['whirling-assault', 'tempest-bell']  # the two the most-followed guide gives the squire: they have no page, so their stand-in is the calculator's
-LOW = ['sunder'] + MORE  # at the lower level only these: each one takes a minute or two
+OTHER = J('data', 'others.json'); MORE = ['tempest-bell']  # one of the two the most-followed guide gives the squire: it has no page, so its stand-in is the calculator's
+LOW = ['sunder', 'whirling-assault'] + MORE  # at the lower level only these: each one takes a minute or two
 POOL = sorted({s['name'] for f in os.listdir(HERE + '/jobs') for s in J('tools', 'sums', 'jobs', f)['steps'] if s['kind'] == 'support'} - {'Window of Opportunity I', 'Muster', 'Hourglass', 'Feeding Frenzy I', 'Aftershock I', 'Deliberation'})
 
 
@@ -51,10 +51,14 @@ def kit(i, level):
 
 
 ids = [i for i in sorted(LOAD['squire']) if any(w in J('tools', 'sums', 'jobs', i + '.json')['weaponWord'] for w in ('mace', 'quarterstaff'))]
-ids += MORE
-if sys.argv[1:]: ids = sys.argv[1:]
+ids += ['whirling-assault'] + MORE
+if sys.argv[1:]: ids = sys.argv[1:]   # only these again: the rest stay as they are in the file
 with ThreadPoolExecutor(4) as pool:
     out = {'strength': STRENGTH, 'sockets': SLOTS + 2, 'mace': {'name': MACE['n'], 'level': MACE['r'], 'raw': MACE['raw']}, 'staff': {'name': STAFF['n'], 'raw': STAFF['raw']}, 'wear': WEAR, 'levels': {}}
     for level in LEVELS:
         use = [i for i in ids if level == '65' or i in LOW]; out['levels'][level] = dict(zip(use, pool.map(lambda i: kit(i, level), use))); print(level, len(use), flush=True)
+if sys.argv[1:]:
+    old = J('data', 'sums', 'squire-kits.json')
+    for lv in LEVELS: old['levels'][lv].update(out['levels'][lv])
+    out = old
 json.dump(out, open(ROOT + '/data/sums/squire-kits.json', 'w'), indent=1)

@@ -290,6 +290,21 @@
       }]
   },{
     "gemLevel":14,
+    "name":"Entangle",
+    "part":1,
+    "tabs":[{
+        "label":"Fissures",
+        "lines":["Deals 50 to 75 Physical Damage","Fissure length is 8 metres","Attaches Vines to enemies within 1.5 metres","Limit 7 Fissures","Fissure duration is 8 seconds","Attaches a Vine every 0.1 seconds","Overgrown fissures expire 25% slower"],
+        "n":1,
+        "skill":"Entangle"
+      },{
+        "label":"Vines",
+        "lines":["Deals 12 to 18 Physical Damage","Vines can stretch to a 2 metre length before breaking","Each attached Vine Slows enemy by 15%","Vines remain attached for up to 1 second","Can attach up to 3 Vines to each enemy","Overgrown fissures can attach up to 3 additional Vines"],
+        "n":2,
+        "skill":"Entangle"
+      }]
+  },{
+    "gemLevel":14,
     "name":"Escape Shot",
     "part":1,
     "tabs":[{
@@ -920,6 +935,16 @@
       }]
   },{
     "gemLevel":14,
+    "name":"Rampage",
+    "part":1,
+    "tabs":[{
+        "label":"Rampage",
+        "lines":["Attack Damage: 213%","+0.5 seconds to base attack time if not standing","Rage cost is ignored for first 2.5 seconds of Channelling","Run speed is affected by movement speed modifiers instead of Attack speed modifiers","Cannot gain Rage while using this Skill","Impact radius is 2.2 metres"],
+        "n":1,
+        "skill":"Rampage"
+      }]
+  },{
+    "gemLevel":14,
     "name":"Rapid Shot",
     "part":1,
     "tabs":[{
@@ -1037,6 +1062,16 @@
         "lines":["Attack Damage: 279%","While Dual Wielding, both weapons Hit separately with 35% less damage"],
         "n":1,
         "skill":"Backstab"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Shield Wall",
+    "part":1,
+    "tabs":[{
+        "label":"Shield Wall",
+        "lines":["Attack Damage: 162%","63 to 94 Base Off Hand Physical Damage","5 to 7 Added Physical Damage per 15 Armour on Shield","80% less damage if destroyed within 0.5 seconds by something other than you","100% more Damage if destroyed by your Skills","Explosion length is 4 metres","Limit 2 active Earthen Shield Walls","Wall duration is 6 seconds","Wall Segments have 3086 maximum Life"],
+        "n":1,
+        "skill":"Shield Wall"
       }]
   },{
     "gemLevel":14,
@@ -1387,6 +1422,16 @@
         "lines":["Attack Damage: 187%","Converts 80% of Physical damage to Cold damage","445% more Magnitude of Chill inflicted","445% more Freeze Buildup","Wave length is 6 metres"],
         "n":1,
         "skill":"Wave of Frost"
+      }]
+  },{
+    "gemLevel":14,
+    "name":"Whirling Assault",
+    "part":1,
+    "tabs":[{
+        "label":"Whirling Assault",
+        "lines":["Attack Damage: 106%","+1.4 metres to Melee Strike Range"],
+        "n":1,
+        "skill":"Whirling Assault"
       }]
   },{
     "gemLevel":14,

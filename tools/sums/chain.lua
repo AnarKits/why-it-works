@@ -18,10 +18,12 @@ local function gains(db,cfg,env,has) local of,out={""}, {} for T in pairs(has) d
 -- why the enemy takes more or less of one kind: what makes it take more, and its Resistance
 local function taken(enemy,T,env,dot) if not enemy then return nil end local n={"DamageTaken",T.."DamageTaken",ELE[T] and "ElementalDamageTaken" or nil} if dot then n[#n+1]="DamageTakenOverTime" n[#n+1]=T.."DamageTakenOverTime" end
   return {inc=rows(enemy,"INC",nil,env,unpack(n)),more=rows(enemy,"MORE",nil,env,unpack(n)),res=T~="Physical" and rows(enemy,"BASE",nil,env,T.."Resist",ELE[T] and "ElementalResist" or nil) or nil} end
+-- a skill that hits with the shield brings the shield's own damage
+function M.shield(sd,w) if not sd.setOffHandPhysicalMin then return w end local t=setmetatable({},{__index=w}) t.PhysicalMin,t.PhysicalMax=sd.setOffHandPhysicalMin,sd.setOffHandPhysicalMax return t end
 -- one actor's skill (you, or your Minion): its hits. "once": one hit of it, whatever its uses a second
 function M.hits(env,actor,once) local as=actor.mainSkill local o=actor.output local db=as.skillModList local sd=as.skillData local fl=as.activeEffect.statSet.skillFlags or as.skillFlags
   if not once and (not o.TotalDPS or o.TotalDPS==0) or once and (o.AverageDamage or 0)==0 then return nil end local enemy=actor.enemy and actor.enemy.modDB
-  local hands={} if o.MainHand and next(o.MainHand) and o.MainHand.AverageHit then hands[#hands+1]={o=o.MainHand,cfg=as.weapon1Cfg,src=fl.unarmed and data.unarmedWeaponData[env.classId] or actor.weaponData1,n="Weapon 1"} end if o.OffHand and next(o.OffHand) and o.OffHand.AverageHit then hands[#hands+1]={o=o.OffHand,cfg=as.weapon2Cfg,src=actor.weaponData2,n="Weapon 2"} end
+  local hands={} if o.MainHand and next(o.MainHand) and o.MainHand.AverageHit then hands[#hands+1]={o=o.MainHand,cfg=as.weapon1Cfg,src=fl.unarmed and data.unarmedWeaponData[env.classId] or actor.weaponData1,n="Weapon 1"} end if o.OffHand and next(o.OffHand) and o.OffHand.AverageHit then hands[#hands+1]={o=o.OffHand,cfg=as.weapon2Cfg,src=M.shield(sd,actor.weaponData2),n="Weapon 2"} end
   local spell=not hands[1] if spell then hands[1]={o=o,cfg=as.skillCfg,src=sd,n="skill"} end
   local both=#hands==2 local share=both and not sd.combinesHitsWhenDualWielding and 0.5 or 1
   local A={own=0,added=0,mult=0,extra=0,inc=0,more=0,all=0,crit=0,enemy=0,hit=0} local has={} local ok={inc=true,more=true} local inc,more={}, {} local types={} local bm=as.activeEffect.grantedEffectLevel.baseMultiplier or sd.baseMultiplier or 1

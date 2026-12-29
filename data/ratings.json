@@ -27,8 +27,13 @@
    "no": "What we read doesn’t say which attack most of them lead with."
   },
   "whirling-assault-martial-artist": {
-   "no": "Whirling Assault isn’t worked out yet."
-  }
+   "no": "We count one hit of a spin that hits several times, so a figure would be far too low."
+  },
+  "plants-oracle": {
+   "no": "Most of its damage is the vines, and we can’t count them yet."
+  },
+  "rampage-shaman": "rampage",
+  "shield-wall-warbringer": "shield-wall"
  },
  "skills": {
   "arc": {
@@ -900,6 +905,50 @@
      "wait": null,
      "phys": 2613,
      "elem": 8896
+    }
+   ]
+  },
+  "entangle": {
+   "skill": "Entangle",
+   "kind": "hit",
+   "reach": 6,
+   "reachFrom": "radius",
+   "radius": 5.7,
+   "moving": 9,
+   "cooldown": 0,
+   "lasts": 0,
+   "carries": null,
+   "also": [
+    "Thrashing Vines"
+   ],
+   "needs": [],
+   "floor": false,
+   "skip": "Most of its damage comes from the vines, and they aren’t in the numbers. A tier without them would be wrong.",
+   "kept": 0.28,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 3361.9,
+     "alive": 6567,
+     "each": 0.738,
+     "mana": 732,
+     "regen": 41,
+     "dry": 8.3,
+     "wait": null,
+     "phys": 2994,
+     "elem": 10459
+    },
+    {
+     "key": "tough",
+     "d": 1827.8,
+     "alive": 8840,
+     "each": 0.738,
+     "mana": 738,
+     "regen": 41.3,
+     "dry": 8.4,
+     "wait": null,
+     "phys": 4127,
+     "elem": 14485
     }
    ]
   },
@@ -2684,6 +2733,53 @@
     }
    ]
   },
+  "rampage": {
+   "skill": "Rampage",
+   "kind": "hit",
+   "reach": 4,
+   "reachFrom": "ours",
+   "radius": 1.5,
+   "moving": 0,
+   "cooldown": 0,
+   "lasts": 0,
+   "carries": "along",
+   "lone": 0.5,
+   "also": [
+    "Lunar Assault"
+   ],
+   "needs": [
+    "Rage from another skill"
+   ],
+   "floor": false,
+   "skip": null,
+   "kept": 0.22,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 13618.9,
+     "alive": 4996,
+     "each": 0.916,
+     "mana": 732,
+     "regen": 43.9,
+     "dry": 14.3,
+     "wait": null,
+     "phys": 2320,
+     "elem": 7742
+    },
+    {
+     "key": "tough",
+     "d": 5009.2,
+     "alive": 9529,
+     "each": 0.885,
+     "mana": 728,
+     "regen": 43.7,
+     "dry": 11.9,
+     "wait": null,
+     "phys": 4315,
+     "elem": 14446
+    }
+   ]
+  },
   "rapid-shot": {
    "skill": "Rapid Shot",
    "kind": "hit",
@@ -3027,6 +3123,51 @@
      "wait": null,
      "phys": 3708,
      "elem": 13243
+    }
+   ]
+  },
+  "shield-wall": {
+   "skill": "Shield Wall",
+   "kind": "hit",
+   "reach": 4,
+   "reachFrom": "ours",
+   "radius": 3.2,
+   "moving": 0,
+   "cooldown": 0,
+   "lasts": 0,
+   "carries": null,
+   "also": [
+    "Fortifying Cry",
+    "Sunder"
+   ],
+   "needs": [],
+   "floor": true,
+   "skip": null,
+   "kept": 0.34,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 10236.1,
+     "alive": 6657,
+     "each": 1.01,
+     "mana": 614,
+     "regen": 34.4,
+     "dry": 8.7,
+     "wait": null,
+     "phys": 2138,
+     "elem": 6943
+    },
+    {
+     "key": "tough",
+     "d": 6315.3,
+     "alive": 8709,
+     "each": 1.01,
+     "mana": 614,
+     "regen": 34.4,
+     "dry": 8.7,
+     "wait": null,
+     "phys": 2630,
+     "elem": 7461
     }
    ]
   },
@@ -4203,6 +4344,50 @@
      "wait": null,
      "phys": 3820,
      "elem": 13644
+    }
+   ]
+  },
+  "whirling-assault": {
+   "skill": "Whirling Assault",
+   "kind": "hit",
+   "reach": 1,
+   "reachFrom": "ours",
+   "radius": null,
+   "moving": 0,
+   "cooldown": 0,
+   "lasts": 0,
+   "carries": null,
+   "also": [
+    "Killing Palm"
+   ],
+   "needs": [],
+   "floor": false,
+   "skip": "The numbers count one hit of a spin that hits several times, and the game doesn’t say how often. A tier from that would be wrong.",
+   "kept": 0.21,
+   "plans": [
+    {
+     "key": "hard",
+     "d": 1754.4,
+     "alive": 6132,
+     "each": 1.481,
+     "mana": 732,
+     "regen": 55.6,
+     "dry": 61.3,
+     "wait": null,
+     "phys": 2560,
+     "elem": 9144
+    },
+    {
+     "key": "tough",
+     "d": 814.3,
+     "alive": 9026,
+     "each": 1.735,
+     "mana": 728,
+     "regen": 53.9,
+     "dry": 72.4,
+     "wait": null,
+     "phys": 3585,
+     "elem": 12804
     }
    ]
   },

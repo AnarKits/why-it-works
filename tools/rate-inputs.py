@@ -29,7 +29,7 @@ for name in sorted(os.listdir(os.path.join(ROOT, 'data', 'sums', 'tree'))):
          # a pack stands within 3 metres: a smaller blast catches its share of the six
          'reach': mine.get('reach') or round(min(6, max(1, 6 * (r / 3) ** 2)) if r else 1, 1), 'reachFrom': 'ours' if mine.get('reach') or not r else 'radius', 'radius': r,
          'moving': 100 if army else how['moving'] or 0, 'cooldown': how.get('cooldown') or 0, 'lasts': row.get('duration') or row.get('upFor') or 0,
-         'carries': mine.get('carries'), 'also': also(i, j['skill']), 'needs': mine.get('needs', []), 'floor': bool(mine.get('floor')), 'skip': mine.get('skip'),
+         'carries': mine.get('carries'), **({'lone': mine['lone']} if mine.get('lone') else {}), 'also': also(i, j['skill']), 'needs': mine.get('needs', []), 'floor': bool(mine.get('floor')), 'skip': mine.get('skip'),
          'kept': round(how['plainDps'] / how['dps'], 2) if how.get('plainDps') else None, 'plans': []}
     # one use as the page has it (holding, charging and reloading included), quickened as the full tree quickens it
     for key, p in zip(('hard', 'tough'), tree['plans']):

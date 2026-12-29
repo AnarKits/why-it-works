@@ -527,7 +527,7 @@ const RATE = {
   floor: 'Part of its damage isn’t counted, so it may be higher.',
   text: {
     map: r => `About ${one(r.perPack)} seconds a pack, the walk to it included`,
-    boss: r => `About ${whole(r.boss)} seconds to kill a boss${r.dry ? ', running out of Mana on the way' : ''}`,
+    boss: (r, e) => `About ${whole(r.boss)} seconds to kill a boss${e.lone ? ', if half your hits land as you run past it' : ''}${r.dry ? ', running out of Mana on the way' : ''}`,
     alive: r => `One Physical hit of ${dmg(r.phys)} kills you, or one of ${dmg(r.elem)} Fire, Cold or Lightning`,
     move: (r, e) => e.kind === 'army' ? 'Your Minions fight while you walk' : e.carries && r.scores.move <= 6 ? { along: 'The skill carries you along', to: 'It takes you to the enemy, and holds you there', back: 'It throws you back from the enemy' }[e.carries] : r.stuck > 0.9 ? 'You stop each time you use it' + (r.each < 0.6 ? ', but not for long' : r.each > 1.2 ? ', and for a while' : '') : r.stuck > 0.5 ? 'You walk slowly while you use it' : 'You’re free to walk most of the time',
     ease: (r, e) => e.also.length || e.needs.length || e.cooldown > 1 || r.dry ? (e.also.length ? [`Goes with ${and(e.also)}`] : []).concat(e.needs, e.cooldown > 1 ? [`${one(r.each)} seconds between uses`] : [], r.dry ? ['Mana runs out in a long fight'] : []).join('. ') : 'One button, and the Mana lasts',

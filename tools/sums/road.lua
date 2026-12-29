@@ -89,7 +89,8 @@ local function stage(step)
   r.types={}
   local sumAvg=0
   -- an attack keeps its figures under the hand that swings
-  local oh,bh=o,bd if o.MainHand and o.MainHand.AverageHit and (o.MainHand.AverageHit or 0)>0 then oh=o.MainHand bh=bd.MainHand or {} r.attack=true end
+  local oh,bh=o,bd if o.MainHand and o.MainHand.AverageHit and (o.MainHand.AverageHit or 0)>0 then oh=o.MainHand bh=bd.MainHand or {} r.attack=true
+  elseif o.OffHand and (o.OffHand.AverageHit or 0)>0 then oh=o.OffHand bh=bd.OffHand or {} r.attack=true end -- a skill that hits with the shield
   for _,t in ipairs(TYPES) do local avg=oh[t.."HitAverage"] or 0 if avg>0 then
     local p={type=t,avg=avg,min=oh[t.."Min"],max=oh[t.."Max"],eff=oh[t.."EffMult"] or 1,rows={}}
     for _,row in ipairs(bh[t] and bh[t].damageTypes or {}) do local lo,hi=range(row.base) local tl,th=range(row.total)
@@ -98,10 +99,13 @@ local function stage(step)
       p.pen=ms.skillModList:Sum("BASE",cfg,t.."Penetration")+(ELEM[t] and ms.skillModList:Sum("BASE",cfg,"ElementalPenetration") or 0) end
     -- a plain type: one row of its own kind whose product gives the calculator's figure
     if #p.rows==1 and p.rows[1].source==t and not p.rows[1].conv then local w=p.rows[1]
+      -- "more Maximum Damage" (Heft) raises the top of the hit alone: shown as what it does to the middle of the hit
+      local top=ms.skillModList:More(cfg,"Max"..t.."Damage")/ms.skillModList:More(cfg,"Min"..t.."Damage") if top~=1 then local k=(w.lo+w.hi*top)/(w.lo+w.hi) w.more=w.more*k p.top=k end
       local mine=(w.lo+w.hi)/2*w.inc*w.more*p.eff if math.abs(mine-avg)<=avg*0.012+0.5 then p.plain=true p.lo=w.lo p.hi=w.hi p.inc=w.inc p.more=w.more end end
     -- the named pieces behind the multipliers and the increases
     local names={"Damage",t.."Damage"} if ELEM[t] then names[#names+1]="ElementalDamage" end
     p.moreParts={} for _,x in ipairs(ms.skillModList:Tabulate("MORE",cfg,unpack(names))) do if x.value~=0 then local nm,k=srcName(x.mod.source) p.moreParts[#p.moreParts+1]={name=nm,kind=k,value=1+x.value/100,stat=x.mod.name} end end
+    if p.top then for _,x in ipairs(ms.skillModList:Tabulate("MORE",cfg,"Max"..t.."Damage")) do local nm,k=srcName(x.mod.source) p.moreParts[#p.moreParts+1]={name=nm,kind=k,value=p.top,stat=x.mod.name} end p.top=nil end
     local inc={} for _,x in ipairs(ms.skillModList:Tabulate("INC",cfg,unpack(names))) do if x.value~=0 then local nm,k=srcName(x.mod.source) inc[#inc+1]={name=nm,kind=k,value=x.value,stat=x.mod.name} end end
     p.incParts=inc
     r.types[#r.types+1]=p sumAvg=sumAvg+avg end end
@@ -124,6 +128,7 @@ local function stage(step)
       local en=build.calcsTab.mainEnv.enemyDB p.enemyRes=en and en:Sum("BASE",nil,t.."Resist")+(ELEM[t] and en:Sum("BASE",nil,"ElementalResist") or 0)
       for _,x in ipairs(ms.skillModList:Tabulate("INC",c,unpack(names))) do if x.value~=0 then local nm,k=srcName(x.mod.source) p.incParts[#p.incParts+1]={name=nm,kind=k,value=x.value,stat=x.mod.name} end end
       for _,x in ipairs(ms.skillModList:Tabulate("MORE",c,unpack(names))) do if x.value~=0 then local nm,k=srcName(x.mod.source) p.moreParts[#p.moreParts+1]={name=nm,kind=k,value=1+x.value/100,stat=x.mod.name} end end
+    if p.top then for _,x in ipairs(ms.skillModList:Tabulate("MORE",cfg,"Max"..t.."Damage")) do local nm,k=srcName(x.mod.source) p.moreParts[#p.moreParts+1]={name=nm,kind=k,value=p.top,stat=x.mod.name} end p.top=nil end
       if dm~=0 then warn[#warn+1]="a damage over time multiplier has no line of its own: "..dm end
       r.types[#r.types+1]=p sum=sum+p.avg end end
     r.sumAvg=sum r.other=sum>0 and r.dps/sum or 1

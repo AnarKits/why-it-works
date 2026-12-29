@@ -13,7 +13,7 @@ local function fits(mod,tags) for i,k in ipairs(mod.weightKey or {}) do if tags[
 local out={}
 for _,lv in ipairs(args) do lv=tonumber(lv)
   local base,bn for name,b in pairs(build.data.itemBases) do local w=b.weapon
-    if b.type==kind and w and w.PhysicalMin and not (b.name or name):match("^Rune") and not name:match("Unique") and not (b.implicit and b.implicit~="" and kind~="Spear" and kind~="Dagger") and (b.req and b.req.level or 0)<=lv and not b.hidden then
+    if b.type==kind and w and w.PhysicalMin and not (b.name or name):match("^Rune") and not name:match("Unique") and not (b.implicit and b.implicit~="" and kind~="Spear" and kind~="Dagger" and kind~="Trap") and (b.req and b.req.level or 0)<=lv and not b.hidden then
       if not base or (b.req.level or 0)>(base.req.level or 0) or ((b.req.level or 0)==(base.req.level or 0) and (b.name or name)<bn) then base,bn=b,(b.name or name) end end end
   -- most crossbows have a line of their own. Where the newest plain one is over 20 levels old, take the newest of all and leave its line out
   if base and lv-(base.req.level or 0)>20 then for name,b in pairs(build.data.itemBases) do local w=b.weapon local l=b.req and b.req.level or 0

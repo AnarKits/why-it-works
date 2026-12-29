@@ -1,0 +1,253 @@
+{
+ "slug": "shield-wall",
+ "kind": "skill",
+ "name": "Shield Wall",
+ "class": "Warrior",
+ "type": "physical",
+ "use": "attack",
+ "weaponWord": "shield",
+ "review": "light",
+ "statusNote": "Lightly reviewed: the steps come from a ranking and were read through once.",
+ "lead": "Raise a wall in the middle of the pack, then blow it up.",
+ "facts": [
+  [
+   "Kind",
+   "Physical shield attack. {w:Shield Wall|Read it in the game’s words}"
+  ],
+  [
+   "One wall",
+   "takes {first.time} seconds"
+  ],
+  [
+   "Damage before",
+   "{first.dps} a second, with the shield in step 1 and nothing else helping"
+  ],
+  [
+   "Damage after",
+   "{r8.dps} a second once every step is done, or {last.dps} with a costly fifth socket"
+  ],
+  [
+   "The steps take",
+   "a shield, four support gems, {points} passive points and about {exBefore} Exalted in orbs"
+  ],
+  [
+   "They leave out",
+   "staying alive, the double blast from a slam, and Accuracy from gear: {last.hitChance} in 100 blasts land"
+  ]
+ ],
+ "steps": [
+  {
+   "id": "weapon",
+   "kind": "weapon",
+   "name": "Get a shield with a lot of Armour",
+   "short": "The start",
+   "adds": "the start",
+   "why": "The hit comes from the shield, not from your weapon: the game adds damage for every 15 Armour on it. With this shield one wall carries {lo} to {hi} Physical damage, before the boss’s Armour takes its share.",
+   "catch": "Your mace does nothing for this skill. Put your money into the shield.",
+   "costs": "What a shield like this costs changes by the day. The search shows it.",
+   "get": "The search under “What you wear” finds one for your level."
+  },
+  {
+   "kind": "support",
+   "name": "Concentrated Area",
+   "why": "Half the area, for 30% more damage from the blast. A harder hit also loses less to Armour, so you gain more than that.",
+   "catch": "Each piece of wall blows up over a smaller patch. Swap it out for clearing.",
+   "short": "Half the area"
+  },
+  {
+   "kind": "support",
+   "name": "Brutality II",
+   "why": "Adds 30% of the hit again as Physical damage. A harder hit also loses less to Armour, so you gain more than that.",
+   "catch": "It halves Elemental damage. This skill deals none of its own, so only Fire, Cold or Lightning lines on your weapon would lose by it. One attack now costs {cost} Mana, up from {prev.cost}.",
+   "short": "A little more Mana"
+  },
+  {
+   "kind": "support",
+   "name": "Heft",
+   "why": "The hardest hits get 30% harder, and the lightest stay as they were. A harder hit also loses less to Armour, so you gain more than half of that 30%.",
+   "catch": "It does nothing for the Chaos damage in the next step.",
+   "orb": "lesser"
+  },
+  {
+   "kind": "support",
+   "name": "Chaos Attunement",
+   "why": "Adds a fifth of the hit again as Chaos damage. The boss’s Armour stops much of your Physical damage and none of this, so you gain more than a fifth.",
+   "catch": "One wall now costs {cost} Mana, up from {prev.cost}.",
+   "orb": "greater"
+  },
+  {
+   "kind": "passive",
+   "name": "Smash",
+   "note": "Its line about Heavy Stunned enemies is not in the numbers."
+  },
+  {
+   "kind": "passive",
+   "name": "Reverberating Impact",
+   "note": "Its Armour Break line is not in the numbers."
+  },
+  {
+   "kind": "passive",
+   "name": "Devastation",
+   "note": "It also makes each blast wider."
+  },
+  {
+   "kind": "support",
+   "name": "Heightened Accuracy I",
+   "why": "Half as much Accuracy again, so {hitChance} in 100 attacks land instead of {prev.hitChance}.",
+   "catch": "Probably worth less once your gear has Accuracy of its own. One attack now costs {cost} Mana.",
+   "orb": "perfect",
+   "optional": true
+  }
+ ],
+ "sockets": [
+  {
+   "skill": "Shield Wall",
+   "type": "physical",
+   "supports": "steps"
+  }
+ ],
+ "gear": [
+  {
+   "slot": "weapon",
+   "label": "Weapon",
+   "text": "A one-handed mace",
+   "sub": "For slams. It adds nothing to the walls."
+  },
+  {
+   "slot": "offhand",
+   "label": "Off hand",
+   "text": "Shield with Armour",
+   "sub": "Step {wstep}.",
+   "trade": "weapon"
+  },
+  {
+   "slot": "body",
+   "label": "Body armour",
+   "text": "Life and Resistances",
+   "life": "armour.chest",
+   "linkWord": "body armour"
+  },
+  {
+   "slot": "helmet",
+   "label": "Helmet",
+   "text": "Life and Resistances",
+   "life": "armour.helmet",
+   "linkWord": "helmets"
+  },
+  {
+   "slot": "gloves",
+   "label": "Gloves",
+   "text": "Life and Resistances",
+   "life": "armour.gloves",
+   "linkWord": "gloves"
+  },
+  {
+   "slot": "boots",
+   "label": "Boots",
+   "text": "Life and Resistances",
+   "life": "armour.boots",
+   "linkWord": "boots"
+  },
+  {
+   "slot": "belt",
+   "label": "Belt",
+   "text": "Life and Resistances",
+   "life": "accessory.belt",
+   "linkWord": "belts"
+  },
+  {
+   "slot": "amulet",
+   "label": "Amulet",
+   "text": "Life and Resistances",
+   "life": "accessory.amulet",
+   "linkWord": "amulets"
+  },
+  {
+   "slot": "ring1",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  },
+  {
+   "slot": "ring2",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  }
+ ],
+ "gearNote": "The searches ask only for Life and at least one Resistance. Accuracy on your gear would land more attacks: the sums count none.",
+ "plays": {
+  "steps": [
+   {
+    "name": "Shield Wall",
+    "card": "Shield Wall",
+    "mark": {
+     "shape": "gem",
+     "type": "physical"
+    },
+    "text": "Raise it right in front of the enemy. Up to two can stand at once."
+   },
+   {
+    "name": "Fortifying Cry",
+    "card": "Fortifying Cry",
+    "mark": {
+     "shape": "gem",
+     "type": "physical"
+    },
+    "text": "Shout. Any warcry shatters every wall at once, and so does a slam. This one also protects you."
+   },
+   {
+    "name": "Sunder",
+    "card": "Sunder",
+    "mark": {
+     "shape": "gem",
+     "type": "physical"
+    },
+    "text": "Or slam them down: a slam makes the blast twice as strong. It has its own page."
+   }
+  ],
+  "note": "The numbers count one blast hitting one enemy for each wall you raise, with nothing slammed. Breaking it with a slam doubles that. An enemy close to several pieces of the wall may be hit by more than one, and we haven’t seen that tested."
+ },
+ "fixes": [
+  {
+   "symptom": "The wall just stands there",
+   "fix": "It needs you to break it: shout, slam, or charge through it with your shield.",
+   "step": null
+  },
+  {
+   "symptom": "The blast is weak",
+   "fix": "Enemies broke the wall first. In its first half second that costs 80% of the blast. Shout sooner.",
+   "step": null
+  },
+  {
+   "symptom": "You miss a lot",
+   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 blasts land, or {last.hitChance} with the costly last step. The sums count none.",
+   "step": 9
+  },
+  {
+   "symptom": "You run out of Mana",
+   "fix": "Drink a Mana flask between fights. One wall costs {last.cost} Mana by the end, up from {first.cost}, and no step here adds Mana. You can keep going for {last.lasts} seconds without stopping.",
+   "step": null
+  },
+  {
+   "symptom": "You keep dying",
+   "fix": "See Staying alive, below. The steps here add barely any Life and no Resistances.",
+   "step": null
+  }
+ ],
+ "sure": [
+  "Every number here is a sum, not a test. Nobody has played these steps through for us yet. Open any step to see how its number is made.",
+  "The sums are done with Path of Building, a free calculator, for a level {level} {class} with a level {gem} Shield Wall, against a boss with 50% Resistances. The shield is the least the search asks for. The sums count no Accuracy from gear, so once you have some, more of your attacks will land than they say. Your Mana is counted as {mana} in all, part of it from stand-in gear. Orb prices are poe.ninja’s, from {priceDate}.",
+  "The calculator ranked what helps most. We picked these steps from its ranking and read them through once. Nobody has gone over them step by step yet, so treat the order as a first answer."
+ ],
+ "words": [
+  "Shield Wall",
+  "Fortifying Cry",
+  "Armour",
+  "Accuracy"
+ ],
+ "counts": "one blast on one enemy for each wall. The doubling from a slam is not in the numbers.",
+ "workedOn": "2026-12-29"
+}

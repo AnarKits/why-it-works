@@ -1,5 +1,5 @@
 {
- "_": "What a score needs that the calculator can’t tell us. reach: how many of a pack of six one use hits, read by us from the game’s text, and for Minions from Path of Building’s data. A plain strike or one shot counts 1, a slash in front 2, a line through the pack 3, a cone or a wave in front 4. needs: what you must do besides pressing the button for the figure to be true. carries: it moves you, along with it, to the enemy or back from it. floor: a real part of the skill’s damage is not counted, so its tier is a least. skip: why a skill has no tier.",
+ "_": "What a score needs that the calculator can’t tell us. reach: how many of a pack of six one use hits, read by us from the game’s text, and for Minions from Path of Building’s data. A plain strike or one shot counts 1, a slash in front 2, a line through the pack 3, a cone or a wave in front 4. needs: what you must do besides pressing the button for the figure to be true. carries: it moves you, along with it, to the enemy or back from it. lone: the share of its blows that hit one enemy on its own, read by us, where the skill runs past it. floor: a real part of the skill’s damage is not counted, so its tier is a least. skip: why a skill has no tier.",
  "skills": {
   "arc": {
    "reach": 6,
@@ -325,6 +325,24 @@
    "reach": 4,
    "carries": "back",
    "floor": true
+  },
+  "rampage": {
+   "reach": 4,
+   "carries": "along",
+   "lone": 0.5,
+   "needs": [
+    "Rage from another skill"
+   ]
+  },
+  "whirling-assault": {
+   "skip": "The numbers count one hit of a spin that hits several times, and the game doesn’t say how often. A tier from that would be wrong."
+  },
+  "entangle": {
+   "skip": "Most of its damage comes from the vines, and they aren’t in the numbers. A tier without them would be wrong."
+  },
+  "shield-wall": {
+   "reach": 4,
+   "floor": true
   }
  },
  "builds": {
@@ -353,7 +371,12 @@
    "no": "What we read doesn’t say which attack most of them lead with."
   },
   "whirling-assault-martial-artist": {
-   "no": "Whirling Assault isn’t worked out yet."
-  }
+   "no": "We count one hit of a spin that hits several times, so a figure would be far too low."
+  },
+  "plants-oracle": {
+   "no": "Most of its damage is the vines, and we can’t count them yet."
+  },
+  "rampage-shaman": "rampage",
+  "shield-wall-warbringer": "shield-wall"
  }
 }

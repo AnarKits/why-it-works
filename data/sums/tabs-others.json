@@ -800,21 +800,6 @@
       }]
   },{
     "gemLevel":14,
-    "name":"Entangle",
-    "part":1,
-    "tabs":[{
-        "label":"Fissures",
-        "lines":["Deals 50 to 75 Physical Damage","Fissure length is 8 metres","Attaches Vines to enemies within 1.5 metres","Limit 7 Fissures","Fissure duration is 8 seconds","Attaches a Vine every 0.1 seconds","Overgrown fissures expire 25% slower"],
-        "n":1,
-        "skill":"Entangle"
-      },{
-        "label":"Vines",
-        "lines":["Deals 12 to 18 Physical Damage","Vines can stretch to a 2 metre length before breaking","Each attached Vine Slows enemy by 15%","Vines remain attached for up to 1 second","Can attach up to 3 Vines to each enemy","Overgrown fissures can attach up to 3 additional Vines"],
-        "n":2,
-        "skill":"Entangle"
-      }]
-  },{
-    "gemLevel":14,
     "name":"Eternal Rage",
     "part":1,
     "tabs":[{
@@ -822,21 +807,6 @@
         "lines":["Must be active in both Weapon Sets","Regenerate 3.5 Rage per second"],
         "n":1,
         "skill":"Eternal Rage"
-      }]
-  },{
-    "gemLevel":14,
-    "name":"Ethereal Knives",
-    "part":1,
-    "tabs":[{
-        "label":"Standard",
-        "lines":["Attack Damage: 64%","Fires 11 Projectiles","Fires 35% more Projectiles while Dual Wielding, distributed between your weapons","Impales on Hit","100% more Impale Magnitude"],
-        "n":1,
-        "skill":"Ethereal Knives"
-      },{
-        "label":"Stealth",
-        "lines":["Attack Damage: 236%","Fires 11 Projectiles","Fires 35% more Projectiles while Dual Wielding, distributed between your weapons","35% more Projectile Speed","Impales inflicted are Spectral","Does not Hit, but Impales targets as though Hitting"],
-        "n":2,
-        "skill":"Ethereal Knives"
       }]
   },{
     "gemLevel":14,
@@ -1082,26 +1052,6 @@
         "lines":["Attack Damage: 399%","Converts 100% of Physical damage to Cold damage","50% more Freeze Buildup","Ice Crystal has 2315 maximum Life","Explosion radius is 3.4 metres"],
         "n":2,
         "skill":"Frozen Locus"
-      }]
-  },{
-    "gemLevel":14,
-    "name":"Gas Grenade",
-    "part":1,
-    "tabs":[{
-        "label":"Primary Grenade",
-        "lines":["Attack Damage: 106%","Detonation Time is 2 seconds","Spends a Cooldown use per Projectile fired","Projectiles cannot Fork","Impact radius is 1.8 metres"],
-        "n":1,
-        "skill":"Gas Grenade"
-      },{
-        "label":"Gas Cloud",
-        "lines":["Attack Damage: 457%","Inflicts Necrotic Poison on targets within the cloud as though Hitting them","Gains 25% more Radius per second, up to a maximum of 100%","Projectiles cannot Fork","Cloud radius is 1.8 metres","Cloud Duration is 6 seconds"],
-        "n":2,
-        "skill":"Gas Grenade"
-      },{
-        "label":"Explosion",
-        "lines":["Attack Damage: 479%","Converts 100% of Physical damage to Fire damage","Projectiles cannot Fork"],
-        "n":3,
-        "skill":"Gas Grenade"
       }]
   },{
     "gemLevel":14,
@@ -1850,16 +1800,6 @@
       }]
   },{
     "gemLevel":14,
-    "name":"Rampage",
-    "part":1,
-    "tabs":[{
-        "label":"Rampage",
-        "lines":["Attack Damage: 213%","+0.5 seconds to base attack time if not standing","Rage cost is ignored for first 2.5 seconds of Channelling","Run speed is affected by movement speed modifiers instead of Attack speed modifiers","Cannot gain Rage while using this Skill","Impact radius is 2.2 metres"],
-        "n":1,
-        "skill":"Rampage"
-      }]
-  },{
-    "gemLevel":14,
     "name":"Rapid Assault",
     "part":1,
     "tabs":[{
@@ -2330,31 +2270,6 @@
       }]
   },{
     "gemLevel":14,
-    "name":"Storm Lance",
-    "part":1,
-    "tabs":[{
-        "label":"Projectile",
-        "lines":["Attack Damage: 140%","Converts 30% of Physical damage to Lightning damage","Pierces all Targets"],
-        "n":1,
-        "skill":"Storm Lance"
-      },{
-        "label":"Frenzy-Charged",
-        "lines":["Attack Damage: 67%","Converts 100% of Physical damage to Lightning damage","Fires bolts at enemies within a 3 metre radius","Shocked Ground duration is 8 seconds","Lodged spear duration is 1.5 seconds","Fires a bolt every 0.2 seconds"],
-        "n":2,
-        "skill":"Storm Lance"
-      },{
-        "label":"Lodged Spear",
-        "lines":["Attack Damage: 62%","Converts 100% of Physical damage to Lightning damage","Fires bolts at enemies within a 2 metre radius","Limit 3 lodged spears","Lodged spear duration is 6 seconds","Bolts Chain to 5 enemies","Fires a bolt every 0.8 seconds"],
-        "n":3,
-        "skill":"Storm Lance"
-      },{
-        "label":"Detonation",
-        "lines":["Attack Damage: 346%","Converts 100% of Physical damage to Lightning damage","Fires bolts at enemies within a 3 metre radius","Fires 16 bolts"],
-        "n":4,
-        "skill":"Storm Lance"
-      }]
-  },{
-    "gemLevel":14,
     "name":"Stormblast Bolts",
     "part":1,
     "tabs":[{
@@ -2457,16 +2372,6 @@
         "lines":["8.7 seconds between Blessings","Modifiers to Cooldown Recovery Rate also apply to Blessing frequency","Blessing recovers 301 Life and removes Curses and Elemental Ailments"],
         "n":1,
         "skill":"Time of Need"
-      }]
-  },{
-    "gemLevel":14,
-    "name":"Tornado",
-    "part":1,
-    "tabs":[{
-        "label":"Tornado",
-        "lines":["Deals 88.7 Physical damage per second","Modifiers to Spell Damage apply to Debuff's Damage over Time","Tornado radius is 3 metres","Deals 118.3 damage per second of each absorbed Elemental Damage type","Tornado duration is 8 seconds","Limit 1 Tornado"],
-        "n":1,
-        "skill":"Tornado"
       }]
   },{
     "gemLevel":14,
@@ -2637,16 +2542,6 @@
         "lines":["Socketed Skills have 4% increased Cooldown Recovery Rate"],
         "n":1,
         "skill":"SupportWeaverTrapPlayer"
-      }]
-  },{
-    "gemLevel":14,
-    "name":"Whirling Assault",
-    "part":1,
-    "tabs":[{
-        "label":"Whirling Assault",
-        "lines":["Attack Damage: 106%","+1.4 metres to Melee Strike Range"],
-        "n":1,
-        "skill":"Whirling Assault"
       }]
   },{
     "gemLevel":14,

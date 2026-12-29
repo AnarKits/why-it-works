@@ -1355,9 +1355,8 @@
     "links": []
    },
    "missing": [
+    "The other hits of the spin",
     "What the bells add",
-    "What the Martial Artist passives add",
-    "Unique items",
     "Staying alive in maps"
    ],
    "uniques": [],
@@ -1580,39 +1579,38 @@
    "nodes": [
     {
      "name": "Answered Call",
-     "text": "",
+     "text": "Summon a Totem and spirits come with it.",
      "share": null
     },
     {
      "name": "Warcaller's Bellow",
-     "text": "",
+     "text": "Shouts never go on cooldown, so you can break every wall. They blow up corpses too.",
      "share": null
     },
     {
      "name": "Anvil's Weight",
-     "text": "",
+     "text": "Every hit breaks Armour, by a tenth of its damage.",
      "share": null
     },
     {
      "name": "Imploding Impacts",
-     "text": "",
+     "text": "Breaking a boss’s Armour goes below zero, and it then takes more from every hit.",
      "share": null
     },
     {
      "name": "Renly's Training",
-     "text": "",
+     "text": "35% Block to start from, whatever your shield says.",
      "share": null
     }
    ],
    "weapon": "A one-handed mace and a big shield",
    "older": null,
    "missing": [
-    "Its damage",
-    "A full tree and gear of our own"
+    "What a slam adds to the blast",
+    "What the warcries add"
    ],
    "uniques": [],
-   "caution": null,
-   "sums": false
+   "caution": null
   },
   {
    "slug": "companion-spirit-walker",
@@ -1727,34 +1725,33 @@
    "nodes": [
     {
      "name": "The Lesser Harm",
-     "text": "",
+     "text": "Each hit on you rolls its damage twice, and the lower roll counts.",
      "share": null
     },
     {
      "name": "The Unseen Path",
-     "text": "",
+     "text": "Opens passives on the tree that no one else can take.",
      "share": null
     },
     {
      "name": "Fateful Vision",
-     "text": "",
+     "text": "Copies of you appear and cast one of your spells.",
      "share": null
     },
     {
      "name": "Forced Outcome",
-     "text": "",
+     "text": "Every hit ends up Critical, though a late one hits softer. That is what keeps Cast on Critical casting.",
      "share": null
     }
    ],
    "weapon": "A staff",
    "older": null,
    "missing": [
-    "Its damage",
-    "A full tree and gear of our own"
+    "What the vines add, which is most of its damage",
+    "How often Cast on Critical brings the rain"
    ],
    "uniques": [],
-   "caution": null,
-   "sums": false
+   "caution": null
   },
   {
    "slug": "kelari-disciple",
@@ -2009,16 +2006,26 @@
      "early": false
     }
    ],
-   "nodes": [],
+   "nodes": [
+    {
+     "name": "Furious Wellspring",
+     "text": "Your Rage comes back by itself, so you can keep running.",
+     "share": null
+    },
+    {
+     "name": "Turning of the Seasons",
+     "text": "A little extra Elemental damage, and enemies near you resist less of it.",
+     "share": null
+    }
+   ],
    "weapon": "A talisman",
    "older": null,
    "missing": [
-    "Its damage",
-    "A full tree and gear of our own"
+    "What the freeze and Bhatair’s Vengeance add",
+    "How long your Rage lasts in a real map"
    ],
    "uniques": [],
-   "caution": null,
-   "sums": false
+   "caution": null
   },
   {
    "slug": "radiant-grief-ritualist",

@@ -1,0 +1,250 @@
+{
+ "slug": "whirling-assault",
+ "kind": "skill",
+ "name": "Whirling Assault",
+ "class": "Monk",
+ "type": "physical",
+ "use": "attack",
+ "weaponWord": "quarterstaff",
+ "review": "light",
+ "statusNote": "Lightly reviewed: the steps come from a ranking and were read through once.",
+ "lead": "Spin forward through the pack, hitting everything around you.",
+ "facts": [
+  [
+   "Kind",
+   "Physical quarterstaff attack that moves you. {w:Whirling Assault|Read it in the game’s words}"
+  ],
+  [
+   "One use",
+   "takes {first.time} seconds"
+  ],
+  [
+   "Damage before",
+   "{first.dps} a second, with the quarterstaff in step 1 and nothing else helping"
+  ],
+  [
+   "Damage after",
+   "{r10.dps} a second once every step is done, or {last.dps} with a costly fifth socket"
+  ],
+  [
+   "The steps take",
+   "a quarterstaff, four support gems, {points} passive points and about {exBefore} Exalted in orbs"
+  ],
+  [
+   "They leave out",
+   "staying alive, the other hits of the spin, any bells, and Accuracy from gear: {last.hitChance} in 100 hits land"
+  ]
+ ],
+ "steps": [
+  {
+   "id": "weapon",
+   "kind": "weapon",
+   "name": "Get a quarterstaff with Physical Damage",
+   "short": "The start",
+   "adds": "the start",
+   "why": "An attack hits with its weapon’s damage, so every later step multiplies the quarterstaff’s Physical lines. With this quarterstaff one hit carries {lo} to {hi} Physical damage, before the boss’s Armour takes its share.",
+   "catch": null,
+   "costs": "What a quarterstaff like this costs changes by the day. The search shows it.",
+   "get": "The search under “What you wear” finds one for your level."
+  },
+  {
+   "kind": "support",
+   "name": "Concentrated Area",
+   "why": "Half the area, for 30% more damage from every hit. A harder hit also loses less to Armour, so you gain more than that.",
+   "catch": "You spin through a pack to hit all of it, and now you reach half as far. Swap it out for clearing.",
+   "short": "Half the area"
+  },
+  {
+   "kind": "support",
+   "name": "Brutality II",
+   "why": "Adds 30% of the hit again as Physical damage. A harder hit also loses less to Armour, so you gain more than that.",
+   "catch": "It halves Elemental damage. This skill deals none of its own, so only Fire, Cold or Lightning lines on your weapon would lose by it. One attack now costs {cost} Mana, up from {prev.cost}.",
+   "short": "A little more Mana"
+  },
+  {
+   "kind": "support",
+   "name": "Close Combat I",
+   "why": "More damage the closer the enemy stands: 20% more within 1 metre, falling to nothing at 3.5 metres. The sums count 12% more: the calculator’s figure at its usual distance.",
+   "catch": "Worth nothing against an enemy you can’t stand next to. One attack now costs {cost} Mana, up from {prev.cost}.",
+   "orb": "lesser"
+  },
+  {
+   "kind": "support",
+   "name": "Chaos Attunement",
+   "why": "Adds a fifth of the hit again as Chaos damage. The boss’s Armour stops much of your Physical damage and none of this, so you gain more than a fifth.",
+   "catch": "One use now costs {cost} Mana, up from {prev.cost}.",
+   "orb": "greater"
+  },
+  {
+   "kind": "passive",
+   "name": "Flow State",
+   "note": "The way there goes through Flow Like Water, another named passive."
+  },
+  {
+   "kind": "passive",
+   "name": "Concussive Attack",
+   "note": "Its Stun Buildup line is not in the numbers."
+  },
+  {
+   "kind": "passive",
+   "name": "Blinding Strike",
+   "note": "Its Stun Buildup and Blind lines are not in the numbers."
+  },
+  {
+   "kind": "passive",
+   "name": "Honed Blade",
+   "why": "50% increased damage, but only against Rare and Unique enemies. The boss on this page is one, so it counts in full.",
+   "catch": "Its 50% does nothing against ordinary enemies. If packs are your trouble, take this one last."
+  },
+  {
+   "kind": "passive",
+   "name": "Conservative Casting",
+   "adds": "Mana ×{ratio.lasts}",
+   "why": "Each attack costs {cost} Mana, down from {prev.cost}, and your Mana comes back faster.",
+   "catch": "4 points that add no damage."
+  },
+  {
+   "kind": "support",
+   "name": "Heightened Accuracy I",
+   "why": "Half as much Accuracy again, so {hitChance} in 100 attacks land instead of {prev.hitChance}.",
+   "catch": "Probably worth less once your gear has Accuracy of its own. One attack now costs {cost} Mana.",
+   "orb": "perfect",
+   "optional": true
+  }
+ ],
+ "sockets": [
+  {
+   "skill": "Whirling Assault",
+   "type": "physical",
+   "supports": "steps"
+  }
+ ],
+ "gear": [
+  {
+   "slot": "weapon",
+   "label": "Weapon",
+   "text": "Quarterstaff with Physical Damage",
+   "sub": "Step {wstep}.",
+   "trade": "weapon"
+  },
+  {
+   "slot": "offhand",
+   "label": "Off hand",
+   "text": "Taken by the quarterstaff"
+  },
+  {
+   "slot": "body",
+   "label": "Body armour",
+   "text": "Life and Resistances",
+   "life": "armour.chest",
+   "linkWord": "body armour"
+  },
+  {
+   "slot": "helmet",
+   "label": "Helmet",
+   "text": "Life and Resistances",
+   "life": "armour.helmet",
+   "linkWord": "helmets"
+  },
+  {
+   "slot": "gloves",
+   "label": "Gloves",
+   "text": "Life and Resistances",
+   "life": "armour.gloves",
+   "linkWord": "gloves"
+  },
+  {
+   "slot": "boots",
+   "label": "Boots",
+   "text": "Life and Resistances",
+   "life": "armour.boots",
+   "linkWord": "boots"
+  },
+  {
+   "slot": "belt",
+   "label": "Belt",
+   "text": "Life and Resistances",
+   "life": "accessory.belt",
+   "linkWord": "belts"
+  },
+  {
+   "slot": "amulet",
+   "label": "Amulet",
+   "text": "Life and Resistances",
+   "life": "accessory.amulet",
+   "linkWord": "amulets"
+  },
+  {
+   "slot": "ring1",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  },
+  {
+   "slot": "ring2",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  }
+ ],
+ "gearNote": "The searches ask only for Life and at least one Resistance. Accuracy on your gear would land more attacks: the sums count none.",
+ "plays": {
+  "steps": [
+   {
+    "name": "Whirling Assault",
+    "card": "Whirling Assault",
+    "mark": {
+     "shape": "gem",
+     "type": "physical"
+    },
+    "text": "Aim it through the pack, not at it: you move forward as you spin, and hit whatever is around you."
+   },
+   {
+    "name": "Killing Palm",
+    "card": "Killing Palm",
+    "mark": {
+     "shape": "gem",
+     "type": "physical"
+    },
+    "text": "Finish weak enemies with this for a {w:Charges|Power Charge}. It has its own page."
+   }
+  ],
+  "note": "The numbers count one hit for each use. You hit several times as you spin, and the game doesn’t say how often, so this page is a floor. The builds that lead with it add bells: {w:Hollow Focus} makes them near you, and each one rings when you hit it."
+ },
+ "fixes": [
+  {
+   "symptom": "You spin past them",
+   "fix": "It always carries you forward. Start a step back from the enemy, so the spin ends on it.",
+   "step": null
+  },
+  {
+   "symptom": "You miss a lot",
+   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land. The first nine steps bring that to {r9.hitChance}, and the costly tenth to {last.hitChance}. Accuracy on gear raises it further. The sums count none.",
+   "step": 9
+  },
+  {
+   "symptom": "You run out of Mana",
+   "fix": "Take Conservative Casting, which cuts what each use costs. With every step done you can keep going for {last.lasts} seconds without stopping.",
+   "step": 10
+  },
+  {
+   "symptom": "You keep dying",
+   "fix": "See Staying alive, below. The steps here add barely any Life and no Resistances.",
+   "step": null
+  }
+ ],
+ "sure": [
+  "Every number here is a sum, not a test. Nobody has played these steps through for us yet. Open any step to see how its number is made.",
+  "The sums are done with Path of Building, a free calculator, for a level {level} {class} with a level {gem} Whirling Assault, against a boss with 50% Resistances. The quarterstaff is the least the search asks for. The sums count no Accuracy from gear, so once you have some, more of your attacks will land than they say. Your Mana is counted as {mana} in all, part of it from stand-in gear. Orb prices are poe.ninja’s, from {priceDate}.",
+  "The calculator ranked what helps most. We picked these steps from its ranking and read them through once. Nobody has gone over them step by step yet, so treat the order as a first answer."
+ ],
+ "words": [
+  "Whirling Assault",
+  "Hollow Focus",
+  "Accuracy"
+ ],
+ "counts": "one hit on one enemy for each use, over and over. The other hits of the spin are not in the numbers.",
+ "workedOn": "2026-12-29"
+}

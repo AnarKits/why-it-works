@@ -35,7 +35,7 @@ def work(sid):
         bad = [r['err'] for r in rs if 'err' in r]
         assert not bad, (sid, slot, bad[0])
         base = rs[0]
-        if slot == 'Weapon 1': assert abs(base['d'] / plan['figures']['d'] - 1) < 1e-6, (sid, 'another figure than its tree', base['d'], plan['figures']['d'])
+        if slot == ('Weapon 1' if 'Weapon 1' in pieces else 'Weapon 2'): assert abs(base['d'] / plan['figures']['d'] - 1) < 1e-6, (sid, 'another figure than its tree', base['d'], plan['figures']['d'])
         rows = [(l['text'], l['kind'], False, r, base) for l, r in zip(tries, rs[1:])] + [([h], next((l['kind'] for l in p['lines'] if len(l['text']) == 1 and shape(l['text'][0]) == shape(h)), 'Prefix'), True, base, r) for h, r in zip(have, rs[1 + len(tries):])]
         got = [{'t': t, 'kind': k, **({'on': True} if on else {}), 'd': round(a['d'] / max(b['d'], 1e-9), 4), 'alive': round(alive(a) / alive(b), 4), 'walk': round(a['walk'] - b['walk'], 3),
                 'mana': round(a['mana'] / b['mana'], 3), 'regen': round(a['regen'] / b['regen'], 3)} for t, k, on, a, b in rows]

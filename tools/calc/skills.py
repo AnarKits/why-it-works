@@ -21,6 +21,6 @@ for i, e in sorted(R.items()):
     early = {lv: round(L['rows'][-1]['dps'], 1) for lv, L in J('data', 'sums', i + '.json')['levels'].items()} # what the page's own steps come to at each level
     out[i] = {**({'pob': 'one' if i.startswith('skeletal-') else 'other'} if i in COPY else {}), 'name': e['skill'], 'type': page['mark']['type'], 'cls': page['class'], 'weapon': page.get('weaponWord'), 'job': job, 'sets': sets, 'far': tree['far'],
               'time': last['time'], 'picks': sum(n in attr for n in steps), 'holds': (last.get('duration') or 0) if last.get('dot') else 0, 'speed': tree['page']['figures']['speed'], 'early': early, 'check': [round(p['figures']['d'], 1) for p in tree['plans']],
-              'rate': {k: e[k] for k in ('kind', 'reach', 'moving', 'cooldown', 'lasts', 'carries', 'also', 'needs', 'floor', 'skip')}}
+              'rate': {k: e[k] for k in ('kind', 'reach', 'moving', 'cooldown', 'lasts', 'carries', 'also', 'needs', 'floor', 'skip')} | ({'lone': e['lone']} if e.get('lone') else {})}
 json.dump(out, open(os.path.join(ROOT, 'data', 'calc.json'), 'w', encoding='utf8'), separators=(',', ':'), ensure_ascii=False)
 print(len(out), 'skills', os.path.getsize(os.path.join(ROOT, 'data', 'calc.json')) // 1024, 'KB')

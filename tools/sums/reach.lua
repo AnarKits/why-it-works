@@ -38,6 +38,6 @@ local out={id=J.id,skill=J.skill,level=65,radius=o.AreaOfEffectRadiusMetres,radi
  split=o.SplitCount,fork=o.ForkCountMax,moving=o.MovementSpeedWhileUsingSkillPercent or false,cooldown=o.Cooldown,uses=o.StoredUses,speed=o.Speed,duration=o.Duration,melee=ms.skillTypes[SkillType.Melee] or false,types=T}
 if J.measure=="minion" then local mo=env.minion and env.minion.output if mo then out.minionRadius=mo.AreaOfEffectRadiusMetres out.minionProjectiles=mo.ProjectileCount end end
 -- the same skill with a plain white weapon of the same kind: how much of its damage is left
-out.dps=dps() local w=L.items and L.items["Weapon 1"] if w then equip("Weapon 1",(w:gsub("(Implicits: 0).*$","%1"))) refresh() refresh() out.plainDps=dps() end
+out.dps=dps() local at=L.items and (L.items["Weapon 1"] and "Weapon 1" or L.items["Weapon 2"] and "Weapon 2") local w=at and L.items[at] if w then equip(at,(w:gsub("(Implicits: 0).*$","%1"))) refresh() refresh() out.plainDps=dps() end
 local f=assert(io.open(outf,"w")) f:write(json.encode(out)) f:close()
 say(string.format("%-24s radius %s  projectiles %s  pierce %s  chain %s  moving %s  cooldown %s  kept %.2f",J.id,tostring(out.radius),tostring(out.projectiles),tostring(out.pierce),tostring(out.chain),tostring(out.moving),tostring(out.cooldown),(out.plainDps or 0)/out.dps))

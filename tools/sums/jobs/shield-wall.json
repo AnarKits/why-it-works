@@ -1,0 +1,126 @@
+{
+ "id": "shield-wall",
+ "class": "Warrior",
+ "skill": "Shield Wall",
+ "weaponWord": "shield",
+ "levels": {
+  "41": {
+   "gemLevel": 11,
+   "mods": [
+    "+450 to maximum Life",
+    "+150 to maximum Mana",
+    "40% increased Mana Regeneration Rate"
+   ],
+   "items": {
+    "Weapon 2": "Rarity: RARE\nStand-in Shield\nStone Tower Shield\nImplicits: 0\n27% increased Armour\n+78 to Armour"
+   },
+   "base": "Stone Tower Shield",
+   "search": {
+    "category": "armour.shield",
+    "rarity": "nonunique",
+    "stats": [
+     [
+      "explicit.stat_1062208444",
+      27.0
+     ],
+     [
+      "explicit.stat_3484657501",
+      78.0
+     ]
+    ]
+   }
+  },
+  "52": {
+   "gemLevel": 13,
+   "mods": [
+    "+650 to maximum Life",
+    "+225 to maximum Mana",
+    "40% increased Mana Regeneration Rate"
+   ],
+   "items": {
+    "Weapon 2": "Rarity: RARE\nStand-in Shield\nCultist Tower Shield\nImplicits: 0\n43% increased Armour\n+99 to Armour"
+   },
+   "base": "Cultist Tower Shield",
+   "search": {
+    "category": "armour.shield",
+    "rarity": "nonunique",
+    "stats": [
+     [
+      "explicit.stat_1062208444",
+      43.0
+     ],
+     [
+      "explicit.stat_3484657501",
+      99.0
+     ]
+    ]
+   }
+  },
+  "65": {
+   "gemLevel": 14,
+   "mods": [
+    "+900 to maximum Life",
+    "+300 to maximum Mana",
+    "40% increased Mana Regeneration Rate"
+   ],
+   "items": {
+    "Weapon 2": "Rarity: RARE\nStand-in Shield\nRoyal Tower Shield\nImplicits: 0\n80% increased Armour\n+191 to Armour"
+   },
+   "base": "Royal Tower Shield",
+   "search": {
+    "category": "armour.shield",
+    "rarity": "nonunique",
+    "stats": [
+     [
+      "explicit.stat_1062208444",
+      80.0
+     ],
+     [
+      "explicit.stat_3484657501",
+      191.0
+     ]
+    ]
+   }
+  }
+ },
+ "steps": [
+  {
+   "kind": "item",
+   "slot": "Weapon 2",
+   "name": "A shield with Armour",
+   "id": "weapon"
+  },
+  {
+   "kind": "support",
+   "name": "Concentrated Area"
+  },
+  {
+   "kind": "support",
+   "name": "Brutality II"
+  },
+  {
+   "kind": "support",
+   "name": "Heft"
+  },
+  {
+   "kind": "support",
+   "name": "Chaos Attunement"
+  },
+  {
+   "kind": "passive",
+   "name": "Smash"
+  },
+  {
+   "kind": "passive",
+   "name": "Reverberating Impact"
+  },
+  {
+   "kind": "passive",
+   "name": "Devastation"
+  },
+  {
+   "kind": "support",
+   "name": "Heightened Accuracy I"
+  }
+ ]
+}

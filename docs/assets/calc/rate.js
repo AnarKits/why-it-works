@@ -35,11 +35,13 @@
     // the share of the time your feet are stuck
     const busy = e.kind === 'army' ? 0 : e.kind === 'dot' || e.kind === 'own' ? Math.min(1, p.each / Math.max(e.lasts, p.each)) : e.cooldown > 1 ? Math.min(1, 1 / each) : 1;
     const stuck = busy * (1 - e.moving / 100);
-    const perPack = WALK + (e.kind === 'army' ? FETCH : 0) + pack * (0.5 + 0.5 * stuck) + RARES * RARE * LIFE / p.d;
+    // a skill that runs past its target hits a lone enemy with only some of its blows (ratings.json: "lone")
+    const alone = p.d * (e.lone || 1);
+    const perPack = WALK + (e.kind === 'army' ? FETCH : 0) + pack * (0.5 + 0.5 * stuck) + RARES * RARE * LIFE / alone;
     // a short stop between steps is not the same as standing still for three seconds
     const quick = between(e.kind === 'dot' || e.kind === 'own' || e.cooldown > 1 ? Math.min(1, p.each) : each, ENDS.step) / 10;
     const free = 3 + 7 * (1 - stuck + stuck * quick / 3);
-    const boss = fight(BOSS * LIFE, p.d, p);
+    const boss = fight(BOSS * LIFE, alone, p);
     const dry = p.dry && p.dry < boss;
     const s = {
       map: between(perPack, ENDS.map), boss: between(boss, ENDS.boss), alive: between(p.alive, ENDS.alive),

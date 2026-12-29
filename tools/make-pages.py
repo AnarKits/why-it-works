@@ -782,7 +782,7 @@ def make_skill(c):
         ctx = {**base_ctx, 'i': len(rows) - 1}
         weapon = None
         if jl.get('search'):
-            item = (jl.get('items') or {}).get('Weapon 1', '')
+            item = (jl.get('items') or {}).get('Weapon 1') or (jl.get('items') or {}).get('Weapon 2', '')  # or the shield, for a skill that hits with it
             lines = [l for l in item.split('\n')[4:] if l.strip()]
             weapon = {'lines': lines, 'base': jl.get('base'),
                       'trade': {'label': f"Find a {c['weaponWord']} like this on the trade site", 'query': weapon_query(jl['search'], lv)}}
@@ -1081,6 +1081,8 @@ def ascendancy_adds(b, sums):
     shown = {x['name']: x for x in b['nodes']}
     for name, k in worked:
         d = sums.get(k)
+        if (not d or d['ascendancy'] != b['asc']) and name != b['play']['main']:
+            continue  # a second skill of this build, whose sums are for another build's ascendancy
         assert d and d['ascendancy'] == b['asc'], ('put it in ascendancies.json and run run-ascendancy.sh', b['slug'], k)
         last = J('data', 'sums', k + '.json')['levels']['65']['rows'][-1]['dps']
         assert abs(d['plain'] - last) <= last * 0.01, ('run run-ascendancy.sh again', k)
@@ -1154,6 +1156,8 @@ def make_builds():
             if not b.get('sums', True) or not b['nodes'] or not own_class(b, k) or not os.path.exists(os.path.join(ROOT, 'data', 'sums', 'treeasc', k + '.json')):
                 continue
             q, full = J('data', 'sums', 'treeasc', k + '.json'), J('data', 'sums', 'tree', k + '.json')['plans'][0]['figures']['d']
+            if q['ascendancy'] != b['asc'] and y['name'] != b['play']['main'] or q['after']['d'] == q['before']['d']:
+                continue  # another build's ascendancy, or passives whose worth isn't damage the calculator counts
             assert q['ascendancy'] == b['asc'] and abs(q['before']['d'] - full) < 1e-6 * full and sorted(q['names'] + list(q['over'])) == sorted(x['name'] for x in b['nodes']), ('run run-treeasc.sh again', k)
             b['onTree'].append({'name': y['name'], 'slug': k, 'ids': q['ids'], 'd': full, 'with': q['after']['d'], 'points': q['points'], 'over': list(q['over']), 'choice': q.get('choice'), 'uncounted': q.get('uncounted')})
         # a part that makes the build's worked skills stronger says by how much

@@ -85,7 +85,7 @@ const SETUP_PAGES = JSON.parse(fs.readFileSync(path.join(DATA, 'setup-pages.json
 
 test('build: one page for each skill file and each item file, all listed as worked out on the home page', () => {
   const all = pages.map(p => p.slug).sort();
-  assert.strictEqual(all.length, 102, 'a-hundred-two page files');
+  assert.strictEqual(all.length, 106, 'a-hundred-six page files');
   assert.deepStrictEqual(made.built.slice().sort(), all);
   assert.deepStrictEqual(made.skipped, []);
   assert.deepStrictEqual(made.warnings, []);
@@ -779,7 +779,7 @@ test('thrown and shot skills say how far off the boss stands, and what a longer 
 
 test('every worked skill shows each part of its own tooltip, and says which one the numbers count', () => {
   const all = JSON.parse(fs.readFileSync(path.join(DATA, 'sums', 'tabs.json'), 'utf8'));
-  assert.strictEqual(all.length, 100);
+  assert.strictEqual(all.length, 104);
   for (const x of all) {
     const page = html[x.name.toLowerCase().replace(/'/g, '').replace(/ /g, '-') + '.html'];
     const own = page.slice(page.indexOf('class="parts"'));
@@ -810,7 +810,7 @@ const start = id => pages.find(p => p.slug === id).class;
 
 test('full trees: every worked skill has one, it spends no more than its points, and every passive but the jewel\u2019s has a path', () => {
   const linked = (a, b) => treeNodes.get(a).l.includes(b) || treeNodes.get(b).l.includes(a);
-  assert.strictEqual(fs.readdirSync(TREES).length, 100);
+  assert.strictEqual(fs.readdirSync(TREES).length, 104);
   for (const f of fs.readdirSync(TREES)) {
     const d = JSON.parse(fs.readFileSync(path.join(TREES, f), 'utf8'));
     const first = pages.find(p => p.slug === d.id).tree;
@@ -906,7 +906,7 @@ test('builds: the ascendancy passives on the full tree are the sums\u2019 own fi
     else assert.strictEqual(x.with < x.d, html.includes('on the full tree, they cost damage'), x.name + ': a loss is called one');
     assert.ok(html.replace(/ (up|down) from/g, ' from').includes(`${x.name} from ${Math.round(x.d).toLocaleString('en-US')} to ${Math.round(x.with).toLocaleString('en-US')}`), x.name);
   }
-  assert.equal(seen, 15);
+  assert.equal(seen, 17);
 });
 
 test('a skill that brings Minions counts them: one of them times how many the Spirit pays for', () => {
@@ -1035,7 +1035,7 @@ test('gear: no line that only comes from the Genesis Tree', () => {
 test('gear: the lines on each piece are the measured ones, best first, and fit on one item', () => {
   for (const p of pages.filter(q => q.kind === 'skill')) {
     const w = WEAR.skills[p.slug], sums = JSON.parse(fs.readFileSync(path.join(DATA, 'sums', 'wear', p.slug + '.json'), 'utf8'));
-    assert.ok(w && w.weapon && w.boots && w.ring1, p.slug);
+    assert.ok(w && (w.weapon || p.slug === 'shield-wall' && w.offhand) && w.boots && w.ring1, p.slug);
     const from = Object.values(sums.pieces).flatMap(x => x.lines);
     for (const [slot, x] of Object.entries(w)) {
       const kinds = x.top.map(l => from.find(f => f.t.join() === l[0].join()));

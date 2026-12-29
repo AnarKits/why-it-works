@@ -1,0 +1,249 @@
+{
+ "slug": "entangle",
+ "kind": "skill",
+ "name": "Entangle",
+ "class": "Druid",
+ "type": "physical",
+ "use": "cast",
+ "weaponWord": "staff",
+ "review": "light",
+ "statusNote": "Lightly reviewed: the steps come from a ranking and were read through once.",
+ "lead": "Split the ground open and let the vines do the rest.",
+ "facts": [
+  [
+   "Kind",
+   "Physical spell. {w:Entangle|Read it in the game’s words}"
+  ],
+  [
+   "One cast",
+   "takes {first.time} seconds"
+  ],
+  [
+   "Damage before",
+   "{first.dps} a second, with the staff in step 1 and nothing else helping"
+  ],
+  [
+   "Damage after",
+   "{r9.dps} a second once every step is done, or {last.dps} with a costly fifth socket"
+  ],
+  [
+   "The steps take",
+   "a staff, four support gems, {points} passive points and about {exBefore} Exalted in orbs"
+  ],
+  [
+   "They leave out",
+   "staying alive, and every vine"
+  ]
+ ],
+ "steps": [
+  {
+   "id": "staff",
+   "kind": "weapon",
+   "name": "Get a staff for Physical spells",
+   "short": "The start",
+   "adds": "the start",
+   "why": "The staff’s line reads “more Spell Damage”, which multiplies everything else you gather. Its other two lines are two extra levels and Cast Speed. With this staff the ground hits for {lo} to {hi} Physical damage as it splits.",
+   "catch": "Both hands, so no shield or focus.",
+   "costs": "What a staff like this costs changes by the day. The search shows it."
+  },
+  {
+   "kind": "support",
+   "name": "Concentrated Area",
+   "why": "Half the area, for 30% more damage. At higher levels you gain more than that, because a harder hit loses less to Armour.",
+   "catch": "The vines reach fewer enemies. Swap it out for clearing.",
+   "short": "Half the area"
+  },
+  {
+   "kind": "support",
+   "name": "Brutality II",
+   "why": "Adds 30% of the hit again as Physical damage. At higher levels you gain more than that, because a harder hit loses less to Armour.",
+   "catch": "It halves Elemental damage. This skill deals none, so that costs nothing here. One cast now costs {cost} Mana, up from {prev.cost}.",
+   "short": "A little more Mana"
+  },
+  {
+   "kind": "support",
+   "name": "Deliberation",
+   "why": "A fifth more damage. A harder hit also loses less to Armour, so you gain a little more than that.",
+   "catch": "You move slower while you cast. The game’s line reads “30% more Movement Speed penalty while using Supported Skills”.",
+   "orb": "lesser"
+  },
+  {
+   "kind": "support",
+   "name": "Chaos Attunement",
+   "why": "Adds a fifth of the hit again as Chaos damage. The boss’s Armour stops much of your Physical damage and none of this, so you gain more than a fifth.",
+   "catch": "One cast now costs {cost} Mana, up from {prev.cost}.",
+   "orb": "greater"
+  },
+  {
+   "kind": "passive",
+   "name": "Guardian of the Wilds",
+   "note": "Its extra damage of a random Element is counted as an average, and Brutality II halves it."
+  },
+  {
+   "kind": "passive",
+   "name": "Harbinger of Disaster"
+  },
+  {
+   "kind": "passive",
+   "name": "Lasting Incantations",
+   "note": "It also makes each crack stay open longer, so the vines have longer to work. That isn’t counted here."
+  },
+  {
+   "kind": "passive",
+   "name": "Sturdy Mind",
+   "adds": "more Mana",
+   "why": "More Mana, and it comes back faster. You can keep casting for {lasts} seconds instead of {prev.lasts}.",
+   "catch": "3 points for barely any damage."
+  },
+  {
+   "kind": "support",
+   "name": "Considered Casting",
+   "why": "Each cast hits 35% harder, but you cast 15% slower.",
+   "catch": "A cast takes {time} seconds, and costs {cost} Mana.",
+   "orb": "perfect",
+   "optional": true
+  }
+ ],
+ "sockets": [
+  {
+   "skill": "Entangle",
+   "type": "physical",
+   "supports": "steps"
+  }
+ ],
+ "gear": [
+  {
+   "slot": "weapon",
+   "label": "Weapon",
+   "text": "Staff with +2 to Physical spells",
+   "sub": "Step {wstep}.",
+   "trade": "weapon"
+  },
+  {
+   "slot": "offhand",
+   "label": "Off hand",
+   "text": "Taken by the staff"
+  },
+  {
+   "slot": "body",
+   "label": "Body armour",
+   "text": "Life and Resistances",
+   "life": "armour.chest",
+   "linkWord": "body armour"
+  },
+  {
+   "slot": "belt",
+   "label": "Belt",
+   "text": "Life and Resistances",
+   "life": "accessory.belt",
+   "linkWord": "belts"
+  },
+  {
+   "slot": "boots",
+   "label": "Boots",
+   "text": "Life and Resistances",
+   "life": "armour.boots",
+   "linkWord": "boots"
+  },
+  {
+   "slot": "amulet",
+   "label": "Amulet",
+   "text": "Life and Resistances",
+   "life": "accessory.amulet",
+   "linkWord": "amulets"
+  },
+  {
+   "slot": "ring2",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  },
+  {
+   "slot": "helmet",
+   "label": "Helmet",
+   "text": "Life and Resistances",
+   "life": "armour.helmet",
+   "linkWord": "helmets"
+  },
+  {
+   "slot": "gloves",
+   "label": "Gloves",
+   "text": "Life and Resistances",
+   "life": "armour.gloves",
+   "linkWord": "gloves"
+  },
+  {
+   "slot": "ring1",
+   "label": "Ring",
+   "text": "Life and Resistances",
+   "life": "accessory.ring",
+   "linkWord": "rings"
+  }
+ ],
+ "gearNote": "The searches ask only for Life and at least one Resistance.",
+ "plays": {
+  "steps": [
+   {
+    "name": "Entangle",
+    "card": "Entangle",
+    "mark": {
+     "shape": "gem",
+     "type": "physical"
+    },
+    "text": "Open a crack under the pack. It stays for 8 seconds, and vines keep lashing out of it at anything within 1.5 metres."
+   },
+   {
+    "name": "Entangle",
+    "card": "Entangle",
+    "mark": {
+     "shape": "gem",
+     "type": "physical"
+    },
+    "text": "Open more, up to 7 once the gem is level 14, then back away. The vines slow whatever they hold, so few of them reach you."
+   },
+   {
+    "name": "Thrashing Vines",
+    "card": "Thrashing Vines",
+    "mark": {
+     "shape": "gem",
+     "type": "physical"
+    },
+    "text": "On a boss, add this on top of the cracks."
+   }
+  ],
+  "note": "The numbers count the ground splitting under one enemy, once for each cast. The vines do their own damage after that, and it isn’t in them. Standing in {w:Thunderstorm|rain} helps: a wet crack stays open longer and holds twice as many vines."
+ },
+ "fixes": [
+  {
+   "symptom": "Nothing dies at first",
+   "fix": "Most of it comes after the cast. Open two or three cracks where they are heading and give the vines a moment.",
+   "step": null
+  },
+  {
+   "symptom": "You run out of Mana",
+   "fix": "You don’t need to keep casting: each crack works for 8 seconds. Take Sturdy Mind as well.",
+   "step": 9
+  },
+  {
+   "symptom": "You keep dying",
+   "fix": "See Staying alive, below. The steps here add barely any Life and no Resistances.",
+   "step": null
+  }
+ ],
+ "sure": [
+  "Every number here is a sum, not a test. Nobody has played these steps through for us yet. Open any step to see how its number is made.",
+  "The sums are done with Path of Building, a free calculator, for a level {level} {class} with a level {gem} Entangle, against a boss with 50% Resistances, and none to Chaos. The staff is the least the search asks for. Mana counts {mana} in all, part of it from stand-in gear. Orb prices are poe.ninja’s, from {priceDate}.",
+  "The calculator ranked what helps most. We picked these steps from its ranking and read them through once. Nobody has gone over them step by step yet, so treat the order as a first answer."
+ ],
+ "words": [
+  "Entangle",
+  "Thrashing Vines",
+  "Thunderstorm"
+ ],
+ "counts": "the ground splitting under one enemy, cast over and over. The vines are not in the numbers.",
+ "workedOn": "2026-12-29",
+ "ownMind": {
+  "Bonemeld": "It gives Unearth one or two more levels, because the game counts Unearth as a Minion skill. We count two."
+ }
+}
