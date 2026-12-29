@@ -60,7 +60,7 @@ ${part('how-free', H.freeHead, para(H.free) + para(H.open) +
 // base: what every address on this page starts with, written in full.
 function notFoundPage(site, base) {
   const main = `<div class="notfound">
-<div class="panel"><div class="hatch"><div class="hatch-in"><p class="hatch-say">${esc(W.NOT_FOUND.line)}</p><p class="hatch-what">${esc(W.NOT_FOUND.next)}</p></div></div></div>
+<div class="panel"><div class="hatch"><div class="hatch-in"><h1 class="hatch-say">${esc(W.NOT_FOUND.line)}</h1><p class="hatch-what">${esc(W.NOT_FOUND.next)}</p></div></div></div>
 ${P.workedPanel(site.worked, base)}
 <p class="nf-links"><a href="${esc(base)}skills.html#all-skills">${esc(W.allSkills)}</a> <a href="${esc(base)}items.html#all-items">${esc(W.allItems)}</a></p>
 </div>`;

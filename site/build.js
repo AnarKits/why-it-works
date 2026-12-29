@@ -209,6 +209,8 @@ function build(opts) {
   const builds = readJson(path.join(dataDir, 'builds.json'));
   const jewelRows = readJson(path.join(dataDir, 'jewels.json'));
   Object.assign(site, { builds, others, plans: readJson(path.join(dataDir, 'planner-ids.json')), treeMap: readJson(path.join(dataDir, 'tree-map.json')) });
+  // what each build wears where its own page counts it, so that its card opens the Calculator in the same gear
+  const jobs = path.join(__dirname, '..', 'tools', 'sums', 'builds'); site.wears = Object.fromEntries(fs.readdirSync(jobs).filter(f => f.endsWith('.json')).map(f => [f.slice(0, -5), readJson(path.join(jobs, f)).levels['65'].items]));
   write(path.join(outDir, 'builds.html'), buildsPage(builds, site));
   for (const b of builds.builds) write(path.join(outDir, hrefOf(b)), buildPage(b, builds, site, pages));
   write(path.join(outDir, 'tiers.html'), tiersPage(ratings, pages, builds, setups));

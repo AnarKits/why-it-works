@@ -9,7 +9,7 @@
     const { $, el, button, say, C, num, percent, ask, change, setOf, plain, share, worth, list, takeOn, takeOff, ASKS, SLOTS } = Q, T = C.warn; let strict = false, found = [], cant = [], cantGems = [];
     const still = f => { const s = share(f); return Math.abs(s[0] - 1) < 0.0005 && Math.abs(s[1] - 1) < 0.0005; }, 
       // a line that only counts at some moment, against some enemies or for something beside the two figures: no change here proves nothing
-      MAYBE = /recently|against|enem|target|while|during|when|after|before|for each|\bper\b|first|full life|low life|on hit|on kill|surrounded|empower|exert|combo|break|ailment|ignit|shock|chill|poison|bleed/i, held = x => x.replace(/ while ((dual )?wielding|holding) [\w' -]+/i, ''), // what you hold is known
+      MAYBE = /recently|\ballies|\bally\b|companion|against|enem|target|while|during|when|after|before|for each|\bper\b|first|full life|low life|on hit|on kill|surrounded|empower|exert|combo|break|ailment|ignit|shock|chill|poison|bleed/i, held = x => x.replace(/ while ((dual )?wielding|holding) [\w' -]+/i, ''), // what you hold is known
       DIRECT = /(more|increased|extra)\b.*damage|damage.*\bextra\b|(attack|cast|skill) speed|critical|penetrat|accuracy|maximum life|energy shield|armour|evasion|resistance/i, can = l => l.length > 0 && l.every(x => DIRECT.test(x) && !MAYBE.test(held(x)) && !ASKS.test(x) && !Q.RECOVERS.test(x) && !Q.picture.fixed(x)), rank = t => ['S+', 'S', 'A', 'B', 'C', 'D'].indexOf(t);
 
     // ---------- the passives ----------

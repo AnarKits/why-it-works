@@ -1871,6 +1871,16 @@ test('every build card opens the calculator on its class and ascendancy, with a 
   }
 });
 
+test('calculator: a build card opens at the figure the build\u2019s own page gives', async () => {
+  const e = await calcEngine(), cards = new Map([...html['builds.html'].matchAll(/class="tcard-main" href="index\.html#([a-z0-9-]+)~65\.([\w-]+)".*?class="tcard-name">([^<]+)</g)].map(m => [m[3].replace(/&#39;/g, "'"), [m[1], unzip(m[2])]])); let n = 0;
+  for (const b of BUILDS.builds.filter(x => x.own && cards.has(x.name) && !x.own.pair)) {
+    const [slug, s] = cards.get(b.name), x = CALC[slug], y = b.onTree.find(o => o.own && o.slug === slug), want = y ? y.with : b.own.full.plans[0].d; if (n++ % 3) continue; // every third: each takes a second or two
+    const set = s.p.flatMap(p => p[1]); e.job(Object.assign({}, x.job, { class: s.k }), 65); if (s.a) e.ask({ cmd: 'ascend', name: s.a[0], take: s.a.slice(1), set });
+    const r = e.ask({ cmd: 'change', supports: s.g, mods: s.l, items: s.i, set }); assert.ok(!r.bad, b.name); assert.ok(Math.abs(r.now.d / want - 1) < 1e-6, `${b.name}: ${r.now.d} for ${want}`);
+  }
+  assert.ok(n >= 10, String(n));
+});
+
 test('calculator: a skill on another class starts where that class starts, and its own points count', async () => {
   const e = await calcEngine(), x = CALC['gas-arrow'], plan = JSON.parse(fs.readFileSync(path.join(DATA, 'planner-ids.json'), 'utf8'))['gas-arrow-infiltrator']; e.job(Object.assign({}, x.job, { class: 'Shadow' }), 65);
   const [bare, full] = e.ask({ cmd: 'eval', sets: [[], plan] }); assert.ok(bare.d > 0 && full.d > 2 * bare.d, `${bare.d} to ${full.d}`);

@@ -148,7 +148,7 @@
       }
       if (packed) { const s = pre; bad = !s || s.t !== 'none' && cls !== x.job.class || !top && s.t !== 'none' && s.t !== 'steps'; if (!bad) {
         try {
-          Object.assign(b, { tree: s.t, taken: s.p.map(p => ({ name: p[0], ids: p[1] })), cut: s.c || [], gems: s.g.slice(), conf: s.f || {}, extra: s.x ? { gem: s.x.gem ? { level: s.x.gem.level, quality: s.x.gem.quality } : null, add: s.x.add.slice(), off: s.x.off.slice() } : NOEXTRA, lines: marked(s.l), squire: s.q === 1, title: own.text(s.n) || undefined }); if (b.title) note = C.own.plain; if (s.a) { const r = await ascend(b, s.a[0], s.a.slice(1)); if (r.spent > ASC || b.ascs.length < s.a.length - 1) throw Error('points'); }
+          Object.assign(b, { tree: s.t, taken: s.p.map(p => ({ name: p[0], ids: p[1] })), cut: s.c || [], gems: s.g.slice(), conf: s.f || {}, extra: s.x ? { gem: s.x.gem ? { level: s.x.gem.level, quality: s.x.gem.quality } : null, add: s.x.add.slice(), off: s.x.off.slice() } : NOEXTRA, lines: marked(s.l), squire: s.q === 1, title: own.text(s.n) || undefined }); if (b.title) note = Object.keys(s.i).length ? C.own.geared : C.own.plain; if (b.title && setOf(b).map(plain).includes(32349)) note = C.own.oneSword; if (s.a) { const r = await ascend(b, s.a[0], s.a.slice(1)); if (r.spent > ASC || b.ascs.length < s.a.length - 1) throw Error('points'); }
           const r = await settle(b, Object.keys(s.i).length ? { items: s.i } : null, true); Object.keys(r.items || {}).forEach(k => { b.items[k] = { name: whichOne(plainName(r.items[k]), s.i[k]), raw: s.i[k], unread: list((r.unread || {})[k]) }; });
           if (b.taken.length || b.cut.length) { await needWeb(); await needLoose(b); const all = setOf(b).map(plain), base = baseOf(b).map(plain); bad = new Set(all).size !== all.length || all.length > 220 || b.cut.some(i => base.indexOf(i) < 0) || all.some(i => !web.has(i)) || lost(baseOf(b), setOf(b), b).length > 0; }
           bad = bad || !!r.bad; b.last = null; if ((b.squire || b.free) && !bad) b.start = b.now; if (r.req > lvl) note = say(C.tooHigh, { n: r.req, lv: lvl });
@@ -502,7 +502,7 @@
   // what the address asks for: a skill worked out, a build with no skill yet, or the opening screen
   async function route(moved) {
     const w = where(); home = null; if (skills[w.slug]) return moved ? later(w.slug, w.code) : choose(w.slug, w.code); if (busy) return;
-    if (w.slug === 'own') { let s = null; try { if (w.code.length < 8000) s = own.unpack(JSON.parse(new TextDecoder().decode(await turnOver(Uint8Array.from(atob(w.code.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)), new DecompressionStream('deflate'))))); } catch (e) { /* said below */ } if (s) { setDraft(s); return; } leave(); state(C.badLink); return; }
+    if (w.slug === 'own') { let s = null; try { if (w.code.length < 8000) s = own.unpack(JSON.parse(new TextDecoder().decode(await turnOver(Uint8Array.from(atob(w.code.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)), new DecompressionStream('deflate'))))); } catch (e) { /* said below */ } if (s) { setDraft(s); return; } leave(); state(C.own.badLink); return; }
     if (moved) leave(); state(w.slug ? C.noSkill : '');
   }
   own = Q.own = window.WIW_OWN(Q); look = Q.look = window.WIW_LOOK(Q); mode(); drawKept(); const got = r => { if (!r.ok) throw Error(r.status); return r.json(); };

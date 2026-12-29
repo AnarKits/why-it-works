@@ -580,7 +580,7 @@ h1 .is-unique { color: var(--unique-text); }
   .rd-dps dd { font: 600 20px/26px var(--sans); }
   .rd-dps dt { font: 400 15px/22px var(--sans); color: var(--text-2); }
   .onpage { display: block; }
-  .onpage h3 { font: 600 13px/18px var(--sans); color: var(--text-2); }
+  .onpage h2 { font: 600 13px/18px var(--sans); color: var(--text-2); }
   .onpage a { display: inline-block; padding: 7px 0; }
 }
 
@@ -731,7 +731,10 @@ h1 .is-unique { color: var(--unique-text); }
 }
 
 /* ---------- Polish, after the first read ---------- */
-.home-so-far { color: var(--text-2); }
+.home-so-far { color: var(--text-2); margin-top: var(--s2); }
+.page-head h1, .page-patch h1 { margin-bottom: var(--s1); }
+.page-patch h1 + p { margin-bottom: var(--s4); }
+h1.hatch-say { font: 500 15px/22px var(--sans); }
 .panel-line a { white-space: nowrap; }
 .np-used { margin-top: var(--s1); }
 .hatch-in > .np-used:first-child, .hatch-say[hidden] + .np-used { margin-top: 0; font-weight: 500; }
@@ -741,7 +744,7 @@ h1 .is-unique { color: var(--unique-text); }
 /* "On this page" on a narrow screen: one wrapping row of links under the status line, set apart by space alone */
 @media (max-width: 1079px) {
   .page-head .onpage { display: block; margin-top: var(--s2); }
-  .page-head .onpage h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .page-head .onpage h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .page-head .onpage ul { display: flex; flex-wrap: wrap; column-gap: var(--s5); list-style: none; font: 400 13px/18px var(--sans); }
   .page-head .onpage a { display: inline-block; padding: 13px 0; }
 }
@@ -1101,6 +1104,7 @@ h1 .is-unique { color: var(--unique-text); }
 @media (max-width: 719px) {
   .cx-head { gap: 0 var(--s5); } .cx-head h1 { flex: 1 1 100%; margin: var(--s2) 0 var(--s3); } .cx-lv { flex: 1 1 100%; } .cx-lv .tabs, .cx-lv select { flex: 1 1 auto; max-width: none; }
   .cx-starline { display: grid; width: 100%; grid-template-columns: 24px minmax(0, 1fr) 20px; align-items: center; min-height: 44px; padding: 0 var(--s4); background: none; border: 0; border-bottom: 1px solid var(--line); text-align: left; font: 400 13px/18px var(--sans); color: var(--text-2); } .cx-starline b { font: 600 18px/20px var(--sans); color: var(--text); }
+  .cx-starline > span:first-child { grid-column: 1 / 3; } /* no tier letter on a build of your own */
   .cx-star { display: none; } .cx-star.is-on { display: block; } .cx-starline ~ .cx-star .rated-tier { display: none; }
   .cx-two, .cx-two > .cx-col { display: contents; } #c-gems { order: 1; } #c-gear { order: 2; } #c-count { order: 3; }
   .cx-fold > .panel-head { cursor: pointer; min-height: 48px; align-items: center; flex-wrap: nowrap; } .cx-fold > .panel-head::after { content: "+"; color: var(--text-3); font: 400 15px/22px var(--sans); } .cx-fold.is-open > .panel-head::after { content: "\2212"; } .cx-fold .panel-note { margin-left: auto; } .cx-fold:not(.is-open) > :not(.panel-head) { display: none; } .cx-fold:not(.is-open) > .panel-head { border-bottom: 0; } .cx-fold:not(.is-open) .panel-note { display: none; }
@@ -1181,7 +1185,7 @@ h1 .is-unique { color: var(--unique-text); }
 .glance-star { position: relative; padding: var(--s4); } .glance-star .star { margin: 0 auto; }
 .glance-star .rated-tier a { text-decoration: none; } .glance-star .rated-tier .tier b { font-size: 64px; line-height: 56px; }
 .glance-say { padding: var(--s4); display: grid; row-gap: var(--s5); align-content: center; }
-.glance h3 { font: 600 13px/18px var(--sans); color: var(--text-3); }
+.glance h2 { font: 600 13px/18px var(--sans); color: var(--text-3); }
 .loop ol { list-style: none; display: flex; flex-wrap: wrap; gap: var(--s3) 26px; margin: 6px 0 0; padding: 0; }
 .loop li { position: relative; display: flex; align-items: center; min-height: 38px; padding: 0 var(--s4); background: var(--raise); border: 1px solid var(--line); border-radius: var(--r1); font: 500 15px/22px var(--sans); }
 .loop li:not(:last-child)::after { content: ""; position: absolute; right: -16px; top: 50%; width: 7px; height: 7px; margin-top: -4px; border: solid var(--text-2); border-width: 2px 2px 0 0; transform: rotate(45deg); }
@@ -1302,3 +1306,4 @@ input[type="checkbox"] { accent-color: var(--violet); }
   .own-stage { display: flex; flex-direction: column-reverse; } .own-pick { position: static; width: auto; max-height: none; } .page-calc .calc-map-pic, .calc.is-draft .calc-map-pic { height: 380px; } .calc.is-bare .calc-map-pic { height: min(112vw, 520px); } .own-logo .own-mark { width: 84px; height: auto; } .own-logo .site-word { font-size: 24px; line-height: 23px; } .own-logo .site-word small { font-size: 14px; line-height: 15px; }
   .calc-map.is-full .own-pick { display: none; } .calc.is-bare .cx-open { display: none; } .tcard .tcard-main { grid-template-columns: 84px minmax(0, 1fr) auto; }
 }
+html:not(.js) #c-in, html:not(.js) #c-start { display: none; } .calc-noscript { margin: var(--s6) 0; }

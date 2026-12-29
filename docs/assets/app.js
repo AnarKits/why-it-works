@@ -383,17 +383,17 @@
         li.hidden = !yes;
         return yes;
       }
-      var w = 0;
+      var w = 0, any = 0;
       // a search looks past the weapon, as it does past the other tags
       workedRows.forEach(function (li) {
         if (keep(li) && !q && weapon && li.getAttribute('data-weapon') !== weapon) li.hidden = true;
-        if (!li.hidden) w++;
+        if (!li.hidden) { any++; if (!li.closest('#worked-minions')) w++; } // the minion pages stand beside the names, and are not one of them
       });
       if (weaponBox) weaponBox.hidden = !!q;
       weaponChips.forEach(function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-weapon') === weapon ? 'true' : 'false'); });
-      if (workedPanel) workedPanel.hidden = !!q && w === 0;
+      if (workedPanel) workedPanel.hidden = !!q && !any;
       if (workedCount) workedCount.textContent = String(w);
-      shown += w;
+      shown += any;
       lists.forEach(function (l) {
         if (!q) { byTag(l); return; }
         // a search looks past the tags; the worked-out names already stand in the panel above

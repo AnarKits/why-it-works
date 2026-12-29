@@ -331,7 +331,7 @@ function onThisPage(page, L, has) {
     has.plays && ['plays', W.plays], has.fixes && [`l${L}-fixes`, W.fixes], has.ends && ['ends', W.endsUp], has.tree && ['tree', W.tree], page.full && ['full', W.FULL.link],
     has.wear && [`l${L}-wear`, W.wear], page.helps && page.helps.rows.length && Number(L) === page.helps.level && [`l${L}-helps`, W.HELPS.head], tried && [`l${L}-uniques`, W.TRIED.head], [`l${L}-sure`, W.sure],
   ].filter(Boolean);
-  return `<nav class="onpage" aria-labelledby="l${L}-onpage-h"><h3 id="l${L}-onpage-h">${esc(W.onThisPage)}</h3><ul>` +
+  return `<nav class="onpage" aria-labelledby="l${L}-onpage-h"><h2 id="l${L}-onpage-h">${esc(W.onThisPage)}</h2><ul>` +
     links.map(l => `<li><a href="#${esc(l[0])}" data-jump="${esc(l[0])}">${esc(l[1])}</a></li>`).join('') + '</ul></nav>';
 }
 

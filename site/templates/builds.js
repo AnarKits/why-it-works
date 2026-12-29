@@ -79,7 +79,7 @@ function buildPage(b, data, site, pages) {
   const ctx = { words: Object.assign({}, data.jewels, b.words), types, used: new Set() };
   const nameOf = (n, mark) => P.markedName(n, null, ctx, mark === undefined ? {} : { mark });
   const chips = (list, cls) => `<ul class="chips${cls ? ' ' + cls : ''}">${list.map(n => `<li>${n}</li>`).join('')}</ul>`;
-  const loop = (label, list) => !list || !list.length ? '' : `<div class="loop${label === B.on ? ' is-on' : ''}"><h3>${esc(label)}</h3><ol>${list.map(n => `<li>${nameOf(n)}</li>`).join('')}</ol></div>`;
+  const loop = (label, list) => !list || !list.length ? '' : `<div class="loop${label === B.on ? ' is-on' : ''}"><h2>${esc(label)}</h2><ol>${list.map(n => `<li>${nameOf(n)}</li>`).join('')}</ol></div>`;
 
   // the skill the build is rated on comes first: its tree and gear are the ones drawn
   const main1 = ratedOn(b, site), first = b.play.main || (main1 && main1.skill), who = setupOf(b, site), sums = b.sums !== false, K = b.kit;
@@ -145,7 +145,7 @@ function buildPage(b, data, site, pages) {
 <section class="panel glance" id="glance" aria-label="${esc(B.glance)}">
 <div class="glance-star"><p class="rated-tier"><a class="tier" href="how.html#how-tiers" aria-label="${esc(W.RATE.tier(r.tier))}"><b>${esc(r.tier)}</b></a></p>${star(b.name, r, { size: 280, names: true })}</div>
 <div class="glance-say">${loop(B.on, Y.loop.on)}${loop(B.packs, Y.loop.pack)}${loop(B.bosses, Y.loop.boss)}
-<div class="good-bad"><div><h3>${esc(B.best)}</h3>${chips(Y.best.map(esc), 'is-good')}</div><div><h3>${esc(B.worst)}</h3>${chips(Y.worst.map(esc), 'is-bad')}</div></div></div>
+<div class="good-bad"><div><h2>${esc(B.best)}</h2>${chips(Y.best.map(esc), 'is-good')}</div><div><h2>${esc(B.worst)}</h2>${chips(Y.worst.map(esc), 'is-bad')}</div></div></div>
 <dl class="glance-facts">${facts.map(f => line(f[0], f[1])).join('')}</dl>
 </section>
 ${panel('build-skills', B.skillsHead, `<ul class="suits">${b.parts.map(skill).join('\n')}</ul>`, b.parts.some(x => x.share) ? B.shareNote(b.plural) : '')}
