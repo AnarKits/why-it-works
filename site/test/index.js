@@ -544,7 +544,7 @@ test('home is browsed by tag: every tag the game gives a skill can be pressed, e
 // ---- the builds ----
 
 const BS = require('../templates/buildscore'), PLAY = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'builds', 'play.json'), 'utf8'));
-const buildR = b => BS.score(b.play, b.pct);
+const buildR = b => BS.score(b.play, b.pct, b.sums !== false);
 test('the list of builds holds every build once, best tier first, with its dated source', () => {
   const text = html['builds.html'], list = text.slice(text.indexOf('id="tl-tiers"'));
   const order = [...list.matchAll(/<a href="build-([a-z0-9-]+)\.html"/g)].map(m => m[1]);
@@ -960,13 +960,14 @@ test('builds: the scores are counted from the signs, and only mapping, bossing a
   // S needs proof: enough players, and as many of them at level 97 as in other builds
   assert.strictEqual(flip({}).tier, 'S');
   assert.strictEqual(BS.score(S, 0.5).tier, 'A'); assert.strictEqual(BS.score(S, null).tier, 'A');
+  assert.strictEqual(BS.score(S, 0.5, false).tier, 'B', 'no figure and too few players'); assert.strictEqual(BS.score(S, 23, false).tier, 'S', 'players prove it');
   assert.strictEqual(flip({ ladder: Object.assign({}, S.ladder, { top: 'weak' }) }).tier, 'B');
   assert.strictEqual(flip({ ladder: { top: 'weak', hard: 'usual', solo: 'usual' } }).tier, 'A', 'Hardcore speaks for it');
   for (const b of BUILDS.builds) {
     const r = buildR(b), three = ['map', 'boss', 'alive'].map(k => r.scores[k]), avg = three.reduce((a, v) => a + v, 0) / 3, low = Math.min(...three);
     assert.ok(BS.AXES.every(k => r.scores[k] >= 0 && r.scores[k] <= 10), b.slug);
     for (const k of ['map', 'boss', 'alive', 'cost']) for (const x of b.play[k]) assert.ok(x in BS.SIGNS[k], `${b.slug}: ${x}`);
-    const meets = BS.TIERS.filter(t => avg >= t[1] - 1e-9 && low >= t[2] && (!/^S/.test(t[0]) || r.proven) && (!r.doubt || !/^[SA]/.test(t[0]))).map(t => t[0]);
+    const meets = BS.TIERS.filter(t => avg >= t[1] - 1e-9 && low >= t[2] && (!/^S/.test(t[0]) || r.proven) && (!(r.doubt || b.sums === false && !r.proven) || !/^[SA]/.test(t[0]))).map(t => t[0]);
     assert.strictEqual(r.tier, meets[0], b.slug);
     assert.ok(html[`build-${b.slug}.html`].includes(P.esc(W.BUILDS.starAlt(b.name, r.tier, BS.AXES.map(k => [W.BUILDS.axes[k], r.scores[k]])))), `${b.slug}: the star`);
   }

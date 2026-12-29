@@ -20,7 +20,8 @@ const PLAYED = 2; // percent of the ladder: under this too few play it to call i
 const clamp = v => Math.max(1, Math.min(10, v));
 const LADDER = { strong: 1, usual: 0, weak: -1 };
 
-function score(p, pct) {
+// figure: false for a build whose damage we could not count
+function score(p, pct, figure) {
   const sum = (axis, from) => (p[axis] || []).reduce((a, k) => { if (!(k in SIGNS[axis])) throw new Error(`no such sign: ${axis} ${k}`); return a + STEP * SIGNS[axis][k]; }, from);
   const L = p.ladder || {};
   const scores = {
@@ -33,8 +34,10 @@ function score(p, pct) {
   const proven = (L.top === 'usual' || L.top === 'strong') && pct >= PLAYED;
   // fewer of its players get to the top, and Hardcore says nothing better of it: no higher than B
   const doubt = L.top === 'weak' && !(L.hard === 'usual' || L.hard === 'strong');
-  const i = TIERS.findIndex(t => avg >= t[1] - 1e-9 && least >= t[2] && (!t[3] || proven) && (!doubt || t[1] < 7));
-  return { scores, avg, least, proven, doubt, tier: TIERS[i][0] };
+  // no figure from us and no proof from players: nothing backs an A
+  const bare = figure === false && !proven;
+  const i = TIERS.findIndex(t => avg >= t[1] - 1e-9 && least >= t[2] && (!t[3] || proven) && (!(doubt || bare) || t[1] < 7));
+  return { scores, avg, least, proven, doubt, bare, tier: TIERS[i][0] };
 }
 
 module.exports = { score, AXES, FIGHT, SIGNS, TIERS, START, STEP, PLAYED };

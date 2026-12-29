@@ -38,7 +38,7 @@ const MIN_OF = { 'Summon Squire': 'squire', 'Demon Magus': 'magus' };
 const setupOf = (b, site) => { const x = site.ratings && site.ratings.builds[b.slug]; return x && x.setup; };
 // the skill whose tree and gear are drawn for this build, when we have worked one out for its class
 const ratedOn = (b, site) => { const x = site.ratings && site.ratings.builds[b.slug]; return typeof x === 'string' ? site.ratings.skills[x] : null; };
-const rated = b => score(b.play, b.pct);
+const rated = b => score(b.play, b.pct, b.sums !== false);
 const fold = (id, head, body, note) => body ? `<details class="panel fold" id="${id}"><summary><h2>${esc(head)}</h2>${note ? `<span class="panel-note">${esc(note)}</span>` : ''}</summary>\n${body}\n</details>` : '';
 const typeOf = (name, site) => { const n = site.byName.get(name); return n && n.type; };
 const price = r => B.price[r.scores.cost >= 8 ? 0 : r.scores.cost >= 6 ? 1 : r.scores.cost >= 4 ? 2 : 3];
@@ -100,7 +100,7 @@ function buildPage(b, data, site, pages) {
   // you wear one helmet: two of a kind are a choice, not a pair (you have two hands and two ring fingers)
   const two = /^(Ring|One Hand|Dagger)/, worn = [], slot = b.slots || {}, keys = Y.keystones || [];
   items.forEach(n => { const g = slot[n] && !two.test(slot[n]) && worn.find(x => slot[x[0]] === slot[n]); if (g) g.push(n); else worn.push([n]); });
-  const facts = [[B.cls, esc(`${b.cls}, ${b.asc}`)], ...(b.sets ? b.sets.map((x, i) => [B.set(i + 1), `${esc(x.has)}${x.for ? `<span class="set-for">${esc(B.setFor(x.for))}</span>` : ''}`]) : [[B.weapon, esc(b.weapon)]]), [B.scales, esc(Y.scales.join(', '))], [B.lives, esc(Y.lives.join(', '))],
+  const facts = [...(r.bare ? [[B.damage, esc(B.noFigure)]] : []), [B.cls, esc(`${b.cls}, ${b.asc}`)], ...(b.sets ? b.sets.map((x, i) => [B.set(i + 1), `${esc(x.has)}${x.for ? `<span class="set-for">${esc(B.setFor(x.for))}</span>` : ''}`]) : [[B.weapon, esc(b.weapon)]]), [B.scales, esc(Y.scales.join(', '))], [B.lives, esc(Y.lives.join(', '))],
     [B.cost, esc(price(r))], Y.level && [B.ready, esc(B.readyAt(Y.level))], b.pct && [B.popular, esc(B.share(b.pct, b.asc))], Y.ladder && Y.ladder.top && [B.top, esc(B.tops[Y.ladder.top])]].filter(Boolean);
   const line = (head, body) => `<div><dt>${esc(head)}</dt><dd>${body}</dd></div>`;
 
