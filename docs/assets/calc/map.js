@@ -77,15 +77,15 @@
           if (m.fresh.has(n.id) && mineToo) dot(n, r + 3, null, INK.gain, 1.5);
           if (hunt && m.found.has(n.id)) dot(n, r + 4, null, INK.text, 1.5);
           if (n.id === m.pin || n.id === m.at) dot(n, r + 5, null, INK.text, n.id === m.pin ? 2.5 : 1.25);
-          if (big && n.t !== 'Socket') { const p = n.id === m.pin || n.id === m.at ? 9 : hunt && m.found.has(n.id) ? 6 : m.come.has(n.id) || m.gone.has(n.id) ? 7 : mineToo ? 5 : m.way.has(n.id) ? 5 : green > 1 ? 2 + green / 2 : v.k > 0.15 ? 1 : 0; if (p) names.push({ n, p, r, px, py, s: tone && tone.say || '' }); }
+          if (big && n.t !== 'Socket' && px > 2 && py > 2 && px < w - 2 && py < h - 2) { const p = n.id === m.pin || n.id === m.at ? 9 : hunt && m.found.has(n.id) ? 6 : m.come.has(n.id) || m.gone.has(n.id) ? 7 : mineToo ? 5 : m.way.has(n.id) ? 5 : green > 1 && !tone.quiet ? 2 + green / 2 : v.k > 0.15 ? 1 : 0; if (p) names.push({ n, p, r, px, py, s: tone && tone.say || '' }); }
         });
       });
       // names, the ones that matter most first, each only where nothing is written yet
       pen.font = '500 12px ' + ink('sans'); pen.textBaseline = 'middle'; const put = [], used = []; names.sort((a, b) => b.p - a.p);
       const clash = b => put.some(o => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]);
       names.slice(0, 160).forEach(({ n, p, r, px, py, s }) => {
-        const l0 = pen.measureText(n.n).width, l = l0 + (s ? 5 + pen.measureText(s).width : 0); let b = [px + r + 6, py - 8, px + r + 8 + l, py + 8]; if (b[2] > w - 4) b = [px - r - 8 - l, py - 8, px - r - 6, py + 8];
-        if (clash(b)) { const under = [px - l / 2, py + r + 4, px + l / 2, py + r + 20]; if (clash(under) && p < 9) return; b = under; }
+        const l0 = pen.measureText(n.n).width, l = l0 + (s ? 5 + pen.measureText(s).width : 0); let b = [px + r + 6, py - 8, px + r + 8 + l, py + 8]; if (b[2] > w - 4) b = [px - r - 8 - l, py - 8, px - r - 6, py + 8]; const inside2 = q => { const o = q[0] < 4 ? 4 - q[0] : q[2] > w - 4 ? w - 4 - q[2] : 0; return [q[0] + o, q[1], q[2] + o, q[3]]; }; // never off the picture's edge
+        if (b[0] < 4 || clash(b)) { const under = inside2([px - l / 2, py + r + 4, px + l / 2, py + r + 20]); if (clash(under) && p < 9) return; b = under; }
         put.push(b); used.push(n.id); pen.fillStyle = INK.well; pen.globalAlpha = 0.72; pen.fillRect(b[0] - 2, b[1], b[2] - b[0] + 4, 16); pen.globalAlpha = 1;
         pen.fillStyle = p === 7 ? (m.come.has(n.id) ? INK.gain : INK.cost) : p >= 5 ? INK.text : p >= 3 ? INK.gain : INK.dim; pen.fillText(n.n, b[0], b[1] + 8.5); if (s) { pen.fillStyle = has(n.id) ? INK.dim : INK.gain; pen.fillText(s, b[0] + l0 + 5, b[1] + 8.5); }
       });

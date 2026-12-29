@@ -14,6 +14,7 @@
 --   {"cmd":"save","set":[ids]}        the build as Path of Building saves one, these passives taken
 --   {"cmd":"ascend","name":"Titan","take":["id",..],"set":[ids]}  from here on this ascendancy (or "None"), with these of its passives and the way to each. "id:2" is the second
 --                                      choice of a passive that offers several. Its figures, the points it takes, and which of them are on. Left out, the name stays as it is
+--   {"cmd":"hold","with":{as change, and "asc":{"name":..,"take":[ids]}},"back":{the same, as the build is}}  the figures with all of that on, and then the build as it was
 --   {"cmd":"asctry","take":[ids],"try":"id","set":[ids]}  one ascendancy passive beside those taken: its figures and its way's, and then the build as it was
 --   {"cmd":"weigh","raws":[item text,...],"set":[ids],"quick":true if a rough order will do}  pasted pieces, each held up against what is worn in every place it could go. Nothing is put on
 --   {"cmd":"mine","set":[ids],"slot":"Belt"}  what each line on the Magic and Rare pieces worn (or on that one) is worth: the figures without it
@@ -30,10 +31,10 @@ package.path="../runtime/lua/?.lua;../runtime/lua/?/init.lua;"..package.path
 package.cpath=S.."/rocks/lib/lua/5.1/?.so;"..package.cpath
 local jobf,lv=... ; arg={} ; print=function() end
 dofile("HeadlessWrapper.lua")
-local here=(debug.getinfo(1,"S").source:match("@(.*/)") or "")
+local here=(debug.getinfo(1,"S").source:match("@(.*/)") or "") HERE=here
 local pickPart=dofile(here.."part.lua")
 local json=require("dkjson") local function read(p) local f=assert(io.open(p)) local d=assert(json.decode(f:read("*a"))) f:close() return d end
-local J=read(jobf) local OWN=J.xml local L=OWN and {} or J.levels[lv]
+local J=read(jobf) local OWN=J.xml local MADE=not OWN and not J.levels[lv] and dofile(here.."level.lua")(J,tonumber(lv)) or nil local L=OWN and {} or MADE or J.levels[lv]
 -- a whole character, as Path of Building exports it: {"xml":...} is loaded as it stands, and everything asked is a change to it
 if OWN then
   local on=tonumber(OWN:match('<Tree[^>]-activeSpec="(%d+)"') or 1) local n=0
@@ -68,12 +69,12 @@ local function equip(slot,raw) slot=real(slot) local old=build.itemsTab.slots[sl
   build.itemsTab:CreateDisplayItemFromRaw(raw) local it=assert(build.itemsTab.displayItem,slot) build.itemsTab:AddDisplayItem(true) build.itemsTab.slots[slot]:SetSelItemId(it.id) tidy(old) end
 for slot,raw in pairs(L.start or {}) do equip(slot,raw) end for slot,raw in pairs(L.items or {}) do equip(slot,raw) end
 -- plain armour of the class's own kind, no rolls on it: without any, passives for Armour, Evasion and Energy Shield would look worthless
-local KIND=({Warrior="Armour",Ranger="Evasion",Huntress="Evasion",Sorceress="Energy Shield",Witch="Energy Shield",Mercenary="Armour/Evasion",Duelist="Armour/Evasion",Monk="Evasion/Energy Shield",Shadow="Evasion/Energy Shield",Druid="Armour/Energy Shield"})[J.class]
+local KINDS={Warrior="Armour",Ranger="Evasion",Huntress="Evasion",Sorceress="Energy Shield",Witch="Energy Shield",Mercenary="Armour/Evasion",Duelist="Armour/Evasion",Monk="Evasion/Energy Shield",Shadow="Evasion/Energy Shield",Druid="Armour/Energy Shield"} local KIND=KINDS[J.class]
+function PLAIN(cls,level) local out={} for _,s in ipairs({"Body Armour","Helmet","Gloves","Boots"}) do local b,bn for _,x in pairs(data.itemBases) do local nm=x.name local r=x.req and x.req.level or 0
+  if nm and not nm:match("^Runeforged") and x.type==s and x.subType==KINDS[cls] and r<=level and not x.hidden and (not b or r>b or r==b and nm<bn) then b,bn=r,nm end end out[s]=bn end return out end
 local WORN={}
-if not OWN and os.getenv("WIW_ARMOUR") then for _,s in ipairs({"Body Armour","Helmet","Gloves","Boots"}) do if not (L.items or {})[s] and not (L.start or {})[s] then local b,bn for _,x in pairs(data.itemBases) do local nm=x.name local r=x.req and x.req.level or 0
-  if nm and not nm:match("^Runeforged") and x.type==s and x.subType==KIND and r<=build.characterLevel and not x.hidden and (not b or r>b or r==b and nm<bn) then b,bn=r,nm end end
-  if bn then equip(s,"Rarity: NORMAL\n"..bn) WORN[s]=bn end end end end
-local GL=L.gemLevel local also={}
+if not OWN and os.getenv("WIW_ARMOUR") then for s,bn in pairsSortByKey(PLAIN(J.class,build.characterLevel)) do if not (L.items or {})[s] and not (L.start or {})[s] then equip(s,"Rarity: NORMAL\n"..bn) WORN[s]=bn end end end
+local GL,GQ=L.gemLevel,0 local GL0=GL local also={}
 if not OWN then
 local t=J.skill.." "..GL.."/0 1" for _,g in ipairs(J.also or {}) do also[#also+1]=g end
 for _,st in ipairs(J.steps) do if st.kind=="support" then t=t.."\n"..st.name.." 1/0 1" elseif st.group then also[#also+1]=(st.group:gsub("{gem}",tostring(GL))) end end
@@ -128,12 +129,18 @@ local function isSupport(g) return g.gemData and g.gemData.grantedEffect and g.g
 local kept={}
 local function ownGroup(names) local g=mainGroup() local l,was={}, {} for _,x in ipairs(g.gemList) do if isSupport(x) then local n=x.gemData.name if not (was[n] and was[n].enabled) then was[n]=x end kept[n]=was[n] else l[#l+1]=x end end
   for _,n in ipairs(names) do local g=was[n] or kept[n] if g then g.enabled=true end l[#l+1]=g or {nameSpec=n,level=1,quality=0,enabled=true,enableGlobal1=true,enableGlobal2=true,count=1} end g.gemList=l build.skillsTab:ProcessSocketGroup(g) end
-local function group(names) if OWN then return ownGroup(names) end local g=J.skill.." "..GL.."/0 1" for _,s in ipairs(names) do g=g.."\n"..s.." 1/0 1" end
+-- skills kept running beside the one counted: a Spirit gem, or a curse. Each stands in a group of its own, and a copied build carries it
+local RUN={} local RUNNING="Why it works"
+local function runLevel(e) local best=1 for i,l in pairs(e.levels or {}) do if i<=20 and i>best and (l.levelRequirement or 0)<=build.characterLevel then best=i end end return OWN and best or math.min(best,GL0) end
+local function gemNamed(nm) for _,g in pairs(build.data.gems) do if g.name==nm and g.grantedEffect and not g.grantedEffect.support then return g end end end
+local function runGroup(nm) local d=gemNamed(nm) if not d then return nil end local g={label=RUNNING,enabled=true,why=nm,gemList={{nameSpec=nm,level=runLevel(d.grantedEffect),quality=0,enabled=true,enableGlobal1=true,enableGlobal2=true,count=1}}} build.skillsTab:ProcessSocketGroup(g) return g end
+local function putRun() local l=build.skillsTab.socketGroupList for i=#l,1,-1 do if l[i].why then table.remove(l,i) end end for _,nm in ipairs(RUN) do l[#l+1]=runGroup(nm) end end
+local function group(names) if OWN then return ownGroup(names) end local g=J.skill.." "..GL.."/"..GQ.." 1" for _,s in ipairs(names) do g=g.."\n"..s.." 1/0 1" end
   wipeTable(build.skillsTab.socketGroupList) build.skillsTab:PasteSocketGroup(g)
   if J.spectre then wipeTable(build.spectreList) build.spectreList[1]=J.spectre.id local sg=build.skillsTab.socketGroupList[1]
-    sg.gemList[1]={gemId="Metadata/Items/Gems/SkillGemSummonSpectre",level=GL,quality=0,enabled=true,enableGlobal1=true,count=1,statSet={index=1},skillMinion=J.spectre.id,skillMinionSkill=J.spectre.skill} build.skillsTab:ProcessSocketGroup(sg) end
+    sg.gemList[1]={gemId="Metadata/Items/Gems/SkillGemSummonSpectre",level=GL,quality=GQ,enabled=true,enableGlobal1=true,count=1,statSet={index=1},skillMinion=J.spectre.id,skillMinionSkill=J.spectre.skill} build.skillsTab:ProcessSocketGroup(sg) end
   for _,x in ipairs(also) do build.skillsTab:PasteSocketGroup(x) end
-  if J.part then pickPart(build.skillsTab.socketGroupList[1].gemList[1],J.part) end build.skillsTab.socketGroupList[1].mainActiveSkill=J.k or 1 build.mainSocketGroup=1 end
+  if J.part then pickPart(build.skillsTab.socketGroupList[1].gemList[1],J.part) end build.skillsTab.socketGroupList[1].mainActiveSkill=J.k or 1 build.mainSocketGroup=1 putRun() end
 local function setOf(l) local s={} for _,k in ipairs(l) do s[node(k)]=true end return s end
 function worn(slot) local s=build.itemsTab.slots[real(slot)] return s and build.itemsTab.items[s.selItemId] end
 function twoHands(it) return it and it.base.tags and it.base.tags.twohand and it.type~="Bow" end
@@ -149,8 +156,17 @@ local function choose() local ks=keys() for i,k in ipairs(ks) do if k==cur.key t
 -- the lines of a piece this engine has no reading for. They are on it in the game, and count for nothing here
 local function unread(it) local l={} for _,k in ipairs({"enchantModLines","runeModLines","implicitModLines","explicitModLines"}) do for _,m in ipairs(it[k] or {}) do if m.line and (not it.CheckModLineVariant or it:CheckModLineVariant(m)) and (m.extra or not (m.modList and m.modList[1])) and not m.line:match("^Grants Skill") then l[#l+1]=m.range and itemLib.applyRange(m.line,m.range,m.valueScalar) or m.line end end end return l end
 -- a jewel that lets passives be taken elsewhere, or turns them into others, changes the tree itself: that is not counted with passives that are only tried
-local function bends(it) local j=it.jewelData or {} return it.type=="Jewel" and (j.intuitiveLeapLike or j.conqueredBy or j.impossibleEscapeKeystones or j.fromNothingKeystones and next(j.fromNothingKeystones) or j.jewelIncEffectFromClassStart) and true or false end
-local function change(q) local out={gems={},items={}} if q.supports and not OWN then group(q.supports) end
+-- the level and quality of the gem counted, the skills added beside it, and which of a character's own are off. Always the whole of it: what is not named goes back to how it came
+local GEM0,OFF0={}, {} local function mainGem() local g=OWN and cur.g if not g or g.source then return nil end local s=(g.displaySkillList or {})[cur.k or 1] local x=s and s.activeEffect.srcInstance if x and not isSupport(x) then return x end for _,y in ipairs(g.gemList) do if not isSupport(y) then return y end end end
+local function extras(q) local e=q.extra or {} local g=e.gem or {} RUN=e.add or {}
+  if OWN then for x,o in pairs(GEM0) do x.level,x.quality=o[1],o[2] end local x=mainGem() if x and e.gem then GEM0[x]=GEM0[x] or {x.level,x.quality} x.level,x.quality=g.level or GEM0[x][1],g.quality or GEM0[x][2] end
+    local off={} for _,n in ipairs(e.off or {}) do off[n]=true end local ks=keys() for i,z in ipairs(build.skillsTab.socketGroupList) do if not z.why and z~=cur.g then if OFF0[z]==nil then OFF0[z]=z.enabled end local n=numOf[ks[i]] if off[n] then z.enabled=not OFF0[z] else z.enabled=OFF0[z] end end end
+    for _,z in ipairs(build.skillsTab.socketGroupList) do build.skillsTab:ProcessSocketGroup(z) end
+  else GL,GQ=g.level or GL0,g.quality or 0 local z=build.skillsTab.socketGroupList[1] for _,y in ipairs(z.gemList) do if not isSupport(y) then y.level,y.quality=GL,GQ end end build.skillsTab:ProcessSocketGroup(z) end putRun() if not e.gem then return nil end local x=mainGem() local d=OWN and x and x.gemData or not OWN and gemNamed(J.skill) local l=d and d.grantedEffect.levels[OWN and x.level or GL] return l and l.levelRequirement or nil end
+local function bends(it) local j=it.jewelData or {} return it.type=="Jewel" and (j.conqueredBy or j.impossibleEscapeKeystones or j.jewelIncEffectFromClassStart) and true or false end
+-- a jewel that lets you take passives with no way to them. It changes no figure by itself: the page keeps count of what it holds up
+local function leaps(it) local j=it.jewelData or {} return it.type=="Jewel" and (j.intuitiveLeapLike or j.fromNothingKeystones and next(j.fromNothingKeystones)) and true or false end
+local function change(q) local out={gems={},items={}} if q.extra then out.needs=extras(q) end if q.supports and not OWN then group(q.supports) end
   if q.mods then local keep={} out.lines={} for _,x in ipairs(q.mods) do local l,rest=modLib.parseMod(x) local ok=l and #l>0 and not (rest and rest:match("%S")) out.lines[#out.lines+1]=ok and true or false if ok then keep[#keep+1]=x end end
     if OWN then lines(table.concat(keep,"\n")) else build.configTab.input.customMods=table.concat(keep,"\n") end build.configTab:BuildModList() end
   local put={} for slot,raw in pairs(q.items or {}) do put[#put+1]={slot,raw} end table.sort(put,function(a,b) return a[1]<b[1] end) out.cleared={}
@@ -163,7 +179,7 @@ local function change(q) local out={gems={},items={}} if q.supports and not OWN 
         out.items[slot]=it.name local u=unread(it) if u[1] then out.unread=out.unread or {} out.unread[slot]=u end end end end end
   if q.set and handless(setOf(q.set)) then bare1("Weapon 2") out.cleared[#out.cleared+1]="Weapon 2" q.items=q.items or {} end
   for g,x in pairs(TICKS) do g.set1,g.set2,g.set3=x[1],x[2],x[3] end -- Path of Building unticks a weapon set a skill can't use, and would not tick it again
-  refresh() if q.items or q.mods then refresh() end
+  refresh() if q.items or q.mods or q.extra then refresh() end
   if OWN then out.gone=not choose() or nil if q.supports and not out.gone then group(q.supports) cur.sup=q.supports refresh() refresh() end end calc=build.calcsTab:GetMiscCalculator()
   if q.supports then local l=(OWN and mainGroup() or build.skillsTab.socketGroupList[1]).gemList local skip=#l-#q.supports for i,nm in ipairs(q.supports) do local g=l[i+skip] local on=false for _,v in pairs(g and g.supportEffect and g.supportEffect.isSupporting or {}) do on=on or v end if not on then out.gems[#out.gems+1]=nm end end end
   return out end
@@ -173,6 +189,15 @@ local function gems(q) local g=OWN and mainGroup() or build.skillsTab.socketGrou
   for i,nm in ipairs(q.names) do if nm=="" then table.remove(l,place) else l[place]=kept[nm] or {nameSpec=nm,level=1,quality=0,enabled=true,enableGlobal1=true,enableGlobal2=true,count=1} end build.skillsTab:ProcessSocketGroup(g) out[i]=figures(s)
     for k=#l,1,-1 do l[k]=nil end for k,x in ipairs(was) do l[k]=x end end
   build.skillsTab:ProcessSocketGroup(g) return {f=out} end
+-- what a skill kept running is worth: each one tried beside the build, or one of those running taken out. Quick: nothing is loaded again
+local function runPool() local out={} local have={} for _,g in ipairs(build.skillsTab.socketGroupList) do if g.enabled then for _,x in ipairs(g.gemList) do if x.gemData and not isSupport(x) and x.enabled then have[x.gemData.name]=true end end end end
+  for _,g in pairs(build.data.gems) do local e=g.grantedEffect local t=e and e.skillTypes or {} local l=e and e.levels and e.levels[runLevel(e)] or {} if e and not e.support and not e.hidden and not have[g.name] and ((e.levels[1] or {}).levelRequirement or 0)<=build.characterLevel and not t[SkillType.Meta] and not t[SkillType.CreatesMinion]
+    and (t[SkillType.HasReservation] and (l.spiritReservationFlat or 0)>0 or t[SkillType.AppliesCurse] and not t[SkillType.HasReservation] and not (g.tagString or ""):find("Trigger")) and gemNamed(g.name)==g then out[#out+1]={n=g.name,curse=t[SkillType.AppliesCurse] and true or nil,w=e.description,lv=runLevel(e)} end end
+  table.sort(out,function(a,b) return a.n<b.n end) return out end
+local function others() local out={} local ks=keys() for i,g in ipairs(build.skillsTab.socketGroupList) do if not g.why and i~=build.mainSocketGroup then local n={} for _,x in ipairs(g.gemList) do if not isSupport(x) then local e=x.grantedEffect or x.gemData and x.gemData.grantedEffect n[#n+1]=e and e.name or x.nameSpec end end if n[1] then out[#out+1]={g=numOf[ks[i]],n=table.concat(n,", "),on=g.enabled and true or false,item=g.source and true or nil} end end end return out end
+local function runs(q) local s,l=setOf(q.set or {}),build.skillsTab.socketGroupList if q.list then return {pool=runPool(),own=OWN and others() or nil} end local out={f={}}
+  for i,nm in ipairs(q.names or {}) do local g=runGroup(nm) l[#l+1]=g out.f[i]=g and figures(s) or {err="none"} l[#l]=nil end
+  local ks=q.drop and keys() for i,k in ipairs(q.drop or {}) do local hit for j,g in ipairs(l) do if type(k)=="string" and g.why==k or type(k)=="number" and not g.why and numOf[ks[j]]==k then hit=g end end if hit then local was=hit.enabled hit.enabled=not was out.f[i]=figures(s) hit.enabled=was else out.f[i]={err="none"} end end return out end
 -- what the sums take as true: each setting that asks about something in this build, and what it would change. "set" switches them for good
 local VARS=LoadModule("Modules/ConfigOptions") local function clean(t) return (tostring(type(t)=="function" and "" or t):gsub("%^x%x%x%x%x%x%x",""):gsub("%^%d","")) end
 local KNOWN={} for _,v in ipairs(VARS) do if v.var then KNOWN[v.var]=v end end
@@ -232,12 +257,12 @@ local function idle(q) local s=setOf(q.set or {}) local base=figures(s) local wa
 -- pieces held up against what is worn: each alone, in every place it could go, and afterwards the character stands as it did.
 -- "quick" is for going through hundreds of them: weapons and pieces that bring a skill are guessed at without really being put on, so whatever comes out on top is weighed again without it
 local function weigh(q) local s=setOf(q.set or {}) local out={} for i,raw in ipairs(q.raws) do local r={tries={}} out[i]=r local ok,it=pcall(function() return new("Item"):Item(raw) end)
-    if not ok or not it or not it.base then r.bad="unread" else r.name=it.title or it.name r.base=it.base.name r.type=it.type r.rarity=it.rarity r.req=it.requirements and it.requirements.level or 0 local u=unread(it) if u[1] then r.unread=u end
+    if not ok or not it or not it.base then r.bad="unread" else r.name=it.title or it.name r.base=it.base.name r.type=it.type r.rarity=it.rarity r.req=it.requirements and it.requirements.level or 0 r.leaps=leaps(it) or nil local u=unread(it) if u[1] then r.unread=u end
       local places={} if it.type=="Flask" or it.type=="Charm" then r.bad="kind" elseif bends(it) then r.bad="bends"
       elseif it.type=="Jewel" then for n in pairs(s) do if n.type=="Socket" or n.containJewelSocket then places[#places+1]="Jewel "..n.id end end if OWN then for id,n in pairs(build.spec.allocNodes) do if n.ascendancyName and n.containJewelSocket then places[#places+1]="Jewel "..id end end end if not places[1] then r.bad="socket" end table.sort(places)
       else local p=it.base.tags.focus and "Weapon 2" or it:GetPrimarySlot() places={p} if p=="Ring 1" then places={"Ring 1","Ring 2"} if worn("Ring 3") then places[3]="Ring 3" end elseif p=="Weapon 1" and not twoHands(it) and it.type~="Bow" and worn("Weapon 2") and worn("Weapon 2").base.weapon then places={"Weapon 1","Weapon 2"} end end
       for _,slot in ipairs(places) do local now=worn(slot) local t={slot=slot,holds=now and (now.title or now.name) or nil} local hard=not q.quick and (wide(it) or wide(now) or slot:match("^Weapon") or raw:find("Grants Skill") or now and now:BuildRaw():find("Grants Skill"))
-        if not build.itemsTab.slots[real(slot)] then t.bad="slot" elseif now and bends(now) then t.bad="bends"
+        if not build.itemsTab.slots[real(slot)] then t.bad="slot" elseif now and (bends(now) or leaps(now)) then t.bad="bends"
         elseif not build.itemsTab:IsItemValidForSlot(it,real(slot)) then t.bad=slot=="Weapon 2" and twoHands(worn("Weapon 1")) and "hands" or "slot"
         elseif not hard then t.f=figures(s,{slot=slot,item=it})
         else local was={} for _,k in ipairs({"Weapon 1","Weapon 2",slot}) do local w=worn(k) was[k]=w and w:BuildRaw() or "" end
@@ -273,12 +298,12 @@ local function pick(q) local have,log={}, {} local s=setOf(q.set or {})
 -- the character as it came: every skill that can be the main one, and what is worn, taken and socketed
 local function own() local out={class=build.spec.curClassName,asc=build.spec.curAscendClassName,level=build.characterLevel,part=mainGroup() and mainGroup().mainActiveSkill,skills={},items={},ids={},gems={}}
   local ks=keys() out.main=numOf[ks[build.mainSocketGroup] or ""]
-  for i,g in ipairs(build.skillsTab.socketGroupList) do local n=numOf[ks[i]] if g.enabled then for k,s in ipairs(g.displaySkillList or {}) do local e,src=s.activeEffect.grantedEffect,s.activeEffect.srcInstance local sets=src and e.statSets or {}
+  for i,g in ipairs(build.skillsTab.socketGroupList) do local n=numOf[ks[i]] if g.enabled and not g.why then for k,s in ipairs(g.displaySkillList or {}) do local e,src=s.activeEffect.grantedEffect,s.activeEffect.srcInstance local sets=src and e.statSets or {}
     local at=src and src.statSet and (src.statSet[e.id] or src.statSet.index) or 1 if n==out.main and k==(out.part or 1) and sets[2] then out.hit=at end
     if sets[2] then for p,x in ipairs(sets) do out.skills[#out.skills+1]={g=n,k=k,p=p,name=e.name,label=x.label,slot=g.slot} end else out.skills[#out.skills+1]={g=n,k=k,name=e.name,slot=g.slot} end end end end
   for key,s in pairs(build.itemsTab.slots) do local it,nm=build.itemsTab.items[s.selItemId],shown(key) if it and it.base and nm then out.items[nm]={name=it.title or it.name,base=it.base.name,rarity=it.rarity,raw=it:BuildRaw(),unread=unread(it)} end end
   for id,n in pairs(build.spec.allocNodes) do if n.type~="ClassStart" and n.type~="AscendClassStart" then if n.ascendancyName then out.ascs=(out.ascs or 0)+1 else out.ids[#out.ids+1]=id if (n.allocMode or 0)>0 then out.ofset=out.ofset or {} table.insert(out.ofset,id) end end end end table.sort(out.ids)
-  for _,g in ipairs(mainGroup() and mainGroup().gemList or {}) do if isSupport(g) and g.enabled then out.gems[#out.gems+1]=g.gemData.name end end return out end
+  for _,g in ipairs(mainGroup() and mainGroup().gemList or {}) do if isSupport(g) and g.enabled then out.gems[#out.gems+1]=g.gemData.name end end local x=mainGem() if x then local o=GEM0[x] out.gem={level=o and o[1] or x.level,quality=o and o[2] or x.quality} end return out end
 -- an ascendancy and its passives, taken for good. What hangs on something you keep up is counted as the build pages count it
 local UP={["Gathering Winds"]={multiplierTailwind=10},["Eldritch Empowerment"]={eldritchEmpowermentSacrifice=true}}
 local bare,put={}, {}
@@ -321,18 +346,18 @@ local function mineAsc() local sp=build.spec local name=sp.curAscendClassName lo
   bare[name]=empty local ok,r=pcall(ascend,{take=take,set=whole}) if ok and r.spent==spent and #r.on==#take and same(r.now,base) then return {on=r.on} end
   kept0={} undoUp() for k,v in pairs(input) do build.configTab.input[k]=v end bare[name]=was restore(was) settle() return {on={},fixed=true} end
 -- the build as Path of Building saves one, with these passives taken in it. Afterwards the tree is as it was
-local function save(l,turn) local sp=build.spec local was=sp:CreateUndoState() local ids,asked={}, {} for _,k in ipairs(l) do local id,c=tostring(k):match("^(%d+):?(%d?)$") id=tonumber(id) asked[id]=true
+local function save(l,turn,how) local sp=build.spec local was=sp:CreateUndoState() local ids,asked={}, {} for _,k in ipairs(l) do local id,c=tostring(k):match("^(%d+):?(%d?)$") id=tonumber(id) asked[id]=true
     if sp.nodes[id] and (not sp.nodes[id].alloc or tonumber(c)) then if not sp.nodes[id].alloc then ids[#ids+1]=id end if sp.nodes[id].isAttribute then sp:SwitchAttributeNode(id,tonumber(c) or turn or 1) end end end
   local now=sp:CreateUndoState() local keep={} for _,id in ipairs(now.hashList) do local n=sp.nodes[id] if not n or n.ascendancyName or n.type=="ClassStart" or n.type=="AscendClassStart" or asked[id] then keep[#keep+1]=id else now.weaponSets[id]=nil end end now.hashList=keep
   for _,id in ipairs(ids) do now.hashList[#now.hashList+1]=id end sp:RestoreUndoState(now) refresh()
   local tab,away=build.itemsTab,{} for id in pairs(HOME) do local on=false for _,s in pairs(tab.slots) do on=on or s.selItemId==id end for i,z in pairs(tab.itemSets) do if i~=tab.activeItemSetId then for _,s in pairs(z) do on=on or type(s)=="table" and s.selItemId==id end end end if not on then away[id]=tab.items[id] end end
   local order=tab.itemOrderList tab.itemOrderList={} for _,id in ipairs(order) do if not away[id] then table.insert(tab.itemOrderList,id) end end for id in pairs(away) do tab.items[id]=nil end
-  local x=build:SaveDB("code") tab.itemOrderList=order for id,it in pairs(away) do tab.items[id]=it end -- its own pieces that are off are not part of the copy
+  local x=how and how() or build:SaveDB("code") tab.itemOrderList=order for id,it in pairs(away) do tab.items[id]=it end -- its own pieces that are off are not part of the copy
   sp:RestoreUndoState(was) refresh() refresh() calc=build.calcsTab:GetMiscCalculator() return x end
 local function say(x) io.stdout:write(json.encode(x),"\n") io.stdout:flush() end
 if CHECK then CHECK(json,KEY,read) end
-local OWNED=OWN and own() or nil if OWN then cur={key=keyOf[OWNED.main],k=OWNED.part or 1,p=OWNED.hit,g=mainGroup(),sup=supportsOf(mainGroup()),ws=build.calcsTab.mainEnv.weaponSet} end
-say({ready=true,worn=WORN,kind=KIND,key=KEY,level=build.characterLevel,own=OWNED})
+local OWNED=OWN and own() or nil if OWN then cur={key=keyOf[OWNED.main],k=OWNED.part or 1,p=OWNED.hit,g=mainGroup(),sup=supportsOf(mainGroup()),ws=build.calcsTab.mainEnv.weaponSet} local x=mainGem() OWNED.gem=x and {level=x.level,quality=x.quality} or nil end
+say({ready=true,made=MADE,worn=WORN,kind=KIND,key=KEY,level=build.characterLevel,own=OWNED})
 for line in io.stdin:lines() do local q=json.decode(line)
   if q.cmd=="eval" then local out={} for i,l in ipairs(q.sets) do out[i]=figures(setOf(l)) end say(out)
   elseif q.cmd=="distance" then build.configTab.input.enemyDistance=q.tenths build.configTab:BuildModList() refresh() refresh() calc=build.calcsTab:GetMiscCalculator() say({ok=true})
@@ -341,25 +366,39 @@ for line in io.stdin:lines() do local q=json.decode(line)
     for i,k in ipairs(q.drop or {}) do local n=node(k) s[n]=nil out.drop[i]=figures(s) s[n]=true end say(out)
   elseif q.cmd=="change" then local r=change(q) r.now=r.gone and {err="gone"} or figures(setOf(q.set or {})) say(r)
   elseif q.cmd=="main" then cur={key=keyOf[q.g],k=q.k,p=q.p} build.mainSocketGroup=0 if choose() then calc=build.calcsTab:GetMiscCalculator() cur.sup=supportsOf(cur.g) local o=own() o.now=figures(setOf(o.ids)) say(o) else say({error="gone"}) end
+  -- what each skill of a loaded character does as it stands, one after another. The one being counted is put back whatever happens
+  elseif q.cmd=="every" then local was,out=cur, {} for i,s in ipairs(q.l) do local ok,f=pcall(function() cur={key=keyOf[s.g],k=s.k,p=s.p} build.mainSocketGroup=0 if not choose() then return {err="gone"} end calc=build.calcsTab:GetMiscCalculator() return figures(setOf(q.set)) end) out[i]=ok and f or {err=tostring(f)} end
+    cur=was build.mainSocketGroup=0 local back=choose() calc=build.calcsTab:GetMiscCalculator() say({f=out,lost=not back or nil})
   elseif q.cmd=="config" then local ok,x=pcall(config,q) say(ok and x or {error=tostring(x)})
   elseif q.cmd=="assume" then say(assume(q))
   elseif q.cmd=="why" then say(why(q))
   elseif q.cmd=="trylines" then say(trylines(q))
   elseif q.cmd=="about" then say(about(q))
   elseif q.cmd=="gems" then say(gems(q))
+  elseif q.cmd=="runs" then say(runs(q))
   elseif q.cmd=="pick" then say(pick(q))
   elseif q.cmd=="supports" then local ms=build.calcsTab.mainEnv.player.mainSkill local l={} for _,g in pairs(build.data.gems) do local e=g.grantedEffect if e and e.support and not e.hidden and calcLib.canGrantedEffectSupportActiveSkill(e,ms) then l[#l+1]={g.name,e.description,e.isLineage and 1 or 0} end end table.sort(l,function(a,b) return a[1]<b[1] end) say(l)
   elseif q.cmd=="lines" then say(rolls())
   elseif q.cmd=="save" then say({xml=save(q.set or {},q.turn)})
+  -- the game's own Build Planner files: one of the build as it stands, or somebody's file as a character to load
+  elseif q.cmd=="planfile" then say({text=save(q.set or {},q.turn,function() return dofile(here.."plan.lua").write(build,q) end)})
+  elseif q.cmd=="planlook" then say(dofile(here.."plan.lua").look(build,q.plan))
+  elseif q.cmd=="planread" then local x,m=dofile(here.."plan.lua").read(build,q.plan,q.level,q.like,q.main,q.class) say({xml=x,mods=m})
   elseif q.cmd=="ascend" then local ok,r=pcall(ascend,q) say(ok and r or {error=tostring(r)}) -- the next one starts from the bare ascendancy again
   -- one ascendancy passive more, and back again: the build stands as it did
   elseif q.cmd=="asctry" then local have,with=q.take or {},{} for i,t in ipairs(have) do with[i]=t end with[#with+1]=q.try local ok,r=pcall(ascend,{take=with,way=true,set=q.set}) local ok2,b=pcall(ascend,{take=have,set=q.set}) say(ok2 and (ok and r or {error=tostring(r)}) or {error=tostring(b),lost=true})
+  -- somebody else's pieces, gems, passives or ascendancy on this build for one look, and then the build as it was
+  elseif q.cmd=="hold" then local function put(x) if x.asc then ascend({name=x.asc.name,take=x.asc.take or {},set=x.set}) end return change(x) end
+    local ok,r=pcall(function() local c=put(q.with) return {bad=c.bad,req=c.req,f=not c.bad and (c.gone and {err="gone"} or figures(setOf(q.with.set or {}))) or nil} end) local ok2,e=pcall(put,q.back) if ok2 and e.gone then ok2,e=false,"gone" end say(ok2 and (ok and r or {error=tostring(r)}) or {error=tostring(e),lost=true})
   elseif q.cmd=="weigh" then say(weigh(q))
   elseif q.cmd=="runes" then say(runes(q))
   elseif q.cmd=="mineasc" then local ok,r=pcall(mineAsc) say(ok and r or {error=tostring(r)})
   elseif q.cmd=="ascendancy" then say(ascendancy())
   elseif q.cmd=="idle" then say(idle(q))
   elseif q.cmd=="mine" then say(mine(setOf(q.set or {}),q.slot))
+  elseif q.cmd=="loose" then local out={} for i,x in ipairs(q.l) do local ids={} out[i]=ids local ok,it=pcall(function() return new("Item"):Item(x.raw) end) local d=ok and it and it.jewelData local r=d and it.jewelRadiusIndex -- the passives a jewel lets you take with no way to them
+      local function ring(n) for id in pairs(n and n.nodesInRadius and n.nodesInRadius[r] or {}) do local o=build.spec.nodes[id] if o and not o.ascendancyName and (o.type=="Notable" or o.type=="Normal" or o.type=="Keystone") then ids[#ids+1]=id end end end
+      if r and d.intuitiveLeapLike then ring(build.spec.nodes[x.socket]) end if r then for nm in pairs(d.fromNothingKeystones or {}) do local k=build.spec.tree.keystoneMap[nm] ring(k and (build.spec.nodes[k.id] or k)) end end table.sort(ids) end say(out)
   elseif q.cmd=="wear" then local its={} for i,raw in ipairs(q.raws) do its[i]=new("Item"):Item(raw) assert(its[i].base,raw) end say(inSlot(setOf(q.set),q.slot,its))
   elseif q.cmd=="tree" then local out={nodes={},keystones={},radii={}} for id,n in pairs(build.spec.nodes) do if n.path or n.type=="ClassStart" or n.type=="Socket" then local l={} for _,m in ipairs(n.linked or {}) do l[#l+1]=m.id end
       local rings if n.type=="Socket" and n.nodesInRadius then rings={} for i,set in pairs(n.nodesInRadius) do local r={} for nid in pairs(set) do r[#r+1]=nid end rings[tostring(i)]=r end end

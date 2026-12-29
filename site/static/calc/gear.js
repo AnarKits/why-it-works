@@ -23,7 +23,7 @@
       if (b.key !== key) return; const got = r ? list(r.items).slice() : []; held = { key, items: raws.map((raw, i) => (known[i] ? Object.assign({ raw }, r ? got.shift() : { bad: 'unread' }) : { raw, bad: 'unknown' })) }; out.textContent = all.length > MOST ? say(C.many, { n: MOST }) : ''; out.hidden = !out.textContent; Q.paint('c-weigh', drawHeld);
     }
     const WHY = { unread: C.unread, kind: C.noKind, bends: C.bends, socket: C.noSocket, unknown: C.unknown, slot: C.noSlot, hands: C.hands };
-    function wearIt(x, t) { return change(b => { b.items = Object.assign({}, b.items); b.items[t.slot] = { name: x.name, raw: x.raw, unread: list(x.unread) }; b.bare = Object.assign({}, b.bare); delete b.bare[t.slot]; return t.cleared ? say(C.cleared, { name: t.cleared }) : ''; }, { items: { [t.slot]: x.raw } }); }
+    function wearIt(x, t) { const off = t.cleared && Q.wearing(Q.at(), t.cleared); return change(b => { b.items = Object.assign({}, b.items); b.items[t.slot] = { name: x.name, raw: x.raw, unread: list(x.unread) }; b.bare = Object.assign({}, b.bare); delete b.bare[t.slot]; return t.cleared ? say(C.cleared, { name: off }) : ''; }, { items: { [t.slot]: x.raw } }); }
     function drawHeld() {
       const u = $('c-weigh'), b = Q.at(); u.textContent = ''; u.hidden = !held; if (!held || !b) return;
       const rows = held.items.map(x => { const t = tries(x, b); return { x, t, v: t.length ? t[0].v : -1 }; }), top = rows.length > 1 ? Math.max(...rows.map(r => r.v)) : 0;
@@ -35,11 +35,11 @@
     // one piece held up: its name, what it does in each place it could go, and what isn't counted. "bare" leaves the name out
     const works = (y, b) => y.f && !y.f.err && (y.f.d > 0 || !(b.now.d > 0)), tries = (x, b) => list(x.tries).filter(y => works(y, b)).map(y => Object.assign({ v: worth(share(y.f)) }, y)).sort((p, q) => q.v - p.v);
     function piece(li, x, b, bare) {
-        const t = tries(x, b), h = el('div', 'cx-held'); h.appendChild(el('b', x.rarity === 'UNIQUE' ? 'is-unique' : '', x.name || C.itemNoName)); if (x.base && x.base !== x.name) h.appendChild(el('span', 'cx-tag', x.base)); if (x.best) h.appendChild(el('span', 'cx-best', C.best)); if (!bare) li.appendChild(h);
+        const t = tries(x, b), h = el('div', 'cx-held'); h.appendChild(el('b', x.rarity === 'UNIQUE' ? 'is-unique' : '', x.name || C.itemNoName)); if (x.base && x.base !== x.name) h.appendChild(el('span', 'cx-tag', x.base)); if (x.best) h.appendChild(el('span', 'cx-best', C.best)); if (!bare) li.appendChild(h); if (x.leaps) li.appendChild(el('p', 'calc-say', C.nothing2.pasted));
         if (!t.length) { const why = x.bad || (list(x.tries)[0] || {}).bad; li.appendChild(el('p', 'calc-say is-cost', WHY[why] || (list(x.tries).length ? say(C.noUse, { skill: b.x.name }) : C.noSlot))); }
         t.slice(0, 3).forEach(y => {
-          const p = el('div', 'cx-try'), s = share(y.f), w = el('p', 'cx-tryline'), one = (name, n) => { const o = el('span', null, name + ' '); o.appendChild(el('span', n > 1.0005 ? 'is-gain' : n < 0.9995 ? 'is-cost' : '', percent(1, n))); w.appendChild(o); }; one(C.map.damage, s[0]); one(C.map.alive, s[1]); p.appendChild(w);
-          const go = button(t.length > 1 ? say(C.wearIn, { slot: slotName(y.slot) }) : C.wear, () => wearIt(x, y), 'btn'); go.setAttribute('aria-label', `${go.textContent}: ${x.name}`); p.appendChild(go); const need = [['str', 'rs'], ['dex', 'rd'], ['int', 'ri']].map(k => [k[0], Math.max(0, y.f[k[1]] - y.f[k[0]]), Math.max(0, b.now[k[1]] - b.now[k[0]])]).filter(k => k[1] > k[2] + 0.5).map(k => `${num(k[1])} ${C.attributes[k[0]]}`), say2 = [y.holds ? say(C.instead, { name: /^Stand-in/.test(y.holds) ? C.plainOne : y.holds }) : C.nothingOn, y.cleared && say(C.offHand, { name: y.cleared }), need.length && say(C.lacks, { list: need.join(', ') })].filter(Boolean).join('. ').replace(/\.\./g, '.');
+          const p = el('div', 'cx-try'), s = share(y.f), w = el('p', 'cx-tryline'), one = (name, n) => { const o = el('span', null, name + ' '); o.appendChild(el('span', n > 1.0005 ? 'is-gain' : n < 0.9995 ? 'is-cost' : '', percent(1, n))); w.appendChild(o); }; one(C.map.damage, s[0]); one(Q.named(C.map.alive), s[1]); p.appendChild(w);
+          const go = button(t.length > 1 ? say(C.wearIn, { slot: slotName(y.slot) }) : C.wear, () => wearIt(x, y), 'btn'); go.setAttribute('aria-label', `${go.textContent}: ${x.name}`); p.appendChild(go); const need = [['str', 'rs'], ['dex', 'rd'], ['int', 'ri']].map(k => [k[0], Math.max(0, y.f[k[1]] - y.f[k[0]]), Math.max(0, b.now[k[1]] - b.now[k[0]])]).filter(k => k[1] > k[2] + 0.5).map(k => `${num(k[1])} ${C.attributes[k[0]]}`), say2 = [y.holds ? say(C.instead, { name: /^Stand-in/.test(y.holds) ? C.plainOne : common(b, y.slot) ? say(C.commonOne, { name: y.holds }) : y.holds }) : C.nothingOn, y.cleared && say(C.offHand, { name: Q.wearing(b, y.cleared) }), need.length && say(C.lacks, { list: need.join(', ') })].filter(Boolean).join('. ').replace(/\.\./g, '.');
           p.appendChild(el('p', 'calc-say', `${word(y.slot)}: ${say2}`)); li.appendChild(p);
         });
         const n = [x.req > b.level && say(C.tooHigh, { n: x.req, lv: b.level })].concat(list(x.unread).slice(0, 4).map(l => say(C.notCounted, { line: l }))).filter(Boolean); n.forEach(l => li.appendChild(el('p', 'calc-say', l)));
@@ -49,15 +49,22 @@
     // ---------- each slot ----------
     const shape = t => t.replace(/[\d.]+/g, '#').trim().toLowerCase(), rawOf = (b, s) => (b.items[s] ? b.items[s].raw : b.bare[s] ? '' : b.own[s] || '');
     const slots = b => ORDER.concat(Object.keys(b.own).concat(Object.keys(b.items)).filter((s, i, l) => JEWEL.test(s) && l.indexOf(s) === i));
+    // an ordinary piece of armour we put on the build, and nobody chose
+    const common = (b, s) => { const m = (!b.mine || b.plan) && !b.items[s] && /^Rarity: NORMAL\n(.+)/.exec(rawOf(b, s).trim()); return m ? m[1] : ''; };
     // the lines found for one slot, the best for what is looked for first
-    const best = (R, s) => list((R.lines[s] || {}).got).map(x => ({ text: x.text, v: worth([x.d, x.a]), d: x.d, a: x.a })).filter(x => x.v > 1.003).sort((x, y) => y.v - x.v);
+    const best = (R, s) => list((R.lines[s] || {}).got).map(x => { const d = x.f.d / x.b.d, a = Q.alive(x.f) / Q.alive(x.b); return { text: x.text, v: worth([d, a]), d, a }; }).filter(x => x.v > 1.003).sort((x, y) => y.v - x.v);
     function make() {
       const u = $('c-gears'), b = Q.at(), R = Q.known(); u.textContent = ''; const some = R.lines;
       slots(b).forEach(s => {
-        const mine = b.items[s], own = b.mine && !b.bare[s] && b.o.items[s], on = mine || own, L = some[s]; if (!on && !L && (!R.done.kinds || !b.bare[s])) return; const li = el('li', 'cx-gear'), r = el('button', 'cx-gearrow calc-free'), isOpen = open === s; r.type = 'button'; r.dataset.k = 'gear-' + s; r.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-        r.appendChild(el('span', 'cx-slot', word(s))); r.appendChild(el('span', 'cx-on' + (on ? ' is-on' : ''), on ? on.name : /Stand-in|^Plain /m.test(rawOf(b, s)) ? say(C.plain, { name: L ? L.base : '' }) : C.nothingOn)); const l = best(R, s), unique = L && L.unique; r.appendChild(el('span', 'cx-look', JEWEL.test(s) ? '' : unique ? C.uniqueNote : l.length ? say(C.lookLine, { line: l[0].text }) : L && L.done ? C.noLine : '')); r.appendChild(el('b', 'cx-v' + (l.length ? ' is-gain' : ''), l.length ? percent(1, l[0].v) : '')); const m = el('span', 'c-pm'); m.setAttribute('aria-hidden', 'true'); r.appendChild(m); li.appendChild(r);
-        r.addEventListener('click', () => { open = isOpen ? '' : s; Q.paint('c-gears', make); if (open) look(s); }); if (isOpen) li.appendChild(body(b, R, s, on, l, L)); u.appendChild(li);
-      });
+        const mine = b.items[s], own = b.mine && !b.plan && !b.bare[s] && b.o.items[s], on = mine || own, L = some[s]; if (!on && !L && !rawOf(b, s) && (!R.done.kinds || !b.bare[s])) return; const li = el('li', 'cx-gear'), r = el('button', 'cx-gearrow calc-free'), isOpen = open === s; r.type = 'button'; r.dataset.k = 'gear-' + s; r.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        r.appendChild(el('span', 'cx-slot', word(s))); r.appendChild(el('span', 'cx-on' + (on ? ' is-on' : ''), on ? on.name : /Stand-in|^Plain /m.test(rawOf(b, s)) ? say(C.plain, { name: L ? L.base : rawOf(b, s).split('\n')[2] || '' }) : common(b, s) ? say(C.common, { name: common(b, s) }) : C.nothingOn)); const l = best(R, s), unique = L && L.unique; r.appendChild(el('span', 'cx-look', JEWEL.test(s) ? '' : unique ? C.uniqueNote : l.length ? say(C.lookLine, { line: l[0].text }) : L && L.done ? Q.lens() === 'a' ? C.noLineA : C.noLine : '')); r.appendChild(el('b', 'cx-v' + (l.length ? ' is-gain' : ''), l.length ? percent(1, l[0].v) : '')); const m = el('span', 'c-pm'); m.setAttribute('aria-hidden', 'true'); r.appendChild(m); li.appendChild(r);
+        r.addEventListener('click', () => { open = isOpen ? '' : s; Q.paint('c-gears', make); if (open) look(s); }); if (isOpen) { const d = body(b, R, s, on, l, L); d.dataset.back = 'gear-' + s; li.appendChild(d); } u.appendChild(li);
+      }); still(u, b); const h = $('c-gear').querySelector('.panel-note'); if (h) h.textContent = Q.lens() === 'a' ? C.lookA : C.look;
+    }
+    // what still stands for gear you have not pasted, said as soon as you put on a piece of your own
+    function still(u, b) {
+      if (b.mine && !b.plan || !Object.keys(b.items).some(s => !JEWEL.test(s) && b.items[s])) return; const n = k => (b.lines.find(l => l.kind === k) || {}).n, life = n('life') || 0, r = n('resist'), res = r === undefined ? 0 : Math.max(0, r - 60); if (!life && !res) return;
+      u.insertBefore(el('li', 'cx-held-foot calc-say', say(C.stillThere, { list: [life && `${num(life)} ${C.words.life}`, res && `${res}% ${C.did.resist}`].filter(Boolean).join(C.and) })), u.firstChild);
     }
     // what each line on it is worth is asked when you open it
     async function look(s) { const b = Q.at(), R = Q.known(); if (R.own[s] || Q.busy()) return; const r = await ask({ cmd: 'mine', slot: s, set: setOf(b) }).catch(() => null); if (!r || Q.at() !== b) return; R.own[s] = { base: r.base, lines: list(r.lines) }; if (Q.known() === R) Q.paint('c-gears', make); }

@@ -5,7 +5,7 @@
 (function (root) {
   'use strict';
   root.WIW_SUM = function (Q) { // Q: what calc.js lends
-    const { $, el, say, C, num, percent, way, alive, list } = Q, S = C.chain, open = new Set();
+    const { $, el, button, say, C, num, percent, way, alive, list } = Q, S = C.chain, open = new Set();
     const TYPES = ['Physical', 'Fire', 'Cold', 'Lightning', 'Chaos'], two = x => (Math.abs(x) >= 100 ? num(x) : Math.abs(x) >= 10 ? String(+x.toFixed(1)) : String(+x.toFixed(2))), pct = x => (x < 0 ? '\u2212' : '') + (+Math.abs(x).toFixed(Math.abs(x) < 10 ? 1 : 0)) + '%';
 
     // what gave a step: passives, gems and lines, the largest first. The engine names some passives by number only, and the tree knows them
@@ -55,7 +55,7 @@
       const a = R.about; if (!a || !a.taken) return into.appendChild(el('p', 'calc-say', C.counting)); into.appendChild(el('p', 'cx-sub', C.hitsHead)); const u = el('ul', 'cx-hits');
       TYPES.map(t => { const x = a.taken[t]; return { t, p: x && x.most ? x.hit / x.most : 0, x }; }).filter(o => o.p > 0).sort((p, q) => q.p - p.p).forEach(o => {
         const li = el('li'), r = (a.res || {})[o.t], miss = r ? Math.max(0, r.missing || 0) : 0, words = o.t === 'Physical' ? say(C.physBy, { n: Math.max(0, Math.round((1 - o.x.got / o.x.hit) * 100)) }) : miss >= 1 ? say(C.resistShort, { n: num(r.now), m: num(miss) }) : say(C.resist, { n: num(r ? r.now : 0) });
-        li.appendChild(el('span', 'cx-cn', S.types[o.t])); li.appendChild(el('b', o.p >= 1 ? 'is-cost' : '', o.p >= 1 ? C.hitDead : say(C.hitOf, { p: Math.round(o.p * 100) }))); const bar = el('i', 'cx-gauge'), full = el('i', o.p >= 1 ? 'is-dead' : ''); full.style.width = Math.min(100, o.p * 100) + '%'; bar.setAttribute('aria-hidden', 'true'); bar.appendChild(full); li.appendChild(bar); li.appendChild(el('span', 'cx-cw', words)); u.appendChild(li);
+        li.appendChild(el('span', 'cx-cn', S.types[o.t])); li.appendChild(el('b', o.p >= 1 ? 'is-cost' : '', o.p >= 1 ? C.hitDead : say(C.hitOf, { p: Math.round(o.p * 100) }))); const bar = el('i', 'cx-gauge'), full = el('i', o.p >= 1 ? 'is-dead' : ''); full.style.width = Math.min(100, o.p * 100) + '%'; bar.setAttribute('aria-hidden', 'true'); bar.appendChild(full); li.appendChild(bar); li.appendChild(el('span', 'cx-cw', words)); const go = button(C.foeGo, () => Q.against(['Physical', 'Fire', 'Cold', 'Lightning', 'Chaos'].indexOf(o.t), true), 'btn-text calc-free'); go.dataset.k = 'foe-' + o.t; go.setAttribute('aria-label', `${C.foeGo}: ${say(C.foeOf, { kind: S.types[o.t] })}`); li.appendChild(go); u.appendChild(li);
       });
       into.appendChild(u); const more = [[a.evade, C.avoid.evade], [a.block, C.avoid.block], [a.deflect, C.avoid.deflect]].filter(x => x[0] >= 1).map(x => say(x[1], { n: Math.round(x[0]) })); if (more.length) into.appendChild(el('p', 'calc-say', more.join(', ') + '.')); into.appendChild(el('p', 'calc-say', C.aliveIs)); into.appendChild(el('p', 'calc-say', C.hitsNote));
     }

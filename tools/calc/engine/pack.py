@@ -30,6 +30,6 @@ serve = once(serve, 'for line in io.stdin:lines() do ', 'function ASK(line) OUT=
 serve = once(serve, '  else say({err="?"}) end end', '  else say({err="?"}) end return OUT end')
 serve = once(serve, 'local J=read(jobf)', 'local J=json.decode(jobf)')
 put('/lua/treeserver.lua', serve.encode()); put('/lua/boot.lua', open(HERE + '/boot.lua', 'rb').read())
-for n in ('part', 'poison', 'minion', 'chain'): put(f'/lua/{n}.lua', open(f'{ROOT}/tools/sums/{n}.lua', 'rb').read())
+for n in ('part', 'poison', 'minion', 'chain', 'level', 'plan'): put(f'/lua/{n}.lua', open(f'{ROOT}/tools/sums/{n}.lua', 'rb').read())
 os.makedirs(ROOT + '/site/static/calc', exist_ok=True); z = gzip.compress(bytes(out), 9, mtime=0); open(ROOT + '/site/static/calc/engine.bin', 'wb').write(z)
 print(len(seen), 'files', len(out) >> 20, 'MB', len(z) >> 10, 'KB packed')

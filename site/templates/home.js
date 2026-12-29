@@ -92,7 +92,7 @@ function namePage(site) {
 <div class="np-words" id="np-words" hidden><p class="np-have" id="np-have">${esc(W.whatWeHave)}</p><div id="np-card"></div><p class="np-checked" id="np-checked"></p></div>
 <div class="np-ask" id="np-ask" data-issues="${esc(P.ISSUES_URL)}" hidden><a class="btn" id="np-ask-go" href="${esc(P.ISSUES_URL)}?template=ask.yml" target="_blank" rel="noopener noreferrer">${esc(W.ASK.button)}<span class="vh"> (${esc(W.newTab)})</span></a><p class="played-state" id="np-ask-state" role="status"></p><p class="np-checked">${esc(W.ASK.line)}</p></div>
 </div>
-${P.workedPanel(site.worked)}
+<div id="np-all">${P.workedPanel(site.worked)}</div>
 <p class="np-out">${P.outLink(P.NINJA_URL, W.poeNinja)}</p>
 </div>`;
   return P.frame({

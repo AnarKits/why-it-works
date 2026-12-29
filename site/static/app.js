@@ -607,6 +607,8 @@
       mark.textContent = '';
       cardBox.textContent = '';
       top.hidden = false;
+      // the list of every worked page is there for a wrong address only: a name's own page speaks of that name
+      $('#np-all').hidden = !!n;
       if (!n) {
         head.hidden = true;
         say.textContent = WORDS.noPage;

@@ -43,7 +43,7 @@
     const line = (into, text, price) => { const li = el('li'), t = el('span'); text.forEach(x => t.appendChild(typeof x === 'string' ? doc.createTextNode(x) : x)); li.appendChild(t); li.appendChild(el('span', 'cx-worth', price || '')); into.appendChild(li); return li; };
     function field(value, name, go, cls) { const i = el('input', 'cx-val ' + (cls || '')); i.type = 'text'; i.inputMode = 'numeric'; i.maxLength = 6; i.value = value; i.size = Math.max(2, String(value).length); i.setAttribute('aria-label', name); i.dataset.k = 'f-' + name; const send = () => { const n = Number(i.value.replace(/[, %]/g, '').replace('\u2212', '-')); if (!isFinite(n) || i.value.trim() === '' || String(n) === String(value)) { i.value = value; return; } go(n); }; i.addEventListener('change', send); return i; }
     // other sums could go either way: only those that move a figure are worth a line
-    const both = f => { const s = share(f), t = Q.lens() === 'a' ? [s[1], s[0]] : s; return Math.abs(t[0] - 1) >= 0.0005 ? percent(1, t[0]) : Math.abs(t[1] - 1) >= 0.0005 ? (Q.lens() === 'a' ? `${percent(1, t[1])} ${C.damageToo}` : say(C.aliveToo, { a: percent(1, t[1]) })) : ''; };
+    const both = f => { const s = share(f), t = Q.lens() === 'a' ? [s[1], s[0]] : s; return Math.abs(t[0] - 1) >= 0.0005 ? percent(1, t[0]) : Math.abs(t[1] - 1) >= 0.0005 ? (Q.lens() === 'a' ? `${percent(1, t[1])} ${C.damageToo}` : say(Q.named(C.aliveToo), { a: percent(1, t[1]) })) : ''; };
     const size = f => Math.max(...share(f).map(x => Math.abs(Math.log(Math.max(x, 0.01)))));
     function makeAssume() {
       const b = Q.at(), R = Q.known(), u = $('c-as'), more = $('c-claim-list'), a = R.about, s = R.assume; u.textContent = more.textContent = ''; const sure = a && !a.err;
@@ -64,8 +64,8 @@
       if (sure && b.mine) { const sel = el('select', 'cx-val'); sel.setAttribute('aria-label', C.penalty); sel.dataset.k = 'penalty'; [0, 10, 20, 30, 40, 50, 60].forEach(n => sel.appendChild(new Option(n + '%', n))); sel.value = Math.abs(a.penalty); sel.addEventListener('change', () => conf('resistancePenalty', sel.value === '0' ? 0 : -sel.value)); const li = line(u, [C.penalty + ' ', sel, ' ' + C.penaltyAfter], ''); if (b.level < 65 && !('resistancePenalty' in b.conf) && a.penalty === -60) li.appendChild(el('p', 'calc-say cx-under', C.penaltyLow)); }
       // the lines that stand for the rest of the gear, as figures to change, and any you typed
       b.lines.forEach((l, i) => {
-        const v = R.lines2 && R.lines2[i], p = v && !v.err ? both(v) : '', price = p && say(C.without2, { a: p }); const set = make => n => change(z => { const text = make(Math.round(n)); z.lines = z.lines.map((x, k) => (x === l || k === i && x.kind === l.kind && l.kind ? { text, kind: l.kind, n: Math.round(n) } : x)); });
-        if (l.kind === 'resist') { const off = sure ? Math.abs(a.penalty) : 60; line(u, [C.givesRes + ' ', field(Math.max(0, l.n - off), C.givesRes, n => set(m => { const w = Math.max(-60, Math.min(200, m)) + off; return `${w < 0 ? '-' : '+'}${Math.abs(w)}% to all Elemental Resistances`; })(n)), C.givesResAfter], price); }
+        const v = R.lines2 && R.lines2[i], p = v && !v.err ? both(v) : '', price = p && say(C.without2, { a: p }); const set = make => n => change(z => { const text = make(Math.round(n)); z.lines = z.lines.map((x, k) => (x === l || k === i && x.kind === l.kind && l.kind ? { text, kind: l.kind, n: l.kind === 'resist' ? parseInt(text, 10) : Math.round(n) } : x)); });
+        if (l.kind === 'resist') { const off = sure ? Math.abs(a.penalty) : 60; line(u, [C.givesRes + ' ', field(l.n - off, C.givesRes, n => set(m => { const w = Math.max(-60, Math.min(200, m)) + off; return `${w < 0 ? '-' : '+'}${Math.abs(w)}% to all Elemental Resistances`; })(n)), C.givesResAfter], price); }
         else if (l.kind) { const make = { life: m => `+${m} to maximum Life`, mana: m => `+${m} to maximum Mana`, regen: m => `${m}% increased Mana Regeneration Rate`, spirit: m => `+${m} to Spirit` }[l.kind]; line(u, [C.gives + ' ', field(l.n, C.words[l.kind], n => set(make)(Math.max(0, Math.min(100000, n)))), (l.kind === 'regen' ? '' : ' ') + C.words[l.kind]], price); }
         else { const x = button(C.remove, () => change(z => { z.lines = z.lines.filter(x => x !== l); }), 'btn-text'); x.setAttribute('aria-label', `${C.remove}: ${l.text}`); line(u, [el('span', 'cx-gl', l.text), ' ', x], price); }
       });
@@ -73,11 +73,11 @@
     function add() {
       const text = $('c-line').value.trim(), out = $('c-line-say'); if (!text || !Q.at()) return;
       return work(async () => {
-        const b = Q.at(), lines = b.lines.concat({ text }), r = await ask({ cmd: 'change', mods: lines.map(l => l.text), set: setOf(b) }), ok = list(r.lines)[lines.length - 1]; out.hidden = !!ok; out.textContent = ok ? '' : C.lineBad;
-        if (!ok) { await ask({ cmd: 'change', mods: mods(b), set: setOf(b) }); return; } past(b, copy(b)); b.lines = lines; b.did = say(C.did.on, { a: text }); if ($('c-line').value.trim() === text) $('c-line').value = ''; Q.shut(); Q.state(''); await settle(b);
+        if ($('c-line').value.trim() !== text) return; const b = Q.at(), lines = b.lines.concat({ text }), r = await ask({ cmd: 'change', mods: lines.map(l => l.text), set: setOf(b) }), ok = list(r.lines)[lines.length - 1]; out.hidden = !!ok; out.textContent = ok ? '' : C.lineBad;
+        if (!ok) { await ask({ cmd: 'change', mods: mods(b), set: setOf(b) }); return; } past(b, copy(b)); b.lines = lines; b.did = say(C.did.on, { a: text }); if ($('c-line').value.trim() === text) $('c-line').value = ''; Q.shut(); Q.state(''); await settle(b); if (Q.RECOVERS.test(text)) Q.state(C.map.recovers);
       }, true);
     }
     $('c-add').addEventListener('click', add); $('c-line').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); add(); } });
-    return { gems: () => Q.paint('c-slots', makeGems), assume: () => Q.paint($('c-claims').contains(doc.activeElement) ? 'c-claims' : 'c-as', makeAssume), forget() { open = -1; wordy = ''; }, both, free, place, easy, ranked, open: () => open, naming, wear };
+    return { gems: () => Q.paint('c-slots', makeGems), assume: () => Q.paint($('c-claims').contains(doc.activeElement) ? 'c-claims' : 'c-as', makeAssume), forget() { open = -1; wordy = ''; }, both, field, free, place, easy, ranked, open: () => open, naming, wear };
   };
 })(window);

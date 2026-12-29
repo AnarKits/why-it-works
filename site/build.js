@@ -26,14 +26,14 @@ const { itemPage } = require('./templates/item');
 const { howPage, notFoundPage } = require('./templates/pages');
 const { jewelsPage } = require('./templates/jewels');
 const { tiersPage } = require('./templates/star');
-const { minionsPage } = require('./templates/minions');
+const { minionPage, PAGES: MINION_PAGES } = require('./templates/minions');
 const { calcPage } = require('./templates/calc');
 const { buildsPage, buildPage, hrefOf } = require('./templates/builds');
 const P = require('./templates/parts');
 
 const ROOT = path.join(__dirname, '..');
 const FILE_LIMIT = 900; // a guard against a runaway build; the private preview takes 256 files at a time, so a big change goes up in parts
-const RESERVED = new Set(['index', 'name', '404', 'assets', 'how', 'builds', 'tiers', 'jewels', 'minions', 'calculator']);
+const RESERVED = new Set(['index', 'name', '404', 'assets', 'how', 'builds', 'tiers', 'jewels', 'squire', 'demon-magus', 'spectres', 'calculator']);
 // Where the site lives on GitHub Pages. Only 404.html uses it: every other page's links are relative.
 const SITE_BASE = '/why-it-works/';
 const MAKERS = { skill: skillPage, item: itemPage };
@@ -209,7 +209,7 @@ function build(opts) {
   write(path.join(outDir, 'builds.html'), buildsPage(builds, site));
   for (const b of builds.builds) write(path.join(outDir, hrefOf(b)), buildPage(b, builds, site, pages));
   write(path.join(outDir, 'tiers.html'), tiersPage(ratings, pages, builds, setups));
-  write(path.join(outDir, 'minions.html'), minionsPage(setups, builds, site));
+  for (const m of MINION_PAGES) write(path.join(outDir, m.file), minionPage(m.who, setups, builds, site));
   // the calculator: its page, the engine, and what each skill starts from
   const calcDir = path.join(outDir, 'assets', 'calc'); fs.mkdirSync(calcDir);
   for (const f of fs.readdirSync(path.join(staticDir, 'calc'))) fs.copyFileSync(path.join(staticDir, 'calc', f), path.join(calcDir, f));

@@ -42,7 +42,7 @@ function tiersPage(data, pages, builds, setups) {
   // the squire and the Demon Magus stand on the list too, with the best choice we found for each. Their tier is an estimate, and the card says so
   const own = [['squire', 'squire-knight'], ['magus', 'demon-magus-infernalist']].filter(x => !W.MINIONS[x[0]].noTier).map(([who, slug]) => {
     const best = MIN.bestOf(setups, who), b = builds.builds.find(x => x.slug === slug), r = best.s.mid, M = W.MINIONS[who];
-    return { r, html: `<li class="tcard"${AXES.map(k => ` data-${k}="${r.scores[k]}"`).join('')}><a href="minions.html#${who}">${star(M.short, r, { size: 84 })}` +
+    return { r, html: `<li class="tcard"${AXES.map(k => ` data-${k}="${r.scores[k]}"`).join('')}><a href="${esc(M.file)}">${star(M.short, r, { size: 84 })}` +
       `<span class="tcard-t"><span class="tcard-name">${esc(M.card)}</span><span class="tcard-sub">${esc(W.MINIONS.using(best.x.name))}</span><span class="tcard-sub">${esc(W.MINIONS.cardLine(best.s.text))}</span>` +
       `<span class="tcard-sub tcard-played">${esc(T.playedAs(b.pct, b.asc))}</span></span><span class="tcard-s"></span></a></li>` };
   });
@@ -56,7 +56,7 @@ ${list.length || mine.length ? `<ul class="tcards">${list.map(card).concat(mine)
   const main = `<div class="tiers">
 <div class="page-head"><h1><span>${esc(T.title)}</span></h1>
 <p class="lead">${esc(T.lead)}</p>
-<p class="build-src"><a href="how.html#how-tiers">${esc(T.how)}</a> <a href="minions.html">${esc(W.MINIONS.link)}</a></p>
+<p class="build-src"><a href="how.html#how-tiers">${esc(T.how)}</a> ${['squire', 'magus', 'spectres'].map(k => `<a href="${esc(W.MINIONS[k].file)}">${esc(W.MINIONS[k].short)}</a>`).join(' ')}</p>
 <div class="tl-by" role="group" aria-label="${esc(T.by)}" hidden><span>${esc(T.by)}</span>${['all'].concat(AXES).map(k => `<button type="button" data-by="${k}" aria-pressed="${k === 'all'}">${esc(k === 'all' ? T.all : T.axes[k])}</button>`).join('')}</div></div>
 <section class="panel" id="tl-flat" hidden><ul class="tcards"></ul></section>
 <div id="tl-tiers">
