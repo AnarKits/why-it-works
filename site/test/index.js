@@ -570,6 +570,20 @@ test('each build page names every part, prints the game\'s words for it, links w
   }
 });
 
+test('each build page says why the build works and what breaks it, before its list of skills', () => {
+  const src = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'builds', 'builds.json'), 'utf8')).builds;
+  for (const b of BUILDS.builds) {
+    const text = html[`build-${b.slug}.html`], at = text.indexOf('id="build-why"');
+    assert.ok(at > 0 && at < text.indexOf('id="build-skills"'), b.slug);
+    assert.ok(text.includes(P.esc(b.why.text)), b.slug);
+    assert.ok(b.why.breaks.length >= 2 && b.why.breaks.length <= 3, `${b.slug}: two or three, not a wall`);
+    for (const x of b.why.breaks) assert.ok(text.includes(`<b>${P.esc(x.when)}</b> ${P.esc(x.then)}`), `${b.slug}: ${x.when}`);
+    assert.ok(text.includes(P.esc(W.BUILDS.whyFoot)), `${b.slug} says nobody has tried it`);
+    // the game's lines behind it are checked by tools/make-pages.py, and kept out of what the site ships
+    assert.ok(src.find(x => x.slug === b.slug).why.rests.length >= 3 && !b.why.rests, `${b.slug}: the lines it rests on`);
+  }
+});
+
 test('builds: each figure on an ascendancy passive is the sums\u2019 own, and stands on the skill\u2019s finished steps', () => {
   let seen = 0;
   for (const b of BUILDS.builds) for (const n of b.nodes) for (const [skill, gain] of n.adds || []) {

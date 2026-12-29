@@ -129,6 +129,7 @@ function buildPage(b, data, site, pages) {
 <p class="status">${esc(who ? B.statusOwn : worked.length ? B.status : B.statusNone)}</p>
 </div>
 ${panel('build-facts', B.factsHead, `<dl class="lv">${facts.map(f => `<div><dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd></div>`).join('')}</dl>`).replace('class="panel"', 'class="panel facts"')}
+${panel('build-why', B.whyHead, `<div class="sure"><p>${esc(b.why.text)}</p></div>\n<h3 class="breaks-h">${esc(B.breaksHead)}</h3>\n<ul class="breaks">${b.why.breaks.map(x => `<li><b>${esc(x.when)}</b> ${esc(x.then)}</li>`).join('')}</ul>\n<p class="panel-foot">${esc(B.whyFoot)}</p>`, B.whyNote)}
 ${buildStar(b, site)}
 ${panel('build-skills', B.skillsHead, `<ul class="suits">${skills}</ul>${early ? `<p class="panel-foot">${esc(B.early(data.early.date))} ${P.outLink(data.early.url, data.source.name)}</p>` : ''}`, B.shareNote(b.plural))}
 ${b.second ? panel('build-second', b.second.head, `<div class="sure">${b.second.lines.map(t => `<p>${P.rich(t, ctx)}</p>`).join('')}</div>`) : ''}

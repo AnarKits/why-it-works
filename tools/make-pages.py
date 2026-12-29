@@ -1095,6 +1095,15 @@ def ascendancy_adds(b, sums):
                 x['say'] = r['with']['say']
 
 
+def why_rests(b):
+    """What a build page says of why the build works stands on lines of the game's own text. A line the game no longer prints stops the run."""
+    for name, line in b['why'].pop('rests'):
+        said = [' '.join(re.sub(r'\[gem level \d+\] ', '', l) for l in p['lines']) for p in BY.get(name, [])]
+        said += [' '.join(TERMS.get(name, []))]
+        said += [l for t in (b['words'].get(name) or {}).get('tabs') or [] for l in t[1]]
+        assert any(line in re.sub(r'\s+', ' ', t) for t in said), ('the game does not say this', b['slug'], name, line)
+
+
 def make_builds():
     """data/builds.json: the builds people play, as content/builds/builds.json lists them, with the game's own words for each part."""
     d = J('content', 'builds', 'builds.json')
@@ -1120,6 +1129,7 @@ def make_builds():
             assert p, ('not a passive of this ascendancy', b['slug'], x['name'])
             w[x['name']] = {'name': x['name'], 'kind': 'Ascendancy passive', 'sub': b['asc'], 'lines': p['lines']}
         b['words'] = w
+        why_rests(b)
         ascendancy_adds(b, tried_sum)
         # the same passives together, on the skill's full tree
         b['onTree'] = []

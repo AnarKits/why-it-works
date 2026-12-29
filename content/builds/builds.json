@@ -73,7 +73,46 @@
      "text": "The bow that gives Blazing Vortex, from level 50. While you hold it you deal no damage but Fire, so shoot Ice Shot with another bow."
     }
    ],
-   "caution": null
+   "caution": null,
+   "why": {
+    "text": "One Freeze does two jobs. Ice Shot’s hits build it up, and a Frozen enemy can’t move or act. Then Snipe spends that same Freeze on a bigger explosion.",
+    "breaks": [
+     {
+      "when": "Snipe hits something that isn’t Frozen.",
+      "then": "There is no Freeze to spend, so you lose the bigger explosion. Freeze with Ice Shot first."
+     },
+     {
+      "when": "You let go of Snipe too early or too late.",
+      "then": "The arrow only explodes with Perfect Timing. Practise the release on easy enemies."
+     },
+     {
+      "when": "You shoot Ice Shot with The Flame of Hope in hand.",
+      "then": "That bow lets you deal only Fire damage. Keep it in one Weapon Set and your Ice Shot bow in the other."
+     }
+    ],
+    "rests": [
+     [
+      "Snipe",
+      "Releasing with Perfect Timing causes the arrow to explode on impact and Consume Freeze on directly Hitting. Consuming Freeze enhances the explosion."
+     ],
+     [
+      "Ice Shot",
+      "25% more Freeze Buildup"
+     ],
+     [
+      "Frozen",
+      "A Frozen target cannot move or act."
+     ],
+     [
+      "The Flame of Hope",
+      "Avatar of Fire"
+     ],
+     [
+      "Avatar of Fire",
+      "Deal no Non-Fire Damage"
+     ]
+    ]
+   }
   },
   {
    "slug": "sunder-titan",
@@ -149,7 +188,54 @@
     "Staying alive in maps"
    ],
    "uniques": [],
-   "caution": null
+   "caution": null,
+   "why": {
+    "text": "A tight pack hurts itself. Each enemy Sunder’s wave hits can send out a shockwave that damages the others. The Titan passives then make some slams land twice and every second one stronger.",
+    "breaks": [
+     {
+      "when": "You face one enemy alone.",
+      "then": "The shockwaves have nobody else to hit. Break its Armour fully first: Sunder then makes it take more Physical damage."
+     },
+     {
+      "when": "The enemy walks away after the first slam.",
+      "then": "An Aftershock lands in the same area, a moment later. Slam what is standing still or busy attacking."
+     },
+     {
+      "when": "You use Infernal Cry with few enemies near.",
+      "then": "It strengthens one attack for every 10 enemy Power in range, so a few weak enemies may give you nothing."
+     }
+    ],
+    "rests": [
+     [
+      "Sunder",
+      "A number of enemies hit by the wave will release a shockwave, damaging other enemies."
+     ],
+     [
+      "Sunder",
+      "Hitting an enemy with Fully Broken Armour applies Sundered Armour, making it take additional increased Physical damage."
+     ],
+     [
+      "Aftershocks",
+      "occur after the initial impact"
+     ],
+     [
+      "Aftershocks",
+      "in the same area"
+     ],
+     [
+      "Earthbreaker",
+      "to cause an Aftershock"
+     ],
+     [
+      "Ancestral Empowerment",
+      "Every second Slam Skill"
+     ],
+     [
+      "Infernal Cry",
+      "Empowers one Attack per 10 enemy Power in range"
+     ]
+    ]
+   }
   },
   {
    "slug": "essence-drain-lich",
@@ -221,7 +307,50 @@
     "Staying alive in maps"
    ],
    "uniques": [],
-   "caution": null
+   "caution": null,
+   "why": {
+    "text": "One death does the work. When an enemy with Contagion on it dies, Contagion copies itself and your Essence Drain to the enemies nearby, and Contagion hits harder each time it spreads.",
+    "breaks": [
+     {
+      "when": "The enemy outlives Contagion.",
+      "then": "It lasts 5 seconds, and nothing spreads if nothing dies. Start on the weakest enemy in the pack."
+     },
+     {
+      "when": "You fight a boss with no small enemies around.",
+      "then": "Nothing dies, so nothing spreads. Essence Drain and Dark Effigy do the damage there, and Dark Effigy only fires at an enemy already suffering Chaos damage over time."
+     },
+     {
+      "when": "Your Energy Shield runs out.",
+      "then": "Eternal Life only protects your Life while you have some. Eldritch Empowerment spends 5% of it on every spell, so watch it when you cast fast."
+     }
+    ],
+    "rests": [
+     [
+      "Contagion",
+      "If the enemy dies while affected by Contagion, it spreads itself, Curses, and other Chaos damage over time Debuffs"
+     ],
+     [
+      "Contagion",
+      "Debuff deals 100% more Damage for each time it has spread, up to 300%"
+     ],
+     [
+      "Contagion",
+      "Debuff duration is 5 seconds"
+     ],
+     [
+      "Dark Effigy",
+      "bombards enemies afflicted by Chaos damage over time Debuffs"
+     ],
+     [
+      "Eternal Life",
+      "Your Life cannot change while you have Energy Shield"
+     ],
+     [
+      "Eldritch Empowerment",
+      "Sacrifice 5% of maximum Energy Shield when you Cast a Spell"
+     ]
+    ]
+   }
   },
   {
    "slug": "greatsword-master-at-arms",
@@ -302,6 +431,53 @@
      "By our sums a second sword like the first adds {second-sword.eviscerate.gain}% to Eviscerate, which strikes with both, {second-sword.engage.gain}% to Engage and {second-sword.sandblast.gain}% to Sandblast, whose disk hits with both.",
      "The passive also triples what a sword asks for. The one in our sums then needs {asks}. Even if every small passive that lets you choose goes to those, gear has to bring {left} of that."
     ]
+   },
+   "why": {
+    "text": "Kills feed the kill. Parry an enemy and Engage turns it into Frenzy Charges. Eviscerate spends those on strikes, and each kill adds more strikes over a wider area.",
+    "breaks": [
+     {
+      "when": "You have no Frenzy Charge.",
+      "then": "Eviscerate can’t be used without one, and you can’t gain any while it runs. Parry and Engage again first."
+     },
+     {
+      "when": "You wait too long after the parry.",
+      "then": "Parried lasts 2 seconds, and Engage gives charges only while it is there."
+     },
+     {
+      "when": "You fight one enemy alone.",
+      "then": "No kills means no extra strikes: you get only the ones your charges paid for. Go in with as many charges as you can."
+     }
+    ],
+    "rests": [
+     [
+      "Engage",
+      "Consumes Parried on Hit to grant 2 Frenzy Charges"
+     ],
+     [
+      "Eviscerate",
+      "Strikes 3 times per Frenzy Charge Consumed"
+     ],
+     [
+      "Eviscerate",
+      "Killing Blows grant Additional Strikes"
+     ],
+     [
+      "Eviscerate",
+      "Zone radius is increased by 10% per Killing Blow"
+     ],
+     [
+      "Eviscerate",
+      "Requires 1 Frenzy Charge to use this Skill"
+     ],
+     [
+      "Eviscerate",
+      "You cannot gain Frenzy Charges while using this Skill"
+     ],
+     [
+      "Parried",
+      "Parried lasts 2 seconds by default."
+     ]
+    ]
    }
   },
   {
@@ -365,6 +541,37 @@
     "slugs": [
      "viper-strike",
      "cobra-lash"
+    ]
+   },
+   "why": {
+    "text": "The first kill starts the next. Your attacks leave Decay on what they hit, and an enemy your attack kills bursts into Chaos damage. That blast isn’t based on your daggers, so a weak pair doesn’t hold it back.",
+    "breaks": [
+     {
+      "when": "Something other than your attack lands the kill.",
+      "then": "Herald of Chayula needs the killing blow to come from your attack."
+     },
+     {
+      "when": "You fight one enemy that won’t die.",
+      "then": "No kill, no burst, so on a boss your daggers do the work."
+     },
+     {
+      "when": "You expect your Shade to copy Whirling Blades.",
+      "then": "Shades copy Melee attacks, and Whirling Blades isn’t one. From Stealth it throws extra knives instead."
+     }
+    ],
+    "rests": [
+     [
+      "Herald of Chayula",
+      "when your Attacks land Killing Blows on targets, will Consume Decay on those targets to cause explosions of Chaos damage which are not based on your weapon"
+     ],
+     [
+      "Shade",
+      "Ambushing with a Melee Attack will cause your Shades to Echo that Attack"
+     ],
+     [
+      "Whirling Blades",
+      "When Ambushing, throws additional knives"
+     ]
     ]
    }
   },
@@ -441,7 +648,46 @@
      "share": null
     }
    ],
-   "caution": null
+   "caution": null,
+   "why": {
+    "text": "One arrow hurts twice: the cloud poisons whoever stands in it, then the blast hits them. With Leave No Trace, most Fire skills that hit an area can set it off, so you no longer need a special one.",
+    "breaks": [
+     {
+      "when": "Nothing sets the gas off.",
+      "then": "You lose the blast, which is most of the damage. Until you have Leave No Trace, use a Detonator skill such as Fire Trap."
+     },
+     {
+      "when": "You stack clouds to stack the poison.",
+      "then": "An enemy takes poison from one gas cloud at a time. Set one off, then shoot the next."
+     },
+     {
+      "when": "You set the gas off before your curse lands.",
+      "then": "Elemental Weakness takes 1.5 seconds to start. Curse first, then shoot."
+     }
+    ],
+    "rests": [
+     [
+      "Gas Arrow",
+      "The cloud will detonate if hit by a Detonator Skill, creating a fiery blast."
+     ],
+     [
+      "Gas Arrow",
+      "Inflicts Necrotic Poison on targets within the cloud"
+     ],
+     [
+      "Leave No Trace",
+      "Non-Persistent Area Fire Skills are Detonators"
+     ],
+     [
+      "Necrotic Poison",
+      "A target can only be affected by a single Necrotic Poison from gas clouds at a time."
+     ],
+     [
+      "Elemental Weakness",
+      "Curse applies after 1.5 seconds delay"
+     ]
+    ]
+   }
   },
   {
    "slug": "squire-knight",
@@ -485,7 +731,54 @@
     "Staying alive in maps"
    ],
    "uniques": [],
-   "caution": null
+   "caution": null,
+   "why": {
+    "text": "Your Strength does a second job. Sturdy Ally gives it to your squire. On them, Irongrasp turns Strength into Spell damage, and Crown of Eyes makes that count for their attacks.",
+    "breaks": [
+     {
+      "when": "One of the three pieces is missing.",
+      "then": "The chain stops there. Without Crown of Eyes, for example, the Spell damage does nothing for a squire who only attacks."
+     },
+     {
+      "when": "You give them a skill they can’t use.",
+      "then": "A squire uses only Melee attacks, Warcries and Marks, and never a skill that comes with an item."
+     },
+     {
+      "when": "They use one skill over and over.",
+      "then": "They deal 20% more damage for each different skill used in the past 8 seconds. Give them more than one."
+     }
+    ],
+    "rests": [
+     [
+      "Sturdy Ally",
+      "Companions gain your Strength"
+     ],
+     [
+      "Irongrasp",
+      "Iron Will"
+     ],
+     [
+      "Iron Will",
+      "increased Spell damage per 2 Strength"
+     ],
+     [
+      "Crown of Eyes",
+      "Increases and Reductions to Spell damage also apply to Attacks"
+     ],
+     [
+      "Summon Squire",
+      "Can only use Melee Attacks, Warcries and Marks"
+     ],
+     [
+      "Summon Squire",
+      "Cannot use Skills granted by Equipment"
+     ],
+     [
+      "Summon Squire",
+      "Squire deals 20% more Damage for each different Skill they have used in the past 8 seconds"
+     ]
+    ]
+   }
   },
   {
    "slug": "oil-grenade-gemling",
@@ -541,7 +834,54 @@
    ],
    "uniques": [],
    "caution": "We’ve seen it reported that the guide site Maxroll dropped its Oil Grenade builds for 1.0. We haven’t checked that with Maxroll. Players were still using it on the date above, so treat it with care.",
-   "stepsNote": "These figures are the grenade’s own hit. The burning oil isn’t in them. The support gems and passives were picked for that hit: Concentrated Area halves the ground the oil covers, and Brutality II halves the Fire damage of the burning. And with Redemption in hand you can’t fire Incendiary Shot, only grenades."
+   "stepsNote": "These figures are the grenade’s own hit. The burning oil isn’t in them. The support gems and passives were picked for that hit: Concentrated Area halves the ground the oil covers, and Brutality II halves the Fire damage of the burning. And with Redemption in hand you can’t fire Incendiary Shot, only grenades.",
+   "why": {
+    "text": "The oil sets up the fire. It slows enemies, lowers their Resistance to Fire, and makes them far easier to set alight. Then a burning enemy lights the oil on the ground too.",
+    "breaks": [
+     {
+      "when": "Your Fire hit sets nobody alight.",
+      "then": "The oil on the ground stays unlit. It takes a burning enemy, burning ground or a Detonator skill."
+     },
+     {
+      "when": "You fire before the oil lands.",
+      "then": "The grenade bursts when it hits an enemy or after 1.6 seconds. Wait for the splash."
+     },
+     {
+      "when": "The enemy leaves the oil.",
+      "then": "The ground lasts 6 seconds and stays where it fell. Throw it where they are heading."
+     }
+    ],
+    "rests": [
+     [
+      "Covered in Oil",
+      "have 200% more Magnitude of Flammability inflicted on them"
+     ],
+     [
+      "Oil Grenade",
+      "Oil applies Exposure, lowering Total Elemental Resistances by 30%"
+     ],
+     [
+      "Oil Grenade",
+      "Oil Slows enemy movement speed by 40%"
+     ],
+     [
+      "Oil Ground",
+      "Ignited enemies, Ignited Ground, or Detonator Skills that touch the Oil cause it to catch fire"
+     ],
+     [
+      "Oil Grenade",
+      "Detonation Time is 1.6 seconds"
+     ],
+     [
+      "Oil Grenade",
+      "Oil Ground Duration is 6 seconds"
+     ],
+     [
+      "Incendiary Shot",
+      "Igniting enemies on hit"
+     ]
+    ]
+   }
   },
   {
    "slug": "demon-magus-infernalist",
@@ -592,7 +932,50 @@
     "Staying alive in maps"
    ],
    "uniques": [],
-   "caution": "MetaRoad says it is harder to put together than most."
+   "caution": "MetaRoad says it is harder to put together than most.",
+   "why": {
+    "text": "The demon does the casting, so your hands are free. You pay the Mana for its spells, at half the usual cost, and it deals 15% more damage for each different skill you give it.",
+    "breaks": [
+     {
+      "when": "Your Mana runs out.",
+      "then": "The demon’s spells are paid from it. Get Mana and Mana regeneration before more damage."
+     },
+     {
+      "when": "You take Pyromantic Pact and then cast a lot yourself.",
+      "then": "It adds a share of your maximum Mana to the cost of your own spells, so you and the demon drain the same pool."
+     },
+     {
+      "when": "You drop below 65% of your Mana.",
+      "then": "That is where High Mana ends, and Pyromantic Pact is only half as strong below it."
+     }
+    ],
+    "rests": [
+     [
+      "Demon Magus",
+      "Cost of Spells cast by Minion are paid by you"
+     ],
+     [
+      "Demon Magus",
+      "Spells cast by Minion cost 50% less"
+     ],
+     [
+      "Demon Magus",
+      "Minion deals 15% more Damage per different socketed Skill"
+     ],
+     [
+      "Pyromantic Pact",
+      "Non-Channelling Spells to cost additional mana based on your maximum Mana"
+     ],
+     [
+      "Pyromantic Pact",
+      "doubled while you have High Mana"
+     ],
+     [
+      "High Mana",
+      "65% of your Maximum Mana or more"
+     ]
+    ]
+   }
   },
   {
    "slug": "dagger-assassin",
@@ -650,6 +1033,49 @@
     "slugs": [
      "viper-strike",
      "cobra-lash"
+    ]
+   },
+   "why": {
+    "text": "An attack from Stealth is worth several. It spends your Darkness for more damage, and your Shades copy it if it is a Melee attack. Eclipse makes every attack count as one from Stealth, so you don’t have to hide again.",
+    "breaks": [
+     {
+      "when": "Your Darkness runs out.",
+      "then": "Eclipse ends with it. It drains Darkness faster and faster, and you gain 80% less while it is up, so start it full."
+     },
+     {
+      "when": "You take a hit before you strike.",
+      "then": "That breaks Stealth, and so does using another skill. Strike soon after Shroud."
+     },
+     {
+      "when": "Your main attack isn’t a Melee one.",
+      "then": "Your Shades won’t copy it. Look for Melee among the tags on the gem."
+     }
+    ],
+    "rests": [
+     [
+      "Darkness",
+      "expend all of your Darkness to deal 2% more damage per Darkness expended"
+     ],
+     [
+      "Shade",
+      "Ambushing with a Melee Attack will cause your Shades to Echo that Attack"
+     ],
+     [
+      "Eclipse",
+      "every Attack you make counts as being used from Stealth"
+     ],
+     [
+      "Eclipse",
+      "your Darkness drains at an accelerating rate, and the Skill ends when you run out"
+     ],
+     [
+      "Eclipse",
+      "80% less Darkness gained while active"
+     ],
+     [
+      "Stealth",
+      "Dealing or taking Hit damage or using a Skill also breaks Stealth"
+     ]
     ]
    }
   },
@@ -717,7 +1143,46 @@
     "Staying alive in maps"
    ],
    "uniques": [],
-   "caution": null
+   "caution": null,
+   "why": {
+    "text": "Each Infusion you pick up becomes two. Refracted Infusion adds one of another kind, so the Cold ones from Frost Bomb can also bring the Fire Infusion that makes Comet land with Fire damage on top of its Cold.",
+    "breaks": [
+     {
+      "when": "You have no Fire Infusion.",
+      "then": "Comet still lands, but without the Fire half. The game doesn’t say which kind Refracted Infusion gives you, so check before you cast."
+     },
+     {
+      "when": "Firestorm takes it first.",
+      "then": "Firestorm spends Fire Infusions too. With only one, cast Comet before Firestorm."
+     },
+     {
+      "when": "You hold on to them too long.",
+      "then": "An Infusion is gone after 20 seconds, and you can hold 3 of each kind."
+     }
+    ],
+    "rests": [
+     [
+      "Refracted Infusion",
+      "When collecting an Elemental Infusion, gain another different Elemental Infusion"
+     ],
+     [
+      "Frost Bomb",
+      "leaving behind a Cold Infusion"
+     ],
+     [
+      "Comet",
+      "Consumes a Fire Infusion if possible"
+     ],
+     [
+      "Firestorm",
+      "Can Consume all three types of Elemental Infusion"
+     ],
+     [
+      "Elemental Infusions",
+      "for 20 seconds or until it is Consumed by another Skill. You can have up to 3 of each Infusion by default."
+     ]
+    ]
+   }
   },
   {
    "slug": "gas-arrow-pathfinder",
@@ -789,7 +1254,46 @@
      "text": "The bow that gives Blazing Vortex, from level 50. While you hold it you deal no damage but Fire."
     }
    ],
-   "caution": "MetaRoad finds no single build that most Pathfinders play, so the shares are low. This is the most common mix, not a set recipe."
+   "caution": "MetaRoad finds no single build that most Pathfinders play, so the shares are low. This is the most common mix, not a set recipe.",
+   "why": {
+    "text": "Poison sets up the next blast. Poisonburst Arrow poisons a whole group, and Toxic Growth’s pustules burst sooner and harder when they are Poisoned too. Gas Arrow adds a cloud you can set off.",
+    "breaks": [
+     {
+      "when": "You don’t poison the pustules.",
+      "then": "They sit for up to 15 seconds before they burst. Follow Toxic Growth with Poisonburst Arrow."
+     },
+     {
+      "when": "Nothing sets the gas off.",
+      "then": "You lose the blast, which is most of Gas Arrow’s damage. Use a Detonator skill such as Fire Trap."
+     },
+     {
+      "when": "You take Overwhelming Toxicity too early.",
+      "then": "It halves how long your Poisons last. It pays only if you poison fast enough to pass the old limit."
+     }
+    ],
+    "rests": [
+     [
+      "Poisonburst Arrow",
+      "creates a burst of Poison on hit, affecting all enemies in an area"
+     ],
+     [
+      "Toxic Growth",
+      "They can also be Poisoned, causing them to Detonate faster and more violently."
+     ],
+     [
+      "Toxic Growth",
+      "Detonation Time is 15 seconds"
+     ],
+     [
+      "Gas Arrow",
+      "The cloud will detonate if hit by a Detonator Skill"
+     ],
+     [
+      "Overwhelming Toxicity",
+      "50% less Poison Duration"
+     ]
+    ]
+   }
   },
   {
    "slug": "whirling-assault-martial-artist",
@@ -845,7 +1349,46 @@
     "Staying alive in maps"
    ],
    "uniques": [],
-   "caution": null
+   "caution": null,
+   "why": {
+    "text": "One spin hits more than once. Whirling Assault strikes everything around you, and that includes the bells that appear near you: each one you hit sends out a shockwave. Charged Staff adds another to your attacks.",
+    "breaks": [
+     {
+      "when": "You have no Power Charges.",
+      "then": "Charged Staff has nothing to spend. Find a skill that gives you some before you rely on it."
+     },
+     {
+      "when": "You ring the bells away from the pack.",
+      "then": "The shockwave only hurts enemies nearby. Get in among them first."
+     },
+     {
+      "when": "You swap to a weapon that isn’t a quarterstaff.",
+      "then": "Charged Staff strengthens Quarterstaff attacks only."
+     }
+    ],
+    "rests": [
+     [
+      "Whirling Assault",
+      "Advance while hitting enemies around you"
+     ],
+     [
+      "Hollow Focus",
+      "ethereal bells periodically appear near you"
+     ],
+     [
+      "Hollow Focus",
+      "creating a shockwave that damages nearby enemies"
+     ],
+     [
+      "Charged Staff",
+      "Consume all Power Charges"
+     ],
+     [
+      "Charged Staff",
+      "a Lightning shockwave to your Quarterstaff Attacks"
+     ]
+    ]
+   }
   }
  ]
 }
