@@ -40,3 +40,5 @@ One file for each build: what it holds, wears and presses. The build's page is w
 - **needs**: for each skill that spends or needs something (the game's data marks them), where it comes from: a skill, a unique, a kind of item, a passive or a support of this build, whose own wording has to mention it; or `skip` with the reason the build does not lean on it. Corpses may come from `"slain enemies"`, but not in a boss's loop.
 
 A fact about the game is never typed from memory. `data/game-rules.json` and `concept/lists/pieces.json` hold the game's own wording; `sources` says what else was checked.
+
+`apart`: skills of the build whose own page counts them differently than this build plays them (other supports, or cast by hand where the build triggers them), so that page’s figures are not quoted here.

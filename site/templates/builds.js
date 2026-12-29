@@ -126,7 +126,9 @@ function buildPage(b, data, site, pages) {
     dressed.gear.forEach(g => { if (g.trade && (g.card || g.slot === 'otherset')) at.gearTrade[g.slot] = g.trade; });
   }
   if (own) Object.keys(b.own.words).forEach(k => { ctx.words[k] = ctx.words[k] || b.own.words[k]; });
-  const full = who ? MIN.planPanels(site, who, ctx) : dressed ? fullPanel(dressed, ctx, { build: true }) : '';
+  const SLOT = { Helmet: 'helmet', 'Body Armour': 'body', Gloves: 'gloves', Boots: 'boots', Belt: 'belt', Amulet: 'amulet', 'Ring 1': 'ring1' };
+  const worn = Object.fromEntries((K.wear || []).filter(w => SLOT[w.slot]).map(w => [SLOT[w.slot], w.item]));
+  const full = who ? MIN.planPanels(site, who, ctx, worn) : dressed ? fullPanel(dressed, ctx, { build: true }) : '';
   // the gear is ranked on the same tree, so it shows only where that tree does
   const wear = full && !who ? wearPanel(dressed, '65', ctx, own ? { level: site.wear.level, skills: site.wear.builds } : site.wear, { id: 'build-wear', head: B.wearHead(worked[0].name) }) : '';
   const says = x => [x.text, x.adds ? (b.nodes.includes(x) ? B.adds : B.partAdds)(x.adds) : '', x.say || ''].filter(Boolean).join(' ');

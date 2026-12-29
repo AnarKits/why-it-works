@@ -481,12 +481,13 @@ ${P.playedTemplate()}`;
 }
 
 // What to wear for a Minion you set up yourself (data/setup-pages.json): the same ranked lines, with no steps to lean on.
-function setupWear(set, who, ctx) {
+// worn: {slot: unique name} for a build that wears a unique there (its row names it and offers no rare)
+function setupWear(set, who, ctx, worn = {}) {
   const G = W.MINIONS.gear, slots = Object.keys(G.slots).filter(s => set.wear[s] && set.wear[s].top.length);
   const plain = r => (r ? `<tr class="is-taken"><th scope="row">${esc(r[0])}</th><td class="wear-look" colspan="3"><span class="wear-text">${esc(r[1])}</span></td></tr>` : '');
-  const rows = slots.map(s => `<tr><th scope="row">${esc(G.slots[s])}</th><td class="wear-look" colspan="2">${s === 'weapon' ? `<span class="wear-text">${esc(G.weapon)}</span>` : ''}${lineRows(set.wear[s].top)}</td>` +
+  const rows = slots.map(s => worn[s] ? `<tr class="is-taken"><th scope="row">${esc(G.slots[s])}</th><td class="wear-look" colspan="3"><span class="wear-text">${esc(worn[s])}</span></td></tr>` : `<tr><th scope="row">${esc(G.slots[s])}</th><td class="wear-look" colspan="2">${s === 'weapon' ? `<span class="wear-text">${esc(G.weapon)}</span>` : ''}${lineRows(set.wear[s].top)}</td>` +
     `<td class="wear-link">${set.trade[s] ? P.outLink(set.trade[s].url, set.trade[s].label, 'out trade') : ''}</td></tr>${s === 'weapon' ? plain(G.offhand[who]) + plain(G.theirs[who]) : ''}`).join('\n');
-  const rest = slots.filter(s => set.wear[s].rest.length);
+  const rest = slots.filter(s => !worn[s] && set.wear[s].rest.length);
   const strong = t => esc(t).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
   const body = `<div class="panel-line"><p>${strong(W.WEAR.first)}</p><p>${esc(G.line)} ${esc(W.WEAR.room)}</p></div>
 <div class="wear-wrap"><table class="wear"><thead><tr><th scope="col">${esc(W.colSlot)}</th><th scope="col">${esc(W.colLookFor)}</th><td></td><td></td></tr></thead>

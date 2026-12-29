@@ -29,13 +29,25 @@
     {
      "name": "Snipe",
      "share": 65,
-     "text": "For bosses. A charged shot that spends Freeze on a bigger explosion.",
+     "text": "For bosses. A charged shot. Released with Perfect Timing it explodes, and spends Freeze on a bigger explosion.",
      "early": false
     },
     {
      "name": "Blazing Vortex",
      "share": 77,
      "text": "A fiery whirl on the ground that burns and slows what stands in it.",
+     "early": false
+    },
+    {
+     "name": "Freezing Mark",
+     "share": null,
+     "text": "Marks a boss so it Freezes more easily. When it Freezes, you gain extra Cold damage.",
+     "early": false
+    },
+    {
+     "name": "Tornado Shot",
+     "share": null,
+     "text": "A tornado where it lands. Arrows shot into it fly back out as a ring of copies.",
      "early": false
     }
    ],
@@ -414,7 +426,7 @@
    },
    "missing": [
     "Where to find the Strength and Dexterity two big swords ask for",
-    "Whether Rage III on Engage brings enough Rage for Rageforged II",
+    "Where the Rage for Rageforged II comes from. Nothing listed here makes Rage, so we count nothing for it",
     "How fast you gain Frenzy Charges, so how often you can use Eviscerate",
     "How often Sandblast’s disk is up in a real fight. Against a lone boss we count about half the time",
     "Staying alive in maps"
@@ -425,8 +437,8 @@
     "head": "The second sword",
     "lines": [
      "The passive {w:Giant's Blood} lets you hold a two-handed sword in each hand. From the end of Eviscerate’s steps it is {second-sword.eviscerate.points} more points.",
-     "By our sums a second sword like the first adds {second-sword.eviscerate.gain}% to Eviscerate, which strikes with both, {second-sword.engage.gain}% to Engage and {second-sword.sandblast.gain}% to Sandblast, whose disk hits with both.",
-     "The passive also triples what a sword asks for. The one in our sums then needs {asks}. Even if every small passive that lets you choose goes to those, gear has to bring {left} of that."
+     "By our sums a second sword like the first adds {second-sword.eviscerate.gain}% to Eviscerate, which strikes with both, and {second-sword.sandblast.gain}% to Sandblast, whose disk hits with both. Those sums are from each skill’s own page, with one plain sword and that page’s gems.",
+     "The passive also triples what a sword asks for, and halves the Life that Strength gives. The one in our sums then needs {asks}. Even if every small passive that lets you choose goes to those, gear has to bring {left} of that."
     ]
    },
    "why": {
@@ -579,12 +591,12 @@
    "plural": "Infiltrators",
    "pct": 8,
    "chars": 9919,
-   "lead": "Fill the ground with poison gas, then set it alight.",
+   "lead": "Fill the ground with gas, then set it alight.",
    "parts": [
     {
      "name": "Gas Arrow",
      "share": 66,
-     "text": "A cloud of poison gas. Setting it off is most of the damage. Add Fire Trap to do that until you have Leave No Trace.",
+     "text": "A cloud of gas. Setting it off is most of the damage. Use Fire Trap to do that until you have Leave No Trace. The cloud’s Poison does nothing here: The Flame of Hope lets you deal only Fire damage.",
      "early": false
     },
     {
@@ -602,9 +614,14 @@
     {
      "name": "Frost Bomb",
      "share": 54,
-     "text": "Pulses that wear down the same Resistances.",
-     "early": false,
-     "say": "Beside Elemental Weakness and Elemental Penetration it adds nothing more."
+     "text": "Pulses that wear down the same Resistances. With this bow its own Cold damage is lost. Beside Elemental Weakness and Elemental Penetration it adds nothing more.",
+     "early": false
+    },
+    {
+     "name": "Fire Trap",
+     "share": null,
+     "text": "A trap that explodes. It is a Detonator, so it sets the gas off.",
+     "early": false
     }
    ],
    "nodes": [
@@ -820,6 +837,7 @@
     "links": []
    },
    "missing": [
+    "Whether Incendiary Shot lights the oil. The game says oil is lit by Detonator skills or burning ground, and by its tags Incendiary Shot is neither",
     "The burning oil’s damage. Path of Building counts only a sliver of it, so any figure from us would be wrong",
     "Passives for Incendiary Shot",
     "Unique items for Incendiary Shot",
@@ -908,6 +926,18 @@
      "name": "Pain Offering",
      "share": null,
      "text": "Makes your demon hit harder. It has to stand on a Skeleton: a Rattling Sceptre brings two.",
+     "early": false
+    },
+    {
+     "name": "Unearth",
+     "share": null,
+     "text": "Spikes of bone that turn nearby Corpses into short-lived minions.",
+     "early": false
+    },
+    {
+     "name": "Vulnerability",
+     "share": null,
+     "text": "A curse: Hits on the target ignore part of its Armour.",
      "early": false
     }
    ],
@@ -1084,12 +1114,12 @@
    "plural": "Stormweavers",
    "pct": 2,
    "chars": 2339,
-   "lead": "Freeze the pack, then drop a mass of ice on it.",
+   "lead": "Chill the pack with Frost Bomb, then drop a mass of ice on it.",
    "parts": [
     {
      "name": "Comet",
      "share": 80,
-     "text": "The big hit, bigger still with a Fire Infusion. It takes a while to cast, so make room first.",
+     "text": "The big hit, bigger still with a Fire Infusion. It takes a while to cast, so make room first. Elemental Focus, one of its gems, stops it from Freezing.",
      "early": false
     },
     {
@@ -1107,7 +1137,7 @@
     {
      "name": "Snap",
      "share": 50,
-     "text": "Spends a Freeze, Shock or Ignite on an enemy for a blast, and leaves an Infusion behind. Use it once something is Frozen, Shocked or Ignited.",
+     "text": "Spends a Freeze, Shock or Ignite on an enemy for a blast, and leaves an Infusion behind. Use it once something is Frozen, Shocked or Ignited. With Elemental Focus in it, Comet itself can’t Freeze, so nothing in this loop sets Snap up by itself.",
      "early": false
     }
    ],
@@ -1136,7 +1166,8 @@
    "missing": [
     "What Refracted Infusion adds",
     "Which skill feeds Comet its Fire Infusion here. Our Comet steps use Living Bomb",
-    "Staying alive in maps"
+    "Staying alive in maps",
+    "What Freezes, Shocks or Ignites an enemy for Snap"
    ],
    "uniques": [],
    "caution": null,
@@ -1519,8 +1550,7 @@
    ],
    "older": null,
    "missing": [
-    "Its damage",
-    "A full tree and gear of our own"
+    "Staying alive in maps"
    ],
    "uniques": [],
    "caution": null
@@ -1951,8 +1981,7 @@
    ],
    "older": null,
    "missing": [
-    "Its damage",
-    "A full tree and gear of our own"
+    "Staying alive in maps"
    ],
    "uniques": [],
    "caution": null
@@ -1989,7 +2018,7 @@
    "nodes": [
     {
      "name": "Furious Wellspring",
-     "text": "Your Rage comes back by itself between runs.",
+     "text": "Your Rage comes back by itself between runs, but every skill costs 5 more Rage.",
      "share": null
     },
     {

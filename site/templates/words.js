@@ -362,7 +362,7 @@ const BUILDS = {
   lives: 'Stays alive by',
   cost: 'Price',
   price: ['Cheap', 'Fair', 'Costly later on', 'Expensive'],
-  ready: 'Gems and items usable from',
+  ready: 'Playable from',
   readyAt: n => `Level ${n}`,
   popular: 'Popularity',
   top: 'Reaching level 97',
@@ -652,7 +652,7 @@ const MINIONS = {
     giveHead: 'What to give the Demon Magus',
     giveLine: 'Put one of these spells in its sockets, with support gems in the rest.',
     basis: 'For a Witch with a sceptre and every passive placed for Minions. An estimate, not a sum: Path of Building’s released version has no Demon Magus.',
-    missing: 'Your own staff, curses and Pyromantic Pact aren’t counted. The best choice may not be on this list.',
+    missing: 'Your own weapon, curses and Pyromantic Pact aren’t counted. The best choice may not be on this list.',
   },
   spectres: {
     file: 'spectres.html', title: 'Spectres', lead: 'A Spectre is a monster you bind to fight for you. Which monster you pick decides how good it is.',

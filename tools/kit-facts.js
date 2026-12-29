@@ -18,7 +18,7 @@ for (const b of read('content/builds/builds.json').builds) {
   const own = has(`tools/sums/builds/${b.slug}.json`) ? read(`tools/sums/builds/${b.slug}.json`) : null, page = jobOf(main);
   const job = own || page, diff = job ? K.sameAsSums(kit, job, { build: b, main }, ctx) : [];
   out[b.slug] = { main, from: own ? 'own' : page && page.class === b.cls ? 'page' : null, diff, worked: !!page,
-    same: b.parts.map(p => p.name).filter(n => n !== main && K.pageHolds(n, kit, jobOf(n), { build: b }, ctx)) };
+    same: b.parts.map(p => p.name).filter(n => n !== main && !(kit.apart || []).includes(n) && K.pageHolds(n, kit, jobOf(n), { build: b }, ctx)) };
 }
 if (process.argv[2] === '--list') for (const [s, x] of Object.entries(out)) { console.log(s, '|', x.main, '|', x.from, '| also holds:', x.same.join(', ')); x.diff.forEach(d => console.log('     ', d)); }
 else process.stdout.write(JSON.stringify(out));

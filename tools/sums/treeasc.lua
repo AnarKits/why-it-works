@@ -14,14 +14,14 @@ CHECK=function(json,KEY,read) local ALL=read(planf) local P=ALL.plans[1] local s
   for _,way in ipairs(P.order) do for _,i in ipairs(way) do spec.attributeIndex=P.attributes[tostring(i)] or 1 spec:AllocNode(spec.nodes[i]) end end
   refresh() refresh() local function figures() local o=build.calcsTab.mainOutput return {d=o[KEY] or 0,life=o.Life,es=o.EnergyShield,hit=o.PhysicalMaximumHitTaken,mh=o.FireMaximumHitTaken} end
   local before=figures() if math.abs(before.d/P.figures.d-1)>1e-9 then die("not the tree's own figure: "..before.d.." for "..P.figures.d) end
-  local names=B and B.nodes for _,b in ipairs(B and {} or read(buildsf).builds) do if b.asc==A.ascendancy then for _,p in ipairs(b.parts) do if p.name:lower():gsub("'",""):gsub("[^a-z0-9]+","-")==id then names=b.nodes end end end end
+  local led=false local names=B and B.nodes for _,b in ipairs(B and {} or read(buildsf).builds) do if b.asc==A.ascendancy then for _,p in ipairs(b.parts) do if p.name:lower():gsub("'",""):gsub("[^a-z0-9]+","-")==id then local lead=b.play and b.play.main==p.name if lead or not names or (not led and #b.nodes>#names) then names=b.nodes led=led or lead end end end end end
   if not names then die("in no build of its ascendancy") end
   for k,c in pairs(spec.curClass.classes) do if c.name==A.ascendancy then spec:SelectAscendClass(k) end end refresh() refresh()
   if math.abs(build.calcsTab.mainOutput[KEY]/before.d-1)>1e-9 then die("choosing the ascendancy alone moved the damage") end
   local used0=select(2,spec:CountAllocNodes()) local took,over,ids={},{},{}
   local function spent() return select(2,spec:CountAllocNodes())-used0 end
   for _,x in ipairs(names) do local n for _,m in pairs(spec.nodes) do if m.ascendancyName==A.ascendancy and m.dn==x.name then n=m end end
-    if not n or not (n.path or n.alloc) then die("no way to "..x.name) end local need=0 for _,q in ipairs(n.alloc and {} or n.path) do if not q.alloc and not q.isFreeAllocate then need=need+1 end end
+    if not n or not (n.path or n.alloc) then die("no way to "..x.name) end local need=0 for _,q in ipairs(n.alloc and {} or n.path) do if not q.alloc and not q.isFreeAllocate and not q.isMultipleChoiceOption then need=need+1 end end
     if spent()+need>8 then over[#over+1]=x.name else -- a player gets 8 points at most
     if not n.alloc then spec.allocMode=n.isOnlyWeaponSet and 1 or 0 spec:AllocNode(n) spec.allocMode=0 end took[#took+1]=x.name ids[#ids+1]=n.id
     for k,v in pairs((A.with or {})[x.name] and A.with[x.name].config or {}) do build.configTab.input[k]=v end end end

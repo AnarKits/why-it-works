@@ -1208,6 +1208,8 @@ def make_builds():
             q, full = J('data', 'sums', *at[0]), J('data', 'sums', *at[1])['plans'][0]['figures']['d']
             if q['ascendancy'] != b['asc'] or q['after']['d'] == q['before']['d']:
                 continue  # another build's ascendancy, or passives whose worth isn't damage the calculator counts
+            if mine(y['name']) == 'page' and y['name'] != b['play']['main'] and sorted(q['names'] + list(q['over'])) != sorted(x['name'] for x in b['nodes']):
+                continue  # a second skill whose page counted the ascendancy passives of the build that leads with it, not this build's
             # WIW_FIRST=1: the first of two passes after a build's passives change (run-treeasc.sh reads the builds this writes)
             assert os.environ.get('WIW_FIRST') or abs(q['before']['d'] - full) < 1e-6 * full and sorted(q['names'] + list(q['over'])) == sorted(x['name'] for x in b['nodes']), ('run run-treeasc.sh again', b['slug'], k)
             assert sorted(q['over']) == sorted(b['kit'].get('later', [])), ('the kit and the sums leave different passives for later', b['slug'], q['over'])

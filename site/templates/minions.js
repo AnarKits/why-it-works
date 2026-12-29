@@ -127,7 +127,7 @@ ${shown.map(link).join('\n')}
 }
 
 // the tree and the gear for this one alone
-const planPanels = (site, who, ctx) => setupTree(site.setupPages[who], who, M[who].name, ctx) + '\n' + setupWear(site.setupPages[who], who, ctx);
+const planPanels = (site, who, ctx, worn) => setupTree(site.setupPages[who], who, M[who].name, ctx) + '\n' + setupWear(site.setupPages[who], who, ctx, worn);
 
 // a page for each of them, with what goes with that one and nothing about the others
 const BUILD = { squire: 'squire-knight', magus: 'demon-magus-infernalist' };

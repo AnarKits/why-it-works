@@ -749,7 +749,7 @@ test('builds: the second big sword and the warcry say what the sums say, and wha
   const gain = r => Math.round((r.dps / r.way - 1) * 100);
   const two = html['build-greatsword-master-at-arms.html'];
   const evis = extra('eviscerate', 'second-sword');
-  assert.ok(two.includes(`${gain(evis)}% to Eviscerate`) && two.includes(`${gain(extra('engage', 'second-sword'))}% to Engage`) && two.includes(`${evis.points} more points`));
+  assert.ok(two.includes(`${gain(evis)}% to Eviscerate`) && !/% to Engage/.test(two) && two.includes(`${evis.points} more points`));
   assert.ok(two.includes(`${evis.asks.need.Str} Strength and ${evis.asks.need.Dex} Dexterity`));
   assert.ok(two.includes('Triple Attribute requirements of Martial Weapons'), 'the passive opens in the game\u2019s own words');
   const titan = html['build-sunder-titan.html'];
@@ -1206,7 +1206,10 @@ test('the squire and the demon: each has a tree and gear of its own, on its page
       for (const p of s.full.plans) { assert.ok(t.includes(`href="planner/${p.file}"`), p.file); assert.ok(!main.includes(P.num(p.d)), `${f}: the stand-in\u2019s damage is not theirs`); }
       assert.ok(main.includes(`\u00d7${+(hard.d / base.d).toFixed(1)}`), f);
       assert.ok(!/Charged Slash hits|Level of all|Added \w+ Damage/i.test(main), f);
-      for (const slot of Object.keys(s.wear)) if (s.trade[slot]) assert.ok(t.includes(P.esc(s.trade[slot].url)), `${f} ${slot}`);
+      // on a build page, a slot where the build wears a unique names it and has no search for a rare
+      const kb = BUILDS.builds.find(x => f === `build-${x.slug}.html`), SL = { Helmet: 'helmet', 'Body Armour': 'body', Gloves: 'gloves', Boots: 'boots', Belt: 'belt', Amulet: 'amulet', 'Ring 1': 'ring1' };
+      const worn = new Set(kb ? (kb.kit.wear || []).map(w => SL[w.slot]) : []);
+      for (const slot of Object.keys(s.wear)) if (s.trade[slot] && !worn.has(slot)) assert.ok(t.includes(P.esc(s.trade[slot].url)), `${f} ${slot}`);
     }
     for (const p of s.full.plans) {
       const b = JSON.parse(fs.readFileSync(path.join(DATA, 'planner', p.file), 'utf8'));
@@ -1781,6 +1784,24 @@ test('a stand-in weapon is the plainest base of its level: none of the same kind
     }
   }
   assert.ok(n > 250, `${n} stand-in weapons read`);
+});
+
+test('a build\'s own-gear table names the unique it wears in a slot, and offers no rare for that slot', () => {
+  const page = fs.readFileSync(path.join(ROOT, 'docs', 'build-squire-knight.html'), 'utf8'), wear = page.slice(page.indexOf('id="wear"'));
+  const row = name => (wear.match(new RegExp(`<tr[^>]*><th scope="row">${name}</th>[\\s\\S]*?</tr>`)) || [''])[0];
+  assert.ok(row('Helmet').includes('The Hallowed Monarch') && !/Search helmets/.test(row('Helmet')), 'the helmet row is The Hallowed Monarch');
+  assert.ok(row('Body armour').includes('The Fallen Formation') && !/maximum Life/.test(row('Body armour')), 'the body armour row is The Fallen Formation');
+  assert.ok(/maximum Life/.test(row('Gloves')), 'a slot with no unique keeps its rare lines');
+  const own = fs.readFileSync(path.join(ROOT, 'docs', 'squire.html'), 'utf8'); assert.ok(!own.slice(own.indexOf('id="wear"')).includes('The Hallowed Monarch'), 'the squire\'s own page names no build\'s unique');
+});
+
+test('every skill a build\'s loops press is in its list of skills, and no page says "not worked out" of what it shows', () => {
+  for (const b of BUILDS.builds) {
+    const listed = new Set(b.parts.concat(b.nodes).map(p => p.name)), L = b.play.loop; // a skill an ascendancy passive grants is listed under that passive
+    for (const n of [...(L.on || []), ...L.pack, ...L.boss]) assert.ok(listed.has(n), `${b.slug}: ${n} is pressed and not listed`);
+    if (b.own) assert.ok(!b.missing.includes('Its damage') && !b.missing.includes('A full tree and gear of our own'), `${b.slug}: worked out, and called not worked out`);
+    assert.ok(!/adds \. /.test(html[`build-${b.slug}.html`]), `${b.slug}: a sentence lost its figure`);
+  }
 });
 
 test('the sums took every passive and item they were asked to: no result carries a warning', () => {
