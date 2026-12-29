@@ -417,6 +417,7 @@
    },
    "missing": [
     "Where to find the Strength and Dexterity two big swords ask for",
+    "Where the Rage for Rageforged II comes from",
     "How fast you gain Frenzy Charges, so how often you can use Eviscerate",
     "How often Sandblast’s disk is up in a real fight. Against a lone boss we count about half the time",
     "Staying alive in maps"
@@ -617,7 +618,7 @@
      "share": 54,
      "text": "Pulses that wear down the same Resistances.",
      "early": false,
-     "say": "With Elemental Weakness up it adds nothing more."
+     "say": "Beside Elemental Weakness and Elemental Penetration it adds nothing more."
     }
    ],
    "nodes": [
@@ -659,15 +660,15 @@
    ],
    "caution": null,
    "why": {
-    "text": "One arrow hurts twice: the cloud poisons whoever stands in it, then the blast hits them. With Leave No Trace, most Fire skills that hit an area can set it off, so you no longer need a special one.",
+    "text": "The blast does the work: one arrow fills the ground with gas, and any Fire hit on an area sets it off. With Leave No Trace most of your Fire skills can do that, so you no longer need a special one. The gas poisons too, but The Flame of Hope stops you dealing anything but Fire.",
     "breaks": [
      {
       "when": "Nothing sets the gas off.",
       "then": "You lose the blast, which is most of the damage. Until you have Leave No Trace, use a Detonator skill such as Fire Trap."
      },
      {
-      "when": "You stack clouds to stack the poison.",
-      "then": "An enemy takes poison from one gas cloud at a time. Set one off, then shoot the next."
+      "when": "You stack clouds and wait.",
+      "then": "The gas alone does little. Set one cloud off, then shoot the next."
      },
      {
       "when": "You set the gas off before your curse lands.",
@@ -829,7 +830,16 @@
      "share": null
     }
    ],
-   "weapon": "A crossbow",
+   "sets": [
+    {
+     "has": "A crossbow",
+     "for": "Oil Grenade"
+    },
+    {
+     "has": "Another crossbow",
+     "for": "Incendiary Shot"
+    }
+   ],
    "older": {
     "kept": false,
     "text": "Not settled. We saw guides listed that pair Oil Grenade with Flameblast on a Gemling, but we haven’t read them or checked which version they are for.",
@@ -1011,7 +1021,7 @@
     {
      "name": "Eclipse",
      "share": 48,
-     "text": "For a while, every attack you make counts as being used from Stealth.",
+     "text": "Needs 100 Glory, which you earn by gaining Darkness. Then every attack counts as made from Stealth.",
      "early": false
     }
    ],
@@ -1125,7 +1135,7 @@
     {
      "name": "Snap",
      "share": 50,
-     "text": "Spends a Freeze, Shock or Ignite on an enemy for a blast, and leaves an Infusion behind.",
+     "text": "Spends a Freeze, Shock or Ignite on an enemy for a blast, and leaves an Infusion behind. Use it once something is Frozen, Shocked or Ignited.",
      "early": false
     }
    ],
@@ -1266,7 +1276,8 @@
    "missing": [
     "What Blazing Vortex’s copies add. They could be a lot, and nobody has counted them for us",
     "Support gems for the other two skills",
-    "Staying alive in maps"
+    "Staying alive in maps",
+    "Whether Fire Trap needs a Trap in your second Weapon Set"
    ],
    "uniques": [
     {
@@ -1430,7 +1441,7 @@
    "plural": "Masters at Arms",
    "pct": 23,
    "chars": 28145,
-   "lead": "Hold one lightning slash and let it clear everything.",
+   "lead": "Get into stance with one skill, then let a chain of lightning clear the pack.",
    "parts": [
     {
      "name": "Bloodied Blade",
@@ -1453,7 +1464,7 @@
     {
      "name": "Engage",
      "share": 84,
-     "text": "On bosses: earns Frenzy Charges.",
+     "text": "On bosses: Parry a hit first, then this turns the Parry into Frenzy Charges.",
      "early": false
     },
     {
@@ -1618,7 +1629,7 @@
    "nodes": [
     {
      "name": "Answered Call",
-     "text": "Summon a Totem and spirits come with it.",
+     "text": "Summon a Totem and spirits come with it. We haven’t picked a Totem skill yet.",
      "share": null
     },
     {
@@ -1689,7 +1700,7 @@
     {
      "name": "Despair",
      "share": null,
-     "text": "Lowers its Chaos Resistance.",
+     "text": "Lowers its Chaos Resistance. It only helps if your beast deals Chaos damage.",
      "early": false
     }
    ],
@@ -1722,11 +1733,11 @@
    "sets": [
     {
      "has": "A crossbow",
-     "for": null
+     "for": "your beasts’ damage"
     },
     {
      "has": "A sceptre",
-     "for": null
+     "for": "Pain Offering"
     }
    ]
   },
@@ -1743,7 +1754,7 @@
     {
      "name": "Entangle",
      "share": 60,
-     "text": "Vines that hold and hurt what stands on them.",
+     "text": "Vines that slow and hurt whatever comes near.",
      "early": false
     },
     {
@@ -1815,7 +1826,7 @@
     {
      "name": "Volcano",
      "share": null,
-     "text": "Keeps a stream of small Minions coming.",
+     "text": "Sprays molten rock at whatever stands near it. Ruzhan strikes too, as he does whenever you use a damaging skill.",
      "early": false
     },
     {
@@ -1827,7 +1838,7 @@
     {
      "name": "Pain Offering",
      "share": null,
-     "text": "Makes your Minions hit harder.",
+     "text": "Makes your Minions hit harder. It has to stand on a Skeleton: a Rattling Sceptre brings two.",
      "early": false
     },
     {
@@ -1887,7 +1898,7 @@
    "plural": "Infiltrators",
    "pct": 8,
    "chars": 9919,
-   "lead": "Throw traps, dash away, and let them go off.",
+   "lead": "Hide, throw your traps, then set them all off from Stealth.",
    "parts": [
     {
      "name": "Shrapnel Trap",
@@ -1916,7 +1927,7 @@
     {
      "name": "Detonate",
      "share": null,
-     "text": "Sets every trap off at once.",
+     "text": "Sets off the traps near you, one after another. Your traps won’t go off by themselves while you are in Stealth, so you need this.",
      "early": false
     },
     {
@@ -1998,7 +2009,7 @@
     {
      "name": "Vine Arrow",
      "share": null,
-     "text": "Holds a boss and helps Poison spread.",
+     "text": "Plants vines that slow. Poison the plant and it hurts more.",
      "early": false
     },
     {
@@ -2048,7 +2059,7 @@
     {
      "name": "Rampage",
      "share": null,
-     "text": "You charge as a bear and slam the ground with every step. It eats Rage, and Furious Wellspring fills it again.",
+     "text": "You charge as a bear and slam the ground with every step. It eats Rage, and you gain none while you run.",
      "early": false
     },
     {
@@ -2067,7 +2078,7 @@
    "nodes": [
     {
      "name": "Furious Wellspring",
-     "text": "Your Rage comes back by itself, so you can keep running.",
+     "text": "Your Rage comes back by itself between runs.",
      "share": null
     },
     {
@@ -2080,8 +2091,7 @@
    "older": null,
    "missing": [
     "What the freeze and Bhatair’s Vengeance add",
-    "How long your Rage lasts in a real map",
-    "Whether Rage comes back while you run, or only between runs"
+    "How long your Rage lasts in a real map"
    ],
    "uniques": [],
    "caution": null
@@ -2185,7 +2195,7 @@
    "plural": "Infiltrators",
    "pct": 8,
    "chars": 9919,
-   "lead": "Spin out of Stealth and fill enemies with knives, then cash them in with one stab.",
+   "lead": "Spin out of Stealth, fill them with knives, then stab to rip the knives out.",
    "parts": [
     {
      "name": "Shroud",

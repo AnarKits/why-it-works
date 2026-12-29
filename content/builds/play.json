@@ -91,7 +91,7 @@
    "swaps": 1,
    "level": null,
    "best": [
-    "One attack for everything",
+    "One attack for packs",
     "Rare gear only"
    ],
    "worst": [
@@ -253,7 +253,23 @@
     "The Fallen Formation"
    ],
    "guide": [],
-   "check": null
+   "check": null,
+   "wornBy": [
+    [
+     "Your squire wears",
+     [
+      "Irongrasp",
+      "Crown of Eyes"
+     ]
+    ],
+    [
+     "You wear",
+     [
+      "The Hallowed Monarch",
+      "The Fallen Formation"
+     ]
+    ]
+   ]
   },
   "ice-shot-deadeye": {
    "loop": {
@@ -382,8 +398,9 @@
   "shrapnel-trap-infiltrator": {
    "loop": {
     "pack": [
+     "Shroud",
      "Shrapnel Trap",
-     "Shroud"
+     "Detonate"
     ],
     "boss": [
      "Shroud",
@@ -835,7 +852,7 @@
      "Contagion"
     ]
    },
-   "swaps": 1,
+   "swaps": 0,
    "level": 31,
    "best": [
     "Staying alive",
@@ -982,7 +999,7 @@
    ],
    "lives": [
     "Evasion",
-    "Flasks"
+    "Distance"
    ],
    "map": [
     "pack",
@@ -1236,7 +1253,7 @@
    ],
    "lives": [
     "Energy Shield",
-    "Enemies held in place"
+    "Slowed enemies"
    ],
    "map": [
     "pack",
@@ -1310,7 +1327,7 @@
    "lives": [
     "Energy Shield",
     "Block",
-    "Your Djinn stand in front"
+    "Distance"
    ],
    "map": [
     "pack",
@@ -1433,7 +1450,6 @@
    ],
    "lives": [
     "Armour",
-    "Block",
     "Blinded enemies"
    ],
    "map": [

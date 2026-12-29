@@ -1296,7 +1296,7 @@ def tried_on_page(c, words, start, level):
     d, mind = J('data', 'sums', TRIED_AT[level], c['slug'] + '.json'), J('content', TRIED_FILE)['mind']
     assert abs(start - d['plain']) <= start * 0.01, ('run run-uniques.sh again', c['slug'], start, d['plain'])
     have = {g.get('card') for g in c.get('gear', [])}
-    place = {'Weapon 1': 'Weapon', 'Weapon 2': 'Off hand', 'Ring 1': 'Ring', 'Body Armour': 'Body armour'}
+    place = {'Weapon 1': 'Weapon', 'Weapon 2': 'Second slot', 'Ring 1': 'Ring', 'Body Armour': 'Body armour'}
     taken = {('Ring 1' if g.startswith('ring') else {'gloves': 'Gloves', 'helmet': 'Helmet'}.get(g)) for g in [x.get('slot', '') for x in c.get('gear', []) if x.get('unique')]}
     out, seen = [], set()
     for r in sorted(d['rows'], key=lambda r: (-tried_gain(r, d), r['name'])):

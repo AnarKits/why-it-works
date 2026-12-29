@@ -66,7 +66,7 @@ function buildsPage(data) {
 <div id="tl-tiers">
 ${tiers}
 </div>
-<p class="build-src"><a href="how.html#how-tiers">${esc(W.RATE.how)}</a> <a href="tiers.html">${esc(W.RATE.title)}</a> <a href="jewels.html">${esc(B.jewelsLink)}</a> ${P.outLink(P.NINJA_URL, W.poeNinja)}</p>
+<p class="build-src"><a href="how.html#how-tiers">${esc(W.RATE.how)}</a> <a href="tiers.html">${esc(W.RATE.title)}</a> <a href="jewels.html">${esc(B.jewelsLink)}</a> <a href="patch.html">${esc(W.PATCH.title)}</a> ${P.outLink(P.NINJA_URL, W.poeNinja)}</p>
 <p class="build-src">${esc(B.source(data.source.date, P.num(data.source.chars)))} ${P.outLink(data.source.url, data.source.name)}</p>
 </div>`;
   return P.frame({ title: W.title(B.title), bodyClass: 'page-builds page-tiers', comment: 'The builds people play, by tier.', main, builds: true });
@@ -147,7 +147,7 @@ function buildPage(b, data, site, pages) {
 <dl class="glance-facts">${facts.map(f => line(f[0], f[1])).join('')}</dl>
 </section>
 ${panel('build-skills', B.skillsHead, `<ul class="suits">${b.parts.map(skill).join('\n')}</ul>`, b.parts.some(x => x.share) ? B.shareNote(b.plural) : '')}
-${keys.length || picks.length || items.length ? panel('build-nodes', B.takeHead, `<dl class="lv take">${keys.length ? line(B.keystone, chips(keys.map(n => nameOf(n, P.mark('passive'))))) : ''}${picks.length ? line(b.asc, chips(picks.map(n => nameOf(n, P.mark('passive'))))) : ''}${items.length ? line(B.items, chips(worn.map(g => g.map(n => nameOf(n)).join(` <span class="or">${esc(B.or)}</span> `)))) : ''}</dl>`) : ''}
+${keys.length || picks.length || items.length ? panel('build-nodes', B.takeHead, `<dl class="lv take">${keys.length ? line(B.keystone, chips(keys.map(n => nameOf(n, P.mark('passive'))))) : ''}${picks.length ? line(b.asc, chips(picks.map(n => nameOf(n, P.mark('passive'))))) : ''}${items.length ? (Y.wornBy ? Y.wornBy.map(([who, list]) => line(who, chips(list.map(n => nameOf(n))))).join('') : '') : ''}${items.length && !Y.wornBy ? line(B.items, chips(worn.map(g => g.map(n => nameOf(n)).join(` <span class="or">${esc(B.or)}</span> `)))) : ''}</dl>`) : ''}
 ${full}
 ${wear}
 ${who ? fold('give-fold', W.MINIONS[who].giveHead, (who === 'squire' ? MIN.kitPanels(site, { short: true }) : '') + MIN.givePanel(site.setups, who, site, 'give', 5) + `\n<p class="np-out"><a href="${esc(W.MINIONS[who].file)}${who === 'squire' ? '#strength' : ''}">${esc(W.MINIONS.toBuild)}</a></p>`) : ''}

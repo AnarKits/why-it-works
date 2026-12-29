@@ -47,11 +47,12 @@ build.itemsTab.CopyAnointsAndAugments=function() end -- a piece put on keeps its
 -- lines typed here go in a block of their own beside the character's
 local BLOCK={title="Why it works",enabled=true,text=""}
 local function lines(text) local l=build.configTab.configSets[build.configTab.activeConfigSetId].customModsList for i=#l,1,-1 do if l[i]==BLOCK then table.remove(l,i) end end BLOCK.text=text if text~="" then l[#l+1]=BLOCK end end
+local PAIR=""
 if not OWN then
 for id,cl in pairs(build.spec.tree.classes) do if cl.name==J.class then build.spec:SelectClass(id) end end
 build.characterLevel=tonumber(os.getenv("WIW_LEVEL") or lv) build.characterLevelAutoMode=false
 -- two big swords in a job of our own: Path of Building drops the second as it loads unless something allows it. Trees without the passive have it taken off again below ("GIANT")
-local PAIR=not OWN and L.items and L.items["Weapon 2"] and (L.items["Weapon 2"]:match("sword") or L.items["Weapon 2"]:match("Longsword")) and "\nYou can wield Two-Handed Axes, Maces and Swords in one hand" or ""
+PAIR=L.items and L.items["Weapon 2"] and (L.items["Weapon 2"]:match("sword") or L.items["Weapon 2"]:match("Longsword")) and "\nYou can wield Two-Handed Axes, Maces and Swords in one hand" or ""
 build.configTab.input.customMods=table.concat(L.mods or {},"\n").."\n+135% to all Elemental Resistances"..PAIR build.configTab.input.enemyLevel=build.characterLevel
 for k,v in pairs(J.config or {}) do build.configTab.input[k]=v end build.configTab:BuildModList()
 end

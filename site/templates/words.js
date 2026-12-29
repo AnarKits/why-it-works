@@ -680,7 +680,7 @@ basis: spirit => `Plain sums: a level 65 Witch with ${spirit} Spirit, five suppo
       magus: 'Levels for Minion skills are left out: we don’t know whether they raise the spells you give the demon.',
     },
     slots: { weapon: 'Weapon', body: 'Body armour', helmet: 'Helmet', gloves: 'Gloves', boots: 'Boots', belt: 'Belt', amulet: 'Amulet', ring1: 'Rings' },
-    offhand: { squire: ['Off hand', 'A shield, on most Knights with a sceptre. Which lines on it help most isn’t worked out yet.'], magus: null },
+    offhand: { squire: ['Second slot', 'A shield, on most Knights with a sceptre. Which lines on it help most isn’t worked out yet.'], magus: null },
     theirs: { squire: ['Your squire’s weapon', 'The one their attack needs: the list above says which. Look for high Physical Damage. What it adds is in their damage, not in the figures here.'], magus: null },
   },
   sureHead: 'How sure this is',
@@ -781,7 +781,7 @@ better: 'Improve my tree', open: 'Open the tree', whole: 'Colour the whole tree'
   },
   onNow: 'On it now, and what you lose without each line', lookFor: 'Worth looking for', noLine: 'no line adds damage here', noLineA: 'no line helps you survive here', common: 'plain {name}, assumed', commonOne: 'the plain {name} we assumed', stillThere: 'The sums still count {list} for gear you haven’t pasted. As you add pieces, lower those under “What these sums assume”.', and: ' and ', nothingGoes: 'nothing', wholePiece: 'The whole piece', off: 'Take it off', putBack: 'Put yours back', putOn: '{name} is on: {slot}.', cleared: 'It needs both hands, so {name} came off.', tooHigh: 'It asks for level {n}, and these sums are for level {lv}.', notCounted: 'Not counted, because Path of Building can’t read it: {line}', uniqueNote: 'A Unique. Its lines can’t be changed.', many: 'Only the first {n} are weighed.', gearNote: 'A middling roll, one step below the best that drops at this level.',
   unread: 'That doesn’t read as an item. Copy it in the game with Ctrl+C and paste all of it.', noSlot: 'This build has nowhere to wear that.', noUse: '{skill} can’t be used with that, so it stayed off.', hands: 'Your weapon needs both hands, so that can’t go on with it.', noKind: 'Flasks and charms aren’t counted yet.', bends: 'This jewel changes the tree itself, and we can’t count that yet.', noSocket: 'Take a jewel socket on the tree first.', unknown: 'Identify it first, so that its lines can be read.',
-  slots: { 'Weapon 1': 'weapon', 'Weapon 2': 'off hand', 'Body Armour': 'body', Helmet: 'helmet', Gloves: 'gloves', Boots: 'boots', Amulet: 'amulet', 'Ring 1': 'ring', 'Ring 2': 'second ring', 'Ring 3': 'third ring', Belt: 'belt' }, jewel: 'jewel',
+  slots: { 'Weapon 1': 'weapon', 'Weapon 2': 'second slot', 'Body Armour': 'body', Helmet: 'helmet', Gloves: 'gloves', Boots: 'boots', Amulet: 'amulet', 'Ring 1': 'ring', 'Ring 2': 'second ring', 'Ring 3': 'third ring', Belt: 'belt' }, jewel: 'jewel',
   assume: 'What these sums assume', otherwise: 'otherwise', fight: 'You fight', enemies: { None: 'an ordinary monster', Boss: 'a boss of your level', Pinnacle: 'an endgame boss', Uber: 'the hardest endgame bosses' }, guessed: 'Your code named no enemy, so we took a boss of your own level.', stands: 'It stands', metresAway: 'metres away', penalty: 'The campaign has cost you', penaltyAfter: 'of your Resistances', penaltyLow: 'That is all of it, as after the last act. Earlier in the campaign, choose less.',
   gives: 'Your other gear gives', givesRes: 'Your gear and passives bring', givesResAfter: '% to Fire, Cold and Lightning', words: { life: 'Life', mana: 'Mana', regen: '% Mana Regeneration', spirit: 'Spirit', str: 'Strength' }, theirStr: 'Their Strength', theirStrOwn: '{n} of it is the stand-in\u2019s own', yes: 'Yes', no: 'No', without2: '{a} without', if: '{a} if so', ifNot: '{a} if not', each: '{a} for the first', by: 'for {list}', remove: 'Remove', aliveToo: '{a} staying alive',
   claims: 'Other things that could be true', claimsLine: 'Answer yes only if something in your build does it. We don’t check.',
@@ -790,4 +790,15 @@ better: 'Improve my tree', open: 'Open the tree', whole: 'Colour the whole tree'
   privacy: 'It all runs in your browser. What you paste is not sent anywhere.', licences: 'Licences',
 };
 
-module.exports = Object.assign({}, GLOSSARY, WORKING, STAND_IN, { BUILDS, RATE, MINIONS, CALC, WEAR, FULL, JEWELS, HELPS, TRIED, GLOSSARY, WORKING, STAND_IN, HOW, PLAYED, ASK, NOT_FOUND });
+// The patch-note page
+const PATCH = {
+  title: 'What a patch changed',
+  lead: 'Paste patch notes. See what changed, and which builds it touches.',
+  label: 'Patch notes', grey: 'Paste the notes here', go: 'Show what changed',
+  say: {
+    empty: 'Paste some patch notes first.', found: '{n} of {all} lines name something we know. It is all read here in your browser.', none: 'No line names a skill or item we know.',
+    builds: 'Builds it touches', lines: 'What changed', rest: '{n} other lines', to: 'is now', same: 'no change',
+  },
+};
+
+module.exports = Object.assign({}, GLOSSARY, WORKING, STAND_IN, { PATCH, BUILDS, RATE, MINIONS, CALC, WEAR, FULL, JEWELS, HELPS, TRIED, GLOSSARY, WORKING, STAND_IN, HOW, PLAYED, ASK, NOT_FOUND });

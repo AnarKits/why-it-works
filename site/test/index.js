@@ -512,7 +512,7 @@ test('every page links the tab icon with a relative link, the file is in the fol
   const icon = fs.readFileSync(path.join(OUT, 'assets/icon.svg'), 'utf8');
   assert.ok(icon.includes('#f1ead9') && icon.includes('#11100e') && !/<text|href|<image|<script/.test(icon), 'our own mark: two colours, no letters, nothing fetched');
   const planner = files.filter(f => f.startsWith('planner/') && f.endsWith('.build')).length; // the trees' own files are counted by their own test
-  assert.strictEqual(files.length - planner - files.filter(f => f.startsWith('assets/calc/')).length, 24 + pages.length + BUILDS.builds.length + 1, files.length + ' files');
+  assert.strictEqual(files.length - planner - files.filter(f => f.startsWith('assets/calc/')).length, 24 + 3 /* patch.html, its reader and its names */ + pages.length + BUILDS.builds.length + 1, files.length + ' files');
 });
 
 test('unique items that share a name show their base after it on the home page; every other row stays as it is', () => {
@@ -1669,6 +1669,20 @@ test('nothing is held that hands can\u2019t hold: sets are named one by one, and
   const page = s => fs.readFileSync(path.join(OUT, `build-${s}.html`), 'utf8');
   const agnar = page('agnar-assassin'); assert.ok(agnar.includes('Weapon Set 1') && agnar.includes('Weapon Set 2') && agnar.includes('Greentusk in the second slot'));
   const two = page('greatsword-master-at-arms'); assert.ok(two.includes('Giant&#39;s Blood') && two.includes('Second slot'), 'two big swords come with what lets you hold them');
-  assert.strictEqual((page('squire-knight').match(/class="or"/g) || []).length, 2, 'one helmet and one body armour');
+  assert.match(page('squire-knight'), /Your squire wears[\s\S]*Irongrasp[\s\S]*You wear[\s\S]*The Fallen Formation/, 'two helmets and two body armours, on two people');
   BUILDS.builds.forEach(b => assert.ok(!/in the off hand|main hand|other Weapon Set/i.test([b.weapon, ...(b.sets || []).map(x => x.has), ...b.parts.map(x => x.text)].join(' ')), b.slug + ' says which Weapon Set'));
+});
+
+test('patch notes: the old and new value, a percentage only between like figures, and the builds a change touches', () => {
+  const R = require('../static/patch.js'), g = {}; new Function('window', fs.readFileSync(path.join(OUT, 'assets', 'patch-names.js'), 'utf8'))(g);
+  const T = g.WIW_PATCH.terms, one = s => R.read(s, T).hit[0];
+  const spark = one('Spark now deals 10 to 190 Lightning damage at Gem Level 20 (previously 12 to 230).');
+  assert.deepStrictEqual([spark.change.was, spark.moved], ['12 to 230', -17]); assert.ok(spark.found[0].b.includes('spark-stormweaver'));
+  const comet = one('Increased the Critical Hit Chance of Comet from 11% to 13%.'); assert.deepStrictEqual([comet.change.was, comet.change.now, comet.moved], ['11%', '13%', 18]);
+  assert.strictEqual(one('Rampage now has 3 seconds duration and 20% more damage (previously 2.5 seconds and 10%).').moved, null, 'four different figures are not averaged');
+  assert.strictEqual(one('Rampage now slams every 0.5 metres (previously 20%).').moved, null, 'two kinds of figure are not compared');
+  assert.strictEqual(R.read('Sparks fly in town.\nWe sparked an engagement.', T).hit.length, 0);
+  assert.ok(one('Skeletal Snipers now have 10% more Life.').found[0].n === 'Skeletal Sniper');
+  assert.ok(one('Brutality now grants 25% more Physical damage (previously 30%).').found[0].b.length > 4, 'a support gem brings every build that uses it');
+  assert.ok(html['patch.html'].includes('pn-text'));
 });

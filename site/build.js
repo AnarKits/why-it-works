@@ -27,9 +27,11 @@ const { howPage, notFoundPage } = require('./templates/pages');
 const { jewelsPage } = require('./templates/jewels');
 const { tiersPage } = require('./templates/star');
 const { minionPage, PAGES: MINION_PAGES } = require('./templates/minions');
+const { patchPage, patchTerms } = require('./templates/patch');
 const { calcPage } = require('./templates/calc');
 const { buildsPage, buildPage, hrefOf } = require('./templates/builds');
 const P = require('./templates/parts');
+const W = require('./templates/words');
 
 const ROOT = path.join(__dirname, '..');
 const FILE_LIMIT = 900; // a guard against a runaway build; the private preview takes 256 files at a time, so a big change goes up in parts
@@ -221,6 +223,11 @@ function build(opts) {
   write(path.join(calcDir, 'skills.json'), JSON.stringify(Object.assign({}, others, calc)));
   write(path.join(calcDir, 'uniques.json'), JSON.stringify(readJson(path.join(dataDir, 'unique-items.json'))));
   write(path.join(outDir, 'calculator.html'), calcPage(calc, others));
+  // patch notes: the page, what it looks for, and the reader
+  write(path.join(outDir, 'patch.html'), patchPage());
+  fs.copyFileSync(path.join(staticDir, 'patch.js'), path.join(outDir, 'assets', 'patch.js'));
+  write(path.join(outDir, 'assets', 'patch-names.js'), '/* The names patch.html looks for, and the builds each is in. Made by site/build.js. */\nwindow.WIW_PATCH = ' +
+    JSON.stringify({ say: W.PATCH.say, builds: Object.fromEntries(builds.builds.map(b => [b.slug, b.name])), terms: patchTerms({ names, also, builds }) }) + ';\n');
   write(path.join(outDir, 'jewels.html'), jewelsPage(jewelRows, pages));
 
   write(path.join(outDir, 'index.html'), homePage(site));

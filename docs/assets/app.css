@@ -196,8 +196,8 @@ main.wrap { padding-top: var(--s4); padding-bottom: var(--s6); }
 .back a { display: inline-block; padding: 13px 0; color: var(--text-2); }
 h1 { display: flex; align-items: baseline; gap: var(--s3); font: 600 20px/26px var(--sans); }
 h1 .mk { align-self: center; }
-.page-skill h1, .page-item h1, .page-name h1, .page-build h1, .page-builds h1 { font: 500 24px/28px "Alegreya SC", Georgia, serif; letter-spacing: .01em; }
-@media (min-width: 700px) { .page-skill h1, .page-item h1, .page-name h1, .page-build h1, .page-builds h1 { font: 500 26px/30px "Alegreya SC", Georgia, serif; } }
+.page-skill h1, .page-item h1, .page-name h1, .page-build h1, .page-builds h1, .page-patch h1, .page-calc h1 { font: 500 24px/28px "Alegreya SC", Georgia, serif; letter-spacing: .01em; }
+@media (min-width: 700px) { .page-skill h1, .page-item h1, .page-name h1, .page-build h1, .page-builds h1, .page-patch h1, .page-calc h1 { font: 500 26px/30px "Alegreya SC", Georgia, serif; } }
 h1 .is-unique { color: var(--unique-text); }
 .lead { margin-top: var(--s2); }
 .page-head .status { margin-top: var(--s2); }
@@ -1217,3 +1217,18 @@ h1 .is-unique { color: var(--unique-text); }
 
 .set-for { display: block; font: 400 13px/18px var(--sans); color: var(--text-2); }
 .chips .or { margin: 0 6px; font: 400 13px/18px var(--sans); color: var(--text-3); }
+
+/* patch notes */
+.pn-in label { display: block; font: 500 17px/20px "Alegreya SC", var(--serif); }
+.pn-in textarea { display: block; width: calc(100% - 2 * var(--s4)); margin: var(--s4) var(--s4) var(--s3); padding: 10px; background: var(--bg); color: var(--text); border: 1px solid var(--edge, var(--line)); font: 400 15px/22px var(--sans); resize: vertical; }
+.pn-act { padding: 0 var(--s4) var(--s4); font: 400 15px/22px var(--sans); color: var(--text-2); }
+#pn-say { margin-left: var(--s3); }
+#pn-out .panel { margin-top: var(--s4); }
+.pn-builds, .pn-lines, .pn-rest { list-style: none; margin: 0; padding: 0; }
+.pn-builds li, .pn-lines li, .pn-rest li { padding: var(--s3) var(--s4); border-top: 1px solid var(--line); }
+.pn-builds li { display: grid; grid-template-columns: minmax(160px, 260px) 1fr; gap: 2px var(--s4); }
+.pn-builds span, .pn-line, .pn-rest li { font: 400 13px/18px var(--sans); color: var(--text-2); }
+.pn-name { font: 500 15px/22px var(--sans); }
+.pn-vals { display: flex; flex-wrap: wrap; gap: 2px 8px; font: 400 15px/22px var(--sans); }
+.pn-was { color: var(--text-3); } .pn-by { color: var(--text-2); }
+@media (max-width: 719px) { .pn-builds li { grid-template-columns: 1fr; } }
