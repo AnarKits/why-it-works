@@ -18,9 +18,11 @@
       const R = Q.known(), x = R.runes && R.runes[s]; if (!x || x.none || !x.base) return []; const l = x.tries.filter(t => t.f && !t.f.err).map(t => ({ t, s: [t.f.d / x.base.d, Q.alive(t.f) / Q.alive(x.base)] })).map(o => Object.assign(o, { v: worth(o.s) })).filter(o => o.v > 1.002).sort((a, b) => b.v - a.v), seen = new Map(), out = [];
       l.forEach(o => { const k = o.t.n.replace(TIER, ''), top = seen.get(k); if (top) { if (o.t.n === k) top.plain = o; } else { seen.set(k, o); out.push(o); } }); return out;
     }
-    async function put(s, name) {
-      const b = Q.at(); if (!b || Q.busy()) return; const r = await ask({ cmd: 'runes', slot: s, set: setOf(b), put: name }).catch(() => null); if (!r || !r.raw || Q.at() !== b || Q.busy()) return; const was = b.items[s] || b.o && !b.bare[s] && b.o.items[s], L = Q.known().lines[s];
-      return change(z => { z.items = Object.assign({}, z.items, { [s]: { name: was ? was.name : '', raw: r.raw, unread: list(was && was.unread), rune: name, plain: was ? was.plain : L ? L.base : undefined } }); }, { items: { [s]: r.raw } });
+    function put(s, name) { // pressed while something else is being worked out, it waits its turn
+      const extra = { items: {} }; return change(async z => {
+        const r = await ask({ cmd: 'runes', slot: s, set: setOf(z), put: name }); if (!r || !r.raw) throw Error('rune'); const was = z.items[s] || z.o && !z.bare[s] && z.o.items[s], L = Q.known().lines[s];
+        z.items = Object.assign({}, z.items, { [s]: { name: was ? was.name : '', raw: r.raw, unread: list(was && was.unread), rune: name, plain: was ? was.plain : L ? L.base : undefined } }); extra.items[s] = r.raw;
+      }, extra);
     }
     let going = '';
     // inside an opened piece: what is in it, and what to put in

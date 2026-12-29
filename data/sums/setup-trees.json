@@ -1,24 +1,24 @@
 {
- "_": "What a full tree of Minion passives does for one Minion. A skeleton stands in for the squire (a Brute, on a Duelist) and for the Demon Magus (a Frost Mage, on a Witch): Path of Building has neither. before: damage a second with the sceptre and five supports and no passives. inc: the sceptre's own 65% increased Damage, which before already holds. Made with tools/sums/setups/*.json and WIW_ONE=1, which counts one Minion instead of an army.",
+ "_": "What a full tree of Minion passives does for one Minion. A skeleton stands in for the squire (a Brute, on a Duelist) and for the Demon Magus (a Frost Mage, on a Witch), counted as a Companion, as both of them are: Path of Building has neither. before: damage a second with the sceptre and five supports and no passives. inc: the sceptre's own 65% increased Damage, which before already holds. Made with tools/sums/run-setup-trees.sh and tools/setup-trees.py, for one Minion instead of an army.",
  "squire": {
   "before": 494.1,
   "inc": 1.65,
   "plans": [
    {
     "key": "hard",
-    "d": 2861.5,
-    "alive": 5509,
-    "phys": 2389,
-    "elem": 8367,
+    "d": 2944.6,
+    "alive": 5465,
+    "phys": 2370,
+    "elem": 8323,
     "mana": 824,
     "regen": 49.4
    },
    {
     "key": "tough",
-    "d": 2448.2,
-    "alive": 6367,
-    "phys": 2755,
-    "elem": 9695,
+    "d": 1959.4,
+    "alive": 7060,
+    "phys": 2989,
+    "elem": 10489,
     "mana": 824,
     "regen": 46.1
    }
@@ -30,12 +30,12 @@
   "plans": [
    {
     "key": "hard",
-    "d": 1602.1,
-    "alive": 6444,
-    "phys": 3066,
-    "elem": 10950,
+    "d": 1390.5,
+    "alive": 7313,
+    "phys": 3453,
+    "elem": 12331,
     "mana": 738,
-    "regen": 41.3
+    "regen": 44.3
    },
    {
     "key": "tough",

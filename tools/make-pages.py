@@ -527,12 +527,12 @@ def tree_part(paths, start_id, cls, over=None):
             'steps': [{'step': p['n'], 'name': p['name'], 'path': [order[i] for i in p['path']]} for p in paths]}
 
 
-def full_part(c, words, start_id, over):
+def full_part(c, words, start_id, over, at=(), jobs='jobs'):
     """Every point placed: the trees treeplan.py found for this skill, with what the character has after each stretch."""
-    path = os.path.join(ROOT, 'data', 'sums', 'tree', c['slug'] + '.json')
+    path = os.path.join(ROOT, 'data', 'sums', *at, 'tree', c['slug'] + '.json')
     if not os.path.exists(path):
         return None
-    d = J('data', 'sums', 'tree', c['slug'] + '.json')
+    d = J('data', 'sums', *at, 'tree', c['slug'] + '.json')
     big = lambda r: {'d': r['d'], 'life': round(r['life']), 'es': round(r['es']), 'hit': round(r['mh'][0]), 'ele': round(min(r['mh'][1:4]))}
 
     def plan(key, end, p):
@@ -577,14 +577,14 @@ def full_part(c, words, start_id, over):
     hard, tough = d['plans']
     out = [plan('hard', '', hard)] + ([plan('jewel', '-jewel', hard['jewel'])] if hard['jewel'] else []) + [plan('tough', '-tough', tough)]
     said = ' '.join(l for p in d['plans'] + [hard['jewel'] or {'path': [], 'ring': []}] for i in p['path'] + p['ring'] for l in (over.get(i) or NODE[i]).get('sd') or [])
-    mods = ' '.join(J('tools', 'sums', 'jobs', c['slug'] + '.json')['levels'][str(d['level'])]['mods'])
+    mods = ' '.join(J('tools', 'sums', jobs, c['slug'] + '.json')['levels'][str(d['level'])]['mods'])
     gear = {k: int(re.search(r'\+?(\d+)' + pat, mods).group(1)) for k, pat in (('life', ' to maximum Life'), ('mana', ' to maximum Mana'), ('regen', '% increased Mana Regeneration'))}
     tj = tough['jewel']
     if tj and tj['alive'] > tough['alive']:
         out[-1]['better'] = {'name': tj['by']['name'], 'what': tj['by']['what'], 'd': tj['figures']['d']}
         words[tj['by']['name']] = card(tj['by']['name'])
     # the two keystones that move our sums, where they are near enough to be worth the walk
-    keys, kb = [], J('data', 'sums', 'treekeys', c['slug'] + '.json')
+    keys, kb = [], J('data', 'sums', *at, 'treekeys', c['slug'] + '.json')
     assert abs(kb['before']['d'] / hard['figures']['d'] - 1) < 1e-9, ('run run-treekeys.sh again', c['slug'])
     # a second program's count of how long the Mana lasts must agree with the planner's
     dry = kb['before']['lasts'] if kb['before']['lasts'] >= 0 else 9999
@@ -1301,7 +1301,7 @@ def make_tried(names):
         elif lv and int(lv[1]) > 65:
             out[e['slug']] = {'why': 'level', 'level': int(lv[1])}
         elif 'Jewel' in (e.get('slot') or ''):
-            out[e['slug']] = {'why': 'jewel'}
+            out[e['slug']] = {'why': 'jewelsPage' if e['name'] in ('From Nothing', 'Controlled Metamorphosis') else 'jewel'}
         elif 'Flask' in (e.get('slot') or '') or 'Charm' in (e.get('slot') or ''):
             out[e['slug']] = {'why': 'flask'}
         else:

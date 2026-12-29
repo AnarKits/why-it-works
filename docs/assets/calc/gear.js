@@ -33,7 +33,7 @@
       const li = el('li', 'cx-held-foot'); li.appendChild(button(C.leave, () => { $('c-item').value = ''; held = null; drawHeld(); }, 'btn-text calc-free')); u.appendChild(li);
     }
     // one piece held up: its name, what it does in each place it could go, and what isn't counted. "bare" leaves the name out
-    const works = (y, b) => y.f && !y.f.err && (y.f.d > 0 || !(b.now.d > 0)), tries = (x, b) => list(x.tries).filter(y => works(y, b)).map(y => Object.assign({ v: worth(share(y.f)) }, y)).sort((p, q) => q.v - p.v);
+    const works = (y, b) => y.f && !y.f.err && (y.f.d > 0 || !(b.now.d > 0)), tries = (x, b) => list(x.tries).filter(y => works(y, b)).map(y => Object.assign({ v: worth(share(y.f)) }, y)).sort((p, q) => (Math.abs(q.v - p.v) > 5e-4 ? q.v - p.v : share(q.f)[Q.lens() === 'a' ? 0 : 1] - share(p.f)[Q.lens() === 'a' ? 0 : 1])); // of two places that do the same, the one that costs less
     function piece(li, x, b, bare) {
         const t = tries(x, b), h = el('div', 'cx-held'); h.appendChild(el('b', x.rarity === 'UNIQUE' ? 'is-unique' : '', x.name || C.itemNoName)); if (x.base && x.base !== x.name) h.appendChild(el('span', 'cx-tag', x.base)); if (x.best) h.appendChild(el('span', 'cx-best', C.best)); if (!bare) li.appendChild(h); if (x.leaps) li.appendChild(el('p', 'calc-say', C.nothing2.pasted));
         if (!t.length) { const why = x.bad || (list(x.tries)[0] || {}).bad; li.appendChild(el('p', 'calc-say is-cost', WHY[why] || (list(x.tries).length ? say(C.noUse, { skill: b.x.name }) : C.noSlot))); }

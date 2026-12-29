@@ -56,9 +56,9 @@ def search(top, slot):
     return [must, any_of, 2 if len(any_of) > 2 else min(1, len(any_of))]
 
 
-out = {}
-for name in sorted(os.listdir(ROOT + '/data/sums/wear')):
-    d = json.load(open(f'{ROOT}/data/sums/wear/{name}')); o = {}
+def pieces(d):
+    """One skill's measured lines (a file of data/sums/wear/) as its page shows them."""
+    o = {}
     for slot, p in d['pieces'].items():
         if slot not in SLOT: continue
         row = lambda l: [l['t'], round((l['d'] - 1) * 100), round((l['alive'] - 1) * 100), 1 if l['walk'] > 0 else 0]
@@ -66,6 +66,12 @@ for name in sorted(os.listdir(ROOT + '/data/sums/wear')):
         rest = sorted((l for l in p['lines'] if l not in top and (l['d'] >= 1.005 or l['alive'] >= 1.005)), key=lambda l: -max(l['d'], l['alive']))
         o[SLOT[slot]] = {'top': [row(l) for l in top], 'rest': [row(l) for l in rest]}
         if SLOT[slot] in PIECE: o[SLOT[slot]]['search'] = search(o[SLOT[slot]]['top'], SLOT[slot])
-    out[d['id']] = o
-json.dump({'level': 65, 'skills': out}, open(ROOT + '/data/wear.json', 'w', encoding='utf8'), separators=(',', ':'), ensure_ascii=False)
-print(len(out), 'skills')
+    return o
+
+
+if __name__ == '__main__':
+    out = {}
+    for name in sorted(os.listdir(ROOT + '/data/sums/wear')):
+        d = json.load(open(f'{ROOT}/data/sums/wear/{name}')); out[d['id']] = pieces(d)
+    json.dump({'level': 65, 'skills': out}, open(ROOT + '/data/wear.json', 'w', encoding='utf8'), separators=(',', ':'), ensure_ascii=False)
+    print(len(out), 'skills')

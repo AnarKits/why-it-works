@@ -353,12 +353,12 @@ const NINJA_URL = 'https://poe.ninja/poe2/builds/conquerorsofwraeclast';
 const SCRIPT_WORDS = {
   site: W.site, worked: W.worked, notWorked: W.notWorked, allOnHome: W.allOnHome('{n}'), empty: W.emptySearch('{q}'),
   close: W.close, gamesWords: W.gamesWords, partsHead: [W.tabs.head(1), W.tabs.head(2)], partsNote: [W.tabs.note(1, 14), W.tabs.note(2, 14)], noWording: W.noWording, matchOne: W.namesMatch(1), matchMany: W.namesMatch(2).replace('2', '{n}'),
-  isNotWorked: W.isNotWorked('{name}'), notChecked: W.notChecked('{name}'), noPage: W.noPage, allSkills: W.allSkills, allItems: W.allItems,
+  isNotWorked: W.isNotWorked('{name}'), notChecked: W.notChecked('{name}'), noAddress: W.noAddress, usedRest: W.usedRest, allSkills: W.allSkills, allItems: W.allItems,
   title: W.title('{name}'), kindItem: W.kindItem, clear: W.clear,
   askTitle: W.ASK.title('{name}'), askOpened: W.ASK.opened, titleNoName: W.titleNoName,
   kindSupport: W.kindSupport, kindPassive: W.kindPassive, stepOnPage: W.stepOnPage,
   usedOnePre: W.usedOnePre, usedOneLink: W.usedOneLink, usedManyPre: W.usedManyPre, usedEach: W.usedEach, usedAnd: W.usedAnd,
-  tried: { best: W.TRIED.best('{n}'), small: W.TRIED.small, up: W.TRIED.up, upAll: W.TRIED.upAll, calc: W.TRIED.calc, upOne: W.TRIED.upOne, no: W.TRIED.no, noUnread: W.TRIED.noUnread, basis: W.TRIED.basis, basisSkill: W.TRIED.basisSkill, basisWeapon: W.TRIED.basisWeapon, early: W.TRIED.early, low: W.TRIED.low, lowOne: W.TRIED.lowOne, noLow: W.TRIED.noLow, grants: W.TRIED.grants, grantsMore: W.TRIED.grantsMore, unread: W.TRIED.unread, why: W.TRIED.why },
+  tried: { toJewels: W.TRIED.toJewels, rest: W.TRIED.rest, best: W.TRIED.best('{n}'), small: W.TRIED.small, up: W.TRIED.up, upAll: W.TRIED.upAll, calc: W.TRIED.calc, upOne: W.TRIED.upOne, no: W.TRIED.no, noUnread: W.TRIED.noUnread, basis: W.TRIED.basis, basisSkill: W.TRIED.basisSkill, basisWeapon: W.TRIED.basisWeapon, early: W.TRIED.early, low: W.TRIED.low, lowOne: W.TRIED.lowOne, noLow: W.TRIED.noLow, grants: W.TRIED.grants, grantsMore: W.TRIED.grantsMore, unread: W.TRIED.unread, why: W.TRIED.why },
   usedWearPre: W.usedWearPre, usedWearLink: W.usedWearLink,
 };
 
@@ -436,7 +436,8 @@ function workedGroups(worked, base) {
   groups.push([W.itemsHead, worked.filter(w => w.kind === W.kindItem)]);
   const missed = worked.length - groups.reduce((n, g) => n + g[1].length, 0);
   if (missed) throw new Error(`${missed} worked-out names have no damage type to be listed under`);
-  return groups.filter(g => g[1].length).map(([head, list]) => `<div class="wgroup"><h3 class="wgroup-head">${esc(head)}</h3><ul class="wrows">${workedRows(list, base)}</ul></div>`).join('\n');
+  const minions = `<div class="wgroup" id="worked-minions"><h3 class="wgroup-head">${esc(W.MINIONS.title)}</h3><p class="panel-line">${esc(W.MINIONS.homeLine)}</p><ul class="wrows">${PLACES.map(p => `<li data-slug="${esc(p.slug)}"><a class="wrow" href="${esc((base || '') + p.href)}"><span class="wrow-mark">${mark('gem', { type: null })}</span><span class="wrow-name">${esc(p.name)}</span><span class="wrow-kind">${esc(W.MINIONS[p.slug].lead)}</span></a></li>`).join('')}</ul></div>`;
+  return groups.filter(g => g[1].length).map(([head, list]) => `<div class="wgroup"><h3 class="wgroup-head">${esc(head)}</h3><ul class="wrows">${workedRows(list, base)}</ul></div>`).join('\n') + (base === '' ? '\n' + minions : '');
 }
 
 // The weapons the worked skills are held with, as tags: one at a time. Shown by script, as the other tags are.
@@ -458,8 +459,11 @@ ${tags ? weaponTags(worked) + '\n' : ''}<div class="wlist">${workedGroups(worked
 // names a player may search for that have a place on a page of their own kind, not a page each
 const PLACES = [['Summon Squire', 'squire'], ['Demon Magus', 'magus'], ['Spectres', 'spectres']].map(([name, id]) => ({ name, kind: W.MINIONS.title, slug: id, href: W.MINIONS[id].file }));
 
+// every card a marked name on the page opens, printed once and kept out of sight
+const cards = ctx => ctx.used.size ? `<div class="cards" hidden>\n${[...ctx.used].sort().map(name => wordingCard(ctx.words[name], { id: 'card-' + slug(name) })).join('\n')}\n</div>` : '';
+
 module.exports = {
-  PLACES, esc, num, dmg, dec, lasts, date, spent, slug, statusLabel, statusLine, mark, markForStep, shapeForCard, markedName, rich, plain,
+  cards, PLACES, esc, num, dmg, dec, lasts, date, spent, slug, statusLabel, statusLine, mark, markForStep, shapeForCard, markedName, rich, plain,
   wordingCard, bandFor, tape, sumNote, notWorkedPanel, outLink, frame, workedRows, workedPanel, SOURCE_URL, NINJA_URL,
   ISSUES_URL, statusNote, playedLink, playedTemplate,
 };

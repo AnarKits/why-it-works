@@ -22,6 +22,9 @@ LIB.search.argtypes = [ctypes.c_int, _i, _i, _b, _d, _b, ctypes.c_int, _b, ctype
 # passives left out: they pay only some of the time, and the calculator would count them as if they always did; or they cost Life with each use, which it does not count
 SOMETIMES = re.compile(r"Recently|in the past|haven't|not on Low|on Full|on Low Mana|on Low Life|that are not|in your Presence|within 2 ?m|^Lose .* when you use", re.I)
 ALWAYS = re.compile(r"(you have|you've) Hit an Enemy Recently", re.I)  # true for as long as you are attacking
+# a Companion of your own fights beside you, so these hold. What such a line gives you, and not the Companion, stays uncounted
+if os.environ.get('WIW_COMPANION'): ALWAYS = re.compile(ALWAYS.pattern + r'|while your Companion is in your Presence', re.I)
+SKIP = re.compile(os.environ['WIW_SKIP'], re.I) if os.environ.get('WIW_SKIP') else None  # what helps a stand-in and would not help what it stands for
 SIZES = ['Very Small', 'Small', 'Medium-Small', 'Medium', 'Medium-Large', 'Large', 'Very Large', 'Massive']
 
 
@@ -69,7 +72,7 @@ class Plan:
         self.far = any(e.get('id') == 'six-metres' for e in json.load(open(HERE + '/extras.json')).get(a.skill, []))  # thrown and shot
         self.t = t; self.N = {n['id']: n for n in t['nodes']}
         self.start = next(n['id'] for n in t['nodes'] if n.get('start'))
-        at_times = lambda n: any(SOMETIMES.search(l) and not ALWAYS.search(l) and not (not self.far and 'within 2' in l) for l in n.get('sd') or [])
+        at_times = lambda n: any(SKIP and SKIP.search(l) or SOMETIMES.search(l) and not ALWAYS.search(l) and not (not self.far and 'within 2' in l) for l in n.get('sd') or [])
         ok = lambda n: not at_times(n) and n['t'] in ('Normal', 'Notable', 'Keystone', 'Socket') and not n.get('asc') and not n.get('lock')
         self.V = {i for i, n in self.N.items() if ok(n) and (a.keystones or n['t'] != 'Keystone')}
         self.adj = {i: {j for j in self.N[i]['l'] if j in self.V or j == self.start} for i in self.V}

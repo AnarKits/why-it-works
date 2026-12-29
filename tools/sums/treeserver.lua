@@ -135,11 +135,16 @@ local function runLevel(e) local best=1 for i,l in pairs(e.levels or {}) do if i
 local function gemNamed(nm) for _,g in pairs(build.data.gems) do if g.name==nm and g.grantedEffect and not g.grantedEffect.support then return g end end end
 local function runGroup(nm) local d=gemNamed(nm) if not d then return nil end local g={label=RUNNING,enabled=true,why=nm,gemList={{nameSpec=nm,level=runLevel(d.grantedEffect),quality=0,enabled=true,enableGlobal1=true,enableGlobal2=true,count=1}}} build.skillsTab:ProcessSocketGroup(g) return g end
 local function putRun() local l=build.skillsTab.socketGroupList for i=#l,1,-1 do if l[i].why then table.remove(l,i) end end for _,nm in ipairs(RUN) do l[#l+1]=runGroup(nm) end end
+-- a second skill our own sums count, such as a curse: listed like any other that runs beside it, and it can be turned off
+local HUSH={} local function besideName(x) return (x:gsub("%s+%d+/%d+.*$","")) end
+local function putBeside() for i,x in ipairs(also) do local z=build.skillsTab.socketGroupList[i+1] z.beside=besideName(x) z.enabled=not HUSH[z.beside] build.skillsTab:ProcessSocketGroup(z) end end
+local function beside() local l={} for _,z in ipairs(build.skillsTab.socketGroupList) do if z.beside then l[#l+1]={n=z.beside,g=z.beside,on=z.enabled or nil} end end return l end
+if not OWN then putBeside() end
 local function group(names) if OWN then return ownGroup(names) end local g=J.skill.." "..GL.."/"..GQ.." 1" for _,s in ipairs(names) do g=g.."\n"..s.." 1/0 1" end
   wipeTable(build.skillsTab.socketGroupList) build.skillsTab:PasteSocketGroup(g)
   if J.spectre then wipeTable(build.spectreList) build.spectreList[1]=J.spectre.id local sg=build.skillsTab.socketGroupList[1]
     sg.gemList[1]={gemId="Metadata/Items/Gems/SkillGemSummonSpectre",level=GL,quality=GQ,enabled=true,enableGlobal1=true,count=1,statSet={index=1},skillMinion=J.spectre.id,skillMinionSkill=J.spectre.skill} build.skillsTab:ProcessSocketGroup(sg) end
-  for _,x in ipairs(also) do build.skillsTab:PasteSocketGroup(x) end
+  for _,x in ipairs(also) do build.skillsTab:PasteSocketGroup(x) end putBeside()
   if J.part then pickPart(build.skillsTab.socketGroupList[1].gemList[1],J.part) end build.skillsTab.socketGroupList[1].mainActiveSkill=J.k or 1 build.mainSocketGroup=1 putRun() end
 local function setOf(l) local s={} for _,k in ipairs(l) do s[node(k)]=true end return s end
 function worn(slot) local s=build.itemsTab.slots[real(slot)] return s and build.itemsTab.items[s.selItemId] end
@@ -162,7 +167,7 @@ local function extras(q) local e=q.extra or {} local g=e.gem or {} RUN=e.add or 
   if OWN then for x,o in pairs(GEM0) do x.level,x.quality=o[1],o[2] end local x=mainGem() if x and e.gem then GEM0[x]=GEM0[x] or {x.level,x.quality} x.level,x.quality=g.level or GEM0[x][1],g.quality or GEM0[x][2] end
     local off={} for _,n in ipairs(e.off or {}) do off[n]=true end local ks=keys() for i,z in ipairs(build.skillsTab.socketGroupList) do if not z.why and z~=cur.g then if OFF0[z]==nil then OFF0[z]=z.enabled end local n=numOf[ks[i]] if off[n] then z.enabled=not OFF0[z] else z.enabled=OFF0[z] end end end
     for _,z in ipairs(build.skillsTab.socketGroupList) do build.skillsTab:ProcessSocketGroup(z) end
-  else GL,GQ=g.level or GL0,g.quality or 0 local z=build.skillsTab.socketGroupList[1] for _,y in ipairs(z.gemList) do if not isSupport(y) then y.level,y.quality=GL,GQ end end build.skillsTab:ProcessSocketGroup(z) end putRun() if not e.gem then return nil end local x=mainGem() local d=OWN and x and x.gemData or not OWN and gemNamed(J.skill) local l=d and d.grantedEffect.levels[OWN and x.level or GL] return l and l.levelRequirement or nil end
+  else GL,GQ=g.level or GL0,g.quality or 0 HUSH={} for _,n in ipairs(e.off or {}) do HUSH[n]=true end putBeside() local z=build.skillsTab.socketGroupList[1] for _,y in ipairs(z.gemList) do if not isSupport(y) then y.level,y.quality=GL,GQ end end build.skillsTab:ProcessSocketGroup(z) end putRun() if not e.gem then return nil end local x=mainGem() local d=OWN and x and x.gemData or not OWN and gemNamed(J.skill) local l=d and d.grantedEffect.levels[OWN and x.level or GL] return l and l.levelRequirement or nil end
 local function bends(it) local j=it.jewelData or {} return it.type=="Jewel" and (j.conqueredBy or j.impossibleEscapeKeystones or j.jewelIncEffectFromClassStart) and true or false end
 -- a jewel that lets you take passives with no way to them. It changes no figure by itself: the page keeps count of what it holds up
 local function leaps(it) local j=it.jewelData or {} return it.type=="Jewel" and (j.intuitiveLeapLike or j.fromNothingKeystones and next(j.fromNothingKeystones)) and true or false end
@@ -195,9 +200,9 @@ local function runPool() local out={} local have={} for _,g in ipairs(build.skil
     and (t[SkillType.HasReservation] and (l.spiritReservationFlat or 0)>0 or t[SkillType.AppliesCurse] and not t[SkillType.HasReservation] and not (g.tagString or ""):find("Trigger")) and gemNamed(g.name)==g then out[#out+1]={n=g.name,curse=t[SkillType.AppliesCurse] and true or nil,w=e.description,lv=runLevel(e)} end end
   table.sort(out,function(a,b) return a.n<b.n end) return out end
 local function others() local out={} local ks=keys() for i,g in ipairs(build.skillsTab.socketGroupList) do if not g.why and i~=build.mainSocketGroup then local n={} for _,x in ipairs(g.gemList) do if not isSupport(x) then local e=x.grantedEffect or x.gemData and x.gemData.grantedEffect n[#n+1]=e and e.name or x.nameSpec end end if n[1] then out[#out+1]={g=numOf[ks[i]],n=table.concat(n,", "),on=g.enabled and true or false,item=g.source and true or nil} end end end return out end
-local function runs(q) local s,l=setOf(q.set or {}),build.skillsTab.socketGroupList if q.list then return {pool=runPool(),own=OWN and others() or nil} end local out={f={}}
+local function runs(q) local s,l=setOf(q.set or {}),build.skillsTab.socketGroupList if q.list then return {pool=runPool(),own=OWN and others() or beside()} end local out={f={}}
   for i,nm in ipairs(q.names or {}) do local g=runGroup(nm) l[#l+1]=g out.f[i]=g and figures(s) or {err="none"} l[#l]=nil end
-  local ks=q.drop and keys() for i,k in ipairs(q.drop or {}) do local hit for j,g in ipairs(l) do if type(k)=="string" and g.why==k or type(k)=="number" and not g.why and numOf[ks[j]]==k then hit=g end end if hit then local was=hit.enabled hit.enabled=not was out.f[i]=figures(s) hit.enabled=was else out.f[i]={err="none"} end end return out end
+  local ks=q.drop and keys() for i,k in ipairs(q.drop or {}) do local hit for j,g in ipairs(l) do if type(k)=="string" and (g.why==k or g.beside==k) or type(k)=="number" and not g.why and numOf[ks[j]]==k then hit=g end end if hit then local was=hit.enabled hit.enabled=not was out.f[i]=figures(s) hit.enabled=was else out.f[i]={err="none"} end end return out end
 -- what the sums take as true: each setting that asks about something in this build, and what it would change. "set" switches them for good
 local VARS=LoadModule("Modules/ConfigOptions") local function clean(t) return (tostring(type(t)=="function" and "" or t):gsub("%^x%x%x%x%x%x%x",""):gsub("%^%d","")) end
 local KNOWN={} for _,v in ipairs(VARS) do if v.var then KNOWN[v.var]=v end end

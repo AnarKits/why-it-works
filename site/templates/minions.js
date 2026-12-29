@@ -9,6 +9,8 @@ const W = require('./words');
 const P = require('./parts');
 const RATE = require('../static/rate');
 const { star } = require('./star');
+const { setupTree } = require('./fulltree');
+const { setupWear } = require('./skill');
 
 const esc = P.esc, M = W.MINIONS, T = W.RATE;
 const LESS = 0.6, MORE = 1.5;
@@ -66,7 +68,7 @@ ${list(rows(setups, who, site), max)}
 }
 
 function spectrePanel(S) {
-  const known = S.known, all = S.top.slice(0, 12), top = all[0].d;
+  const known = S.known, all = S.top, top = all[0].d;
   const late = x => /Grenade/.test(x.attack || ''); // they lie there before they go off, so its tier is a range
   const tier = x => { const r = RATE.rate(x.rated).tier; return late(x) ? M.range(RATE.rate(scaled(x.rated, LESS)).tier, r) : r; };
   const li = x => `<li class="give"><span class="give-tier">${esc(tier(x))}</span><span class="give-t"><span>${esc(x.name)}</span>` +
@@ -80,20 +82,26 @@ ${list(all.map(li), 8)}
 </section>`;
 }
 
+// the tree and the gear for this one alone
+const planPanels = (site, who, ctx) => setupTree(site.setupPages[who], who, M[who].name, ctx) + '\n' + setupWear(site.setupPages[who], who, ctx);
+
 // a page for each of them, with what goes with that one and nothing about the others
 const BUILD = { squire: 'squire-knight', magus: 'demon-magus-infernalist' };
 function minionPage(who, setups, builds, site) {
-  const x = M[who], b = builds.builds.find(y => y.slug === BUILD[who]), played = b && `<a href="build-${esc(b.slug)}.html">${esc(M.played(b.pct, b.plural))}</a>`;
+  const ctx = { words: {}, types: {}, used: new Set() }, plan = who === 'spectres' ? '' : planPanels(site, who, ctx);
+  const x = M[who], b = builds.builds.find(y => y.slug === BUILD[who]), played = b && `<a href="build-${esc(b.slug)}.html">${esc(M.played(b.pct, b.asc))}</a>`;
   const main = `<div class="builds minions">
 <div class="page-head"><h1><span>${esc(x.title)}</span></h1>
-<p class="lead">${esc(x.lead)}</p></div>
-${who === 'spectres' ? spectrePanel(setups.spectres) : `${setupPanel(setups, who, site, { id: 'best', head: x.head, note: played })}
+<p class="lead">${esc(x.lead)}</p>${played ? `\n<p class="build-src">${played}</p>` : ''}</div>
+${who === 'spectres' ? spectrePanel(setups.spectres) : `${setupPanel(setups, who, site, { id: 'best', head: x.head })}
 ${givePanel(setups, who, site, 'give', 8)}
+${plan}
 <section class="panel" id="sure" aria-labelledby="sure-h"><header class="panel-head"><h2 id="sure-h">${esc(M.sureHead)}</h2></header>
 <div class="sure">${M.sure(setups, who).map(t => `<p>${esc(t)}</p>`).join('')}</div></section>`}
-</div>`;
+</div>
+${P.cards(ctx)}`;
   return P.frame({ title: W.title(x.title), bodyClass: 'page-builds page-minions', comment: `${x.title}, and what goes with it.`, main, tiers: true });
 }
 const PAGES = ['squire', 'magus', 'spectres'].map(who => ({ who, file: M[who].file }));
 
-module.exports = { minionPage, PAGES, setupPanel, givePanel, bestOf, badge, span, ranked, LESS, MORE };
+module.exports = { planPanels, minionPage, PAGES, setupPanel, givePanel, bestOf, badge, span, ranked, LESS, MORE };

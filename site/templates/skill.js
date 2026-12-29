@@ -472,4 +472,19 @@ ${P.playedTemplate()}`;
   });
 }
 
-module.exports = { skillPage, wearPanel };
+// What to wear for a Minion you set up yourself (data/setup-pages.json): the same ranked lines, with no steps to lean on.
+function setupWear(set, who, ctx) {
+  const G = W.MINIONS.gear, slots = Object.keys(G.slots).filter(s => set.wear[s] && set.wear[s].top.length);
+  const plain = r => (r ? `<tr class="is-taken"><th scope="row">${esc(r[0])}</th><td class="wear-look" colspan="3"><span class="wear-text">${esc(r[1])}</span></td></tr>` : '');
+  const rows = slots.map(s => `<tr><th scope="row">${esc(G.slots[s])}</th><td class="wear-look" colspan="2">${s === 'weapon' ? `<span class="wear-text">${esc(G.weapon)}</span>` : ''}${lineRows(set.wear[s].top)}</td>` +
+    `<td class="wear-link">${set.trade[s] ? P.outLink(set.trade[s].url, set.trade[s].label, 'out trade') : ''}</td></tr>${s === 'weapon' ? plain(G.offhand[who]) + plain(G.theirs[who]) : ''}`).join('\n');
+  const rest = slots.filter(s => set.wear[s].rest.length);
+  const strong = t => esc(t).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+  const body = `<div class="panel-line"><p>${strong(W.WEAR.first)}</p><p>${esc(G.line)} ${esc(W.WEAR.room)}</p></div>
+<div class="wear-wrap"><table class="wear"><thead><tr><th scope="col">${esc(W.colSlot)}</th><th scope="col">${esc(W.colLookFor)}</th><td></td><td></td></tr></thead>
+<tbody>${rows}</tbody></table></div>
+${rest.length ? `<details class="q"><summary><span>${esc(W.WEAR.all)}</span></summary><div class="q-a wl-all">${rest.map(s => `<h4>${esc(G.slots[s])}</h4>${lineRows(set.wear[s].rest)}`).join('')}<p>${esc(W.WEAR.allNote)}</p></div></details>` : ''}<div class="panel-foot"><p>${esc(W.tradeNote)}</p><p>${esc(G.levels[who])}</p></div>`;
+  return panel('wear', G.head[who], body, { cls: 'wear-panel', note: G.note });
+}
+
+module.exports = { skillPage, wearPanel, setupWear };

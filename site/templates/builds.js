@@ -78,17 +78,23 @@ function buildPage(b, data, site, pages) {
   const early = b.parts.some(x => x.early);
   const li = (mark, x, text) => `<li class="suit"><span class="suit-mark">${mark}</span><span class="suit-name">${P.markedName(x.name, null, ctx, { mark: '' })}</span>` +
     `<span class="suit-gain">${x.share ? esc(`${x.share}%${x.early ? '*' : ''}`) : ''}</span><span class="suit-text">${text}</span></li>`;
-  const worked = b.parts.map(x => pages.find(p => p.kind === 'skill' && p.name === x.name)).filter(Boolean);
+  // the skill the build is rated on comes first: its tree and gear are the ones drawn
+  const main1 = ratedOn(b, site);
+  const worked = b.parts.map(x => pages.find(p => p.kind === 'skill' && p.name === x.name)).filter(Boolean).sort((p, q) => (main1 && q.name === main1.skill ? 1 : 0) - (main1 && p.name === main1.skill ? 1 : 0));
   // worked skills that fit the build's weapon, where its source doesn't say which attack people use
   const near = (b.near ? b.near.slugs : []).map(s => pages.find(p => p.slug === s)).filter(Boolean);
+  // a skill with no page of its own that raises others: its name's page lists them
+  const helps = name => { const t = site.tried[P.slug(name)]; return t && t.skill && t.on && t.on.length; };
   const skills = b.parts.map(x => {
     const page = worked.find(p => p.name === x.name);
-    const link = page ? `<a href="${esc(page.slug)}.html">${esc(B.toSteps(x.name))}</a>` : MIN_OF[x.name] ? `<a href="#give">${esc(W.MINIONS[MIN_OF[x.name]].giveHead)}</a>` : `<span class="suit-state">${esc(x.adds ? W.noPage : W.notWorked)}</span>`;
+    const link = page ? `<a href="${esc(page.slug)}.html">${esc(B.toSteps(x.name))}</a>` : MIN_OF[x.name] ? `<a href="#give">${esc(W.MINIONS[MIN_OF[x.name]].giveHead)}</a>` : helps(x.name) ? `<a href="name.html#${esc(P.slug(x.name))}">${esc(B.helps(x.name))}</a>` : `<span class="suit-state">${esc(W.notWorked)}</span>`;
     return li(P.mark('gem', { type: types[x.name] }), x, `${esc(x.text)} ${x.adds ? `${esc(B.partAdds(x.adds))} ` : ''}${x.say ? `${esc(x.say)} ` : ''}${x.from ? `${esc(B.from(x.from.item, b.asc))} ${P.markedName(x.from.name, null, ctx, { mark: '' })}. ` : ''}${link}`);
   }).join('\n');
   const facts = [[B.cls, `${b.cls}, ${b.asc}`], [B.weapon, b.weapon]];
   const top = p => Math.max(...Object.keys(p.byLevel).map(Number));
-  const steps = worked.map(p => {
+  // a build that stands on a Minion you set up: that Minion's own tree and gear, not those of another skill people also carry
+  const who = setupOf(b, site);
+  const steps = (who ? [] : worked).map(p => {
     const L = p.byLevel[top(p)];
     const rows = p.steps.map((s, i) => ({ s, r: L.rows[i] }));
     const core = rows.filter(x => !x.s.optional);
@@ -108,9 +114,9 @@ function buildPage(b, data, site, pages) {
 <dl class="lv"><div><dt>${esc(B.supports)}</dt><dd>${esc(names('support'))}</dd></div><div><dt>${esc(B.passives)}</dt><dd>${esc(names('passive'))}</dd></div>${items ? line(B.uniques, items) : ''}${tree ? line(W.FULL.link, tree) : ''}${jewel ? line(B.jewel, jewel) : ''}</dl></div>`;
   }).join('\n');
   if (worked[0]) Object.keys(worked[0].words).forEach(k => { ctx.words[k] = ctx.words[k] || worked[0].words[k]; });
-  const full = worked[0] && worked[0].class === b.cls ? fullPanel(worked[0], ctx, { build: true }) : '';
+  const full = who ? MIN.planPanels(site, who, ctx) : worked[0] && worked[0].class === b.cls ? fullPanel(worked[0], ctx, { build: true }) : '';
   // the gear is ranked on the same tree, so it shows only where that tree does
-  const wear = full ? wearPanel(worked[0], '65', ctx, site.wear, { id: 'build-wear', head: B.wearHead(worked[0].name) }) : '';
+  const wear = full && !who ? wearPanel(worked[0], '65', ctx, site.wear, { id: 'build-wear', head: B.wearHead(worked[0].name) }) : '';
   const nodes = b.nodes.map(x => li(P.mark('passive'), x, esc([x.text, x.adds ? B.adds(x.adds) : '', x.say || ''].filter(Boolean).join(' ')))).join('\n');
   const counted = b.nodes.some(x => x.adds);
   const bare = b.nodes.some(x => !x.adds);
@@ -120,7 +126,7 @@ function buildPage(b, data, site, pages) {
 <p class="back"><a href="builds.html">${esc(B.title)}</a></p>
 <h1>${markOf(b, site)}<span>${esc(b.name)}</span></h1>
 <p class="lead">${esc(b.lead)}</p>
-<p class="status">${esc(worked.length ? B.status : B.statusNone)}</p>
+<p class="status">${esc(who ? B.statusOwn : worked.length ? B.status : B.statusNone)}</p>
 </div>
 ${panel('build-facts', B.factsHead, `<dl class="lv">${facts.map(f => `<div><dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd></div>`).join('')}</dl>`).replace('class="panel"', 'class="panel facts"')}
 ${buildStar(b, site)}
@@ -135,9 +141,7 @@ ${uniques ? panel('build-items', B.itemsHead, `<ul class="suits">${uniques}</ul>
 ${panel('build-older', B.olderHead, `<div class="sure"><p>${esc(b.older.text)}</p>${b.older.links.map(l => `<p>${P.outLink(l[1], l[0])}</p>`).join('')}</div>`)}
 ${panel('build-sure', W.sure, `<div class="sure"><p>${esc(B.played(b.pct, P.num(b.chars), b.plural, data.source.date))}</p><p>${P.outLink(data.source.url, data.source.name)}</p>${b.caution ? `<p>${esc(b.caution)}</p>` : ''}<p>${esc(B.missing)}</p><ul class="build-miss">${b.missing.map(m => `<li>${esc(m)}</li>`).join('')}</ul></div>`)}
 </div>
-<div class="cards" hidden>
-${[...ctx.used].sort().map(name => P.wordingCard(ctx.words[name], { id: 'card-' + P.slug(name) })).join('\n')}
-</div>`;
+${P.cards(ctx)}`;
   return P.frame({ title: W.title(b.name), bodyClass: 'page-build', comment: `${b.name}: what the build is made of, and which parts of it are worked out.`, main });
 }
 

@@ -32,7 +32,7 @@
         const li = el('li'), d = el('div'), other = s[Q.lens() === 'a' ? 0 : 1]; d.appendChild(el('b', null, x.n.n)); list(x.n.sd).forEach(t => d.appendChild(el('p', 'cx-words', t))); d.appendChild(el('p', 'calc-say', say(T.takes, { list: list(x.n.r).map(r => T.of[r] || r).join(', ') }))); if (other < 0.985) d.appendChild(el('p', 'calc-say is-cost', say(Q.lens() === 'a' ? C.costsDamage : Q.named(C.costsAlive), { a: percent(1, other).slice(1) }))); li.appendChild(d);
         li.appendChild(el('span', 'cx-v is-gain', percent(1, worth(s)))); const a = button(T.put, () => put(x.n.n), 'btn-text cx-act'); a.setAttribute('aria-label', `${T.put}: ${x.n.n}`); li.appendChild(a); u.appendChild(li);
       });
-      if (l.length) out.appendChild(u); out.appendChild(el('p', 'calc-say', say(l.length ? T.best : T.nothing, { n: R.n }) + (l.length && was ? ' ' + say(T.instead, { name: was }) : '')));
+      if (l.length) out.appendChild(u); out.appendChild(el('p', 'calc-say', say(l.length ? T.best : was ? T.yours : T.nothing, { n: R.n, name: was }) + (l.length && was ? ' ' + say(T.instead, { name: was }) : '')));
     }
     function draw() { const b = Q.at(); if (going && b && (b.key !== going || Q.foe() !== kind)) { going = ''; turn++; } Q.paint('c-anoint', make); }
     return { now, draw, forget() { turn++; going = ''; shown = false; } };

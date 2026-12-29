@@ -107,6 +107,8 @@
     while (at !== -1) { if (n._w[at]) return 2; at = n._n.indexOf(q, at + 1); }
     return 3;
   }
+  // A worked skill answers to its own tags too: "minions" or "grenade" finds every one of the kind.
+  function tagged(n, q) { return !!n.worked && q.length > 3 && lower(n.sub).split(/[^a-z]+/).some(function (t) { return t === q || t + 's' === q; }); }
   // The names of a list that answer what was typed, best first: by how well they answer, then
   // worked-out names before the rest, then A to Z. So "arc" finds Arc before The Hallowed Monarch.
   function ranked(list, typed) {
@@ -115,6 +117,7 @@
     var out = [];
     list.forEach(function (n) {
       var r = rankOf(n, q);
+      if (r === -1 && tagged(n, q)) r = 4;
       if (r !== -1) out.push({ n: n, rank: r });
     });
     out.sort(function (a, b) {
@@ -138,7 +141,8 @@
       if (r === -1) return;
       (a.usedOn || []).forEach(function (u) { if (u.step !== null && u.step !== undefined) out.push({ a: a, u: u, rank: r }); });
     });
-    PLACES.forEach(function (a) { var r = rankOf(a, q); if (r !== -1) out.push({ a: a, u: a, rank: r }); });
+    // the kind counts here too, so "minions" finds all of them
+    PLACES.forEach(function (a) { var r = rankOf(a, q); if (r === -1 && q.length > 3 && norm(a.kind).indexOf(q) === 0) r = 3; if (r !== -1) out.push({ a: a, u: a, rank: r }); });
     out.sort(function (x, y) { return x.rank - y.rank || (x.a._n < y.a._n ? -1 : x.a._n > y.a._n ? 1 : 0); });
     return out;
   }
@@ -370,7 +374,7 @@
       var shown = 0;
       function keep(li) {
         var n = bySlug[li.getAttribute('data-slug')];
-        var yes = !q || (n && n._n.indexOf(q) !== -1);
+        var yes = !q || (n && (n._n.indexOf(q) !== -1 || tagged(n, q)));
         li.hidden = !yes;
         return yes;
       }
@@ -536,11 +540,19 @@
         say('.');
       } else if (steps.length > 1) {
         say(fill(fill(WORDS.usedManyPre, 'name', n.name), 'n', steps.length));
-        steps.forEach(function (u, i) {
-          if (i) say(i === steps.length - 1 ? WORDS.usedAnd : ', ');
-          link(fill(fill(WORDS.usedEach, 'page', u.name), 'n', u.step), u.href);
-        });
+        // a short list reads as a sentence; a long one shows its first few and folds the rest
+        var few = steps.length > 8 ? 6 : steps.length, into = used;
+        var each = function (u, i, all) {
+          if (i) into.appendChild(doc.createTextNode(i === all.length - 1 && all.length === steps.length ? WORDS.usedAnd : ', '));
+          var a = el('a', null, fill(fill(WORDS.usedEach, 'page', u.name), 'n', u.step)); a.href = u.href; into.appendChild(a);
+        };
+        steps.slice(0, few).forEach(each);
         say('.');
+        if (few < steps.length) {
+          var more = el('details', 'q np-more');
+          more.appendChild(el('summary', null, fill(WORDS.usedRest, 'n', steps.length - few)));
+          into = el('span', 'q-a'); steps.slice(few).forEach(each); more.appendChild(into); used.appendChild(more);
+        }
       }
       wear.forEach(function (u) {
         if (used.firstChild) say(' ');
@@ -560,20 +572,29 @@
       var t = n && window.WIW_TRIED && window.WIW_TRIED[n.slug], T = WORDS.tried;
       if (!t) return false;
       function p(cls, text) { tried.appendChild(el('p', cls, text)); }
-      if (t.why) p('np-tried-say', fill(T.why[t.why], 'level', t.level));
+      if (t.why) {
+        p('np-tried-say', fill(T.why[t.why], 'level', t.level));
+        if (t.why === 'jewelsPage') { var to = el('a', 'btn np-tried-go', T.toJewels); to.href = 'jewels.html'; tried.appendChild(to); }
+      }
       else {
         var unread = t.unread || [];
         p('np-tried-say', fill(fill(t.on.length > 1 ? (t.on.length === t.n ? T.upAll : T.up) : t.on.length ? T.upOne : t.low ? T.noLow : unread.length ? T.noUnread : T.no, 'n', t.on.length), 'all', t.n));
         if (t.on.length) {
-          var ul = el('ul', 'tried-rows');
-          t.on.forEach(function (u) {
+          if (t.mind) p('np-tried-line', t.mind); // what it does, before the list of what it does it for
+          var ul = el('ul', 'tried-rows'), first = t.on.length > 10 ? 8 : t.on.length;
+          tried.appendChild(ul);
+          t.on.forEach(function (u, i) {
+            if (i === first) {
+              var more = el('details', 'q np-more');
+              more.appendChild(el('summary', null, fill(T.rest, 'n', t.on.length - first)));
+              ul = el('ul', 'tried-rows'); more.appendChild(ul); tried.appendChild(more);
+            }
             var li = el('li'), a = el('a', null, u.name);
             a.href = u.slug + '.html';
             li.appendChild(a);
             li.appendChild(el('span', 'gain', '+' + u.gain + '%'));
             ul.appendChild(li);
           });
-          tried.appendChild(ul);
           // the calculator, on the skill it does most for, with the item held up
           var go = el('a', 'btn np-tried-go', fill(T.calc, 'skill', t.on[0].name));
           go.href = 'calculator.html#' + t.on[0].slug + '~wear.' + n.slug;
@@ -584,7 +605,7 @@
           var w = t.low && t.low[level];
           if (w) p('np-tried-line', fill(fill(fill(fill(w.n > 1 ? T.low : T.lowOne, 'level', level), 'n', w.n), 'skill', w.top.name), 'gain', w.top.gain));
         });
-        if (t.mind) p('np-tried-line', t.mind);
+        if (t.mind && !t.on.length) p('np-tried-line', t.mind);
         if (t.on.length || t.low) p('np-tried-line', t.skill ? T.basisSkill : t.weapon ? T.basisWeapon : T.basis);
         if (t.early) p('np-tried-line', fill(T.early, 'level', t.early));
         if (unread.length) p('np-tried-line', T.unread + ' ' + unread.join('; ') + '.');
@@ -611,7 +632,7 @@
       $('#np-all').hidden = !!n;
       if (!n) {
         head.hidden = true;
-        say.textContent = WORDS.noPage;
+        say.textContent = WORDS.noAddress;
         what.hidden = true;
         words.hidden = true;
         triedPanel(null);
@@ -634,10 +655,10 @@
         say.hidden = step; // a step has no page of its own to be worked out: only where it is used is said
         usedLine(n);
         // an item that was tried has its answer, so the notice that it has no page gives way to it
-        var answered = triedPanel(step ? null : n) && !window.WIW_TRIED[n.slug].why;
+        var answered = triedPanel(step ? null : n) && (!window.WIW_TRIED[n.slug].why || window.WIW_TRIED[n.slug].why === 'jewelsPage');
         $('#np-hatch').hidden = answered;
         if (answered) { say.hidden = true; what.hidden = true; }
-        $('#np-have').hidden = checked.hidden = !!answered;
+        $('#np-have').hidden = checked.hidden = !!answered || step;
         // the game's wording, when we hold it; with none, the card and its two lines are left out
         words.hidden = !cards[n.slug];
         if (cards[n.slug]) {

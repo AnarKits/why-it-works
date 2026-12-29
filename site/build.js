@@ -178,7 +178,7 @@ function build(opts) {
     .map(n => { const p = pages.find(x => x.slug === n.slug); return Object.assign({}, n, { lead: p.lead, weapon: p.weaponWord || null }); }); // only the home list shows these
   const ratings = readJson(path.join(dataDir, 'ratings.json'));
   const setups = readJson(path.join(dataDir, 'setups.json'));
-  const site = { setups, calc: readJson(path.join(dataDir, 'calc.json')), wear: readJson(path.join(dataDir, 'wear.json')), ratings, classOf: Object.fromEntries(pages.map(p => [p.slug, p.class])), names, worked, tried: tried.items, byName: new Map(names.map(n => [n.name, n])) };
+  const site = { setups, setupPages: readJson(path.join(dataDir, 'setup-pages.json')), calc: readJson(path.join(dataDir, 'calc.json')), wear: readJson(path.join(dataDir, 'wear.json')), ratings, classOf: Object.fromEntries(pages.map(p => [p.slug, p.class])), names, worked, tried: tried.items, byName: new Map(names.map(n => [n.name, n])) };
 
   // the pages
   for (const page of pages) {

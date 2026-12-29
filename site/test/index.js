@@ -81,6 +81,8 @@ for (const page of pages) {
   });
 }
 
+const SETUP_PAGES = JSON.parse(fs.readFileSync(path.join(DATA, 'setup-pages.json'), 'utf8')); // the Minions you set up yourself
+
 test('build: one page for each skill file and each item file, all listed as worked out on the home page', () => {
   const all = pages.map(p => p.slug).sort();
   assert.strictEqual(all.length, 102, 'a-hundred-two page files');
@@ -88,7 +90,8 @@ test('build: one page for each skill file and each item file, all listed as work
   assert.deepStrictEqual(made.skipped, []);
   assert.deepStrictEqual(made.warnings, []);
   const rows = html['index.html'].match(/<a class="wrow" href="[^"]+"/g) || [];
-  assert.strictEqual(rows.length, pages.length, 'one row in "Worked out" for each page');
+  assert.strictEqual(rows.length, pages.length + 3, 'one row in "Worked out" for each page, and the three Minions you set up yourself');
+  for (const x of ['squire', 'demon-magus', 'spectres']) assert.ok(html['index.html'].includes(`<a class="wrow" href="${x}.html"`), x);
   for (const p of pages) {
     assert.ok(html[p.slug + '.html'], `${p.slug}.html was made`);
     assert.ok(html['index.html'].includes(`<a class="wrow" href="${p.slug}.html"`), `${p.slug} is listed as worked out on the home page`);
@@ -856,7 +859,9 @@ test('full trees: each file for the game\u2019s Build Planner holds the same pas
     const picks = b.passives.filter(x => /^Allocate (Strength|Dexterity|Intelligence)/.test(x.additional_text || '')).length;
     assert.strictEqual(picks, plan.pick.reduce((s, [, k]) => s + k, 0), plan.file);
   }
-  assert.strictEqual(files.length, pages.filter(p => p.full).reduce((s, p) => s + p.full.plans.length, 0), 'no file is left over');
+  const own = Object.values(SETUP_PAGES).flatMap(s => s.full.plans);
+  assert.strictEqual(files.length, pages.filter(p => p.full).reduce((s, p) => s + p.full.plans.length, 0) + own.length, 'no file is left over');
+
 });
 
 test('builds: the ascendancy passives on the full tree are the sums\u2019 own figures, for no more than 8 points', () => {
@@ -1010,7 +1015,7 @@ test('gear: a build whose tree is drawn also says what to wear for it, line by l
   let n = 0;
   for (const b of BUILDS.builds) {
     const page = html[`build-${b.slug}.html`], first = pages.find(p => p.kind === 'skill' && b.parts.some(x => x.name === p.name) && page.includes(`What to wear for ${p.name}`));
-    assert.strictEqual(page.includes('id="full"'), page.includes('id="build-wear"'), b.slug);
+    assert.strictEqual(page.includes('id="full"'), page.includes('id="build-wear"') || page.includes('wear-panel'), b.slug);
     if (!first) continue;
     n++;
     assert.ok(page.includes(P.esc(WEAR.skills[first.slug].ring1.top[0][0][0])), b.slug);
@@ -1084,6 +1089,30 @@ test('a page speaks of the skill you opened: none of the three Minions is named 
   // the list of every worked page belongs to a wrong address, not to a name we know
   assert.ok(/<div id="np-all">/.test(html['name.html']) && fs.readFileSync(path.join(OUT, 'assets/app.js'), 'utf8').includes("$('#np-all').hidden = !!n;"));
   for (const f of Object.keys(html)) { const name = f.replace('.html', ''); if (!RATINGS.skills[name]) continue; assert.ok(!/page was gone over|squire|demon magus|spectre/i.test(text(f)), f); }
+});
+
+test('the squire and the demon: each has a tree and gear of its own, on its page and on its build, and only as many times as with none, never as damage', () => {
+  const F = { squire: ['squire.html', 'build-squire-knight.html'], magus: ['demon-magus.html', 'build-demon-magus-infernalist.html'] };
+  for (const [who, s] of Object.entries(SETUP_PAGES)) {
+    const base = s.full.base, hard = s.full.plans.find(p => p.key === 'hard');
+    for (const f of F[who]) {
+      const t = html[f], main = /<main[\s\S]*<\/main>/.exec(t)[0].replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, ' ');
+      assert.strictEqual((t.match(/id="full"/g) || []).length, 1, f);
+      for (const p of s.full.plans) { assert.ok(t.includes(`href="planner/${p.file}"`), p.file); assert.ok(!main.includes(P.num(p.d)), `${f}: the stand-in\u2019s damage is not theirs`); }
+      assert.ok(main.includes(`\u00d7${+(hard.d / base.d).toFixed(1)}`), f);
+      assert.ok(!/Charged Slash hits|Level of all|Added \w+ Damage/i.test(main), f);
+      for (const slot of Object.keys(s.wear)) if (s.trade[slot]) assert.ok(t.includes(P.esc(s.trade[slot].url)), `${f} ${slot}`);
+    }
+    for (const p of s.full.plans) {
+      const b = JSON.parse(fs.readFileSync(path.join(DATA, 'planner', p.file), 'utf8'));
+      assert.strictEqual(b.passives.length, p.tree.steps[0].path.length, p.file); assert.match(b.description, /standing in/);
+    }
+  }
+});
+
+test('builds: the tree and the gear on a build are for the skill it is rated on', () => {
+  assert.ok(/What to wear for Essence Drain/.test(html['build-essence-drain-lich.html']) && !/What to wear for Contagion/.test(html['build-essence-drain-lich.html']));
+  for (const f of Object.keys(html)) assert.ok(f === '404.html' || !html[f].replace(/<script[\s\S]*?<\/script>/g, '').includes('There is no page at this address'), f);
 });
 
 /* ---------- the calculator ---------- */
