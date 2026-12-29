@@ -129,7 +129,7 @@
     return work(async () => {
       const x = skills[slug], pre = packed ? await decode(packed) : null, cls = carry && carry.cls || pre && pre.k || x.job.class, free = !!(carry && carry.free || pre && pre.k), H = x.est && x.est.hits[hit], page = x.job.steps.filter(s => s.kind === 'support').map(s => s.name), top = lvl >= 65;
       if (worker) state(say(C.working, { name: x.name }));
-      if (!at && !draft) { const d = own.unpack({ k: cls, a: pre && pre.a, p: pre ? pre.p.flatMap(p => p[1]).concat(free ? [] : (x.sets[pre.t] || []).filter(i => !(pre.c || []).includes(plain(i)))) : x.sets[top ? 'hard' : 'none'] || [], n: pre && pre.n }); if (d) setDraft(d); } // the tree at once, while the engine is on its way
+      if (!at && (!draft || draft.preview)) { const d = own.unpack({ k: cls, a: pre && pre.a, p: pre ? pre.p.flatMap(p => p[1]).concat(free ? [] : (x.sets[pre.t] || []).filter(i => !(pre.c || []).includes(plain(i)))) : x.sets[top ? 'hard' : 'none'] || [], n: pre && pre.n }); if (d) { d.preview = true; setDraft(d); } } // the tree at once, while the engine is on its way
       web = null; sent = ''; touched.clear(); const job0 = H && hit ? Object.assign({}, x.job, { k: H.k, part: H.p, once: H.how === 'once', measure: H.how === 'dot' ? 'dot' : undefined }) : x.job, job = cls === x.job.class ? job0 : Object.assign({}, job0, { class: cls }), start = free ? [] : page.slice(0, lvl < 41 ? 2 : SLOTS), first = Object.assign({}, job, top ? {} : { config: Object.assign({ enemyIsBoss: 'Boss' }, job.config), steps: job.steps.filter(q => q.kind !== 'support' || start.indexOf(q.name) >= 0) }), hello = await send({ job: first, level: lvl }), L = x.job.levels[lvl] || hello.made; // below level 65 the fight is with a boss of that level, as it is for a character you paste
       const b = { job: { job: first, level: lvl }, L, load: ++loads, slug, x, cls, free, level: lvl, hit: H ? hit : 0, tree: free ? 'none' : top ? 'hard' : list(x.sets.steps).length > pointsAt(lvl) ? 'none' : 'steps', taken: [], cut: [], past: [], off: [], gems: start.slice(), items: {}, conf: {}, extra: NOEXTRA, lines: marked(list(L.mods).filter(l => !STAND.resist.test(l)).concat(RESIST)) };
       b.bare = {}; b.own = Object.assign({}, L.start, L.items); Object.keys(hello.worn || {}).forEach(k => { b.own[k] = 'Rarity: NORMAL\n' + hello.worn[k]; });
@@ -142,7 +142,7 @@
         const now = first.filter((t, i) => i >= had.length || carry.lines.indexOf(had[i]) >= 0).concat(extra); // our own lines are for the new lvl, yours stay
         Object.assign(b, { squire: carry.squire, tree: steps ? carry.tree : b.tree, taken: steps ? carry.taken : [], cut: steps ? carry.cut : [], gems: carry.asIs ? b.gems : carry.gems, conf: carry.conf, extra: Object.assign({}, carry.extra, carry.hit || !carry.extra.gem ? {} : { gem: carryGem(carry.extra.gem, carry.gem0, L.gemLevel) }), lines: marked(extra.concat(now.slice(0, now.length - extra.length))) }); if (carry.asc !== 'None') await ascend(b, carry.asc, carry.ascs);
         const put = {}; Object.keys(carry.items).forEach(k => { put[k] = carry.items[k].raw; });
-        const r = await settle(b, Object.keys(put).length ? { items: put } : null, true); Object.keys(r.items || {}).forEach(k => { b.items[k] = carry.items[k]; }); b.last = null; b.title = carry.title; if (b.squire || carry.fromDraft) b.start = b.now; // the squire is compared with the squire, not with the page's own character
+        const r = await settle(b, Object.keys(put).length ? { items: put } : null, true); Object.keys(r.items || {}).forEach(k => { b.items[k] = carry.items[k]; }); b.last = null; b.title = carry.title; b.auto = carry.auto; if (b.squire || carry.fromDraft) b.start = b.now; // the squire is compared with the squire, not with the page's own character
         if (!steps && !carry.fresh) b.left = { tree: carry.tree, taken: carry.taken, cut: carry.cut };
         note = carry.say !== undefined ? carry.say : (carry.hit || carry.fresh ? C.carried : carry.home ? carry.lost ? C.carriedLost : C.carriedBack : top && steps && b.tree === 'steps' ? C.carriedSteps : steps ? C.carried : C.carriedTree) + (r.req > lvl ? ' ' + say(C.tooHigh, { n: r.req, lv: lvl }) : '');
       }
@@ -277,7 +277,7 @@
     if (!at && draft) { if (draft.past.length) { Object.assign(draft, draft.past.pop()); fresh(); } return; } return at && work(async () => { const b = at, was = b.now; if (!b.past.length) return; shut(); const r = await goBack(b, b.past.pop()); b.now = r.now; b.off = list(r.gems); b.last = was; b.did = C.undone; draw(); await address(b); state(''); }, true);
   }
   // a change that can't be worked out is taken back
-  const change = (make, extra) => (at || !draft ? changed(make, extra) : Promise.resolve().then(() => { const kept = copy(draft); make(draft); past(draft, kept); fresh(); })), changed = (make, extra) => work(async () => {
+  const change = (make, extra) => (at || !draft ? changed(make, extra) : Promise.resolve().then(() => { if (busy) return; const kept = copy(draft); draft.preview = false; make(draft); past(draft, kept); fresh(); })), changed = (make, extra) => work(async () => {
     const b = at, kept = copy(b);
     shut();
     try {
@@ -292,10 +292,10 @@
     folded(JSON.stringify(c)).then(t => { if (draft !== b || at || busy) return; shown = '#own~' + t.replace(/=+$/, ''); if (location.hash !== shown) history.replaceState(null, '', shown); }); if (!busy) state(''); $('c-bar').hidden = true;
   }
   // back to the opening screen, or another skill or class for the build as it stands
-  function leave() { if (busy) return; draft = null; home = null; gone(); shown = ''; if (location.hash) history.replaceState(null, '', location.pathname + location.search); state(''); window.scrollTo(0, 0); }
+  function leave() { if (busy) return; draft = at = null; home = null; picture.fresh(own.webOf('', '')); gone(); shown = ''; if (location.hash) history.replaceState(null, '', location.pathname + location.search); state(''); window.scrollTo(0, 0); }
   function count2(slug) {
-    const b = cur(), x = skills && skills[slug]; if (!x) return; home = null; const lv = at && !at.mine ? at.level : 65; if (!b) own.start(x.job.class, 'None'); const c = cur(); if (c.mine) return later(slug, lv + '.');
-    const keep = { cls: c.cls, free: true, turn: true, fromDraft: true, title: c.draft ? c.title : undefined, asc: c.asc, ascs: c.ascs, tree: 'none', cut: [], taken: c.draft || c.free ? c.taken : [], gems: [], items: c.draft ? {} : c.items, conf: {}, extra: NOEXTRA, lines: [], first: [], say: C.own.opened };
+    const b = cur(), x = skills && skills[slug]; if (!x) return; home = null; const lv = at && !at.mine ? at.level : 65; if (b && b.preview) return later(slug, '65.'); const open2 = !b || b.auto && b.asc === 'None' && !b.ascs.length && !setOf(b).length; if (open2 && (!b || b.cls !== x.job.class)) { if (at) at = null; own.start(x.job.class, 'None'); } const c = cur(); if (open2) c.auto = true; // the class came with the skill, so it goes with it too if (c.mine) return later(slug, lv + '.');
+    const keep = { auto: c.auto, cls: c.cls, free: true, turn: true, fromDraft: true, title: c.draft ? c.title : undefined, asc: c.asc, ascs: c.ascs, tree: 'none', cut: [], taken: c.draft || c.free ? c.taken : [], gems: [], items: c.draft ? {} : c.items, conf: {}, extra: NOEXTRA, lines: [], first: [], say: C.own.opened };
     later(slug, lv + '.', keep); window.scrollTo(0, 0);
   }
   const moveTo = (cls, asc) => { const b = at; if (!b || b.mine) return; home = null; later(b.slug, b.level + (b.hit ? 'h' + b.hit : '') + '.', { cls, free: true, asc, ascs: [], tree: 'none', cut: [], taken: [], gems: b.gems, gem0: gem0(b), items: b.items, conf: b.conf, extra: b.extra, lines: mods(b), first: b.first, hit: !!b.hit, squire: b.squire, say: say(C.own.moved, { c: cls }) }); };
@@ -502,7 +502,7 @@
   // what the address asks for: a skill worked out, a build with no skill yet, or the opening screen
   async function route(moved) {
     const w = where(); home = null; if (skills[w.slug]) return moved ? later(w.slug, w.code) : choose(w.slug, w.code); if (busy) return;
-    if (w.slug === 'own') { let s = null; try { if (w.code.length < 8000) s = own.unpack(JSON.parse(new TextDecoder().decode(await turnOver(Uint8Array.from(atob(w.code.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)), new DecompressionStream('deflate'))))); } catch (e) { /* said below */ } if (s) { setDraft(s); return; } leave(); state(C.own.badLink); return; }
+    if (w.slug === 'own') { let s = null; try { if (w.code.length < 8000) s = own.unpack(JSON.parse(new TextDecoder().decode(await turnOver(Uint8Array.from(atob(w.code.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)), new DecompressionStream('deflate'))))); } catch (e) { /* said below */ } if (s) { if (at) gone(); setDraft(s); return; } leave(); state(C.own.badLink); return; }
     if (moved) leave(); state(w.slug ? C.noSkill : '');
   }
   own = Q.own = window.WIW_OWN(Q); look = Q.look = window.WIW_LOOK(Q); mode(); drawKept(); const got = r => { if (!r.ok) throw Error(r.status); return r.json(); };

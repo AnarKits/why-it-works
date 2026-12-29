@@ -7,7 +7,7 @@
   'use strict';
   root.WIW_OWN = function (Q) { // Q: what calc.js lends
     const { $, el, button, say, C, num, list, plain, setOf, change, ASC, POINTS } = Q, T = C.own, who = $('c-who'), info = $('c-who-info');
-    let all = [], byId = new Map(), asc = [], classes = [], opened = false;
+    let all = [], byId = new Map(), asc = [], classes = [], opened = false, full = false;
     const text = x => String(x || '').replace(/[<>{}\u0000-\u001f\u200b-\u200f\u2028-\u202e]/g, '').slice(0, 60).trim();
 
     function ready(d) {
@@ -38,8 +38,8 @@
     function costOf(b, id) { const a = ascAt(b.asc), at = new Map(a.nodes.map(n => [n.id, n])); return road(at, a.nodes.find(n => n.t === 'AscendClassStart'), taken(b.asc, b.ascs).lit, id).filter(k => !at.get(k).free).length; }
     function rivals(id) { const a = ascAt(Q.cur().asc), at = new Map(a.nodes.map(n => [n.id, n])), gate = at.get(id).l.map(k => at.get(k)).find(n => n && n.one); return gate ? gate.l.filter(k => k !== id && at.get(k).free) : []; }
     function ascPress(id, choice) {
-      const b = Q.cur(), t = choice ? id + ':' + choice : String(id), had = b.ascs.find(x => plain(x) === id); if (!b.draft) return had !== undefined && String(had) === t ? Q.ascDrop(had)() : Q.ascTake(t)();
-      return change(z => { if (had !== undefined && String(had) === t) z.ascs = z.ascs.filter(x => x !== had); else { const off = rivals(id); z.ascs = z.ascs.filter(x => x !== had && !off.includes(plain(x))).concat(t); } });
+      const b = Q.cur(), t = choice ? id + ':' + choice : String(id), had = b.ascs.find(x => plain(x) === id), off = had === undefined ? rivals(id) : []; full = had === undefined && taken(b.asc, b.ascs.filter(x => !off.includes(plain(x))).concat(t)).cost > ASC; if (full) { card(); return; } if (!b.draft) return had !== undefined && String(had) === t ? Q.ascDrop(had)() : Q.ascTake(t)();
+      return change(z => { if (had !== undefined && String(had) === t) z.ascs = z.ascs.filter(x => x !== had); else { z.ascs = z.ascs.filter(x => x !== had && !off.includes(plain(x))).concat(t); } });
     }
     const wants = n => (n.need && !n.need.every(k => isOn(Q.cur(), k)) ? n.need.map(k => byId.get(k).n).join(', ') : '');
 
@@ -47,16 +47,17 @@
     const blank = (cls, name) => ({ draft: true, load: 0, level: 65, cls, asc: name, ascs: [], tree: 'none', x: { name: '', sets: { none: [] }, job: { class: cls } }, taken: [], cut: [], gems: [], extra: Q.NOEXTRA, lines: [], items: {}, bare: {}, own: {}, conf: {}, past: [] });
     const start = (cls, name) => { Q.draft(blank(cls, name)); };
     function pick(cls, name) {
+      if (Q.busy()) { sync(); return; } // the build on its way would land on another class's tree
       const b = Q.cur(); if (b && !b.draft) { if (b.mine) return; if (b.cls === cls) { if (b.asc !== name) change(z => Q.ascend(z, name, []).then(() => '')); return; } return Q.moveTo(cls, name); }
-      if (b && b.cls !== cls && (b.taken.length || b.ascs.length)) { const z = blank(cls, name), { past, ...was } = b; z.past = past.concat(Object.assign({ note: undefined, title: undefined }, was)); Q.draft(z); return; }
+      if (b && b.cls !== cls && (b.taken.length || b.ascs.length)) { const z = blank(cls, name), { past, for: old, ...was } = b; z.past = past.concat(Object.assign({ note: undefined, title: undefined }, was)); Q.draft(z); return; }
       if (b && b.cls === cls) { if (b.asc !== name) change(z => { z.asc = name; z.ascs = []; }); return; } start(cls, name);
     }
     function pickAt(i) { const a = asc[i]; if (a) pick(a.c, a.n); }
-    // the address of a build with no skill, and back. {k: class, a: [ascendancy, passives], p: passives, n: a name for it}
-    const packed = b => ({ k: b.cls, a: b.asc !== 'None' ? [b.asc].concat(b.ascs) : undefined, p: b.taken.flatMap(t => t.ids), n: b.title });
+    // the address of a build with no skill, and back. {k: class, a: [ascendancy, passives], p: passives, n: a name for it, m: its main skill and whether it can be counted here}
+    const packed = b => ({ k: b.cls, a: b.asc !== 'None' ? [b.asc].concat(b.ascs) : undefined, p: b.taken.flatMap(t => t.ids), n: b.title, m: b.main });
     function unpack(s) {
       const id = i => /^\d{1,6}(:\d)?$/.test(String(i)); if (!s || !classes.includes(s.k) || s.a !== undefined && !(Array.isArray(s.a) && s.a.length < 10 && ascAt(s.a[0]) && ascAt(s.a[0]).c === s.k && s.a.slice(1).every(id)) || !Array.isArray(s.p) || s.p.length > 130 || !s.p.every(id)) return null;
-      const b = blank(s.k, s.a ? s.a[0] : 'None'), web = webOf(s.k, b.asc), ids = s.p.filter(i => web.has(plain(i))), has = new Set(ids.map(plain)); if (ids.length !== s.p.length || has.size !== ids.length) return null; b.ascs = s.a ? s.a.slice(1).map(String) : []; if (ids.length) b.taken = [{ name: text(s.n) || T.points1, ids }]; if (s.n) { b.title = text(s.n); if (!ids.length) b.note = T.noTree; }
+      const b = blank(s.k, s.a ? s.a[0] : 'None'), web = webOf(s.k, b.asc), ids = s.p.filter(i => web.has(plain(i))), has = new Set(ids.map(plain)); if (ids.length !== s.p.length || has.size !== ids.length) return null; b.ascs = s.a ? s.a.slice(1).map(String) : []; if (taken(b.asc, b.ascs).cost > ASC) return null; if (ids.length) b.taken = [{ name: text(s.n) || T.points1, ids }]; if (s.n) { b.title = text(s.n); const m = Array.isArray(s.m) && text(s.m[0]) ? [text(s.m[0]), s.m[1] ? 1 : 0] : undefined; b.main = m; b.note = [m ? say(m[1] ? T.itsMain : T.noMain, { a: m[0] }) : '', ids.length ? '' : T.noTree].filter(Boolean).join(' '); }
       const seen = new Set(), ring = Array.from(web.values()).filter(n => n.start).map(n => n.id); while (ring.length) web.get(ring.pop()).l.forEach(k => { if (has.has(k) && !seen.has(k)) { seen.add(k); ring.push(k); } }); return seen.size === has.size ? b : null; // every point has a way to it
     }
 
@@ -68,8 +69,8 @@
     }
     function card() {
       const b = Q.cur(); $('c-who-say').hidden = !!b; info.hidden = !b; if (!b) return; const cls = b.mine ? b.o.class : b.cls; info.textContent = '';
-      if (b.title) info.appendChild(el('h3', null, b.title)); const n = setOf(b).length; if (b.draft) { info.appendChild(el('p', 'own-n' + (n > POINTS ? ' is-cost' : ''), say(n > POINTS ? T.over : T.spent, { n, all: POINTS, over: n - POINTS }))); const c = spentOf(b); if (b.asc !== 'None') info.appendChild(el('p', 'own-n' + (c > ASC ? ' is-cost' : ''), say(c > ASC ? T.ascOver : T.ascSpent, { n: c, all: ASC, over: c - ASC }))); }
-      if (b.draft) info.appendChild(el('p', 'calc-say', n || b.ascs.length ? T.next : T.how)); if (b.note) info.appendChild(el('p', 'calc-say', b.note));
+      if (b.title) info.appendChild(el('h3', null, b.title)); const n = setOf(b).length; if (b.draft) { info.appendChild(el('p', 'own-n' + (n > POINTS ? ' is-cost' : ''), say(n > POINTS ? T.over : T.spent, { n, all: POINTS, over: n - POINTS }))); const c = spentOf(b); if (b.asc !== 'None') info.appendChild(el('p', 'own-n' + (c > ASC ? ' is-cost' : ''), say(c > ASC ? T.ascOver : T.ascSpent, { n: c, all: ASC, over: c - ASC }))); } if (full) info.appendChild(el('p', 'own-n is-cost', say(T.ascFull, { all: ASC }))); full = false;
+      if (b.draft) { if (!b.main) info.appendChild(el('p', 'calc-say own-next', n || b.ascs.length ? T.next : T.how)); info.appendChild(el('p', 'calc-say own-wait', T.wait)); } if (b.note) info.appendChild(el('p', 'calc-say', b.note));
       const main = all.filter(o => o.a === undefined && o.v && o.v[cls]).map(o => [o, as(o, cls)]), home = ascAt(b.asc), its = home && home.twin !== undefined ? home.nodes.filter(o => o.was) : [];
       if (main.length) { const d = el('details', 'own-swaps'), u = el('ul'); d.open = opened; d.addEventListener('toggle', () => { opened = d.open; }); d.appendChild(el('summary', null, say(main.length === 1 ? T.swaps1 : T.swaps, { n: main.length, c: cls }))); main.sort((x, y) => (y[0].t === 'Notable') - (x[0].t === 'Notable')).forEach(([o, now]) => { const li = el('li'), x = button('', () => Q.picture.show(o.id), 'calc-free'); x.appendChild(el('b', null, now.n)); x.appendChild(el('span', null, now.n === o.n ? T.sameName : say(T.wasName, { a: o.n }))); li.appendChild(x); u.appendChild(li); }); d.appendChild(u); info.appendChild(d); }
       if (its.length) info.appendChild(el('p', 'calc-say', say(T.twin, { n: its.length, a: b.asc, b: asc[home.twin].n })));
@@ -92,6 +93,7 @@
         $('c-pass-n').textContent = has.length ? say(T.list, { n: l.length, m: rest }) : T.listNone; l.forEach(n => on.appendChild(row(n, list(n.sd), n.t === 'Notable' ? '' : C.map.kind[n.t], act(C.map.off, n.n, () => Q.picture.act(n.id), 'pass-' + n.id))));
         const home = ascAt(b.asc); $('c-pass-asc-h').hidden = !home || !b.draft; if (!home || !b.draft) return; $('c-pass-asc-h').textContent = say(T.ascList, { a: b.asc });
         home.nodes.filter(n => (n.t === 'Notable' || n.free) && !n.one || n.o).forEach(n => { const yes = isOn(b, n.id), c = yes ? 0 : costOf(b, n.id), need = wants(n), now = b.ascs.find(x => plain(x) === n.id); const li = row(n, n.o ? [] : n.sd, yes ? C.ascTaken : need ? say(T.needs, { list: need }) : c ? say(c === 1 ? C.point : C.cost, { n: c }) : T.free, n.o || need && !yes ? null : act(yes ? C.map.off : C.map.take, n.n, () => ascPress(n.id), 'asc-' + n.id));
+          if (!yes && c > ASC - spentOf(b) && !rivals(n.id).length) li.querySelectorAll('.own-act').forEach(x => { x.disabled = true; x.title = say(T.ascFull, { all: ASC }); });
           if (n.o) { const d = el('div', 'own-choices'); n.o.forEach(([name, sd], i) => { const x = button(name, () => ascPress(n.id, i + 1), 'btn own-act'); x.dataset.k = 'asc-' + n.id + i; x.title = sd.join('. '); x.setAttribute('aria-pressed', now === n.id + ':' + (i + 1) ? 'true' : 'false'); d.appendChild(x); }); li.firstChild.appendChild(d); } a.appendChild(li); });
       });
     }

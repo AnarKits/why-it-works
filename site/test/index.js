@@ -1885,3 +1885,30 @@ test('calculator: a skill on another class starts where that class starts, and i
   const e = await calcEngine(), x = CALC['gas-arrow'], plan = JSON.parse(fs.readFileSync(path.join(DATA, 'planner-ids.json'), 'utf8'))['gas-arrow-infiltrator']; e.job(Object.assign({}, x.job, { class: 'Shadow' }), 65);
   const [bare, full] = e.ask({ cmd: 'eval', sets: [[], plan] }); assert.ok(bare.d > 0 && full.d > 2 * bare.d, `${bare.d} to ${full.d}`);
 });
+
+// own.js and look.js on a page made of stand-ins: enough to hold what they decide, not how it looks
+function ownBench() {
+  const node = () => ({ hidden: false, value: '', textContent: '', dataset: {}, options: [], appendChild() {}, addEventListener() {}, setAttribute() {}, focus() {}, querySelector: () => null, querySelectorAll: () => [], classList: { add() {}, remove() {}, toggle() {} } }), ids = {}, $ = id => ids[id] || (ids[id] = node());
+  const C = require('../templates/words').CALC, window = {}, state = { cur: null, busy: false }, plain = i => +String(i).split(':')[0];
+  vm.runInNewContext(fs.readFileSync(path.join(OUT, 'assets/calc/own.js'), 'utf8'), { window, document: { createElement: node }, Option: function () { return node(); } });
+  const Q = { $, el: node, button: node, say: (t, o) => String(t).replace(/\{(\w+)\}/g, (_, k) => o[k]), C, num: String, list: l => Array.from(l || []), plain, setOf: b => b.taken.flatMap(t => t.ids), ASC: 8, POINTS: 88, NOEXTRA: {}, picture: {}, cur: () => state.cur, at: () => null, busy: () => state.busy, web: () => null, paint() {}, change: f => { state.changed = (state.changed || 0) + 1; f(state.cur); }, draft: d => { state.cur = d; } };
+  const own = window.WIW_OWN(Q); own.ready(JSON.parse(fs.readFileSync(path.join(OUT, 'assets/calc/tree.json'), 'utf8'))); return { own, state };
+}
+test('a build of your own: its address brings it back, and a broken or impossible one is turned away', () => {
+  const { own } = ownBench(), cards = [...html['builds.html'].matchAll(/href="index\.html#own~([\w-]+)"/g)].map(m => unzip(m[1])); assert.ok(cards.length >= 5);
+  for (const s of cards) { const b = own.unpack(s); assert.ok(b, s.n); assert.deepStrictEqual(JSON.parse(JSON.stringify(own.packed(b))), JSON.parse(JSON.stringify(Object.assign({}, s, { a: s.a.map(String), p: s.p }))), s.n); assert.ok(own.spentOf(b) <= 8, s.n); }
+  const good = cards.find(s => s.p.length); for (const bad of [null, {}, { k: 'Nobody', p: [] }, { k: good.k, p: 'x' }, { k: good.k, p: [good.p[good.p.length - 1]].concat([999999]) }, { k: good.k, a: ['Titan'], p: [] }, { k: good.k, p: good.p.concat(good.p[0]) }, { k: good.k, p: [good.p[Math.floor(good.p.length / 2)]] }]) assert.strictEqual(own.unpack(bad), null, JSON.stringify(bad));
+  const i = TREE.asc.findIndex(a => a.n === 'Deadeye'), all = TREE.nodes.filter(n => n.a === i && n.t === 'Notable').map(n => String(n.id)); assert.strictEqual(own.unpack({ k: 'Ranger', a: ['Deadeye', ...all.slice(0, 8)], p: [] }), null, 'more than 8 ascendancy points');
+});
+test('a build of your own: no more than 8 ascendancy points, another class can be undone, and nothing is picked while something loads', () => {
+  const { own, state } = ownBench(), i = TREE.asc.findIndex(a => a.n === 'Deadeye'); own.pick('Ranger', 'Deadeye'); for (const n of TREE.nodes.filter(n => n.a === i && n.t === 'Notable')) own.ascPress(n.id);
+  assert.strictEqual(own.spentOf(state.cur), 8); const was = state.cur; was.for = 'Ranger|Deadeye'; own.pick('Witch', 'Lich'); assert.strictEqual(state.cur.cls, 'Witch'); const back = state.cur.past[state.cur.past.length - 1]; assert.strictEqual(back.cls, 'Ranger'); assert.strictEqual(back.ascs.length, was.ascs.length); assert.ok(!('for' in back), 'the tree on show is drawn again for the class it goes back to');
+  state.busy = true; own.pick('Warrior', 'Titan'); assert.strictEqual(state.cur.cls, 'Witch');
+});
+test('a pick is only called wasted for wording the sums can judge', () => {
+  const src = fs.readFileSync(path.join(OUT, 'assets/calc/look.js'), 'utf8'), from = src.indexOf('MAYBE = '), to = src.indexOf(', rank = '); assert.ok(from > 0 && to > from);
+  const Q = { RECOVERS: /regenerat|leech/i, picture: { fixed: () => false }, at: () => ({ mine: false }) }, can = new Function('Q', 'ASKS', 'const ' + src.slice(from, to) + '; return can;')(Q, /if you |chance to/i);
+  for (const l of ['20% increased Spell Damage', '30% increased Spell Damage while wielding a Martial Weapon', '12% increased Fire Damage', '10% increased Cast Speed']) assert.ok(can([l]), l);
+  for (const l of ['20% increased maximum Mana', '30% increased Damage against Rare and Unique Enemies', '20% increased Thorns damage', '30% increased Armour', '16% increased maximum Energy Shield', 'Allies in your Presence deal 20% increased Damage', '40% increased Critical Damage Bonus if you haven\u2019t dealt a Critical Hit Recently']) assert.ok(!can([l]), l);
+  assert.ok(!can([]));
+});

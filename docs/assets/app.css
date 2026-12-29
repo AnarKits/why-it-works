@@ -1307,3 +1307,8 @@ input[type="checkbox"] { accent-color: var(--violet); }
   .calc-map.is-full .own-pick { display: none; } .calc.is-bare .cx-open { display: none; } .tcard .tcard-main { grid-template-columns: 84px minmax(0, 1fr) auto; }
 }
 html:not(.js) #c-in, html:not(.js) #c-start { display: none; } .calc-noscript { margin: var(--s6) 0; }
+.own-wait, .is-busy .own-next, .is-busy.is-draft #c-mode { display: none; } .is-busy .own-wait { display: block; }
+main:has(.calc-map.is-full) { view-transition-name: none; } /* a named part of the page stacks by itself, and the full tree has to lie over the bar */
+.cx-held-foot { padding: var(--s3) var(--s4); }
+.cx-gearrow { align-content: center; }
+.is-busy.is-draft #c-who { opacity: .6; pointer-events: none; }

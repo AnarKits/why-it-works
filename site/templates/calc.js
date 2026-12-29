@@ -105,6 +105,6 @@ function openBuild(b, site) {
   const main = by(b.play.main), a = [b.asc, ...ids];
   if (main && plan) { const L = main[1].job.levels['65'], mine = site.wears[b.slug] || {}, i = Object.fromEntries(Object.entries(mine).filter(([k, raw]) => (L.items || {})[k] !== raw && !(k === 'Weapon 2' && raw === mine['Weapon 1'] && plan.map(String).includes(GIANT)))), own = main[1].job.steps ? main[1].job.steps.filter(y => y.kind === 'support').map(y => y.name) : []; return `index.html#${main[0]}~65.${packed({ k: b.cls, n: b.name, t: 'none', p: [[b.name, plan.map(String)]], a, g: (b.play.gems.length ? b.play.gems : own).slice(0, 5), i, l: [...(L.mods || []), '+135% to all Elemental Resistances'] })}`; }
   const slug = best && site.calc[best.slug] && site.calc[best.slug].job.class === b.cls ? best.slug : ''; if (slug) return openAt(site.calc, slug, 'hard', b.asc, best.ids, b.name);
-  return `index.html#own~${packed({ k: b.cls, a, p: (plan || []).map(String), n: b.name })}`;
+  return `index.html#own~${packed({ k: b.cls, a, p: (plan || []).map(String), n: b.name, m: [b.play.main, main ? 1 : 0] })}`;
 }
 module.exports = { calcPage, openAt, openBuild };
