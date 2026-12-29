@@ -1077,7 +1077,7 @@ def own_class(b, k):
 def ascendancy_adds(b, sums):
     """What each ascendancy passive of a build adds to its worked skills, in whole percent, less what the passives on the way add."""
     worked = [(x['name'], re.sub(r'[^a-z0-9]+', '-', x['name'].lower().replace("'", ''))) for x in b['parts']]
-    worked = [(n, k) for n, k in worked if own_class(b, k)]
+    worked = [(n, k) for n, k in worked if own_class(b, k)] if b.get('sums', True) else []  # sums: false, a build we have only the shape of
     shown = {x['name']: x for x in b['nodes']}
     for name, k in worked:
         d = sums.get(k)
@@ -1097,7 +1097,7 @@ def ascendancy_adds(b, sums):
 
 def why_rests(b):
     """What a build page says of why the build works stands on lines of the game's own text. A line the game no longer prints stops the run."""
-    for name, line in b['why'].pop('rests'):
+    for name, line in (b.pop('why', None) or {}).get('rests', []):
         said = [' '.join(re.sub(r'\[gem level \d+\] ', '', l) for l in p['lines']) for p in BY.get(name, [])]
         said += [' '.join(TERMS.get(name, []))]
         said += [l for t in (b['words'].get(name) or {}).get('tabs') or [] for l in t[1]]
@@ -1107,6 +1107,8 @@ def why_rests(b):
 def make_builds():
     """data/builds.json: the builds people play, as content/builds/builds.json lists them, with the game's own words for each part."""
     d = J('content', 'builds', 'builds.json')
+    play = J('content', 'builds', 'play.json')['builds']
+    assert sorted(play) == sorted(b['slug'] for b in d['builds']), 'content/builds/play.json and builds.json name different builds'
     tried_sum = {q['id']: q for q in (J('data', 'sums', 'ascendancy', f) for f in sorted(os.listdir(os.path.join(ROOT, 'data', 'sums', 'ascendancy'))))}
     for b in d['builds']:
         w = {}
@@ -1120,6 +1122,8 @@ def make_builds():
                 continue
             # tier 0: no gem of it drops. A passive of this ascendancy or an item gives it.
             src = [q for q in PIECES if q['kind'] in ('ascendancy', 'unique') and q.get('ascendancy') in (None, b['asc']) and any(l.startswith('Grants Skill') and l.endswith(x['name']) for l in q['lines'])]
+            if not src and not b.get('sums', True):
+                continue  # a trap weapon gives it: its base isn't on our list of pieces
             assert len(src) == 1, ('not a gem, and no one source of it found', b['slug'], x['name'], [q['name'] for q in src])
             q = src[0]
             x['from'] = {'name': q['name'], 'item': q['kind'] == 'unique'}
@@ -1128,6 +1132,18 @@ def make_builds():
             p = next((q for q in BY.get(x['name'], []) if q['kind'] == 'ascendancy' and q['ascendancy'] == b['asc']), None)
             assert p, ('not a passive of this ascendancy', b['slug'], x['name'])
             w[x['name']] = {'name': x['name'], 'kind': 'Ascendancy passive', 'sub': b['asc'], 'lines': p['lines']}
+        # how it plays: every skill in the loop, every support gem and item must be in the game
+        y = b['play'] = play[b['slug']]
+        y.pop('check')
+        for n in y['loop']['pack'] + y['loop']['boss'] + y.get('gives', []):
+            p = piece(n, ('skill',)) or piece(n, ('ascendancy',))
+            assert p, ('in the loop and not in the game', b['slug'], n)
+            w.setdefault(n, card_of(p) if p['kind'] == 'skill' else {'name': n, 'kind': 'Ascendancy passive', 'sub': b['asc'], 'lines': p['lines']})
+        for n, kind in [(n, 'support') for n in y['gems']] + [(n, 'unique') for n in y['items']]:
+            p = piece(n, (kind,))
+            assert p, ('no such ' + kind, b['slug'], n)
+            w[n] = card_of(p) if kind == 'unique' else {'name': n, 'kind': 'Support gem', 'sub': None, 'lines': p['lines']}
+            assert w[n]['lines'], ('no wording for', n)
         b['words'] = w
         why_rests(b)
         ascendancy_adds(b, tried_sum)
@@ -1135,7 +1151,7 @@ def make_builds():
         b['onTree'] = []
         for y in b['parts']:
             k = re.sub(r'[^a-z0-9]+', '-', y['name'].lower().replace("'", ''))
-            if not b['nodes'] or not own_class(b, k) or not os.path.exists(os.path.join(ROOT, 'data', 'sums', 'treeasc', k + '.json')):
+            if not b.get('sums', True) or not b['nodes'] or not own_class(b, k) or not os.path.exists(os.path.join(ROOT, 'data', 'sums', 'treeasc', k + '.json')):
                 continue
             q, full = J('data', 'sums', 'treeasc', k + '.json'), J('data', 'sums', 'tree', k + '.json')['plans'][0]['figures']['d']
             assert q['ascendancy'] == b['asc'] and abs(q['before']['d'] - full) < 1e-6 * full and sorted(q['names'] + list(q['over'])) == sorted(x['name'] for x in b['nodes']), ('run run-treeasc.sh again', k)

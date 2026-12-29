@@ -324,12 +324,11 @@
     $('c-link-say').textContent = ''; $('c-pob-code').hidden = true; const b = at; b.key = keyOf(b);
     $('c-name').textContent = b.squire ? say(C.squireName, { a: b.x.name }) : b.x.name; $('c-mark').textContent = ''; $('c-mark').appendChild(mark('gem', b.x.type)); $('c-lv').hidden = !!b.mine; if (doc.activeElement !== $('c-level') || !typing) $('c-level').value = b.level; $('c-own').hidden = $('c-keep').hidden = !b.mine; $('c-vs').hidden = false;
     const now = rateOf(b, b.now), first = rateOf(b, b.start), p = RATE.plan(b.x, b.now), q = RATE.plan(b.x, b.start);
-    const tier = $('c-tier'), pic = $('c-star'), line = $('c-starline-tier'); tier.textContent = pic.textContent = line.textContent = ''; $('c-starline').hidden = !!(b.mine || b.x.est || b.squire);
+    const tier = $('c-tier'), pic = $('c-star'); tier.textContent = pic.textContent = ''; $('c-starline').hidden = !!(b.mine || b.x.est || b.squire);
     if (b.x.est) guess(b); else if (b.level !== 65 && !b.mine) pic.appendChild(el('p', 'panel-line', C.tierAt));
     else if (now.skip) { if (!b.mine) pic.appendChild(el('p', 'panel-line', now.bare ? now.skip : say(C.noTier, { why: now.skip }))); }
     else {
-      const t = el('span', 'tier'); t.appendChild(el('b', null, now.tier)); tier.appendChild(t); line.textContent = now.tier; t.appendChild(el('span', null, C.starLine));
-      if (now.floor) t.appendChild(el('span', null, 'at least'));
+      tier.appendChild(el('span', 'rated-good', C.starLine));
       pic.appendChild(doc.importNode(new DOMParser().parseFromString(star(b.x.name, now, { size: 280, names: true, white: b.touched ? first : null }), 'text/html').body.firstChild, true)); if (b.touched) pic.appendChild(el('p', 'panel-line', C.dashed));
     }
     $('c-hit').hidden = !b.x.est || b.x.est.hits.length < 2; $('c-est').hidden = !b.x.est && (!!b.mine || b.touched); if (!b.x.est) { $('c-est').textContent = ''; $('c-est').appendChild(el('p', 'panel-line', say(C.example, { n: b.level }) + (b.level < 41 ? ' ' + C.twoGems : ''))); }
@@ -337,9 +336,9 @@
     const need = [['str', 'rs'], ['dex', 'rd'], ['int', 'ri']].filter(k => b.now[k[1]] > b.now[k[0]]).map(k => `${num(b.now[k[1]] - b.now[k[0]])} ${C.attributes[k[0]]}`);
     $('c-lack').hidden = !need.length || !!b.squire; const worse = [['str', 'rs'], ['dex', 'rd'], ['int', 'ri']].some(k => Math.max(0, b.now[k[1]] - b.now[k[0]]) > Math.max(0, b.start[k[1]] - b.start[k[0]]) + 0.5); $('c-lack').textContent = need.length ? say(worse ? C.lack : C.lackFirst, { list: need.join(', ') }) : ''; $('c-lack').classList.toggle('is-cost', worse);
     $('c-reset').hidden = $('c-from').hidden = !b.touched; $('c-undo').hidden = !b.past.length; $('c-link').hidden = !!b.mine;
-    $('c-basis').textContent = b.mine ? [b.now.minion ? C.mineMinion : pageOf(b) && pageOf(b).pob === 'other' ? say(C.mineOther, { a: b.x.name }) : '', b.now.boost && say(C.mineBoost, { n: percent(1, b.now.boost) })].filter(Boolean).join(' ') : b.squire ? C.squire : b.level !== 65 || now.skip || first.skip || now.tier === first.tier ? '' : say(C.moved, { a: first.tier, b: now.tier }); $('c-basis').hidden = !$('c-basis').textContent;
+    $('c-basis').textContent = b.mine ? [b.now.minion ? C.mineMinion : pageOf(b) && pageOf(b).pob === 'other' ? say(C.mineOther, { a: b.x.name }) : '', b.now.boost && say(C.mineBoost, { n: percent(1, b.now.boost) })].filter(Boolean).join(' ') : b.squire ? C.squire : ''; $('c-basis').hidden = !$('c-basis').textContent;
     const bar = $('c-bar'); bar.hidden = false; bar.textContent = '';
-    if (!now.skip && b.level === 65) bar.appendChild(el('b', null, now.tier)); bar.appendChild(el('span', null, `${damageName(b)} ${num(b.now.d)}`)); if (b.touched) bar.appendChild(el('span', way(b.start.d, b.now.d), percent(b.start.d, b.now.d))); if (b.touched && percent(q.alive, p.alive) !== C.same) { bar.appendChild(el('span', null, C.barAlive)); bar.appendChild(el('span', way(q.alive, p.alive), percent(q.alive, p.alive))); }
+    bar.appendChild(el('span', null, `${damageName(b)} ${num(b.now.d)}`)); if (b.touched) bar.appendChild(el('span', way(b.start.d, b.now.d), percent(b.start.d, b.now.d))); if (b.touched && percent(q.alive, p.alive) !== C.same) { bar.appendChild(el('span', null, C.barAlive)); bar.appendChild(el('span', way(q.alive, p.alive), percent(q.alive, p.alive))); }
     if (web) picture.draw(); drawTree(); picture.asc(); show(); lock();
   }
   // a skill with no page: what is counted, on what, and what the engine leaves out. Said beside the figures, because nobody has checked them

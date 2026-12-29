@@ -1,0 +1,38 @@
+/*
+  buildscore.js: scores a build out of what it does (content/builds/play.json), and gives it a tier.
+
+  Every score starts from the same place and goes up or down two points for each sign, so anyone can count it again.
+  The tier rests on the three scores that win fights: Mapping, Bossing and Survival. Being easy or cheap is shown and never lifts a tier.
+*/
+'use strict';
+
+const AXES = ['map', 'boss', 'alive', 'ease', 'cost'], FIGHT = ['map', 'boss', 'alive'];
+const START = 4, STEP = 2;
+const SIGNS = {
+  map: { pack: 1, chain: 1, away: 1, setup: -1 },
+  boss: { burst: 1, keeps: 1, amp: 1, gaps: -1, ramp: -1 },
+  alive: { pool: 1, armour: 1, heals: 1, away: 1, thin: -1, 'hard-weak': -1 },
+  cost: { plain: 1, dear: -1 },
+};
+// [tier, average of the three, least of the three, needs proof]
+const TIERS = [['S+', 9, 8, true], ['S', 8, 6, true], ['A', 7, 4, false], ['B', 6, 4, false], ['C', 5, 2, false], ['D', 0, 0, false]];
+const PLAYED = 2; // percent of the ladder: under this too few play it to call it proven
+const clamp = v => Math.max(1, Math.min(10, v));
+const LADDER = { strong: 1, usual: 0, weak: -1 };
+
+function score(p, pct) {
+  const sum = (axis, from) => (p[axis] || []).reduce((a, k) => { if (!(k in SIGNS[axis])) throw new Error(`no such sign: ${axis} ${k}`); return a + STEP * SIGNS[axis][k]; }, from);
+  const L = p.ladder || {};
+  const scores = {
+    map: clamp(sum('map', START)), boss: clamp(sum('boss', START)),
+    alive: clamp(sum('alive', START) + STEP * (LADDER[L.hard] || 0)),
+    ease: clamp(10 - 1.5 * (p.loop.boss.length - 1) - 1.5 * p.swaps),
+    cost: clamp(sum('cost', 6) + STEP * (LADDER[L.solo] || 0)),
+  };
+  const avg = FIGHT.reduce((a, k) => a + scores[k], 0) / 3, least = Math.min(...FIGHT.map(k => scores[k]));
+  const proven = L.top !== 'weak' && pct >= PLAYED;
+  const i = TIERS.findIndex(t => avg >= t[1] - 1e-9 && least >= t[2] && (!t[3] || proven));
+  return { scores, avg, least, proven, tier: TIERS[i][0] };
+}
+
+module.exports = { score, AXES, FIGHT, SIGNS, TIERS, START, STEP, PLAYED };

@@ -104,7 +104,7 @@ main.wrap { padding-top: var(--s4); padding-bottom: var(--s6); }
 @media (min-width: 720px) { .bar-how { display: inline-block; margin-left: auto; padding: 9px 0; font: 400 13px/18px var(--sans); color: var(--text-2); white-space: nowrap; } }
 .bar-builds { font: 400 13px/18px var(--sans); color: var(--text-2); white-space: nowrap; padding: 13px 0; }
 .bar-tiers { font: 400 13px/18px var(--sans); color: var(--text-2); white-space: nowrap; padding: 13px 0; }
-@media (min-width: 720px) { .bar-tiers { margin-left: auto; } .bar-tiers ~ .bar-how { margin-left: 0; } }
+@media (min-width: 720px) { .bar-builds { margin-left: auto; } .bar-tiers ~ .bar-how { margin-left: 0; } }
 .search-box { position: relative; }
 .search input { width: 100%; height: 44px; padding: 0 var(--s4); background: var(--well); border: 1px solid var(--edge); border-radius: var(--r1); }
 .search input::placeholder { color: var(--text-3); opacity: 1; }
@@ -1178,3 +1178,33 @@ h1 .is-unique { color: var(--unique-text); }
 .breaks { list-style: none; margin: 0; padding: var(--s2) var(--s4) var(--s4); }
 .breaks li { max-width: 76ch; padding: var(--s2) 0; color: var(--text-2); }
 .breaks b { font-weight: 600; color: var(--text); }
+
+/* ---------- a build at a glance ---------- */
+.glance { display: grid; grid-template-columns: minmax(0, 1fr); }
+.glance-star { position: relative; padding: var(--s4); } .glance-star .star { margin: 0 auto; }
+.glance-star .rated-tier a { text-decoration: none; } .glance-star .rated-tier .tier b { font-size: 64px; line-height: 56px; }
+.glance-say { padding: var(--s4); display: grid; row-gap: var(--s5); align-content: center; }
+.glance h3 { font: 600 13px/18px var(--sans); color: var(--text-3); }
+.loop ol { list-style: none; display: flex; flex-wrap: wrap; gap: var(--s3) 26px; margin: 6px 0 0; padding: 0; }
+.loop li { position: relative; display: flex; align-items: center; min-height: 38px; padding: 0 var(--s4); background: var(--raise); border: 1px solid var(--line); border-radius: var(--r1); font: 500 15px/22px var(--sans); }
+.loop li:not(:last-child)::after { content: ""; position: absolute; right: -16px; top: 50%; width: 7px; height: 7px; margin-top: -4px; border: solid var(--text-2); border-width: 2px 2px 0 0; transform: rotate(45deg); }
+.good-bad { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
+.chips { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 0; padding: 0; }
+.chips li { padding: 2px 8px; border: 1px solid var(--line); border-radius: var(--r1); font: 400 14px/20px var(--sans); color: var(--text); }
+.chips.is-good li { border-left: 3px solid var(--gain); } .chips.is-bad li { border-left: 3px solid var(--cost); }
+.glance-facts { display: grid; grid-template-columns: minmax(0, 1fr); border-top: 1px solid var(--line); }
+.glance-facts > div { padding: var(--s3) var(--s4); border-bottom: 1px solid var(--line); }
+.glance-facts dt { font: 400 13px/18px var(--sans); color: var(--text-3); } .glance-facts dd { font: 500 15px/21px var(--sans); }
+.glance-facts > div:last-child { border-bottom: 0; }
+.take .chips { margin: 0; } .take { padding: var(--s3) var(--s4); }
+.fold > summary { display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: 0 var(--s4); cursor: pointer; list-style: none; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary h2, .fold > summary h3 { font: 600 14px/20px var(--sans); color: var(--text); } .fold > summary h2::before, .fold > summary h3::before { content: "+"; display: inline-block; width: 18px; color: var(--text-2); } .fold[open] > summary h2::before, .fold[open] > summary h3::before { content: "\2212"; }
+.fold > summary:hover { background: var(--raise); } .fold[open] > summary { border-bottom: 1px solid var(--line); }
+.fold > .panel { border-width: 0 0 1px; border-radius: 0; }
+.build-notes { list-style: none; margin: 0; padding: 0; display: grid; row-gap: var(--s3); } .build-notes b { font-weight: 600; }
+.home-top .tcard-s, .tiers .tcard-s { font: 500 24px/28px "Alegreya SC", Georgia, serif; color: var(--text); }
+.tl-tier .tcard-s { display: none; }
+@media (max-width: 479px) { .glance-facts > div { display: grid; grid-template-columns: 110px minmax(0, 1fr); padding: 6px var(--s4); } .glance-facts dd { font-size: 14px; line-height: 20px; } }
+@media (min-width: 480px) { .glance-facts, .good-bad { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 900px) { .glance { grid-template-columns: 330px minmax(0, 1fr); } .glance-facts { grid-column: 1 / -1; grid-template-columns: repeat(4, minmax(0, 1fr)); } .glance-facts > div { border-bottom: 0; } }

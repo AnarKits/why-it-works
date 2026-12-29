@@ -29,7 +29,7 @@
     {
      "name": "Snipe",
      "share": 65,
-     "text": "For bosses. A charged shot that consumes Freeze for a bigger explosion, so freeze first.",
+     "text": "For bosses. A charged shot that spends Freeze on a bigger explosion.",
      "early": false
     },
     {
@@ -51,7 +51,7 @@
      "share": null
     }
    ],
-   "weapon": "A bow and a quiver.",
+   "weapon": "A bow and a quiver",
    "older": {
     "kept": true,
     "text": "Yes. It was on a list of the best endgame builds for 0.5, and the same site calls it still the main Deadeye build in 1.0. It did lose something: Ice Shot’s shards are now 7 at every gem level, where they were 8 to 11 from gem level 9.",
@@ -139,14 +139,14 @@
     {
      "name": "Infernal Cry",
      "share": 60,
-     "text": "A warcry. It strengthens your next melee attacks, and used near the pillars it shatters them.",
+     "text": "A warcry: it strengthens your next attacks and shatters the pillars.",
      "early": false,
      "say": "That is an attack it has empowered, on a boss. It adds Fire damage, and Brutality II in our steps halves that, so it does less here than you would think."
     },
     {
      "name": "Forge Hammer",
      "share": 31,
-     "text": "A thrown hammer that slams where it lands. Fewer Titans use it now than two weeks before.",
+     "text": "A thrown hammer that slams where it lands.",
      "early": false
     }
    ],
@@ -172,7 +172,7 @@
      "share": null
     }
    ],
-   "weapon": "A two-handed mace. Our sums use one.",
+   "weapon": "A two-handed mace",
    "older": {
     "kept": true,
     "text": "Yes, going by the guides: one for this same pairing is titled for 0.5, and Sunder is still what most Titans use in 1.0. We have its title and date only, and haven’t read it.",
@@ -250,7 +250,7 @@
     {
      "name": "Contagion",
      "share": 45,
-     "text": "Cast it first. When the enemy dies, it spreads itself and your other Chaos damage to enemies nearby.",
+     "text": "Cast it first. When the enemy dies, it spreads itself and Essence Drain.",
      "early": false
     },
     {
@@ -290,7 +290,7 @@
      "say": "That is a cast with a Power Charge to spend. Our steps give you none."
     }
    ],
-   "weapon": "We don’t know what most of them hold. Our Essence Drain sums use a staff.",
+   "weapon": "A staff",
    "older": {
     "kept": true,
     "text": "Yes, going by the guides: the pairing has a Lich guide on the official forum titled for 0.3, and it is still played in 1.0, though by fewer people than the other builds here. We have the guide’s title only. What 1.0 changed in it, we haven’t checked.",
@@ -377,7 +377,7 @@
     {
      "name": "Sandblast",
      "share": 79,
-     "text": "Your hits build Glory. At full Glory, a disk of sand circles you and grinds down whatever is near. With the support gem Eroding Sands it breaks Armour too, which is what the gains here count.",
+     "text": "A disk of sand that grinds down whatever is near. With Eroding Sands it breaks Armour too.",
      "early": false
     },
     {
@@ -410,7 +410,7 @@
      "share": null
     }
    ],
-   "weapon": "Two two-handed swords, on 64% of them.",
+   "weapon": "Two two-handed swords",
    "older": {
     "kept": false,
     "text": "None to look for. The Duelist class was added in 1.0, so nobody could play this before.",
@@ -521,7 +521,7 @@
      "share": null
     }
    ],
-   "weapon": "Two daggers, on 42% of them. A bow is on 23%.",
+   "weapon": "Two daggers",
    "older": {
     "kept": false,
     "text": "None that we found. Every dagger guide we saw listed for it is for 1.0.",
@@ -588,13 +588,13 @@
     {
      "name": "Gas Arrow",
      "share": 66,
-     "text": "A cloud of poison gas. The blast when a Detonator skill hits it is most of the damage. None of the skills below is one by itself, so add Fire Trap until you have Leave No Trace.",
+     "text": "A cloud of poison gas. Setting it off is most of the damage. Add Fire Trap to do that until you have Leave No Trace.",
      "early": false
     },
     {
      "name": "Blazing Vortex",
      "share": 67,
-     "text": "A fiery whirl on the ground that burns and slows what stands in it. By its text, an arrow you shoot into it comes back out as a ring of copies.",
+     "text": "A fiery whirl on the ground that burns and slows what stands in it.",
      "early": false
     },
     {
@@ -628,7 +628,7 @@
      "share": null
     }
    ],
-   "weapon": "A bow and quiver, on 40% of them. A bow and a wand is on 26%.",
+   "weapon": "A bow and a quiver",
    "older": {
     "kept": false,
     "text": "None to look for. The Shadow class was added in 1.0, so nobody could play this before.",
@@ -714,12 +714,12 @@
     {
      "name": "Charged Slash",
      "share": 67,
-     "text": "A lightning slash with a sword. This share is older than the weapon figures below, and more than half now carry a sceptre, so expect it to have fallen.",
+     "text": "A lightning slash with a sword, for Knights who fight beside their squire.",
      "early": true
     }
    ],
    "nodes": [],
-   "weapon": "A sceptre and a shield, on 53% of Knights. Two swords are on 19%.",
+   "weapon": "A sceptre and a shield",
    "older": {
     "kept": false,
     "text": "None to look for. The Duelist class was added in 1.0, so nobody could play this before.",
@@ -820,7 +820,7 @@
      "share": null
     }
    ],
-   "weapon": "A crossbow, on 74% of them.",
+   "weapon": "A crossbow",
    "older": {
     "kept": false,
     "text": "Not settled. We saw guides listed that pair Oil Grenade with Flameblast on a Gemling, but we haven’t read them or checked which version they are for.",
@@ -919,7 +919,7 @@
      "share": null
     }
    ],
-   "weapon": "Not counted for this build by our source.",
+   "weapon": "A sceptre",
    "older": {
     "kept": false,
     "text": "Not this one. The Demon Magus comes from a passive that isn’t on any earlier version’s tree.",
@@ -1012,7 +1012,7 @@
      "share": null
     }
    ],
-   "weapon": "Two daggers, on 55% of them.",
+   "weapon": "Two daggers",
    "older": {
     "kept": false,
     "text": "None to look for. The Shadow class was added in 1.0, so nobody could play this before.",
@@ -1098,7 +1098,7 @@
     {
      "name": "Frost Bomb",
      "share": 91,
-     "text": "Wears down Fire, Cold and Lightning Resistance while it pulses, and leaves a Cold Infusion behind.",
+     "text": "Wears down Resistances and leaves the Cold Infusion that Comet spends.",
      "early": false
     },
     {
@@ -1126,7 +1126,7 @@
      "share": null
     }
    ],
-   "weapon": "Not counted for this build by our source. Our Comet sums use a staff.",
+   "weapon": "A staff",
    "older": {
     "kept": true,
     "text": "The pairing did; the way to play it changed. Guides from 0.4 let critical hits set Comet off by itself. MetaRoad lists the Frostbolt version of that as one that didn’t survive 1.0, and people now cast Comet themselves. We have the older guide’s title and version only.",
@@ -1197,13 +1197,13 @@
     {
      "name": "Gas Arrow",
      "share": 35,
-     "text": "A cloud of poison gas. The blast when a Detonator skill hits it is most of the damage. None of the skills below is one: add Fire Trap, or another skill with that tag.",
+     "text": "A cloud of poison gas. Setting it off is most of the damage: add Fire Trap for that.",
      "early": false
     },
     {
      "name": "Blazing Vortex",
      "share": 35,
-     "text": "A fiery whirl on the ground that burns and slows what stands in it. By its text, an arrow you shoot into it comes back out as a ring of copies.",
+     "text": "A fiery whirl on the ground that burns and slows what stands in it.",
      "early": false
     },
     {
@@ -1231,7 +1231,7 @@
      "share": null
     }
    ],
-   "weapon": "Not counted for this build by our source. Gas Arrow needs a bow.",
+   "weapon": "A bow",
    "older": {
     "kept": true,
     "text": "Yes, going by the guides: this pairing has one from January 2025, the game’s first weeks of Early Access. In 1.0 the exploding cloud hits far harder than before, says MetaRoad. We have the guide’s title and date only.",
@@ -1336,7 +1336,7 @@
      "share": null
     }
    ],
-   "weapon": "A quarterstaff. Whirling Assault and Charged Staff both need one.",
+   "weapon": "A quarterstaff",
    "older": {
     "kept": true,
     "text": "Yes, going by the guides: there is one for this pairing titled for 0.5. It is played less now: MetaRoad counted 2% when 1.0 was new and 0.9% on 26 December, and says each Whirling Assault takes longer than it did.",
@@ -1389,6 +1389,583 @@
      ]
     ]
    }
+  },
+  {
+   "slug": "charged-slash-master-at-arms",
+   "name": "Charged Slash Master at Arms",
+   "cls": "Duelist",
+   "asc": "Master at Arms",
+   "plural": "Masters at Arms",
+   "pct": 23,
+   "chars": 28145,
+   "lead": "Hold one lightning slash and let it clear everything.",
+   "parts": [
+    {
+     "name": "Bloodied Blade",
+     "share": 32,
+     "text": "Hold it to ready your stance.",
+     "early": true
+    },
+    {
+     "name": "Charged Slash",
+     "share": 36,
+     "text": "Your main attack: a wide lightning slash.",
+     "early": true
+    },
+    {
+     "name": "War Banner",
+     "share": 43,
+     "text": "Strengthens you on Rare monsters and bosses.",
+     "early": true
+    },
+    {
+     "name": "Engage",
+     "share": 84,
+     "text": "On bosses: earns Frenzy Charges.",
+     "early": false
+    },
+    {
+     "name": "Eviscerate",
+     "share": 81,
+     "text": "On bosses: spends them.",
+     "early": false
+    }
+   ],
+   "nodes": [
+    {
+     "name": "Formative Years",
+     "text": "",
+     "share": null
+    },
+    {
+     "name": "Manifold Master",
+     "text": "",
+     "share": null
+    },
+    {
+     "name": "Defensive Styles",
+     "text": "",
+     "share": null
+    },
+    {
+     "name": "Karui Artefacts",
+     "text": "",
+     "share": null
+    }
+   ],
+   "weapon": "A two-handed sword",
+   "older": null,
+   "missing": [
+    "Its damage",
+    "A full tree and gear of our own"
+   ],
+   "uniques": [],
+   "caution": null,
+   "sums": false
+  },
+  {
+   "slug": "glacial-lance-tactician",
+   "name": "Glacial Lance Tactician",
+   "cls": "Mercenary",
+   "asc": "Tactician",
+   "plural": "Tacticians",
+   "pct": 1,
+   "chars": 1688,
+   "lead": "Earn charges with swords, then spend them on huge ice spears.",
+   "parts": [
+    {
+     "name": "Engage",
+     "share": 40,
+     "text": "Earns Frenzy Charges.",
+     "early": false
+    },
+    {
+     "name": "Glacial Lance",
+     "share": 31,
+     "text": "Spends them on heavy ice spears.",
+     "early": false
+    },
+    {
+     "name": "War Banner",
+     "share": null,
+     "text": "Put it down first on a boss.",
+     "early": false
+    }
+   ],
+   "nodes": [
+    {
+     "name": "A Solid Plan",
+     "text": "",
+     "share": null
+    },
+    {
+     "name": "Suppressing Fire",
+     "text": "",
+     "share": null
+    },
+    {
+     "name": "Right Where We Want Them",
+     "text": "",
+     "share": null
+    },
+    {
+     "name": "Polish That Gear",
+     "text": "",
+     "share": null
+    }
+   ],
+   "weapon": "Two swords in one Weapon Set, a spear in the other",
+   "older": null,
+   "missing": [
+    "Its damage",
+    "A full tree and gear of our own"
+   ],
+   "uniques": [],
+   "caution": null,
+   "sums": false
+  },
+  {
+   "slug": "shield-wall-warbringer",
+   "name": "Shield Wall Warbringer",
+   "cls": "Warrior",
+   "asc": "Warbringer",
+   "plural": "Warbringers",
+   "pct": 0.3,
+   "chars": 405,
+   "lead": "Raise walls in the pack, then shout to blow them up.",
+   "parts": [
+    {
+     "name": "Shield Wall",
+     "share": 56,
+     "text": "Raises walls out of your shield.",
+     "early": false
+    },
+    {
+     "name": "Fortifying Cry",
+     "share": null,
+     "text": "The shout that sets the walls off, and Guards you.",
+     "early": false
+    },
+    {
+     "name": "Infernal Cry",
+     "share": null,
+     "text": "Strengthens your next attacks.",
+     "early": false
+    },
+    {
+     "name": "Sunder",
+     "share": null,
+     "text": "For bosses once their Armour is broken.",
+     "early": false
+    },
+    {
+     "name": "Leap Slam",
+     "share": null,
+     "text": "Gets you around, and sets walls off too.",
+     "early": false
+    }
+   ],
+   "nodes": [
+    {
+     "name": "Answered Call",
+     "text": "",
+     "share": null
+    },
+    {
+     "name": "Warcaller's Bellow",
+     "text": "",
+     "share": null
+    },
+    {
+     "name": "Anvil's Weight",
+     "text": "",
+     "share": null
+    },
+    {
+     "name": "Imploding Impacts",
+     "text": "",
+     "share": null
+    },
+    {
+     "name": "Renly's Training",
+     "text": "",
+     "share": null
+    }
+   ],
+   "weapon": "A one-handed mace and a big shield",
+   "older": null,
+   "missing": [
+    "Its damage",
+    "A full tree and gear of our own"
+   ],
+   "uniques": [],
+   "caution": null,
+   "sums": false
+  },
+  {
+   "slug": "companion-spirit-walker",
+   "name": "Companion Spirit Walker",
+   "cls": "Huntress",
+   "asc": "Spirit Walker",
+   "plural": "Spirit Walkers",
+   "pct": 2,
+   "chars": 2146,
+   "lead": "Tame beasts and let the pack hunt for you.",
+   "parts": [
+    {
+     "name": "Wild Protector",
+     "share": 99,
+     "text": "A spirit beast that fights beside you.",
+     "early": false
+    },
+    {
+     "name": "Tame Beast",
+     "share": null,
+     "text": "Makes a beast you beat into a companion.",
+     "early": false
+    },
+    {
+     "name": "Pain Offering",
+     "share": null,
+     "text": "Makes your beasts hit harder.",
+     "early": false
+    },
+    {
+     "name": "Sniper's Mark",
+     "share": null,
+     "text": "Marks the one enemy that matters.",
+     "early": false
+    },
+    {
+     "name": "Despair",
+     "share": null,
+     "text": "Lowers its Chaos Resistance.",
+     "early": false
+    }
+   ],
+   "nodes": [
+    {
+     "name": "Wild Protector",
+     "text": "",
+     "share": null
+    },
+    {
+     "name": "The Natural Order",
+     "text": "",
+     "share": null
+    },
+    {
+     "name": "The Mórrigan's Balance",
+     "text": "",
+     "share": null
+    }
+   ],
+   "weapon": "A crossbow, with a sceptre in the other Weapon Set",
+   "older": null,
+   "missing": [
+    "Its damage",
+    "A full tree and gear of our own"
+   ],
+   "uniques": [],
+   "caution": null,
+   "sums": false
+  },
+  {
+   "slug": "plants-oracle",
+   "name": "Plants Oracle",
+   "cls": "Druid",
+   "asc": "Oracle",
+   "plural": "Oracles",
+   "pct": null,
+   "chars": null,
+   "lead": "Grow vines under enemies and let storms water them.",
+   "parts": [
+    {
+     "name": "Entangle",
+     "share": 60,
+     "text": "Vines that hold and hurt what stands on them.",
+     "early": false
+    },
+    {
+     "name": "Thrashing Vines",
+     "share": 59,
+     "text": "A big plant to put under a boss.",
+     "early": false
+    },
+    {
+     "name": "Cast on Critical",
+     "share": 61,
+     "text": "Casts Thunderstorm for you, which waters the plants.",
+     "early": false
+    },
+    {
+     "name": "Thunderstorm",
+     "share": null,
+     "text": "The rain. Socket it in Cast on Critical.",
+     "early": false
+    },
+    {
+     "name": "Vulnerability",
+     "share": null,
+     "text": "Makes a boss take more.",
+     "early": false
+    }
+   ],
+   "nodes": [
+    {
+     "name": "The Lesser Harm",
+     "text": "",
+     "share": null
+    },
+    {
+     "name": "The Unseen Path",
+     "text": "",
+     "share": null
+    },
+    {
+     "name": "Fateful Vision",
+     "text": "",
+     "share": null
+    },
+    {
+     "name": "Forced Outcome",
+     "text": "",
+     "share": null
+    }
+   ],
+   "weapon": "A staff",
+   "older": null,
+   "missing": [
+    "Its damage",
+    "A full tree and gear of our own"
+   ],
+   "uniques": [],
+   "caution": null,
+   "sums": false
+  },
+  {
+   "slug": "kelari-disciple",
+   "name": "Kelari Disciple of Varashta",
+   "cls": "Sorceress",
+   "asc": "Disciple of Varashta",
+   "plural": "Disciples of Varashta",
+   "pct": 0.8,
+   "chars": 989,
+   "lead": "Command a Djinn who strikes from the dark.",
+   "parts": [
+    {
+     "name": "Volcano",
+     "share": null,
+     "text": "Keeps a stream of small Minions coming.",
+     "early": false
+    },
+    {
+     "name": "Elemental Weakness",
+     "share": null,
+     "text": "Lowers a boss’s Resistances.",
+     "early": false
+    },
+    {
+     "name": "Pain Offering",
+     "share": null,
+     "text": "Makes your Minions hit harder.",
+     "early": false
+    },
+    {
+     "name": "Frost Bomb",
+     "share": 76,
+     "text": "Wears a boss’s Resistances down further.",
+     "early": false
+    }
+   ],
+   "nodes": [
+    {
+     "name": "Barya of Kelari",
+     "text": "",
+     "share": null
+    },
+    {
+     "name": "Kelari's Deception",
+     "text": "",
+     "share": null
+    },
+    {
+     "name": "Barya of Ruzhan",
+     "text": "",
+     "share": null
+    },
+    {
+     "name": "Ruzhan's Gambit",
+     "text": "",
+     "share": null
+    },
+    {
+     "name": "The Fourth Teaching",
+     "text": "",
+     "share": null
+    },
+    {
+     "name": "Sacred Rituals",
+     "text": "",
+     "share": null
+    }
+   ],
+   "weapon": "A sceptre and a shield or focus",
+   "older": null,
+   "missing": [
+    "Its damage",
+    "A full tree and gear of our own"
+   ],
+   "uniques": [],
+   "caution": null,
+   "sums": false
+  },
+  {
+   "slug": "shrapnel-trap-infiltrator",
+   "name": "Shrapnel Trap Infiltrator",
+   "cls": "Shadow",
+   "asc": "Infiltrator",
+   "plural": "Infiltrators",
+   "pct": 8,
+   "chars": 9919,
+   "lead": "Throw traps, dash away, and let them go off.",
+   "parts": [
+    {
+     "name": "Shrapnel Trap",
+     "share": null,
+     "text": "Your main damage.",
+     "early": false
+    },
+    {
+     "name": "Cluster Trap",
+     "share": null,
+     "text": "Fills the gaps, and stacks up on bosses.",
+     "early": false
+    },
+    {
+     "name": "Freezing Trap",
+     "share": null,
+     "text": "Holds enemies still.",
+     "early": false
+    },
+    {
+     "name": "Shroud",
+     "share": null,
+     "text": "A dash into Stealth.",
+     "early": false
+    },
+    {
+     "name": "Detonate",
+     "share": null,
+     "text": "Sets every trap off at once.",
+     "early": false
+    },
+    {
+     "name": "Despair",
+     "share": null,
+     "text": "Lowers a boss’s Chaos Resistance.",
+     "early": false
+    }
+   ],
+   "nodes": [
+    {
+     "name": "Target: The Lord's Labyrinth",
+     "text": "",
+     "share": null
+    },
+    {
+     "name": "Target: Maligaro's Workshop",
+     "text": "",
+     "share": null
+    },
+    {
+     "name": "Expert Planning",
+     "text": "",
+     "share": null
+    },
+    {
+     "name": "Stolen Sight",
+     "text": "",
+     "share": null
+    }
+   ],
+   "weapon": "Traps in one Weapon Set, two daggers in the other",
+   "older": null,
+   "missing": [
+    "Its damage",
+    "A full tree and gear of our own"
+   ],
+   "uniques": [],
+   "caution": null,
+   "sums": false
+  },
+  {
+   "slug": "poisonburst-chayula",
+   "name": "Poisonburst Acolyte of Chayula",
+   "cls": "Monk",
+   "asc": "Acolyte of Chayula",
+   "plural": "Acolytes of Chayula",
+   "pct": 13,
+   "chars": 16744,
+   "lead": "One poisoned enemy bursts and poisons the rest.",
+   "parts": [
+    {
+     "name": "Poisonburst Arrow",
+     "share": null,
+     "text": "Your main attack: bursts and poisons everyone near.",
+     "early": false
+    },
+    {
+     "name": "Plague Bearer",
+     "share": null,
+     "text": "Stores your Poison, then lets it all out.",
+     "early": false
+    },
+    {
+     "name": "Toxic Growth",
+     "share": null,
+     "text": "Pustules for bosses.",
+     "early": false
+    },
+    {
+     "name": "Vine Arrow",
+     "share": null,
+     "text": "Holds a boss and helps Poison spread.",
+     "early": false
+    },
+    {
+     "name": "Archon of Chayula",
+     "share": null,
+     "text": "Your burst for bosses. It opens after an endgame Breach quest.",
+     "early": false
+    }
+   ],
+   "nodes": [
+    {
+     "name": "Waking Dream",
+     "text": "",
+     "share": null
+    },
+    {
+     "name": "Lucid Dreaming",
+     "text": "",
+     "share": null
+    },
+    {
+     "name": "Chayula's Gift",
+     "text": "",
+     "share": null
+    }
+   ],
+   "weapon": "A bow",
+   "older": null,
+   "missing": [
+    "Its damage",
+    "A full tree and gear of our own"
+   ],
+   "uniques": [],
+   "caution": null,
+   "sums": false
   }
  ]
 }

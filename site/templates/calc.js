@@ -42,7 +42,7 @@ function calcPage(calc, others) {
 <div class="cx-last" id="c-last" hidden><p id="c-last-say" role="status"></p><button type="button" class="btn-text" id="c-undo">${esc(C.undo)}</button></div>
 <div class="cx-do" id="c-todo" hidden></div>
 <p class="panel-line is-cost" id="c-lack" hidden></p>
-<button type="button" class="cx-starline" id="c-starline" aria-expanded="false"><b id="c-starline-tier"></b><span>${esc(C.starLine)}</span><span class="c-pm" aria-hidden="true"></span></button>
+<button type="button" class="cx-starline" id="c-starline" aria-expanded="false"><span>${esc(C.starLine)}</span><span class="c-pm" aria-hidden="true"></span></button>
 <div class="cx-star" id="c-rate"><p class="rated-tier" id="c-tier"></p><div id="c-star"></div></div>
 <p class="panel-line" id="c-basis"></p><div class="cx-est" id="c-est" hidden></div>
 <div class="panel-foot"><button type="button" class="btn-text" id="c-from">${esc(C.from)}</button><button type="button" class="btn-text" id="c-reset">${esc(C.reset)}</button><button type="button" class="btn-text" id="c-link">${esc(C.link)}</button><button type="button" class="btn-text" id="c-pob">${esc(C.pob)}</button><button type="button" class="btn-text" id="c-game">${esc(C.game)}</button><p id="c-link-say" role="status"></p><textarea id="c-pob-code" rows="2" readonly aria-label="${esc(C.pobCode)}" hidden></textarea></div></section>

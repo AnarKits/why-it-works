@@ -3,8 +3,8 @@
 */
 (function (root, make) { if (typeof module === 'object' && module.exports) module.exports = make(require('./rate')); else root.WIW_STAR = make(root.WIW_RATE); })(this, function (RATE) {
   'use strict';
-  return function (T, esc) {
-    const AXES = RATE.AXES;
+  return function (T, esc, axes) {
+    const AXES = axes || RATE.AXES;
     const num = n => (Math.round(n * 10) / 10).toString();
 
     const at = (i, r, c) => { const a = -Math.PI / 2 + i * 2 * Math.PI / AXES.length; return [c + r * Math.cos(a), c + r * Math.sin(a)]; };
@@ -15,7 +15,7 @@
     // o.size: the drawing's width. o.names: the points are named, with their score. o.white: a second outline
     function star(name, r, o) {
       const pad = o.names ? 58 : 3, R = o.size / 2 - pad, c = o.size / 2;
-      const label = T.alt(name, r.tier, AXES.map(k => [T.axes[k], num(r.scores[k])]), o.white && AXES.map(k => [T.axes[k], num(o.white.scores[k])]));
+      const label = T.alt(name, r.tier || '', AXES.map(k => [T.axes[k], num(r.scores[k])]), o.white && AXES.map(k => [T.axes[k], num(o.white.scores[k])]));
       const spokes = AXES.map((k, i) => { const [x, y] = at(i, R, c); return `<line x1="${c}" y1="${c}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"/>`; }).join('');
       const names = o.names ? AXES.map((k, i) => {
         const [x, y] = at(i, R + 12, c), side = Math.abs(x - c) < 4 ? 'middle' : x > c ? 'start' : 'end';

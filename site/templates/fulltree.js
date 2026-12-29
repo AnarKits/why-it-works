@@ -54,7 +54,7 @@ function fullPanel(page, ctx, o) {
   const H = o && o.build ? 'h2' : 'h3';
   return `<section class="panel full" id="full" aria-labelledby="full-h">
 <header class="panel-head"><${H} id="full-h">${esc(F.head(f.level))}</${H}><span class="panel-note">${esc(F.note(f.points))}</span></header>
-<p class="panel-line">${esc([lead, page.burst ? F.burst(page.burst) : '', why].filter(Boolean).join(' '))}</p>
+<p class="panel-line">${esc((o && o.build ? [lead] : [lead, page.burst ? F.burst(page.burst) : '', why]).filter(Boolean).join(' '))}</p>
 ${table}
 <p class="panel-line">${esc(F.gear(f.gear.life, f.gear.mana))}</p>
 ${backdrop(f.plans.map(p => p.tree), 'ft-back')}

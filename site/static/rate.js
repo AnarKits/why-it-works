@@ -3,7 +3,8 @@
   and a page can run it again with other numbers.
 
   Five scores, each 0 to 10. 10 and 0 are set below, and what lies between is spread by ratio: each time the time halves, the score goes up by the same amount.
-  The tier asks for an average and for a least on every one of the five.
+  A skill gets no tier: that is for whole builds (site/templates/buildscore.js). Skills are put in order by the three scores that
+  win fights, so one that is only easy and safe never comes out on top.
 */
 (function (root, make) { if (typeof module === 'object' && module.exports) module.exports = make(); else root.WIW_RATE = make(); })(this, function () {
   'use strict';
@@ -11,10 +12,9 @@
   const LIFE = 6555, MAGIC = 2.48, RARE = 8, BOSS = 29;
   const PACK = 6, WALK = 2, FETCH = 1, RARES = 8 / 45; // ours: monsters in a pack, seconds of walking between packs, seconds your Minions take to reach one, Rare monsters for each pack
   const ENDS = { map: [2.6, 14], boss: [8, 180], alive: [9800, 1950], step: [0.25, 2.5] }; // [scores 10, scores 0]
-  const TIERS = [['S+', 8.5, 7.5], ['S', 7.5, 6], ['A', 6.5, 4], ['B', 5.8, 3], ['C', 5, 2], ['D', 4, 1], ['E', 0, 0]]; // [tier, average, least]
-  const AXES = ['map', 'boss', 'alive', 'move', 'ease'];
+  const AXES = ['map', 'boss', 'alive', 'move', 'ease'], FIGHT = ['map', 'boss', 'alive'];
   const CARRY = { along: 6, to: 5, back: 5 }; // Moving starts here when the skill itself moves you
-  const GOOD = [['boss', 8], ['map', 7.5]]; // below tier A, a score this high still earns a mention
+  const GOOD = [['boss', 8], ['map', 7.5]]; // a score this high earns a mention
   const clamp = v => Math.max(0, Math.min(10, v));
   const between = (v, [best, worst]) => clamp(10 * Math.log(v / worst) / Math.log(best / worst));
 
@@ -47,8 +47,9 @@
       ease: clamp(10 - 2 * e.also.length - 2.5 * e.needs.length - (e.cooldown > 1 ? 1.5 : 0) - (dry ? 2 : 0)),
     };
     AXES.forEach(k => { s[k] = Math.round(s[k] * 10) / 10; });
-    const avg = AXES.reduce((a, k) => a + s[k], 0) / AXES.length, least = Math.min(...AXES.map(k => s[k]));
-    return { key: p.key, scores: s, avg: Math.round(avg * 10) / 10, least, tier: TIERS.find(t => avg >= t[1] && least >= t[2])[0], perPack, boss, each, phys: p.phys, elem: p.elem, stuck, dry: !!dry };
+    // the weakest of the three counts twice: a skill that clears slowly isn't saved by being hard to kill
+    const three = FIGHT.map(k => s[k]), order = (three.reduce((a, v) => a + v, 0) + Math.min(...three)) / 4;
+    return { key: p.key, scores: s, fight: Math.round(order * 100) / 100, perPack, boss, each, phys: p.phys, elem: p.elem, stuck, dry: !!dry };
   }
 
   // one plan for rate(), out of the calculator's figures. x: the skill's entry in calc.json. The same sums as tools/rate-inputs.py and treeplan.py
@@ -62,12 +63,10 @@
 
   function rate(e) {
     if (e.skip) return { skip: e.skip };
-    const at = t => TIERS.findIndex(x => x[0] === t);
-    const both = e.plans.map(p => one(e, p)).sort((a, b) => at(a.tier) - at(b.tier) || b.avg - a.avg), best = both[0];
+    const both = e.plans.map(p => one(e, p)).sort((a, b) => b.fight - a.fight), best = both[0];
     // the same tree with a plain white weapon in hand
     const plan = e.plans.find(p => p.key === best.key), white = e.kept ? one(e, Object.assign({}, plan, { d: plan.d * e.kept })) : null;
-    const next = TIERS[at(best.tier) - 1] || null;
-    return Object.assign({ floor: e.floor, other: both[1] || null, good: GOOD.filter(g => best.scores[g[0]] >= g[1] && at(best.tier) > 2).map(g => g[0]), kept: e.kept, white, next: next && { tier: next[0], avg: next[1], least: next[2], low: AXES.filter(k => best.scores[k] < next[2]), short: best.avg < next[1] } }, best);
+    return Object.assign({ floor: e.floor, other: both[1] || null, good: GOOD.filter(g => best.scores[g[0]] >= g[1]).map(g => g[0]), kept: e.kept, white }, best);
   }
-  return { rate, one, plan, AXES, TIERS, ENDS, LIFE, MAGIC, RARE, BOSS, CARRY, GOOD, PACK, WALK, FETCH };
+  return { rate, one, plan, AXES, FIGHT, ENDS, LIFE, MAGIC, RARE, BOSS, CARRY, GOOD, PACK, WALK, FETCH };
 });

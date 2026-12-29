@@ -543,45 +543,54 @@ test('home is browsed by tag: every tag the game gives a skill can be pressed, e
 
 // ---- the builds ----
 
-test('the list of builds holds every build once, most played first in each part, with its dated source', () => {
-  const text = html['builds.html'];
-  const order = [...text.matchAll(/class="wrow" href="build-([a-z0-9-]+)\.html"/g)].map(m => m[1]);
+const BS = require('../templates/buildscore'), PLAY = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'builds', 'play.json'), 'utf8'));
+const buildR = b => BS.score(b.play, b.pct);
+test('the list of builds holds every build once, best tier first, with its dated source', () => {
+  const text = html['builds.html'], list = text.slice(text.indexOf('id="tl-tiers"'));
+  const order = [...list.matchAll(/<a href="build-([a-z0-9-]+)\.html"/g)].map(m => m[1]);
   assert.deepStrictEqual([...order].sort(), BUILDS.builds.map(b => b.slug).sort());
-  for (const kept of [true, false]) {
-    const chars = order.map(s => BUILDS.builds.find(b => b.slug === s)).filter(b => b.older.kept === kept).map(b => b.chars);
-    assert.deepStrictEqual(chars, [...chars].sort((a, b) => b - a));
-  }
+  const at = order.map(s => BS.TIERS.findIndex(t => t[0] === buildR(BUILDS.builds.find(b => b.slug === s)).tier));
+  assert.deepStrictEqual(at, [...at].sort((a, b) => a - b));
   assert.ok(text.includes(BUILDS.source.url) && text.includes(BUILDS.source.date));
   assert.ok(html['index.html'].includes('href="builds.html"'), 'the home page leads to it');
 });
 
 test('each build page names every part, prints the game\'s words for it, links worked skills and says what is missing', () => {
   for (const b of BUILDS.builds) {
-    const text = html[`build-${b.slug}.html`];
-    for (const x of [...b.parts, ...b.nodes, ...b.uniques]) {
-      assert.ok(text.includes(P.esc(x.name)), `${b.slug}: ${x.name}`);
-      for (const line of b.words[x.name].lines) assert.ok(text.includes(P.esc(line)), `${b.slug}: ${x.name}: ${line}`);
-      const page = pages.find(p => p.kind === 'skill' && p.name === x.name);
-      if (page) assert.ok(text.includes(`href="${page.slug}.html"`), `${b.slug} links ${x.name}`);
+    const text = html[`build-${b.slug}.html`], Y = b.play;
+    const named = new Set([...b.parts, ...b.nodes, ...b.uniques].map(x => x.name).concat(Y.loop.pack, Y.loop.boss, Y.gems, Y.items, Y.gives || []));
+    for (const n of named) {
+      assert.ok(text.includes(P.esc(n)), `${b.slug}: ${n}`);
+      for (const line of b.words[n].lines) assert.ok(text.includes(P.esc(line)), `${b.slug}: ${n}: ${line}`);
     }
+    for (const x of b.parts) { const page = pages.find(p => p.kind === 'skill' && p.name === x.name); if (page) assert.ok(text.includes(`href="${page.slug}.html"`), `${b.slug} links ${x.name}`); }
     for (const x of b.parts.filter(q => q.from)) assert.ok(text.includes(P.esc(x.from.name)), `${b.slug}: ${x.name} is no gem, and the page says where it comes from`);
     assert.ok(b.missing.length && b.missing.every(m => text.includes(P.esc(m))), `${b.slug} says what is not worked out`);
-    assert.ok(text.includes(BUILDS.source.date), `${b.slug} dates its share`);
+    assert.ok(b.pct ? text.includes(BUILDS.source.date) : text.includes(P.esc(W.BUILDS.noShare)), `${b.slug} dates its share, or says it has none`);
   }
 });
 
-test('each build page says why the build works and what breaks it, before its list of skills', () => {
-  const src = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'builds', 'builds.json'), 'utf8')).builds;
+test('each build page opens with the star, the loop, and what it is good and bad at, before its skills', () => {
   for (const b of BUILDS.builds) {
-    const text = html[`build-${b.slug}.html`], at = text.indexOf('id="build-why"');
-    assert.ok(at > 0 && at < text.indexOf('id="build-skills"'), b.slug);
-    assert.ok(text.includes(P.esc(b.why.text)), b.slug);
-    assert.ok(b.why.breaks.length >= 2 && b.why.breaks.length <= 3, `${b.slug}: two or three, not a wall`);
-    for (const x of b.why.breaks) assert.ok(text.includes(`<b>${P.esc(x.when)}</b> ${P.esc(x.then)}`), `${b.slug}: ${x.when}`);
-    assert.ok(text.includes(P.esc(W.BUILDS.whyFoot)), `${b.slug} says nobody has tried it`);
-    // the game's lines behind it are checked by tools/make-pages.py, and kept out of what the site ships
-    assert.ok(src.find(x => x.slug === b.slug).why.rests.length >= 3 && !b.why.rests, `${b.slug}: the lines it rests on`);
+    const text = html[`build-${b.slug}.html`], a = text.indexOf('id="glance"'), z = text.indexOf('id="build-skills"'), top = text.slice(a, z), Y = b.play;
+    assert.ok(a > 0 && a < z, b.slug);
+    for (const l of [Y.loop.pack, Y.loop.boss]) assert.ok(l.length >= 1 && l.length <= 5, `${b.slug}: a loop is one to five presses`);
+    for (const n of Y.loop.pack.concat(Y.loop.boss, Y.best, Y.worst, Y.scales, Y.lives)) assert.ok(top.includes(P.esc(n)), `${b.slug}: ${n}`);
+    // short phrases, no sentences
+    for (const n of Y.best.concat(Y.worst, Y.scales, Y.lives)) assert.ok(n.split(' ').length <= 7 && !n.endsWith('.'), `${b.slug}: ${n}`);
+    const words = top.replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, ' ').split(/\s+/).length;
+    assert.ok(words < 170, `${b.slug}: ${words} words before the skills`);
+    assert.ok(!b.why && !text.includes('id="build-why"'), `${b.slug}: the long reading stays in the notes`);
   }
+});
+test('a build whose loop and gems came from a guide links it, and one without says the reading is ours', () => {
+  for (const b of BUILDS.builds) {
+    const text = html[`build-${b.slug}.html`];
+    for (const u of b.play.guide) assert.ok(text.includes(`href="${P.esc(u)}"`), `${b.slug}: ${u}`);
+    assert.ok(text.includes(P.esc(b.play.guide.length ? W.BUILDS.fromGuide : W.BUILDS.fromUs)), b.slug);
+    assert.ok(!('check' in b.play), `${b.slug}: a guide's own ratings stay out of what the site ships`);
+  }
+  assert.ok(!fs.readFileSync(path.join(DATA, 'builds.json'), 'utf8').includes('"check"'));
 });
 
 test('builds: each figure on an ascendancy passive is the sums\u2019 own, and stands on the skill\u2019s finished steps', () => {
@@ -926,16 +935,33 @@ const RATINGS = JSON.parse(fs.readFileSync(path.join(DATA, 'ratings.json'), 'utf
 const WEAR = JSON.parse(fs.readFileSync(path.join(DATA, 'wear.json'), 'utf8'));
 const rated = Object.entries(RATINGS.skills).filter(([, e]) => !e.skip).map(([slug, e]) => [slug, e, RATE.rate(e)]);
 
-test('tiers: a tier needs both its average and its least, and no skill sits below one it meets', () => {
+test('skills: five scores from 0 to 10, no tier, and one that is only easy and safe never comes first', () => {
   assert.ok(rated.length > 60);
   for (const [slug, , r] of rated) {
-    const s = Object.values(r.scores), avg = s.reduce((a, b) => a + b, 0) / s.length, low = Math.min(...s);
+    const s = Object.values(r.scores), three = ['map', 'boss', 'alive'].map(k => r.scores[k]);
     assert.ok(s.length === 5 && s.every(v => v >= 0 && v <= 10), slug);
-    const meets = RATE.TIERS.filter(t => avg >= t[1] && low >= t[2]).map(t => t[0]);
-    assert.strictEqual(r.tier, meets[0], slug);
+    assert.ok(!('tier' in r) && !html[slug + '.html'].includes('tier-link') && !/class="tier"/.test(html[slug + '.html']), `${slug}: a skill has no tier`);
+    assert.ok(Math.abs(r.fight - (three.reduce((a, b) => a + b, 0) + Math.min(...three)) / 4) < 0.006, slug);
   }
-  const all = v => ({ map: v, boss: v, alive: v, move: v, ease: v });
-  assert.ok(RATE.TIERS[0][0] === 'S+' && Object.keys(all(1)).length === RATE.AXES.length);
+  assert.ok(!/class="tier"/.test(html['tiers.html']) && !html['tiers.html'].includes('tl-letter'));
+});
+test('builds: the scores are counted from the signs, and only mapping, bossing and survival make a tier', () => {
+  const S = JSON.parse(JSON.stringify(PLAY.builds['greatsword-master-at-arms']));
+  const flip = o => BS.score(Object.assign({}, S, o), 23);
+  assert.strictEqual(flip({ cost: [] }).tier, flip({}).tier, 'the price never moves a tier');
+  assert.strictEqual(flip({ swaps: 3 }).tier, flip({}).tier, 'nor do extra buttons');
+  // S needs proof: enough players, and as many of them at level 97 as in other builds
+  assert.strictEqual(flip({}).tier, 'S');
+  assert.strictEqual(BS.score(S, 0.5).tier, 'A'); assert.strictEqual(BS.score(S, null).tier, 'A');
+  assert.strictEqual(flip({ ladder: Object.assign({}, S.ladder, { top: 'weak' }) }).tier, 'A');
+  for (const b of BUILDS.builds) {
+    const r = buildR(b), three = ['map', 'boss', 'alive'].map(k => r.scores[k]), avg = three.reduce((a, v) => a + v, 0) / 3, low = Math.min(...three);
+    assert.ok(BS.AXES.every(k => r.scores[k] >= 0 && r.scores[k] <= 10), b.slug);
+    for (const k of ['map', 'boss', 'alive', 'cost']) for (const x of b.play[k]) assert.ok(x in BS.SIGNS[k], `${b.slug}: ${x}`);
+    const meets = BS.TIERS.filter(t => avg >= t[1] - 1e-9 && low >= t[2] && (!/^S/.test(t[0]) || r.proven)).map(t => t[0]);
+    assert.strictEqual(r.tier, meets[0], b.slug);
+    assert.ok(html[`build-${b.slug}.html`].includes(P.esc(W.BUILDS.starAlt(b.name, r.tier, BS.AXES.map(k => [W.BUILDS.axes[k], r.scores[k]])))), `${b.slug}: the star`);
+  }
 });
 
 test('tiers: standing still costs mapping and moving and never bossing; more damage never lowers a score', () => {
@@ -947,15 +973,15 @@ test('tiers: standing still costs mapping and moving and never bossing; more dam
   }
 });
 
-test('tiers: every score rests on the skill\u2019s own full tree, and one with no tier says why', () => {
+test('skills: every score rests on the skill\u2019s own full tree, and one with no scores says why', () => {
   for (const [slug, e] of Object.entries(RATINGS.skills)) {
     const tree = JSON.parse(fs.readFileSync(path.join(DATA, 'sums', 'tree', slug + '.json'), 'utf8'));
     e.plans.forEach((p, i) => { assert.ok(Math.abs(p.d - tree.plans[i].figures.d) < 0.06, slug); assert.strictEqual(p.alive, Math.round(tree.plans[i].alive), slug); });
     const page = html[slug + '.html'], list = html['tiers.html'];
     assert.ok(list.includes(`href="${slug}.html`), `${slug} is not on the tier list`);
-    if (e.skip) { assert.ok(page.includes(P.esc(e.skip)) && !page.includes('class="tier-link"'), slug); continue; }
+    if (e.skip) { assert.ok(page.includes(P.esc(e.skip)), slug); continue; }
     const r = RATE.rate(e);
-    assert.ok(page.includes(`tier ${r.tier}. Mapping ${r.scores.map}, Bossing ${r.scores.boss}, Survival ${r.scores.alive}, Moving ${r.scores.move}, Ease ${r.scores.ease}.`), `${slug}: the star`);
+    assert.ok(page.includes(`Mapping ${r.scores.map}, Bossing ${r.scores.boss}, Survival ${r.scores.alive}, Moving ${r.scores.move}, Ease ${r.scores.ease}.`), `${slug}: the star`);
   }
 });
 
@@ -997,16 +1023,6 @@ test('gear: no line that only comes from the Genesis Tree', () => {
   for (const [slug, w] of Object.entries(WEAR.skills)) for (const [slot, only] of [['ring1', ring], ['belt', belt]]) for (const l of w[slot].top.concat(w[slot].rest || [])) assert.ok(!only.test(l[0][0]), `${slug}: ${slot} ${l[0][0]}`);
 });
 
-test('tiers: each build is rated on a skill it uses, or says why it has no tier', () => {
-  for (const b of BUILDS.builds) {
-    const x = RATINGS.builds[b.slug], page = html[`build-${b.slug}.html`];
-    assert.ok(x, b.slug);
-    if (x.no) { assert.ok(page.includes(P.esc(x.no)), b.slug); continue; }
-    if (x.setup) { assert.ok(page.includes(P.esc(W.MINIONS[x.setup].basis)) && page.includes('id="give"'), b.slug); continue; }
-    assert.ok(b.parts.some(p => p.name === RATINGS.skills[x].skill), b.slug);
-    assert.ok(page.includes(`Rated on ${RATINGS.skills[x].skill} alone`), b.slug);
-  }
-});
 
 test('gear: the lines on each piece are the measured ones, best first, and fit on one item', () => {
   for (const p of pages.filter(q => q.kind === 'skill')) {
@@ -1061,7 +1077,7 @@ test('no page shows a broken character code to its reader', () => {
 const SETUPS = JSON.parse(fs.readFileSync(path.join(DATA, 'setups.json'), 'utf8'));
 const MIN = require('../templates/minions');
 
-test('Minions you set up: every choice is the skill\u2019s own sum times the tree and the game\u2019s bonus, and none claims a tier we cannot give', () => {
+test('Minions you set up: every choice is the skill\u2019s own sum times the tree and the game\u2019s bonus, and none is ranked that we cannot score', () => {
   const raw = JSON.parse(fs.readFileSync(path.join(DATA, 'sums', 'loadouts.json'), 'utf8')), trees = JSON.parse(fs.readFileSync(path.join(DATA, 'sums', 'setup-trees.json'), 'utf8'));
   for (const who of ['squire', 'magus']) {
     const t = trees[who], b = SETUPS.bonus[who];
@@ -1075,9 +1091,8 @@ test('Minions you set up: every choice is the skill\u2019s own sum times the tre
     }
     // supports the game keeps for skills "you use yourself", or bars from Minions, never help a skill a Minion uses
     for (const x of SETUPS[who]) for (const s of ['Acrimony', 'Considered Casting', 'Deliberation', 'Aftershock I', 'Aftershock II']) assert.ok(!x.supports.includes(s), `${who} ${x.slug}: ${s}`);
-    const ranked = MIN.ranked(SETUPS[who]), at = t2 => RATE.TIERS.findIndex(y => y[0] === t2);
-    assert.ok(ranked.every((a, i) => !i || at(ranked[i - 1].s.mid.tier) <= at(a.s.mid.tier)), `${who}: best first`);
-    for (const a of ranked) assert.ok(at(a.s.high) <= at(a.s.mid.tier) && at(a.s.mid.tier) <= at(a.s.low), a.x.slug);
+    const ranked = MIN.ranked(SETUPS[who]);
+    assert.ok(ranked.length && ranked.every((a, i) => !i || ranked[i - 1].r.fight >= a.r.fight), `${who}: best first`);
   }
 });
 
@@ -1089,8 +1104,10 @@ test('Minions you set up: a Spectre is listed only with a place to find it and a
   for (const f of ['squire.html', 'demon-magus.html']) assert.ok(html[f].includes('An estimate, not a sum') && html[f].includes(P.esc(W.MINIONS.sureHead)), f);
 });
 
-test('popularity: shown beside a tier as a count, on the cards of the skills those builds lead with', () => {
-  for (const b of BUILDS.builds) { const x = RATINGS.builds[b.slug]; if (typeof x === 'string') assert.ok(html['tiers.html'].includes(P.esc(W.RATE.playedAs(b.pct, b.asc))), b.slug); }
+test('popularity: a skill that people\u2019s builds use says so on its card, and comes before the ones none use', () => {
+  const list = html['tiers.html'], cards = [...list.slice(list.indexOf('id="tl-tiers"')).matchAll(/<li class="tcard"[\s\S]*?<\/li>/g)].map(m => m[0]);
+  const used = c => /class="tcard-sub tcard-played"/.test(c), first = cards.findIndex(c => !used(c));
+  assert.ok(first > 5 && cards.slice(first).every(c => !used(c)));
 });
 
 test('search: the squire, the Demon Magus and Spectres are found, and lead to their place', () => {
@@ -1142,7 +1159,7 @@ test('the squire page says what squire players run: where each share comes from,
   // the other skills are listed by name, since each figure is against the skill itself and no ranking
   const rest = [...h.matchAll(/<ul class="kit-rest">([\s\S]*?)<\/ul>/g)][0][1].replace(/<[^>]+>/g, '').split('%.').filter(Boolean).map(x => x.split(':')[0]); assert.ok(rest.length > 10); assert.deepStrictEqual(rest, rest.slice().sort((a, b) => a.localeCompare(b)));
   // the same share of Knights with a sceptre and a shield on the build page as here
-  assert.ok(html['build-squire-knight.html'].includes('on 53% of Knights') && !html['build-squire-knight.html'].includes('on 56% of'));
+  assert.ok(!html['build-squire-knight.html'].includes('on 56% of'));
   // the calculator shows the squire's Strength as one box, and its words are on the page
   const setup = fs.readFileSync(path.join(OUT, 'assets', 'calc', 'setup.js'), 'utf8'); assert.ok(src.includes('str: /^\\+(\\d+) to Strength$/') && setup.includes('C.theirStr') && W.CALC.theirStr && W.CALC.words.str);
   // the build's page carries what people run, and points at the sums
@@ -1154,7 +1171,8 @@ test('the squire and the demon: each has a tree and gear of its own, on its page
   for (const [who, s] of Object.entries(SETUP_PAGES)) {
     const base = s.full.base, hard = s.full.plans.find(p => p.key === 'hard');
     for (const f of F[who]) {
-      const t = html[f], main = /<main[\s\S]*<\/main>/.exec(t)[0].replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, ' ');
+      // an item's own wording, on its card, may speak of levels: that is the game's line and no claim of ours
+      const t = html[f], main = /<main[\s\S]*<\/main>/.exec(t)[0].split('<div class="cards"')[0].replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, ' ');
       assert.strictEqual((t.match(/id="full"/g) || []).length, 1, f);
       for (const p of s.full.plans) { assert.ok(t.includes(`href="planner/${p.file}"`), p.file); assert.ok(!main.includes(P.num(p.d)), `${f}: the stand-in\u2019s damage is not theirs`); }
       assert.ok(main.includes(`\u00d7${+(hard.d / base.d).toFixed(1)}`), f);

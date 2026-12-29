@@ -15,7 +15,7 @@ const W = require('./words');
 const P = require('./parts');
 const { treePanel } = require('./tree');
 const { fullPanel } = require('./fulltree');
-const { starPanel, badge } = require('./star');
+const { starPanel } = require('./star');
 const { rate } = require('../static/rate');
 
 const esc = P.esc;
@@ -28,6 +28,10 @@ function nwo() {
 
 function panel(id, head, body, opts) {
   const o = opts || {};
+  // what a first visit doesn't need stands closed, one line high
+  if (o.fold) return `<details class="panel fold${o.cls ? ' ' + o.cls : ''}" id="${esc(id)}"><summary><h3 id="${esc(id)}-h">${esc(head)}</h3>${o.note ? `<span class="panel-note">${esc(o.note)}</span>` : ''}</summary>
+${body}
+</details>`;
   return `<section class="panel${o.cls ? ' ' + o.cls : ''}" id="${esc(id)}" aria-labelledby="${esc(id)}-h">
 <header class="panel-head"><h3 id="${esc(id)}-h">${esc(head)}</h3>${o.note ? `<span class="panel-note">${esc(o.note)}</span>` : ''}</header>
 ${body}
@@ -206,10 +210,10 @@ function alivePanel(page, L, ctx) {
   const note = W.atLevel(L);
   const id = `l${L}-alive`;
   if (!A || ((!A.targets || !A.targets.length) && (!A.lines || !A.lines.length))) {
-    return panel(id, W.alive, P.notWorkedPanel(`${W.alive}: ${W.notWorkedInline}.`), { note, cls: 'alive' });
+    return panel(id, W.alive, P.notWorkedPanel(`${W.alive}: ${W.notWorkedInline}.`), { note, cls: 'alive', fold: true });
   }
   if (!A.targets || !A.targets.length) {
-    return panel(id, W.alive, `<div class="alive-lines">${A.lines.map(l => `<p>${P.rich(l, ctx)}</p>`).join('')}</div>`, { note, cls: 'alive' });
+    return panel(id, W.alive, `<div class="alive-lines">${A.lines.map(l => `<p>${P.rich(l, ctx)}</p>`).join('')}</div>`, { note, cls: 'alive', fold: true });
   }
   const sums = A.sums || [];
   const taken = new Set();
@@ -225,7 +229,7 @@ function alivePanel(page, L, ctx) {
   const rest = sums.map((s, i) => (taken.has(i) ? '' : aliveTape(L, s, i))).join('');
   const body = targets + (rest ? `<div class="target"><h4>${esc(W.howTheseMade)}</h4>${rest}</div>` : '') +
     (A.status ? `<div class="panel-foot">${P.statusLine(A.status, page.status)}</div>` : '');
-  return panel(id, W.alive, body, { note, cls: 'alive' });
+  return panel(id, W.alive, body, { note, cls: 'alive', fold: true });
 }
 
 // the lines that help most on one piece, best first: [the game's line or lines, damage %, harder to kill %, walks faster]
@@ -279,7 +283,7 @@ function uniquesPanel(page, L, ctx) {
     `<td class="wear-adds"><span class="gain">${esc(r.gain)}</span></td><td class="wear-link">${P.outLink(r.trade.url, r.trade.label, 'out trade')}</td></tr>`).join('\n');
   const body = rows ? `<div class="wear-wrap"><table class="wear"><thead><tr><th scope="col">${esc(W.colSlot)}</th><th scope="col">${esc(W.colLookFor)}</th><th scope="col" class="wear-adds">${esc(W.colAdds)}</th><td></td></tr></thead>
 <tbody>${rows}</tbody></table></div><div class="panel-foot"><p>${esc(T.line)}</p><p>${esc(T.wear)}</p></div>` : `<div class="sure"><p>${esc(T.none)}</p></div>`;
-  return panel(`l${L}-uniques`, T.head, body, { cls: 'wear-panel tried-wear', note: T.noteAt(u.level) });
+  return panel(`l${L}-uniques`, T.head, body, { cls: 'wear-panel tried-wear', note: T.noteAt(u.level), fold: true });
 }
 
 // The curses, marks and banners that raise the skill, best first. Counted at one level, like the unique items.
@@ -288,7 +292,7 @@ function helpsPanel(page, L, ctx) {
   if (!h || !h.rows.length || Number(L) !== h.level) return '';
   const rows = h.rows.map(r => `<li class="suit"><span class="suit-mark">${P.mark('gem', { type: r.type })}</span><span class="suit-name">${P.markedName(r.name, null, ctx, { mark: '' })}</span>` +
     `<span class="suit-gain"><span class="gain">${esc(T.gain(r.gain))}</span></span><span class="suit-text">${esc(r.text)}</span></li>`).join('\n');
-  return panel(`l${L}-helps`, T.head, `<ul class="suits">${rows}</ul><div class="panel-foot"><p>${esc(T.line)}</p></div>`, { note: W.TRIED.note });
+  return panel(`l${L}-helps`, T.head, `<ul class="suits">${rows}</ul><div class="panel-foot"><p>${esc(T.line)}</p></div>`, { note: W.TRIED.note, fold: true });
 }
 
 function surePanel(page, L, ctx) {
@@ -297,7 +301,7 @@ function surePanel(page, L, ctx) {
     P.statusNote(page.status) +
     sure.map(s => `<p>${P.rich(s, ctx)}</p>`).join('') +
     `<p>${P.outLink(P.NINJA_URL, W.poeNinja)}</p></div>`;
-  return panel(`l${L}-sure`, W.sure, body);
+  return panel(`l${L}-sure`, W.sure, body, { fold: true });
 }
 
 function readingBlock(page, L, top) {
@@ -398,7 +402,7 @@ function skillPage(page, site) {
   const tree = treePanel(page, ctx, W.pointsInAll(P.num((page.byLevel[top].totals || {}).points || 0)));
   const full = fullPanel(page, ctx);
   const plays = playsPanel(page, ctx);
-  const rated = site && site.ratings && site.ratings.skills[page.slug], star = rated ? starPanel(page.name, rated, { calc: page.slug, jobs: site.calc }) : '', tier = rated && !rated.skip ? rate(rated) : null;
+  const rated = site && site.ratings && site.ratings.skills[page.slug], star = rated ? starPanel(page.name, rated, { calc: page.slug, jobs: site.calc }) : '';
 
   const sections = levels.map(L => {
     const isTop = L === top;
@@ -437,7 +441,7 @@ ${onThisPage(page, L, { fixes: !!fixes, ends: !!ends, tree: !!tree, wear: !!wear
 
   const head = `<div class="page-head">
 <p class="back"><a href="index.html#all-skills">${esc(W.allSkills)}</a></p>
-<h1>${P.mark('gem', { type: page.mark && page.mark.type, size: 14 })}<span>${esc(page.name)}</span>${tier ? `<a class="tier-link" href="#rated" aria-label="${esc(W.RATE.tier(tier.tier))}">${badge(tier)}</a>` : ''}</h1>
+<h1>${P.mark('gem', { type: page.mark && page.mark.type, size: 14 })}<span>${esc(page.name)}</span></h1>
 ${page.lead ? `<p class="lead">${P.rich(page.lead, ctx)}</p>` : ''}
 ${P.statusLine(page.status.label, page.status, page.status.except)}
 ${P.statusNote(page.status)}

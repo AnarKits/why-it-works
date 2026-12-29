@@ -967,7 +967,7 @@
       var jump = e.target.closest('a[data-jump]');
       if (jump) {
         var to = doc.getElementById(jump.getAttribute('data-jump'));
-        if (to) { e.preventDefault(); to.scrollIntoView({ block: 'start' }); }
+        if (to) { e.preventDefault(); if (to.tagName === 'DETAILS') to.open = true; to.scrollIntoView({ block: 'start' }); }
       }
     });
     onChange(wide, place);
