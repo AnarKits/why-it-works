@@ -9,6 +9,7 @@
 'use strict';
 
 const W = require('./words');
+const { logo } = require('../static/logo');
 
 /* ---------- escaping and number forms ---------- */
 
@@ -376,6 +377,10 @@ function frame(o) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(o.title)}</title>
+<meta name="description" content="${esc(o.about || W.about)}">
+<meta property="og:title" content="${esc(o.title)}">
+<meta property="og:description" content="${esc(o.about || W.about)}">
+<meta name="theme-color" content="#0e0f14">
 <script>document.documentElement.className = 'js' + (window.matchMedia && window.matchMedia('(max-width: 719px)').matches ? ' narrow' : '');</script>
 <link rel="stylesheet" href="${esc(base)}assets/app.css">
 <link rel="icon" type="image/svg+xml" href="${esc(base)}assets/icon.svg">
@@ -385,8 +390,9 @@ ${scripts}
 <body class="${esc(o.bodyClass)}">
 <header class="bar">
 <div class="wrap bar-in">
-<a class="site-name" href="${esc(base)}index.html">${esc(W.site)}</a>
-<form class="search" role="search" action="${esc(base)}index.html" method="get"${o.home ? ' data-home="1"' : ''}>
+<a class="site-name" href="${esc(base)}index.html"${o.calc ? ' aria-current="page"' : ''}>${logo('site-mark', 34)}<span class="site-word"><small><i>A</i>nar<b>K</b>it’s</small> Respe<b>K</b>it</span></a>
+<nav class="bar-nav" aria-label="${esc(W.navName)}">${[['index', W.CALC.title, o.calc], ['builds', W.BUILDS.title, o.builds], ['skills', W.navSkills, o.skills], ['items', W.navItems, o.items], ['patch', W.PATCH.title, o.patch], ['how', W.HOW.title, o.how]].map(([f, t, on]) => `<a href="${esc(base)}${f}.html"${on ? ' aria-current="page"' : ''}>${esc(t)}</a>`).join('')}</nav>
+${o.calc ? '' : `<form class="search" role="search" action="${esc(base)}skills.html" method="get"${o.home ? ' data-home="1"' : ''}>
 <label class="vh" for="q">${esc(W.searchName)}</label>
 <div class="search-box">
 <input id="q" name="q" type="text" maxlength="60" placeholder="${esc(W.searchGrey)}" autocomplete="off" autocapitalize="off" spellcheck="false"${o.home ? '' : ' role="combobox" aria-expanded="false" aria-controls="q-list" aria-autocomplete="list"'}>
@@ -394,11 +400,7 @@ ${scripts}
 </div>
 ${o.home ? '' : '<ul class="search-list" id="q-list" role="listbox" aria-label="' + esc(W.searchName) + '" hidden></ul>'}
 </form>
-${o.home ? `<p class="search-off">${esc(W.homeNoScript)}</p>` : `<a class="search-off" href="${esc(base)}index.html">${esc(W.findOnHome)}</a>`}
-<a class="bar-builds" href="${esc(base)}builds.html"${o.builds ? ' aria-current="page"' : ''}>${esc(W.BUILDS.title)}</a>
-<a class="bar-tiers" href="${esc(base)}tiers.html"${o.tiers ? ' aria-current="page"' : ''}>${esc(W.RATE.title)}</a>
-<a class="bar-calc" href="${esc(base)}calculator.html"${o.calc ? ' aria-current="page"' : ''}>${esc(W.CALC.title)}</a>
-<a class="bar-how" href="${esc(base)}how.html"${o.how ? ' aria-current="page"' : ''}>${esc(W.HOW.title)}</a>
+${o.home ? `<p class="search-off">${esc(W.homeNoScript)}</p>` : `<a class="search-off" href="${esc(base)}skills.html">${esc(W.findOnHome)}</a>`}`}
 </div>
 </header>
 <main class="wrap">
@@ -407,7 +409,7 @@ ${o.main}
 <footer class="wrap foot">
 <p class="foot-notice">${esc(W.footer)}</p>
 <p>${esc(W.credit)}</p>
-<p class="foot-links"><a href="${esc(base)}tiers.html">${esc(W.RATE.title)}</a> <a href="${esc(base)}builds.html">${esc(W.BUILDS.link)}</a> <a href="${esc(base)}calculator.html">${esc(W.CALC.title)}</a> <a href="${esc(base)}patch.html">${esc(W.PATCH.title)}</a> <a href="${esc(base)}how.html">${esc(W.HOW.title)}</a> ${outLink(SOURCE_URL, W.source)}</p>
+<p class="foot-links"><a href="${esc(base)}tiers.html">${esc(W.RATE.title)}</a> <a href="${esc(base)}builds.html">${esc(W.BUILDS.link)}</a> <a href="${esc(base)}index.html">${esc(W.CALC.title)}</a> <a href="${esc(base)}patch.html">${esc(W.PATCH.title)}</a> <a href="${esc(base)}how.html">${esc(W.HOW.title)}</a> ${outLink(SOURCE_URL, W.source)}</p>
 </footer>
 </body>
 </html>

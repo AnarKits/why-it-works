@@ -22,7 +22,7 @@
     function makeGems() {
       const b = Q.at(), R = Q.known(), box = $('c-slots'); box.textContent = ''; const top = el('p', 'sock-skill'); top.appendChild(mark('gem', b.x.type)); top.appendChild(doc.createTextNode(' ' + b.x.name)); box.appendChild(top); const u = el('ul'); box.appendChild(u);
       for (let i = 0; i < SLOTS; i++) {
-        const name = b.gems[i], li = el('li', 'cx-gem'), row = el('span', 'cx-gemrow'), g = name && gemOf(b, name); li.appendChild(row); row.appendChild(mark('support')); let words = [];
+        const name = b.gems[i], li = el('li', 'cx-gem'), row = el('span', 'cx-gemrow'), g = name && gemOf(b, name); li.appendChild(row); row.appendChild(mark('support')); if (name && Q.look && Q.look.gem(i)) row.classList.add('is-warn'); let words = [];
         if (name) { const n = naming('gem-' + i, name, [g && g[1], b.off.indexOf(name) >= 0 && say(C.gemOff, { name })], () => Q.paint('c-slots', makeGems)); row.appendChild(n.t); words = n.words; } else row.appendChild(el('span', 'cx-none', C.empty));
         const v = name ? rel(R.drop.get(i)) : null; row.appendChild(el('span', 'cx-worth', !name ? '' : b.off.indexOf(name) >= 0 ? C.nothing : v === null ? '' : change1(v) || C.nothing));
         const act = button(name ? C.swap : C.fill, () => { open = open === i ? -1 : i; Q.paint('c-slots', makeGems); if (open === i) Q.ahead.want(i); }, 'btn-text cx-act calc-free'); act.dataset.k = 'swap-' + i; act.setAttribute('aria-expanded', open === i ? 'true' : 'false'); act.setAttribute('aria-label', `${name ? C.swap : C.fill}: ${name || C.empty}`); row.appendChild(act); words.forEach(w => li.appendChild(w));
@@ -80,6 +80,6 @@
       }, true);
     }
     $('c-add').addEventListener('click', add); $('c-line').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); add(); } });
-    return { gems: () => Q.paint('c-slots', makeGems), assume: () => Q.paint($('c-claims').contains(doc.activeElement) ? 'c-claims' : 'c-as', makeAssume), forget() { open = -1; wordy = ''; }, both, field, free, place, easy, ranked, open: () => open, naming, wear };
+    return { gems: () => Q.paint('c-slots', makeGems), assume: () => Q.paint($('c-claims').contains(doc.activeElement) ? 'c-claims' : 'c-as', makeAssume), forget() { open = -1; wordy = ''; }, both, field, free, place, easy, ranked, open: () => open, want(i) { open = i; Q.unfold('c-gems'); this.gems(); Q.ahead.want(i); $('c-gems').scrollIntoView({ block: 'start' }); }, naming, wear };
   };
 })(window);

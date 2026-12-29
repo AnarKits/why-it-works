@@ -104,7 +104,7 @@ function itemPage(page, site) {
   const played = `<div class="item-played"><div class="btns">${P.playedLink({ played: page.name, version: page.status.gameVersion })}</div><div class="played-slot"></div></div>`;
 
   const head = `<div class="page-head">
-<p class="back"><a href="index.html#all-items">${esc(W.allItems)}</a></p>
+<p class="back"><a href="items.html#all-items">${esc(W.allItems)}</a></p>
 <h1>${P.mark('item', { unique: true, size: 14 })}<span class="is-unique">${esc(page.name)}</span></h1>
 ${page.lead ? `<p class="lead">${P.rich(page.lead, ctx)}</p>` : ''}
 ${P.statusLine(page.status.label, page.status, page.status.except)}
@@ -140,7 +140,7 @@ ${played}
   return P.frame({
     title: W.title(page.name),
     bodyClass: 'page-item',
-    comment: `${page.name}: the page of a unique item on Why it works. It holds the item's lines in the game's words with what each means, keep or sell, and the skills it suits.`,
+    comment: `${page.name}: the page of a unique item on AnarKit’s RespeKit. It holds the item's lines in the game's words with what each means, keep or sell, and the skills it suits.`,
     main: `${body}\n<div class="cards" hidden>\n${cards}\n</div>\n${P.playedTemplate()}`,
   });
 }

@@ -4,7 +4,7 @@ Written by the producer (no release-guide job was staffed), 27 December 2026, fo
 
 ## What was built
 
-"Why it works" is a website for Path of Exile 2 players whose character has stopped working. You look up the skill you use, or a unique item you found, and get what to do next, in order, with the sum behind every number. This is version one, built on 27 December 2026 for game version 1.0.1. It is finished as a set of files and **not public yet** (see Publish steps).
+"AnarKit's RespeKit" is a website for Path of Exile 2 players whose character has stopped working. You look up the skill you use, or a unique item you found, and get what to do next, in order, with the sum behind every number. This is version one, built on 27 December 2026 for game version 1.0.1. It is finished as a set of files and **not public yet** (see Publish steps).
 
 What is in it:
 
@@ -62,7 +62,7 @@ You need nothing installed to look at the site. It is a folder of ordinary web p
 1. Open github.com/AnarKits/why-it-works in your browser. *You see the list of files.*
 2. Press the green **Code** button, then **Download ZIP**. *A file named `why-it-works-main.zip` lands in Downloads.*
 3. Right-click the zip, **Extract All**, **Extract**. *A folder `why-it-works-main` opens.*
-4. Open the folder `docs` inside it and double-click `index.html`. *The home page opens in your browser, with a search box and the five worked skills.*
+4. Open the folder `docs` inside it and double-click `index.html`. *The passive tree opens in your browser, with the logo in the middle and the pages along the top.*
 5. First thing to try: type `comet`, press Enter, then press step 7. *The step opens and shows its sum, ending in 1,355 a second at level 65.*
 
 To remove it, delete the zip and the folder. Nothing else was put on your PC.

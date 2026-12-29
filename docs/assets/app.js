@@ -1,5 +1,5 @@
 /*
-  app.js: the one script of Why it works.
+  app.js: the one script of AnarKit’s RespeKit.
 
   It makes the pages easier to use; it never works anything out. Every number, price and
   address on a page was printed there when the site was made. This script only shows and
@@ -240,7 +240,7 @@
           more.setAttribute('role', 'option');
           more.setAttribute('aria-selected', 'false');
           var all = el('a', null, fill(WORDS.allOnHome, 'n', found.length + extra.length));
-          all.href = BASE + 'index.html?q=' + encodeURIComponent(typed.trim());
+          all.href = BASE + 'skills.html?q=' + encodeURIComponent(typed.trim());
           all.tabIndex = -1;
           more.appendChild(all);
           list.appendChild(more);
@@ -325,11 +325,16 @@
       m.appendChild(markFor(x.a));
       a.appendChild(m);
       a.appendChild(el('span', 'wrow-name', x.a.name));
-      a.appendChild(el('span', 'wrow-kind', alsoKind(x.a)));
-      a.appendChild(el('span', 'wrow-status', whereOf(x)));
+      a.appendChild(el('span', 'wrow-kind', x.name ? x.a.kind : alsoKind(x.a)));
+      a.appendChild(el('span', 'wrow-status', x.name ? '' : whereOf(x)));
       li.appendChild(a);
       return li;
     }
+
+    // names that answer the search and have no row on this page: unique items on the skills page, skills on the page of items
+    var here = {};
+    $$('.tl-rows li, #worked .wrows li').forEach(function (li) { here[li.getAttribute('data-slug')] = true; });
+    function elsewhere(typed) { return find(typed).filter(function (n) { return !here[n.slug]; }).map(function (n) { return { a: n, u: { href: pageOf(n) }, name: true }; }); }
 
     function has(row, tags) { return tags.every(function (t) { return row.tags.indexOf(t) !== -1; }); }
     // The slots an item can go in are one or the other: pressing a second takes the first one's place.
@@ -402,7 +407,7 @@
         shown += inList;
       });
       if (alsoPanel) {
-        var extra = q ? findAlso(input.value) : [];
+        var extra = q ? elsewhere(input.value).concat(findAlso(input.value)) : [];
         alsoRows.textContent = '';
         extra.forEach(function (x) { alsoRows.appendChild(alsoRow(x)); });
         alsoPanel.hidden = !extra.length;
@@ -597,7 +602,7 @@
           });
           // the calculator, on the skill it does most for, with the item held up
           var go = el('a', 'btn np-tried-go', fill(T.calc, 'skill', t.on[0].name));
-          go.href = 'calculator.html#' + t.on[0].slug + '~wear.' + n.slug;
+          go.href = 'index.html#' + t.on[0].slug + '~wear.' + n.slug;
           tried.appendChild(go);
         }
         // what it does earlier on the way: one line for each of the two lower levels
@@ -642,7 +647,7 @@
         var item = n.kind === WORDS.kindItem;
         head.hidden = false;
         back.textContent = step ? WORDS.site : item ? WORDS.allItems : WORDS.allSkills;
-        back.setAttribute('href', step ? 'index.html' : item ? 'index.html#all-items' : 'index.html#all-skills');
+        back.setAttribute('href', step ? 'index.html' : item ? 'items.html#all-items' : 'skills.html#all-skills');
         mark.appendChild(markFor(n, 14));
         name.textContent = n.name;
         name.className = item ? 'is-unique' : '';
@@ -651,7 +656,7 @@
         say.textContent = fill(WORDS.isNotWorked, 'name', n.name) + (sofar ? ' ' + sofar : '');
         what.hidden = step;
         // no page, but the calculator can start from it
-        var tryIt = $('#np-calc'); if (tryIt) { tryIt.hidden = !n.calc; $('#np-calc-go').setAttribute('href', 'calculator.html#' + n.slug); }
+        var tryIt = $('#np-calc'); if (tryIt) { tryIt.hidden = !n.calc; $('#np-calc-go').setAttribute('href', 'index.html#' + n.slug); }
         say.hidden = step; // a step has no page of its own to be worked out: only where it is used is said
         usedLine(n);
         // an item that was tried has its answer, so the notice that it has no page gives way to it

@@ -28,7 +28,7 @@
     function make() {
       const u = $('c-also'), b = Q.at(); u.textContent = ''; if (!b) return; const R = Q.known().runs, on = el('ul', 'cx-as'); gem(u, b);
       const worthOf = k => { const f = R && R.flip.get(k); if (!f || f.err) return ''; return Q.setup.both(f); };
-      const row = (name, k, is, off) => { const li = el('li'), t = el('span', is ? '' : 'cx-none', name + ' '), x = button(off, () => k(), 'btn-text'); x.dataset.k = 'beside-' + name; x.setAttribute('aria-label', `${off}: ${name}`); t.appendChild(x); li.appendChild(t); return li; };
+      const row = (name, k, is, off) => { const li = el('li', is && Q.look && Q.look.run(name) ? 'is-warn' : ''), t = el('span', is ? '' : 'cx-none', name + ' '), x = button(off, () => k(), 'btn-text'); x.dataset.k = 'beside-' + name; x.setAttribute('aria-label', `${off}: ${name}`); t.appendChild(x); li.appendChild(t); return li; };
       const put = (li, v, is) => { li.appendChild(el('span', 'cx-worth', !R ? '' : v ? say(is ? C.without2 : T.with, { a: v }) : C.nothing)); on.appendChild(li); };
       (R ? R.own : names).map(o => Object.assign({}, o, { on: o.was !== (b.extra.off.indexOf(o.g) >= 0) })).forEach(o => put(row(o.n, () => change(z => { const l = z.extra.off, has = l.indexOf(o.g) >= 0; z.extra = Object.assign({}, z.extra, { off: has ? l.filter(i => i !== o.g) : l.concat(o.g) }); }), o.on, o.on ? T.off : T.on), worthOf(o.g), o.on));
       b.extra.add.forEach(n => put(row(n, () => change(z => { z.extra = Object.assign({}, z.extra, { add: z.extra.add.filter(x => x !== n) }); }), true, T.off), worthOf(n), true));

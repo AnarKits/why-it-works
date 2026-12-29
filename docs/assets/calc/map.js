@@ -1,6 +1,7 @@
 /*
   map.js: the whole passive tree, drawn on a canvas you can move about in. It draws and says what was pointed at. It asks the engine nothing:
-  passives.js gives it the passives, which are taken and what each is worth.
+  passives.js gives it the passives, which are taken and what each is worth. Round the tree lie all the ascendancies, each named, and the one that is
+  picked flies into the middle, as the game shows it. A point that is taken lights up its line and its dot: neither gets any bigger.
   Everything is our own dots and lines. A canvas can't be read out, so the search box and the card beside it hold all of it as words.
 */
 (function (root) {
@@ -8,11 +9,13 @@
   const BIG = { Notable: 1, Keystone: 1, Socket: 1 }, SIZE = { Normal: 34, Notable: 60, Keystone: 86, Socket: 60, ClassStart: 110 }; // in the tree's own units
   const LEAST = { Normal: 1.1, Notable: 2.4, Keystone: 3.4, Socket: 2.4, ClassStart: 4 }; // on screen, so that far out they still show
 
-  root.WIW_MAP = function (box, on) { // on: {point(id or null), press(id), room(): is the picture free to move}
+  const RING = 15673, WIDE = 17600; // where the ascendancies lie, and all of it with their names
+
+  root.WIW_MAP = function (box, on) { // on: {point(id or null), press(id), room(): is the picture free to move, pick(ascendancy), left(): how much of the picture a panel covers}
     const doc = document, cv = box.querySelector('canvas'), pen = cv.getContext('2d'), css = getComputedStyle(doc.documentElement), ink = k => css.getPropertyValue('--' + k).trim();
-    const INK = { faint: ink('tree-faint') || '#3b342a', well: ink('well'), text: ink('text'), dim: ink('text-3'), mid: ink('text-2'), gain: ink('gain'), cost: ink('cost'), panel: ink('panel'), mine: ['well', 'tree-mine-1', 'tree-mine-2', 'text'].map(ink), near: ['well', 'tree-near-1', 'tree-near-2', 'gain'].map(ink) };
-    const m = { all: new Map(), taken: new Set(), cut: new Set(), fresh: new Set(), way: new Set(), found: new Set(), gone: new Set(), come: new Set(), tone: new Map(), at: null, pin: null, wide: null };
-    let edges = [], grid = new Map(), v = { x: 0, y: 0, k: 0.05 }, w = 0, h = 0, due = false, ratio = 1, moved = 0;
+    const INK = { faint: ink('tree-line'), small: ink('tree-small'), big: ink('tree-big'), key: ink('tree-key'), lit: ink('violet'), warn: ink('amber'), well: ink('well'), text: ink('text'), dim: ink('text-3'), mid: ink('text-2'), gain: ink('gain'), cost: ink('cost'), panel: ink('panel'), mine: ['tree-mine-1', 'tree-mine-1', 'tree-mine-2', 'tree-mine-3'].map(ink), near: ['well', 'tree-near-1', 'tree-near-2', 'gain'].map(ink) };
+    const m = { all: new Map(), taken: new Set(), cut: new Set(), fresh: new Set(), way: new Set(), found: new Set(), gone: new Set(), come: new Set(), tone: new Map(), warn: new Set(), marks: new Set(), lit: new Set(), at: null, pin: null, wide: null, home: -1, cls: '' };
+    let edges = [], base = null, asc = [], inAsc = new Map(), boxes = [], hot = -1, mix = 0, flight = 0, auto = 'whole', grid = new Map(), v = { x: 0, y: 0, k: 0.05 }, w = 0, h = 0, due = false, ratio = 1, moved = 0;
     const CELL = 600, cell = (x, y) => Math.floor(x / CELL) + ',' + Math.floor(y / CELL);
 
     function set(nodes) { // the passives of one class's tree, by number
@@ -21,9 +24,17 @@
         if (n.x === undefined || n.asc || (n.t === 'ClassStart' && !n.start)) return;
         b[0] = Math.min(b[0], n.x); b[1] = Math.min(b[1], n.y); b[2] = Math.max(b[2], n.x); b[3] = Math.max(b[3], n.y);
         const c = cell(n.x, n.y); if (!grid.has(c)) grid.set(c, []); grid.get(c).push(n);
-        (Array.isArray(n.e) ? n.e : []).forEach(([to, bend]) => { const o = nodes.get(to); if (o && o.x !== undefined && !o.asc && n.t !== 'ClassStart' && o.t !== 'ClassStart') edges.push(line(n, o, bend)); });
+        (Array.isArray(n.e) ? n.e : []).forEach(([to, bend]) => { const o = nodes.get(to); if (o && o.x !== undefined && !o.asc && !(n.hid) && !(o.hid) && n.t !== 'ClassStart' && o.t !== 'ClassStart') edges.push(line(n, o, bend)); });
       });
-      m.wide = b; size(); draw();
+      m.wide = b; base = { lines: new Path2D(), Normal: new Path2D(), Notable: new Path2D(), Keystone: new Path2D(), Socket: new Path2D() }; edges.forEach(e => trace(base.lines, e));
+      grid.forEach(l => l.forEach(n => { if (base[n.t] && !(n.hid)) spotIn(base[n.t], n.x, n.y); })); size(); draw();
+    }
+    const spotIn = (p, x, y) => { p.moveTo(x, y); p.lineTo(x + 0.01, y); }, trace = (p, e) => { p.moveTo(e.x1, e.y1); if (e.r) p.arc(e.cx, e.cy, e.r, e.s, e.t, e.back); else p.lineTo(e.x2, e.y2); };
+    // every ascendancy with its own passives. l: {n, c, x, y, s: where its class starts, nodes, twin: the one whose place it shares}
+    function world(l) {
+      inAsc = new Map(); asc = l.map((a, i) => { const o = Object.assign({ p: 0, i, at: new Map(a.nodes.map(n => [n.id, n])), ang: Math.atan2(a.y, a.x), lines: new Path2D(), small: new Path2D(), big: new Path2D(), edges: [] }, a), at = o.at;
+        a.nodes.forEach(n => { if (a.twin === undefined) inAsc.set(n.id, o); spotIn(n.t === 'Notable' ? o.big : o.small, n.x, n.y); (n.e || []).forEach(([to, bend]) => { const q = at.get(to); if (q) { const e = line(n, q, bend); o.edges.push(e); trace(o.lines, e); } }); }); return o; });
+      if (m.home >= 0) { asc[m.home].p = 1; mix = 1; } draw();
     }
     function line(a, b, bend) {
       const e = { a: a.id, b: b.id, x1: a.x, y1: a.y, x2: b.x, y2: b.y }, r = Math.abs(bend), dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy);
@@ -35,51 +46,71 @@
     function size() {
       const r = cv.parentNode.getBoundingClientRect(); if (!r.width) return; ratio = Math.min(2, root.devicePixelRatio || 1);
       if (Math.round(r.width) === w && Math.round(r.height) === h && cv.width === Math.round(w * ratio)) return;
-      w = Math.round(r.width); h = Math.round(r.height); cv.width = Math.round(w * ratio); cv.height = Math.round(h * ratio); draw();
+      w = Math.round(r.width); h = Math.round(r.height); cv.width = Math.round(w * ratio); cv.height = Math.round(h * ratio); if (auto) again(); draw();
     }
-    const least = () => (m.wide ? Math.min(w / (m.wide[2] - m.wide[0]), h / (m.wide[3] - m.wide[1])) * 0.94 : 0.02);
-    function keep() { v.k = Math.max(least(), Math.min(0.6, v.k)); if (m.wide) { v.x = Math.max(m.wide[0], Math.min(m.wide[2], v.x)); v.y = Math.max(m.wide[1], Math.min(m.wide[3], v.y)); } }
-    function zoom(f, px, py) { const x = px === undefined ? w / 2 : px, y = py === undefined ? h / 2 : py, tx = v.x + (x - w / 2) / v.k, ty = v.y + (y - h / 2) / v.k; v.k *= f; keep(); v.x = tx - (x - w / 2) / v.k; v.y = ty - (y - h / 2) / v.k; keep(); draw(); }
+    const small = () => w < 700, whole = () => ({ x: 0, y: 0, k: small() ? w / 2 / (RING + 1650) : Math.min((h - 150) / 2, (w - 260) / 2) / (RING + 1230) }), least = () => whole().k * 0.85;
+    function keep() { v.k = Math.max(least(), Math.min(0.6, v.k)); if (m.wide) { v.x = Math.max(-WIDE, Math.min(WIDE, v.x)); v.y = Math.max(-WIDE, Math.min(WIDE, v.y)); } }
+    function zoom(f, px, py) { auto = ''; cancelAnimationFrame(flight); const x = px === undefined ? w / 2 : px, y = py === undefined ? h / 2 : py, tx = v.x + (x - w / 2) / v.k, ty = v.y + (y - h / 2) / v.k; v.k *= f; keep(); v.x = tx - (x - w / 2) / v.k; v.y = ty - (y - h / 2) / v.k; keep(); draw(); }
+    // the way from one view to another, with the ascendancy that is picked on its way to the middle
+    const calm = root.matchMedia('(prefers-reduced-motion: reduce)'), ease = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    function go(to, ms) {
+      cancelAnimationFrame(flight); const f = Object.assign({}, v), p = asc.map(a => a.p), m0 = mix, t0 = performance.now(), end = m.cls ? 1 : 0, long = calm.matches || !w ? 1 : ms, a = Math.log(f.k), b = Math.log(to.k);
+      const step = now => { const t = Math.min(1, Math.max(0, (now - t0) / long)), q = ease(t); v = { x: f.x + (to.x - f.x) * q, y: f.y + (to.y - f.y) * q, k: Math.exp(a + (b - a) * q) }; asc.forEach((o, i) => { const want = i === m.home ? 1 : 0; o.p = t === 1 ? want : p[i] + (want - p[i]) * q; }); mix = m0 + (end - m0) * Math.min(1, q * 1.4); paint(); if (t < 1) flight = root.requestAnimationFrame(step); };
+      if (long === 1) step(t0 + 1); else flight = root.requestAnimationFrame(step);
+    }
+    const left = () => (on.left ? on.left() : 0);
+    function near2() { const a = asc[m.home], s = a ? a.s : m.wide && startAt(); if (!s) return whole(); const l = left(), k = Math.min(h / 2 / 4300, (w - l) / 2 / 3600); return { x: s[0] * 1.35 - l / 2 / k, y: s[1] * 1.35, k }; }
+    const startAt = () => { for (const n of m.all.values()) if (n.start) return [n.x, n.y]; return null; };
+    // where the picture is by itself: all of it, the picked class with its ascendancy, or these passives. Moving it by hand lets go of that
+    const views = { whole, home: near2 }; function see(what, ms) { auto = what; if (w) go((views[what] || views.home)(), ms === undefined ? 1100 : ms); }
     function fit(ids, room) { // brings these into view
-      const l = Array.from(ids).map(i => m.all.get(i)).filter(n => n && n.x !== undefined && !n.asc); if (!l.length || !w) return;
-      const x = l.map(n => n.x), y = l.map(n => n.y), a = Math.min(...x), b = Math.max(...x), c = Math.min(...y), d = Math.max(...y), pad = room || 900;
-      v = { x: (a + b) / 2, y: (c + d) / 2, k: Math.min(w / (b - a + 2 * pad), h / (d - c + 2 * pad), 0.22) }; keep(); draw();
+      const list = Array.from(ids), l = list.map(i => m.all.get(i)).filter(n => n && n.x !== undefined && !n.asc); if (!l.length) return see(m.cls ? 'home' : 'whole', 700); if (!w) { auto = list; return; }
+      const x = l.map(n => n.x), y = l.map(n => n.y); if (m.home >= 0 && !room) { x.push(-1400, 1400); y.push(-1400, 1400); } const a = Math.min(...x), b = Math.max(...x), c = Math.min(...y), d = Math.max(...y), pad = room || 900, o = left(), k = Math.min((w - o) / (b - a + 2 * pad), h / (d - c + 2 * pad), 0.22);
+      auto = room ? '' : list; go({ x: (a + b) / 2 - o / 2 / k, y: (c + d) / 2, k }, 700);
     }
+    const again = () => { if (Array.isArray(auto)) { const l = auto; fit(l); } else if (auto) see(auto, 1); };
     // moves only as far as it takes to have this one in view, clear of the card
-    function show(id) { const n = m.all.get(id); if (!n) return; const k = Math.max(v.k, 0.09), x = X(n.x), y = Y(n.y), far = k !== v.k || x < 60 || y < 60 || x > w - 60 || y > h - 60; if (far) { v.k = k; v.x = n.x; v.y = n.y; keep(); } draw(); }
+    function show(id) { const n = m.all.get(id); if (!n || n.asc) return; auto = ''; const k = Math.max(v.k, 0.09), x = X(n.x), y = Y(n.y), far = k !== v.k || x < 60 || y < 60 || x > w - 60 || y > h - 60; if (far) go({ x: n.x - left() / 2 / k, y: n.y, k }, 500); else draw(); }
 
     function draw() { if (due) return; due = true; root.requestAnimationFrame(() => { due = false; paint(); }); }
     function path(l) { pen.beginPath(); l.forEach(e => { if (e.r) { pen.moveTo(X(e.x1), Y(e.y1)); pen.arc(X(e.cx), Y(e.cy), e.r * v.k, e.s, e.t, e.back); } else { pen.moveTo(X(e.x1), Y(e.y1)); pen.lineTo(X(e.x2), Y(e.y2)); } }); pen.stroke(); }
     function dot(n, r, fill, edge, wide) { pen.beginPath(); pen.arc(X(n.x), Y(n.y), r, 0, 7); if (fill) { pen.fillStyle = fill; pen.fill(); } if (edge) { pen.lineWidth = wide || 1.5; pen.strokeStyle = edge; pen.stroke(); } }
-    const radius = n => Math.max(LEAST[n.t] || 1.1, (SIZE[n.t] || 34) * v.k);
+    const radius = n => Math.max((LEAST[n.t] || 1.1) * (small() && v.k < 0.02 ? 0.55 : 1), (SIZE[n.t] || 34) * v.k);
 
     function paint() {
-      if (!w) return; pen.setTransform(ratio, 0, 0, ratio, 0, 0); pen.fillStyle = INK.well; pen.fillRect(0, 0, w, h); if (!m.all.size) return;
+      if (!w) return; pen.setTransform(ratio, 0, 0, ratio, 0, 0); pen.clearRect(0, 0, w, h); if (!m.all.size) return;
+      const world2 = () => pen.setTransform(ratio * v.k, 0, 0, ratio * v.k, ratio * (w / 2 - v.x * v.k), ratio * (h / 2 - v.y * v.k)), S = (p, col, wide) => { pen.strokeStyle = col; pen.lineWidth = wide / v.k; pen.stroke(p); }, thin = Math.max(0.9, Math.min(2.6, 13 * v.k)), rOf = t => radius({ t });
+      pen.lineCap = 'round'; world2(); if (asc.length) { const c = new Path2D(); c.arc(0, 0, RING, 0, 7); S(c, INK.faint, 1.1); }
+      S(base.lines, INK.faint, thin); S(base.Normal, INK.small, 2 * rOf('Normal')); S(base.Socket, INK.big, 2 * rOf('Socket')); S(base.Notable, INK.big, 2 * rOf('Notable')); S(base.Keystone, INK.key, 2 * rOf('Keystone')); if (rOf('Notable') > 3.6) ['Notable', 'Socket', 'Keystone'].forEach(t => S(base[t], INK.well, 2 * rOf(t) - Math.max(2.2, rOf(t) * 0.5)));
+      if (mix < 1 && asc.length) { const R = (small() ? 90 : 165) / v.k, g = pen.createRadialGradient(0, 0, R * 0.62, 0, 0, R * 1.12); g.addColorStop(0, `rgba(10,11,15,${1 - mix})`); g.addColorStop(1, 'rgba(10,11,15,0)'); pen.fillStyle = g; pen.fillRect(-R * 1.2, -R * 1.2, R * 2.4, R * 2.4); }
+      ascendancies(thin); pen.setTransform(ratio, 0, 0, ratio, 0, 0); if (on.at) on.at(X(0), Y(0));
       const x0 = v.x - w / 2 / v.k - 1400, x1 = v.x + w / 2 / v.k + 1400, y0 = v.y - h / 2 / v.k - 1400, y1 = v.y + h / 2 / v.k + 1400, inside = (x, y) => x > x0 && x < x1 && y > y0 && y < y1;
-      const has = id => m.taken.has(id), way = id => has(id) || m.way.has(id), plain = [], mine = [], walk = [];
-      edges.forEach(e => { if (!inside(e.x1, e.y1) && !inside(e.x2, e.y2)) return; (has(e.a) && has(e.b) ? mine : m.way.size && way(e.a) && way(e.b) && (m.way.has(e.a) || m.way.has(e.b)) ? walk : plain).push(e); });
-      pen.lineCap = 'round'; pen.strokeStyle = INK.faint; pen.lineWidth = Math.max(0.7, Math.min(2, 10 * v.k)); path(plain);
-      pen.strokeStyle = INK.text; pen.lineWidth = Math.max(1.4, Math.min(4, 22 * v.k)); path(mine);
+      const has = id => m.taken.has(id), way = id => has(id) || m.way.has(id), mine = [], walk = [], glow = [[], [], [], []];
+      edges.forEach(e => { if (!inside(e.x1, e.y1) && !inside(e.x2, e.y2)) return; (has(e.a) && has(e.b) ? mine : m.way.size && way(e.a) && way(e.b) && (m.way.has(e.a) || m.way.has(e.b)) ? walk : []).push(e); });
+      const shine = (n, make) => { pen.shadowColor = INK.lit; pen.shadowBlur = n * ratio; make(); make(); pen.shadowBlur = 0; };
+      pen.strokeStyle = INK.lit; pen.lineWidth = thin; shine(7, () => path(mine));
       if (walk.length) { pen.strokeStyle = INK.mid; pen.setLineDash([1, 5]); path(walk); pen.setLineDash([]); }
       const names = [], hunt = m.found.size > 0, planned = m.gone.size + m.come.size > 0; // while one change is shown, only that change is coloured
       grid.forEach((l, c) => { const [gx, gy] = c.split(',').map(Number); if ((gx + 1) * CELL < x0 || gx * CELL > x1 || (gy + 1) * CELL < y0 || gy * CELL > y1) return;
         l.forEach(n => {
           const px = X(n.x), py = Y(n.y); if (px < -40 || py < -40 || px > w + 40 || py > h + 40) return;
           const r = radius(n), big = BIG[n.t], mineToo = has(n.id), tone = m.tone.get(n.id), green = tone && !tone.mine && !planned ? tone.n : 0;
-          if (n.t === 'ClassStart') { dot(n, r, INK.well, INK.text, 1.5); dot(n, r * 0.55, INK.text); return; }
+          if (n.hid) return; if (n.t === 'ClassStart') { dot(n, r, INK.well, INK.text, 1.5); dot(n, r * 0.55, INK.text); return; }
           if (m.gone.has(n.id)) dot(n, Math.max(r, 3), INK.well, INK.cost, 2);
           else if (m.come.has(n.id)) dot(n, Math.max(r, 3), INK.gain);
-          else if (mineToo) { if (tone && !tone.n) dot(n, Math.max(1.4, r - 0.5), INK.well, INK.dim, Math.max(1, Math.min(2, 12 * v.k))); else dot(n, r, tone ? INK.mine[tone.n] : INK.text, INK.well, big ? 1 : 0.1); }
+          else if (mineToo) glow[tone ? tone.n : 2].push(n);
           else if (m.way.has(n.id)) dot(n, r, INK.well, INK.text, 1.5);
           else if (green) dot(n, Math.max(r, 1.4 + 0.8 * green), INK.near[green]);
-          else if (big && r > 3.6) dot(n, r, INK.well, INK.faint, Math.max(1, Math.min(2.5, 12 * v.k))); else dot(n, big ? r * 0.8 : r, INK.faint);
-          if (mineToo && n.t === 'Keystone' && r > 4) dot(n, r * 0.45, INK.well);
+          if (m.marks.has(n.id) && !mineToo) dot(n, r + 2.5, null, INK.mid, 1.25);
+          if (m.warn.has(n.id) && mineToo) dot(n, r + 3.5, null, INK.warn, 2);
           if (m.fresh.has(n.id) && mineToo) dot(n, r + 3, null, INK.gain, 1.5);
           if (hunt && m.found.has(n.id)) dot(n, r + 4, null, INK.text, 1.5);
           if (n.id === m.pin || n.id === m.at) dot(n, r + 5, null, INK.text, n.id === m.pin ? 2.5 : 1.25);
           if (big && n.t !== 'Socket' && px > 2 && py > 2 && px < w - 2 && py < h - 2) { const p = n.id === m.pin || n.id === m.at ? 9 : hunt && m.found.has(n.id) ? 6 : m.come.has(n.id) || m.gone.has(n.id) ? 7 : mineToo ? 5 : m.way.has(n.id) ? 5 : green > 1 && !tone.quiet ? 2 + green / 2 : v.k > 0.15 ? 1 : 0; if (p) names.push({ n, p, r, px, py, s: tone && tone.say || '' }); }
         });
       });
+      glow.forEach((l, t) => { if (!l.length) return; pen.fillStyle = INK.mine[t]; shine(8, () => { pen.beginPath(); l.forEach(n => { const r = radius(n); pen.moveTo(X(n.x) + r, Y(n.y)); pen.arc(X(n.x), Y(n.y), r, 0, 7); }); pen.fill(); }); });
+      ownAscendancy(names, thin, shine);
       // names, the ones that matter most first, each only where nothing is written yet
       pen.font = '500 12px ' + ink('sans'); pen.textBaseline = 'middle'; const put = [], used = []; names.sort((a, b) => b.p - a.p);
       const clash = b => put.some(o => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]);
@@ -91,32 +122,63 @@
       });
     }
 
+    // the ascendancies round the tree, all of them there and named, and the one in the middle
+    function ascendancies(thin) {
+      asc.forEach(a => {
+        if (a.twin !== undefined && a.i !== m.home && !a.p || a.twin === undefined && asc.some(o => o.twin === a.i && (o.i === m.home || o.p))) return; const me = a.i === m.home, on2 = me || hot === a.i, q = 1 - a.p; pen.save(); pen.translate(a.x * q, a.y * q);
+        if (a.p) { const c = new Path2D(); c.arc(0, 0, 1385, 0, 7); pen.globalAlpha = a.p; pen.fillStyle = INK.panel; pen.fill(c); } pen.globalAlpha = m.cls && !on2 ? 0.6 : 1; pen.translate(-a.x, -a.y);
+        S2(a.lines, on2 ? '#7a6cb4' : '#4e4870', thin); S2(a.small, on2 ? '#a99cdc' : '#7d73a8', 2 * Math.max(1.4, 34 * v.k)); S2(a.big, on2 ? '#c9bfee' : '#9a90c4', 2 * Math.max(2, 60 * v.k)); if (60 * v.k > 3.6) S2(a.big, INK.well, 120 * v.k - Math.max(2.2, 30 * v.k)); pen.restore();
+      });
+    }
+    const S2 = (p, col, wide) => { pen.strokeStyle = col; pen.lineWidth = wide / v.k; pen.stroke(p); }, place = (a, n) => ({ x: n.x - a.x * a.p, y: n.y - a.y * a.p });
+    function ownAscendancy(names, thin, shine) {
+      const a = asc[m.home]; if (a && a.p === 1) {
+        const move = e => { const o = Object.assign({}, e); ['x1', 'x2', 'cx'].forEach(k => { if (o[k] !== undefined) o[k] -= a.x; }); ['y1', 'y2', 'cy'].forEach(k => { if (o[k] !== undefined) o[k] -= a.y; }); return o; }, yes = n => m.lit.has(n.id) || n.t === 'AscendClassStart';
+        const l = a.edges.filter(e => yes({ id: e.a, t: a.at.get(e.a).t }) && yes({ id: e.b, t: a.at.get(e.b).t }) && (m.lit.has(e.a) || m.lit.has(e.b))).map(move); if (l.length) { pen.strokeStyle = INK.lit; pen.lineWidth = thin; shine(7, () => path(l)); }
+        const lit = a.nodes.filter(n => m.lit.has(n.id)); if (lit.length) { pen.fillStyle = INK.mine[3]; shine(8, () => { pen.beginPath(); lit.forEach(n => { const o = place(a, n), r = radius(n); pen.moveTo(X(o.x) + r, Y(o.y)); pen.arc(X(o.x), Y(o.y), r, 0, 7); }); pen.fill(); }); }
+        a.nodes.forEach(n => { const o = Object.assign({}, n, place(a, n)), r = radius(n), px = X(o.x), py = Y(o.y), me = n.id === m.pin || n.id === m.at; if (me) dot(o, r + 5, null, INK.text, n.id === m.pin ? 2.5 : 1.25); if (n.t === 'Notable' && px > 2 && py > 2 && px < w - 2 && py < h - 2 && (me || v.k > 0.075)) names.push({ n, p: me ? 9 : m.lit.has(n.id) ? 5 : 1, r, px, py, s: '' }); });
+      }
+      boxes = []; if (small() || !asc.length) return; const s = v.k, far = whole().k, fade = Math.max(0, Math.min(1, 1 - (s - far * 1.25) / (far * 0.8))); if (!fade) return; pen.globalAlpha = fade; pen.textBaseline = 'middle'; const own = asc[m.home];
+      const classes = new Map(); asc.forEach(a => { if (a.twin === undefined) { if (!classes.has(a.c)) classes.set(a.c, []); classes.get(a.c).push(a); } }); pen.lineJoin = 'round';
+      classes.forEach((l, c) => { const g = Math.atan2(l.reduce((t, a) => t + a.y, 0), l.reduce((t, a) => t + a.x, 0)), t = c.length; pen.save(); pen.translate(X(Math.cos(g) * 13850), Y(Math.sin(g) * 13850)); pen.rotate(g + Math.PI / 2 + (Math.sin(g) > 0 ? Math.PI : 0)); pen.font = '700 16px ' + ink('head'); pen.textAlign = 'center'; pen.lineWidth = 5; pen.strokeStyle = INK.well; pen.strokeText(c, 0, 0, t * 20); pen.fillStyle = m.cls === c ? INK.lit : INK.text; pen.fillText(c, 0, 0); pen.restore(); });
+      asc.forEach(a => {
+        if (a.twin !== undefined) return; const on2 = own && (own === a || own.twin === a.i) || hot === a.i, cx = Math.cos(a.ang), cy = Math.sin(a.ang), two = asc.find(o => o.twin === a.i); let l = two ? [a.n + ' or', two.n] : a.n.length > 10 && a.n.includes(' ') ? [a.n.split(' ').slice(0, -1).join(' '), a.n.split(' ').pop()] : [a.n]; if (Math.abs(cy) < 0.8 && !two) l = [l.join(' ')];
+        const x = X(cx * (RING + 1330)) + cx * 8; let y = Y(cy * (RING + 1330)) + cy * (8 + (l.length - 1) * 8); pen.font = (on2 ? 700 : 500) + ' 14.5px ' + ink('sans'); const side = cx > 0.42 ? 'left' : cx < -0.42 ? 'right' : 'center', wide = Math.max(...l.map(t => pen.measureText(t).width)), high = l.length * 16;
+        const x0 = side === 'left' ? x : side === 'right' ? x - wide : x - wide / 2; for (let i = 0; i < 9 && side === 'center' && boxes.some(b => x0 < b[2] + 5 && x0 + wide > b[0] - 5 && y - high / 2 < b[3] + 4 && y + high / 2 > b[1] - 4); i++) y += Math.sign(cy) * 9;
+        pen.textAlign = side; pen.fillStyle = on2 ? INK.text : '#c9bfee'; l.forEach((t, j) => pen.fillText(t, x, y + (j - (l.length - 1) / 2) * 16)); boxes.push([x0 - 3, y - high / 2 - 2, x0 + wide + 3, y + high / 2 + 2, a.i]);
+      });
+      pen.globalAlpha = 1; pen.textAlign = 'left';
+    }
+    // an ascendancy round the tree, by its name or by the ring it fills
+    function ascAt(px, py) { const b = boxes.find(o => px >= o[0] && px <= o[2] && py >= o[1] && py <= o[3]); if (b) return b[4]; const x = v.x + (px - w / 2) / v.k, y = v.y + (py - h / 2) / v.k, a = asc.find(o => o.twin === undefined && !o.p && Math.hypot(o.x - x, o.y - y) < 1420); return a ? a.i : -1; }
+
     // the nearest passive to a spot on the picture, if one is close enough to be meant
     function near(px, py, slack) {
-      const x = v.x + (px - w / 2) / v.k, y = v.y + (py - h / 2) / v.k, reach = Math.max(1, Math.ceil(slack / v.k / CELL)); let best = null, far = 1e9; const [cx, cy] = cell(x, y).split(',').map(Number);
-      for (let i = -reach; i <= reach; i++) for (let j = -reach; j <= reach; j++) (grid.get((cx + i) + ',' + (cy + j)) || []).forEach(n => { if (n.t === 'ClassStart') return; const d = Math.hypot(X(n.x) - px, Y(n.y) - py) - radius(n) - (BIG[n.t] ? 2 : 0); if (d < far) { far = d; best = n; } });
+      const own = asc[m.home]; if (own && own.p === 1) { let best = null, far = slack; own.nodes.forEach(n => { if (n.t === 'AscendClassStart') return; const o = place(own, n), d = Math.hypot(X(o.x) - px, Y(o.y) - py) - radius(n); if (d <= far) { far = d; best = n; } }); if (best) return best; }
+      if (!m.cls) return null; const x = v.x + (px - w / 2) / v.k, y = v.y + (py - h / 2) / v.k, reach = Math.max(1, Math.ceil(slack / v.k / CELL)); let best = null, far = 1e9; const [cx, cy] = cell(x, y).split(',').map(Number);
+      for (let i = -reach; i <= reach; i++) for (let j = -reach; j <= reach; j++) (grid.get((cx + i) + ',' + (cy + j)) || []).forEach(n => { if (n.t === 'ClassStart' || n.hid) return; const d = Math.hypot(X(n.x) - px, Y(n.y) - py) - radius(n) - (BIG[n.t] ? 2 : 0); if (d < far) { far = d; best = n; } });
       return far <= slack ? best : null;
     }
 
     // ---------- moving about ----------
-    const down = new Map(); let gap = 0, last = null, used = false;
+    const down = new Map(); let gap = 0, last = null, used = false, finger = false;
     const spot = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-    cv.addEventListener('pointerdown', e => { if (e.button) return; if (on.room && !on.room(e)) return; used = true; try { cv.setPointerCapture(e.pointerId); } catch (x) { /* a made-up press */ } down.set(e.pointerId, spot(e)); moved = down.size > 1 ? 99 : 0; last = spot(e); gap = 0; });
+    cv.addEventListener('pointerdown', e => { if (e.button) return; if (on.room && !on.room(e)) return; used = true; finger = e.pointerType === 'touch' && !m.cls; if (!finger) cancelAnimationFrame(flight); try { cv.setPointerCapture(e.pointerId); } catch (x) { /* a made-up press */ } down.set(e.pointerId, spot(e)); moved = down.size > 1 ? 99 : 0; last = spot(e); gap = 0; });
     cv.addEventListener('pointermove', e => {
       const p = spot(e);
-      if (!down.has(e.pointerId)) { if (e.pointerType === 'touch') return; const n = near(p[0], p[1], 6), id = n ? n.id : null; cv.style.cursor = n ? 'pointer' : 'grab'; if (id !== m.at) { m.at = id; on.point(id); draw(); } return; }
+      if (!down.has(e.pointerId)) { if (e.pointerType === 'touch') return; const n = near(p[0], p[1], 6), id = n ? n.id : null, a = n ? -1 : ascAt(p[0], p[1]); cv.style.cursor = n || a >= 0 ? 'pointer' : 'grab'; if (a !== hot) { hot = a; draw(); } if (id !== m.at) { m.at = id; on.point(id); draw(); } return; }
       const q = down.get(e.pointerId); down.set(e.pointerId, p); moved += Math.hypot(p[0] - q[0], p[1] - q[1]);
-      if (down.size === 1) { if (moved > 5) { v.x -= (p[0] - q[0]) / v.k; v.y -= (p[1] - q[1]) / v.k; keep(); cv.style.cursor = 'grabbing'; draw(); } return; }
+      if (finger) return; if (down.size === 1) { if (moved > 5) { auto = ''; v.x -= (p[0] - q[0]) / v.k; v.y -= (p[1] - q[1]) / v.k; keep(); cv.style.cursor = 'grabbing'; draw(); } return; }
       const [a, b] = Array.from(down.values()), g = Math.hypot(a[0] - b[0], a[1] - b[1]); if (gap) zoom(g / gap, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); gap = g; moved = 99;
     });
-    const up = e => { if (!down.delete(e.pointerId)) return; gap = 0; cv.style.cursor = 'grab'; if (e.type === 'pointerup' && moved <= 5 && !down.size) { const n = near(last[0], last[1], e.pointerType === 'touch' ? 16 : 6); on.press(n ? n.id : null); } };
+    const up = e => { if (!down.delete(e.pointerId)) return; gap = 0; cv.style.cursor = 'grab'; if (e.type === 'pointerup' && moved <= 5 && !down.size) { const n = near(last[0], last[1], e.pointerType === 'touch' ? 16 : 6); const a = n ? -1 : ascAt(last[0], last[1]); if (a >= 0 && on.pick) { hot = -1; on.pick(a); } else on.press(n ? n.id : null); } };
     cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
-    cv.addEventListener('pointerleave', () => { used = used && doc.activeElement === cv; if (m.at !== null) { m.at = null; on.point(null); draw(); } });
+    cv.addEventListener('pointerleave', () => { used = used && doc.activeElement === cv; if (hot >= 0) { hot = -1; draw(); } if (m.at !== null) { m.at = null; on.point(null); draw(); } });
     // the wheel moves the page until the tree has been pressed, so that scrolling past it never gets stuck
     cv.addEventListener('wheel', e => { if (!used && !e.ctrlKey && !box.classList.contains('is-full')) return; e.preventDefault(); const p = spot(e); zoom(Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : 0.0016)), p[0], p[1]); }, { passive: false });
     doc.addEventListener('pointerdown', e => { if (!box.contains(e.target)) used = false; });
-    cv.addEventListener('keydown', e => { const s = 90 / v.k, k = { ArrowLeft: [-s, 0], ArrowRight: [s, 0], ArrowUp: [0, -s], ArrowDown: [0, s] }[e.key]; if (k) { v.x += k[0]; v.y += k[1]; keep(); draw(); } else if (e.key === '+' || e.key === '=') zoom(1.35); else if (e.key === '-') zoom(1 / 1.35); else return; e.preventDefault(); });
+    cv.addEventListener('keydown', e => { const s = 90 / v.k, k = { ArrowLeft: [-s, 0], ArrowRight: [s, 0], ArrowUp: [0, -s], ArrowDown: [0, s] }[e.key]; if (k) { auto = ''; v.x += k[0]; v.y += k[1]; keep(); draw(); } else if (e.key === '+' || e.key === '=') zoom(1.35); else if (e.key === '-') zoom(1 / 1.35); else return; e.preventDefault(); });
     if (root.ResizeObserver) new ResizeObserver(size).observe(cv.parentNode); if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(draw);
-    return Object.assign(m, { set, draw, fit, show, zoom, size, view: () => Object.assign({ w, h }, v), where: id => { const n = m.all.get(id); return n && [X(n.x), Y(n.y)]; } });
+    return Object.assign(m, { world, see, set, draw, fit, show, zoom, size, view: () => Object.assign({ w, h }, v), where: id => { const n = m.all.get(id); return n && [X(n.x), Y(n.y)]; } });
   };
 })(window);

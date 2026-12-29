@@ -13,14 +13,16 @@
 'use strict';
 
 const GLOSSARY = {
-  site: 'Why it works',
+  site: 'AnarKit\u2019s RespeKit',
+  about: 'Plan a Path of Exile 2 build on the passive tree: pick a class, spend your points and gems, see what each one adds, and get told which picks do nothing.',
+  navName: 'Pages', navSkills: 'Skills',
   searchName: 'Find a skill or an item',
   searchGrey: 'A skill, or an item you found',
   worked: 'Worked out',
   notWorked: 'Not worked out yet',
   notWorkedInline: 'not worked out yet',
   allSkills: 'All skills',
-  allItems: 'All unique items',
+  allItems: 'All unique items', navItems: 'Unique items',
   // browsing by tag on the home page (writing.md 1.16 to 1.19)
   weaponTags: 'What you hold',
   tagHintSkills: 'Press the tags you like. Press more than one to narrow it down.',
@@ -92,8 +94,9 @@ const GLOSSARY = {
 
 // The writer's fixed lines (writing.md), and labels the glossary took over from screens.md, section 6.
 const WORKING = {
-  allOnHome: n => `All ${n}, on the home page`,
+  allOnHome: n => `All ${n}, on the skills page`,
   clear: 'Clear',
+  itemsLine: 'Keep it or sell it? Look up an item you found, and see what each line does and which skills it adds to.',
   homeLine: 'Build not working? Look up the skill you use, or an item you found. You get what to do next, in order, with the sum behind every number.',
   workedLine: 'Each has steps and sums. They add up on paper, except where a row says otherwise.',
   damageOrder: ['Physical', 'Fire', 'Cold', 'Lightning', 'Chaos'],
@@ -101,7 +104,7 @@ const WORKING = {
   itemsHead: 'Unique items',
   mostNot: (n, total) => `Most names are not worked out yet: ${n} of ${total}. Each still opens to the game\u2019s own words for it.`,
   clearSearch: 'Clear the search',
-  findOnHome: 'Find a skill or an item on the home page',
+  findOnHome: 'Find a skill or an item on the skills page',
   colNumber: '#', colStep: 'step', colStatus: 'status', colKindCosts: 'kind and costs',
   allSteps: n => `All ${n} steps`,
   ifAfford: 'If you can afford it',
@@ -178,10 +181,10 @@ const WORKING = {
 // (writing.md 1.15, 2.22, 3.14 to 3.27 and 8.5 to 8.7, and the glossary).
 const STAND_IN = {
   // the browser tab's titles (writing.md 3.20)
-  title: name => `${name}: Why it works`,
-  titleHow: 'How we work it out. Why it works',
-  titleNotFound: 'Page not found. Why it works',
-  titleNoName: 'Not worked out yet. Why it works',
+  title: name => `${name}: AnarKit\u2019s RespeKit`,
+  titleHow: 'How we work it out. AnarKit\u2019s RespeKit',
+  titleNotFound: 'Page not found. AnarKit\u2019s RespeKit',
+  titleNoName: 'Not worked out yet. AnarKit\u2019s RespeKit',
   levelHead: n => `Level ${n}`,
   // a name that is not a step but is worn on a worked page (writing.md 2.22)
   usedWearPre: '{name} is in ',
@@ -271,7 +274,7 @@ const HOW = {
   tellHead: 'Tell us whether a step worked',
   tell: "Open a step on a skill page, or go to the foot of an item page, and press \u201cI played this\u201d. Say whether it worked, then send the report on GitHub, which needs a free account, or copy it. A person reads each report before a status changes.",
   freeHead: 'Free and open',
-  free: "Why it works is free. It takes no money and carries no adverts, and uses none of the game\u2019s art or logos. The game\u2019s names and wording belong to Grinding Gear Games.",
+  free: "AnarKit\u2019s RespeKit is free. It takes no money and carries no adverts, and uses none of the game\u2019s art or logos. The game\u2019s names and wording belong to Grinding Gear Games.",
   open: "There is no sign-in. Our own files are open under the MIT licence, for anyone to reuse.",
 };
 
@@ -293,7 +296,7 @@ const PLAYED = {
   refused: "Your browser would not copy it. Select the text below and copy it yourself.",
   line: (skill, n, step, level, version) => `${skill}, step ${n}, ${step}, at level ${level}, game version ${version}.`,
   // the report itself (writing.md 5.1): plain characters only, so that it survives an address and a paste
-  report: { head: 'Why it works: I played this', played: 'Played', step: 'Step', level: 'Level', version: 'Game version', result: 'Result', page: 'Page', note: 'Note', notSaid: 'not said', worked: 'It worked', didnt: "It didn't work" },
+  report: { head: 'AnarKit\u2019s RespeKit: I played this', played: 'Played', step: 'Step', level: 'Level', version: 'Game version', result: 'Result', page: 'Page', note: 'Note', notSaid: 'not said', worked: 'It worked', didnt: "It didn't work" },
 };
 
 // The request on the page of a name that is not worked out (writing.md 2.11 to 2.15), and "Page not found" (section 6).
@@ -309,6 +312,7 @@ const NOT_FOUND = {
 };
 // The list of builds and the page of each build (writing.md 12).
 const BUILDS = {
+  about: 'How it plays and what to wear',
   wearHead: s => `What to wear for ${s}`,
   title: 'Builds',
   jewelsLink: 'Jewels that skip the path',
@@ -703,6 +707,26 @@ basis: spirit => `Plain sums: a level 65 Witch with ${spirit} Spirit, five suppo
 // the calculator page. {n} and the like are filled in by site/static/calc/calc.js
 const CALC = {
   title: 'Calculator',
+  // picking a class, and a build of your own with no main skill yet (own.js)
+  own: {
+    head: 'Class and ascendancy', pick: 'Pick one', or: 'Or click it on the tree.', noAsc: '{c}, no ascendancy yet', points1: 'Your points',
+    spent: '{n} of {all} passive points', over: '{n} passive points, {over} more than the {all} you have at level 65', ascSpent: '{n} of {all} ascendancy points', ascOver: '{n} ascendancy points, {over} more than the {all} there are',
+    how: 'Click a passive to take it with the way to it. Your ascendancy is in the middle.', next: 'Pick a main skill below to see your damage, and to be warned about picks that do nothing.',
+    swaps: '{n} passives change for the {c}', swaps1: '1 passive changes for the {c}', sameName: 'same name, other bonus', wasName: 'in place of {a}', twin: '{n} of its passives differ from the {b}.', again: 'Start over',
+    skill: 'Main skill', skillNote: 'Pick it whenever you like', opened: 'Counted with ordinary gear. Points and gems are yours to pick.', moved: 'Now a {c}. Your points start again, because each class starts somewhere else on the tree. Gems and gear are kept.',
+    scores: 'How this build scores is on the builds page.', noTier: 'No scores for a build of your own. They compare skills on our trees and gear.', plain: 'Counted with ordinary gear and the gems we name for this build, so read it as a start. What to wear is on the build’s own page.', noTree: 'We have no full tree for this build yet, so the points are yours to spend.',
+    pass: 'Passives', find: 'Add a passive by its name or what it does', findGrey: 'For example: cold damage', first: 'Pick a class first.', hitsMore: 'The 8 best of {n}. Type more to narrow it.', hitsNone: 'Nothing left to take by that name.',
+    list: '{n} big and {m} small passives taken', listNone: 'None taken yet.', ascList: '{a} passives', needs: 'Needs {list} first', free: 'Costs no point', yours: 'You have taken this.', onWay: 'You take this on the way to a bigger one.', mode: 'Pick a main skill',
+  },
+  // picks that do nothing, and with the switch on also weaker ones (look.js)
+  warn: {
+    head: 'Worth a look', all: 'Also show weaker picks', kinds: { skill: 'main skill', gem: 'support gem', run: 'kept running', point: 'passive' },
+    noDamage: 'Path of Building finds no damage for this skill as it stands.', tier: 'It is {a} tier on our sums. {b} is {t}, and it also uses {w}.', tryIt: 'Try {a}',
+    nothing: 'It changes neither your damage nor what you survive.', gemOff: 'It doesn’t work with this skill, or needs something you don’t have.', branch: 'None of these change your damage or what you survive.', weaker: 'Another gem adds more against one enemy.', pointWeak: 'A passive nearby adds more for the same points.',
+    runNothing: 'It changes neither your damage nor what you survive, and holds {n} Spirit.', runLess: 'Another adds more.', runOther: '{a} would add {v}.', swap: 'Swap for {a}, {v}', look: 'See other gems',
+    more: 'Show {n} more', fewer: 'Show fewer', empty: 'Take a passive or a gem, and picks that do nothing show up here.', clear: 'Nothing wasted.', clear2: 'Nothing wasted, and nothing clearly better found nearby.',
+    cant: '{n} picks show no change, and these sums can’t judge them: {list}.', cant1: '1 pick shows no change, and these sums can’t judge it: {list}.', andMore: 'and {n} more',
+  },
   est: {
     head: 'Not worked out by us yet', headLine: 'You can still open these. They start from ordinary gear, and the sums are Path of Building’s alone.', count: 'Count',
     line: 'We haven’t worked this skill out, and nobody has checked these sums. Use them to compare one change with another.',
@@ -744,7 +768,7 @@ const CALC = {
   points: '{n} of {all} points spent.', pointsOver: '{n} points spent. That is {over} more than you have at level {lv}.', pointsQuests: '{n} points spent. That is about {over} more than you have at level {lv}.', point: '1 point', cost: '{n} points',
   nextNode: 'Which passive next?', nodesFirst: 'Reading the passive tree', nodes: 'Trying passive {n} of {all}', take: 'Take it', pointsGone: 'Your {all} points are spent, so these are for the levels after 65.', way: 'Of that, {a} comes from the way there.', hung: 'Also taken off, because it was the way there: {list}.', noNodes: 'No passive near yours adds anything here.',
   nodesNote: 'The best for each point spent, the way there included. Conditions are taken as met only where the skill’s own page does.',
-  game: 'Save for the game', gameName: '{a}, level {n}', gameBy: 'Why it works', gameSays: '{cls}. {dn} {d}, staying alive {a}: Path of Building’s sums for this build. Made with Why it works.', gameDone: 'Saved. Put the file in Documents, My Games, Path of Exile 2, BuildPlanner, then open it in the game’s Build Planner. We haven’t tried it in the game yet.',
+  game: 'Save for the game', gameName: '{a}, level {n}', gameBy: 'AnarKit\u2019s RespeKit', gameSays: '{cls}. {dn} {d}, staying alive {a}: Path of Building’s sums for this build. Made with AnarKit\u2019s RespeKit.', gameDone: 'Saved. Put the file in Documents, My Games, Path of Exile 2, BuildPlanner, then open it in the game’s Build Planner. We haven’t tried it in the game yet.',
   planLine: 'Following a guide? If it gave you a file for the game’s Build Planner, open it here to see what it comes to.', planGo: 'Open a .build file', planBad: 'That isn’t a file the game’s Build Planner would read.', planNone: 'That file names no skill, so there is nothing to count.', planNote: 'This is the plan “{name}” at level {lv}, the level that has its {n} passives. The file holds no gear, so ordinary gear stands in: paste yours under Gear.', planNoteBare: 'This is the plan at level {lv}, the level that has its {n} passives. The file holds no gear, so ordinary gear stands in: paste yours under Gear.', planOurs: 'This is “{name}”, with its {n} passives. The file holds no gear, so ordinary gear stands in: paste yours under Gear.', planLoose: '{n} of its passives have no way to them, as with a jewel that lets you skip the way. The file can’t hold that jewel, so they are left out.', planLoose1: 'One of its passives has no way to it, as with a jewel that lets you skip the way. The file can’t hold that jewel, so it is left out.', planNoGear: 'We have no weapon to stand in for {name}, so put yours on.', planLeft: '{n} things in it that we don’t know were left out.', planLeft1: 'One thing in it that we don’t know was left out.',
   pob: 'Copy for Path of Building', pobDone: 'Copied. In Path of Building, go to Import/Export Build and paste it.', pobBar: 'Your browser would not copy it. Select the code below and copy it.', pobCode: 'The code for Path of Building',
   carriedBack: 'Your changes came along, and your full tree is back.', carriedLost: 'Your full tree is back, without the passives you took at the lower level. Your other changes came along.', carriedSteps: 'Your changes came along, on the steps’ smaller tree. Choose a full tree to spend all your points.',

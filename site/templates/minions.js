@@ -97,7 +97,7 @@ function kitPanels(site, o) {
   const once = S2.onewear ? KITS.strength.find(s => S2.onewear.by[s] != null && S2.onewear.by[s] > S2.wear.by[s]) || 0 : undefined, n = v => (v ? P.num(v) : v);
   const gaps = KITS.strength.some(s => cols.some(([i, c]) => L[i][c].by[s] == null));
   const link = ([i, c]) => { const k = L[i][c], raw = KITS.mace.raw, items = Object.assign(c === 'both' ? { 'Weapon 1': raw, 'Weapon 2': raw } : {}, KITS.wear);
-    return `<p class="np-out"><a href="calculator.html#${esc(i)}~65.${packed({ t: 'none', p: [], g: k.supports, i: items, l: (jobOf(i).levels[lv].mods || []).concat(`+${at - k.own} to Strength`), q: 1 })}">${esc(K.calc(nameOf(i), at))}</a></p>`; };
+    return `<p class="np-out"><a href="index.html#${esc(i)}~65.${packed({ t: 'none', p: [], g: k.supports, i: items, l: (jobOf(i).levels[lv].mods || []).concat(`+${at - k.own} to Strength`), q: 1 })}">${esc(K.calc(nameOf(i), at))}</a></p>`; };
   const shown = [cols[0], cols[2]];
   const rest = Object.keys(L).filter(i => !shown.some(s => s[0] === i) && L[i].wear).map(i => ({ i, w: L[i].wear.by[at] / L[i].rare.d })).sort((a, b) => nameOf(a.i).localeCompare(nameOf(b.i)))
     .map(r => `<li>${named(site, K.rest(nameOf(r.i), Math.round(100 * r.w)), [nameOf(r.i)])}</li>`);

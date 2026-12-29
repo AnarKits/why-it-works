@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
-  build.js: the page maker for Why it works.
+  build.js: the page maker for AnarKit's RespeKit.
 
   How to run it, from the project folder:   node site/build.js
   How to test it:                           node --test site/test/
@@ -21,7 +21,7 @@ const fs = require('fs');
 const { tagsOf } = require('./templates/tags');
 const path = require('path');
 const { skillPage } = require('./templates/skill');
-const { homePage, namePage } = require('./templates/home');
+const { listPage, namePage } = require('./templates/home');
 const { itemPage } = require('./templates/item');
 const { howPage, notFoundPage } = require('./templates/pages');
 const { jewelsPage } = require('./templates/jewels');
@@ -35,7 +35,7 @@ const W = require('./templates/words');
 
 const ROOT = path.join(__dirname, '..');
 const FILE_LIMIT = 900; // a guard against a runaway build; the private preview takes 256 files at a time, so a big change goes up in parts
-const RESERVED = new Set(['index', 'name', '404', 'assets', 'how', 'builds', 'tiers', 'jewels', 'squire', 'demon-magus', 'spectres', 'calculator']);
+const RESERVED = new Set(['index', 'name', '404', 'assets', 'how', 'builds', 'tiers', 'jewels', 'squire', 'demon-magus', 'spectres', 'calculator', 'skills', 'items', 'patch', 'own']);
 // Where the site lives on GitHub Pages. Only 404.html uses it: every other page's links are relative.
 const SITE_BASE = '/why-it-works/';
 const MAKERS = { skill: skillPage, item: itemPage };
@@ -128,7 +128,7 @@ function build(opts) {
   write(path.join(outDir, '.nojekyll'), '');
 
   // the shared files: one stylesheet, one script, the tab icon, the fonts and their licences
-  for (const f of ['app.css', 'app.js', 'icon.svg']) fs.copyFileSync(path.join(staticDir, f), path.join(outDir, 'assets', f));
+  for (const f of ['app.css', 'app.js', 'icon.svg', 'stars.svg']) fs.copyFileSync(path.join(staticDir, f), path.join(outDir, 'assets', f));
   for (const f of fs.readdirSync(path.join(staticDir, 'fonts'))) fs.copyFileSync(path.join(staticDir, 'fonts', f), path.join(outDir, 'assets', 'fonts', f));
 
   // each full tree as a file for the game's own Build Planner
@@ -208,7 +208,7 @@ function build(opts) {
   // the builds people play, and a page for each
   const builds = readJson(path.join(dataDir, 'builds.json'));
   const jewelRows = readJson(path.join(dataDir, 'jewels.json'));
-  site.builds = builds;
+  Object.assign(site, { builds, others, plans: readJson(path.join(dataDir, 'planner-ids.json')), treeMap: readJson(path.join(dataDir, 'tree-map.json')) });
   write(path.join(outDir, 'builds.html'), buildsPage(builds, site));
   for (const b of builds.builds) write(path.join(outDir, hrefOf(b)), buildPage(b, builds, site, pages));
   write(path.join(outDir, 'tiers.html'), tiersPage(ratings, pages, builds, setups));
@@ -222,7 +222,8 @@ function build(opts) {
   for (const k of Object.keys(ratings.skills)) if (!calc[k]) throw new Error(`data/calc.json has no ${k}: run tools/calc/skills.py`);
   write(path.join(calcDir, 'skills.json'), JSON.stringify(Object.assign({}, others, calc)));
   write(path.join(calcDir, 'uniques.json'), JSON.stringify(readJson(path.join(dataDir, 'unique-items.json'))));
-  write(path.join(outDir, 'calculator.html'), calcPage(calc, others));
+  fs.copyFileSync(path.join(dataDir, 'tree-map.json'), path.join(calcDir, 'tree.json'));
+  write(path.join(outDir, 'index.html'), calcPage(calc, others, ratings));
   // patch notes: the page, what it looks for, and the reader
   write(path.join(outDir, 'patch.html'), patchPage());
   fs.copyFileSync(path.join(staticDir, 'patch.js'), path.join(outDir, 'assets', 'patch.js'));
@@ -230,7 +231,8 @@ function build(opts) {
     JSON.stringify({ say: W.PATCH.say, builds: Object.fromEntries(builds.builds.map(b => [b.slug, b.name])), terms: patchTerms({ names, also, builds }) }) + ';\n');
   write(path.join(outDir, 'jewels.html'), jewelsPage(jewelRows, pages));
 
-  write(path.join(outDir, 'index.html'), homePage(site));
+  write(path.join(outDir, 'skills.html'), listPage(site, 'skills'));
+  write(path.join(outDir, 'items.html'), listPage(site, 'items'));
   write(path.join(outDir, 'name.html'), namePage(site));
   // "How we work it out" names how many names there are and how old the data is: all read from the data
   const dated = pages.find(p => p.pob && p.pob.date) || {};

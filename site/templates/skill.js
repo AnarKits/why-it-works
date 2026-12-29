@@ -443,7 +443,7 @@ ${onThisPage(page, L, { fixes: !!fixes, ends: !!ends, tree: !!tree, wear: !!wear
     `</span><span class="levels-line">${esc(W.levelLine)} ${esc(W.betweenTwo)}</span></nav>`;
 
   const head = `<div class="page-head">
-<p class="back"><a href="index.html#all-skills">${esc(W.allSkills)}</a></p>
+<p class="back"><a href="skills.html#all-skills">${esc(W.allSkills)}</a></p>
 <h1>${P.mark('gem', { type: page.mark && page.mark.type, size: 14 })}<span>${esc(page.name)}</span></h1>
 ${page.lead ? `<p class="lead">${P.rich(page.lead, ctx)}</p>` : ''}
 ${P.statusLine(page.status.label, page.status, page.status.except)}
@@ -475,7 +475,7 @@ ${P.playedTemplate()}`;
   return P.frame({
     title: W.title(page.name),
     bodyClass: 'page-skill',
-    comment: `${page.name}: a skill page of Why it works. It holds the steps, sums and wording for every level it has.`,
+    comment: `${page.name}: a skill page of AnarKit’s RespeKit. It holds the steps, sums and wording for every level it has.`,
     main,
   });
 }

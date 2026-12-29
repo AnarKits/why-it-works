@@ -44,6 +44,10 @@ number). The words for each step live in `content/<slug>.json`, in the same orde
 
 `content/builds/builds.json` is written by hand from dated, linked counts. `make-pages.py` adds the game's own words and writes `data/builds.json`. Never read poe.ninja's builds pages for it.
 
+## The picture of the passive tree
+
+`python3 tools/calc/tree-map.py` reads the tree out of the packed engine (`site/static/calc/engine.bin`) and writes `data/tree-map.json`: every passive and ascendancy, where it lies, what it says, and which passives change with the class. The opening page draws from it, so no engine is needed before a main skill is picked. It also writes `data/planner-ids.json`, the full tree of each build we have one for, which is what a build's card opens. Run it again whenever `engine.bin` or a file in `data/planner/` changes.
+
 ## What is assumed, for every page
 
 - The enemy is Path of Building's default boss (50% Fire, Cold and Lightning Resistance), at the character's level.

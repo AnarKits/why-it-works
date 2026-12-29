@@ -17,6 +17,34 @@ Owner: UI designer. Written 27 December 2026, in Design. Builders build from thi
 
 ---
 
+## 0. The look and layout since 29 December 2026
+
+The owner signed this off on 29 December 2026. Where it differs from a section below, this holds; the sections below stay for the components it does not touch.
+
+**Name and mark.** AnarKit's RespeKit. The mark is an amber A and a violet K that share the outline of a five-point chart (`site/static/logo.js`). The small "AnarKit's" sits above "RespeKit", its A amber and its K violet, as is the K of RespeKit.
+
+**Colour.** Cool darks (`--bg` #0e0f14, `--panel` #16181f, `--raise` #1f222c, `--well` #090a0e). Amber (#ffb020) means "press this first" and "worth a look". Violet (#a98bff) means "taken" and "chosen". Nothing else uses either. All tokens are at the top of `app.css`.
+
+**Type.** Saira for headings and names, Hanken Grotesk for everything else, Bricolage Grotesque for the word "AnarKit's" alone.
+
+**Behind the panels.** A soft blend, amber top left and violet top right, on every page. On windows of 1560 px and wider also a star chart in the margins (`stars.svg`). Neither lies behind body text: that stands on a panel.
+
+**Moving between pages (Flow).** The logo stays, the old page fades in 0.22 s, the new one rises 18 px in 0.44 s. Browsers without cross-page transitions change pages at once, and so does anyone who asked for less motion.
+
+**Pages.** `index.html` is the calculator and the page the site opens on. `builds.html`, `skills.html`, `items.html`, `patch.html` and `how.html` are along the top. The old home page became `skills.html` and `items.html`. Every page but the first has the search box.
+
+**The opening page, in three states.**
+
+1. *Nothing picked.* The whole tree with every ascendancy round it, each named; the logo in the middle; one card, "Class and ascendancy". Below it the main skills and "Start from your own character".
+2. *A class picked.* The logo goes, and the ascendancy's own tree flies into the middle, as in the game. Passives that change with the class wear a thin grey ring and are listed in the card. No point is taken. Below the tree: main skill, passives. The engine is not loaded yet.
+3. *A main skill picked, or a build opened.* The figures at the right, "Worth a look" under them, and gems, gear and what the sums assume below the passives.
+
+**Points taken** light up their line and dot in violet at the same size as before: never bigger, never thicker.
+
+**Worth a look.** Picks that do nothing: passive points, support gems, skills kept running and the main skill. Each says why, and what to take instead. "Also show weaker picks" adds picks something beats. A pick is only called wasted when its wording is plain damage or defence and the sums still don't move; anything that depends on a moment, a kind of enemy or how many you hit is listed as "these sums can't judge it".
+
+**Build cards** open the calculator on that build's class, ascendancy, tree and gems. "How it plays and what to wear" goes to the build's page. Builds with no full tree of ours open on their class and ascendancy and say so.
+
 ## 1. Across the interface
 
 ### 1.1 Sizes, input, widths

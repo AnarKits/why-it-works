@@ -1,6 +1,8 @@
-# Why it works
+# AnarKit's RespeKit
 
-A free, public website for Path of Exile 2, in the making.
+A free, public build site for Path of Exile 2, in the making. (Until 29 December 2026 it was called Why it works; the repository keeps that address.)
+
+It opens on the passive tree: pick a class and an ascendancy, then spend your own points and gems, or open one of the builds. Path of Building's own engine does the sums, in your browser.
 
 You start from one thing you like, a skill gem or a unique item you just found. The site works a build up from there: what to do next, in order, what each step adds, what it costs, and the sum behind every number, so you can check it yourself.
 
@@ -35,7 +37,7 @@ The team that makes this uses AI, directed by the project's owner. Code, text an
 ## Credits and sources
 
 - Sums are made with [Path of Building for Path of Exile 2](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2) (MIT licence), and the list of game pieces comes from its open data.
-- Fonts: Alegreya Sans, Alegreya and Alegreya SC, each under the SIL Open Font License; their licence files sit beside them in `docs/assets/fonts/`.
+- Fonts: Saira, Hanken Grotesk and Bricolage Grotesque, each under the SIL Open Font License; their licence files sit beside them in `docs/assets/fonts/`.
 - Orb prices come from poe.ninja's economy lists. One job on GitHub reads them hourly and publishes a price file; the pages take their prices from that file when they are made (today's are from 27 December 2026) and nothing refreshes them yet. A visitor's device never asks poe.ninja for anything.
 - Game text and names belong to Grinding Gear Games, and none of its art or logos is used. This product isn't affiliated with or endorsed by Grinding Gear Games in any way.
 - Links to the official trade site are built on the page and only ever pressed by a person.

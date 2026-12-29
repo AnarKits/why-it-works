@@ -14,7 +14,7 @@ const { score, AXES, TIERS } = require('./buildscore');
 const { wearPanel } = require('./skill');
 const MIN = require('./minions');
 const V = require('./kitview');
-const { openAt } = require('./calc');
+const { openAt, openBuild } = require('./calc');
 
 const esc = P.esc;
 const B = W.BUILDS;
@@ -46,18 +46,18 @@ const price = r => B.price[r.scores.cost >= 8 ? 0 : r.scores.cost >= 6 ? 1 : r.s
 const byRank = (x, y) => TIERS.findIndex(t => t[0] === x.r.tier) - TIERS.findIndex(t => t[0] === y.r.tier) || y.r.avg - x.r.avg || (y.b.chars || 0) - (x.b.chars || 0);
 const loopText = l => l.join(', ');
 
-function card(b) {
+function card(b, site) {
   const r = rated(b);
-  return `<li class="tcard"${AXES.map(k => ` data-${k}="${r.scores[k]}"`).join('')}><a href="${esc(hrefOf(b))}">${star(b.name, r, { size: 84 })}` +
-    `<span class="tcard-t"><span class="tcard-name">${esc(b.name)}</span><span class="tcard-sub">${esc(loopText((b.play.loop.on || []).slice(0, 1).concat(b.play.loop.pack)))}</span><span class="tcard-sub tcard-good">${esc(b.play.best[0])}</span></span><span class="tcard-s">${esc(r.tier)}</span></a></li>`;
+  return `<li class="tcard"${AXES.map(k => ` data-${k}="${r.scores[k]}"`).join('')}><a class="tcard-main" href="${esc(openBuild(b, site))}">${star(b.name, r, { size: 104 })}` +
+    `<span class="tcard-t"><span class="tcard-name">${esc(b.name)}</span><span class="tcard-sub">${esc(loopText((b.play.loop.on || []).slice(0, 1).concat(b.play.loop.pack)))}</span><span class="tcard-sub tcard-good">${esc(b.play.best[0])}</span><span class="tcard-sub">${esc(`${b.cls}, ${b.asc}`)}</span></span><span class="tcard-s">${esc(r.tier)}</span></a><p class="tcard-more"><a href="${esc(hrefOf(b))}">${esc(B.about)}<span class="vh">: ${esc(b.name)}</span></a></p></li>`;
 }
 
-function buildsPage(data) {
+function buildsPage(data, site) {
   const all = data.builds.map(b => ({ b, r: rated(b) })).sort(byRank);
   const tiers = TIERS.map(([t]) => {
     const list = all.filter(x => x.r.tier === t), id = 'tier-' + (t === 'S+' ? 's-plus' : t.toLowerCase());
     return list.length ? `<section class="panel tl-tier" id="${id}" aria-labelledby="${id}-h"><header class="panel-head"><h2 class="tl-letter" id="${id}-h">${esc(t)}</h2></header>
-<ul class="tcards">${list.map(x => card(x.b)).join('')}</ul></section>` : '';
+<ul class="tcards">${list.map(x => card(x.b, site)).join('')}</ul></section>` : '';
   }).filter(Boolean).join('\n');
   const main = `<div class="builds tiers">
 <div class="page-head"><h1><span>${esc(B.title)}</span></h1>
@@ -160,7 +160,4 @@ ${P.cards(ctx)}`;
   return P.frame({ title: W.title(b.name), bodyClass: 'page-build', comment: `${b.name}: how it plays, what goes in it, and the sums behind it.`, main });
 }
 
-// the best few, for the home page
-const topBuilds = (data, n) => data.builds.map(b => ({ b, r: rated(b) })).sort(byRank).slice(0, n).map(x => card(x.b)).join('');
-
-module.exports = { topBuilds, buildsPage, buildPage, hrefOf, rated };
+module.exports = { buildsPage, buildPage, hrefOf, rated };

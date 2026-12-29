@@ -1,8 +1,8 @@
 /*
-  home.js: makes the home page (index.html) and the one page that serves every name that is
-  not worked out yet (name.html).
+  home.js: makes the list of skills (skills.html), the list of unique items (items.html) and the one page that serves every name that is
+  not worked out yet (name.html). The page the site opens on is the calculator (calc.js).
 
-  The home page lists the worked-out pages first, then every skill and every unique item, browsed by tag (tags.js).
+  The skills page lists the worked-out pages first, then every skill, browsed by tag (tags.js).
   Every count on it is read from the names list when the site is made; none is typed.
   name.html is a shell: script reads the name after the # in the address and fills the page
   from assets/names.js and assets/names-words.js.
@@ -11,7 +11,6 @@
 
 const W = require('./words');
 const P = require('./parts');
-const { topBuilds } = require('./builds');
 const T = require('./tags');
 
 const esc = P.esc;
@@ -48,30 +47,22 @@ ${rows}
 </section>`;
 }
 
-// site: {names: every name, worked: the names whose page was built}
-function homePage(site) {
+// the skills (skills.html) or the unique items (items.html). site: {names: every name, worked: the names whose page was built}
+function listPage(site, which) {
+  const items = which === 'items', head = items ? W.navItems : W.navSkills;
   const main = `<div class="home">
-<p class="lead home-line">${esc(W.homeLine)}</p>
-<p class="home-so-far">${esc(W.soFarOf(P.num(site.worked.length), P.num(site.names.length), P.num(Object.values(site.tried).filter(t => t.on && !t.skill).length)))}</p>
+<div class="page-head"><h1><span>${esc(head)}</span></h1>
+<p class="lead home-line">${esc(items ? W.itemsLine : W.homeLine)}</p>
+${items ? '' : `<p class="home-so-far">${esc(W.soFarOf(P.num(site.worked.length), P.num(site.names.length), P.num(Object.values(site.tried).filter(t => t.on && !t.skill).length)))}</p>`}</div>
 <p class="match" id="match" hidden><span id="match-say" aria-live="polite"></span> <button type="button" class="btn-text" id="match-clear" aria-label="${esc(W.clearSearch)}">${esc(W.clear)}</button></p>
-<section class="panel home-top" aria-labelledby="top-h"><header class="panel-head"><h2 id="top-h">${esc(W.BUILDS.topHead)}</h2><span class="panel-note"><a href="builds.html">${esc(W.BUILDS.allOf(site.builds.builds.length))}</a></span></header>
-<ul class="tcards">${topBuilds(site.builds, 6)}</ul></section>
-<p class="home-builds"><a href="calculator.html">${esc(W.CALC.home)}</a></p>
-${P.workedPanel(site.worked, '', true)}
-${nameList('all-skills', W.allSkills, site.names.filter(n => n.kind === W.kindSkill))}
-${nameList('all-items', W.allItems, site.names.filter(n => n.kind === W.kindItem))}
+${items ? '' : P.workedPanel(site.worked, '', true)}
+${items ? nameList('all-items', W.allItems, site.names.filter(n => n.kind === W.kindItem)) : nameList('all-skills', W.allSkills, site.names.filter(n => n.kind === W.kindSkill))}
 <section class="panel" id="also" aria-labelledby="also-h" hidden>
 <header class="panel-head"><h2 id="also-h">${esc(W.alsoHead)}</h2><span class="panel-note" id="also-n"></span></header>
 <div class="wlist"><ul class="wrows" id="also-rows"></ul></div>
 </section>
 </div>`;
-  return P.frame({
-    title: W.site,
-    bodyClass: 'page-home',
-    comment: 'The home page of Why it works: the search, the pages that are worked out, and every other name.',
-    main,
-    home: true,
-  });
+  return P.frame({ title: W.title(head), bodyClass: 'page-home', comment: items ? 'Every unique item, browsed by tag.' : 'The skills that are worked out, and every other skill, browsed by tag.', main, home: true, [which]: true });
 }
 
 function countWords(site) {
@@ -85,12 +76,12 @@ function namePage(site) {
   const main = `<div class="namepage" id="namepage" data-sofar="${esc(site.worked.length ? countWords(site) : '')}">
 <noscript><p class="lead">${esc(W.nameNoScript)}</p></noscript>
 <div class="page-head" id="np-head" hidden>
-<p class="back"><a id="np-back" href="index.html#all-skills">${esc(W.allSkills)}</a></p>
+<p class="back"><a id="np-back" href="skills.html#all-skills">${esc(W.allSkills)}</a></p>
 <h1><span id="np-mark"></span><span id="np-name"></span></h1>
 <p class="lead" id="np-kind"></p>
 </div>
 <div class="np-top" id="np-top" hidden>
-<div class="np-main"><div class="panel" id="np-hatch"><div class="hatch"><div class="hatch-in"><p class="hatch-say" id="np-say"></p><p class="np-used" id="np-used" hidden></p><p class="hatch-what" id="np-what">${esc(W.nothingForIt)}</p><p class="np-calc" id="np-calc" hidden><a class="btn" id="np-calc-go" href="calculator.html">${esc(W.CALC.est.open)}</a> ${esc(W.CALC.est.openLine)}</p></div></div></div>
+<div class="np-main"><div class="panel" id="np-hatch"><div class="hatch"><div class="hatch-in"><p class="hatch-say" id="np-say"></p><p class="np-used" id="np-used" hidden></p><p class="hatch-what" id="np-what">${esc(W.nothingForIt)}</p><p class="np-calc" id="np-calc" hidden><a class="btn" id="np-calc-go" href="index.html">${esc(W.CALC.est.open)}</a> ${esc(W.CALC.est.openLine)}</p></div></div></div>
 <div class="panel np-tried" id="np-tried" hidden></div></div>
 <div class="np-words" id="np-words" hidden><p class="np-have" id="np-have">${esc(W.whatWeHave)}</p><div id="np-card"></div><p class="np-checked" id="np-checked"></p></div>
 <div class="np-ask" id="np-ask" data-issues="${esc(P.ISSUES_URL)}" hidden><a class="btn" id="np-ask-go" href="${esc(P.ISSUES_URL)}?template=ask.yml" target="_blank" rel="noopener noreferrer">${esc(W.ASK.button)}<span class="vh"> (${esc(W.newTab)})</span></a><p class="played-state" id="np-ask-state" role="status"></p><p class="np-checked">${esc(W.ASK.line)}</p></div>
@@ -101,10 +92,10 @@ function namePage(site) {
   return P.frame({
     title: W.titleNoName,
     bodyClass: 'page-name',
-    comment: 'The one page of Why it works that serves every name that is not worked out yet. Script reads the name after the # in the address.',
+    comment: 'The one page of AnarKit’s RespeKit that serves every name that is not worked out yet. Script reads the name after the # in the address.',
     main,
     scripts: ['assets/names-words.js'],
   });
 }
 
-module.exports = { homePage, namePage };
+module.exports = { listPage, namePage };

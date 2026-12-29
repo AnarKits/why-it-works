@@ -1,4 +1,4 @@
-# Why it works: notes for Claude Code
+# AnarKit's RespeKit (the repository is still called why-it-works): notes for Claude Code
 
 A free public website for Path of Exile 2: start from a skill or a found item, get ordered steps with the sum behind each number. Run as a dev-team project (the `dev-team` skill). `concept.md` is the one brief. `status.md` says the stage and where the earlier decision log is.
 

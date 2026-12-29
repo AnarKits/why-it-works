@@ -51,7 +51,7 @@ ${part('how-free', H.freeHead, para(H.free) + para(H.open) +
   return P.frame({
     title: W.titleHow,
     bodyClass: 'page-how',
-    comment: 'How we work it out: where the numbers on Why it works come from, what every sum rests on, and what the three labels mean.',
+    comment: 'How we work it out: where the numbers on AnarKit’s RespeKit come from, what every sum rests on, and what the three labels mean.',
     main,
     how: true,
   });
@@ -62,7 +62,7 @@ function notFoundPage(site, base) {
   const main = `<div class="notfound">
 <div class="panel"><div class="hatch"><div class="hatch-in"><p class="hatch-say">${esc(W.NOT_FOUND.line)}</p><p class="hatch-what">${esc(W.NOT_FOUND.next)}</p></div></div></div>
 ${P.workedPanel(site.worked, base)}
-<p class="nf-links"><a href="${esc(base)}index.html#all-skills">${esc(W.allSkills)}</a> <a href="${esc(base)}index.html#all-items">${esc(W.allItems)}</a></p>
+<p class="nf-links"><a href="${esc(base)}skills.html#all-skills">${esc(W.allSkills)}</a> <a href="${esc(base)}items.html#all-items">${esc(W.allItems)}</a></p>
 </div>`;
   return P.frame({
     title: W.titleNotFound,

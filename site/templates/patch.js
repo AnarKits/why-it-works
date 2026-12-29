@@ -31,6 +31,6 @@ function patchPage() {
 <p class="pn-act"><button type="button" class="btn" id="pn-go">${esc(N.go)}</button> <span id="pn-say" role="status"></span></p>
 <noscript><p class="panel-line">${esc(W.CALC.noScript)}</p></noscript></section>
 <div id="pn-out"></div>`;
-  return P.frame({ title: W.title(N.title), main, bodyClass: 'page-patch', comment: 'Paste patch notes, see what they touch.', scripts: ['assets/patch-names.js', 'assets/patch.js'] });
+  return P.frame({ title: W.title(N.title), main, patch: true, bodyClass: 'page-patch', comment: 'Paste patch notes, see what they touch.', scripts: ['assets/patch-names.js', 'assets/patch.js'] });
 }
 module.exports = { patchPage, patchTerms };
