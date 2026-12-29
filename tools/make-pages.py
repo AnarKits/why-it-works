@@ -1189,6 +1189,19 @@ def make_builds():
                     k = next(x for x in J('data', 'tree.json')['nodes'] if x.get('n') == nm and x.get('t') == 'Keystone')
                     b['words'][nm] = {'name': nm, 'kind': 'Keystone passive', 'sub': None, 'lines': k['sd']}
             b['second']['lines'] = [re.sub(r'\{((?!w:)[\w.-]+)\}', lambda m: told.get(m[1]) or f"{ex[m[1].rsplit('.', 1)[0]][m[1].rsplit('.', 1)[1]]:,}", t) for t in b['second']['lines']]
+    # a tree of its own, where the build plays a worked skill as another class than the skill's page (tools/sums/run-build-trees.sh)
+    for b in d['builds']:
+        if os.path.exists(os.path.join(ROOT, 'data', 'sums', 'builds', 'tree', b['slug'] + '.json')):
+            job, sums = J('tools', 'sums', 'builds', b['slug'] + '.json'), J('data', 'sums', 'builds', b['slug'] + '.json')
+            assert job['class'] == b['cls'], ('tree made for another class', b['slug'])
+            top, w = sums['levels']['65'], {}
+            b['own'] = {'skill': job['skill'], 'full': full_part({'slug': b['slug'], 'name': job['skill'], 'class': b['cls']}, w, top['startNode'], {x['id']: x for x in top.get('classNodes') or []}, ('builds',), 'builds'), 'words': w, 'gearTrade': {}}
+            c, best = next(x for x in (J('content', f) for f in sorted(os.listdir(os.path.join(ROOT, 'content'))) if f.endswith('.json')) if x.get('name') == job['skill']), WEAR['builds'][b['slug']]
+            for g in c['gear']:
+                s = (best.get('ring1' if g['slot'] == 'ring2' else g['slot']) or {}).get('search')
+                if g.get('life') and s and s[1]:
+                    b['own']['gearTrade'][g['slot']] = {'label': f"Search {g['linkWord']} on the trade site", 'query': best_query(g['life'], 65, s)}
+            add_urls(b['own'])
     d['jewels'] = {k: card(k) for k in ('From Nothing', 'Controlled Metamorphosis')}
     d['gameVersion'] = GAME
     json.dump(d, open(os.path.join(ROOT, 'data', 'builds.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))

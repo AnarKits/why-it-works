@@ -365,7 +365,7 @@
     {
      "name": "Engage",
      "share": 84,
-     "text": "Stab an enemy you have just parried to gain a Frenzy Charge.",
+     "text": "Stab a Parried enemy to gain Frenzy Charges. Parry first, or hold Greentusk in your off hand: then the first stab leaves the enemy Parried.",
      "early": false
     },
     {
@@ -377,7 +377,7 @@
     {
      "name": "Sandblast",
      "share": 79,
-     "text": "A disk of sand that grinds down whatever is near. With Eroding Sands it breaks Armour too.",
+     "text": "A disk of sand that grinds down whatever is near. It needs 100 Glory, so save it for the boss. With Eroding Sands it breaks Armour too.",
      "early": false
     },
     {
@@ -410,7 +410,7 @@
      "share": null
     }
    ],
-   "weapon": "Two two-handed swords",
+   "weapon": "Two two-handed swords, with Greentusk in the other Weapon Set",
    "older": {
     "kept": false,
     "text": "None to look for. The Duelist class was added in 1.0, so nobody could play this before.",
@@ -910,6 +910,12 @@
      "share": 33,
      "text": "Insects that poison enemies and break their Armour.",
      "early": false
+    },
+    {
+     "name": "Pain Offering",
+     "share": null,
+     "text": "Makes your demon hit harder. It has to stand on a Skeleton: a Rattling Sceptre brings two.",
+     "early": false
     }
    ],
    "nodes": [
@@ -1203,7 +1209,7 @@
     {
      "name": "Blazing Vortex",
      "share": 35,
-     "text": "A fiery whirl on the ground that burns and slows what stands in it.",
+     "text": "A fiery whirl on the ground. It comes with The Flame of Hope, and that bow stops your Poison: players who use it run a Fire version.",
      "early": false
     },
     {
@@ -1326,7 +1332,7 @@
     {
      "name": "Charged Staff",
      "share": 43,
-     "text": "Spends your Power Charges to add Lightning damage and a shockwave to your attacks. You get the charges by finishing enemies off with Killing Palm.",
+     "text": "Spends your Power Charges to add Lightning damage and a shockwave to your attacks. Killing Palm gives a charge for each enemy it finishes off, so a lone boss gives none.",
      "early": false
     }
    ],
@@ -1361,7 +1367,7 @@
     "breaks": [
      {
       "when": "You have no Power Charges.",
-      "then": "Charged Staff has nothing to spend. Find a skill that gives you some before you rely on it."
+      "then": "Charged Staff has nothing to spend. Finish weak enemies off with Killing Palm first."
      },
      {
       "when": "You ring the bells away from the pack.",
@@ -1462,8 +1468,8 @@
    "weapon": "A two-handed sword, with two swords in the other Weapon Set",
    "older": null,
    "missing": [
-    "Its damage",
-    "A full tree and gear of our own"
+    "Its damage with the ascendancy",
+    "Gear for more than one attack"
    ],
    "uniques": [],
    "caution": null,
@@ -1633,7 +1639,7 @@
     {
      "name": "Pain Offering",
      "share": null,
-     "text": "Makes your beasts hit harder.",
+     "text": "Makes your beasts hit harder. It has to stand on a Skeleton: a Rattling Sceptre brings two.",
      "early": false
     },
     {
@@ -1670,7 +1676,8 @@
    "older": null,
    "missing": [
     "Its damage",
-    "A full tree and gear of our own"
+    "A full tree and gear of our own",
+    "Whether the sceptre’s Skeletons stay when you swap back"
    ],
    "uniques": [],
    "caution": null,
@@ -1981,12 +1988,12 @@
    "plural": "Shamans",
    "pct": 2,
    "chars": null,
-   "lead": "Turn into a bear and run packs over. What you chill shatters.",
+   "lead": "Turn into a bear and run packs over, shattering them as you go.",
    "parts": [
     {
      "name": "Rampage",
      "share": null,
-     "text": "You charge as a bear and slam the ground with every step.",
+     "text": "You charge as a bear and slam the ground with every step. It uses up Rage and gains none, so take Furious Wellspring: Rage then comes back by itself.",
      "early": false
     },
     {
@@ -1998,7 +2005,7 @@
     {
      "name": "Herald of Ice",
      "share": null,
-     "text": "Stays on. What you shatter explodes.",
+     "text": "Stays on. What you shatter explodes, and Polcirkeln lets you shatter what is only Chilled.",
      "early": false
     }
    ],
@@ -2038,13 +2045,13 @@
     {
      "name": "Elemental Weakness",
      "share": null,
-     "text": "For bosses. Lowers Resistances, and the Mana it costs fuels Incinerate.",
+     "text": "For bosses. Lowers the Fire Resistance that Incinerate hits. It does nothing for the burn, which is Chaos.",
      "early": false
     },
     {
      "name": "Incinerate",
      "share": null,
-     "text": "A stream of fire, for as long as the fuel lasts.",
+     "text": "A stream of fire. The Mana you spend on anything is its fuel, and one curse is less than a second of it.",
      "early": false
     }
    ],
@@ -2117,7 +2124,7 @@
     {
      "name": "Shroud",
      "share": null,
-     "text": "Dash into Stealth. Beguiling Shades in it helps you stay hidden in a crowd.",
+     "text": "Dash into Stealth. Put Conceal in it for Darkness, and Beguiling Shades to stay hidden in a crowd.",
      "early": false
     },
     {
@@ -2129,7 +2136,7 @@
     {
      "name": "Viper Strike",
      "share": null,
-     "text": "The stab that takes the Impales back out as damage. Put Excision in it to take out more.",
+     "text": "A stab that takes Impales back out as damage. Put Excision in it to take out more.",
      "early": false
     }
    ],
@@ -2152,7 +2159,7 @@
    "plural": "Stormweavers",
    "pct": 2,
    "chars": 2339,
-   "lead": "Sparks freeze what they touch, and every freeze calls down Comets.",
+   "lead": "Sparks freeze what they touch, and freezes build up to a Comet that falls by itself.",
    "parts": [
     {
      "name": "Spark",
@@ -2175,7 +2182,7 @@
     {
      "name": "Mana Tempest",
      "share": null,
-     "text": "For bosses. A storm to stand in while you cast.",
+     "text": "For bosses. A storm to stand in while you cast. It drains your Mana the whole time.",
      "early": false
     }
    ],
@@ -2198,12 +2205,12 @@
    "plural": "Assassins",
    "pct": 5,
    "chars": 5615,
-   "lead": "Freeze an enemy and its own Resistance works against it.",
+   "lead": "Freeze an enemy, and The Pandemonius turns its own Resistance against it.",
    "parts": [
     {
      "name": "Engage",
      "share": null,
-     "text": "Stab a Parried enemy for a Frenzy Charge.",
+     "text": "The first stab leaves the enemy Parried, because of Greentusk. The next one turns that into Frenzy Charges.",
      "early": false
     },
     {
@@ -2214,7 +2221,7 @@
     }
    ],
    "nodes": [],
-   "weapon": "Agnar, a one-handed sword",
+   "weapon": "Agnar, with Greentusk in the off hand",
    "older": null,
    "missing": [
     "Its damage",

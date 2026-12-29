@@ -114,9 +114,11 @@ function buildPage(b, data, site, pages) {
 <dl class="lv">${line(B.supports, esc(names('support')))}${line(B.passives, esc(names('passive')))}${uniq ? line(B.uniques, uniq) : ''}${tree ? line(W.FULL.link, tree) : ''}${jewel ? line(B.jewel, jewel) : ''}</dl></div>`;
   }).join('\n');
   if (worked[0]) Object.keys(worked[0].words).forEach(k => { ctx.words[k] = ctx.words[k] || worked[0].words[k]; });
-  const full = !sums ? '' : who ? MIN.planPanels(site, who, ctx) : worked[0] && worked[0].class === b.cls ? fullPanel(worked[0], ctx, { build: true }) : '';
+  const own = b.own && worked[0] && worked[0].name === b.own.skill ? Object.assign({}, worked[0], { slug: b.slug, class: b.cls, full: b.own.full, byLevel: Object.assign({}, worked[0].byLevel, { 65: Object.assign({}, worked[0].byLevel['65'], { gearTrade: Object.assign({}, worked[0].byLevel['65'].gearTrade, b.own.gearTrade) }) }) }) : null;
+  if (own) Object.keys(b.own.words).forEach(k => { ctx.words[k] = ctx.words[k] || b.own.words[k]; });
+  const full = !own && !sums && !(worked[0] && worked[0].name === first) ? '' : who ? MIN.planPanels(site, who, ctx) : own ? fullPanel(own, ctx, { build: true }) : worked[0] && worked[0].class === b.cls ? fullPanel(worked[0], ctx, { build: true }) : '';
   // the gear is ranked on the same tree, so it shows only where that tree does
-  const wear = full && !who ? wearPanel(worked[0], '65', ctx, site.wear, { id: 'build-wear', head: B.wearHead(worked[0].name) }) : '';
+  const wear = full && !who ? wearPanel(own || worked[0], '65', ctx, own ? { level: site.wear.level, skills: site.wear.builds } : site.wear, { id: 'build-wear', head: B.wearHead(worked[0].name) }) : '';
   const says = x => [x.text, x.adds ? (b.nodes.includes(x) ? B.adds : B.partAdds)(x.adds) : '', x.say || ''].filter(Boolean).join(' ');
   const notes = b.nodes.concat(b.parts.filter(x => x.adds || x.say)).filter(x => says(x)).map(x => `<li><b>${esc(x.name)}</b> ${esc(b.nodes.includes(x) ? says(x) : [B.partAdds(x.adds || []), x.say || ''].filter(Boolean).join(' '))}</li>`).join('');
   const onTree = (b.onTree || []).length ? `<p>${esc(B.onTree(b.onTree.map(x => [x.name, P.dmg(x.d), P.dmg(x.with)]), b.onTree[0].points, b.onTree[0].over, b.nodes.length, b.onTree[0].choice, b.onTree[0].uncounted, b.onTree.every(x => x.with < x.d), mixedTree(b.onTree)))}</p>${b.onTree.map(x => `<p><a href="${esc(openAt(site.calc, x.slug, 'hard', b.asc, x.ids))}">${esc(B.open(x.name))}</a></p>`).join('')}` : '';

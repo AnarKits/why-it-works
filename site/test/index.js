@@ -883,7 +883,14 @@ test('full trees: each file for the game\u2019s Build Planner holds the same pas
     assert.strictEqual(picks, plan.pick.reduce((s, [, k]) => s + k, 0), plan.file);
   }
   const own = Object.values(SETUP_PAGES).flatMap(s => s.full.plans);
-  assert.strictEqual(files.length, pages.filter(p => p.full).reduce((s, p) => s + p.full.plans.length, 0) + own.length, 'no file is left over');
+  const classed = BUILDS.builds.filter(b => b.own);
+  for (const b of classed) for (const plan of b.own.full.plans) {
+    const t = html[`build-${b.slug}.html`], f = JSON.parse(fs.readFileSync(path.join(DATA, 'planner', plan.file), 'utf8'));
+    assert.ok(t.includes(`href="planner/${plan.file}"`), plan.file);
+    assert.strictEqual(f.passives.length, plan.tree.steps[0].path.length, plan.file);
+    assert.ok(f.description.startsWith(b.cls + '. '), plan.file + ' is made for the class that plays it');
+  }
+  assert.strictEqual(files.length, pages.filter(p => p.full).reduce((s, p) => s + p.full.plans.length, 0) + own.length + classed.reduce((s, b) => s + b.own.full.plans.length, 0), 'no file is left over');
 
 });
 
@@ -1049,7 +1056,7 @@ test('gear: a build whose tree is drawn also says what to wear for it, line by l
     assert.strictEqual(page.includes('id="full"'), page.includes('id="build-wear"') || page.includes('wear-panel'), b.slug);
     if (!first) continue;
     n++;
-    assert.ok(page.includes(P.esc(WEAR.skills[first.slug].ring1.top[0][0][0])), b.slug);
+    assert.ok(page.includes(P.esc((b.own ? WEAR.builds[b.slug] : WEAR.skills[first.slug]).ring1.top[0][0][0])), b.slug);
   }
   assert.ok(n > 2, `${n} builds`);
 });

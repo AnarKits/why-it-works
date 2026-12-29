@@ -73,5 +73,7 @@ if __name__ == '__main__':
     out = {}
     for name in sorted(os.listdir(ROOT + '/data/sums/wear')):
         d = json.load(open(f'{ROOT}/data/sums/wear/{name}')); out[d['id']] = pieces(d)
-    json.dump({'level': 65, 'skills': out}, open(ROOT + '/data/wear.json', 'w', encoding='utf8'), separators=(',', ':'), ensure_ascii=False)
+    at = ROOT + '/data/sums/builds/wear'  # builds with a tree of their own: ranked on that tree
+    own = {n[:-5]: pieces(json.load(open(f'{at}/{n}'))) for n in sorted(os.listdir(at))}
+    json.dump({'level': 65, 'skills': out, 'builds': own}, open(ROOT + '/data/wear.json', 'w', encoding='utf8'), separators=(',', ':'), ensure_ascii=False)
     print(len(out), 'skills')
