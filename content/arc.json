@@ -54,7 +54,7 @@
    "kind": "weapon",
    "name": "Get a staff for Lightning spells",
    "short": "Both hands",
-   "why": "The staff’s line reads “more Spell Damage”, which multiplies everything else you gather. Its two extra levels lift Arc’s own hit from {prev.lo} to {prev.hi} up to {lo} to {hi}, and its Cast Speed cuts a cast from {prev.time} seconds to {time}.",
+   "why": "The staff’s line reads “more Spell Damage”, which multiplies everything else you gather. Its two extra levels raise Arc’s own hit from a range of {prev.lo} to {prev.hi} to one of {lo} to {hi}, and its Cast Speed cuts a cast from {prev.time} seconds to {time}.",
    "catch": "Both hands, so no shield or focus.",
    "costs": "What a staff like this costs changes by the day. The search shows it."
   },
@@ -99,7 +99,7 @@
   {
    "kind": "passive",
    "name": "Potent Incantation",
-   "note": "Its Low Mana line is not in the numbers."
+   "note": "Low Mana not counted."
   },
   {
    "kind": "passive",

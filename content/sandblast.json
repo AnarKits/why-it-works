@@ -80,12 +80,12 @@
   {
    "kind": "passive",
    "name": "Armed to the Teeth",
-   "note": "Its Critical Hit line is for one-handed weapons only. Its Area line widens the disk and is not in the numbers."
+   "note": "Its Critical Hit line is for one-handed weapons only. It also widens the disk, which isn’t counted."
   },
   {
    "kind": "passive",
    "name": "Heavy Weaponry",
-   "note": "Its Stun Buildup line is not in the numbers."
+   "note": "Stun Buildup not counted."
   },
   {
    "kind": "passive",
@@ -227,7 +227,7 @@
   "Every number here is a sum, not a test. Nobody has played these steps through for us yet. Open any step to see how its number is made.",
   "The sums are done with Path of Building, a free calculator, for a level {level} {class} with a level {gem} Sandblast, against a boss with 50% Resistances. The two-handed sword is the least the search asks for. The sums count no Accuracy from gear, so once you have some, more of the hits will land than they say. Your Mana is counted as {mana} in all, part of it from stand-in gear. Orb prices are poe.ninja’s, from {priceDate}.",
   "Every figure is for one disk while it’s up. Against a lone boss that is about half the time by our count, and the Armour has to break first, so over a whole fight take a bit less than half. Attack Speed doesn’t make the disk hit faster.",
-  "From step 2 on, the sums count the boss’s Armour as fully broken. By Path of Building’s data Eroding Sands breaks about 190 to 280 a hit at level 65, and the boss has 2,023, so it takes 8 to 11 hits that land. A boss with more Armour takes longer.",
+  "From step 2 on, the sums count the boss’s Armour as fully broken. By Path of Building’s data Eroding Sands breaks about 190 to 280 Armour a hit at level 65, and the boss has 2,023, so it takes 8 to 11 hits that land. A boss with more Armour takes longer.",
   "The calculator ranked what helps most. We picked these steps from its ranking and read them through once. Nobody has gone over them step by step yet, so treat the order as a first answer."
  ],
  "words": [

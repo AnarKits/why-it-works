@@ -83,12 +83,12 @@
   {
    "kind": "passive",
    "name": "Concussive Attack",
-   "note": "Its Stun Buildup line is not in the numbers."
+   "note": "Stun Buildup not counted."
   },
   {
    "kind": "passive",
    "name": "Blinding Strike",
-   "note": "Its Stun Buildup and Blind lines are not in the numbers."
+   "note": "Stun Buildup and Blind not counted."
   },
   {
    "kind": "passive",
@@ -208,15 +208,15 @@
      "shape": "gem",
      "type": "cold"
     },
-    "text": "Go back in and hit the frozen ones with this. It has its own page."
+    "text": "Go back in and hit the Frozen ones with this. It has its own page."
    }
   ],
-  "note": "You use it to Freeze more than to kill. An enemy that’s nearly frozen, which the game calls {w:Primed for Freeze}, freezes at once when the wave hits it. None of that is in the numbers."
+  "note": "You use it to Freeze more than to kill. An enemy that’s nearly Frozen, which the game calls {w:Primed for Freeze}, freezes at once when the wave hits it. None of that is in the numbers."
  },
  "fixes": [
   {
    "symptom": "It doesn’t freeze",
-   "fix": "One wave builds Freeze much faster than its damage suggests, but a tough enemy can take more than one. Hit it with Cold damage first. The wave freezes at once whatever is already nearly frozen: 40% of the way for a normal enemy, up to 70% for a boss.",
+   "fix": "One wave builds Freeze much faster than its damage suggests, but a tough enemy can take more than one. Hit it with Cold damage first. The wave freezes at once whatever is already nearly Frozen: 40% of the way for a normal enemy, up to 70% for a boss.",
    "step": null
   },
   {

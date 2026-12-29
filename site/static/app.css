@@ -299,6 +299,8 @@ h1 .is-unique { color: var(--unique-text); }
   .c-lasts.is-quiet { font-weight: 400; font-size: 13px; color: var(--text-3); }
   .c-status { display: block; grid-area: status; padding: 2px 0 0 var(--s4); font: 400 13px/18px var(--sans); color: var(--text-2); }
   .steps-total { grid-template-columns: minmax(0, 1fr) 198px 172px 216px; }
+  .steps-one .steps-cols, .steps-one .step-row { grid-template-columns: 28px 20px minmax(0, 1fr) 256px 100px 72px 84px 36px; grid-template-areas: "n mark name kind adds dps lasts pm"; }
+  .steps-one .steps-total { column-gap: 0; grid-template-columns: minmax(0, 1fr) 256px 172px 120px; }
 }
 
 /* ---------- the sum: the one loud thing ---------- */
@@ -1221,6 +1223,7 @@ h1 .is-unique { color: var(--unique-text); }
 /* patch notes */
 .pn-in label { display: block; font: 500 17px/20px "Alegreya SC", var(--serif); }
 .pn-in textarea { display: block; width: calc(100% - 2 * var(--s4)); margin: var(--s4) var(--s4) var(--s3); padding: 10px; background: var(--bg); color: var(--text); border: 1px solid var(--edge, var(--line)); font: 400 15px/22px var(--sans); resize: vertical; }
+.page-head + .panel { margin-top: var(--s4); }
 .pn-act { padding: 0 var(--s4) var(--s4); font: 400 15px/22px var(--sans); color: var(--text-2); }
 #pn-say { margin-left: var(--s3); }
 #pn-out .panel { margin-top: var(--s4); }

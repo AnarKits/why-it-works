@@ -36,7 +36,7 @@
   ],
   [
    "They leave out",
-   "staying alive, the poison, the skill that sets the gas off, and Accuracy from gear: {last.hitChance} in 100 blasts land"
+   "staying alive, the Poison, the skill that sets the gas off, and Accuracy from gear: {last.hitChance} in 100 blasts land"
   ]
  ],
  "steps": [
@@ -97,13 +97,13 @@
   {
    "kind": "passive",
    "name": "Heavy Ammunition",
-   "note": "Its Stun Buildup line is not in the numbers."
+   "note": "Stun Buildup not counted."
   },
   {
    "kind": "support",
    "name": "Elemental Armament II",
    "why": "A quarter more damage from the Fire in every blast.",
-   "catch": "It does nothing for the poison. One grenade now costs {cost} Mana, up from {prev.cost}.",
+   "catch": "It does nothing for the Poison. One grenade now costs {cost} Mana, up from {prev.cost}.",
    "orb": "perfect",
    "optional": true
   }
@@ -207,7 +207,7 @@
     "text": "Then throw this into the gas. It goes off after 3 seconds, and sets off every cloud it reaches. It has its own page."
    }
   ],
-  "note": "The numbers count one blast for each grenade: the gas, set off once. You start with four grenades ready, so the first seconds of a fight go better than this page says. The burst and the poison before the blast aren’t in them, and neither is the skill that sets it off."
+  "note": "The numbers count one blast for each grenade: the gas, set off once. You start with four grenades ready, so the first seconds of a fight go better than this page says. The burst and the Poison before the blast aren’t in them, and neither is the skill that sets it off."
  },
  "fixes": [
   {
@@ -247,10 +247,10 @@
   "Cooldown Recovery Rate",
   "Accuracy"
  ],
- "counts": "one blast of gas on one enemy each time a grenade is ready. The grenade’s own hit, the poison and the skill that sets it off are not in the numbers.",
+ "counts": "one blast of gas on one enemy each time a grenade is ready. The grenade’s own hit, the Poison and the skill that sets it off are not in the numbers.",
  "workedOn": "2026-12-28",
  "ready": true,
  "ownMind": {
-  "Xoph's Blood": "The blast is all Fire already, so it loses nothing. The gas’s poison would do no damage."
+  "Xoph's Blood": "The blast is all Fire already, so it loses nothing. The gas’s Poison would do no damage."
  }
 }

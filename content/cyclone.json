@@ -79,17 +79,17 @@
   {
    "kind": "passive",
    "name": "Armed to the Teeth",
-   "note": "Its Critical Hit line is for one-handed weapons only. Its Area line widens the skill and is not in the numbers."
+   "note": "Its Critical Hit line is for one-handed weapons only. It also widens the skill, which isn’t counted."
   },
   {
    "kind": "passive",
    "name": "Heavy Weaponry",
-   "note": "Its Stun Buildup line is not in the numbers."
+   "note": "Stun Buildup not counted."
   },
   {
    "kind": "passive",
    "name": "Overwhelm",
-   "note": "Its Stun Buildup line is not in the numbers."
+   "note": "Stun Buildup not counted."
   },
   {
    "kind": "passive",
@@ -98,7 +98,7 @@
   {
    "kind": "passive",
    "name": "Unerring Impact",
-   "note": "Its extra Strike range is not in the numbers."
+   "note": "Extra Strike range not counted."
   },
   {
    "kind": "support",
@@ -196,7 +196,7 @@
      "shape": "gem",
      "type": "physical"
     },
-    "text": "Hold it down and steer through the pack. Spinning over burning, chilled or shocked ground adds that element to it. That isn’t in the numbers."
+    "text": "Hold it down and steer through the pack. Spinning over Burning, Chilled or Shocked Ground adds that element to it. That isn’t in the numbers."
    }
   ],
   "note": "It keeps you moving while you hit. What you pay is Mana, every second you spin."
@@ -233,7 +233,7 @@
   "Channelling",
   "Accuracy"
  ],
- "counts": "the spin on one enemy, held down the whole time. The blood waves, sand disks and burning, chilled or shocked ground are not in the numbers.",
+ "counts": "the spin on one enemy, held down the whole time. The blood waves, sand disks and Burning, Chilled or Shocked Ground are not in the numbers.",
  "workedOn": "2026-12-28",
  "otherFrom": 4,
  "otherLabel": "Aftershocks",

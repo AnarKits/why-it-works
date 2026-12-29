@@ -93,7 +93,7 @@
   {
    "kind": "passive",
    "name": "Personal Touch",
-   "note": "Its Immobilisation line is not in the numbers."
+   "note": "Immobilisation not counted."
   },
   {
    "kind": "support",
@@ -200,7 +200,7 @@
      "shape": "gem",
      "type": "physical"
     },
-    "text": "Then use this from close up. If both gashes hit the marked enemy, it takes an extra blast and the Mark is used up. It has its own page."
+    "text": "Then use this from close up. If both gashes hit the Marked enemy, it takes an extra blast and the Mark is used up. It has its own page."
    }
   ],
   "note": "The numbers count the landing. The Mark isn’t in them. It lasts 8 seconds, or until Cross Slash uses it up. That and getting there fast are what you use Pounce for."
@@ -208,7 +208,7 @@
  "fixes": [
   {
    "symptom": "The Mark does little",
-   "fix": "It counts you and whoever fights beside you within 6 metres of the marked enemy: wolves, other Minions, friends. On your own that is only 3%. When a marked enemy dies you get a wolf, so it grows as you go.",
+   "fix": "It counts you and whoever fights beside you within 6 metres of the Marked enemy: wolves, other Minions, friends. On your own that is only 3%. When a Marked enemy dies you get a wolf, so it grows as you go.",
    "step": null
   },
   {

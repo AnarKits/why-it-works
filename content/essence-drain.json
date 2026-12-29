@@ -94,7 +94,7 @@
    "short": "Partner skill",
    "why": "It lowers Chaos Resistance, so your damage over time lands harder.",
    "catch": "It lands 1.5 seconds after you cast it and wears off, so cast it again. Path of Building counts a curse at half strength against a boss: it does more to everything else.",
-   "costs": "A second skill to cast. Its own Mana cost is not in the numbers."
+   "costs": "A second skill to cast. Own Mana cost not counted."
   },
   {
    "kind": "passive",
@@ -241,7 +241,7 @@
   },
   {
    "symptom": "You run out of Mana",
-   "fix": "You’re probably casting it too often. A second cast on the same enemy adds nothing in our sums. One cast lasts {last.duration} seconds, so cast it once, move, and cast it again when it runs out. Mana lasts counts this skill alone: Contagion and Despair cost Mana too.",
+   "fix": "You’re probably casting it too often. A second cast on the same enemy adds nothing in our sums. One cast lasts {last.duration} seconds, so cast it once, move, and cast it again when it runs out. “Mana lasts” counts this skill alone: Contagion and Despair cost Mana too.",
    "step": null
   },
   {

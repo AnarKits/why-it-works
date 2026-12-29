@@ -1687,3 +1687,10 @@ test('patch notes: the old and new value, a percentage only between like figures
   assert.ok(one('Brutality now grants 25% more Physical damage (previously 30%).').found[0].b.length > 4, 'a support gem brings every build that uses it');
   assert.ok(html['patch.html'].includes('pn-text'));
 });
+
+test('a step table names how sure it is on each row only where a step differs from the page', () => {
+  for (const p of pages.filter(q => q.steps)) {
+    const same = p.steps.every(s => s.status === p.status.label);
+    assert.strictEqual(html[p.slug + '.html'].includes('class="c-status"'), !same, p.slug);
+  }
+});

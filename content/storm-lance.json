@@ -77,7 +77,7 @@
   {
    "kind": "passive",
    "name": "Heavy Ammunition",
-   "note": "Its Stun Buildup line is not in the numbers."
+   "note": "Stun Buildup not counted."
   },
   {
    "kind": "passive",
@@ -211,7 +211,7 @@
   },
   {
    "symptom": "You miss a lot",
-   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land. The first nine steps bring that to {r9.hitChance}, and the costly tenth to {last.hitChance}. Accuracy on gear raises it further. The sums count none. The sums put the enemy 2 metres away. The further off it is, the more you miss.",
+   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land. The first nine steps bring that to {r9.hitChance}, and the costly tenth to {last.hitChance}. Accuracy on gear raises it further. The sums count none, and they put the enemy 2 metres away. The further off it is, the more you miss.",
    "step": 9
   },
   {

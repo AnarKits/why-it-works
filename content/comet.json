@@ -57,7 +57,7 @@
    "kind": "weapon",
    "name": "Get a staff made for it",
    "short": "Both hands",
-   "why": "Comet lives off its weapon. A staff’s line reads “more Spell Damage”, which multiplies everything else you gather. Its two extra levels lift Comet’s own hit from {prev.lo} to {prev.hi} up to {lo} to {hi}, and its Cast Speed cuts a cast from {prev.time} seconds to {time}.",
+   "why": "Comet lives off its weapon. A staff’s line reads “more Spell Damage”, which multiplies everything else you gather. Its two extra levels raise Comet’s own hit from a range of {prev.lo} to {prev.hi} to one of {lo} to {hi}, and its Cast Speed cuts a cast from {prev.time} seconds to {time}.",
    "catch": "Both hands, so no shield or focus. Casting without a stop, your Mana now runs out in {lasts} seconds, down from {prev.lasts}.",
    "costs": "What a staff like this costs changes by the day. The search shows it."
   },

@@ -415,7 +415,7 @@ const FULL = {
   file: 'Get this tree as a file for the game',
   fileHow: 'The game’s Build Planner can open it. Put the file in Documents, My Games, Path of Exile 2, BuildPlanner. We haven’t tried it in the game yet.',
   keys: {
-    'Resolute Technique': k => `{w:Resolute Technique} is ${k.points === 1 ? '1 point' : `${k.points} points`} from this tree and takes it from ${k.d[0]} to ${k.d[1]} damage a second, because ${100 - k.chance} in 100 of your hits miss in our sums. They give you no Accuracy from gear. The more your gear has, the less this keystone does, and you’d never land a Critical Hit.`,
+    'Resolute Technique': k => `{w:Resolute Technique} is ${k.points === 1 ? '1 point' : `${k.points} points`} from this tree and takes it from ${k.d[0]} to ${k.d[1]} damage a second, because ${100 - k.chance} in 100 of your hits miss in our sums. Our sums give you no Accuracy from gear. The more your gear has, the less this keystone does, and you’d never land a Critical Hit.`,
     'Mind Over Matter': k => `{w:Mind Over Matter} is ${k.points === 1 ? '1 point' : `${k.points} points`} from this tree. With full Mana you’d live through a Physical hit of ${k.hit[1]} instead of ${k.hit[0]}, but you’d get Mana back half as fast.`,
   },
   sureHead: 'How sure is this?',
@@ -727,7 +727,7 @@ const CALC = {
   poolOther: '{n} to get through: your {life} Life, and other things that take part of a hit', atMetres: '{a} at {n} metres', damageToo: 'damage', itemNoName: 'This one', ascHide: 'Hide them', ascTaken: 'yours', betterStopped: 'Stopped early, so there may be better ones.',
   chainNote: 'Multiplied down the list, this is the figure above.', chainAdd: 'The parts add up to the figure above.', chainMinion: 'For one Minion:',
   pool: 'You have {life}, and {n}% of such a hit gets through. {life2} ÷ {n}% is {hit}.', poolLife: '{n} Life', poolBoth: '{n} Life and {m} Energy Shield', elemWhich: 'The weakest of the three is {name}.',
-  hitsHead: 'What one big hit from this enemy takes', hitOf: '{p}% of you', hitDead: 'kills you', hitsNote: 'Path of Building’s guess at a boss’s size of hit. Real attacks differ, so read it as which kind to fear most.', resist: '{n}% Resistance', resistShort: '{n}% Resistance, {m}% short', physBy: '{n}% stopped by Armour and the like',
+  hitsHead: 'What one big hit from this enemy takes', hitOf: '{p}% of you', hitDead: 'kills you', hitsNote: 'Path of Building’s guess at the size of a boss’s hit. Real attacks differ, so read it as which kind to fear most.', resist: '{n}% Resistance', resistShort: '{n}% Resistance, {m}% short', physBy: '{n}% stopped by Armour and the like',
   dryWhy: 'You spend {out} Mana a second and get {back} back. You hold {n}.', dryNever: 'You get back more Mana than you spend.', what: 'What', start: 'Start', now: 'Now', change: 'Change',
   rows: { d: 'Damage a second', hit: 'Attacks that land, from your Accuracy', alive: 'Staying alive', phys: 'Physical hit that kills you', elem: 'Fire, Cold or Lightning hit that kills you', life: 'Life', es: 'Energy Shield', dry: 'Mana lasts' },
   seconds: '{n} s', noEnd: 'It doesn’t run out',

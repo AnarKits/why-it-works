@@ -22,6 +22,9 @@ const esc = P.esc;
 
 /* ---------- small helpers ---------- */
 
+// the line under the title already says how sure the page is: the rows repeat it only where one differs
+const oneStatus = page => page.steps.every(s => s.status === page.status.label);
+
 function nwo() {
   return `<span class="nwo">${esc(W.notWorkedInline)}</span>`;
 }
@@ -137,8 +140,7 @@ function stepItem(page, L, top, step, row, ctx, maxDps) {
 <span class="c-adds"><span class="vh">${esc(W.adds)} </span>${adds}</span>
 <span class="c-dps">${share ? `<span class="share" style="width:${share}%"></span>` : ''}<span class="vh">${esc(W.damageASecond)} </span><span class="c-fig">${hasDps ? P.dmg(row.dps) : nwo()}</span></span>
 <span class="c-lasts${row.lasts === -1 && !row.army ? ' is-quiet' : ''}"><span class="vh">${esc(page.army ? W.howMany : W.manaLasts)} </span>${lasts ? esc(lasts) : nwo()}</span>
-<span class="c-status">${esc(P.statusLabel(step.status))}</span>
-<span class="c-pm" aria-hidden="true"></span>
+${oneStatus(page) ? '' : `<span class="c-status">${esc(P.statusLabel(step.status))}</span>\n`}<span class="c-pm" aria-hidden="true"></span>
 </button>
 <div class="step-body" id="${bodyId}">
 <div class="step-top">${say}${card ? `<div class="step-card">${card}</div>` : ''}</div>
@@ -167,8 +169,8 @@ function stepsPanel(page, L, top, ctx) {
     `<span class="st-dps">${firstDps !== null && endDps !== null && endDps !== undefined ? `${firstDps} to ${P.dmg(endDps)}` : nwo()}</span></div>`;
   const prices = page.prices ? W.pricesFrom(page.prices.source, P.date(page.prices.date), page.prices.league) : '';
   const body = `<p class="panel-line">${esc(W.startAtFirst)}</p>
-<div class="steps">
-<div class="steps-cols" aria-hidden="true"><span>${esc(W.colNumber)}</span><span></span><span>${esc(W.colStep)}</span><span class="h-kind">${esc(W.colKindCosts)}</span><span class="h-adds">${esc(W.adds)}</span><span class="h-dps">${esc(W.damage)}</span><span class="h-lasts">${esc(page.army ? W.howMany : W.manaLasts)}</span><span class="h-status">${esc(W.colStatus)}</span><span></span></div>
+<div class="steps${oneStatus(page) ? ' steps-one' : ''}">
+<div class="steps-cols" aria-hidden="true"><span>${esc(W.colNumber)}</span><span></span><span>${esc(W.colStep)}</span><span class="h-kind">${esc(W.colKindCosts)}</span><span class="h-adds">${esc(W.adds)}</span><span class="h-dps">${esc(W.damage)}</span><span class="h-lasts">${esc(page.army ? W.howMany : W.manaLasts)}</span>${oneStatus(page) ? '' : `<span class="h-status">${esc(W.colStatus)}</span>`}<span></span></div>
 <ol class="steps-list">${main.join('\n')}</ol>
 ${totals}
 ${extra.length ? `<h4 class="steps-group">${esc(W.ifAfford)}</h4><ol class="steps-list" start="${main.length + 1}">${extra.join('\n')}</ol>` : ''}

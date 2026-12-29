@@ -83,12 +83,12 @@
   {
    "kind": "passive",
    "name": "Concussive Attack",
-   "note": "Its Stun Buildup line is not in the numbers."
+   "note": "Stun Buildup not counted."
   },
   {
    "kind": "passive",
    "name": "Blinding Strike",
-   "note": "Its Stun Buildup and Blind lines are not in the numbers."
+   "note": "Stun Buildup and Blind not counted."
   },
   {
    "kind": "passive",
@@ -201,7 +201,7 @@
      "shape": "gem",
      "type": "cold"
     },
-    "text": "Then step back and put the last spike on the frozen enemy. The line is about 5 metres long, and the spike comes up at the far end."
+    "text": "Then step back and put the last spike on the Frozen enemy. The line is about 5 metres long, and the spike comes up at the far end."
    }
   ],
   "note": "On a Frozen enemy the spike uses up the Freeze and hits about four times as hard. That isn’t in the numbers. They count the spike on an enemy that isn’t Frozen, and leave out the smaller bursts on the way."

@@ -87,7 +87,7 @@
   {
    "kind": "passive",
    "name": "Potent Incantation",
-   "note": "Its Low Mana line is not in the numbers."
+   "note": "Low Mana not counted."
   },
   {
    "kind": "passive",
@@ -105,7 +105,7 @@
   {
    "kind": "support",
    "name": "Controlled Destruction",
-   "why": "30% more damage from every hit. Frostbolt can no longer land a Critical Hit, and it lands more of them than most spells, so the gain is about a sixth here.",
+   "why": "30% more damage from every hit. Frostbolt can no longer land a Critical Hit, and it would otherwise land more of them than most spells, so the gain is about a sixth here.",
    "catch": "No more Critical Hits. If your gear is built around them, leave this out.",
    "orb": "perfect",
    "optional": true
