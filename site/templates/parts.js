@@ -358,7 +358,7 @@ const SCRIPT_WORDS = {
   askTitle: W.ASK.title('{name}'), askOpened: W.ASK.opened, titleNoName: W.titleNoName,
   kindSupport: W.kindSupport, kindPassive: W.kindPassive, stepOnPage: W.stepOnPage,
   usedOnePre: W.usedOnePre, usedOneLink: W.usedOneLink, usedManyPre: W.usedManyPre, usedEach: W.usedEach, usedAnd: W.usedAnd,
-  tried: { best: W.TRIED.best('{n}'), small: W.TRIED.small, up: W.TRIED.up, upAll: W.TRIED.upAll, upOne: W.TRIED.upOne, no: W.TRIED.no, noUnread: W.TRIED.noUnread, basis: W.TRIED.basis, basisSkill: W.TRIED.basisSkill, basisWeapon: W.TRIED.basisWeapon, early: W.TRIED.early, low: W.TRIED.low, lowOne: W.TRIED.lowOne, noLow: W.TRIED.noLow, grants: W.TRIED.grants, grantsMore: W.TRIED.grantsMore, unread: W.TRIED.unread, why: W.TRIED.why },
+  tried: { best: W.TRIED.best('{n}'), small: W.TRIED.small, up: W.TRIED.up, upAll: W.TRIED.upAll, calc: W.TRIED.calc, upOne: W.TRIED.upOne, no: W.TRIED.no, noUnread: W.TRIED.noUnread, basis: W.TRIED.basis, basisSkill: W.TRIED.basisSkill, basisWeapon: W.TRIED.basisWeapon, early: W.TRIED.early, low: W.TRIED.low, lowOne: W.TRIED.lowOne, noLow: W.TRIED.noLow, grants: W.TRIED.grants, grantsMore: W.TRIED.grantsMore, unread: W.TRIED.unread, why: W.TRIED.why },
   usedWearPre: W.usedWearPre, usedWearLink: W.usedWearLink,
 };
 

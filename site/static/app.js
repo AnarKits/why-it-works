@@ -574,6 +574,10 @@
             ul.appendChild(li);
           });
           tried.appendChild(ul);
+          // the calculator, on the skill it does most for, with the item held up
+          var go = el('a', 'btn np-tried-go', fill(T.calc, 'skill', t.on[0].name));
+          go.href = 'calculator.html#' + t.on[0].slug + '~wear.' + n.slug;
+          tried.appendChild(go);
         }
         // what it does earlier on the way: one line for each of the two lower levels
         ['41', '52'].forEach(function (level) {
@@ -623,6 +627,8 @@
         var sofar = page.getAttribute('data-sofar');
         say.textContent = fill(WORDS.isNotWorked, 'name', n.name) + (sofar ? ' ' + sofar : '');
         what.hidden = step;
+        // no page, but the calculator can start from it
+        var tryIt = $('#np-calc'); if (tryIt) { tryIt.hidden = !n.calc; $('#np-calc-go').setAttribute('href', 'calculator.html#' + n.slug); }
         say.hidden = step; // a step has no page of its own to be worked out: only where it is used is said
         usedLine(n);
         // an item that was tried has its answer, so the notice that it has no page gives way to it

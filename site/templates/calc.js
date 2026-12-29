@@ -8,46 +8,65 @@ const zlib = require('zlib');
 const W = require('./words');
 const P = require('./parts');
 
-const esc = P.esc, C = W.CALC, LEVELS = [41, 52, 65];
+const esc = P.esc, C = W.CALC, M = C.map, LEVELS = [41, 52, 65];
 
-function calcPage(calc) {
-  const groups = {};
-  Object.entries(calc).forEach(([slug, x]) => { (groups[x.weapon || ''] = groups[x.weapon || ''] || []).push([slug, x.name]); });
+const mark = P.mark;
+
+function calcPage(calc, others) {
   const cap = s => (s ? s[0].toUpperCase() + s.slice(1) : C.noWeapon);
-  const options = Object.keys(groups).sort().map(g => `<optgroup label="${esc(cap(g))}">${groups[g].sort((a, b) => a[1].localeCompare(b[1])).map(([s, n]) => `<option value="${esc(s)}">${esc(n)}</option>`).join('')}</optgroup>`).join('');
-  const panel = (id, head, body, note) => `<section class="panel" id="${id}" aria-labelledby="${id}-h"><header class="panel-head"><h2 id="${id}-h">${esc(head)}</h2>${note ? `<span class="panel-note">${esc(note)}</span>` : ''}</header>\n${body}\n</section>`;
+  const doorsOf = all => { const groups = {}; Object.entries(all).forEach(([slug, x]) => { (groups[x.weapon || ''] = groups[x.weapon || ''] || []).push([slug, x.name, x.type]); });
+  return Object.keys(groups).sort().map(g => `<div class="cx-door"><h3>${esc(cap(g))}</h3><ul>${groups[g].sort((a, b) => a[1].localeCompare(b[1])).map(([s, n, t]) => `<li><a href="calculator.html#${esc(s)}">${mark('gem', { type: t })} ${esc(n)}</a></li>`).join('')}</ul></div>`).join('\n'); };
+  const doors = doorsOf(calc);
+  const panel = (id, head, body, note, cls) => `<section class="panel${cls ? ' ' + cls : ''}" id="${id}" aria-labelledby="${id}-h"><header class="panel-head"><h2 id="${id}-h">${esc(head)}</h2>${note || ''}</header>\n${body}\n</section>`;
   const main = `<div class="calc" id="calc">
-<div class="page-head"><h1><span>${esc(C.title)}</span></h1>
-<p class="lead">${esc(C.lead)}</p></div>
+<div class="cx-head"><h1><span id="c-mark"></span><span id="c-name" tabindex="-1">${esc(C.title)}</span></h1>
+<div class="cx-lv" id="c-lv" role="group" aria-label="${esc(C.level)}" hidden><span class="cx-lab">${esc(C.level)}</span><div class="tabs">${LEVELS.map(l => `<button type="button" class="tab" data-level="${l}">${l}</button>`).join('')}</div></div>
+<div class="cx-lv" id="c-own" hidden><label class="cx-lab" for="c-own-skill">${esc(C.mineSkill)}</label><select id="c-own-skill"></select></div>
+<div class="cx-lv" id="c-hit" hidden><label class="cx-lab" for="c-hit-pick">${esc(C.est.count)}</label><select id="c-hit-pick"></select></div>
+<button type="button" class="btn-text" id="c-other" aria-expanded="false" aria-controls="c-start" hidden>${esc(C.other)}</button><button type="button" class="btn-text" id="c-keep" hidden>${esc(C.keep)}</button></div>
 <noscript><p class="panel-line">${esc(C.noScript)}</p></noscript>
-<div class="calc-pick"><label for="c-skill">${esc(C.skill)}</label><select id="c-skill"><option value="">${esc(C.choose)}</option>${options}</select><label for="c-level">${esc(C.level)}</label><select id="c-level">${LEVELS.map(l => `<option value="${l}"${l === 65 ? ' selected' : ''}>${l}</option>`).join('')}</select></div>
-<details class="calc-mine" id="c-mine"><summary>${esc(C.mine)}</summary><p class="panel-line">${esc(C.mineLine)}</p><div class="calc-form"><label class="vh" for="c-code">${esc(C.mineCode)}</label><textarea id="c-code" rows="3" placeholder="${esc(C.mineGrey)}" spellcheck="false" autocomplete="off"></textarea><button type="button" class="btn" id="c-load">${esc(C.mineGo)}</button></div></details>
-<p class="calc-state" id="c-state" role="status">${esc(C.first)}</p>
-<div class="calc-in" id="c-in" hidden>
-<div class="calc-out">
-<section class="panel rated" id="c-out" aria-labelledby="c-out-h"><header class="panel-head"><h2 id="c-out-h">${esc(C.out)}</h2><button type="button" class="btn-text" id="c-reset" hidden>${esc(C.reset)}</button></header>
-<div class="rated-top"><p class="rated-tier" id="c-tier"></p><div id="c-star"></div></div>
-<table class="calc-t"><thead><tr><th scope="col"><span class="vh">${esc(C.what)}</span></th><th scope="col">${esc(C.start)}</th><th scope="col">${esc(C.now)}</th><th scope="col"><span class="vh">${esc(C.change)}</span></th></tr></thead><tbody id="c-table"></tbody></table>
-<p class="calc-last" id="c-last" role="status" hidden></p>
-<p class="calc-last is-cost" id="c-lack" hidden></p>
-<div class="panel-foot"><p id="c-dashed" hidden>${esc(C.dashed)}</p><p id="c-basis"></p><p><button type="button" class="btn-text" id="c-link">${esc(C.link)}</button> <button type="button" class="btn-text" id="c-pob">${esc(C.pob)}</button> <span id="c-link-say" role="status"></span></p><textarea id="c-pob-code" rows="2" readonly aria-label="${esc(C.pobCode)}" hidden></textarea></div></section>
+<p class="calc-state" id="c-state" role="status">${esc(C.lead)}</p>
+<div class="cx-start" id="c-start">
+<section class="panel" id="c-doors" aria-labelledby="c-doors-h"><header class="panel-head"><h2 id="c-doors-h">${esc(C.doorSkill)}</h2></header>
+<div class="cx-bar"><label class="vh" for="c-skill">${esc(C.skill)}</label><input type="text" id="c-skill" class="calc-free" maxlength="40" placeholder="${esc(C.choose)}" autocomplete="off" spellcheck="false"></div>
+<div class="cx-doors" id="c-skills">${doors}</div><div class="cx-more" id="c-more"><h2>${esc(C.est.head)}</h2><p>${esc(C.est.headLine)}</p></div><div class="cx-doors" id="c-skills-more">${doorsOf(others)}</div><p class="panel-line" id="c-skill-none" hidden>${esc(C.noSuch)}</p></section>
+<div class="cx-col"><section class="panel" id="c-mine" aria-labelledby="c-mine-h"><header class="panel-head"><h2 id="c-mine-h">${esc(C.mine)}</h2></header>
+<div class="calc-form"><p class="calc-say">${esc(C.mineLine)}</p><label class="vh" for="c-code">${esc(C.mineCode)}</label><textarea id="c-code" rows="4" placeholder="${esc(C.mineGrey)}" spellcheck="false" autocomplete="off"></textarea><button type="button" class="btn" id="c-load">${esc(C.mineGo)}</button><p class="calc-say">${esc(C.mineNo)}</p></div></section>
+<section class="panel" id="c-kept" aria-labelledby="c-kept-h" hidden><header class="panel-head"><h2 id="c-kept-h">${esc(C.kept)}</h2></header><ul class="calc-worn" id="c-kept-list"></ul></section></div>
 </div>
-<div class="calc-ctl">
-<section class="panel" id="c-own" hidden><div class="calc-gem"><label for="c-own-skill">${esc(C.mineSkill)}</label><select id="c-own-skill"></select></div></section>
-${panel('c-most', C.most, `<p class="panel-line">${esc(C.mostLine)}</p><div class="calc-form"><button type="button" class="btn" id="c-most-go" data-back>${esc(C.mostGo)}</button></div><div class="calc-found" id="c-most-found" hidden></div>`)}
-${panel('c-tree', C.tree, `<div class="calc-opts" id="c-trees" role="group" aria-label="${esc(C.tree)}"></div><p class="panel-line" id="c-points"></p><ul class="calc-worn" id="c-taken"></ul><div class="calc-form"><button type="button" class="btn" id="c-which" data-back>${esc(C.nextNode)}</button></div><div class="calc-found" id="c-tree-found" hidden></div>`)}
-${panel('c-asc', C.asc, `<div class="calc-gem"><label for="c-asc-name">${esc(C.ascName)}</label><select id="c-asc-name"></select></div><p class="panel-line" id="c-asc-points"></p><ul class="calc-worn" id="c-asc-on"></ul><div class="calc-form"><button type="button" class="btn" id="c-asc-which" data-back>${esc(C.ascNext)}</button></div><div class="calc-found" id="c-asc-found" hidden></div>`)}
-${panel('c-gems', C.gems, `<p class="panel-line">${esc(C.gemsLine)}</p><div class="calc-gems" id="c-slots"></div><div class="calc-found" id="c-gem-found" hidden></div>`)}
-${panel('c-gear', C.gear, `<p class="panel-line" id="c-gear-line">${esc(C.gearLine)}</p><div class="calc-form"><label class="vh" for="c-item">${esc(C.item)}</label><textarea id="c-item" rows="5" placeholder="${esc(C.itemGrey)}" spellcheck="false"></textarea><button type="button" class="btn" id="c-put">${esc(C.put)}</button><p class="calc-say" id="c-item-say" role="status" hidden></p></div><ul class="calc-worn" id="c-worn"></ul>`)}
-${panel('c-next', C.next, `<p class="panel-line">${esc(C.nextLine)}</p><div class="calc-form"><button type="button" class="btn" id="c-find">${esc(C.find)}</button></div><div class="calc-found" id="c-found" hidden></div>`)}
-${panel('c-lines', C.lines, `<p class="panel-line" id="c-lines-line">${esc(C.linesLine)}</p><div class="calc-form calc-one"><label class="vh" for="c-line">${esc(C.line)}</label><input id="c-line" type="text" maxlength="160" placeholder="${esc(C.lineGrey)}" autocomplete="off" spellcheck="false"><button type="button" class="btn" id="c-add">${esc(C.add)}</button><p class="calc-say" id="c-line-say" role="status" hidden></p></div><ul class="calc-worn" id="c-added"></ul>`)}
+<div class="cx-in" id="c-in" hidden>
+<div class="cx-side"><section class="panel rated" id="c-out" aria-labelledby="c-out-h"><header class="panel-head"><h2 id="c-out-h">${esc(C.out)}</h2><span class="panel-note">${esc(C.tap)}</span></header>
+<ul class="cx-figs" id="c-figs"></ul>
+<div class="cx-last" id="c-last" hidden><p id="c-last-say" role="status"></p><button type="button" class="btn-text" id="c-undo">${esc(C.undo)}</button></div>
+<p class="panel-line is-cost" id="c-lack" hidden></p>
+<button type="button" class="cx-starline" id="c-starline" aria-expanded="false"><b id="c-starline-tier"></b><span>${esc(C.starLine)}</span><span class="c-pm" aria-hidden="true"></span></button>
+<div class="cx-star" id="c-rate"><p class="rated-tier" id="c-tier"></p><div id="c-star"></div></div>
+<p class="panel-line" id="c-basis"></p><div class="cx-est" id="c-est" hidden></div>
+<div class="panel-foot"><button type="button" class="btn-text" id="c-from">${esc(C.from)}</button><button type="button" class="btn-text" id="c-reset">${esc(C.reset)}</button><button type="button" class="btn-text" id="c-link">${esc(C.link)}</button><button type="button" class="btn-text" id="c-pob">${esc(C.pob)}</button><p id="c-link-say" role="status"></p><textarea id="c-pob-code" rows="2" readonly aria-label="${esc(C.pobCode)}" hidden></textarea></div></section></div>
+<div class="cx-main">
+<section class="panel" id="c-most" aria-labelledby="c-most-h"><header class="panel-head"><h2 id="c-most-h">${esc(C.most)}</h2><div class="cx-lens" role="group" aria-label="${esc(C.lens)}"><button type="button" class="calc-free" aria-pressed="true" data-lens="d">${esc(C.forDamage)}</button><button type="button" class="calc-free" aria-pressed="false" data-lens="a">${esc(C.forAlive)}</button></div></header>
+<ul class="cx-helps" id="c-helps"></ul><p class="panel-line cx-still" id="c-still" role="status"></p></section>
+<section class="panel" id="c-tree" aria-labelledby="c-tree-h"><header class="panel-head"><h2 id="c-tree-h">${esc(C.tree)}</h2><span class="panel-note" id="c-points"></span></header>
+<div class="calc-map" id="c-map" aria-label="${esc(M.name)}"><div class="cx-bar"><label class="vh" for="c-hunt">${esc(M.hunt)}</label><input id="c-hunt" class="calc-free" type="text" maxlength="60" placeholder="${esc(M.huntGrey)}" autocomplete="off" spellcheck="false"><span class="calc-map-say" id="c-hunt-say" role="status"></span><button type="button" class="btn" id="c-better">${esc(M.better)}</button><button type="button" class="btn-text" id="c-from-tree" aria-expanded="false" aria-controls="c-trees">${esc(C.fromTree)}</button><button type="button" class="btn calc-free" id="c-map-full">${esc(M.big)}</button></div>
+<div class="calc-opts" id="c-trees" role="group" aria-label="${esc(C.tree)}" hidden></div>
+<p class="calc-map-sum" id="c-map-sum"></p>
+<div class="calc-map-pic"><canvas tabindex="0" role="img" aria-label="${esc(M.alt)}"></canvas><div class="calc-map-btn"><button type="button" class="btn calc-free" id="c-map-in" aria-label="${esc(M.zoomIn)}">+</button><button type="button" class="btn calc-free" id="c-map-out" aria-label="${esc(M.zoomOut)}">−</button><button type="button" class="btn calc-free" id="c-map-mine">${esc(M.mine)}</button></div><button type="button" class="btn calc-free cx-open" id="c-map-open">${esc(M.open)}</button><div class="calc-node" id="c-node" aria-live="polite" hidden></div></div>
+<div class="cx-key"><span><i class="k-mine"></i><i class="k-mine2"></i><i class="k-mine3"></i>${esc(M.keyMine)}</span><span><i class="k-near"></i><i class="k-near2"></i><i class="k-near3"></i>${esc(M.keyNear)}</span></div>
+<div class="calc-found" id="c-better-found" hidden></div></div>
+<div class="cx-idle"><p id="c-idle-say"></p><ul class="calc-worn" id="c-idle" hidden></ul></div>
+<div class="cx-asc" id="c-asc"></div><div class="calc-found" id="c-asc-found" hidden></div><div class="cx-asc" id="c-anoint"></div><div class="calc-found" id="c-anoint-found" hidden></div></section>
+<div class="cx-two"><div class="cx-col">
+${panel('c-gems', C.gems, '<div class="sock cx-sock" id="c-slots"></div>', `<span class="panel-note" id="c-gems-note">${esc(C.without)}</span>`, 'cx-fold')}
+${panel('c-count', C.assume, `<ul class="cx-as" id="c-as"></ul><details class="cx-more" id="c-claims"><summary>${esc(C.claims)}</summary><p class="calc-say">${esc(C.claimsLine)}</p><ul class="cx-as" id="c-claim-list"></ul></details><div class="cx-add"><label class="vh" for="c-line">${esc(C.line)}</label><input id="c-line" type="text" maxlength="160" placeholder="${esc(C.lineGrey)}" autocomplete="off" spellcheck="false"><button type="button" class="btn" id="c-add">${esc(C.add)}</button><p class="calc-say is-cost" id="c-line-say" role="status" hidden></p></div>`, `<span class="panel-note">${esc(C.otherwise)}</span>`, 'cx-fold')}
 </div>
+${panel('c-gear', C.gear, `<div class="cx-paste"><label class="vh" for="c-item">${esc(C.item)}</label><textarea id="c-item" rows="2" placeholder="${esc(C.itemGrey)}" spellcheck="false"></textarea><p class="calc-say" id="c-item-say" role="status" hidden></p></div><ul class="cx-weigh" id="c-weigh" hidden></ul><div class="cx-uq"><label class="vh" for="c-uq">${esc(C.uq.type)}</label><input id="c-uq" type="text" autocomplete="off" placeholder="${esc(C.uq.type)}"><button type="button" class="btn calc-free" id="c-uq-all">${esc(C.uq.all)}</button><p class="calc-say" id="c-uq-say" role="status" hidden></p></div><ul class="cx-uqs" id="c-uqs" hidden></ul><ul class="cx-gears" id="c-gears"></ul>`, `<span class="panel-note">${esc(C.look)}</span>`, 'cx-fold')}
 </div>
+</div></div>
 <div class="calc-sure"><p>${esc(C.sure)}</p><p>${esc(C.privacy)} <a href="assets/calc/LICENCES.txt">${esc(C.licences)}</a></p></div>
 <div class="calc-bar" id="c-bar" hidden aria-hidden="true"></div>
 <script type="application/json" id="calc-words">${JSON.stringify({ C, RATE: { axes: W.RATE.axes }, at: '.' }).replace(/</g, '\\u003c')}</script>
 </div>`;
-  return P.frame({ title: W.title(C.title), bodyClass: 'page-builds page-calc', comment: 'The calculator.', main, calc: true, extraScripts: ['assets/calc/rate.js', 'assets/calc/star-draw.js', 'assets/calc/calc.js'] });
+  return P.frame({ title: W.title(C.title), bodyClass: 'page-builds page-calc', comment: 'The calculator.', main, calc: true, extraScripts: ['rate', 'star-draw', 'map', 'search', 'passives', 'sum', 'setup', 'gear', 'uniques', 'anoint', 'runes', 'ahead', 'calc'].map(n => `assets/calc/${n}.js`) });
 }
 
 // a link that opens one of a worked skill's full trees, with these ascendancy passives taken if any, in the form the page itself uses for a changed build

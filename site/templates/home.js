@@ -87,7 +87,7 @@ function namePage(site) {
 <p class="lead" id="np-kind"></p>
 </div>
 <div class="np-top" id="np-top" hidden>
-<div class="np-main"><div class="panel" id="np-hatch"><div class="hatch"><div class="hatch-in"><p class="hatch-say" id="np-say"></p><p class="np-used" id="np-used" hidden></p><p class="hatch-what" id="np-what">${esc(W.nothingForIt)}</p></div></div></div>
+<div class="np-main"><div class="panel" id="np-hatch"><div class="hatch"><div class="hatch-in"><p class="hatch-say" id="np-say"></p><p class="np-used" id="np-used" hidden></p><p class="hatch-what" id="np-what">${esc(W.nothingForIt)}</p><p class="np-calc" id="np-calc" hidden><a class="btn" id="np-calc-go" href="calculator.html">${esc(W.CALC.est.open)}</a> ${esc(W.CALC.est.openLine)}</p></div></div></div>
 <div class="panel np-tried" id="np-tried" hidden></div></div>
 <div class="np-words" id="np-words" hidden><p class="np-have" id="np-have">${esc(W.whatWeHave)}</p><div id="np-card"></div><p class="np-checked" id="np-checked"></p></div>
 <div class="np-ask" id="np-ask" data-issues="${esc(P.ISSUES_URL)}" hidden><a class="btn" id="np-ask-go" href="${esc(P.ISSUES_URL)}?template=ask.yml" target="_blank" rel="noopener noreferrer">${esc(W.ASK.button)}<span class="vh"> (${esc(W.newTab)})</span></a><p class="played-state" id="np-ask-state" role="status"></p><p class="np-checked">${esc(W.ASK.line)}</p></div>

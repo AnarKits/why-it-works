@@ -9,13 +9,21 @@
 --   {"cmd":"change","supports":[names],"items":{slot: item text, or "" for nothing},"mods":[lines],"set":[ids]}  the same build with other support gems, other lines (all of them) or
 --                                      other gear from here on (slot "any": wherever the piece goes): its figures, the gems it can't use, and whether a piece couldn't be read (bad), what had to come off for it (cleared), and the level it asks for (req)
 --   {"cmd":"pick","pool":[names],"slots":4,"set":[ids],"minion":true}  the supports that add the most, chosen one at a time
+--   {"cmd":"gems","at":2,"names":[names],"set":[ids]}  the figures with each of these support gems in place of the second ("" for an empty socket), or beside them all when "at" is left out
 --   {"cmd":"supports"}                 every support gem this skill can use
 --   {"cmd":"save","set":[ids]}        the build as Path of Building saves one, these passives taken
 --   {"cmd":"ascend","name":"Titan","take":["id",..],"set":[ids]}  from here on this ascendancy (or "None"), with these of its passives and the way to each. "id:2" is the second
 --                                      choice of a passive that offers several. Its figures, the points it takes, and which of them are on. Left out, the name stays as it is
---   {"cmd":"mine","set":[ids]}        what each line on the Magic and Rare pieces worn is worth: the figures without it
+--   {"cmd":"asctry","take":[ids],"try":"id","set":[ids]}  one ascendancy passive beside those taken: its figures and its way's, and then the build as it was
+--   {"cmd":"weigh","raws":[item text,...],"set":[ids],"quick":true if a rough order will do}  pasted pieces, each held up against what is worn in every place it could go. Nothing is put on
+--   {"cmd":"mine","set":[ids],"slot":"Belt"}  what each line on the Magic and Rare pieces worn (or on that one) is worth: the figures without it
 --   {"cmd":"idle","set":[ids],"lines":[{"slot":"Belt","i":2},...]}  which of those lines can all come off together with nothing changed
 --   {"cmd":"main","g":2,"k":1}         for a whole character: count this skill from here on
+--   {"cmd":"config","input":{name: value}}  one of Path of Building's own settings, from here on: which boss, how far away, and every "is the enemy ..?"
+--   {"cmd":"assume","set":[ids]}      the settings that ask about something in this build, and the figures with each one the other way round
+--   {"cmd":"trylines","tries":[[lines],...],"set":[ids]}  the figures with each of these lists of lines in place of the typed ones. Nothing is kept
+--   {"cmd":"about","set":[ids]}       Resistances, what one hit of each kind takes, and the boss it is counted against
+--   {"cmd":"why","set":[ids]}         where the damage figure comes from (chain.lua): steps that multiply out to it, and the lines behind each
 --   {"cmd":"near","set":[ids],"add":[ids],"drop":[ids]}  the figures for the set, and with each one added or dropped alone
 local S=os.getenv("WIW_WORK") or "."
 package.path="../runtime/lua/?.lua;../runtime/lua/?/init.lua;"..package.path
@@ -32,6 +40,8 @@ if OWN then
   OWN=OWN:gsub('(<Spec[^>]-treeVersion=")([^"]*)(")',function(a,v,c) n=n+1 if v~=latestTreeVersion then if n==on then error("OLDTREE") end v=latestTreeVersion end return a..v..c end) -- the trees not in use are never read
   loadBuildFromXML(OWN) runCallback("OnFrame") if not build or not build.spec or not build.calcsTab or launch.promptMsg then error("UNREAD") end
 else newBuild() end
+-- a file that never chose what to fight is counted by Path of Building against a level 82 endgame boss, and says nothing of it: only a choice other than that one is written down. Below level 65 that is nobody's fight: a boss of the character's own level is
+local GUESSED=nil if OWN and build.characterLevel<65 and not (OWN:match('<ConfigSet[^>]-id="'..build.configTab.activeConfigSetId..'".-</ConfigSet>') or OWN:match("<Config.-</Config>") or ""):find('name="enemyIsBoss"',1,true) then build.configTab.input.enemyIsBoss="Boss" build.configTab:BuildModList() build.buildFlag=true runCallback("OnFrame") GUESSED=true end
 build.itemsTab.CopyAnointsAndAugments=function() end -- a piece put on keeps its own runes and enchantments, never those of the piece before it
 -- lines typed here go in a block of their own beside the character's
 local BLOCK={title="Why it works",enabled=true,text=""}
@@ -68,7 +78,7 @@ if not OWN then
 local t=J.skill.." "..GL.."/0 1" for _,g in ipairs(J.also or {}) do also[#also+1]=g end
 for _,st in ipairs(J.steps) do if st.kind=="support" then t=t.."\n"..st.name.." 1/0 1" elseif st.group then also[#also+1]=(st.group:gsub("{gem}",tostring(GL))) end end
 wipeTable(build.skillsTab.socketGroupList) build.skillsTab:PasteSocketGroup(t) for _,g in ipairs(also) do build.skillsTab:PasteSocketGroup(g) end
-if J.part then pickPart(build.skillsTab.socketGroupList[1].gemList[1],J.part) end
+if J.part then pickPart(build.skillsTab.socketGroupList[1].gemList[1],J.part) end build.skillsTab.socketGroupList[1].mainActiveSkill=J.k or 1 -- "k": which of the skills one gem holds is counted
 build.mainSocketGroup=1 end refresh() refresh()
 local KEY=OWN and "TotalDPS" or J.measure=="dot" and "TotalDot" or J.measure=="poison" and dofile(here.."poison.lua") or J.measure=="minion" and dofile(here.."minion.lua") or "TotalDPS"
 local calc=build.calcsTab:GetMiscCalculator()
@@ -79,12 +89,21 @@ local function node(k) local id,c=tostring(k):match("^(%d+):(%d)$") if not id th
   if not turned[k] then local n=copyTableSafe(build.spec.tree.nodes[tonumber(id)],true,true) build.spec:ReplaceNode(n,n.options[tonumber(c)]) build.spec.tree:ProcessStats(n) n.alloc=false turned[k]=n end return turned[k] end
 -- how far a Resistance is under the usual 75%, or under its own maximum where that is lower
 local function short(o,k) return math.max(0,math.min(o["Missing"..k.."Resist"] or 0,75-(o[k.."Resist"] or 0))) end
-local function figures(add,wear,drop) local ok,o=pcall(calc,{addNodes=add,removeNodes=drop,repSlotName=wear and real(wear.slot),repItem=wear and wear.item}) if not ok then return {err=tostring(o)} end
+local worn,twoHands
+-- exactly these passives. A pasted character stands in Path of Building with its own tree taken, so what is not asked for has to be taken off as well, and what it has already is not added twice
+local function over(set,drop) local add,off={}, {} for n in pairs(set or {}) do if build.spec.allocNodes[n.id]~=n then add[n]=true end end
+  for _,n in pairs(build.spec.allocNodes) do if not n.ascendancyName and n.type~="ClassStart" and n.type~="AscendClassStart" and not (set and set[n]) then off[n]=true end end
+  for n in pairs(drop or {}) do off[n]=true end return add,off end
+-- a two-hander and something in the off hand need Giant's Blood: without it the off hand comes off. Path of Building's own quick look counts both on
+local function handless(set,drop) if not OWN then return false end local a,b=worn("Weapon 1"),worn("Weapon 2") if not (a and b and twoHands(a)) or b.type=="Quiver" then return false end
+  local any=false for _,t in ipairs(build.calcsTab.mainEnv.modDB:Tabulate("FLAG",nil,"GiantsBlood")) do any=true local id=tonumber(tostring(t.mod.source):match("^Tree:(%d+)")) if not id then return false end for n in pairs(set or {}) do if n.id==id and not (drop and drop[n]) then return false end end end return any end
+local function figures(set,wear,drop) if not wear and handless(set,drop) then wear={slot="Weapon 2"} end local add,off=over(set,drop) local ok,o=pcall(calc,{addNodes=add,removeNodes=off,repSlotName=wear and real(wear.slot),repItem=wear and wear.item}) if not ok then return {err=tostring(o)} end
+  -- "once" in a job: one hit of it, for a skill whose uses a second nobody can say. "any": a skill whose page we have not made, counted as a whole character's is
   -- a whole character: what the skill hits for and its damage over time, each second. Path of Building's own "combined" figure is damage a hit for some skills
-  local boost=o.AncestralEmpowermentDamageEffect or 1 local d=(o[KEY] or 0)*boost local ofMinion if OWN then local m=o.Minion or {} m=(m.TotalDPS or 0)+(m.TotalDotDPS or 0) d=d+(o.TotalDotDPS or 0) if m>d then d,ofMinion=m,true end end
+  local boost=o.AncestralEmpowermentDamageEffect or 1 local d=(o[KEY] or 0)*boost local ofMinion if J.once then d=(o.AverageDamage or 0)*boost elseif OWN or J.any and J.measure~="dot" then local m=o.Minion or {} m=(m.TotalDPS or 0)+(m.TotalDotDPS or 0) d=d+(o.TotalDotDPS or 0) if m>d then d,ofMinion=m,true end end
   -- as on the build pages: Path of Building works this one out but leaves it out of the damage
   local r={d=d,minion=ofMinion,boost=boost~=1 and boost or nil,life=o.Life or 0,es=o.EnergyShield or 0,mana=o.Mana or 0,regen=o.ManaRegenRecovery or 0,cost=(o.ManaCost or 0)>0 and o.ManaCost or (o.Speed or 0)>0 and (o.ManaPerSecondCost or 0)/o.Speed or 0,lc=o.LifeCost or 0,lr=o.LifeRegenRecovery or 0,speed=o.Speed or 0,hit=o.MainHand and o.MainHand.AccuracyHitChance or o.HitChance,crit=o.CritChance,
-    ehp=o.TotalEHP or 0,str=o.Str,dex=o.Dex,int=o.Int,rs=o.ReqStr or 0,rd=o.ReqDex or 0,ri=o.ReqInt or 0,walk=o.MovementSpeedMod,miss={Fire=short(o,"Fire"),Cold=short(o,"Cold"),Lightning=short(o,"Lightning")},mh={}}
+    ehp=o.TotalEHP or 0,sp=o.SpiritUnreserved,str=o.Str,dex=o.Dex,int=o.Int,rs=o.ReqStr or 0,rd=o.ReqDex or 0,ri=o.ReqInt or 0,walk=o.MovementSpeedMod,miss={Fire=short(o,"Fire"),Cold=short(o,"Cold"),Lightning=short(o,"Lightning")},mh={}}
   for i,t in ipairs(T) do r.mh[i]=o[t.."MaximumHitTaken"] or 0 end return r end
 -- the pieces a line is tried on: what is worn, or a plain one where the character has none on
 -- genesis_tree tags: Path of Building puts them on every ring and belt, but those lines only come on ones grown on the Genesis Tree
@@ -114,10 +133,10 @@ local function group(names) if OWN then return ownGroup(names) end local g=J.ski
   if J.spectre then wipeTable(build.spectreList) build.spectreList[1]=J.spectre.id local sg=build.skillsTab.socketGroupList[1]
     sg.gemList[1]={gemId="Metadata/Items/Gems/SkillGemSummonSpectre",level=GL,quality=0,enabled=true,enableGlobal1=true,count=1,statSet={index=1},skillMinion=J.spectre.id,skillMinionSkill=J.spectre.skill} build.skillsTab:ProcessSocketGroup(sg) end
   for _,x in ipairs(also) do build.skillsTab:PasteSocketGroup(x) end
-  if J.part then pickPart(build.skillsTab.socketGroupList[1].gemList[1],J.part) end build.mainSocketGroup=1 end
+  if J.part then pickPart(build.skillsTab.socketGroupList[1].gemList[1],J.part) end build.skillsTab.socketGroupList[1].mainActiveSkill=J.k or 1 build.mainSocketGroup=1 end
 local function setOf(l) local s={} for _,k in ipairs(l) do s[node(k)]=true end return s end
-local function worn(slot) local s=build.itemsTab.slots[real(slot)] return s and build.itemsTab.items[s.selItemId] end
-local function twoHands(it) return it and it.base.tags and it.base.tags.twohand and it.type~="Bow" end
+function worn(slot) local s=build.itemsTab.slots[real(slot)] return s and build.itemsTab.items[s.selItemId] end
+function twoHands(it) return it and it.base.tags and it.base.tags.twohand and it.type~="Bow" end
 -- the skill being counted of a loaded character, by what it is and not by its place: a weapon brings skills of its own, and another weapon puts them in another order
 local numOf,keyOf={}, {}
 local function keys() local out,seen={}, {} for i,g in ipairs(build.skillsTab.socketGroupList) do local l={(g.source or ""):gsub("^Item:.*","Item"),g.slot or "",g.label or ""}
@@ -127,6 +146,10 @@ local function choose() local ks=keys() for i,k in ipairs(ks) do if k==cur.key t
   if cur.g and cur.g~=g then ownGroup(cur.sup) end cur.g=g g.mainActiveSkill=cur.k refresh()
   local s=cur.p and g.displaySkillList[cur.k] if s then local src=s.activeEffect.srcInstance src.statSet=src.statSet or {} src.statSet.index=cur.p src.statSet[s.activeEffect.grantedEffect.id]=cur.p end refresh() refresh() end cur.ws=cur.ws or build.calcsTab.mainEnv.weaponSet
   if build.calcsTab.mainEnv.weaponSet~=cur.ws then build.itemsTab.activeItemSet.weaponSet=cur.ws refresh() refresh() end return build.calcsTab.mainEnv.weaponSet==cur.ws end end return false end -- a weapon it can't use sends Path of Building to the other set, whose figures are not what was asked
+-- the lines of a piece this engine has no reading for. They are on it in the game, and count for nothing here
+local function unread(it) local l={} for _,k in ipairs({"enchantModLines","runeModLines","implicitModLines","explicitModLines"}) do for _,m in ipairs(it[k] or {}) do if m.line and (not it.CheckModLineVariant or it:CheckModLineVariant(m)) and (m.extra or not (m.modList and m.modList[1])) and not m.line:match("^Grants Skill") then l[#l+1]=m.range and itemLib.applyRange(m.line,m.range,m.valueScalar) or m.line end end end return l end
+-- a jewel that lets passives be taken elsewhere, or turns them into others, changes the tree itself: that is not counted with passives that are only tried
+local function bends(it) local j=it.jewelData or {} return it.type=="Jewel" and (j.intuitiveLeapLike or j.conqueredBy or j.impossibleEscapeKeystones or j.fromNothingKeystones and next(j.fromNothingKeystones) or j.jewelIncEffectFromClassStart) and true or false end
 local function change(q) local out={gems={},items={}} if q.supports and not OWN then group(q.supports) end
   if q.mods then local keep={} out.lines={} for _,x in ipairs(q.mods) do local l,rest=modLib.parseMod(x) local ok=l and #l>0 and not (rest and rest:match("%S")) out.lines[#out.lines+1]=ok and true or false if ok then keep[#keep+1]=x end end
     if OWN then lines(table.concat(keep,"\n")) else build.configTab.input.customMods=table.concat(keep,"\n") end build.configTab:BuildModList() end
@@ -135,18 +158,70 @@ local function change(q) local out={gems={},items={}} if q.supports and not OWN 
     local ok,it=pcall(function() return new("Item"):Item(raw) end) if not ok or not it or not it.base then out.bad="unread" else
       if slot=="any" then slot=it.base.tags.focus and "Weapon 2" or it:GetPrimarySlot() if slot=="Ring 1" and worn("Ring 1") and not worn("Ring 2") then slot="Ring 2" end end -- a piece just pasted goes where it belongs
       out.req=math.max(out.req or 0,it.requirements and it.requirements.level or 0)
-      if it.type=="Jewel" or it.type=="Flask" or it.type=="Charm" then out.bad="kind" elseif not slot or not build.itemsTab.slots[slot] then out.bad="slot" elseif not build.itemsTab:IsItemValidForSlot(it,real(slot)) then out.bad=slot=="Weapon 2" and twoHands(worn("Weapon 1")) and "hands" or "slot" else
+      if it.type=="Flask" or it.type=="Charm" or it.type=="Jewel" and slot=="any" then out.bad=it.type=="Jewel" and "jewel" or "kind" elseif bends(it) and raw~=HOME[PLACE[real(slot)] or 0] then out.bad="bends" elseif not slot or not build.itemsTab.slots[slot] then out.bad="slot" elseif not build.itemsTab:IsItemValidForSlot(it,real(slot)) then out.bad=slot=="Weapon 2" and twoHands(worn("Weapon 1")) and "hands" or "slot" else
         equip(slot,raw) if slot=="Weapon 1" and worn("Weapon 2") and not build.itemsTab:IsItemValidForSlot(worn("Weapon 2"),real("Weapon 2")) then bare1("Weapon 2") out.cleared[1]="Weapon 2" end -- Path of Building knows who may hold what beside it
-        out.items[slot]=it.name end end end end
+        out.items[slot]=it.name local u=unread(it) if u[1] then out.unread=out.unread or {} out.unread[slot]=u end end end end end
+  if q.set and handless(setOf(q.set)) then bare1("Weapon 2") out.cleared[#out.cleared+1]="Weapon 2" q.items=q.items or {} end
   for g,x in pairs(TICKS) do g.set1,g.set2,g.set3=x[1],x[2],x[3] end -- Path of Building unticks a weapon set a skill can't use, and would not tick it again
   refresh() if q.items or q.mods then refresh() end
   if OWN then out.gone=not choose() or nil if q.supports and not out.gone then group(q.supports) cur.sup=q.supports refresh() refresh() end end calc=build.calcsTab:GetMiscCalculator()
   if q.supports then local l=(OWN and mainGroup() or build.skillsTab.socketGroupList[1]).gemList local skip=#l-#q.supports for i,nm in ipairs(q.supports) do local g=l[i+skip] local on=false for _,v in pairs(g and g.supportEffect and g.supportEffect.isSupporting or {}) do on=on or v end if not on then out.gems[#out.gems+1]=nm end end end
   return out end
+-- the figures with each of these support gems in one more socket, beside the ones in use. Quick: nothing is loaded again
+local function gems(q) local g=OWN and mainGroup() or build.skillsTab.socketGroupList[1] local s,out,bad=setOf(q.set or {}),{}, {} local l,was=g.gemList,{} for i,x in ipairs(l) do was[i]=x end
+  local place=#l+1 if q.at then local n=0 for i,x in ipairs(l) do if isSupport(x) and x.enabled then n=n+1 if n==q.at then place=i end end end end -- "at": try them in place of the one that stands here
+  for i,nm in ipairs(q.names) do if nm=="" then table.remove(l,place) else l[place]=kept[nm] or {nameSpec=nm,level=1,quality=0,enabled=true,enableGlobal1=true,enableGlobal2=true,count=1} end build.skillsTab:ProcessSocketGroup(g) out[i]=figures(s)
+    for k=#l,1,-1 do l[k]=nil end for k,x in ipairs(was) do l[k]=x end end
+  build.skillsTab:ProcessSocketGroup(g) return {f=out} end
+-- what the sums take as true: each setting that asks about something in this build, and what it would change. "set" switches them for good
+local VARS=LoadModule("Modules/ConfigOptions") local function clean(t) return (tostring(type(t)=="function" and "" or t):gsub("%^x%x%x%x%x%x%x",""):gsub("%^%d","")) end
+local KNOWN={} for _,v in ipairs(VARS) do if v.var then KNOWN[v.var]=v end end
+local function asked(v) return v.ifCond or v.ifEnemyCond or v.ifFlag or v.ifMult or v.ifEnemyMult or v.ifMinionCond or v.ifStat or v.ifMod or v.ifTagType or v.ifSkill or v.ifSkillData end
+local function input() return build.configTab.input end
+local function settled() build.configTab:BuildModList() refresh() refresh() calc=build.calcsTab:GetMiscCalculator() end
+local FIRST,NONE={}, {} -- a setting that is cleared goes back to what the build came with
+local function config(q) for k,v in pairs(q.input or {}) do assert((KNOWN[k] or k=="enemyDistance") and k~="customMods",k) if FIRST[k]==nil then FIRST[k]=input()[k]==nil and NONE or input()[k] end if v==json.null or v=="" then v=FIRST[k] if v==NONE then v=nil end end input()[k]=v end settled() if OWN then choose() calc=build.calcsTab:GetMiscCalculator() end return {ok=true} end
+-- Path of Building shows a setting where some line on the character, or its skill, asks about it. That very test is read here, with these passives in
+local calcs=require("Modules.CalcBase") local chain=dofile(here.."chain.lua")
+local function used(set) local add,off=over(set) local real=calcs.initEnv calcs.initEnv=function(b,m,o,x) return real(b,m,m=="MAIN" and {addNodes=add,removeNodes=off} or o,x) end local ok,e=pcall(calcs.buildOutput,build,"MAIN") calcs.initEnv=real if not ok then error(e) end return e end
+local USED={ifCond="conditionsUsed",ifEnemyCond="enemyConditionsUsed",ifMinionCond="minionConditionsUsed",ifMult="multipliersUsed",ifEnemyMult="enemyMultipliersUsed",ifStat="perStatsUsed",ifMod="modsUsed",implyCond="conditionsUsed",implyEnemyCond="enemyConditionsUsed"}
+local function askers(v,env) local out,seen={}, {} for k,u in pairs(USED) do local w=v[k] if w then for _,nm in ipairs(type(w)=="table" and w or {w}) do for _,m in ipairs(env[u] and env[u][nm] or {}) do local x=chain.source(m,env) if not seen[x.name] and x.kind~="other" and x.kind~="setting" and not tostring(x.name):match("^%d+$") then seen[x.name]=1 out[#out+1]=x.name end end end end end table.sort(out) return out end
+local function assume(q) local set=setOf(q.set or {}) local tab,bt=build.calcsTab,build.configTab local env=used(set) local e0,o0=tab.mainEnv,tab.mainOutput tab.mainEnv,tab.mainOutput=env,env.player.output local shown,out={},{base=figures(set),list={}}
+  for _,v in ipairs(VARS) do if (v.type=="check" or v.type=="count") and v.var and not v.legacy and v.var~="enemyMaxResist" and v.var~="ignoreJewelLimits" and not v.var:match("^EHP") and not (v.type=="count" and (v.var:match("^enemy") or not asked(v))) then local c=bt.varControls[v.var] local ok,on=pcall(function() local x=c.shown if type(x)=="function" then return x() end return x end)
+    if ok and on or input()[v.var]==true then shown[#shown+1]={v=v,by=askers(v,env)} end end end
+  tab.mainEnv,tab.mainOutput=e0,o0
+  for _,x in ipairs(shown) do local v=x.v local was=input()[v.var] local try if v.type=="check" then if was~=true then try=true end else try=(tonumber(was) or 0)>0 and 0 or 1 end input()[v.var]=try if pcall(bt.BuildModList,bt) then local f=figures(set)
+      out.list[#out.list+1]={var=v.var,label=clean(v.label):gsub(":%s*$",""),count=v.type=="count" and (tonumber(was) or 0) or nil,tip=type(v.tooltip)=="string" and clean(v.tooltip) or nil,on=was==true or (tonumber(was) or 0)>0 or nil,asked=asked(v) and true or nil,by=x.by,f=f} end input()[v.var]=was end
+  -- and against each kind of enemy
+  local was=input().enemyIsBoss out.boss={} for _,k in ipairs({"None","Boss","Pinnacle","Uber"}) do input().enemyIsBoss=k bt:BuildModList() out.boss[k]=figures(set) end input().enemyIsBoss=was or "Pinnacle" bt:BuildModList() input().enemyIsBoss=was
+  -- and with the enemy close by, or out of reach of anything but what is thrown or shot
+  local d0=input().enemyDistance out.at={} for _,n in ipairs({20,60}) do input().enemyDistance=n bt:BuildModList() out.at[tostring(n)]=figures(set) end input().enemyDistance=d0 bt:BuildModList()
+  return out end
+-- the figures with these lines in place of the ones typed in, one list after another. Nothing is kept
+local function trylines(q) local s=setOf(q.set or {}) local out={} local cs=build.configTab.configSets[build.configTab.activeConfigSetId] local was=OWN and BLOCK.text or input().customMods
+  local function put(t) if OWN then lines(t) else input().customMods=t end build.configTab:BuildModList() end
+  for i,l in ipairs(q.tries) do put(table.concat(l,"\n")) out[i]=figures(s) end put(was) return out end
+-- where the damage figure comes from: factors that multiply out to it, each with the lines behind it
+local function why(q) local add,off=over(setOf(q.set or {})) local env=calcs.initEnv(build,"CALCULATOR",{addNodes=add,removeNodes=off}) calcs.perform(env) local r=chain.all(env,J.once) local o=env.player.output r.key=KEY r.d=J.once and o.AverageDamage or o[KEY] r.count=o.ArmyCount r.poison=KEY=="HitAndPoison" and o.PoisonDPS or nil r.boost=o.AncestralEmpowermentDamageEffect r.bad=nil return r end
+-- how the character stands: Resistances, what one hit of each kind takes, and the boss it is counted against
+local function about(q) local add,off=over(setOf(q.set or {})) local ok,o=pcall(calc,{addNodes=add,removeNodes=off}) if not ok then return {err=tostring(o)} end local bt=build.configTab local function en(k) return tonumber(input()[k] or bt.placeholder[k]) end
+  local r={res={},taken={},life=o.Life,es=o.EnergyShield,mana=o.Mana,regen=o.ManaRegenRecovery,spirit=o.Spirit,left=o.SpiritUnreserved,evade=o.EvadeChance,block=o.EffectiveBlockChance,armour=o.Armour,deflect=o.DeflectChance,
+    boss=input().enemyIsBoss or "Pinnacle",asked=input().enemyIsBoss,guessed=GUESSED,penalty=input().resistancePenalty or -60,level=build.calcsTab.mainEnv.enemyLevel,distance=input().enemyDistance or build.configTab.placeholder and tonumber(build.configTab.placeholder.enemyDistance) or 20,resist={}}
+  for _,t in ipairs(T) do r.taken[t]={hit=en("enemy"..t.."Damage"),got=o[t.."TakenHit"],pool=o[t.."TotalHitPool"],most=o[t.."MaximumHitTaken"]} if t~="Physical" then r.res[t]={now=o[t.."Resist"],total=o[t.."ResistTotal"],missing=o["Missing"..t.."Resist"]} r.resist[t]=en("enemy"..t.."Resist") end end return r end
+-- the figures with each of these pieces in a slot. Path of Building can hold a piece up without putting it on, but that loses what some pieces give (a sceptre's Spirit skill):
+-- where the piece already worn, held up like that, does not come out at the build's own figures, each one is really put on, and the character stands as it did afterwards
+local function near6(a,b) return a==b or type(a)=="number" and type(b)=="number" and math.abs(a-b)<=1e-6*math.max(math.abs(a),math.abs(b)) end
+local function agree(a,b) if a.err or b.err then return false end for _,k in ipairs({"d","life","es","ehp","sp"}) do if not near6(a[k],b[k]) then return false end end for i,v in ipairs(a.mh or {}) do if not near6(v,b.mh[i]) then return false end end return true end
+local function wide(it) return it and it.type=="Jewel" and (it.jewelRadiusIndex or it.jewelRadiusLabel) and true or false end -- a jewel that changes the passives around it
+local function held(s,slot) local w=worn(slot) return not w or not wide(w) and agree(figures(s),figures(s,{slot=slot,item=new("Item"):Item(w:BuildRaw())})) end
+local function inSlot(s,slot,its) local out={} if held(s,slot) then for i,it in ipairs(its) do out[i]=figures(s,{slot=slot,item=it}) end return out end
+  local was={} for _,k in ipairs({"Weapon 1","Weapon 2",slot}) do local w=worn(k) was[k]=w and w:BuildRaw() or "" end
+  for i,it in ipairs(its) do local c=change({items={[slot]=it:BuildRaw()}}) out[i]=(c.bad or c.gone) and {err="gone"} or figures(s) end change({items=was}) return out end
 -- what each line on the pieces worn is worth: the figures without it. Only Magic and Rare pieces, whose lines could be others
-local function mine(s) local out={} for key,sl in pairsSortByKey(build.itemsTab.slots) do local it,nm=build.itemsTab.items[sl.selItemId],shown(key)
-  if it and it.base and nm and not nm:match("Flask") and not nm:match("Charm") and it.type~="Jewel" and (it.rarity=="RARE" or it.rarity=="MAGIC") then local raw=it:BuildRaw()
-    for i,m in ipairs(it.explicitModLines) do local x=new("Item"):Item(raw) x.crafted=nil table.remove(x.explicitModLines,i) x:BuildAndParseRaw() out[#out+1]={slot=nm,i=i,item=it.title or it.name,line=m.range and itemLib.applyRange(m.line,m.range,m.valueScalar) or m.line,without=figures(s,{slot=nm,item=x})} end end end return {base=figures(s),lines=out} end
+local function mine(s,only) local out={} for key,sl in pairsSortByKey(build.itemsTab.slots) do local it,nm=build.itemsTab.items[sl.selItemId],shown(key)
+  if it and it.base and nm and (not only or only==nm) and not nm:match("Flask") and not nm:match("Charm") and (only or it.type~="Jewel") and (it.rarity=="RARE" or it.rarity=="MAGIC") then local raw=it:BuildRaw() local its,from={},#out
+    for i,m in ipairs(it.explicitModLines) do local x=new("Item"):Item(raw) x.crafted=nil table.remove(x.explicitModLines,i) x:BuildAndParseRaw() out[#out+1]={slot=nm,i=i,item=it.title or it.name,line=m.range and itemLib.applyRange(m.line,m.range,m.valueScalar) or m.line} its[#its+1]=x end
+    for i,f in ipairs(inSlot(s,nm,its)) do out[from+i].without=f end end end return {base=figures(s),lines=out} end
 -- of these lines, the ones that can all come off together with nothing changed: four Resistance lines may each do nothing alone, and a lot between them
 local function idle(q) local s=setOf(q.set or {}) local base=figures(s) local was,off,out={}, {}, {}
   local function same(f) local function even(a,b) return a==b or math.abs((a or 0)/(b or 1)-1)<0.001 end if f.err or not (even(f.d,base.d) and even(f.life,base.life) and even(f.es,base.es) and even(f.ehp,base.ehp)) then return false end for i,v in ipairs(f.mh) do if not even(v,base.mh[i]) then return false end end return true end
@@ -154,6 +229,36 @@ local function idle(q) local s=setOf(q.set or {}) local base=figures(s) local wa
   for k,l in ipairs(q.lines) do local slot=l.slot if not was[slot] then was[slot]=worn(slot):BuildRaw() off[slot]={} end off[slot][l.i]=true
     local f=figures(s,{slot=slot,item=new("Item"):Item(without(slot))}) if same(f) then out[#out+1]=k equip(slot,without(slot)) refresh() refresh() calc=build.calcsTab:GetMiscCalculator() else off[slot][l.i]=nil end end
   for slot,raw in pairs(was) do equip(slot,raw) end refresh() refresh() calc=build.calcsTab:GetMiscCalculator() return {idle=out} end
+-- pieces held up against what is worn: each alone, in every place it could go, and afterwards the character stands as it did.
+-- "quick" is for going through hundreds of them: weapons and pieces that bring a skill are guessed at without really being put on, so whatever comes out on top is weighed again without it
+local function weigh(q) local s=setOf(q.set or {}) local out={} for i,raw in ipairs(q.raws) do local r={tries={}} out[i]=r local ok,it=pcall(function() return new("Item"):Item(raw) end)
+    if not ok or not it or not it.base then r.bad="unread" else r.name=it.title or it.name r.base=it.base.name r.type=it.type r.rarity=it.rarity r.req=it.requirements and it.requirements.level or 0 local u=unread(it) if u[1] then r.unread=u end
+      local places={} if it.type=="Flask" or it.type=="Charm" then r.bad="kind" elseif bends(it) then r.bad="bends"
+      elseif it.type=="Jewel" then for n in pairs(s) do if n.type=="Socket" or n.containJewelSocket then places[#places+1]="Jewel "..n.id end end if OWN then for id,n in pairs(build.spec.allocNodes) do if n.ascendancyName and n.containJewelSocket then places[#places+1]="Jewel "..id end end end if not places[1] then r.bad="socket" end table.sort(places)
+      else local p=it.base.tags.focus and "Weapon 2" or it:GetPrimarySlot() places={p} if p=="Ring 1" then places={"Ring 1","Ring 2"} if worn("Ring 3") then places[3]="Ring 3" end elseif p=="Weapon 1" and not twoHands(it) and it.type~="Bow" and worn("Weapon 2") and worn("Weapon 2").base.weapon then places={"Weapon 1","Weapon 2"} end end
+      for _,slot in ipairs(places) do local now=worn(slot) local t={slot=slot,holds=now and (now.title or now.name) or nil} local hard=not q.quick and (wide(it) or wide(now) or slot:match("^Weapon") or raw:find("Grants Skill") or now and now:BuildRaw():find("Grants Skill"))
+        if not build.itemsTab.slots[real(slot)] then t.bad="slot" elseif now and bends(now) then t.bad="bends"
+        elseif not build.itemsTab:IsItemValidForSlot(it,real(slot)) then t.bad=slot=="Weapon 2" and twoHands(worn("Weapon 1")) and "hands" or "slot"
+        elseif not hard then t.f=figures(s,{slot=slot,item=it})
+        else local was={} for _,k in ipairs({"Weapon 1","Weapon 2",slot}) do local w=worn(k) was[k]=w and w:BuildRaw() or "" end
+          local c=change({items={[slot]=raw}}) t.bad=c.bad t.cleared=c.cleared[1] t.f=not c.bad and (c.gone and {err="gone"} or figures(s)) or nil change({items=was}) end
+        r.tries[#r.tries+1]=t end end end return {base=figures(s),items=out} end
+-- runes, Soul Cores and Idols for one piece worn: each tried in its empty socket, or in the one whose rune does least. A piece with no socket is tried as if it had one.
+-- "part" is one share of them at a time; "put" gives the piece back with that one in
+local function runed(raw,n,on,at,name) local y=new("Item"):Item(raw) y.itemSocketCount=n y.runes={} for i=1,n do y.runes[i]=on[i] or "None" end if at then y.runes[at]=name end y:UpdateRunes() y:BuildAndParseRaw() return y end
+local function runes(q) local s=setOf(q.set or {}) local it=worn(q.slot) local b=it and it.base if not b or not b.socketLimit then return {none=true} end
+  local raw=it:BuildRaw() local n,on,bare=it.itemSocketCount or 0,{},false if n==0 then if it.rarity=="UNIQUE" or it.rarity=="RELIC" or it.corrupted then return {none=true} end n=1 bare=true end
+  for i=1,n do on[i]=it.runes and it.runes[i]~="None" and it.runes[i] or nil end
+  local base=figures(s) local at for i=1,n do if not on[i] then at=i break end end
+  local out={bare=bare,sockets=n,on={},tries={},all=0} local least for i=1,n do if on[i] then local f=inSlot(s,q.slot,{runed(raw,n,on,i,"None")})[1] out.on[#out.on+1]={n=on[i],without=f} if not at and not f.err and (not least or f.d*(f.ehp or 1)>least) then least=f.d*(f.ehp or 1) out.at=i end end end
+  at=at or out.at or 1 out.at=at out.instead=on[at]
+  if q.put then local y=runed(raw,n,on,at,q.put) return {raw=y:BuildRaw(),name=y.title or y.name} end
+  local count,group={},{} for _,sl in pairs(build.itemsTab.slots) do local w=build.itemsTab.items[sl.selItemId] if w then for i,nm in ipairs(w.runes or {}) do if nm~="None" and not (w==it and i==at) then count[nm]=(count[nm] or 0)+1 for _,m in pairs(data.itemMods.Runes[nm] or {}) do if m.limitId then group[m.limitId]=true end end end end end end
+  local l={} for _,r in ipairs(build.itemsTab:GetValidRunesForItem(it)) do local id for _,m in pairs(data.itemMods.Runes[r.name] or {}) do id=id or m.limitId end if r.name~="None" and (r.req or 0)<=build.characterLevel and (count[r.name] or 0)<(r.limit or 99) and not (id and group[id]) and r.name~=on[at] then l[#l+1]=r end end table.sort(l,function(x,y) return x.name<y.name end) local its={}
+  out.all=#l for i=(q.part or 0)+1,math.min(#l,(q.part or 0)+(q.size or #l)) do local r=l[i] local ok,y=pcall(runed,raw,n,on,at,r.name) if ok then local u for _,m in ipairs(y.runeModLines) do if m.extra and not m.bonded then u=u or {} u[#u+1]=m.line end end
+    local w={} for j,x in ipairs(r.lines) do if not x:match("^Bonded") then w[#w+1]=x end end out.tries[#out.tries+1]={n=r.name,t=r.type,lv=r.req,bound=r.isSocketBound or nil,limit=r.limit,l=w,u=u,} its[#its+1]=y end end
+  for i,f in ipairs(inSlot(s,q.slot,its)) do out.tries[i].f=f end
+  out.base=base return out end
 -- the supports that add the most, one at a time, out of a pool. For a Minion's own skill, those the game keeps for skills "you use yourself" are left out
 local function pick(q) local have,log={}, {} local s=setOf(q.set or {})
   local function try(l) group(l) refresh() refresh() calc=build.calcsTab:GetMiscCalculator() return figures(s) end
@@ -171,8 +276,8 @@ local function own() local out={class=build.spec.curClassName,asc=build.spec.cur
   for i,g in ipairs(build.skillsTab.socketGroupList) do local n=numOf[ks[i]] if g.enabled then for k,s in ipairs(g.displaySkillList or {}) do local e,src=s.activeEffect.grantedEffect,s.activeEffect.srcInstance local sets=src and e.statSets or {}
     local at=src and src.statSet and (src.statSet[e.id] or src.statSet.index) or 1 if n==out.main and k==(out.part or 1) and sets[2] then out.hit=at end
     if sets[2] then for p,x in ipairs(sets) do out.skills[#out.skills+1]={g=n,k=k,p=p,name=e.name,label=x.label,slot=g.slot} end else out.skills[#out.skills+1]={g=n,k=k,name=e.name,slot=g.slot} end end end end
-  for key,s in pairs(build.itemsTab.slots) do local it,nm=build.itemsTab.items[s.selItemId],shown(key) if it and it.base and nm then out.items[nm]={name=it.title or it.name,base=it.base.name,rarity=it.rarity,raw=it:BuildRaw()} end end
-  for id,n in pairs(build.spec.allocNodes) do if n.type~="ClassStart" and n.type~="AscendClassStart" then if n.ascendancyName then out.ascs=(out.ascs or 0)+1 else out.ids[#out.ids+1]=id end end end table.sort(out.ids)
+  for key,s in pairs(build.itemsTab.slots) do local it,nm=build.itemsTab.items[s.selItemId],shown(key) if it and it.base and nm then out.items[nm]={name=it.title or it.name,base=it.base.name,rarity=it.rarity,raw=it:BuildRaw(),unread=unread(it)} end end
+  for id,n in pairs(build.spec.allocNodes) do if n.type~="ClassStart" and n.type~="AscendClassStart" then if n.ascendancyName then out.ascs=(out.ascs or 0)+1 else out.ids[#out.ids+1]=id if (n.allocMode or 0)>0 then out.ofset=out.ofset or {} table.insert(out.ofset,id) end end end end table.sort(out.ids)
   for _,g in ipairs(mainGroup() and mainGroup().gemList or {}) do if isSupport(g) and g.enabled then out.gems[#out.gems+1]=g.gemData.name end end return out end
 -- an ascendancy and its passives, taken for good. What hangs on something you keep up is counted as the build pages count it
 local UP={["Gathering Winds"]={multiplierTailwind=10},["Eldritch Empowerment"]={eldritchEmpowermentSacrifice=true}}
@@ -210,15 +315,16 @@ local function mineAsc() local sp=build.spec local name=sp.curAscendClassName lo
   for id,n in pairs(sp.allocNodes) do local t=sp.tree.nodes[id] if n.ascendancyName==name and n.type~="AscendClassStart" and t and t.sd and t.sd[1] and (n.type=="Notable" or n.isOnlyWeaponSet or t.isMultipleChoiceOption or t.isMultipleChoiceVariant) then
     local c if t.isMultipleChoiceVariant then for i,o in ipairs(t.options) do if sp.hashOverrides[id] and sp.hashOverrides[id].variantEffectId==o.effectId then c=i end end end take[#take+1]=c and id..":"..c or tostring(id) local up={} for k in pairs(UP[t.dn] or {}) do up[k]=build.configTab.input[k] end kept0[take[#take]]=up end end table.sort(take)
   local function same(a,b) if a.err or b.err then return false end for _,k in ipairs({"d","life","es","ehp","mana"}) do if math.abs((a[k] or 0)-(b[k] or 0))>1e-6*math.max(1,math.abs(b[k] or 0)) then return false end end return true end
-  local spent,base=select(2,sp:CountAllocNodes()),figures({}) local empty=sp:CreateUndoState() local ids={} for _,id in ipairs(empty.hashList) do local n=sp.nodes[id] if n.ascendancyName==name and n.type~="AscendClassStart" then empty.weaponSets[id]=nil empty.hashOverrides[id]=nil else ids[#ids+1]=id end end empty.hashList=ids
+  local whole=own().ids local spent,base=select(2,sp:CountAllocNodes()),figures(setOf(whole)) local empty=sp:CreateUndoState() local ids={} for _,id in ipairs(empty.hashList) do local n=sp.nodes[id] if n.ascendancyName==name and n.type~="AscendClassStart" then empty.weaponSets[id]=nil empty.hashOverrides[id]=nil else ids[#ids+1]=id end end empty.hashList=ids
   -- the stacks that file counts belong to the passive that gives them, and come off with it
   local input={} for _,u in pairs(kept0) do for k,v in pairs(u) do input[k]=v end end for k in pairs(input) do build.configTab.input[k]=nil end
-  bare[name]=empty local ok,r=pcall(ascend,{take=take}) if ok and r.spent==spent and #r.on==#take and same(r.now,base) then return {on=r.on} end
+  bare[name]=empty local ok,r=pcall(ascend,{take=take,set=whole}) if ok and r.spent==spent and #r.on==#take and same(r.now,base) then return {on=r.on} end
   kept0={} undoUp() for k,v in pairs(input) do build.configTab.input[k]=v end bare[name]=was restore(was) settle() return {on={},fixed=true} end
 -- the build as Path of Building saves one, with these passives taken in it. Afterwards the tree is as it was
-local function save(l,turn) local sp=build.spec local was=sp:CreateUndoState() local ids={} for _,k in ipairs(l) do local id,c=tostring(k):match("^(%d+):?(%d?)$") id=tonumber(id)
-    if sp.nodes[id] and not sp.nodes[id].alloc then ids[#ids+1]=id if sp.nodes[id].isAttribute then sp:SwitchAttributeNode(id,tonumber(c) or turn or 1) end end end
-  local now=sp:CreateUndoState() for _,id in ipairs(ids) do now.hashList[#now.hashList+1]=id end sp:RestoreUndoState(now) refresh()
+local function save(l,turn) local sp=build.spec local was=sp:CreateUndoState() local ids,asked={}, {} for _,k in ipairs(l) do local id,c=tostring(k):match("^(%d+):?(%d?)$") id=tonumber(id) asked[id]=true
+    if sp.nodes[id] and (not sp.nodes[id].alloc or tonumber(c)) then if not sp.nodes[id].alloc then ids[#ids+1]=id end if sp.nodes[id].isAttribute then sp:SwitchAttributeNode(id,tonumber(c) or turn or 1) end end end
+  local now=sp:CreateUndoState() local keep={} for _,id in ipairs(now.hashList) do local n=sp.nodes[id] if not n or n.ascendancyName or n.type=="ClassStart" or n.type=="AscendClassStart" or asked[id] then keep[#keep+1]=id else now.weaponSets[id]=nil end end now.hashList=keep
+  for _,id in ipairs(ids) do now.hashList[#now.hashList+1]=id end sp:RestoreUndoState(now) refresh()
   local tab,away=build.itemsTab,{} for id in pairs(HOME) do local on=false for _,s in pairs(tab.slots) do on=on or s.selItemId==id end for i,z in pairs(tab.itemSets) do if i~=tab.activeItemSetId then for _,s in pairs(z) do on=on or type(s)=="table" and s.selItemId==id end end end if not on then away[id]=tab.items[id] end end
   local order=tab.itemOrderList tab.itemOrderList={} for _,id in ipairs(order) do if not away[id] then table.insert(tab.itemOrderList,id) end end for id in pairs(away) do tab.items[id]=nil end
   local x=build:SaveDB("code") tab.itemOrderList=order for id,it in pairs(away) do tab.items[id]=it end -- its own pieces that are off are not part of the copy
@@ -234,21 +340,37 @@ for line in io.stdin:lines() do local q=json.decode(line)
     for i,k in ipairs(q.add or {}) do local n=node(k) s[n]=true out.add[i]=figures(s) s[n]=nil end
     for i,k in ipairs(q.drop or {}) do local n=node(k) s[n]=nil out.drop[i]=figures(s) s[n]=true end say(out)
   elseif q.cmd=="change" then local r=change(q) r.now=r.gone and {err="gone"} or figures(setOf(q.set or {})) say(r)
-  elseif q.cmd=="main" then cur={key=keyOf[q.g],k=q.k,p=q.p} build.mainSocketGroup=0 if choose() then calc=build.calcsTab:GetMiscCalculator() cur.sup=supportsOf(cur.g) local o=own() o.now=figures({}) say(o) else say({error="gone"}) end
+  elseif q.cmd=="main" then cur={key=keyOf[q.g],k=q.k,p=q.p} build.mainSocketGroup=0 if choose() then calc=build.calcsTab:GetMiscCalculator() cur.sup=supportsOf(cur.g) local o=own() o.now=figures(setOf(o.ids)) say(o) else say({error="gone"}) end
+  elseif q.cmd=="config" then local ok,x=pcall(config,q) say(ok and x or {error=tostring(x)})
+  elseif q.cmd=="assume" then say(assume(q))
+  elseif q.cmd=="why" then say(why(q))
+  elseif q.cmd=="trylines" then say(trylines(q))
+  elseif q.cmd=="about" then say(about(q))
+  elseif q.cmd=="gems" then say(gems(q))
   elseif q.cmd=="pick" then say(pick(q))
   elseif q.cmd=="supports" then local ms=build.calcsTab.mainEnv.player.mainSkill local l={} for _,g in pairs(build.data.gems) do local e=g.grantedEffect if e and e.support and not e.hidden and calcLib.canGrantedEffectSupportActiveSkill(e,ms) then l[#l+1]={g.name,e.description,e.isLineage and 1 or 0} end end table.sort(l,function(a,b) return a[1]<b[1] end) say(l)
   elseif q.cmd=="lines" then say(rolls())
   elseif q.cmd=="save" then say({xml=save(q.set or {},q.turn)})
   elseif q.cmd=="ascend" then local ok,r=pcall(ascend,q) say(ok and r or {error=tostring(r)}) -- the next one starts from the bare ascendancy again
+  -- one ascendancy passive more, and back again: the build stands as it did
+  elseif q.cmd=="asctry" then local have,with=q.take or {},{} for i,t in ipairs(have) do with[i]=t end with[#with+1]=q.try local ok,r=pcall(ascend,{take=with,way=true,set=q.set}) local ok2,b=pcall(ascend,{take=have,set=q.set}) say(ok2 and (ok and r or {error=tostring(r)}) or {error=tostring(b),lost=true})
+  elseif q.cmd=="weigh" then say(weigh(q))
+  elseif q.cmd=="runes" then say(runes(q))
   elseif q.cmd=="mineasc" then local ok,r=pcall(mineAsc) say(ok and r or {error=tostring(r)})
   elseif q.cmd=="ascendancy" then say(ascendancy())
   elseif q.cmd=="idle" then say(idle(q))
-  elseif q.cmd=="mine" then say(mine(setOf(q.set or {})))
-  elseif q.cmd=="wear" then local s,out=setOf(q.set),{} for i,raw in ipairs(q.raws) do local it=new("Item"):Item(raw) assert(it.base,raw) out[i]=figures(s,{slot=q.slot,item=it}) end say(out)
+  elseif q.cmd=="mine" then say(mine(setOf(q.set or {}),q.slot))
+  elseif q.cmd=="wear" then local its={} for i,raw in ipairs(q.raws) do its[i]=new("Item"):Item(raw) assert(its[i].base,raw) end say(inSlot(setOf(q.set),q.slot,its))
   elseif q.cmd=="tree" then local out={nodes={},keystones={},radii={}} for id,n in pairs(build.spec.nodes) do if n.path or n.type=="ClassStart" or n.type=="Socket" then local l={} for _,m in ipairs(n.linked or {}) do l[#l+1]=m.id end
       local rings if n.type=="Socket" and n.nodesInRadius then rings={} for i,set in pairs(n.nodesInRadius) do local r={} for nid in pairs(set) do r[#r+1]=nid end rings[tostring(i)]=r end end
+      -- the lines out of this one, each once: the passive it goes to, and how it bends (0 for straight): the size of the circle it runs on, less than nothing the other way round
+      local e={} local tn=build.spec.tree.nodes[n.id] for _,c in ipairs(tn and tn.connections or {}) do local o=build.spec.nodes[c.id] if o and o.id~=n.id and o.ascendancyName==n.ascendancyName then local R=build.spec.tree.orbitRadii local b=0
+        if c.orbit and c.orbit~=0 then b=(R[math.abs(c.orbit)+1] or 0)*(c.orbit>0 and -1 or 1)
+        elseif n.g and n.g==o.g and n.o==o.o and (n.o or 0)>0 then local g=n.group b=R[n.o+1]*((((n.x-g.x)*(o.y-g.y)-(n.y-g.y)*(o.x-g.x))>0) and 1 or -1) end
+        e[#e+1]={o.id,math.floor(b+0.5)} end end
       local c if n.isAttribute and n.options then c={} for i,x in ipairs(n.options) do c[i]=x.dn or x.name end end
-      out.nodes[#out.nodes+1]={id=n.id,n=n.dn,t=n.type,asc=n.ascendancyName,sd=n.sd,l=l,x=n.x,y=n.y,start=n.type=="ClassStart" and n.alloc or nil,attr=n.isAttribute,choices=c,dist=n.pathDist,lock=n.unlockConstraint and true or nil,rings=rings} end end
+      local u for i,l in ipairs(n.sd or {}) do local m=n.mods and n.mods[i] if m and (m.extra or not m.list) and not l:match("^Grants Skill") then u=u or {} u[#u+1]=i end end -- its lines with no reading here
+      out.nodes[#out.nodes+1]={id=n.id,n=n.dn,t=n.type,asc=n.ascendancyName,sd=n.sd,l=l,x=n.x,y=n.y,start=n.type=="ClassStart" and n.alloc or nil,e=e,attr=n.isAttribute,choices=c,u=u,dist=n.pathDist,lock=n.unlockConstraint and true or nil,r=not n.ascendancyName and n.type=="Notable" and n.recipe or nil,rings=rings} end end
     for nm,k in pairs(build.spec.tree.keystoneMap) do local kn=build.spec.nodes[k.id] or k if kn.nodesInRadius then local rr={} for i,set in pairs(kn.nodesInRadius) do local r={} for nid in pairs(set) do r[#r+1]=nid end rr[tostring(i)]=r end out.keystones[nm]={id=k.id,rings=rr} end end
     for i,r in ipairs(data.jewelRadius) do out.radii[i]={label=r.label,inner=r.inner,outer=r.outer} end say(out)
   else say({err="?"}) end end

@@ -1,0 +1,95 @@
+/*
+  ahead.js: what to change next. While you look at the page, the engine tries what could be changed, one small batch after another: gems, passives near yours,
+  a line on each piece, your ascendancy, a better tree. Anything you press stops it at the end of its batch, and it goes on from there afterwards.
+  What it finds belongs to the build exactly as it stands (calc.js, known), so that undoing a change shows it again at once.
+*/
+(function (root) {
+  'use strict';
+  root.WIW_AHEAD = function (Q) { // Q: what calc.js lends
+    const { $, el, button, mark, say, C, num, percent, ask, change, setOf, mods, plain, alive, share, worth, list, slotName, takeOn, POINTS, ASC, SLOTS, ASKS, JEWEL } = Q;
+    let turn = 0, still = '', running = false;
+
+    // every step asks a little, keeps the answer (unless something else is being worked out by then: that one asks for it again), and looks whether it is still wanted. Each can be stopped and taken up again
+    function steps(b, R, on) {
+      const set = setOf(b), rel = f => [f.d / b.now.d, alive(f) / alive(b.now)], S = Q.setup;
+      const swaps = async i => {
+        const all = S.free(b, i), got = R.swaps[i] = R.swaps[i] || []; while (got.length < all.length && on()) { const some = all.slice(got.length, got.length + 24), q = { cmd: 'gems', names: some.map(g => g[0]), set }, at = S.place(b, i); if (at) q.at = at; const r = await ask(q); if (!on()) return; some.forEach((g, k) => got.push({ g, f: r.f[k] })); Q.setup.gems(); }
+        if (got.length >= all.length) R.done['swap' + i] = true;
+      };
+      return [
+        ['sum', async () => { R.about = await ask({ cmd: 'about', set }); if (on()) { R.why = await ask({ cmd: 'why', set }); } }],
+        ['assumed', async () => { R.assume = await ask({ cmd: 'assume', set }); if (on() && b.lines.length) R.lines2 = list(await ask({ cmd: 'trylines', set, tries: b.lines.map((_, i) => mods(b).filter((__, k) => k !== i)) })); }],
+        ['gems', async () => { for (let i = 0; i < SLOTS && on(); i++) if (b.gems[i] && !R.drop.has(i)) { const r = await ask({ cmd: 'gems', at: S.place(b, i), names: [''], set }); R.drop.set(i, r.f[0]); } }],
+        ['wanted', async () => { const i = S.open(); if (i >= 0 && !R.done['swap' + i]) await swaps(i); }],
+        ['weakest', async () => {
+          // the socket to change: an empty one, or the gem that does least
+          const i = weakest(b, R); if (i >= 0) await swaps(i);
+        }],
+        ['res', async () => { const m = b.now.miss || {}, short = ['Fire', 'Cold', 'Lightning'].filter(k => m[k] >= 1); if (!short.length) return; const r = list(await ask({ cmd: 'trylines', set, tries: [mods(b).concat(short.map(k => `+${Math.ceil(m[k])}% to ${k} Resistance`))] })); if (r[0] && !r[0].err) R.res = { short, f: r[0] }; }],
+        ['mine', async () => { if (!Q.web()) return false; R.drop2 = R.drop2 || new Map(); const l = set.filter(i => !R.drop2.has(plain(i))); for (let i = 0; i < l.length && on(); i += 24) { const some = l.slice(i, i + 24), r = await ask({ cmd: 'near', set, drop: some }); some.forEach((k, j) => R.drop2.set(plain(k), r.drop[j])); if (on()) Q.picture.tones(); } }],
+        ['near', async () => { if (!Q.web()) return false; const l = Q.picture.nearby().filter(n => !R.near.has(n.id)); for (let i = 0; i < l.length && on(); i += 20) { const some = l.slice(i, i + 20), roads = some.map(n => Q.picture.road(n.id)), r = await ask({ cmd: 'eval', sets: roads.map(x => set.concat(x)) }); some.forEach((n, j) => R.near.set(n.id, { f: r[j], ids: roads[j] }));
+          // where the way there does something, what the passive itself adds is the rest
+          const by = R.roads = R.roads || new Map(); some.forEach((n, j) => by.set(roads[j].join(), r[j])); const far = some.map((n, j) => ({ x: R.near.get(n.id), k: roads[j].slice(0, -1) })).filter(o => o.k.length && !o.x.f.err && rel(o.x.f).some(v => v > 1.002)), ask2 = Array.from(new Set(far.map(o => o.k.join()).filter(k => !by.has(k)))), r2 = ask2.length ? await ask({ cmd: 'eval', sets: ask2.map(k => set.concat(far.find(o => o.k.join() === k).k)) }) : []; ask2.forEach((k, j) => by.set(k, r2[j])); far.forEach(o => { o.x.way = by.get(o.k.join()); }); if (on()) Q.picture.tones(); } }],
+        ['kinds', async () => { if (!R.found) { const found = await ask({ cmd: 'lines' }); if (!on()) return; R.found = found; Object.keys(R.found).forEach(s => { const p = R.found[s]; R.lines[s] = { base: p.base, got: [], raw: p.raw, unique: /^Rarity: (UNIQUE|RELIC)/im.test(p.raw) }; }); } }],
+        ['gear', async () => {
+          for (const s of Object.keys(R.lines)) {
+            const L = R.lines[s]; if (L.done || !on()) continue; if (L.unique) { L.done = true; continue; } const has = new Set(L.raw.split('\n').map(Q.gear.shape)), l = list(R.found[s].lines).filter(x => !x.text.every(t => has.has(Q.gear.shape(t)))); // a piece holds each kind of line once
+            let size = 20; for (; (L.at || 0) < l.length && on();) { const t0 = performance.now(), some = l.slice(L.at || 0, (L.at || 0) + size), r = await ask({ cmd: 'wear', set, slot: s, raws: [L.raw].concat(some.map(x => L.raw + '\n' + x.text.join('\n'))) }).catch(() => []); if (!on()) return; some.forEach((x, k) => { const f = r[k + 1]; if (f && !f.err && r[0] && !r[0].err) { L.got.push({ slot: s, text: x.text.join('. '), f, d: f.d / r[0].d, a: alive(f) / alive(r[0]) }); } }); L.at = (L.at || 0) + some.length; if (performance.now() - t0 > 2500) size = 4; /* a sceptre has to be put on each time: fewer at once, so that a press is not kept waiting */ }
+            if ((L.at || 0) >= l.length) L.done = true; if (on()) Q.gear.draw();
+          }
+        }],
+        ['runes', async () => { for (const s of Q.gear.slots(b).filter(k => Q.runes.fits(k) && R.lines[k])) { if (!on()) return; await Q.runes.find(s, on); if (on()) { Q.gear.draw(); draw(); } } }],
+        ['asc', async () => {
+          const spent = b.web && b.web.spent || 0; if (b.asc === 'None' || b.fixed || spent >= ASC) return; R.asc = R.asc || []; const had = new Set(R.asc.map(x => x.t).concat(R.no || [])), ts = list(b.web.nodes).filter(n => !n.on).flatMap(n => (n.o ? n.o.map((_, i) => n.id + ':' + (i + 1)) : [String(n.id)])).filter(t => !had.has(t));
+          for (const t of ts) { if (!on()) return; const r = await ask({ cmd: 'asctry', take: b.ascs, try: t, set }).catch(() => null); if (!on()) return; if (r && !r.error && r.now && !r.now.err && r.spent <= ASC) R.asc.push({ t, f: r.now, way: r.way, by: list(r.on).filter(i => i !== t && b.ascs.indexOf(i) < 0), n: r.spent - spent }); else R.no = (R.no || []).concat(t); if (on()) Q.picture.asc(); }
+        }],
+        ['tree:' + Q.lens(), async () => { if (!Q.web()) return false; const k = Q.lens(); if (!R.tree[k]) { const r = await Q.picture.find(k, on, () => {}); if (on()) { R.tree[k] = r; Q.picture.better2(); } } }]
+      ];
+    }
+    function weakest(b, R) { let at = -1, least = Infinity; for (let i = 0; i < SLOTS; i++) { if (!b.gems[i]) return i; const f = R.drop.get(i); if (!f || f.err) continue; const v = b.now.d / f.d; if (v < least) { least = v; at = i; } } return at; }
+    const KIND = { gems: 'gems', wanted: 'gems', weakest: 'gems', kinds: 'gear', gear: 'gear', runes: 'runes', mine: 'near', near: 'near', asc: 'asc', res: 'gear' };
+    async function run() {
+      const me = ++turn, b = Q.at(); if (!b || Q.busy()) return; const key = b.key, R = Q.known(), lens = Q.lens(), on = () => me === turn && !Q.busy() && Q.at() === b && b.key === key && lens === Q.lens() && !document.hidden; running = true;
+      const l = steps(b, R, on); if (R.done.wanted) delete R.done.wanted;
+      for (const [what, go] of l) {
+        if (R.done[what]) continue; if (!on()) break; still = what.startsWith('tree') ? 'tree' : KIND[what] || ''; draw(); let r;
+        try { r = await go(); } catch (e) { if (!on()) break; r = undefined; } // one that can't be worked out is passed over: the page says nothing about it
+        if (!on()) break; if (r === false) continue; R.done[what] = true; Q.show();
+      }
+      if (me === turn) { still = ''; running = false; if (Q.at() === b && !Q.busy()) draw(); }
+    }
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && Q.at() && !Q.busy()) run(); });
+
+    // ---------- the list ----------
+    function rows(b, R) {
+      const out = [], k = Q.lens() === 'a' ? 1 : 0, was = Q.plan(b.now), add = (f, x) => { const s = Array.isArray(f) ? f : share(f), v = s[k]; if (!(v > 1.004)) return; const other = s[1 - k], dry = x.f ? Q.plan(x.f).dry : null; out.push(Object.assign({ v, note: [other < 0.985 && say(k ? C.costsDamage : C.costsAlive, { a: percent(1, other).slice(1) }), dry !== null && dry < 30 && (was.dry === null || dry < was.dry * 0.9) && say(C.runsDry, { n: num(dry) }), x.more].filter(Boolean).join(' ') }, x)); };
+      const names = { Fire: C.elements.Fire, Cold: C.elements.Cold, Lightning: C.elements.Lightning };
+      if (R.res) add(R.res.f, { kind: 'item', name: say(C.fillRes, { list: R.res.short.map(e => names[e]).join(', ') }), where: C.fillTo, first: true });
+      const i = weakest(b, R); if (R.done['swap' + i]) { const x = Q.setup.ranked(b, R, i).filter(y => Q.setup.easy(y.g))[0]; if (x) add(x.f, { kind: 'support', name: x.g[0], words: [x.g[1]], where: b.gems[i] ? say(C.inPlace, { name: b.gems[i] }) : C.inEmpty, act: C.goUse, go: () => Q.setup.wear(i, x.g[0]), f: x.f }); }
+      // gear: the best line of each piece, no line twice
+      const seen = new Set(); Object.keys(R.lines).map(s => ({ s, x: Q.gear.best(R, s)[0] })).filter(y => y.x).sort((x, y) => y.x.v - x.x.v).forEach(({ s, x }) => { if (seen.size >= 3 || seen.has(x.text)) return; seen.add(x.text); add([x.d, x.a], { kind: 'item', name: x.text, game: true, where: say(C.onYour, { slot: slotName(s) }), act: C.goGear, go: () => Q.gear.show(s), free: true }); });
+      // the best rune of the ordinary kind, for each of two pieces. Those you can wear only one of are in the piece's own list
+      Object.keys(R.runes || {}).map(s => ({ s, o: Q.runes.best(s).filter(o => !o.t.limit && !o.t.bound).sort((x, y) => y.s[k] - x.s[k])[0] })).filter(y => y.o).sort((x, y) => y.o.s[k] - x.o.s[k]).slice(0, 2).forEach(({ s, o }) => add(o.t.f, { kind: 'item', name: o.t.n, words: o.t.l, where: say(R.runes[s].instead ? C.runes.inPlace : C.runes.inYour, { slot: slotName(s), name: R.runes[s].instead }), more: R.runes[s].bare ? C.runes.ifOpen : '', act: C.runes.put, go: () => Q.runes.put(s, o.t.n), f: o.t.f }));
+      const full = !b.mine && b.level === 65 && setOf(b).length >= POINTS; if (!full && R.done.near && Q.web()) { const l = Array.from(R.near).filter(([, x]) => !x.f.err).map(([id, x]) => ({ id, x, s: share(x.f), n: x.ids.length })).filter(y => y.s[k] > 1.004 && Q.picture.itself(y.x)[k] > 1.001).sort((x, y) => Math.log(y.s[k]) / y.n - Math.log(x.s[k]) / x.n), used = new Set(); l.forEach(({ id, x, n }) => { if (used.size >= 2 || x.ids.some(j => used.has(plain(j)))) return; x.ids.forEach(j => used.add(plain(j))); const w = Q.web().get(id); add(x.f, { kind: 'passive', name: w.n, words: w.sd, where: n === 1 ? C.treePt : say(C.treePts, { n }), act: C.goTake, go: () => change(z => { takeOn(z, w.n, x.ids); }), f: x.f }); }); }
+      list(R.asc).filter(g => Q.picture.itself(g)[k] > 1.001).map(g => ({ g, s: share(g.f) })).sort((x, y) => y.s[k] - x.s[k]).slice(0, 2).forEach(({ g }) => { const o = Q.ascOf(b, g.t); add(g.f, { kind: 'passive', name: o.name, words: o.sd, where: say(g.n === 1 ? C.ascPt : C.ascPts, { n: g.n, asc: b.asc }), more: Q.picture.byWay(b, g, 1) || C.ascKept[o.of] || C.ascKept[o.name] || (list(o.sd).some(l => ASKS.test(l)) ? C.map.asks : ''), act: C.goTake, go: Q.ascTake(g.t), f: g.f }); });
+      const t = R.tree[Q.lens()], o = t && t.offers[0]; if (o) { const p = Q.picture.parts(o, t.set0), n = p.gone.length, shown = out.filter(x => x.kind === 'passive').map(x => x.name); if (n > 1 || !p.come.some(x => shown.includes(x.n))) add(o.f, { kind: 'passive', name: n ? n === 1 ? C.move1 : say(C.movePts, { n }) : say(C.spendPts, { n: p.come.length }), where: n ? say(C.fromTo, { give: big(p.gone), take: big(p.come) }) : big(p.come), act: C.goTree, go: () => { Q.picture.better(); $('c-better-found').scrollIntoView({ block: 'center' }); }, f: o.f, free: true }); }
+      return out.sort((x, y) => (y.first ? 1 : 0) - (x.first ? 1 : 0) || y.v - x.v).slice(0, 8);
+    }
+    const big = l => { const n = l.filter(x => x.t !== 'Normal'), s = l.length - n.length, t = n.slice(0, 2).map(x => x.n); if (n.length > 2) return say(C.map.more, { list: t.join(', '), n: l.length - 2 }); return t.concat(s ? [say(s === 1 ? C.map.small1 : C.map.smalls, { n: s })] : []).join(', '); };
+    let opened = '', old = { load: 0, key: '', l: [] }, used = ''; // what the list said before your last change stays, faint, until the same has been counted again
+    function make() {
+      const u = $('c-helps'), b = Q.at(); if (!b) return; const R = Q.known(), l = rows(b, R), done = !running && R.done['tree:' + Q.lens()]; u.textContent = '';
+      if (old.load !== b.load || old.lens !== Q.lens()) { old = { load: b.load, lens: Q.lens(), key: b.key, l: [] }; used = ''; } if (old.key === b.key || done || l.length >= old.l.length) { old.key = b.key; old.l = l; } const faint = old.l === l ? [] : old.l.filter(x => x.name !== used && !l.some(y => y.name === x.name)).slice(0, Math.max(0, old.l.length - l.length));
+      l.forEach(x => {
+        const li = el('li', 'cx-help'); li.appendChild(mark(x.kind)); const n = el('span', 'cx-name'); let words = [];
+        if (list(x.words).filter(Boolean).length) { const t = button('', () => { opened = opened === x.name ? '' : x.name; Q.paint('c-helps', make); }, 'wn calc-free'); t.appendChild(el('span', 'wn-t', x.name)); t.dataset.k = 'help-' + x.name; t.setAttribute('aria-expanded', opened === x.name ? 'true' : 'false'); n.appendChild(t); if (opened === x.name) words = list(x.words).filter(Boolean); } else n.appendChild(el('span', x.game ? 'cx-gl' : '', x.name));
+        words.forEach(w => n.appendChild(el('span', 'cx-words', w))); li.appendChild(n); const w = el('span', 'cx-where', x.where); if (x.note) w.appendChild(el('span', 'cx-note', x.note)); li.appendChild(w); li.appendChild(el('b', 'cx-v is-gain', percent(1, x.v)));
+        if (x.act) { const a = button(x.act, () => { used = x.name; return x.go(); }, 'btn-text cx-act' + (x.free ? ' calc-free' : '')); a.setAttribute('aria-label', `${x.act}: ${x.name}`); li.appendChild(a); } else li.appendChild(el('span', 'cx-act')); u.appendChild(li);
+      });
+      faint.forEach(x => { const li = el('li', 'cx-help is-old'); li.appendChild(mark(x.kind)); const n = el('span', 'cx-name'); n.appendChild(el('span', x.game ? 'cx-gl' : '', x.name)); li.appendChild(n); li.appendChild(el('span', 'cx-where', x.where)); li.appendChild(el('b', 'cx-v', '')); li.appendChild(el('span', 'cx-act')); u.appendChild(li); });
+      const p = $('c-still'); p.textContent = running && still ? say(C.still, { what: C.stillOf[still] || C.stillOf.gems }) + '.' + (faint.length ? ' ' + C.again : '') : done ? [l.length ? C.mostDone : C.mostNone, b.asc === 'None' ? C.mostNoAsc : ''].filter(Boolean).join(' ') : ''; p.hidden = !p.textContent;
+    }
+    const draw = () => Q.paint('c-helps', make);
+    return { run, draw, want(i) { const R = Q.known(); if (!R.done['swap' + i] && !Q.busy()) run(); }, state: () => ({ running, still }) };
+  };
+})(window);

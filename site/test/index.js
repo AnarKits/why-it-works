@@ -159,7 +159,9 @@ test('the stylesheet and the script ask no other site for anything', () => {
   for (const f of files.filter(x => x.endsWith('.js'))) {
     const js = fs.readFileSync(path.join(OUT, f), 'utf8');
     for (const word of ['fetch(', 'XMLHttpRequest', 'serviceWorker', 'sendBeacon', 'WebSocket', 'EventSource', 'import(', 'innerHTML', 'insertAdjacentHTML', 'document.write'])
-      assert.ok(!js.includes(word) || f === 'assets/calc/calc.js' && word === 'fetch(', `${f} uses ${word}`);
+      assert.ok(!js.includes(word) || word === 'fetch(' && ['assets/calc/calc.js', 'assets/calc/uniques.js'].includes(f), `${f} uses ${word}`);
+    // the two that load anything name a file of our own, written out
+    for (const m of js.matchAll(/fetch\((.{0,40})/g)) assert.ok(/^'assets\/calc\/[a-z]+\.json'\)/.test(m[1]), `${f} fetches ${m[1]}`);
   }
   const inline = Object.values(html).join('\n').match(/<script(?![^>]*\ssrc=)[^>]*>[\s\S]*?<\/script>/g) || [];
   for (const s of inline) assert.ok(!/fetch\(|XMLHttpRequest|https?:\/\//.test(s), 'an inline script reaches out');
@@ -1084,7 +1086,7 @@ test('calculator: every worked skill is on it, and starts with the scores its ow
   const page = html['calculator.html'];
   assert.deepStrictEqual(Object.keys(CALC).sort(), Object.keys(RATINGS.skills).sort());
   for (const [i, x] of Object.entries(CALC)) {
-    assert.ok(page.includes(`<option value="${i}">`), i);
+    assert.ok(page.includes(`href="calculator.html#${i}"`), i);
     const e = RATINGS.skills[i], tree = JSON.parse(fs.readFileSync(path.join(DATA, 'sums', 'tree', i + '.json'), 'utf8'));
     for (const k of Object.keys(x.rate)) assert.deepStrictEqual(x.rate[k], e[k], `${i} ${k}: run tools/calc/skills.py again`);
     if (e.skip) continue;
@@ -1099,8 +1101,8 @@ test('calculator: every worked skill is on it, and starts with the scores its ow
 });
 
 test('calculator: nothing pasted into it is read as page code, and nothing leaves the browser', () => {
-  for (const f of files.filter(x => /^assets\/calc\/(calc|star-draw|rate)\.js$|^assets\/calc\/(worker|engine)\.mjs$/.test(x))) {
-    const t = fs.readFileSync(path.join(OUT, f), 'utf8');
+  for (const f of files.filter(x => /^assets\/calc\/(calc|sum|setup|gear|uniques|anoint|runes|ahead|map|passives|search|star-draw|rate)\.js$|^assets\/calc\/(worker|engine)\.mjs$/.test(x))) {
+    const t = fs.readFileSync(path.join(OUT, f), 'utf8').replace("'http://www.w3.org/2000/svg'", ''); // the name of a kind of drawing, not a place
     assert.ok(!/https?:\/\/|XMLHttpRequest|sendBeacon|WebSocket|document\.write|insertAdjacentHTML/.test(t), f);
     assert.ok(!/innerHTML/.test(t), f);
     // the page and its worker may ask for files: only the calculator's own
@@ -1160,23 +1162,23 @@ test('calculator: a pasted piece counts once, brings nothing of the piece before
   const wall = piece('Wall', 'Splintered Tower Shield', '+70 to maximum Life');
   assert.strictEqual(s.put({ any: wall }).bad, 'hands'); s.put({ any: piece('Club', 'Wooden Club', '10% increased Physical Damage') }); assert.strictEqual(s.put({ any: wall }).items['Weapon 2'], 'Wall, Splintered Tower Shield');
   const big = s.put({ 'Weapon 1': s.own }); assert.deepStrictEqual(big.cleared, ['Weapon 2']); same(big.now, s.first, 'both hands');
-  assert.strictEqual(s.put({ any: piece('J', 'Ruby', '10% increased Fire Damage') }).bad, 'kind');
+  assert.strictEqual(s.put({ any: piece('J', 'Ruby', '10% increased Fire Damage') }).bad, 'slot'); // a jewel needs a socket named
 });
 
 test('calculator: a whole character from a Path of Building code comes to the figures it was saved with', async () => {
   const at = f => path.join(OUT, 'assets', 'calc', f), { start, unpack } = await import(require('url').pathToFileURL(at('engine.mjs')));
   const e = await start({ pack: await unpack(fs.readFileSync(at('engine.bin'))), wasmBinary: fs.readFileSync(at('lua.wasm')) });
   const xml = fs.readFileSync(path.join(__dirname, 'own-character.xml'), 'utf8'), near = (a, b, why) => assert.ok(Math.abs(a - b) <= 1e-6 * b, `${why}: ${a} for ${b}`); // a made-up Titan, saved by Path of Building
-  const o = e.job({ xml }, '00').own, none = { supports: o.gems, mods: [], set: [] };
+  const o = e.job({ xml }, '00').own, none = { supports: o.gems, mods: [], set: o.ids };
   assert.deepStrictEqual([o.class, o.asc, o.level, o.ids.length, o.gems.length], ['Warrior', 'Titan', 72, 97, 5]);
-  const first = e.ask({ cmd: 'eval', sets: [[]] })[0]; near(first.d, 30639.933675724, 'damage'); near(first.life, 1510, 'Life');
-  near(e.ask({ cmd: 'eval', sets: [o.ids] })[0].d, first.d, 'its own passives again add nothing'); near(e.ask({ cmd: 'change', ...none }).now.d, first.d, 'its own gems again');
+  const first = e.ask({ cmd: 'eval', sets: [o.ids] })[0]; near(first.d, 30639.933675724, 'damage'); near(first.life, 1510, 'Life');
+  assert.ok(e.ask({ cmd: 'eval', sets: [[]] })[0].d < first.d / 5, 'its own passives come off'); near(e.ask({ cmd: 'change', ...none }).now.d, first.d, 'its own gems again');
   assert.ok(e.ask({ cmd: 'change', ...none, supports: o.gems.slice(1) }).now.d < first.d); near(e.ask({ cmd: 'change', ...none }).now.d, first.d, 'the gem back');
-  e.ask({ cmd: 'change', items: { 'Ring 1': 'Rarity: Rare\nFoe Turn\nRuby Ring\n--------\n+80 to maximum Life\n24% increased Spell Damage' }, set: [] });
-  const mine = e.ask({ cmd: 'mine', set: [] }), line = t => mine.lines.find(l => l.slot === 'Ring 1' && l.line.includes(t)).without; near(line('Spell Damage').d, mine.base.d, 'a line that does nothing'); assert.ok(line('maximum Life').life < mine.base.life);
-  near(e.ask({ cmd: 'change', items: { 'Ring 1': o.items['Ring 1'].raw }, set: [] }).now.life, first.life, 'its own ring back');
-  assert.ok(e.ask({ cmd: 'main', g: o.main, k: o.part }).now.d === e.ask({ cmd: 'eval', sets: [[]] })[0].d);
-  assert.throws(() => e.job({ xml: xml.replace('treeVersion="1_0"', 'treeVersion="0_4"') }, '00'), /OLDTREE/); near(e.ask({ cmd: 'eval', sets: [[]] })[0].d, first.d, 'an old tree is refused before anything is lost');
+  e.ask({ cmd: 'change', items: { 'Ring 1': 'Rarity: Rare\nFoe Turn\nRuby Ring\n--------\n+80 to maximum Life\n24% increased Spell Damage' }, set: o.ids });
+  const mine = e.ask({ cmd: 'mine', set: o.ids }), line = t => mine.lines.find(l => l.slot === 'Ring 1' && l.line.includes(t)).without; near(line('Spell Damage').d, mine.base.d, 'a line that does nothing'); assert.ok(line('maximum Life').life < mine.base.life);
+  near(e.ask({ cmd: 'change', items: { 'Ring 1': o.items['Ring 1'].raw }, set: o.ids }).now.life, first.life, 'its own ring back');
+  assert.ok(e.ask({ cmd: 'main', g: o.main, k: o.part }).now.d === e.ask({ cmd: 'eval', sets: [o.ids] })[0].d);
+  assert.throws(() => e.job({ xml: xml.replace('treeVersion="1_0"', 'treeVersion="0_4"') }, '00'), /OLDTREE/); near(e.ask({ cmd: 'eval', sets: [o.ids] })[0].d, first.d, 'an old tree is refused before anything is lost');
   const x = CALC.sunder; e.job(x.job, 65); assert.ok(Math.abs(e.ask({ cmd: 'eval', sets: [x.sets.hard] })[0].d - x.check[0]) < 0.1, 'a worked skill after it');
 });
 
@@ -1186,7 +1188,7 @@ test('calculator: a build copied for Path of Building loads again as the same bu
   for (const [i, k] of [['sunder', 'hard'], ['comet', 'tough'], ['skeletal-sniper', 'hard']]) {
     const x = CALC[i], q = { cmd: 'eval', sets: [x.sets[k]] }; e.job(x.job, 65); const was = e.ask(q)[0], xml = e.ask({ cmd: 'save', set: x.sets[k] }).xml;
     assert.deepStrictEqual(e.ask(q)[0], was, i);
-    const o = e.job({ xml }, '00').own, now = e.ask({ cmd: 'eval', sets: [[]] })[0]; assert.strictEqual(o.ids.length, 88);
+    const o = e.job({ xml }, '00').own, now = e.ask({ cmd: 'eval', sets: [o.ids] })[0]; assert.strictEqual(o.ids.length, 88);
     for (const f of x.rate.kind === 'army' ? ['life', 'ehp'] : ['d', 'life', 'ehp']) assert.ok(Math.abs(now[f] / was[f] - 1) < 1e-6, `${i}: ${f} ${now[f]} for ${was[f]}`); // an army is counted together here, one by one in Path of Building
   }
 });
@@ -1219,11 +1221,11 @@ test('calculator: every build page opens its skill with the ascendancy on, at th
 test('calculator: a code that could not be read leaves the next one alone, and lines are called idle only when all can go together', async () => {
   const at = f => path.join(OUT, 'assets', 'calc', f), { start, unpack } = await import(require('url').pathToFileURL(at('engine.mjs')));
   const e = await start({ pack: await unpack(fs.readFileSync(at('engine.bin'))), wasmBinary: fs.readFileSync(at('lua.wasm')) }), xml = fs.readFileSync(path.join(__dirname, 'own-character.xml'), 'utf8');
-  assert.throws(() => e.job({ xml: xml.slice(0, xml.indexOf('</Items>')) }, '00')); e.job({ xml }, '00'); const was = e.ask({ cmd: 'eval', sets: [[]] })[0]; assert.ok(Math.abs(was.d - 30639.933675724) < 0.01);
-  const ring = n => `Rarity: Rare\nFoe ${n}\nIron Ring\n--------\n+200% to Fire Resistance\n12% increased Cast Speed`; e.ask({ cmd: 'change', items: { 'Ring 1': ring('One'), 'Ring 2': ring('Two') }, set: [] });
-  const base = e.ask({ cmd: 'eval', sets: [[]] })[0], lines = e.ask({ cmd: 'mine', set: [] }).lines.filter(l => l.slot.startsWith('Ring')), alone = lines.filter(l => l.without.mh.every((v, i) => Math.abs(v / base.mh[i] - 1) < 0.001) && Math.abs(l.without.d / base.d - 1) < 0.001);
-  assert.strictEqual(alone.length, 4); const idle = e.ask({ cmd: 'idle', set: [], lines: alone.map(l => ({ slot: l.slot, i: l.i })) }).idle; assert.strictEqual(idle.length, 3); // one of the two Resistance lines has to stay
-  assert.deepStrictEqual(e.ask({ cmd: 'eval', sets: [[]] })[0], base);
+  assert.throws(() => e.job({ xml: xml.slice(0, xml.indexOf('</Items>')) }, '00')); const all = e.job({ xml }, '00').own.ids; const was = e.ask({ cmd: 'eval', sets: [all] })[0]; assert.ok(Math.abs(was.d - 30639.933675724) < 0.01);
+  const ring = n => `Rarity: Rare\nFoe ${n}\nIron Ring\n--------\n+200% to Fire Resistance\n12% increased Cast Speed`; e.ask({ cmd: 'change', items: { 'Ring 1': ring('One'), 'Ring 2': ring('Two') }, set: all });
+  const base = e.ask({ cmd: 'eval', sets: [all] })[0], lines = e.ask({ cmd: 'mine', set: all }).lines.filter(l => l.slot.startsWith('Ring')), alone = lines.filter(l => l.without.mh.every((v, i) => Math.abs(v / base.mh[i] - 1) < 0.001) && Math.abs(l.without.d / base.d - 1) < 0.001);
+  assert.strictEqual(alone.length, 4); const idle = e.ask({ cmd: 'idle', set: all, lines: alone.map(l => ({ slot: l.slot, i: l.i })) }).idle; assert.strictEqual(idle.length, 3); // one of the two Resistance lines has to stay
+  assert.deepStrictEqual(e.ask({ cmd: 'eval', sets: [all] })[0], base);
 });
 
 test('calculator: trying ascendancy passives leaves a loaded character as it was, and its own can come off', async () => {
@@ -1233,9 +1235,9 @@ test('calculator: trying ascendancy passives leaves a loaded character as it was
   const winds = e.ask({ cmd: 'ascend', name: 'Deadeye', take: [String(b.ids[1])], set, way: true }), other = e.ask({ cmd: 'ascend', name: 'Deadeye', take: [String(b.ids[0])], set, way: true });
   [winds, other].forEach(r => { assert.ok(r.way.d >= bare * 0.999 && r.way.d <= r.now.d * 1.001); }); assert.ok(Math.max(winds.now.d / winds.way.d, other.now.d / other.way.d) > 1.1, 'what counts on Tailwind is told apart from the way to it');
   const full = e.ask({ cmd: 'ascend', name: 'Deadeye', take: b.ids.map(String), set }), xml = e.ask({ cmd: 'save', set }).xml; assert.ok(full.on.length > b.ids.length, 'the choice met on the way is named'); // Far Shot
-  e.job({ xml }, '00'); const was = e.ask({ cmd: 'eval', sets: [[]] })[0], own = e.ask({ cmd: 'mineasc' }); near(was.d, full.now.d); assert.ok(!own.fixed && own.on.length === full.on.length, JSON.stringify(own));
-  e.ask({ cmd: 'ascendancy' }).nodes.filter(n => !n.on).forEach(n => (n.o ? n.o.map((_, i) => n.id + ':' + (i + 1)) : [String(n.id)]).forEach(t => e.ask({ cmd: 'ascend', take: own.on.concat(t), set: [], way: true })));
-  near(e.ask({ cmd: 'ascend', take: own.on, set: [] }).now.d, was.d); near(e.ask({ cmd: 'change', mods: ['+1 to Strength'], set: [] }).now.d, was.d); near(e.ask({ cmd: 'ascend', take: [], set: [] }).now.d, bare); near(e.ask({ cmd: 'ascend', take: own.on, set: [] }).now.d, was.d);
+  const all = e.job({ xml }, '00').own.ids; const was = e.ask({ cmd: 'eval', sets: [all] })[0], own = e.ask({ cmd: 'mineasc' }); near(was.d, full.now.d); assert.ok(!own.fixed && own.on.length === full.on.length, JSON.stringify(own));
+  e.ask({ cmd: 'ascendancy' }).nodes.filter(n => !n.on).forEach(n => (n.o ? n.o.map((_, i) => n.id + ':' + (i + 1)) : [String(n.id)]).forEach(t => e.ask({ cmd: 'ascend', take: own.on.concat(t), set: all, way: true })));
+  near(e.ask({ cmd: 'ascend', take: own.on, set: all }).now.d, was.d); near(e.ask({ cmd: 'change', mods: ['+1 to Strength'], set: all }).now.d, was.d); near(e.ask({ cmd: 'ascend', take: [], set: all }).now.d, bare); near(e.ask({ cmd: 'ascend', take: own.on, set: all }).now.d, was.d);
 });
 
 test('calculator: a piece put on again and again leaves one copy in the build, and short Resistances are named', async () => {
@@ -1251,12 +1253,12 @@ test('calculator: a piece put on again and again leaves one copy in the build, a
 test('calculator: another weapon never changes which skill of a loaded character is counted, and a piece taken off leaves the build', async () => {
   const at = f => path.join(OUT, 'assets', 'calc', f), { start, unpack } = await import(require('url').pathToFileURL(at('engine.mjs'))), near = (a, b, why) => assert.ok(Math.abs(a - b) <= 1e-6 * Math.max(1, Math.abs(b)), `${why}: ${a} for ${b}`);
   const e = await start({ pack: await unpack(fs.readFileSync(at('engine.bin'))), wasmBinary: fs.readFileSync(at('lua.wasm')) }), xml = fs.readFileSync(path.join(__dirname, 'own-character.xml'), 'utf8'), rare = (base, line) => `Rarity: RARE\nTest\n${base}\nItem Level: 60\nImplicits: 0\n${line}`;
-  const load = x => e.job({ xml: x }, '00').own, main = s => e.ask({ cmd: 'main', g: s.g, k: s.k, p: s.p }).now.d, same = (a, b) => a.name === b.name && a.label === b.label, count = () => e.ask({ cmd: 'save', set: [] }).xml.match(/<Item /g).length;
+  let all = []; const load = x => { const o = e.job({ xml: x }, '00').own; all = o.ids; return o; }, main = s => e.ask({ cmd: 'main', g: s.g, k: s.k, p: s.p }).now.d, same = (a, b) => a.name === b.name && a.label === b.label, count = () => e.ask({ cmd: 'save', set: all }).xml.match(/<Item /g).length;
   const skills = load(xml).skills, club = rare('Wooden Club', '90% increased Physical Damage'); let tried = 0;
   for (const s of skills) {
-    const o = load(xml), was = main(s), before = count(), off = { 'Weapon 1': o.items['Weapon 1'].raw, 'Weapon 2': o.items['Weapon 2'] ? o.items['Weapon 2'].raw : '' }, r = e.ask({ cmd: 'change', items: { any: club }, set: [] });
-    if (!r.now.err) { const code = e.ask({ cmd: 'save', set: [] }).xml, got = r.now.d, again = load(code).skills.find(x => same(x, s)); near(got, main(again), s.name + ' with the club'); load(xml); main(s); e.ask({ cmd: 'change', items: { any: club }, set: [] }); tried++; }
-    near(e.ask({ cmd: 'change', items: off, set: [] }).now.d, was, s.name + ' with its own weapon back'); near(main(s), was, s.name + ' chosen again'); assert.strictEqual(count(), before);
+    const o = load(xml), was = main(s), before = count(), off = { 'Weapon 1': o.items['Weapon 1'].raw, 'Weapon 2': o.items['Weapon 2'] ? o.items['Weapon 2'].raw : '' }, r = e.ask({ cmd: 'change', items: { any: club }, set: all });
+    if (!r.now.err) { const code = e.ask({ cmd: 'save', set: all }).xml, got = r.now.d, again = load(code).skills.find(x => same(x, s)); near(got, main(again), s.name + ' with the club'); load(xml); main(s); e.ask({ cmd: 'change', items: { any: club }, set: all }); tried++; }
+    near(e.ask({ cmd: 'change', items: off, set: all }).now.d, was, s.name + ' with its own weapon back'); near(main(s), was, s.name + ' chosen again'); assert.strictEqual(count(), before);
   }
   assert.ok(tried > 0);
   const x = CALC.sunder, set = x.sets.hard; e.job(x.job, 65); const first = count(); if (!e.ask({ cmd: 'eval', sets: [set] })[0].err) { e.ask({ cmd: 'change', items: { Belt: rare('Heavy Belt', '+140 to maximum Life') }, set }); assert.strictEqual(count(), first + 1); e.ask({ cmd: 'change', items: { Belt: '' }, set }); assert.strictEqual(count(), first); }
@@ -1265,7 +1267,7 @@ test('calculator: another weapon never changes which skill of a loaded character
 test('calculator: a loaded character keeps both weapon sets, what is set up on a skill a piece grants, and its own lines beside yours', async () => {
   const at = f => path.join(OUT, 'assets', 'calc', f), { start, unpack } = await import(require('url').pathToFileURL(at('engine.mjs'))), near = (a, b, why) => assert.ok(Math.abs(a - b) <= 1e-6 * Math.max(1, Math.abs(b)), `${why}: ${a} for ${b}`);
   const e = await start({ pack: await unpack(fs.readFileSync(at('engine.bin'))), wasmBinary: fs.readFileSync(at('lua.wasm')) }), base = fs.readFileSync(path.join(__dirname, 'own-character.xml'), 'utf8'), gems = o => (Array.isArray(o.gems) ? o.gems : []);
-  const load = xml => e.job({ xml }, '00').own, main = s => e.ask({ cmd: 'main', g: s.g, k: s.k, p: s.p }), put = (items, more) => e.ask(Object.assign({ cmd: 'change', items, set: [] }, more)), save = () => e.ask({ cmd: 'save', set: [] }).xml;
+  let all = []; const load = xml => { const o = e.job({ xml }, '00').own; all = o.ids; return o; }, main = s => e.ask({ cmd: 'main', g: s.g, k: s.k, p: s.p }), put = (items, more) => e.ask(Object.assign({ cmd: 'change', items, set: all }, more)), save = () => e.ask({ cmd: 'save', set: all }).xml;
   const rare = (name, b, ...l) => `Rarity: RARE\n${name}\n${b}\nItem Level: 60\nImplicits: 0\n${l.join('\n')}`, worn = o => Object.fromEntries(['Weapon 1', 'Weapon 2', 'Helmet', 'Body Armour', 'Gloves', 'Boots', 'Amulet', 'Ring 1', 'Ring 2', 'Belt'].map(k => [k, o.items[k] ? o.items[k].raw : '']));
   const slots = x => { const id = /<Items[^>]*activeItemSet="(\d+)"/.exec(x)[1], set = x.split(`<ItemSet`).slice(1).find(p => p.includes(` id="${id}"`)); return (set.match(/<Slot\b[^>]*>/g) || []).filter(s => /Weapon/.test(s) && !/itemId="0"/.test(s)).map(s => /name="([^"]*)"/.exec(s)[1] + /itemId="(\d+)"/.exec(s)[1]).sort().join(); };
   // a second mace in the other set: a weapon the skill can't use is refused, and what was there comes back
@@ -1280,4 +1282,125 @@ test('calculator: a loaded character keeps both weapon sets, what is set up on a
   o = load(save()); const fs2 = o.skills.find(x => x.name === 'Fireball'), first = main(fs2); assert.deepStrictEqual(gems(first), ['Elemental Penetration']);
   put({ any: rare('A', 'Wooden Club', '10% increased Attack Speed') }); put({ any: rare('B', 'Crude Bow', '10% increased Attack Speed') }); near(put(worn(first)).now.d, first.now.d, 'the same wand back'); assert.deepStrictEqual(gems(main(fs2)), ['Elemental Penetration']);
   assert.ok(!put({ any: rare('Other Giver', 'Withered Wand', 'Grants Skill: Level 10 Fireball') }).now.err, 'another piece that grants it');
+});
+
+test('calculator: the picture of the tree has every line of it, and one passive alone is worth the same tried alone or among others', async () => {
+  const at = f => path.join(OUT, 'assets', 'calc', f), { start, unpack } = await import(require('url').pathToFileURL(at('engine.mjs')));
+  const e = await start({ pack: await unpack(fs.readFileSync(at('engine.bin'))), wasmBinary: fs.readFileSync(at('lua.wasm')) }), x = CALC['ice-shot'], set = x.sets.hard, has = new Set(set.map(i => +String(i).split(':')[0]));
+  e.job(x.job, 65); const nodes = new Map(e.ask({ cmd: 'tree' }).nodes.map(n => [n.id, n])), lines = new Set(); let bent = 0;
+  nodes.forEach(n => { assert.ok(Number.isFinite(n.x) && Number.isFinite(n.y), n.n); (Array.isArray(n.e) ? n.e : []).forEach(([to, bend]) => { lines.add(`${n.id},${to}`); const o = nodes.get(to); if (bend && o) { bent++; } }); });
+  assert.ok(bent > 1000); nodes.forEach(n => { if (n.t !== 'ClassStart' && !n.asc) n.l.forEach(k => { const o = nodes.get(k); if (o && o.t !== 'ClassStart') assert.ok(lines.has(`${n.id},${k}`) || lines.has(`${k},${n.id}`), `${n.n} to ${o.n}`); }); });
+  const some = [...nodes.values()].filter(n => n.t === 'Notable' && !has.has(n.id) && !n.lock).slice(0, 12).map(n => n.id), r = e.ask({ cmd: 'near', set, add: some, drop: set.slice(0, 5) }), one = e.ask({ cmd: 'eval', sets: some.map(i => set.concat(i)).concat(set.slice(0, 5).map(i => set.filter(k => k !== i))) });
+  r.add.concat(r.drop).forEach((f, i) => assert.ok(Math.abs(f.d - one[i].d) < 1e-6 * one[i].d, String(i)));
+});
+
+test('calculator: the search for a better tree keeps to its points and to paths, keeps what is locked, and finds the best small tree', () => {
+  const { search } = require('../static/calc/search'), rnd = (s => () => (s = s * 16807 % 2147483647) / 2147483647)(7);
+  const whole = (next, first, set) => { const seen = new Set(first.flatMap((f, i) => (f && set[i] ? [i] : []))), ring = [...seen]; while (ring.length) next[ring.pop()].forEach(j => { if (set[j] && !seen.has(j)) { seen.add(j); ring.push(j); } }); return seen.size === set.reduce((a, b) => a + b, 0); };
+  const ROUNDS = 200; for (let t = 0; t < 40; t++) { // small trees, where every set can be tried
+    const n = 11, next = Array.from({ length: n }, () => []), first = Array.from({ length: n }, (_, i) => (i < 2 ? 1 : 0)), w = Float64Array.from({ length: n }, () => rnd() * 0.1 - 0.02), link = (a, b) => { if (a !== b && !next[a].includes(b)) { next[a].push(b); next[b].push(a); } };
+    for (let i = 2; i < n; i++) link(i, Math.floor(rnd() * i)); link(3, 9); link(5, 10); const points = 5; let best = -1;
+    for (let m = 0; m < 1 << n; m++) { const set = Array.from({ length: n }, (_, i) => m >> i & 1), size = set.reduce((a, b) => a + b, 0); if (size > points || !whole(next, first, set)) continue; best = Math.max(best, set.reduce((a, b, i) => a + b * w[i], 0)); }
+    const r = search({ n, next, first, w, start: new Uint8Array(n), points, rounds: ROUNDS, seed: t + 1 }), set = Array.from(r.set); assert.ok(set.reduce((a, b) => a + b, 0) <= points && whole(next, first, set)); assert.ok(Math.abs(r.value - best) < 1e-9, `${t}: ${r.value} for ${best}`);
+    const keep = set.findIndex((v, i) => v && first[i]); if (keep >= 0) { const w2 = Float64Array.from(w); w2[keep] = 9; assert.ok(search({ n, next, first, w: w2, start: r.set, points, rounds: 20, seed: 1 }).set[keep]); }
+  }
+});
+
+const calcEngine = async () => { const at = f => path.join(OUT, 'assets', 'calc', f), { start, unpack } = await import(require('url').pathToFileURL(at('engine.mjs'))); return start({ pack: await unpack(fs.readFileSync(at('engine.bin'))), wasmBinary: fs.readFileSync(at('lua.wasm')) }); };
+const FIGS = ['d', 'life', 'es', 'ehp', 'mana', 'str', 'dex', 'int'], calcSame = (a, b, why) => { assert.ok(!a.err && !b.err, `${why}: ${a.err || b.err}`); for (const k of FIGS) assert.ok(Math.abs((a[k] || 0) - (b[k] || 0)) <= 1e-6 * Math.max(1, Math.abs(b[k] || 0)), `${why}: ${k} ${a[k]} for ${b[k]}`); };
+
+test('calculator: a loaded character\u2019s own passives come off, and what is left is what a fresh copy without them gives', async () => {
+  const e = await calcEngine(), xml = fs.readFileSync(path.join(__dirname, 'own-character.xml'), 'utf8'), o = e.job({ xml }, '00').own, web = new Map(e.ask({ cmd: 'tree' }).nodes.map(n => [n.id, n])), all = e.ask({ cmd: 'eval', sets: [o.ids] })[0];
+  let left = o.ids.slice(); const inside = i => (web.get(i).l || []).filter(j => left.includes(j)).length, end = () => left.find(i => web.get(i) && inside(i) <= 1 && (web.get(i).l || []).every(j => web.get(j) && !web.get(j).start)); // from the ends in, so that all that stays is still joined up
+  for (let n = 0; n < 8; n++) { const i = end(); assert.ok(i); left = left.filter(j => j !== i); }
+  const here = e.ask({ cmd: 'eval', sets: [left] })[0]; assert.ok(here.d < all.d * 0.97, `${here.d} of ${all.d}`);
+  const alone = e.ask({ cmd: 'near', set: o.ids, drop: o.ids }).drop; assert.ok(alone.filter(f => Math.abs(f.d / all.d - 1) > 1e-4).length > 20, 'many of its passives do something'); calcSame(e.ask({ cmd: 'about', set: left }).err ? {} : e.ask({ cmd: 'eval', sets: [left] })[0], here, 'after');
+  assert.ok(Math.abs(e.ask({ cmd: 'why', set: left }).d / here.d - 1) < 1e-6, 'the sum is of the same tree');
+  const code = e.ask({ cmd: 'save', set: left }).xml; calcSame(e.ask({ cmd: 'eval', sets: [o.ids] })[0], all, 'all of them back'); const p = e.job({ xml: code }, '00').own; assert.deepStrictEqual(p.ids, left); calcSame(e.ask({ cmd: 'eval', sets: [p.ids] })[0], here, 'the copy');
+});
+
+test('calculator: what is tried in the background gives what doing it gives, and leaves nothing behind', async () => {
+  const e = await calcEngine(), x = CALC['ice-shot'], set = x.sets.hard, L = x.job.levels['65']; e.job(x.job, 65); e.ask({ cmd: 'distance', tenths: 61 }); const q = more => e.ask(Object.assign({ cmd: 'change', set }, more)).now, was = q({}), still = why => calcSame(e.ask({ cmd: 'eval', sets: [set] })[0], was, why);
+  const ring = n => `Item Class: Rings\nRarity: RARE\nFoe ${n}\nSapphire Ring\n--------\nItem Level: 60\n--------\n+${n} to maximum Life\nAdds ${n} to ${n + 9} Cold damage to Attacks\nWibbles on Tuesdays`;
+  const w = e.ask({ cmd: 'weigh', set, raws: [ring(20), ring(60), 'nonsense'] }); still('after weighing'); assert.ok(w.items[2].bad); assert.deepStrictEqual(w.items[0].unread, ['Wibbles on Tuesdays']); // named, not passed over
+  const t = w.items[1].tries.find(y => y.slot === 'Ring 1'); calcSame(q({ items: { 'Ring 1': ring(60) } }), t.f, 'the ring put on'); q({ items: { 'Ring 1': '' } }); still('and taken off');
+  const mods = L.mods || [], tries = [mods.concat('20% increased Attack Speed'), mods.concat('+100 to maximum Life')]; e.ask({ cmd: 'change', set, mods }); const own = e.ask({ cmd: 'eval', sets: [set] })[0], r = e.ask({ cmd: 'trylines', set, tries }); tries.forEach((m, i) => calcSame(q({ mods: m }), r[i], m[m.length - 1])); q({ mods }); calcSame(e.ask({ cmd: 'eval', sets: [set] })[0], own, 'lines');
+  const as = e.ask({ cmd: 'assume', set }); calcSame(e.ask({ cmd: 'eval', sets: [set] })[0], own, 'after the assumptions'); e.ask({ cmd: 'config', input: { enemyIsBoss: 'Uber' } }); calcSame(e.ask({ cmd: 'eval', sets: [set] })[0], as.boss.Uber, 'the hardest boss'); e.ask({ cmd: 'config', input: { enemyIsBoss: '' } }); calcSame(e.ask({ cmd: 'eval', sets: [set] })[0], own, 'a setting let go of');
+});
+
+test('calculator: a loaded character below level 65 that never chose a fight meets a boss of its own level, and the page is told so', async () => {
+  const e = await calcEngine(), xml = fs.readFileSync(path.join(__dirname, 'own-character.xml'), 'utf8'), low = xml.replace(/(<Build[^>]*\blevel=")\d+/, '$140').replace(/<Input[^>]*name="enemyIsBoss"[^>]*\/>/g, ''); assert.notStrictEqual(low, xml);
+  const o = e.job({ xml: low }, '00').own; assert.strictEqual(o.level, 40); const a = e.ask({ cmd: 'about', set: o.ids }); assert.ok(a.guessed, 'it says that the fight is a guess'); const f = e.ask({ cmd: 'eval', sets: [o.ids] })[0], as = e.ask({ cmd: 'assume', set: o.ids }); calcSame(as.boss.Boss, f, 'a boss of its level'); assert.ok(as.boss.Pinnacle.ehp < f.ehp);
+  const short = e.ask({ cmd: 'eval', sets: [o.ids] })[0].miss.Fire; e.ask({ cmd: 'config', input: { resistancePenalty: -10 } }); assert.ok(e.ask({ cmd: 'eval', sets: [o.ids] })[0].miss.Fire <= Math.max(0, short - 49)); e.ask({ cmd: 'config', input: { resistancePenalty: '' } }); calcSame(e.ask({ cmd: 'eval', sets: [o.ids] })[0], f, 'the penalty as it was');
+  e.job({ xml }, '00'); assert.ok(!e.ask({ cmd: 'about', set: o.ids }).guessed, 'at 65 and over nothing is guessed');
+});
+
+test('calculator: every word and every place its scripts ask for is on the page', () => {
+  const C = require('../templates/words').CALC, ids = new Set([...html['calculator.html'].matchAll(/ id="([\w-]+)"/g)].map(m => m[1])), names = ['calc', 'sum', 'setup', 'gear', 'uniques', 'anoint', 'runes', 'ahead', 'passives', 'map'];
+  for (const n of names) {
+    const t = fs.readFileSync(path.join(__dirname, '..', 'static', 'calc', n + '.js'), 'utf8');
+    for (const m of t.matchAll(/\bC\.(\w+)(?:\.(\w+))?/g)) { assert.ok(m[1] in C, `${n}.js: C.${m[1]}`); if (m[2] && typeof C[m[1]] === 'object' && !Array.isArray(C[m[1]])) assert.ok(m[2] in C[m[1]], `${n}.js: C.${m[1]}.${m[2]}`); }
+    const own = { uniques: C.uq, anoint: C.anoint, runes: C.runes }[n]; if (own) for (const m of t.matchAll(/\bT\.(\w+)/g)) assert.ok(m[1] in own, `${n}.js: T.${m[1]}`);
+    for (const m of t.matchAll(/\$\('(c-[\w-]+)'\)/g)) assert.ok(ids.has(m[1]), `${n}.js: ${m[1]}`);
+    assert.ok(html['calculator.html'].includes(`assets/calc/${n}.js`), n + '.js is on the page');
+  }
+});
+
+test('calculator: every unique item can be held up, a quick look agrees with a proper one, and wearing it gives what was promised', async () => {
+  const U = JSON.parse(fs.readFileSync(path.join(OUT, 'assets/calc/uniques.json'), 'utf8')), names = JSON.parse(fs.readFileSync(path.join(DATA, 'names.json'), 'utf8')).names.filter(n => n.kind === 'Unique item');
+  assert.deepStrictEqual(names.map(n => n.slug).filter(s => !U.some(u => u.s === s)), []); for (const u of U) { assert.match(u.raw, /^Rarity: UNIQUE\n.+\n.+\nImplicits: \d+/, u.n); assert.ok(!/\(-?[\d.]+-[\d.]+\)|\{|\}|: nil/.test(u.raw), u.n + ' has a range or a mark left in it'); }
+  const e = await calcEngine(), x = CALC.sunder, set = x.sets.hard; e.job(x.job, 65); const was = e.ask({ cmd: 'eval', sets: [set] })[0], some = U.filter((u, i) => i % 24 === 0 && !/Flask|Charm|Jewel/.test(u.t)), raws = some.map(u => u.raw), quick = e.ask({ cmd: 'weigh', raws, set, quick: true }).items, slow = e.ask({ cmd: 'weigh', raws, set }).items; calcSame(e.ask({ cmd: 'eval', sets: [set] })[0], was, 'after trying them');
+  let n = 0; slow.forEach((r, i) => { assert.strictEqual(r.name, some[i].n); if (!/Staff|Bow|Mace|Sword|Sceptre|Wand|Spear|Shield|Quiver|Buckler|Focus|Talisman|Targe|Dagger/.test(some[i].t) && !/Grants Skill/.test(some[i].raw)) (r.tries.length ? r.tries : []).forEach((t, k) => { if (t.f && !t.f.err) { n++; calcSame(quick[i].tries[k].f, t.f, some[i].n); } }); }); assert.ok(n > 5);
+  const h = U.find(u => u.n === 'The Hammer of Faith'), t = e.ask({ cmd: 'weigh', raws: [h.raw], set }).items[0].tries[0]; assert.ok(t.f.d > was.d); calcSame(e.ask({ cmd: 'change', set, items: { [t.slot]: h.raw } }).now, t.f, 'worn');
+});
+
+test('calculator: a passive anointed is worth what it is worth taken, on a line or on the amulet worn, and its emotions have names', async () => {
+  const T = require('../templates/words').CALC.anoint, e = await calcEngine(), x = CALC.sunder, set = x.sets.hard, L = x.job.levels['65'], mods = L.mods || []; e.job(x.job, 65); const all = e.ask({ cmd: 'tree' }).nodes.filter(n => n.r && n.r.length), l = all.filter((n, i) => i % 90 === 0 && !set.includes(n.id)); assert.ok(all.length > 900);
+  for (const n of all) for (const r of n.r) assert.ok(T.of[r], r); assert.ok(!all.some(n => n.asc));
+  const base = e.ask({ cmd: 'trylines', set, tries: [mods] })[0], amulet = 'Rarity: RARE\nTest Charm\nAmber Amulet\nImplicits: 1\n{enchant}Allocates Heavy Contact\n+20 to maximum Life', taken = e.ask({ cmd: 'eval', sets: l.map(n => set.concat(n.id)) }), line = e.ask({ cmd: 'trylines', set, tries: l.map(n => mods.concat('Allocates ' + n.n)) });
+  l.forEach((n, i) => { const a = taken[i].d / taken[0].d, b = line[i].d / line[0].d; assert.ok(Math.abs(a / b - 1) < 1e-3, `${n.n}: ${a} taken, ${b} anointed`); }); assert.ok(base.d > 0);
+  const chakra = all.find(n => n.n === 'Chakra of Thought'), put = t => amulet.replace('Heavy Contact', t), w = e.ask({ cmd: 'wear', set, slot: 'Amulet', raws: [put('Heavy Contact'), put(chakra.n)] }); assert.ok(w[1].d > w[0].d * 1.02); calcSame(e.ask({ cmd: 'change', set, items: { Amulet: put(chakra.n) } }).now, w[1], 'on the amulet');
+});
+
+test('calculator: a skill with no page of its own starts from sums that hold, and says what they leave out', async () => {
+  const O = JSON.parse(fs.readFileSync(path.join(DATA, 'others.json'), 'utf8')), W2 = require('../templates/words').CALC, shown = JSON.parse(fs.readFileSync(path.join(OUT, 'assets/calc/skills.json'), 'utf8')), NAMES = JSON.parse(fs.readFileSync(path.join(DATA, 'names.json'), 'utf8')).names, slugs = Object.keys(O); assert.ok(slugs.length > 60);
+  for (const s of slugs) {
+    const x = O[s], n = NAMES.find(y => y.slug === s); assert.ok(n && !n.worked && !CALC[s] && shown[s], s); assert.strictEqual(x.name, n.name); assert.ok(x.est.hits.length && x.est.hits.length < 10, s); assert.ok(html['calculator.html'].includes(`href="calculator.html#${s}"`), s);
+    for (const h of x.est.hits) { assert.ok(W2.est.rows[h.how] && W2.est.how[h.how], s); assert.ok(h.d > 0, `${s}: ${h.label}`); } assert.ok(x.job.steps.length <= 5 && ['41', '52', '65'].every(l => x.job.levels[l]), s); for (const k of ['hard', 'tough']) assert.ok(Object.values(CALC).some(c => c.name === x.est[k] && c.cls === x.cls), `${s}: ${x.est[k]}`);
+  }
+  const over = slugs.filter(s => O[s].est.hits.some(h => h.how === 'dot')); assert.ok(over.length > 4);
+  const e = await calcEngine(); for (const s of slugs.filter((_, i) => i % 13 === 0).concat(over)) {
+    const x = O[s], h = x.est.hits.find(z => z.how === 'dot') || x.est.hits[x.est.hits.length - 1]; e.job(Object.assign({}, x.job, { k: h.k, part: h.p, once: h.how === 'once', measure: h.how === 'dot' ? 'dot' : undefined }), 65); if (x.far) e.ask({ cmd: 'distance', tenths: 61 }); const f = e.ask({ cmd: 'eval', sets: [x.sets.hard] })[0];
+    assert.ok(Math.abs(f.d / h.d - 1) < 0.01, `${s}, ${h.label}: ${f.d}, written as ${h.d}`); const y = e.ask({ cmd: 'why', set: x.sets.hard }); const m = y.minion && y.minion.hits, left = l => (Array.isArray(l) ? l : []).reduce((n2, z) => n2 + z.total, 0), sums = [m && m.product, m && m.product + left(y.minion.ailments), y.you.dot && y.you.dot.product, y.you.hits && y.you.hits.product, y.you.sum].filter(Number.isFinite); assert.ok(sums.some(v => Math.abs(v * (y.boost || 1) / f.d - 1) < 2e-3), `${s}: ${f.d}, explained as ${sums}`); if (h.how === 'dot') assert.ok(Math.abs(y.you.dot.product / f.d - 1) < 1e-6, s + ': what it deals over time is counted once');
+  }
+});
+
+test('calculator: a rune put in gives what was promised, in a free socket, in place of another, or on a weapon with none', async () => {
+  const e = await calcEngine(), x = CALC['ice-shot'], set = x.sets.hard, now = () => e.ask({ cmd: 'eval', sets: [set] })[0]; e.job(x.job, 65); const was = now(), all = p => e.ask({ cmd: 'runes', slot: 'Weapon 1', set, ...p }), best = r => r.tries.filter(t => !t.f.err).sort((a, b) => b.f.d - a.f.d);
+  const bare = all({}); assert.ok(bare.bare && bare.sockets === 1 && bare.tries.length === bare.all && bare.all > 30); calcSame(bare.base, was, 'nothing in it yet'); calcSame(now(), was, 'after trying them');
+  for (const t of best(bare)) assert.ok(!(t.lv > 65), t.n); const top = best(bare)[0]; assert.ok(top.f.d > was.d * 1.05); const put = all({ put: top.n }).raw; assert.match(put, new RegExp(`Rune: ${top.n}`));
+  const on = e.ask({ cmd: 'change', set, items: { 'Weapon 1': put } }).now; calcSame(on, top.f, 'put in');
+  const second = all({}); assert.strictEqual(second.instead, top.n); assert.ok(!second.bare && second.tries.every(t => t.n !== top.n)); calcSame(second.on[0].without, was, 'taken out again'); const next = best(second)[0]; calcSame(e.ask({ cmd: 'change', set, items: { 'Weapon 1': all({ put: next.n }).raw } }).now, next.f, 'in its place');
+  assert.ok(e.ask({ cmd: 'runes', slot: 'Ring 1', set }).none, 'a ring holds none');
+  const U = JSON.parse(fs.readFileSync(path.join(OUT, 'assets/calc/uniques.json'), 'utf8')), h = U.find(u => u.n === 'The Hammer of Faith'); e.job(CALC.sunder.job, 65); e.ask({ cmd: 'change', set: CALC.sunder.sets.hard, items: { 'Weapon 1': h.raw } }); const u = e.ask({ cmd: 'runes', slot: 'Weapon 1', set: CALC.sunder.sets.hard }); assert.ok(u.none || !u.bare, 'a unique item without a socket is left alone');
+});
+
+test('calculator: a line on a sceptre is worth what taking it off costs, though the sceptre gives a skill of its own', async () => {
+  const e = await calcEngine(), x = CALC['skeletal-sniper'], set = x.sets.hard, RAW = 'Rarity: RARE\nGrave Call\nRattling Sceptre\nSpirit: 145\nImplicits: 0\n45% increased Spirit\nAllies in your Presence deal 65% increased Damage\n+2 to Level of all Minion Skills'; e.job(x.job, 65);
+  const r = e.ask({ cmd: 'change', set, items: { 'Weapon 1': RAW } }); assert.ok(!r.bad && !r.now.err, r.bad); const base = e.ask({ cmd: 'eval', sets: [set] })[0]; calcSame(e.ask({ cmd: 'wear', set, slot: 'Weapon 1', raws: [RAW] })[0], base, 'the same one held up');
+  const l = e.ask({ cmd: 'mine', set, slot: 'Weapon 1' }).lines; assert.ok(l.length >= 3); calcSame(e.ask({ cmd: 'eval', sets: [set] })[0], base, 'after asking');
+  for (const line of ['+2 to Level of all Minion Skills', '45% increased Spirit']) { const f = e.ask({ cmd: 'change', set, items: { 'Weapon 1': RAW.replace('\n' + line, '') } }).now, w = l.find(k => k.line === line).without; assert.ok(Math.abs(f.d / w.d - 1) < 1e-6, `${line}: ${w.d}, really ${f.d}`); }
+});
+
+test('calculator: a jewel that changes the passives around it is weighed at what wearing it gives', async () => {
+  const e = await calcEngine(), x = CALC.sunder, set = x.sets.hard, now = () => e.ask({ cmd: 'eval', sets: [set] })[0], RAW = 'Rarity: RARE\nDoom Glass\nTime-Lost Ruby\nRadius: Large\nImplicits: 0\nNotable Passive Skills in Radius also grant 6% increased Attack Speed\nSmall Passive Skills in Radius also grant 3% increased Physical Damage'; e.job(x.job, 65); const was = now();
+  const l = e.ask({ cmd: 'weigh', raws: [RAW], set }).items[0].tries.filter(t => t.f && !t.f.err); assert.ok(l.length, 'a socket to put it in'); calcSame(now(), was, 'after weighing');
+  for (const t of l.slice(0, 2)) { assert.ok(t.f.d > was.d * 1.03, `${t.slot}: ${t.f.d}`); calcSame(e.ask({ cmd: 'change', set, items: { [t.slot]: RAW } }).now, t.f, t.slot); e.ask({ cmd: 'change', set, items: { [t.slot]: '' } }); calcSame(now(), was, 'taken out'); }
+});
+
+test('calculator: without Giant\u2019s Blood the off hand comes off beside a two-handed weapon, in every quick look too', async () => {
+  const xml = fs.readFileSync(path.join(__dirname, 'own-character.xml'), 'utf8'), e = await calcEngine(), o = e.job({ xml }, '00').own, G = e.ask({ cmd: 'tree' }).nodes.find(n => n.n === 'Giant\u2019s Blood' || n.n === "Giant's Blood"); assert.ok(G);
+  const has = o.ids.map(i => +String(i).split(':')[0]).includes(G.id), set = has ? o.ids : o.ids.concat(G.id), bare = set.filter(i => +String(i).split(':')[0] !== G.id), now = s => e.ask({ cmd: 'eval', sets: [s] })[0], SHIELD = 'Rarity: RARE\nDoom Wall\nBlacksteel Tower Shield\nImplicits: 0\n+100 to maximum Life';
+  if (!has) return; // only a character that came with it can hold both
+  const on = e.ask({ cmd: 'change', set, items: { 'Weapon 2': SHIELD } }); assert.ok(!on.bad, on.bad); const both = now(set), quick = now(bare); assert.ok(quick.ehp < both.ehp); const real = e.ask({ cmd: 'change', set: bare }); assert.deepStrictEqual([].concat(real.cleared), ['Weapon 2']); calcSame(real.now, quick, 'really taken off');
 });

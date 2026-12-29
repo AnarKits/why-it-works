@@ -156,6 +156,7 @@ function build(opts) {
   for (const [slug, t] of Object.entries(tried.items)) for (const u of t.on || []) if (!statusOf.has(u.slug)) throw new Error(`data/uniques-tried.json: ${slug} names ${u.slug}, which has no page.`);
   const bestOf = slug => { const t = tried.items[slug]; if (!t || !t.on) return null; const all = t.on.slice(0, 1).concat(Object.values(t.low || {}).map(w => w.top)).map(u => u.gain); return all.length ? Math.max(...all) : null; };
 
+  const others = readJson(path.join(dataDir, 'others.json')); // skills with no page, that the calculator can still start from
   // the names: a name counts as worked out here only if its page was really made
   const names = namesFile.names.map(n => {
     const made = statusOf.has(n.slug);
@@ -165,6 +166,7 @@ function build(opts) {
     if (bestOf(n.slug)) out.best = bestOf(n.slug);
     else if (!made && tried.items[n.slug] && tried.items[n.slug].on) out.tried = true;
     if (made) out.status = statusOf.get(n.slug);
+    else if (others[n.slug]) out.calc = true;
     else if (n.usedOn && usedOn(n.usedOn).length) out.usedOn = usedOn(n.usedOn);
     return out;
   });
@@ -215,8 +217,9 @@ function build(opts) {
   // what the site says about each skill's scores is the same here as on its own page
   const calc = site.calc;
   for (const k of Object.keys(ratings.skills)) if (!calc[k]) throw new Error(`data/calc.json has no ${k}: run tools/calc/skills.py`);
-  write(path.join(calcDir, 'skills.json'), JSON.stringify(calc));
-  write(path.join(outDir, 'calculator.html'), calcPage(calc));
+  write(path.join(calcDir, 'skills.json'), JSON.stringify(Object.assign({}, others, calc)));
+  write(path.join(calcDir, 'uniques.json'), JSON.stringify(readJson(path.join(dataDir, 'unique-items.json'))));
+  write(path.join(outDir, 'calculator.html'), calcPage(calc, others));
   write(path.join(outDir, 'jewels.html'), jewelsPage(jewelRows, pages));
 
   write(path.join(outDir, 'index.html'), homePage(site));
