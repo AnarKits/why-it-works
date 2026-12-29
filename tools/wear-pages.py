@@ -69,11 +69,18 @@ def pieces(d):
     return o
 
 
+def rares(slug, d):
+    """A build that rests on a unique item (its job says ownJob) names it: there are no lines to look for on that piece."""
+    job = json.load(open(f'{ROOT}/tools/sums/builds/{slug}.json'))
+    if job.get('ownJob'): d['pieces'] = {k: v for k, v in d['pieces'].items() if not job['levels']['65']['items'].get(k, '').startswith('Rarity: UNIQUE')}
+    return d
+
+
 if __name__ == '__main__':
     out = {}
     for name in sorted(os.listdir(ROOT + '/data/sums/wear')):
         d = json.load(open(f'{ROOT}/data/sums/wear/{name}')); out[d['id']] = pieces(d)
     at = ROOT + '/data/sums/builds/wear'  # builds with a tree of their own: ranked on that tree
-    own = {n[:-5]: pieces(json.load(open(f'{at}/{n}'))) for n in sorted(os.listdir(at))}
+    own = {n[:-5]: pieces(rares(n[:-5], json.load(open(f'{at}/{n}')))) for n in sorted(os.listdir(at))}
     json.dump({'level': 65, 'skills': out, 'builds': own}, open(ROOT + '/data/wear.json', 'w', encoding='utf8'), separators=(',', ':'), ensure_ascii=False)
     print(len(out), 'skills')

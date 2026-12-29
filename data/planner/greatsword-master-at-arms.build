@@ -1,0 +1,668 @@
+{
+ "name": "Two-sword Master at Arms: full tree",
+ "author": "Why it works",
+ "description": "Duelist. 88 passive points, all you have at level 65: damage and staying alive counted the same, in the order to take them. Worked out with Path of Building, not yet played. No ascendancy passives and no keystones are in it.",
+ "passives": [
+  {
+   "id": "projectiles18",
+   "level_interval": [
+    2,
+    100
+   ]
+  },
+  {
+   "id": "projectiles19",
+   "level_interval": [
+    5,
+    100
+   ]
+  },
+  {
+   "id": "projectiles20",
+   "level_interval": [
+    5,
+    100
+   ]
+  },
+  {
+   "id": "projectiles21_",
+   "level_interval": [
+    5,
+    100
+   ]
+  },
+  {
+   "id": "armour_and_evasion2",
+   "level_interval": [
+    16,
+    100
+   ]
+  },
+  {
+   "id": "strength34",
+   "level_interval": [
+    16,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "strength33_",
+   "level_interval": [
+    16,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "strength32",
+   "level_interval": [
+    16,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "strength35",
+   "level_interval": [
+    16,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "strength36",
+   "level_interval": [
+    16,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "two_handed7",
+   "level_interval": [
+    16,
+    100
+   ]
+  },
+  {
+   "id": "two_handed5_",
+   "level_interval": [
+    16,
+    100
+   ]
+  },
+  {
+   "id": "two_handed6",
+   "level_interval": [
+    16,
+    100
+   ]
+  },
+  {
+   "id": "two_handed20",
+   "level_interval": [
+    16,
+    100
+   ]
+  },
+  {
+   "id": "two_handed17",
+   "level_interval": [
+    16,
+    100
+   ]
+  },
+  {
+   "id": "two_handed18",
+   "level_interval": [
+    16,
+    100
+   ]
+  },
+  {
+   "id": "strength31",
+   "level_interval": [
+    29,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "strength86",
+   "level_interval": [
+    29,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "strength27",
+   "level_interval": [
+    29,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "strength24_",
+   "level_interval": [
+    29,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "strength23",
+   "level_interval": [
+    29,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "strength22",
+   "level_interval": [
+    29,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "strength21",
+   "level_interval": [
+    29,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "strength15",
+   "level_interval": [
+    29,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "attributes32",
+   "level_interval": [
+    29,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "attributes48",
+   "level_interval": [
+    29,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "strength68",
+   "level_interval": [
+    29,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "strength67",
+   "level_interval": [
+    29,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "attributes71",
+   "level_interval": [
+    29,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "strength69",
+   "level_interval": [
+    29,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "strength70",
+   "level_interval": [
+    29,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "passive_keystone_giants_blood",
+   "level_interval": [
+    29,
+    100
+   ]
+  },
+  {
+   "id": "slow_attacks2_",
+   "level_interval": [
+    33,
+    100
+   ]
+  },
+  {
+   "id": "slow_attacks3",
+   "level_interval": [
+    33,
+    100
+   ]
+  },
+  {
+   "id": "slow_attacks5",
+   "level_interval": [
+    33,
+    100
+   ]
+  },
+  {
+   "id": "slow_attacks10",
+   "level_interval": [
+    33,
+    100
+   ]
+  },
+  {
+   "id": "two_handed1",
+   "level_interval": [
+    34,
+    100
+   ]
+  },
+  {
+   "id": "two_handed2",
+   "level_interval": [
+    34,
+    100
+   ]
+  },
+  {
+   "id": "two_handed3",
+   "level_interval": [
+    34,
+    100
+   ]
+  },
+  {
+   "id": "two_handed4",
+   "level_interval": [
+    34,
+    100
+   ]
+  },
+  {
+   "id": "two_handed8",
+   "level_interval": [
+    34,
+    100
+   ]
+  },
+  {
+   "id": "strength19",
+   "level_interval": [
+    40,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "melee19",
+   "level_interval": [
+    40,
+    100
+   ]
+  },
+  {
+   "id": "melee56",
+   "level_interval": [
+    40,
+    100
+   ]
+  },
+  {
+   "id": "melee55",
+   "level_interval": [
+    40,
+    100
+   ]
+  },
+  {
+   "id": "melee54",
+   "level_interval": [
+    40,
+    100
+   ]
+  },
+  {
+   "id": "marauder_brute_notable1",
+   "level_interval": [
+    40,
+    100
+   ]
+  },
+  {
+   "id": "two_handed13",
+   "level_interval": [
+    41,
+    100
+   ]
+  },
+  {
+   "id": "melee57",
+   "level_interval": [
+    42,
+    100
+   ]
+  },
+  {
+   "id": "glory17_",
+   "level_interval": [
+    43,
+    100
+   ]
+  },
+  {
+   "id": "strength37",
+   "level_interval": [
+    47,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "dexterity30_",
+   "level_interval": [
+    47,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "dexterity69",
+   "level_interval": [
+    47,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "dual_wielding2",
+   "level_interval": [
+    47,
+    100
+   ]
+  },
+  {
+   "id": "dual_wielding1",
+   "level_interval": [
+    47,
+    100
+   ]
+  },
+  {
+   "id": "dual_wielding5",
+   "level_interval": [
+    47,
+    100
+   ]
+  },
+  {
+   "id": "dual_wielding9",
+   "level_interval": [
+    47,
+    100
+   ]
+  },
+  {
+   "id": "dual_wielding8",
+   "level_interval": [
+    47,
+    100
+   ]
+  },
+  {
+   "id": "melee23_",
+   "level_interval": [
+    50,
+    100
+   ]
+  },
+  {
+   "id": "melee24_",
+   "level_interval": [
+    50,
+    100
+   ]
+  },
+  {
+   "id": "melee37_",
+   "level_interval": [
+    50,
+    100
+   ]
+  },
+  {
+   "id": "projectiles4__",
+   "level_interval": [
+    52,
+    100
+   ]
+  },
+  {
+   "id": "projectiles28_",
+   "level_interval": [
+    52,
+    100
+   ]
+  },
+  {
+   "id": "melee21",
+   "level_interval": [
+    53,
+    100
+   ]
+  },
+  {
+   "id": "projectiles6__",
+   "level_interval": [
+    54,
+    100
+   ]
+  },
+  {
+   "id": "projectiles7",
+   "level_interval": [
+    54,
+    100
+   ]
+  },
+  {
+   "id": "strength65_",
+   "level_interval": [
+    61,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "strength64",
+   "level_interval": [
+    61,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "attributes5",
+   "level_interval": [
+    61,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "attributes70",
+   "level_interval": [
+    61,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "attributes84",
+   "level_interval": [
+    61,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "strength48",
+   "level_interval": [
+    61,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "melee11",
+   "level_interval": [
+    61,
+    100
+   ]
+  },
+  {
+   "id": "melee10",
+   "level_interval": [
+    61,
+    100
+   ]
+  },
+  {
+   "id": "melee33",
+   "level_interval": [
+    61,
+    100
+   ]
+  },
+  {
+   "id": "melee12",
+   "level_interval": [
+    61,
+    100
+   ]
+  },
+  {
+   "id": "attributes15",
+   "level_interval": [
+    64,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "attributes16",
+   "level_interval": [
+    64,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "strength54",
+   "level_interval": [
+    64,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "physical26",
+   "level_interval": [
+    64,
+    100
+   ]
+  },
+  {
+   "id": "physical28",
+   "level_interval": [
+    64,
+    100
+   ]
+  },
+  {
+   "id": "physical29",
+   "level_interval": [
+    64,
+    100
+   ]
+  },
+  {
+   "id": "physical37",
+   "level_interval": [
+    64,
+    100
+   ]
+  },
+  {
+   "id": "aftershock12",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "armour_and_evasion30_",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "armour_and_evasion32",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "armour_and_evasion34",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "armour_and_evasion29",
+   "level_interval": [
+    65,
+    100
+   ]
+  }
+ ],
+ "skills": [
+  {
+   "id": "Metadata/Items/Gems/SkillGemEviscerate",
+   "support_skills": [
+    "Metadata/Items/Gems/SupportGemBrutalityTwo",
+    "Metadata/Items/Gems/SupportGemBullseye",
+    "Metadata/Items/Gems/SupportGemChaosInfusion",
+    "Metadata/Items/Gems/SupportGemCloseCombat",
+    "Metadata/Items/Gems/SupportGemMartialTempo"
+   ]
+  }
+ ]
+}

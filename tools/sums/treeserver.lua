@@ -50,7 +50,9 @@ local function lines(text) local l=build.configTab.configSets[build.configTab.ac
 if not OWN then
 for id,cl in pairs(build.spec.tree.classes) do if cl.name==J.class then build.spec:SelectClass(id) end end
 build.characterLevel=tonumber(os.getenv("WIW_LEVEL") or lv) build.characterLevelAutoMode=false
-build.configTab.input.customMods=table.concat(L.mods or {},"\n").."\n+135% to all Elemental Resistances" build.configTab.input.enemyLevel=build.characterLevel
+-- two big swords in a job of our own: Path of Building drops the second as it loads unless something allows it. Trees without the passive have it taken off again below ("GIANT")
+local PAIR=not OWN and L.items and L.items["Weapon 2"] and (L.items["Weapon 2"]:match("sword") or L.items["Weapon 2"]:match("Longsword")) and "\nYou can wield Two-Handed Axes, Maces and Swords in one hand" or ""
+build.configTab.input.customMods=table.concat(L.mods or {},"\n").."\n+135% to all Elemental Resistances"..PAIR build.configTab.input.enemyLevel=build.characterLevel
 for k,v in pairs(J.config or {}) do build.configTab.input[k]=v end build.configTab:BuildModList()
 end
 local function refresh() build.buildFlag=true runCallback("OnFrame") end
@@ -81,6 +83,7 @@ for _,st in ipairs(J.steps) do if st.kind=="support" then t=t.."\n"..st.name.." 
 wipeTable(build.skillsTab.socketGroupList) build.skillsTab:PasteSocketGroup(t) for _,g in ipairs(also) do build.skillsTab:PasteSocketGroup(g) end
 if J.part then pickPart(build.skillsTab.socketGroupList[1].gemList[1],J.part) end build.skillsTab.socketGroupList[1].mainActiveSkill=J.k or 1 -- "k": which of the skills one gem holds is counted
 build.mainSocketGroup=1 end refresh() refresh()
+if PAIR~="" then equip("Weapon 2",L.items["Weapon 2"]) refresh() refresh() end
 local KEY=OWN and "TotalDPS" or J.measure=="dot" and "TotalDot" or J.measure=="poison" and dofile(here.."poison.lua") or J.measure=="minion" and dofile(here.."minion.lua") or "TotalDPS"
 local calc=build.calcsTab:GetMiscCalculator()
 local T={"Physical","Fire","Cold","Lightning","Chaos"}
@@ -96,7 +99,9 @@ local function over(set,drop) local add,off={}, {} for n in pairs(set or {}) do 
   for _,n in pairs(build.spec.allocNodes) do if not n.ascendancyName and n.type~="ClassStart" and n.type~="AscendClassStart" and not (set and set[n]) then off[n]=true end end
   for n in pairs(drop or {}) do off[n]=true end return add,off end
 -- a two-hander and something in the off hand need Giant's Blood: without it the off hand comes off. Path of Building's own quick look counts both on
-local function handless(set,drop) if not OWN then return false end local a,b=worn("Weapon 1"),worn("Weapon 2") if not (a and b and twoHands(a)) or b.type=="Quiver" then return false end
+-- one of our own jobs with two big swords: the second counts only in a tree that has the passive
+local GIANT if PAIR~="" then for id,n in pairs(build.spec.nodes) do if n.dn=="Giant's Blood" then GIANT=n end end end
+local function handless(set,drop) if not OWN then return GIANT~=nil and twoHands(worn("Weapon 1")) and not (set and set[GIANT]) end local a,b=worn("Weapon 1"),worn("Weapon 2") if not (a and b and twoHands(a)) or b.type=="Quiver" then return false end
   local any=false for _,t in ipairs(build.calcsTab.mainEnv.modDB:Tabulate("FLAG",nil,"GiantsBlood")) do any=true local id=tonumber(tostring(t.mod.source):match("^Tree:(%d+)")) if not id then return false end for n in pairs(set or {}) do if n.id==id and not (drop and drop[n]) then return false end end end return any end
 local function figures(set,wear,drop) if not wear and handless(set,drop) then wear={slot="Weapon 2"} end local add,off=over(set,drop) local ok,o=pcall(calc,{addNodes=add,removeNodes=off,repSlotName=wear and real(wear.slot),repItem=wear and wear.item}) if not ok then return {err=tostring(o)} end
   -- "once" in a job: one hit of it, for a skill whose uses a second nobody can say. "any": a skill whose page we have not made, counted as a whole character's is

@@ -1,0 +1,82 @@
+{
+ "id": "agnar-assassin",
+ "class": "Shadow",
+ "skill": "Eviscerate",
+ "weaponWord": "sword",
+ "levels": {
+  "41": {
+   "gemLevel": 11,
+   "mods": [
+    "+450 to maximum Life",
+    "+150 to maximum Mana",
+    "40% increased Mana Regeneration Rate"
+   ],
+   "items": {
+    "Weapon 1": "Rarity: UNIQUE\nAgnar\nVampiric Longsword\nImplicits: 0\nGrants Skill: Level 11 Fangs of Agnar\nLeeches 10% of Physical Damage as Life\nHits with this Weapon have 3 to 6 Added Cold Damage per Player Level\n+6.5% to Critical Hit Chance\n+15% to Critical Damage Bonus\nHits with this Weapon Penetrate 50% Cold Resistance against Frozen Enemies\n75% increased Immobilisation Buildup\nLife Leech recovers based on your Cold damage as well as Physical damage"
+   }
+  },
+  "52": {
+   "gemLevel": 13,
+   "mods": [
+    "+650 to maximum Life",
+    "+225 to maximum Mana",
+    "40% increased Mana Regeneration Rate"
+   ],
+   "items": {
+    "Weapon 1": "Rarity: UNIQUE\nAgnar\nVampiric Longsword\nImplicits: 0\nGrants Skill: Level 13 Fangs of Agnar\nLeeches 10% of Physical Damage as Life\nHits with this Weapon have 3 to 6 Added Cold Damage per Player Level\n+6.5% to Critical Hit Chance\n+15% to Critical Damage Bonus\nHits with this Weapon Penetrate 50% Cold Resistance against Frozen Enemies\n75% increased Immobilisation Buildup\nLife Leech recovers based on your Cold damage as well as Physical damage"
+   }
+  },
+  "65": {
+   "gemLevel": 14,
+   "mods": [
+    "+900 to maximum Life",
+    "+300 to maximum Mana",
+    "40% increased Mana Regeneration Rate"
+   ],
+   "items": {
+    "Weapon 1": "Rarity: UNIQUE\nAgnar\nVampiric Longsword\nImplicits: 0\nGrants Skill: Level 14 Fangs of Agnar\nLeeches 10% of Physical Damage as Life\nHits with this Weapon have 3 to 6 Added Cold Damage per Player Level\n+6.5% to Critical Hit Chance\n+15% to Critical Damage Bonus\nHits with this Weapon Penetrate 50% Cold Resistance against Frozen Enemies\n75% increased Immobilisation Buildup\nLife Leech recovers based on your Cold damage as well as Physical damage"
+   }
+  }
+ },
+ "steps": [
+  {
+   "kind": "item",
+   "slot": "Weapon 1",
+   "name": "Agnar",
+   "id": "weapon"
+  },
+  {
+   "kind": "support",
+   "name": "Elemental Penetration"
+  },
+  {
+   "kind": "support",
+   "name": "Chaos Attunement"
+  },
+  {
+   "kind": "support",
+   "name": "Elemental Armament II"
+  },
+  {
+   "kind": "support",
+   "name": "Cold Attunement"
+  },
+  {
+   "kind": "passive",
+   "name": "Concussive Attack"
+  },
+  {
+   "kind": "passive",
+   "name": "Careful Planning"
+  },
+  {
+   "kind": "support",
+   "name": "Heightened Accuracy I"
+  }
+ ],
+ "config": {
+  "useFrenzyCharges": true
+ },
+ "perUse": true,
+ "ownJob": true
+}

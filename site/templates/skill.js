@@ -184,7 +184,7 @@ ${prices ? `<p>${esc(prices)}</p>` : ''}</div>
 function factsPanel(page, L, ctx) {
   const facts = page.byLevel[L].facts || [];
   if (!facts.length) return '';
-  return panel(`l${L}-facts`, page.name, lvRows(facts.map(f => [f[0], P.rich(f[1], ctx)])), { cls: 'facts' });
+  return panel(`l${L}-facts`, W.factsHead, lvRows(facts.map(f => [f[0], P.rich(f[1], ctx)])), { cls: 'facts', fold: true });
 }
 
 function fixesPanel(page, L, top, ctx) {
@@ -255,7 +255,7 @@ function wearPanel(page, L, ctx, best, own) {
     if (lines65 && lines65.length) {
       return `<tr><th scope="row">${esc(g.label)}</th><td class="wear-look" colspan="2">${g.slot === 'weapon' ? `<span class="wear-text">${esc(g.text)}</span>` : ''}${lineRows(lines65)}${g.sub && g.slot !== 'weapon' ? `<span class="wear-sub">${P.rich(g.sub, ctx)}</span>` : ''}</td><td class="wear-link">${trade ? P.outLink(trade.url, trade.label, 'out trade') : ''}</td></tr>`;
     }
-    const again = ranked && g.slot === 'ring2' && !g.gain && !card;
+    const again = ranked && g.slot === 'ring2' && !g.gain && !card && !g.apart;
     const taken = !trade && !card && !g.gain && g.byLevel !== 'weapon';
     return `<tr${taken ? ' class="is-taken"' : ''}><th scope="row">${esc(g.label)}</th>` +
       `<td class="wear-look"><span class="wear-text">${again ? esc(W.WEAR.second) : text}</span>${lines}${g.sub ? `<span class="wear-sub">${P.rich(g.sub, ctx)}</span>` : ''}</td>` +
@@ -326,8 +326,8 @@ function readingBlock(page, L, top) {
 function onThisPage(page, L, has) {
   const tried = page.uniques && page.uniques[L];
   const links = [
-    has.fixes && [`l${L}-fixes`, W.fixes], has.ends && ['ends', W.endsUp], has.tree && ['tree', W.tree], page.full && ['full', W.FULL.link],
-    has.wear && [`l${L}-wear`, W.wear], page.helps && page.helps.rows.length && Number(L) === page.helps.level && [`l${L}-helps`, W.HELPS.head], tried && [`l${L}-uniques`, W.TRIED.head], has.plays && ['plays', W.plays], [`l${L}-sure`, W.sure],
+    has.plays && ['plays', W.plays], has.fixes && [`l${L}-fixes`, W.fixes], has.ends && ['ends', W.endsUp], has.tree && ['tree', W.tree], page.full && ['full', W.FULL.link],
+    has.wear && [`l${L}-wear`, W.wear], page.helps && page.helps.rows.length && Number(L) === page.helps.level && [`l${L}-helps`, W.HELPS.head], tried && [`l${L}-uniques`, W.TRIED.head], [`l${L}-sure`, W.sure],
   ].filter(Boolean);
   return `<nav class="onpage" aria-labelledby="l${L}-onpage-h"><h3 id="l${L}-onpage-h">${esc(W.onThisPage)}</h3><ul>` +
     links.map(l => `<li><a href="#${esc(l[0])}" data-jump="${esc(l[0])}">${esc(l[1])}</a></li>`).join('') + '</ul></nav>';
@@ -369,7 +369,7 @@ function tabsList(page) {
   const T = page.tabs;
   const rows = T.rows.map(t => `<details class="q part"><summary><span>${esc(t.label)}${t.counted ? ` <span class="part-counted">${esc(W.tabs.counted)}</span>` : ''}</span></summary>` +
     `<div class="q-a part-lines">${t.lines.map(l => `<p>${esc(l)}</p>`).join('')}</div></details>`).join('\n');
-  return `<div class="parts"><h3 class="parts-h">${esc(W.tabs.head(T.rows.length))}</h3><p class="parts-note">${esc(W.tabs.note(T.rows.length, T.gemLevel))}</p>\n${rows}</div>`;
+  return `<div class="parts"><p class="parts-note">${esc(W.tabs.note(T.rows.length, T.gemLevel))}</p>\n${rows}</div>`;
 }
 
 function playsPanel(page, ctx) {
@@ -380,7 +380,7 @@ function playsPanel(page, ctx) {
     return `<li class="play"><span class="play-n">${i + 1}</span><span class="play-name">${P.markedName(s.card || s.name, s.name, ctx, { mark: m })}</span><span class="play-text">${P.rich(s.text, ctx)}</span></li>`;
   }).join('');
   const body = `<ol class="plays">${cells}</ol>${pl.note ? `<p class="plays-note">${P.rich(pl.note, ctx)}</p>` : ''}`;
-  return panel('plays', W.plays, body + (page.tabs.rows.length ? tabsList(page) : ''));
+  return panel('plays', W.plays, body);
 }
 
 /* ---------- the page ---------- */
@@ -412,8 +412,8 @@ function skillPage(page, site) {
     return `<section class="level" id="level-${L}" data-level="${L}" data-points="${esc(points)}">
 <h2 class="level-head">${esc(W.levelHead(L))}</h2>
 <div class="main">
+<div class="slot" data-slot="plays"></div>
 ${stepsPanel(page, L, isTop, ctx)}
-${factsPanel(page, L, ctx)}
 ${fixes}
 <div class="slot" data-slot="rated-main"></div>
 <div class="slot" data-slot="alive-main">${alivePanel(page, L, ctx)}</div>
@@ -423,7 +423,8 @@ ${fixes}
 ${wear}
 ${helpsPanel(page, L, ctx)}
 ${uniquesPanel(page, L, ctx)}
-<div class="slot" data-slot="plays"></div>
+<div class="slot" data-slot="parts"></div>
+${factsPanel(page, L, ctx)}
 ${surePanel(page, L, ctx)}
 </div>
 <aside class="rail">
@@ -461,6 +462,7 @@ ${sections}
 <div data-shared="tree">${tree}</div>
 <div data-shared="full">${full}</div>
 <div data-shared="plays">${plays}</div>
+<div data-shared="parts">${page.tabs.rows.length ? panel('parts', W.tabs.head(page.tabs.rows.length), tabsList(page), { fold: true }) : ''}</div>
 </div>
 </div>
 <div class="cards" hidden>

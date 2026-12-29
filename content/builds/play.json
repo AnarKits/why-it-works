@@ -70,6 +70,9 @@
     5,
     4,
     4
+   ],
+   "keystones": [
+    "Giant's Blood"
    ]
   },
   "charged-slash-master-at-arms": {
@@ -1022,7 +1025,7 @@
    ],
    "worst": [
     "Bosses with nothing else to kill",
-    "Without 4,000 Energy Shield"
+    "Low Energy Shield"
    ],
    "scales": [
     "Added Elemental damage",
@@ -1389,7 +1392,12 @@
     "solo": "usual"
    },
    "main": "Rampage",
-   "gems": [],
+   "gems": [
+    "Concentrated Area",
+    "Aftershock I",
+    "Chaos Attunement",
+    "Heightened Accuracy I"
+   ],
    "items": [
     "Polcirkeln",
     "Defiance of Destiny"
@@ -1618,7 +1626,7 @@
     "hard": null,
     "solo": "weak"
    },
-   "main": null,
+   "main": "Spark",
    "gems": [],
    "items": [
     "Call of the Brotherhood"
@@ -1637,7 +1645,7 @@
      "Eviscerate"
     ]
    },
-   "swaps": 0,
+   "swaps": 1,
    "level": 54,
    "best": [
     "Dense packs",
@@ -1675,7 +1683,7 @@
     "hard": "weak",
     "solo": "weak"
    },
-   "main": null,
+   "main": "Eviscerate",
    "gems": [],
    "items": [
     "Agnar",

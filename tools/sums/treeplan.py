@@ -74,7 +74,8 @@ class Plan:
         self.start = next(n['id'] for n in t['nodes'] if n.get('start'))
         at_times = lambda n: any(SKIP and SKIP.search(l) or SOMETIMES.search(l) and not ALWAYS.search(l) and not (not self.far and 'within 2' in l) for l in n.get('sd') or [])
         ok = lambda n: not at_times(n) and n['t'] in ('Normal', 'Notable', 'Keystone', 'Socket') and not n.get('asc') and not n.get('lock')
-        self.V = {i for i, n in self.N.items() if ok(n) and (a.keystones or n['t'] != 'Keystone')}
+        mine = {s['name'] for s in json.load(open(self.job))['steps'] if s['kind'] == 'passive'}  # a keystone the steps themselves take is always in play
+        self.V = {i for i, n in self.N.items() if ok(n) and (a.keystones or n['t'] != 'Keystone' or n['n'] in mine)}
         self.adj = {i: {j for j in self.N[i]['l'] if j in self.V or j == self.start} for i in self.V}
         for i in list(self.V):
             for j in self.adj[i]:

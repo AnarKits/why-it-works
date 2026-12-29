@@ -365,7 +365,7 @@
     {
      "name": "Engage",
      "share": 84,
-     "text": "Stab a Parried enemy to gain Frenzy Charges. Parry first, or hold Greentusk in your off hand: then the first stab leaves the enemy Parried.",
+     "text": "Use it from Weapon Set 2. With Greentusk in the second slot the first stab leaves the enemy Parried, and the next turns that into Frenzy Charges.",
      "early": false
     },
     {
@@ -410,7 +410,6 @@
      "share": null
     }
    ],
-   "weapon": "Two two-handed swords, with Greentusk in the other Weapon Set",
    "older": {
     "kept": false,
     "text": "None to look for. The Duelist class was added in 1.0, so nobody could play this before.",
@@ -478,7 +477,17 @@
       "Parried lasts 2 seconds by default."
      ]
     ]
-   }
+   },
+   "sets": [
+    {
+     "has": "Two two-handed swords",
+     "for": "Eviscerate"
+    },
+    {
+     "has": "A one-handed sword, and Greentusk in the second slot",
+     "for": "Engage"
+    }
+   ]
   },
   {
    "slug": "dagger-chayula",
@@ -719,7 +728,7 @@
     }
    ],
    "nodes": [],
-   "weapon": "A sceptre and a shield",
+   "weapon": "A sceptre and a shield, or a sword if you fight too",
    "older": {
     "kept": false,
     "text": "None to look for. The Duelist class was added in 1.0, so nobody could play this before.",
@@ -1332,7 +1341,19 @@
     {
      "name": "Charged Staff",
      "share": 43,
-     "text": "Spends your Power Charges to add Lightning damage and a shockwave to your attacks. Killing Palm gives a charge for each enemy it finishes off, so a lone boss gives none.",
+     "text": "Spends your Power Charges to add Lightning damage and a shockwave to your attacks.",
+     "early": false
+    },
+    {
+     "name": "Killing Palm",
+     "share": null,
+     "text": "Finishes off weak enemies and gives you a Power Charge for each.",
+     "early": false
+    },
+    {
+     "name": "Tempest Bell",
+     "share": null,
+     "text": "For bosses. Land 4 hits with other skills, drop the bell, then hit the bell.",
      "early": false
     }
    ],
@@ -1464,7 +1485,6 @@
      "share": null
     }
    ],
-   "weapon": "A two-handed sword, with two swords in the other Weapon Set",
    "older": null,
    "missing": [
     "Its damage with the ascendancy",
@@ -1472,7 +1492,17 @@
    ],
    "uniques": [],
    "caution": null,
-   "sums": false
+   "sums": false,
+   "sets": [
+    {
+     "has": "A two-handed sword",
+     "for": "Charged Slash"
+    },
+    {
+     "has": "Two swords",
+     "for": "Eviscerate"
+    }
+   ]
   },
   {
    "slug": "glacial-lance-tactician",
@@ -1525,7 +1555,6 @@
      "share": null
     }
    ],
-   "weapon": "Two swords in one Weapon Set, a spear in the other",
    "older": null,
    "missing": [
     "Its damage",
@@ -1533,7 +1562,17 @@
    ],
    "uniques": [],
    "caution": null,
-   "sums": false
+   "sums": false,
+   "sets": [
+    {
+     "has": "A spear",
+     "for": "Glacial Lance"
+    },
+    {
+     "has": "A one-handed sword, and Greentusk in the second slot",
+     "for": "Engage"
+    }
+   ]
   },
   {
    "slug": "shield-wall-warbringer",
@@ -1606,8 +1645,9 @@
    "weapon": "A one-handed mace and a big shield",
    "older": null,
    "missing": [
-    "What a slam adds to the blast",
-    "What the warcries add"
+    "The double blast you get for breaking the wall yourself",
+    "What the warcries add",
+    "Where the Rage for Rageforged II comes from"
    ],
    "uniques": [],
    "caution": null
@@ -1670,7 +1710,6 @@
      "share": null
     }
    ],
-   "weapon": "A crossbow, with a sceptre in the other Weapon Set",
    "older": null,
    "missing": [
     "Its damage",
@@ -1679,7 +1718,17 @@
    ],
    "uniques": [],
    "caution": null,
-   "sums": false
+   "sums": false,
+   "sets": [
+    {
+     "has": "A crossbow",
+     "for": null
+    },
+    {
+     "has": "A sceptre",
+     "for": null
+    }
+   ]
   },
   {
    "slug": "plants-oracle",
@@ -1899,7 +1948,6 @@
      "share": null
     }
    ],
-   "weapon": "Traps in one Weapon Set, two daggers in the other",
    "older": null,
    "missing": [
     "Its damage",
@@ -1907,7 +1955,17 @@
    ],
    "uniques": [],
    "caution": null,
-   "sums": false
+   "sums": false,
+   "sets": [
+    {
+     "has": "Traps",
+     "for": "Shrapnel Trap"
+    },
+    {
+     "has": "Two daggers",
+     "for": "Shroud"
+    }
+   ]
   },
   {
    "slug": "poisonburst-chayula",
@@ -1990,13 +2048,13 @@
     {
      "name": "Rampage",
      "share": null,
-     "text": "You charge as a bear and slam the ground with every step. It uses up Rage and gains none, so take Furious Wellspring: Rage then comes back by itself.",
+     "text": "You charge as a bear and slam the ground with every step. It eats Rage, and Furious Wellspring fills it again.",
      "early": false
     },
     {
      "name": "Lunar Assault",
      "share": null,
-     "text": "Freeze one enemy with it first. With Bhatair’s Vengeance in it, that gives you Cold damage for 15 seconds.",
+     "text": "Freeze one enemy with it first. With Bhatair’s Vengeance in it, that gives you Cold damage for 15 seconds: the more Rage you have, the more Cold.",
      "early": false
     },
     {
@@ -2022,7 +2080,8 @@
    "older": null,
    "missing": [
     "What the freeze and Bhatair’s Vengeance add",
-    "How long your Rage lasts in a real map"
+    "How long your Rage lasts in a real map",
+    "Whether Rage comes back while you run, or only between runs"
    ],
    "uniques": [],
    "caution": null
@@ -2197,12 +2256,12 @@
    "weapon": "A staff or a wand",
    "older": null,
    "missing": [
-    "Its damage",
-    "A full tree and gear of our own"
+    "Which ascendancy passives to take",
+    "Every spark but one: we count one of the seven",
+    "The Comets that Cast on Elemental Ailment drops"
    ],
    "uniques": [],
-   "caution": null,
-   "sums": false
+   "caution": null
   },
   {
    "slug": "agnar-assassin",
@@ -2217,7 +2276,7 @@
     {
      "name": "Engage",
      "share": null,
-     "text": "The first stab leaves the enemy Parried, because of Greentusk. The next one turns that into Frenzy Charges.",
+     "text": "Use it from Weapon Set 2. The first stab leaves the enemy Parried, because of Greentusk. The next one turns that into Frenzy Charges.",
      "early": false
     },
     {
@@ -2228,15 +2287,24 @@
     }
    ],
    "nodes": [],
-   "weapon": "Agnar, with Greentusk in the off hand",
    "older": null,
    "missing": [
-    "Its damage",
-    "A full tree and gear of our own"
+    "Which ascendancy passives to take",
+    "What it does to a Frozen boss, which is where it is strongest",
+    "How fast you earn Frenzy Charges"
    ],
    "uniques": [],
    "caution": null,
-   "sums": false
+   "sets": [
+    {
+     "has": "Agnar",
+     "for": "Eviscerate"
+    },
+    {
+     "has": "A one-handed sword, and Greentusk in the second slot",
+     "for": "Engage"
+    }
+   ]
   },
   {
    "slug": "cyclone-master-at-arms",
@@ -2263,7 +2331,7 @@
     {
      "name": "Engage",
      "share": null,
-     "text": "For bosses. With Greentusk in the off hand it leaves the enemy Parried.",
+     "text": "For bosses. From Weapon Set 2, Greentusk makes it leave the enemy Parried.",
      "early": false
     },
     {
@@ -2296,7 +2364,6 @@
      "share": null
     }
    ],
-   "weapon": "Two swords, with Greentusk in the off hand of another Weapon Set",
    "older": {
     "kept": false,
     "text": "None to look for. The Duelist class was added in 1.0, so nobody could play this before.",
@@ -2309,7 +2376,17 @@
     "Staying alive in maps"
    ],
    "uniques": [],
-   "caution": "The guide levels with Charged Slash and changes over only once Greentusk, Wake of Destruction and Ancestral Call are in hand."
+   "caution": "The guide levels with Charged Slash and changes over only once Greentusk, Wake of Destruction and Ancestral Call are in hand.",
+   "sets": [
+    {
+     "has": "Two swords",
+     "for": "Cyclone"
+    },
+    {
+     "has": "A one-handed sword, and Greentusk in the second slot",
+     "for": "Engage"
+    }
+   ]
   }
  ]
 }

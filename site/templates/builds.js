@@ -86,7 +86,8 @@ function buildPage(b, data, site, pages) {
   const near = (b.near ? b.near.slugs : []).map(s => pages.find(p => p.slug === s)).filter(Boolean);
   const gemsOf = p => p.steps.filter(s => s.kind === 'support' && !s.optional).map(s => { ctx.words[s.name] = ctx.words[s.name] || p.words[s.name]; return s.name; });
   const lead1 = first, leadPage = worked.find(p => p.name === lead1);
-  const gems = Y.gems.length ? Y.gems : leadPage ? gemsOf(leadPage) : [];
+  if (b.own) Object.keys(b.own.words).forEach(k => { ctx.words[k] = ctx.words[k] || b.own.words[k]; });
+  const gems = Y.gems.length ? Y.gems : b.own && b.own.gems ? b.own.gems : leadPage ? gemsOf(leadPage) : [];
   const skill = x => {
     const page = worked.find(p => p.name === x.name);
     const link = page ? ` <a href="${esc(page.slug)}.html">${esc(B.toSteps)}</a>` : MIN_OF[x.name] && MIN_OF[x.name] === who ? ` <a href="#give">${esc(W.MINIONS[who].giveHead)}</a>` : '';
@@ -96,13 +97,16 @@ function buildPage(b, data, site, pages) {
   };
   const picks = [...new Set(b.nodes.map(x => x.name).concat(b.parts.filter(x => x.from && !x.from.item).map(x => x.from.name)))];
   const items = [...new Set(Y.items.concat(b.uniques.map(u => u.name)))];
-  const facts = [[B.cls, esc(`${b.cls}, ${b.asc}`)], [B.weapon, esc(b.weapon)], [B.scales, esc(Y.scales.join(', '))], [B.lives, esc(Y.lives.join(', '))],
+  // you wear one helmet: two of a kind are a choice, not a pair (you have two hands and two ring fingers)
+  const two = /^(Ring|One Hand|Dagger)/, worn = [], slot = b.slots || {}, keys = Y.keystones || [];
+  items.forEach(n => { const g = slot[n] && !two.test(slot[n]) && worn.find(x => slot[x[0]] === slot[n]); if (g) g.push(n); else worn.push([n]); });
+  const facts = [[B.cls, esc(`${b.cls}, ${b.asc}`)], ...(b.sets ? b.sets.map((x, i) => [B.set(i + 1), `${esc(x.has)}${x.for ? `<span class="set-for">${esc(B.setFor(x.for))}</span>` : ''}`]) : [[B.weapon, esc(b.weapon)]]), [B.scales, esc(Y.scales.join(', '))], [B.lives, esc(Y.lives.join(', '))],
     [B.cost, esc(price(r))], Y.level && [B.ready, esc(B.readyAt(Y.level))], b.pct && [B.popular, esc(B.share(b.pct, b.asc))], Y.ladder && Y.ladder.top && [B.top, esc(B.tops[Y.ladder.top])]].filter(Boolean);
   const line = (head, body) => `<div><dt>${esc(head)}</dt><dd>${body}</dd></div>`;
 
   // the sums behind it, folded away
   const top = p => Math.max(...Object.keys(p.byLevel).map(Number));
-  const steps = (who ? [] : worked).map(p => {
+  const steps = (who ? [] : worked.filter(p => !(b.own && b.own.gems && p.name === b.own.skill))).map(p => { // not the skill's own steps, where this build wears other things
     const L = p.byLevel[top(p)], core = p.steps.map((s, i) => ({ s, r: L.rows[i] })).filter(x => !x.s.optional);
     const uniq = p.uniques['65'].rows.slice(0, 3).map(u => { ctx.words[u.name] = p.words[u.name]; return `<span class="build-item">${nameOf(u.name, '')} ${esc(u.gain)}</span>`; }).join('');
     const own = p.class === b.cls, F = own ? p.full : null, best = F && F.plans.find(x => x.by);
@@ -111,10 +115,16 @@ function buildPage(b, data, site, pages) {
     const names = kind => core.filter(x => x.s.kind === kind).map(x => x.s.name).join(', ');
     return `<div class="build-steps"><h3><a href="${esc(p.slug)}.html">${esc(p.name)}</a></h3>
 <p>${esc((p.burst ? B.fromToBurst : B.fromTo)(P.dmg(core[0].r.dps), P.dmg(core[core.length - 1].r.dps), top(p), p.burst, p.given))}${own ? '' : ` ${esc(B.otherClass(p.class, b.cls))}`}</p>
-<dl class="lv">${line(B.supports, esc(names('support')))}${line(B.passives, esc(names('passive')))}${uniq ? line(B.uniques, uniq) : ''}${tree ? line(W.FULL.link, tree) : ''}${jewel ? line(B.jewel, jewel) : ''}</dl></div>`;
+<dl class="lv">${line(B.oursGems, esc(names('support')))}${line(B.passives, esc(names('passive')))}${uniq ? line(B.uniques, uniq) : ''}${tree ? line(W.FULL.link, tree) : ''}${jewel ? line(B.jewel, jewel) : ''}</dl></div>`;
   }).join('\n');
   if (worked[0]) Object.keys(worked[0].words).forEach(k => { ctx.words[k] = ctx.words[k] || worked[0].words[k]; });
   const own = b.own && worked[0] && worked[0].name === b.own.skill ? Object.assign({}, worked[0], { slug: b.slug, class: b.cls, full: b.own.full, byLevel: Object.assign({}, worked[0].byLevel, { 65: Object.assign({}, worked[0].byLevel['65'], { gearTrade: Object.assign({}, worked[0].byLevel['65'].gearTrade, b.own.gearTrade) }) }) }) : null;
+  // a build that rests on unique items names them where the skill's own page asks for a rare
+  if (own && b.own.holds) {
+    own.byLevel[65].gearTrade = Object.assign({}, own.byLevel[65].gearTrade);
+    own.gear = own.gear.map(g => { const h = b.own.holds[g.slot]; if (b.own.pair && g.slot === 'offhand') return { slot: g.slot, label: B.secondSlot, text: B.sameAgain, trade: own.byLevel[65].weapon && own.byLevel[65].weapon.trade }; if (!h) return g.slot === 'ring2' && b.own.holds.ring1 ? Object.assign({}, g, { apart: true }) : g;
+      own.byLevel[65].gearTrade[g.slot] = h.trade; return { slot: g.slot, label: g.label, text: h.name, card: h.name }; });
+  }
   if (own) Object.keys(b.own.words).forEach(k => { ctx.words[k] = ctx.words[k] || b.own.words[k]; });
   const full = !own && !sums && !(worked[0] && worked[0].name === first) ? '' : who ? MIN.planPanels(site, who, ctx) : own ? fullPanel(own, ctx, { build: true }) : worked[0] && worked[0].class === b.cls ? fullPanel(worked[0], ctx, { build: true }) : '';
   // the gear is ranked on the same tree, so it shows only where that tree does
@@ -137,11 +147,11 @@ function buildPage(b, data, site, pages) {
 <dl class="glance-facts">${facts.map(f => line(f[0], f[1])).join('')}</dl>
 </section>
 ${panel('build-skills', B.skillsHead, `<ul class="suits">${b.parts.map(skill).join('\n')}</ul>`, b.parts.some(x => x.share) ? B.shareNote(b.plural) : '')}
-${picks.length || items.length ? panel('build-nodes', B.takeHead, `<dl class="lv take">${picks.length ? line(b.asc, chips(picks.map(n => nameOf(n, P.mark('passive'))))) : ''}${items.length ? line(B.items, chips(items.map(n => nameOf(n)))) : ''}</dl>`) : ''}
+${keys.length || picks.length || items.length ? panel('build-nodes', B.takeHead, `<dl class="lv take">${keys.length ? line(B.keystone, chips(keys.map(n => nameOf(n, P.mark('passive'))))) : ''}${picks.length ? line(b.asc, chips(picks.map(n => nameOf(n, P.mark('passive'))))) : ''}${items.length ? line(B.items, chips(worn.map(g => g.map(n => nameOf(n)).join(` <span class="or">${esc(B.or)}</span> `)))) : ''}</dl>`) : ''}
 ${full}
 ${wear}
 ${who ? fold('give-fold', W.MINIONS[who].giveHead, (who === 'squire' ? MIN.kitPanels(site, { short: true }) : '') + MIN.givePanel(site.setups, who, site, 'give', 5) + `\n<p class="np-out"><a href="${esc(W.MINIONS[who].file)}${who === 'squire' ? '#strength' : ''}">${esc(W.MINIONS.toBuild)}</a></p>`) : ''}
-${fold('build-sums', B.sumsHead, `<div class="sure">${sums ? `<p>${esc(W.RATE.basis)}</p>` : `<p>${esc(B.shapeOnly)}</p>`}${onTree}${notes ? `<ul class="build-notes">${notes}</ul>` : ''}${b.second ? `<h3>${esc(b.second.head)}</h3>${b.second.lines.map(t => `<p>${P.rich(t, ctx)}</p>`).join('')}` : ''}${b.stepsNote ? `<p>${esc(b.stepsNote)}</p>` : ''}</div>${steps}${near.length ? `<div class="sure"><h3>${esc(b.near.head)}</h3><p>${esc(b.near.text)}</p>${near.map(p => `<p><a href="${esc(p.slug)}.html">${esc(p.name)}</a></p>`).join('')}</div>` : ''}`)}
+${fold('build-sums', B.sumsHead, `<div class="sure">${sums ? `<p>${esc(W.RATE.basis)}</p>${own && b.own.gems ? `<p>${esc(`${b.own.skill}: ${B.tree(P.dmg(own.full.plans[0].d), own.full.points, own.burst, own.given)}`)}</p>` : ''}` : `<p>${esc(B.shapeOnly)}</p>`}${onTree}${notes ? `<ul class="build-notes">${notes}</ul>` : ''}${b.second ? `<h3>${esc(b.second.head)}</h3>${b.second.lines.map(t => `<p>${P.rich(t, ctx)}</p>`).join('')}` : ''}${b.stepsNote ? `<p>${esc(b.stepsNote)}</p>` : ''}</div>${steps}${near.length ? `<div class="sure"><h3>${esc(b.near.head)}</h3><p>${esc(b.near.text)}</p>${near.map(p => `<p><a href="${esc(p.slug)}.html">${esc(p.name)}</a></p>`).join('')}</div>` : ''}`)}
 ${fold('build-sure', B.sureHead, `<div class="sure"><p>${esc(Y.guide.length ? B.fromGuide : B.fromUs)}</p>${guides}${b.pct ? `<p>${esc(b.chars ? B.played(b.pct, P.num(b.chars), b.plural, data.source.date) : B.playedPct(b.pct, b.plural, data.source.date))}</p><p>${P.outLink(data.source.url, data.source.name)}</p>` : `<p>${esc(B.noShare)}</p>`}${b.parts.some(x => x.early) ? `<p>${esc(B.early(data.early.date))} ${P.outLink(data.early.url, data.source.name)}</p>` : ''}${Y.ladder ? `<p>${esc(B.ladder)} ${P.outLink(P.NINJA_URL, W.poeNinja)}</p>` : ''}${b.caution ? `<p>${esc(b.caution)}</p>` : ''}<p>${esc(B.missing)}</p><ul class="build-miss">${b.missing.map(m => `<li>${esc(m)}</li>`).join('')}</ul></div>`)}
 </div>
 ${P.cards(ctx)}`;

@@ -1056,7 +1056,7 @@ test('gear: a build whose tree is drawn also says what to wear for it, line by l
     assert.strictEqual(page.includes('id="full"'), page.includes('id="build-wear"') || page.includes('wear-panel'), b.slug);
     if (!first) continue;
     n++;
-    assert.ok(page.includes(P.esc((b.own ? WEAR.builds[b.slug] : WEAR.skills[first.slug]).ring1.top[0][0][0])), b.slug);
+    assert.ok(page.includes(P.esc((b.own ? WEAR.builds[b.slug] : WEAR.skills[first.slug]).belt.top[0][0][0])), b.slug);
   }
   assert.ok(n > 2, `${n} builds`);
 });
@@ -1652,4 +1652,23 @@ test('calculator: the list for the game takes passives in an order the tree allo
   const l = D.order(web, [2], [6, 4, 3, 5]), flat = l.flat(); assert.strictEqual(flat.slice().sort().join(), '3,4,5,6'); assert.strictEqual(l[0].join(), '3,4', 'the way to a big one first');
   const have = new Set([1, 2]), link = (a, b) => list(web.get(a).e).some(x => x[0] === b) || list(web.get(b).e).some(x => x[0] === a); flat.forEach(i => { assert.ok([...have].some(k => link(k, i)), `${i} hangs on nothing yet`); have.add(i); });
   const far = D.order(web, [2], [8, 7, 3]); assert.strictEqual(far.flat().sort().join(), '3,7,8', 'what a jewel lets you take without a way there is still named'); assert.strictEqual(far.loose.slice().sort().join(), '7,8', 'and kept apart, to come after the jewel'); assert.strictEqual(far[far.length - 1], far.loose); assert.ok(!D.order(web, [2], [3]).loose);
+});
+
+test('a build that rests on a unique item names it in the gear list, shows its own gems, and never the steps made for other gear', () => {
+  const mine = BUILDS.builds.filter(b => b.own && b.own.holds);
+  assert.deepStrictEqual(mine.map(b => b.slug).sort(), ['agnar-assassin', 'greatsword-master-at-arms', 'spark-stormweaver']);
+  for (const b of mine.filter(x => x.slug !== 'greatsword-master-at-arms')) {
+    const html = fs.readFileSync(path.join(OUT, `build-${b.slug}.html`), 'utf8'), wear = html.slice(html.indexOf('id="build-wear"')), cards = slugOf => html.includes(`data-card="card-${slugOf}"`);
+    for (const h of Object.values(b.own.holds)) { assert.ok(wear.includes(`>${h.name}</span>`), h.name); assert.ok(h.trade.url && html.includes(h.trade.url.replace(/&/g, '&amp;')), h.name + ' has its search'); }
+    assert.strictEqual(b.own.gems.length, 4);
+    b.own.gems.forEach(g => assert.ok(cards(g.toLowerCase().replace(/[^a-z0-9]+/g, '-')), `${b.slug}: ${g} opens its wording`));
+  }
+});
+
+test('nothing is held that hands can\u2019t hold: sets are named one by one, and two of a kind are a choice', () => {
+  const page = s => fs.readFileSync(path.join(OUT, `build-${s}.html`), 'utf8');
+  const agnar = page('agnar-assassin'); assert.ok(agnar.includes('Weapon Set 1') && agnar.includes('Weapon Set 2') && agnar.includes('Greentusk in the second slot'));
+  const two = page('greatsword-master-at-arms'); assert.ok(two.includes('Giant&#39;s Blood') && two.includes('Second slot'), 'two big swords come with what lets you hold them');
+  assert.strictEqual((page('squire-knight').match(/class="or"/g) || []).length, 2, 'one helmet and one body armour');
+  BUILDS.builds.forEach(b => assert.ok(!/in the off hand|main hand|other Weapon Set/i.test([b.weapon, ...(b.sets || []).map(x => x.has), ...b.parts.map(x => x.text)].join(' ')), b.slug + ' says which Weapon Set'));
 });

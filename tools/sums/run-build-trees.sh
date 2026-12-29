@@ -8,7 +8,10 @@ PY=${WIW_PYTHON:-python3}; C=$WIW_WORK/tree-$B; T=$C/tools/sums; D=$C/data/sums;
 $PY - "$C" "$B" "$SKILL" <<'P'
 import json, sys
 c, slug, skill = sys.argv[1:]; b = next(x for x in json.load(open(f'{c}/data/builds.json'))['builds'] if x['slug'] == slug)
-j = json.load(open(f'{c}/tools/sums/jobs/{skill}.json')); j['id'] = slug; j['class'] = b['cls']; json.dump(j, open(f'{c}/tools/sums/jobs/{slug}.json', 'w'), indent=1)
+import os
+own = f'{c}/tools/sums/builds/{slug}.json'  # a build that rests on a unique item has a job of its own, marked ownJob
+j = json.load(open(own)) if os.path.exists(own) else {}
+j = j if j.get('ownJob') else json.load(open(f'{c}/tools/sums/jobs/{skill}.json')); j['id'] = slug; j['class'] = b['cls']; json.dump(j, open(f'{c}/tools/sums/jobs/{slug}.json', 'w'), indent=1)
 p = json.load(open(f'{c}/data/pages/{skill}.json')); p['class'] = b['cls']; p['name'] = b['name']; json.dump(p, open(f'{c}/data/pages/{slug}.json', 'w'))
 P
 "$T/run.sh" "$B" < /dev/null

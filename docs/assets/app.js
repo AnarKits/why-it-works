@@ -883,7 +883,7 @@
         var want = (!wide.matches && l === lv) ? navSlot : rail;
         if (nav.parentNode !== want) want.appendChild(nav);
       });
-      ['ends', 'tree', 'full', 'plays'].forEach(function (k) {
+      ['ends', 'tree', 'full', 'plays', 'parts'].forEach(function (k) {
         var slot = $('[data-slot="' + k + '"]', lv);
         if (slot && shared[k] && shared[k].parentNode !== slot) slot.appendChild(shared[k]);
       });

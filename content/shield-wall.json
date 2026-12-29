@@ -32,7 +32,7 @@
   ],
   [
    "They leave out",
-   "staying alive, the double blast from a slam, and Accuracy from gear: {last.hitChance} in 100 blasts land"
+   "staying alive, the double blast for breaking the wall yourself, and Accuracy from gear: {last.hitChance} in 100 blasts land"
   ]
  ],
  "steps": [
@@ -205,10 +205,10 @@
      "shape": "gem",
      "type": "physical"
     },
-    "text": "Or slam them down: a slam makes the blast twice as strong. It has its own page."
+    "text": "Or slam them down. It has its own page."
    }
   ],
-  "note": "The numbers count one blast hitting one enemy for each wall you raise, with nothing slammed. Breaking it with a slam doubles that. An enemy close to several pieces of the wall may be hit by more than one, and we haven’t seen that tested."
+  "note": "The numbers count one blast hitting one enemy for each wall you raise, not doubled. The game doubles it when your own skill breaks the wall, a shout or a slam. An enemy close to several pieces of the wall may be hit by more than one, and we haven’t seen that tested."
  },
  "fixes": [
   {
@@ -248,6 +248,6 @@
   "Armour",
   "Accuracy"
  ],
- "counts": "one blast on one enemy for each wall. The doubling from a slam is not in the numbers.",
+ "counts": "one blast on one enemy for each wall. The doubling for breaking it yourself is not in the numbers.",
  "workedOn": "2026-12-29"
 }

@@ -1,0 +1,145 @@
+{
+ "id": "spark-stormweaver",
+ "class": "Sorceress",
+ "skill": "Spark",
+ "levels": {
+  "41": {
+   "gemLevel": 11,
+   "mods": [
+    "+450 to maximum Life",
+    "+150 to maximum Mana",
+    "40% increased Mana Regeneration Rate"
+   ],
+   "items": {
+    "Weapon 1": "Rarity: RARE\nPlain Staff\nChiming Staff\nImplicits: 0\n44% more Spell Damage\n+2 to Level of all Lightning Spell Skills\n19% increased Cast Speed",
+    "Ring 1": "Rarity: UNIQUE\nCall of the Brotherhood\nTopaz Ring\nImplicits: 0\n+25% to Lightning Resistance\n100% of Lightning Damage Converted to Cold Damage\n+15 to Intelligence\n30% increased Mana Regeneration Rate\n25% increased Freeze Buildup"
+   },
+   "search": {
+    "category": "weapon.staff",
+    "rarity": "nonunique",
+    "stats": [
+     [
+      "explicit.stat_1545858329",
+      2
+     ],
+     [
+      "explicit.stat_2886964002",
+      44
+     ],
+     [
+      "explicit.stat_2891184298",
+      19
+     ]
+    ]
+   }
+  },
+  "52": {
+   "gemLevel": 13,
+   "mods": [
+    "+650 to maximum Life",
+    "+225 to maximum Mana",
+    "40% increased Mana Regeneration Rate"
+   ],
+   "items": {
+    "Weapon 1": "Rarity: RARE\nPlain Staff\nChiming Staff\nImplicits: 0\n51% more Spell Damage\n+2 to Level of all Lightning Spell Skills\n24% increased Cast Speed",
+    "Ring 1": "Rarity: UNIQUE\nCall of the Brotherhood\nTopaz Ring\nImplicits: 0\n+25% to Lightning Resistance\n100% of Lightning Damage Converted to Cold Damage\n+15 to Intelligence\n30% increased Mana Regeneration Rate\n25% increased Freeze Buildup"
+   },
+   "search": {
+    "category": "weapon.staff",
+    "rarity": "nonunique",
+    "stats": [
+     [
+      "explicit.stat_1545858329",
+      2
+     ],
+     [
+      "explicit.stat_2886964002",
+      51
+     ],
+     [
+      "explicit.stat_2891184298",
+      24
+     ]
+    ]
+   }
+  },
+  "65": {
+   "gemLevel": 14,
+   "mods": [
+    "+900 to maximum Life",
+    "+300 to maximum Mana",
+    "40% increased Mana Regeneration Rate"
+   ],
+   "items": {
+    "Weapon 1": "Rarity: RARE\nPlain Staff\nChiming Staff\nImplicits: 0\n58% more Spell Damage\n+2 to Level of all Lightning Spell Skills\n29% increased Cast Speed",
+    "Ring 1": "Rarity: UNIQUE\nCall of the Brotherhood\nTopaz Ring\nImplicits: 0\n+25% to Lightning Resistance\n100% of Lightning Damage Converted to Cold Damage\n+15 to Intelligence\n30% increased Mana Regeneration Rate\n25% increased Freeze Buildup"
+   },
+   "search": {
+    "category": "weapon.staff",
+    "rarity": "nonunique",
+    "stats": [
+     [
+      "explicit.stat_1545858329",
+      2
+     ],
+     [
+      "explicit.stat_2886964002",
+      58
+     ],
+     [
+      "explicit.stat_2891184298",
+      29
+     ]
+    ]
+   }
+  }
+ },
+ "steps": [
+  {
+   "kind": "item",
+   "slot": "Weapon 1",
+   "name": "A staff made for it",
+   "id": "staff"
+  },
+  {
+   "kind": "item",
+   "slot": "Ring 1",
+   "name": "Call of the Brotherhood",
+   "id": "ring"
+  },
+  {
+   "kind": "support",
+   "name": "Elemental Penetration"
+  },
+  {
+   "kind": "support",
+   "name": "Cold Attunement"
+  },
+  {
+   "kind": "support",
+   "name": "Deliberation"
+  },
+  {
+   "kind": "support",
+   "name": "Chaos Attunement"
+  },
+  {
+   "kind": "passive",
+   "name": "Elemental Force"
+  },
+  {
+   "kind": "passive",
+   "name": "Breath of Ice"
+  },
+  {
+   "kind": "passive",
+   "name": "Potent Incantation"
+  },
+  {
+   "kind": "support",
+   "name": "Controlled Destruction"
+  }
+ ],
+ "weaponWord": "staff",
+ "ownJob": true
+}

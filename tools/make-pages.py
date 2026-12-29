@@ -800,7 +800,7 @@ def make_skill(c):
                              'facts': [['Worked out for', f"a level {lv} {c['class']}. The passives are counted from where a {c['class']} starts."]]
                              + [[f[0], fill(f[1], {**ctx, 'i': len(rows) - 1})] for f in c.get('facts', [])]
                              + [x for x in [attributes_fact(L['asks'])] if x]
-                             + [['For scale', f"a plain level {lv} monster has {n(MONSTER['life'][str(lv)])} Life in Path of Building’s table, before anything is added for its kind. We have no figure for a boss’s Life"]],
+                             + [['For scale', f"a plain level {lv} monster has {n(MONSTER['life'][str(lv)])} Life in Path of Building’s table, before anything is added for its kind"]],
                              'fixes': [{'symptom': f['symptom'], 'fix': fill(f['fix'], ctx), 'step': f.get('step')} for f in c.get('fixes', [])]
                              + [{'symptom': 'You can’t equip the weapon or a gem', 'fix': 'The weapon in our sums and the gems ask for ' + x[1], 'step': None} for x in [attributes_fact(L['asks'])] if x],
                              'sure': [fill(p, ctx) for p in c.get('sure', [])],
@@ -945,6 +945,30 @@ def make_item(c):
             'sure': c.get('sure', []), 'words': words, 'league': LEAGUE, 'pob': J('data', 'sums', main_job + '.json').get('pob') if main_job else None}
 
 
+def two_hands(b, y):
+    """What can't be worn together. Says which slot each unique item takes, and stops the build of the site where a pair of hands is asked for more than it can hold."""
+    slot = {n: piece(n, ('unique',))['slot'] for n in y['items']}
+    b['slots'] = slot
+    said = [x['has'] for x in b['sets']] if b.get('sets') else [b['weapon']]
+    for t in said:
+        for n in y['items']:
+            if n in t:
+                assert not slot[n].startswith(('Two Hand', 'Staff', 'Bow', 'Quarterstaff')) or not re.search(r' and | with ', t), ('takes both hands', b['slug'], t)
+        if re.search(r'[Tt]wo two-handed', t):
+            assert "Giant's Blood" in y.get('keystones', []) or 'The Bringer of Rain' in y['items'], ('needs a way to hold two', b['slug'])
+    # every skill the build names has to work with a weapon the build names
+    kinds = {'two-handed sword': 'Two Hand Sword', 'greatsword': 'Two Hand Sword', 'sword': 'One Hand Sword', 'two-handed mace': 'Two Hand Mace', 'one-handed mace': 'One Hand Mace', 'dagger': 'Dagger', 'spear': 'Spear', 'quarterstaff': 'Quarterstaff',
+             'crossbow': 'Crossbow', 'bow': 'Bow', 'talisman': 'Talisman', 'shield': 'Targe'}
+    text = ' '.join(said).lower()
+    have = {v for k, v in kinds.items() if re.search(r'\b' + k + r's?\b', text)} | {slot[n] for n in y['items'] if n in ' '.join(said)}
+    for x in b['parts']:
+        need = J('data', 'weapon-types.json').get(x['name'])
+        assert not need or 'None' in need or have & set(need), ('no weapon for it', b['slug'], x['name'], said, need)
+    for n in y['items']:
+        if re.match(r'(One|Two) Hand|Staff|Bow|Quarterstaff|Dagger|Spear|Wand|Sceptre|Shield|Focus', slot[n]) and b.get('sets'):
+            assert any(n in t for t in said) or slot[n] in ('Bow', 'Spear', 'Staff'), ('in no Weapon Set', b['slug'], n)
+
+
 def add_urls(o):
     """Every trade search gets its finished address here, so the site never builds one. Packed as the trade site reads it:
     the search as JSON, gzipped, then base64 with - and _ (the form the concept drawing used, which the owner pressed and saw work)."""
@@ -1077,6 +1101,9 @@ def own_class(b, k):
 def ascendancy_adds(b, sums):
     """What each ascendancy passive of a build adds to its worked skills, in whole percent, less what the passives on the way add."""
     worked = [(x['name'], re.sub(r'[^a-z0-9]+', '-', x['name'].lower().replace("'", ''))) for x in b['parts']]
+    f = os.path.join(ROOT, 'tools', 'sums', 'builds', b['slug'] + '.json')
+    if os.path.exists(f) and J('tools', 'sums', 'builds', b['slug'] + '.json').get('ownJob'):
+        return  # its sums rest on an item the skill's own page doesn't wear
     worked = [(n, k) for n, k in worked if own_class(b, k)] if b.get('sums', True) else []  # sums: false, a build we have only the shape of
     shown = {x['name']: x for x in b['nodes']}
     for name, k in worked:
@@ -1146,6 +1173,9 @@ def make_builds():
             assert p, ('no such ' + kind, b['slug'], n)
             w[n] = card_of(p) if kind == 'unique' else {'name': n, 'kind': 'Support gem', 'sub': None, 'lines': p['lines']}
             assert w[n]['lines'], ('no wording for', n)
+        for n in y.get('keystones', []):
+            w[n] = {'name': n, 'kind': 'Keystone passive', 'sub': None, 'lines': piece(n, ('passive_keystone',))['lines']}
+        two_hands(b, y)
         b['words'] = w
         why_rests(b)
         ascendancy_adds(b, tried_sum)
@@ -1200,6 +1230,19 @@ def make_builds():
             assert job['class'] == b['cls'], ('tree made for another class', b['slug'])
             top, w = sums['levels']['65'], {}
             b['own'] = {'skill': job['skill'], 'full': full_part({'slug': b['slug'], 'name': job['skill'], 'class': b['cls']}, w, top['startNode'], {x['id']: x for x in top.get('classNodes') or []}, ('builds',), 'builds'), 'words': w, 'gearTrade': {}}
+            if job.get('ownJob'):  # it rests on unique items: its own gems, and those items by name in the gear list
+                b['own']['gems'] = [x['name'] for x in job['steps'] if x['kind'] == 'support'][:4]
+                b['own']['holds'] = {}
+                for n in b['own']['gems']:
+                    w[n] = {'name': n, 'kind': 'Support gem', 'sub': None, 'lines': piece(n, ('support',))['lines']}
+                own_items = job['levels']['65']['items']
+                if own_items.get('Weapon 2') and own_items['Weapon 2'] == own_items.get('Weapon 1'):
+                    b['own']['pair'] = True
+                for slot, raw in own_items.items():
+                    r = raw.split('\n')
+                    if r[0] == 'Rarity: UNIQUE':
+                        w[r[1]] = card_of(piece(r[1], ('unique',)))
+                        b['own']['holds'][{'Weapon 1': 'weapon', 'Ring 1': 'ring1'}[slot]] = {'name': r[1], 'trade': {'label': 'Find it on the trade site', 'query': unique_query(r[1], r[2])}}
             c, best = next(x for x in (J('content', f) for f in sorted(os.listdir(os.path.join(ROOT, 'content'))) if f.endswith('.json')) if x.get('name') == job['skill']), WEAR['builds'][b['slug']]
             for g in c['gear']:
                 s = (best.get('ring1' if g['slot'] == 'ring2' else g['slot']) or {}).get('search')

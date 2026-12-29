@@ -1212,3 +1212,6 @@ h1 .is-unique { color: var(--unique-text); }
 .loop.is-on li:not(:last-child)::after { display: none; } .loop.is-on ol { gap: var(--s3); }
 
 @media (max-width: 719px) { .cx-turns li { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+
+.set-for { display: block; font: 400 13px/18px var(--sans); color: var(--text-2); }
+.chips .or { margin: 0 6px; font: 400 13px/18px var(--sans); color: var(--text-3); }
