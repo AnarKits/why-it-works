@@ -171,7 +171,12 @@ local function extras(q) local e=q.extra or {} local g=e.gem or {} RUN=e.add or 
 local function bends(it) local j=it.jewelData or {} return it.type=="Jewel" and (j.conqueredBy or j.impossibleEscapeKeystones or j.jewelIncEffectFromClassStart) and true or false end
 -- a jewel that lets you take passives with no way to them. It changes no figure by itself: the page keeps count of what it holds up
 local function leaps(it) local j=it.jewelData or {} return it.type=="Jewel" and (j.intuitiveLeapLike or j.fromNothingKeystones and next(j.fromNothingKeystones)) and true or false end
-local function change(q) local out={gems={},items={}} if q.extra then out.needs=extras(q) end if q.supports and not OWN then group(q.supports) end
+-- a timeless jewel turns each Notable in its ring into another. Path of Building knows what they can become but not which, so the player says, and it is put there
+local LEGION={now={},by={},kinds={}} if OWN then for _,l in ipairs(build.spec.tree.legion and build.spec.tree.legion.nodes or {}) do local kind=(l.id or ""):match("^(%a+)_notable_?%d+$") if kind then LEGION.by[l.id]=l LEGION.kinds[kind]=LEGION.kinds[kind] or {} table.insert(LEGION.kinds[kind],l) end end
+  local sp=build.spec local real=sp.BuildAllDependsAndPaths sp.BuildAllDependsAndPaths=function(self,...) local r=real(self,...) for id,k in pairs(LEGION.now) do local n=self.nodes[tonumber(id)] if n and n.conqueredBy and n.type=="Notable" then self:ReplaceNode(n,LEGION.by[k]) end end return r end end
+local function unreadOf(n) local u for i,l in ipairs(n.sd or {}) do local m=n.mods and n.mods[i] if m and (m.extra or not m.list) and not l:match("^Grants Skill") then u=u or {} u[#u+1]=i end end return u end
+local function change(q) local out={gems={},items={}}
+  if q.turned and OWN then for _,k in pairs(q.turned) do assert(LEGION.by[k],"no such passive") end LEGION.now=q.turned build.spec:BuildAllDependsAndPaths() refresh() end if q.extra then out.needs=extras(q) end if q.supports and not OWN then group(q.supports) end
   if q.mods then local keep={} out.lines={} for _,x in ipairs(q.mods) do local l,rest=modLib.parseMod(x) local ok=l and #l>0 and not (rest and rest:match("%S")) out.lines[#out.lines+1]=ok and true or false if ok then keep[#keep+1]=x end end
     if OWN then lines(table.concat(keep,"\n")) else build.configTab.input.customMods=table.concat(keep,"\n") end build.configTab:BuildModList() end
   local put={} for slot,raw in pairs(q.items or {}) do put[#put+1]={slot,raw} end table.sort(put,function(a,b) return a[1]<b[1] end) out.cleared={}
@@ -413,8 +418,9 @@ for line in io.stdin:lines() do local q=json.decode(line)
         elseif n.g and n.g==o.g and n.o==o.o and (n.o or 0)>0 then local g=n.group b=R[n.o+1]*((((n.x-g.x)*(o.y-g.y)-(n.y-g.y)*(o.x-g.x))>0) and 1 or -1) end
         e[#e+1]={o.id,math.floor(b+0.5)} end end
       local c if n.isAttribute and n.options then c={} for i,x in ipairs(n.options) do c[i]=x.dn or x.name end end
-      local u for i,l in ipairs(n.sd or {}) do local m=n.mods and n.mods[i] if m and (m.extra or not m.list) and not l:match("^Grants Skill") then u=u or {} u[#u+1]=i end end -- its lines with no reading here
-      out.nodes[#out.nodes+1]={id=n.id,n=n.dn,t=n.type,asc=n.ascendancyName,sd=n.sd,l=l,x=n.x,y=n.y,start=n.type=="ClassStart" and n.alloc or nil,e=e,attr=n.isAttribute,choices=c,u=u,dist=n.pathDist,lock=n.unlockConstraint and true or nil,r=not n.ascendancyName and n.type=="Notable" and n.recipe or nil,rings=rings} end end
+      local u=unreadOf(n) -- its lines with no reading here
+      local cq=n.type=="Notable" and n.conqueredBy and n.conqueredBy.conqueror.type if cq then out.turns=out.turns or {} if not out.turns[cq] then local t={} for i,x in ipairs(LEGION.kinds[cq] or {}) do t[i]={id=x.id,n=x.dn,sd=x.sd,u=unreadOf(x)} end out.turns[cq]=t end end
+      out.nodes[#out.nodes+1]={id=n.id,n=n.dn,t=n.type,asc=n.ascendancyName,sd=n.sd,l=l,x=n.x,y=n.y,start=n.type=="ClassStart" and n.alloc or nil,e=e,attr=n.isAttribute,choices=c,u=u,cq=cq or nil,dist=n.pathDist,lock=n.unlockConstraint and true or nil,r=not n.ascendancyName and n.type=="Notable" and n.recipe or nil,rings=rings} end end
     for nm,k in pairs(build.spec.tree.keystoneMap) do local kn=build.spec.nodes[k.id] or k if kn.nodesInRadius then local rr={} for i,set in pairs(kn.nodesInRadius) do local r={} for nid in pairs(set) do r[#r+1]=nid end rr[tostring(i)]=r end out.keystones[nm]={id=k.id,rings=rr} end end
     for i,r in ipairs(data.jewelRadius) do out.radii[i]={label=r.label,inner=r.inner,outer=r.outer} end say(out)
   else say({err="?"}) end end

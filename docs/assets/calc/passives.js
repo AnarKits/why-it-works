@@ -37,6 +37,7 @@
       const h = el('div', 'calc-node-h'); h.appendChild(el('b', null, n.n)); h.appendChild(el('span', null, T.kind[n.t] || '')); card.appendChild(h);
       const body = el('div', 'calc-node-b'); card.appendChild(body); if (n.attr) body.appendChild(el('p', 'calc-node-l', on ? T.attrOn : T.attr)); else (n.sd || []).forEach((l, i) => { body.appendChild(el('p', 'calc-node-l', l)); if (list(n.u).indexOf(i + 1) >= 0) body.appendChild(el('p', 'calc-say', T.unreadLine)); });
       if (n.t === 'Socket') { const j = b.items['Jewel ' + id] || b.mine && !b.bare['Jewel ' + id] && b.o.items['Jewel ' + id]; body.appendChild(el('p', 'calc-say', j ? say(T.socketHas, { name: j.name }) : T.socket)); }
+      if (n.cq) { if (!(b.turned || {})[id]) body.appendChild(el('p', 'calc-say', T.becameAsk)); if (pinned) body.appendChild(became(n)); }
       const far = on ? 0 : w.far.get(id), out = el('div'), acts = el('div', 'calc-node-a'); body.appendChild(out); body.appendChild(acts);
       if (n.lock || far === undefined && !on) { out.appendChild(el('p', 'calc-say', T.locked)); return; }
       const ids = on ? withOut(id) : road(id); if (!on && w.free.has(id)) out.appendChild(el('p', 'calc-say', T.free)); if (!on && far > 1) out.appendChild(el('p', 'calc-say', say(T.far, { n: far }))); if (on && ids.length > 1) out.appendChild(el('p', 'calc-say', say(ids.length === 2 ? T.hangs1 : T.hangs, { n: ids.length - 1 })));
@@ -52,6 +53,15 @@
         if (!x.on && !b.mine && setOf(b).length + x.ids.length > pointsAt(b.level)) sum.appendChild(el('p', 'calc-say', say(T.over, { n: setOf(b).length + x.ids.length - pointsAt(b.level), lv: b.level })));
       };
       if (pinned) show(); else wait = setTimeout(show, 70);
+    }
+    // what a timeless jewel made of a notable: the player's own answer, from everything it can become
+    function became(n) {
+      const s = el('select', 'cx-became'), b = Q.at(); s.appendChild(new Option(T.becameNot, '')); list(Q.turns()[n.cq]).slice().sort((x, y) => x.n.localeCompare(y.n)).forEach(x => s.appendChild(new Option(x.n + ': ' + x.sd.join(', '), x.id))); s.value = (b.turned || {})[n.id] || ''; s.setAttribute('aria-label', say(T.became, { name: (n.was || n).n })); s.dataset.k = 'became' + n.id;
+      s.addEventListener('change', () => { const v = s.value; change(z => { const t = Object.assign({}, z.turned); if (v) t[n.id] = v; else delete t[n.id]; z.turned = t; }).then(() => { if (map.pin === n.id) look(n.id); }); }); return s;
+    }
+    function changed() {
+      const u = $('c-turned'), b = Q.at(); u.textContent = ''; const l = []; web.forEach(n => { if (n.cq && map.taken.has(n.id)) l.push(n); }); u.hidden = !l.length; if (!l.length) return; const left = l.filter(n => !(b.turned || {})[n.id]).length;
+      u.appendChild(el('p', left ? 'cx-turn-ask' : 'calc-say', left ? say(left === 1 ? T.turned1 : T.turned, { n: left }) : T.turnedAll)); const o = el('ul', 'cx-turns'); l.forEach(n => { const li = el('li'), x = button((n.was || n).n, () => { map.show(n.id); press(n.id); }, 'btn-text calc-free'); li.appendChild(x); li.appendChild(became(n)); o.appendChild(li); }); u.appendChild(o);
     }
     const free = () => { map.pin = null; look(map.at); };
     function press(id) { map.pin = id; if (id !== null && full()) $('c-better-found').hidden = true; if (id === null) { map.at = null; look(null); } else look(id); map.draw(); }
@@ -202,7 +212,7 @@ acts.appendChild(button(T.doIt, () => useTree(x), 'btn')); t.appendChild(acts); 
       itself, byWay, better2() { const r = Q.known().tree[Q.aim()]; if (half && r && !$('c-better-found').hidden && !map.gone.size && !map.come.size) tellBetter(r); }, plan: p => { if (web) showPlan(p); }, fresh(all) { web = all; first = true; turned = null; seen = new Map(); map.tone = new Map(); map.pin = map.at = null; map.set(all); seek(); this.draw(); },
       draw() {
         const b = Q.at(); if (!web || !b) return; const set = setOf(b); if (b.key !== was) { was = b.key; stamp++; seen = new Map(); map.gone = new Set(); map.come = new Set(); map.tone = new Map(); }
-        w = ways(set); map.taken = new Set(set.map(plain)); map.fresh = new Set(b.taken.flatMap(t => t.ids).map(plain)); if (first) { first = false; map.fit(map.taken); }
+        w = ways(set); map.taken = new Set(set.map(plain)); map.fresh = new Set(b.taken.flatMap(t => t.ids).map(plain)); Q.paint('c-turned', changed); if (first) { first = false; map.fit(map.taken); }
         const p = $('c-map-sum'); p.textContent = ''; p.appendChild(el('span', null, say(T.points, { n: set.length }))); [[T.damage, b.start.d, b.now.d], [T.alive, Q.truly(b.start), Q.truly(b.now)]].forEach(([name, x, y]) => { const o = el('span', null, name + ' ' + num(y) + ' '); if (b.touched && Math.abs(y / x - 1) > 0.0005) o.appendChild(el('span', y > x ? 'is-gain' : 'is-cost', percent(x, y))); p.appendChild(o); });
         if (map.pin !== null) look(map.pin); else walk(null); map.draw();
       },
