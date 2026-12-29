@@ -82,9 +82,9 @@
   const baseOf = b => b.x.sets[b.tree], setOf = b => (b.cut.length ? baseOf(b).filter(i => b.cut.indexOf(plain(i)) < 0) : baseOf(b)).concat(...b.taken.map(t => t.ids)); // cut: passives of the tree you started from that you took off
   const mods = b => b.lines.map(l => l.text);
   // the lines that stand for the gear of a worked skill: the first of each kind. The page shows them as figures you can change. The campaign takes 60% off each Resistance, so 135 is what fills it
-  const RESIST = '+135% to all Elemental Resistances', STAND = { life: /^\+(\d+) to maximum Life$/, mana: /^\+(\d+) to maximum Mana$/, regen: /^(\d+)% increased Mana Regeneration Rate$/, spirit: /^\+(\d+) to Spirit$/, resist: /^([+-]\d+)% to all Elemental Resistances$/ };
+  const RESIST = '+135% to all Elemental Resistances', STAND = { life: /^\+(\d+) to maximum Life$/, mana: /^\+(\d+) to maximum Mana$/, regen: /^(\d+)% increased Mana Regeneration Rate$/, spirit: /^\+(\d+) to Spirit$/, str: /^\+(\d+) to Strength$/, resist: /^([+-]\d+)% to all Elemental Resistances$/ };
   const marked = texts => { const had = {}; return texts.map(text => { const k = Object.keys(STAND).find(q => !had[q] && STAND[q].test(text)); if (k) had[k] = true; return k ? { text, kind: k, n: +STAND[k].exec(text)[1] } : { text }; }); };
-  const rateOf = (b, f) => b.mine || b.x.est ? { skip: C.mineTier } : b.asc !== 'None' ? { skip: C.tierAsc, bare: true } : RATE.rate(Object.assign({ kept: null, plans: [RATE.plan(b.x, f)] }, b.x.rate));
+  const rateOf = (b, f) => b.squire ? { skip: C.squireTier, bare: true } : b.mine || b.x.est ? { skip: C.mineTier } : b.asc !== 'None' ? { skip: C.tierAsc, bare: true } : RATE.rate(Object.assign({ kept: null, plans: [RATE.plan(b.x, f)] }, b.x.rate));
 
   // work you asked for: one at a time. What runs ahead by itself stops for it, and goes on after
   // The boxes you type in stay open meanwhile
@@ -138,7 +138,7 @@
         const now = first.filter((t, i) => i >= had.length || carry.lines.indexOf(had[i]) >= 0).concat(extra); // our own lines are for the new lvl, yours stay
         Object.assign(b, { squire: carry.squire, tree: steps ? carry.tree : b.tree, taken: steps ? carry.taken : [], cut: steps ? carry.cut : [], gems: carry.asIs ? b.gems : carry.gems, conf: carry.conf, extra: Object.assign({}, carry.extra, carry.hit || !carry.extra.gem ? {} : { gem: carryGem(carry.extra.gem, carry.gem0, L.gemLevel) }), lines: marked(extra.concat(now.slice(0, now.length - extra.length))) }); if (carry.asc !== 'None') await ascend(b, carry.asc, carry.ascs);
         const put = {}; Object.keys(carry.items).forEach(k => { put[k] = carry.items[k].raw; });
-        const r = await settle(b, Object.keys(put).length ? { items: put } : null, true); Object.keys(r.items || {}).forEach(k => { b.items[k] = carry.items[k]; }); b.last = null;
+        const r = await settle(b, Object.keys(put).length ? { items: put } : null, true); Object.keys(r.items || {}).forEach(k => { b.items[k] = carry.items[k]; }); b.last = null; if (b.squire) b.start = b.now; // the squire is compared with the squire, not with the page's own character
         if (!steps && !carry.fresh) b.left = { tree: carry.tree, taken: carry.taken, cut: carry.cut };
         note = (carry.hit || carry.fresh ? C.carried : carry.home ? carry.lost ? C.carriedLost : C.carriedBack : top && steps && b.tree === 'steps' ? C.carriedSteps : steps ? C.carried : C.carriedTree) + (r.req > lvl ? ' ' + say(C.tooHigh, { n: r.req, lv: lvl }) : '');
       }
@@ -147,7 +147,7 @@
           Object.assign(b, { tree: s.t, taken: s.p.map(p => ({ name: p[0], ids: p[1] })), cut: s.c || [], gems: s.g.slice(), conf: s.f || {}, extra: s.x ? { gem: s.x.gem ? { level: s.x.gem.level, quality: s.x.gem.quality } : null, add: s.x.add.slice(), off: s.x.off.slice() } : NOEXTRA, lines: marked(s.l), squire: s.q === 1 }); if (s.a) { const r = await ascend(b, s.a[0], s.a.slice(1)); if (r.spent > ASC || b.ascs.length < s.a.length - 1) throw Error('points'); }
           const r = await settle(b, Object.keys(s.i).length ? { items: s.i } : null, true); Object.keys(r.items || {}).forEach(k => { b.items[k] = { name: whichOne(plainName(r.items[k]), s.i[k]), raw: s.i[k], unread: list((r.unread || {})[k]) }; });
           if (b.taken.length || b.cut.length) { await needWeb(); await needLoose(b); const all = setOf(b).map(plain), base = baseOf(b).map(plain); bad = new Set(all).size !== all.length || all.length > 220 || b.cut.some(i => base.indexOf(i) < 0) || all.some(i => !web.has(i)) || lost(baseOf(b), setOf(b), b).length > 0; }
-          bad = bad || !!r.bad; b.last = null; if (r.req > lvl) note = say(C.tooHigh, { n: r.req, lv: lvl });
+          bad = bad || !!r.bad; b.last = null; if (b.squire && !bad) b.start = b.now; if (r.req > lvl) note = say(C.tooHigh, { n: r.req, lv: lvl });
         } catch (e) { bad = true; }
       } }
       if (bad) { waitingFor = { slug, code: lvl + (b.hit ? 'h' + b.hit : '') + '.', note: C.badLink }; return; } // never half a build: the skill from the start instead
@@ -322,9 +322,9 @@
   function known() { let R = memo.get(at.key); if (R) { memo.delete(at.key); memo.set(at.key, R); } else { R = { done: {}, drop: new Map(), near: new Map(), lines: {}, own: {}, swaps: {}, tree: {} }; memo.set(at.key, R); if (memo.size > 8) memo.delete(memo.keys().next().value); } return R; }
   function draw() {
     $('c-link-say').textContent = ''; $('c-pob-code').hidden = true; const b = at; b.key = keyOf(b);
-    $('c-name').textContent = b.x.name; $('c-mark').textContent = ''; $('c-mark').appendChild(mark('gem', b.x.type)); $('c-lv').hidden = !!b.mine; if (doc.activeElement !== $('c-level') || !typing) $('c-level').value = b.level; $('c-own').hidden = $('c-keep').hidden = !b.mine; $('c-vs').hidden = false;
+    $('c-name').textContent = b.squire ? say(C.squireName, { a: b.x.name }) : b.x.name; $('c-mark').textContent = ''; $('c-mark').appendChild(mark('gem', b.x.type)); $('c-lv').hidden = !!b.mine; if (doc.activeElement !== $('c-level') || !typing) $('c-level').value = b.level; $('c-own').hidden = $('c-keep').hidden = !b.mine; $('c-vs').hidden = false;
     const now = rateOf(b, b.now), first = rateOf(b, b.start), p = RATE.plan(b.x, b.now), q = RATE.plan(b.x, b.start);
-    const tier = $('c-tier'), pic = $('c-star'), line = $('c-starline-tier'); tier.textContent = pic.textContent = line.textContent = ''; $('c-starline').hidden = !!(b.mine || b.x.est);
+    const tier = $('c-tier'), pic = $('c-star'), line = $('c-starline-tier'); tier.textContent = pic.textContent = line.textContent = ''; $('c-starline').hidden = !!(b.mine || b.x.est || b.squire);
     if (b.x.est) guess(b); else if (b.level !== 65 && !b.mine) pic.appendChild(el('p', 'panel-line', C.tierAt));
     else if (now.skip) { if (!b.mine) pic.appendChild(el('p', 'panel-line', now.bare ? now.skip : say(C.noTier, { why: now.skip }))); }
     else {
@@ -335,7 +335,7 @@
     $('c-hit').hidden = !b.x.est || b.x.est.hits.length < 2; $('c-est').hidden = !b.x.est && (!!b.mine || b.touched); if (!b.x.est) { $('c-est').textContent = ''; $('c-est').appendChild(el('p', 'panel-line', say(C.example, { n: b.level }) + (b.level < 41 ? ' ' + C.twoGems : ''))); }
     const l = $('c-last'); l.hidden = !b.last && !b.past.length; $('c-last-say').textContent = b.last ? '' : C.did.from; if (b.last) { const s = $('c-last-say'); s.textContent = ''; if (b.did) s.appendChild(el('b', null, b.did)); s.appendChild(el('span', null, say(C.last, { d: percent(b.last.d, b.now.d), a: percent(alive(b.last), alive(b.now)) }) + (foe < 0 ? '' : say(C.lastFoe, { a: percent(tough(b.last), tough(b.now)), against: against() })))); }
     const need = [['str', 'rs'], ['dex', 'rd'], ['int', 'ri']].filter(k => b.now[k[1]] > b.now[k[0]]).map(k => `${num(b.now[k[1]] - b.now[k[0]])} ${C.attributes[k[0]]}`);
-    $('c-lack').hidden = !need.length; const worse = [['str', 'rs'], ['dex', 'rd'], ['int', 'ri']].some(k => Math.max(0, b.now[k[1]] - b.now[k[0]]) > Math.max(0, b.start[k[1]] - b.start[k[0]]) + 0.5); $('c-lack').textContent = need.length ? say(worse ? C.lack : C.lackFirst, { list: need.join(', ') }) : ''; $('c-lack').classList.toggle('is-cost', worse);
+    $('c-lack').hidden = !need.length || !!b.squire; const worse = [['str', 'rs'], ['dex', 'rd'], ['int', 'ri']].some(k => Math.max(0, b.now[k[1]] - b.now[k[0]]) > Math.max(0, b.start[k[1]] - b.start[k[0]]) + 0.5); $('c-lack').textContent = need.length ? say(worse ? C.lack : C.lackFirst, { list: need.join(', ') }) : ''; $('c-lack').classList.toggle('is-cost', worse);
     $('c-reset').hidden = $('c-from').hidden = !b.touched; $('c-undo').hidden = !b.past.length; $('c-link').hidden = !!b.mine;
     $('c-basis').textContent = b.mine ? [b.now.minion ? C.mineMinion : pageOf(b) && pageOf(b).pob === 'other' ? say(C.mineOther, { a: b.x.name }) : '', b.now.boost && say(C.mineBoost, { n: percent(1, b.now.boost) })].filter(Boolean).join(' ') : b.squire ? C.squire : b.level !== 65 || now.skip || first.skip || now.tier === first.tier ? '' : say(C.moved, { a: first.tier, b: now.tier }); $('c-basis').hidden = !$('c-basis').textContent;
     const bar = $('c-bar'); bar.hidden = false; bar.textContent = '';
@@ -442,7 +442,7 @@
     later(s, b && b.slug === s && b.hit ? want + 'h' + b.hit + '.' : want + '.', same && (b.touched || back && back.touched) ? Object.assign(same, back ? { tree: back.tree, taken: back.taken, cut: back.cut, home: b.level < 65, full: true, lost: lower } : b.left && !b.taken.length && !b.cut.length && b.tree === b.zero.tree ? b.left : { tree: b.tree, taken: b.taken, cut: b.cut, fresh: b.level < 65 && !b.taken.length && !b.cut.length && b.tree === b.zero.tree }) : undefined);
   }
   $('c-level').addEventListener('change', toLevel); $('c-level').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); e.target.blur(); } });
-  $('c-hit-pick').addEventListener('change', e => { const b = at; if (!b || busy) return; later(b.slug, `${b.level}h${e.target.value}.`, b.touched ? { gems: b.gems, items: b.items, conf: b.conf, extra: b.extra, lines: mods(b), first: b.first, asc: b.asc, ascs: b.ascs, tree: b.tree, taken: b.taken, cut: b.cut, hit: true } : undefined); });
+  $('c-hit-pick').addEventListener('change', e => { const b = at; if (!b || busy) return; later(b.slug, `${b.level}h${e.target.value}.`, b.touched ? { gems: b.gems, items: b.items, conf: b.conf, extra: b.extra, lines: mods(b), first: b.first, asc: b.asc, ascs: b.ascs, tree: b.tree, taken: b.taken, cut: b.cut, hit: true, squire: b.squire } : undefined); });
   function look2(l, k, go) {
     if (lens !== l || foe !== k) { lens = l; foe = l === 'a' ? k : -1; $('c-better-found').hidden = true; picture.plan(null); gear.held(); $('c-most').querySelectorAll('[data-lens]').forEach(x => x.setAttribute('aria-pressed', x.dataset.lens === l ? 'true' : 'false')); if (at) { show(); picture.draw(); if (!busy) ahead.run(); } }
     foes(); if (go) { $('c-most').scrollIntoView({ block: 'start' }); $('c-foe').focus({ preventScroll: true }); }

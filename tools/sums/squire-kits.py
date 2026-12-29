@@ -3,7 +3,8 @@
 
 With the passive Sturdy Ally your squire has your Strength on top of their own, so this mace grows with yours. Path of Building has no squire: as in loadouts.py,
 each figure is the skill on a character with no passives who holds the squire's weapon and has that much Strength. Only the two weapons are compared, like for like.
-Left out: Molten Shower, which the mace triggers on hits, so the mace is worth more than this says.
+Left out: Molten Shower. The mace triggers it for a player, but the squire's gem says they cannot use skills granted by equipment, and nobody here has seen which holds.
+Path of Building adds the mace's Fire damage once for each mace held: 'onewear' is one mace with the two pieces, for the case where the game counts it once.
 usage: WIW_WORK=<work folder> python3 squire-kits.py      writes data/sums/squire-kits.json   (about 15 minutes)
 """
 import json, os, subprocess, sys, tempfile
@@ -34,7 +35,9 @@ def kit(i, level):
     mace = 'mace' in (job.get('weaponWord') or '')
     hands = {'one': {'Weapon 1': MACE['raw']}, 'two': {'Weapon 1': MACE['raw'], 'Weapon 2': MACE['raw']}} if mace else {'staff': {'Weapon 1': STAFF['raw']}}
     hands['wear'] = dict(WEAR); hands['both'] = dict(hands['two' if mace else 'staff'], **WEAR)   # the two pieces most squires wear, with the ordinary weapon and with the Strength one
-    first = run(job, level, [{'cmd': 'pick', 'pool': POOL, 'slots': SLOTS, 'minion': True}] + [{'cmd': 'change', 'set': [], 'items': h, 'mods': mods} for h in hands.values()])
+    if mace: hands['onewear'] = dict(hands['one'], **WEAR)
+    # each kit in a run of its own: a change stays in force, so in one run the next kit would still hold the last one's weapons
+    first = run(job, level, [{'cmd': 'pick', 'pool': POOL, 'slots': SLOTS, 'minion': True}]) + [run(job, level, [{'cmd': 'change', 'set': [], 'items': h, 'mods': mods}])[0] for h in hands.values()]
     out = {'rare': {'d': first[0]['now']['d'], 'supports': first[0]['supports'] or [], 'weapon': L.get('base') or L['items']['Weapon 1'].split('\n')[2]}}
     for (k, h), was in zip(hands.items(), first[1:]):
         if was['now'].get('err') or not was['now']['d']: out[k] = None; continue

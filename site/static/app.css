@@ -1167,7 +1167,9 @@ h1 .is-unique { color: var(--unique-text); }
 .kit-table { border-collapse: collapse; margin: var(--s3) 0; }
 .kit-table th, .kit-table td { padding: var(--s2) var(--s5) var(--s2) 0; text-align: right; font-weight: 400; font-variant-numeric: tabular-nums; border-bottom: 1px solid var(--line); }
 .kit-table thead th { font-weight: 600; }
+.kit-table th:first-child { position: sticky; left: 0; background: var(--panel); padding-left: 0; }
 .kit-table thead th { vertical-align: bottom; max-width: 12em; min-width: 6em; }
 .kit-table .kit-up { color: var(--gain); font-weight: 600; }
 .kit-steps, .kit-rest, .kit-src { margin: var(--s3) 0; padding-left: var(--s6); }
 .kit-steps li, .kit-rest li, .kit-src li { margin: var(--s2) 0; }
+.kit-how { padding: 0 var(--s4) var(--s3); color: var(--text-2); } .kit-how p { margin: var(--s2) 0; }

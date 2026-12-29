@@ -107,22 +107,28 @@ function kitPanels(site, o) {
   const nameOf = i => (site.calc[i] || OTHERS[i]).name, jobOf = i => (site.calc[i] || OTHERS[i]).job, at = 600;
   const pct = (d, rare) => (d == null ? '' : K.pct(P.num(Math.round(100 * d / rare))));
   const cols = [['whirling-assault', 'wear', K.cols.wear, K.held.staff], ['sunder', 'wear', K.cols.wear, K.held.mace], ['sunder', 'both', K.cols.both], ['sunder', 'two', K.cols.alone]];
-  const table = `<div class="kit-wrap"><table class="kit-table"><thead><tr><th scope="col">${esc(K.cols.s)}</th>${cols.map(([i, , head, held]) => `<th scope="col">${esc(head(nameOf(i), held))}</th>`).join('')}</tr></thead>
+  const table = `<div class="kit-wrap" tabindex="0" role="region" aria-label="${esc(K.tblHead)}"><table class="kit-table"><thead><tr><th scope="col">${esc(K.cols.s)}</th>${cols.map(([i, , head, held]) => `<th scope="col">${esc(head(nameOf(i), held))}</th>`).join('')}</tr></thead>
 <tbody>${KITS.strength.map(s => `<tr><th scope="row">${P.num(s)}</th>${cols.map(([i, c]) => `<td${L[i][c].by[s] >= L[i].rare.d ? ' class="kit-up"' : ''}>${esc(pct(L[i][c].by[s], L[i].rare.d))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
-  const S2 = L.sunder, cross = KITS.strength.find(s => S2.both.by[s] != null && S2.both.by[s] > S2.wear.by[s]);
+  const S2 = L.sunder, cross = KITS.strength.find(s => S2.both.by[s] != null && S2.both.by[s] > S2.wear.by[s]), lone = KITS.strength.find(s => S2.two.by[s] != null && S2.two.by[s] >= S2.rare.d);
+  const once = S2.onewear ? KITS.strength.find(s => S2.onewear.by[s] != null && S2.onewear.by[s] > S2.wear.by[s]) || 0 : undefined, n = v => (v ? P.num(v) : v);
+  const gaps = KITS.strength.some(s => cols.some(([i, c]) => L[i][c].by[s] == null));
   const link = ([i, c]) => { const k = L[i][c], raw = KITS.mace.raw, items = Object.assign(c === 'both' ? { 'Weapon 1': raw, 'Weapon 2': raw } : {}, KITS.wear);
-    return `<p class="np-out"><a href="calculator.html#${esc(i)}~65.${packed({ t: 'none', p: [], g: k.supports, i: items, l: (jobOf(i).levels[lv].mods || []).concat(`+${at - k.own} to Strength`, '40% more Damage'), q: 1 })}">${esc(K.calc(nameOf(i), at))}</a></p>`; };
+    return `<p class="np-out"><a href="calculator.html#${esc(i)}~65.${packed({ t: 'none', p: [], g: k.supports, i: items, l: (jobOf(i).levels[lv].mods || []).concat(`+${at - k.own} to Strength`), q: 1 })}">${esc(K.calc(nameOf(i), at))}</a></p>`; };
   const shown = [cols[0], cols[2]];
-  const rest = Object.keys(L).filter(i => !shown.some(s => s[0] === i) && L[i].wear).map(i => ({ i, w: L[i].wear.by[at] / L[i].rare.d })).sort((a, b) => b.w - a.w)
+  const rest = Object.keys(L).filter(i => !shown.some(s => s[0] === i) && L[i].wear).map(i => ({ i, w: L[i].wear.by[at] / L[i].rare.d })).sort((a, b) => nameOf(a.i).localeCompare(nameOf(b.i)))
     .map(r => `<li>${named(site, K.rest(nameOf(r.i), Math.round(100 * r.w)), [nameOf(r.i)])}</li>`);
   const sums = `<section class="panel kit" id="strength" aria-labelledby="strength-h">
 <header class="panel-head"><h2 id="strength-h">${esc(K.tblHead)}</h2><span class="panel-note">${esc(K.tblNote(lv))}</span></header>
 <p class="panel-line">${esc(K.tblLine)}</p>
 ${table}
-<p class="panel-line">${esc(K.pass(cross))} ${esc(K.own(14, 6 * 14 + 250))}</p>
+<p class="panel-line">${esc(K.self)}${gaps ? ' ' + esc(K.blank) : ''}</p>
+<p class="panel-line">${esc(K.armour)} ${esc(K.pass(n(cross), n(lone), n(once)))}</p>
+<p class="panel-line">${esc(K.own(14, 6 * 14, 5 * 50))}</p>
 ${shown.map(link).join('\n')}
+<p class="panel-line">${esc(K.calcNote)}</p>
 <details class="q"><summary><span>${esc(K.restHead)}</span></summary><ul class="kit-rest">${rest.join('')}</ul></details>
-<div class="panel-foot"><p>${esc(K.calcNote)}</p><p>${esc(K.left)}</p><p>${esc(K.how)}</p><p>${esc(K.armour)}</p><p>${esc(K.pillar)}</p><p>${esc(K.one)}</p><p>${esc(K.twice)}</p></div>
+<details class="q"><summary><span>${esc(K.howHead)}</span></summary><div class="kit-how"><p>${esc(K.how)}</p><p>${esc(K.twice)}</p></div></details>
+<div class="panel-foot"><p>${esc(K.left)}</p><p>${esc(K.one)}</p><p>${esc(K.pillar)}</p></div>
 </section>`;
   const low = KITS.levels['52']['whirling-assault'], cross52 = K.crossAt(52, Math.round(low.wear.by[300] / low.rare.d));
   const level = `<section class="panel kit" id="level" aria-labelledby="level-h">
@@ -142,7 +148,11 @@ const planPanels = (site, who, ctx) => setupTree(site.setupPages[who], who, M[wh
 // a page for each of them, with what goes with that one and nothing about the others
 const BUILD = { squire: 'squire-knight', magus: 'demon-magus-infernalist' };
 function minionPage(who, setups, builds, site) {
-  const ctx = { words: {}, types: {}, used: new Set() }, plan = who === 'spectres' ? '' : planPanels(site, who, ctx);
+  const ctx = { words: {}, types: {}, used: new Set() }; let plan = who === 'spectres' ? '' : planPanels(site, who, ctx);
+  if (who === 'squire') {  // the tree and the gear were searched before the Strength reading: each says so under its heading
+    const note = (id, text) => { const at = plan.indexOf('</header>', plan.indexOf(`id="${id}"`)); if (at < 0 || plan.indexOf(`id="${id}"`) < 0) throw new Error(`The squire page has no section "${id}" to put its note in.`); plan = plan.slice(0, at + 9) + `\n<p class="panel-line">${esc(M.kit[text])}</p>` + plan.slice(at + 9); };
+    note('full', 'older'); note('wear', 'olderWear'); plan = plan.split(esc(M.kit.pickWas)).join(esc(M.kit.pickStr));
+  }
   const x = M[who], b = builds.builds.find(y => y.slug === BUILD[who]), played = b && `<a href="build-${esc(b.slug)}.html">${esc(M.played(b.pct, b.asc))}</a>`;
   const main = `<div class="builds minions">
 <div class="page-head"><h1><span>${esc(x.title)}</span></h1>

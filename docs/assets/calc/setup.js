@@ -66,7 +66,9 @@
       b.lines.forEach((l, i) => {
         const v = R.lines2 && R.lines2[i], p = v && !v.err ? both(v) : '', price = p && say(C.without2, { a: p }); const set = make => n => change(z => { const text = make(Math.round(n)); z.lines = z.lines.map((x, k) => (x === l || k === i && x.kind === l.kind && l.kind ? { text, kind: l.kind, n: l.kind === 'resist' ? parseInt(text, 10) : Math.round(n) } : x)); });
         if (l.kind === 'resist') { const off = sure ? Math.abs(a.penalty) : 60; line(u, [C.givesRes + ' ', field(l.n - off, C.givesRes, n => set(m => { const w = Math.max(-60, Math.min(200, m)) + off; return `${w < 0 ? '-' : '+'}${Math.abs(w)}% to all Elemental Resistances`; })(n)), C.givesResAfter], price); }
-        else if (l.kind) { const make = { life: m => `+${m} to maximum Life`, mana: m => `+${m} to maximum Mana`, regen: m => `${m}% increased Mana Regeneration Rate`, spirit: m => `+${m} to Spirit` }[l.kind]; line(u, [C.gives + ' ', field(l.n, C.words[l.kind], n => set(make)(Math.max(0, Math.min(100000, n)))), (l.kind === 'regen' ? '' : ' ') + C.words[l.kind]], price); }
+        else if (l.kind) { const make = { life: m => `+${m} to maximum Life`, mana: m => `+${m} to maximum Mana`, regen: m => `${m}% increased Mana Regeneration Rate`, spirit: m => `+${m} to Spirit`, str: m => `+${m} to Strength` }[l.kind], own = l.kind === 'str' && b.squire && b.now && b.now.str >= l.n ? b.now.str - l.n : -1;
+          if (own >= 0) line(u, [C.theirStr + ' ', field(b.now.str, C.theirStr, n => set(make)(Math.max(0, Math.min(100000, n) - own)))], price).appendChild(el('p', 'calc-say cx-under', say(C.theirStrOwn, { n: own })));
+          else line(u, [C.gives + ' ', field(l.n, C.words[l.kind], n => set(make)(Math.max(0, Math.min(100000, n)))), (l.kind === 'regen' ? '' : ' ') + C.words[l.kind]], price); }
         else { const x = button(C.remove, () => change(z => { z.lines = z.lines.filter(x => x !== l); }), 'btn-text'); x.setAttribute('aria-label', `${C.remove}: ${l.text}`); line(u, [el('span', 'cx-gl', l.text), ' ', x], price); }
       });
     }

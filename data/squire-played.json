@@ -53,7 +53,7 @@
  "parts": [
   {
    "k": "you",
-   "text": "A sceptre and a shield, on 53% of Knights. Two swords on 19%: the most-followed guide keeps two Greentusk swords in its first weapon set, to mark a boss with Engage, and the sceptre and shield in its second.",
+   "text": "A sceptre and a shield, on 53% of Knights. Two swords on 19%: the most-followed guide keeps two Greentusk swords in its first weapon set, so that Engage puts Parried on a boss, and the sceptre and shield in its second.",
    "names": [
     "Greentusk",
     "Engage"
@@ -61,16 +61,15 @@
   },
   {
    "k": "use",
-   "text": "War Banner (93%), Holyflame Link (85%) and Raise Shield (78%). You put the link on your squire at the start of a map.",
+   "text": "War Banner (93%), Holyflame Link (85%) and Raise Shield (78%). Holyflame Link comes with a helmet, The Hallowed Monarch, which the guides have you wear yourself. You put the link on your squire at the start of a map.",
    "names": [
     "War Banner",
-    "Holyflame Link",
-    "Raise Shield"
+    "The Hallowed Monarch"
    ]
   },
   {
    "k": "wears",
-   "text": "Irongrasp (79%) and Crown of Eyes (79%). Then Trampletoe (44%) and The Master's Reach (36%).",
+   "text": "Irongrasp (79%), a body armour, and Crown of Eyes (79%), a helmet. These two are the build. On their feet and hands the most common are Trampletoe (44%) and The Master's Reach (36%).",
    "names": [
     "Irongrasp",
     "Crown of Eyes",
@@ -99,7 +98,7 @@
   },
   {
    "k": "tree",
-   "text": "Sturdy Ally, in every guide we read. Gigantic Following is the passive 62% add with an amulet.",
+   "text": "Sturdy Ally, in every guide we read. Gigantic Following is on 62% of amulets: anointing an amulet gives you one passive without walking to it on the tree.",
    "names": [
     "Sturdy Ally",
     "Gigantic Following"
@@ -107,12 +106,12 @@
   },
   {
    "k": "asc",
-   "text": "Esteemed Mentor (98%), which gives you the squire. Then Lead the Crusade (84%), Bannerlord (83%), Righteous Bastion (69%) and Crusade of Justice (54%).",
+   "text": "Esteemed Mentor (98%), which gives you the squire. Then Bannerlord (83%), Lead the Crusade (84%), which builds the Glory your banners need without you attacking, and Righteous Bastion (69%). Lead the Crusade has two forms, and 54% take Crusade of Justice.",
    "names": []
   },
   {
    "k": "keys",
-   "text": "Iron Reflexes (52%) and Emergency Aid (44%).",
+   "text": "Iron Reflexes (52%) and Emergency Aid (44%). Emergency Aid lets your squire use your Life Flasks when their Life is low.",
    "names": [
     "Iron Reflexes",
     "Emergency Aid"
@@ -148,8 +147,7 @@
   {
    "from": "Brutus' Lead Sprinkler",
    "lines": [
-    "5 to 10 Added Attack Fire Damage per 25 Strength",
-    "Hits with this Weapon have 5% chance to Trigger Molten Shower per 25 Strength"
+    "5 to 10 Added Attack Fire Damage per 25 Strength"
    ]
   },
   {
@@ -159,10 +157,11 @@
    ]
   },
   {
-   "from": "Summon Squire, as the guides show the gem",
+   "from": "Summon Squire",
    "lines": [
     "Squire deals 20% more Damage for each different Skill they have used in the past 8 seconds",
-    "Squire has +25 to each Attribute per Socketed Gem which requires that Attribute, doubled for Single-Attribute Gems"
+    "Squire has +25 to each Attribute per Socketed Gem which requires that Attribute, doubled for Single-Attribute Gems",
+    "Cannot use Skills granted by Equipment"
    ]
   }
  ],
@@ -181,30 +180,30 @@
    "names": []
   },
   {
-   "text": "Give your squire a weapon, two or three attack skills and boots with Movement Speed, so they keep up. Each different skill they use is 20% more damage.",
+   "text": "Give your squire a weapon, an attack skill and boots with Movement Speed, so they keep up. They have gear and gem sockets of their own. The guides give them two or three attacks, since each different skill they use is 20% more damage. On our sums, one attack with one more support gem comes to about the same.",
    "names": []
   },
   {
-   "text": "Take Sturdy Ally on the passive tree. From then on your Strength is your squire’s too.",
+   "text": "Take Sturdy Ally on the passive tree. From then on your Strength is your squire’s too. With an ordinary weapon it adds nothing to their damage until they wear the two pieces below.",
    "names": [
     "Sturdy Ally"
    ]
   },
   {
-   "text": "Until about level 55 you still do the killing yourself. The most-followed guide changes to Eviscerate at level 41 and hands over to the squire at level 56.",
+   "text": "Until about level 55 you still do the killing yourself, so keep your own sword and its passives. The most-followed guide changes to Eviscerate at level 41 and hands over to the squire at level 56.",
    "names": [
     "Eviscerate"
    ]
   },
   {
-   "text": "Irongrasp and Crown of Eyes both need level 45, and your squire is one level below you. Put both on them and every 2 Strength is 1% increased damage for their attacks.",
+   "text": "At level 46: Irongrasp, a body armour, and Crown of Eyes, a helmet, both need level 45, and your squire is one level below you. Put both on them and every 2 Strength is 1% increased damage for their attacks. Both are unique items, so you find them or trade for them.",
    "names": [
     "Irongrasp",
     "Crown of Eyes"
    ]
   },
   {
-   "text": "Then their weapon: a quarterstaff with Whirling Assault and Tempest Bell, as most do, or Brutus' Lead Sprinkler with Sunder and Molten Forge. {cross}",
+   "text": "Then their weapon: a quarterstaff with Whirling Assault and Tempest Bell, as the most-followed guide does, or Brutus' Lead Sprinkler with Sunder and Molten Forge. {cross}",
    "names": [
     "Whirling Assault",
     "Tempest Bell",
@@ -213,14 +212,14 @@
    ]
   },
   {
-   "text": "Now hold a sceptre and a shield yourself, with War Banner and Holyflame Link, and spend what you find on Strength.",
+   "text": "From about level 56, hold a sceptre and a shield yourself, with War Banner, and spend what you find on Strength. Holyflame Link comes with The Hallowed Monarch, a helmet that needs level 54.",
    "names": [
     "War Banner",
-    "Holyflame Link"
+    "The Hallowed Monarch"
    ]
   },
   {
-   "text": "Spend the later Ascendancy points on Lead the Crusade, Bannerlord and Righteous Bastion.",
+   "text": "Spend the later Ascendancy points on Bannerlord, then Lead the Crusade, and Righteous Bastion.",
    "names": []
   }
  ],

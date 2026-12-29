@@ -1096,24 +1096,41 @@ test('the squire page says what squire players run: where each share comes from,
   for (const p of PLAYED.parts) assert.ok(h.includes(`<dt>${P.esc(K.parts[p.k])}</dt>`), p.k);
   for (const w of PLAYED.why) for (const l of w.lines) assert.ok(h.includes(`<q>${P.esc(l)}</q>`), l);
   for (const s of PLAYED.sources.concat(PLAYED.shares)) assert.ok(h.includes(`href="${P.esc(s.url)}"`), s.url);
-  for (const t of [K.how, K.left, K.one, K.twice, K.pillar, K.armour, K.ours(P.num(PLAYED.shares.count), PLAYED.shares.site, PLAYED.shares.read)]) assert.ok(h.includes(P.esc(t)), t);
+  for (const t of [K.how, K.left, K.one, K.twice, K.pillar, K.armour, K.self, K.blank, K.calcNote, K.older, K.olderWear, K.pickStr, K.own(14, 84, 250), K.ours(P.num(PLAYED.shares.count), PLAYED.shares.site, PLAYED.shares.read)]) assert.ok(h.includes(P.esc(t)), t);
   // the wording we quote is the item's own, as Path of Building's data has it
   for (const [n, l] of [['Crown of Eyes', 'Increases and Reductions to Spell damage also apply to Attacks'], ['Pillar of the Caged God', '10% increased Weapon Damage per 10 Strength'], ["Brutus' Lead Sprinkler", '5 to 10 Added Attack Fire Damage per 25 Strength'], ['Irongrasp', 'Iron Will']]) {
     assert.ok(U.find(u => u.n === n).raw.split('\n').includes(l), n); assert.ok(PLAYED.why.some(w => w.lines.includes(l) || w.from.includes(l)), l);
   }
-  // two tables, a row for each Strength, and no figure where the stand-in already has more Strength than the row
-  assert.strictEqual((h.match(/<table class="kit-table">/g) || []).length, 1); const tbl = /<table class="kit-table">[\s\S]*?<\/table>/.exec(h)[0]; assert.strictEqual((tbl.match(/<tr><th scope="row">/g) || []).length, KITS.strength.length); assert.ok(/<tr><th scope="row">100<\/th><td><\/td>/.test(tbl), 'a row below the stand-in\u2019s own Strength stays empty');
+  // one table, a row for each Strength, and no figure where the stand-in already has more Strength than the row
+  assert.strictEqual((h.match(/<table class="kit-table">/g) || []).length, 1); assert.ok(h.includes('<div class="kit-wrap" tabindex="0" role="region"')); const tbl = /<table class="kit-table">[\s\S]*?<\/table>/.exec(h)[0]; assert.strictEqual((tbl.match(/<tr><th scope="row">/g) || []).length, KITS.strength.length); assert.ok(/<tr><th scope="row">100<\/th><td><\/td>/.test(tbl), 'a row below the stand-in\u2019s own Strength stays empty');
+  // the cells are the sums: each one is the kit's figure over the rare weapon's, and the sentence about the maces says where they cross
+  { const L = KITS.levels['65'], cell = (i, c, s) => `<td${L[i][c].by[s] >= L[i].rare.d ? ' class="kit-up"' : ''}>${L[i][c].by[s] == null ? '' : P.esc(K.pct(P.num(Math.round(100 * L[i][c].by[s] / L[i].rare.d))))}</td>`;
+    for (const s of KITS.strength) assert.ok(tbl.includes(`<tr><th scope="row">${P.num(s)}</th>` + [['whirling-assault', 'wear'], ['sunder', 'wear'], ['sunder', 'both'], ['sunder', 'two']].map(([i, c]) => cell(i, c, s)).join('') + '</tr>'), 'row ' + s);
+    const S2 = L.sunder, first = f => KITS.strength.find(s => f(s)), n = v => (v ? P.num(v) : v); assert.ok(S2.onewear, 'one mace with the two pieces is counted');
+    assert.ok(h.includes(P.esc(K.pass(n(first(s => S2.both.by[s] != null && S2.both.by[s] > S2.wear.by[s])), n(first(s => S2.two.by[s] != null && S2.two.by[s] >= S2.rare.d)), n(first(s => S2.onewear.by[s] != null && S2.onewear.by[s] > S2.wear.by[s]) || 0)))), 'where the maces pass the rare one'); }
+  // wording we have on disk elsewhere is the same there, under its own name
+  { const read = (...f) => fs.readFileSync(path.join(__dirname, '..', '..', ...f), 'utf8'), from = n => PLAYED.why.find(w => w.from.startsWith(n)).lines;
+    for (const l of from('Sturdy Ally')) assert.ok(read('data', 'setup-pages.json').includes(l), l); for (const l of from('Iron Will')) assert.ok(read('content', 'terms.json').includes(l), l);
+    for (const l of from('Holyflame Link')) assert.ok(read('data', 'pages', 'the-hallowed-monarch.json').includes(l), l); assert.ok(U.find(u => u.n === 'Irongrasp').raw.split('\n').includes('+100 to Strength')); }
   for (const i of ['whirling-assault', 'tempest-bell', 'sunder']) for (const lv of ['52', '65']) { const k = KITS.levels[lv][i]; assert.ok(k.rare.d > 0 && k.wear.by['600'] > k.wear.by['300'] && k.both.by['1200'] > k.both.by['600'], i + lv); }
   // each link opens the squire's things, and the engine in the page gives the figure the table rests on
   const links = [...h.matchAll(/calculator\.html#([a-z-]+)~65\.([\w-]+)/g)]; assert.deepStrictEqual(links.map(l => l[1]), ['whirling-assault', 'sunder']);
   const at = f => path.join(OUT, 'assets', 'calc', f), { start, unpack } = await import(require('url').pathToFileURL(at('engine.mjs')));
   const e = await start({ pack: await unpack(fs.readFileSync(at('engine.bin'))), wasmBinary: fs.readFileSync(at('lua.wasm')) });
   for (const [, slug, code] of links) {
-    const s = JSON.parse(require('zlib').inflateSync(Buffer.from(code, 'base64url'))), x = CALC[slug] || MORE[slug], k = KITS.levels['65'][slug][s.i['Weapon 2'] ? 'both' : 'wear']; assert.strictEqual(s.q, 1); assert.strictEqual(!!s.i['Weapon 2'], slug === 'sunder'); assert.ok(s.l.includes('40% more Damage') && s.i.Helmet.includes('Crown of Eyes') && s.i['Body Armour'].includes('Irongrasp'));
-    e.job(x.job, 65); const r = e.ask({ cmd: 'change', set: [], supports: s.g, items: s.i, mods: s.l.filter(l => l !== '40% more Damage'), extra: { gem: null, add: [], off: [] } }).now;
+    const s = JSON.parse(require('zlib').inflateSync(Buffer.from(code, 'base64url'))), x = CALC[slug] || MORE[slug], k = KITS.levels['65'][slug][s.i['Weapon 2'] ? 'both' : 'wear']; assert.strictEqual(s.q, 1); assert.strictEqual(!!s.i['Weapon 2'], slug === 'sunder'); assert.ok(!s.l.some(l => /more Damage/.test(l)) && s.i.Helmet.includes('Crown of Eyes') && s.i['Body Armour'].includes('Irongrasp'));
+    e.job(x.job, 65); const r = e.ask({ cmd: 'change', set: [], supports: s.g, items: s.i, mods: s.l, extra: { gem: null, add: [], off: [] } }).now;
     assert.ok(Math.abs(r.str - 600) < 1 && Math.abs(r.d / k.by['600'] - 1) < 1e-3, `${slug}: ${r.d} for ${k.by['600']} at ${r.str} Strength`);
   }
-  const src = fs.readFileSync(path.join(OUT, 'assets', 'calc', 'calc.js'), 'utf8'); assert.ok(src.includes('b.squire ? C.squire') && src.includes('q: b.squire ? 1 : undefined'));
+  const src = fs.readFileSync(path.join(OUT, 'assets', 'calc', 'calc.js'), 'utf8'); assert.ok(src.includes('b.squire ? C.squire') && src.includes('q: b.squire ? 1 : undefined') && src.includes('hit: true, squire: b.squire') && src.includes('b.squire ? { skip: C.squireTier') && src.includes('!need.length || !!b.squire') && src.split('if (b.squire').length === 3 && src.includes('if (b.squire && !bad) b.start = b.now')); assert.ok(fs.readFileSync(path.join(OUT, 'assets', 'calc', 'todo.js'), 'utf8').includes('!b.zero || !!b.squire'));
+  // the older tree and gear say they came before the Strength reading, and nothing on the page still says a pick doesn't matter
+  assert.ok(!h.includes(P.esc(K.pickWas) + '<') && h.indexOf(P.esc(K.older)) > h.indexOf('id="full"') && h.indexOf(P.esc(K.olderWear)) > h.indexOf('id="wear"'));
+  // the other skills are listed by name, since each figure is against the skill itself and no ranking
+  const rest = [...h.matchAll(/<ul class="kit-rest">([\s\S]*?)<\/ul>/g)][0][1].replace(/<[^>]+>/g, '').split('%.').filter(Boolean).map(x => x.split(':')[0]); assert.ok(rest.length > 10); assert.deepStrictEqual(rest, rest.slice().sort((a, b) => a.localeCompare(b)));
+  // the same share of Knights with a sceptre and a shield on the build page as here
+  assert.ok(html['build-squire-knight.html'].includes('on 53% of Knights') && !html['build-squire-knight.html'].includes('on 56% of'));
+  // the calculator shows the squire's Strength as one box, and its words are on the page
+  const setup = fs.readFileSync(path.join(OUT, 'assets', 'calc', 'setup.js'), 'utf8'); assert.ok(src.includes('str: /^\\+(\\d+) to Strength$/') && setup.includes('C.theirStr') && W.CALC.theirStr && W.CALC.words.str);
   // the build's page carries what people run, and points at the sums
   const b = html['build-squire-knight.html']; assert.ok(b.includes('id="played"') && b.includes('squire.html#strength') && !b.includes('id="strength"'));
 });

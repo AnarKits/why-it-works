@@ -39,7 +39,7 @@
     const total = b => [[T.damage, b.zeroNow.d, b.now.d], [T.alive, Q.truly(b.zeroNow), Q.truly(b.now)]].map(([n, x, y]) => `${n} ${percent(x, y)}`).join(', ');
     const words = (b, l) => [say(T.title, { a: b.x.name })].concat(l.flatMap(([h, p], i) => [`${i + 1}. ${h}`].concat(p.map(x => '   ' + x))), `${T.sum} ${total(b)}.`).join('\n');
     function make() {
-      const box = $('c-todo'), b = Q.at(); box.textContent = ''; box.hidden = !b || !b.touched || !b.zero; if (box.hidden) return; const l = steps(b); if (!l.length) { box.hidden = true; return; }
+      const box = $('c-todo'), b = Q.at(); box.textContent = ''; box.hidden = !b || !b.touched || !b.zero || !!b.squire; if (box.hidden) return; const l = steps(b); if (!l.length) { box.hidden = true; return; }
       const go = button(shown ? T.hide : T.name, () => { shown = !shown; draw(); }, 'btn-text calc-free'); go.dataset.k = 'todo'; go.setAttribute('aria-expanded', shown ? 'true' : 'false'); box.appendChild(go); if (!shown) return;
       const o = el('ol', 'cx-todo'); l.forEach(([h, p]) => { const li = el('li'); li.appendChild(el('b', null, h)); p.forEach(x => li.appendChild(el('span', null, x))); o.appendChild(li); }); box.appendChild(o);
       box.appendChild(el('p', 'calc-say', `${T.sum} ${total(b)}.` + (b.start !== b.zeroNow ? ' ' + T.fromOpen : '') + (JSON.stringify(b.conf) !== JSON.stringify(b.zero.conf) ? ' ' + T.assumed : ''))); const s = el('p', 'calc-say'); s.setAttribute('role', 'status'); const t = el('textarea', 'calc-free'); t.rows = 6; t.readOnly = true; t.hidden = true; t.setAttribute('aria-label', T.name);
