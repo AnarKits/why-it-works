@@ -708,7 +708,7 @@
     {
      "name": "War Banner",
      "share": 93,
-     "text": "A banner that strengthens you and your allies.",
+     "text": "A banner that strengthens you and your allies. The Fallen Formation keeps it up all the time.",
      "early": true
     },
     {
@@ -1092,13 +1092,13 @@
     {
      "name": "Comet",
      "share": 80,
-     "text": "The big hit. It takes a while to cast, so make room first.",
+     "text": "The big hit, bigger still with a Fire Infusion. It takes a while to cast, so make room first.",
      "early": false
     },
     {
      "name": "Frost Bomb",
      "share": 91,
-     "text": "Wears down Resistances and leaves the Cold Infusion that Comet spends.",
+     "text": "Wears down Resistances and leaves a Cold Infusion for Firestorm to use.",
      "early": false
     },
     {
@@ -1197,7 +1197,7 @@
     {
      "name": "Gas Arrow",
      "share": 35,
-     "text": "A cloud of poison gas. Setting it off is most of the damage: add Fire Trap for that.",
+     "text": "A cloud of poison gas. Setting it off is most of the damage.",
      "early": false
     },
     {
@@ -1216,6 +1216,12 @@
      "name": "Toxic Growth",
      "share": 30,
      "text": "A rain of pustules that burst after a moment, sooner if they are Poisoned.",
+     "early": false
+    },
+    {
+     "name": "Fire Trap",
+     "share": null,
+     "text": "Sets the gas off.",
      "early": false
     }
    ],
@@ -1320,7 +1326,7 @@
     {
      "name": "Charged Staff",
      "share": 43,
-     "text": "Spends your Power Charges to add Lightning damage and a shockwave to your attacks.",
+     "text": "Spends your Power Charges to add Lightning damage and a shockwave to your attacks. You get the charges by finishing enemies off with Killing Palm.",
      "early": false
     }
    ],
@@ -1453,7 +1459,7 @@
      "share": null
     }
    ],
-   "weapon": "A two-handed sword",
+   "weapon": "A two-handed sword, with two swords in the other Weapon Set",
    "older": null,
    "missing": [
     "Its damage",
@@ -1936,7 +1942,7 @@
     {
      "name": "Archon of Chayula",
      "share": null,
-     "text": "Your burst for bosses. It opens after an endgame Breach quest.",
+     "text": "Extra burst for bosses, once your Glory is full. It opens after an endgame Breach quest.",
      "early": false
     }
    ],
@@ -1958,6 +1964,257 @@
     }
    ],
    "weapon": "A bow",
+   "older": null,
+   "missing": [
+    "Its damage",
+    "A full tree and gear of our own"
+   ],
+   "uniques": [],
+   "caution": null,
+   "sums": false
+  },
+  {
+   "slug": "rampage-shaman",
+   "name": "Rampage Bear Shaman",
+   "cls": "Druid",
+   "asc": "Shaman",
+   "plural": "Shamans",
+   "pct": 2,
+   "chars": null,
+   "lead": "Turn into a bear and run packs over. What you chill shatters.",
+   "parts": [
+    {
+     "name": "Rampage",
+     "share": null,
+     "text": "You charge as a bear and slam the ground with every step.",
+     "early": false
+    },
+    {
+     "name": "Lunar Assault",
+     "share": null,
+     "text": "Freeze one enemy with it first. With Bhatair’s Vengeance in it, that gives you Cold damage for 15 seconds.",
+     "early": false
+    },
+    {
+     "name": "Herald of Ice",
+     "share": null,
+     "text": "Stays on. What you shatter explodes.",
+     "early": false
+    }
+   ],
+   "nodes": [],
+   "weapon": "A talisman",
+   "older": null,
+   "missing": [
+    "Its damage",
+    "A full tree and gear of our own"
+   ],
+   "uniques": [],
+   "caution": null,
+   "sums": false
+  },
+  {
+   "slug": "radiant-grief-ritualist",
+   "name": "Radiant Grief Ritualist",
+   "cls": "Huntress",
+   "asc": "Ritualist",
+   "plural": "Ritualists",
+   "pct": 4,
+   "chars": null,
+   "lead": "A burning light around you. More Light Radius makes it wider and hotter.",
+   "parts": [
+    {
+     "name": "Radiance",
+     "share": null,
+     "text": "Burns everything near you while you walk.",
+     "early": false
+    },
+    {
+     "name": "Contagion",
+     "share": null,
+     "text": "Spreads the burn when an enemy dies. It needs Blackflame, which turns the burn into Chaos damage.",
+     "early": false
+    },
+    {
+     "name": "Elemental Weakness",
+     "share": null,
+     "text": "For bosses. Lowers Resistances, and the Mana it costs fuels Incinerate.",
+     "early": false
+    },
+    {
+     "name": "Incinerate",
+     "share": null,
+     "text": "A stream of fire, for as long as the fuel lasts.",
+     "early": false
+    }
+   ],
+   "nodes": [
+    {
+     "name": "Unfurled Finger",
+     "text": "",
+     "share": null
+    },
+    {
+     "name": "Mystic Attunement",
+     "text": "",
+     "share": null
+    }
+   ],
+   "weapon": "Any that adds levels to Fire Skills",
+   "older": null,
+   "missing": [
+    "Its damage",
+    "A full tree and gear of our own"
+   ],
+   "uniques": [],
+   "caution": null,
+   "sums": false
+  },
+  {
+   "slug": "doom-toads-blood-mage",
+   "name": "Doom Toads Blood Mage",
+   "cls": "Witch",
+   "asc": "Blood Mage",
+   "plural": "Blood Mages",
+   "pct": 3,
+   "chars": null,
+   "lead": "Curse the ground. Toads climb out, leap at enemies and explode.",
+   "parts": [
+    {
+     "name": "Elemental Weakness",
+     "share": null,
+     "text": "Your one button. The gems in it turn a curse into an attack.",
+     "early": false
+    },
+    {
+     "name": "Archmage",
+     "share": null,
+     "text": "Stays on. Adds Lightning damage for every 100 Mana you have.",
+     "early": false
+    }
+   ],
+   "nodes": [],
+   "weapon": "A staff or a wand",
+   "older": null,
+   "missing": [
+    "Its damage",
+    "A full tree and gear of our own"
+   ],
+   "uniques": [],
+   "caution": null,
+   "sums": false
+  },
+  {
+   "slug": "whirling-blades-infiltrator",
+   "name": "Whirling Blades Infiltrator",
+   "cls": "Shadow",
+   "asc": "Infiltrator",
+   "plural": "Infiltrators",
+   "pct": 8,
+   "chars": 9919,
+   "lead": "Spin out of Stealth and fill enemies with knives, then cash them in with one stab.",
+   "parts": [
+    {
+     "name": "Shroud",
+     "share": null,
+     "text": "Dash into Stealth. Beguiling Shades in it helps you stay hidden in a crowd.",
+     "early": false
+    },
+    {
+     "name": "Whirling Blades",
+     "share": null,
+     "text": "A ring of knives. Each one leaves an Impale.",
+     "early": false
+    },
+    {
+     "name": "Viper Strike",
+     "share": null,
+     "text": "The stab that takes the Impales back out as damage. Put Excision in it to take out more.",
+     "early": false
+    }
+   ],
+   "nodes": [],
+   "weapon": "Two daggers",
+   "older": null,
+   "missing": [
+    "Its damage",
+    "A full tree and gear of our own"
+   ],
+   "uniques": [],
+   "caution": "Some players report that Impales don’t come out of bosses since late December 2026. We haven’t tested it.",
+   "sums": false
+  },
+  {
+   "slug": "spark-stormweaver",
+   "name": "Cold Spark Stormweaver",
+   "cls": "Sorceress",
+   "asc": "Stormweaver",
+   "plural": "Stormweavers",
+   "pct": 2,
+   "chars": 2339,
+   "lead": "Sparks freeze what they touch, and every freeze calls down Comets.",
+   "parts": [
+    {
+     "name": "Spark",
+     "share": null,
+     "text": "Many fast sparks. Call of the Brotherhood turns them Cold, so they freeze.",
+     "early": false
+    },
+    {
+     "name": "Cast on Elemental Ailment",
+     "share": null,
+     "text": "Stays on. A freeze fills it ten times as fast as a shock.",
+     "early": false
+    },
+    {
+     "name": "Comet",
+     "share": null,
+     "text": "Socket it in Cast on Elemental Ailment. It falls by itself.",
+     "early": false
+    },
+    {
+     "name": "Mana Tempest",
+     "share": null,
+     "text": "For bosses. A storm to stand in while you cast.",
+     "early": false
+    }
+   ],
+   "nodes": [],
+   "weapon": "A staff or a wand",
+   "older": null,
+   "missing": [
+    "Its damage",
+    "A full tree and gear of our own"
+   ],
+   "uniques": [],
+   "caution": null,
+   "sums": false
+  },
+  {
+   "slug": "agnar-assassin",
+   "name": "Agnar Eviscerate Assassin",
+   "cls": "Shadow",
+   "asc": "Assassin",
+   "plural": "Assassins",
+   "pct": 5,
+   "chars": 5615,
+   "lead": "Freeze an enemy and its own Resistance works against it.",
+   "parts": [
+    {
+     "name": "Engage",
+     "share": null,
+     "text": "Stab a Parried enemy for a Frenzy Charge.",
+     "early": false
+    },
+    {
+     "name": "Eviscerate",
+     "share": null,
+     "text": "Spends the charges to teleport between enemies and strike them. Kills keep it going.",
+     "early": false
+    }
+   ],
+   "nodes": [],
+   "weapon": "Agnar, a one-handed sword",
    "older": null,
    "missing": [
     "Its damage",

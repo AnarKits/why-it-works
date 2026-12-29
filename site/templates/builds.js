@@ -48,7 +48,7 @@ const loopText = l => l.join(', ');
 function card(b) {
   const r = rated(b);
   return `<li class="tcard"${AXES.map(k => ` data-${k}="${r.scores[k]}"`).join('')}><a href="${esc(hrefOf(b))}">${star(b.name, r, { size: 84 })}` +
-    `<span class="tcard-t"><span class="tcard-name">${esc(b.name)}</span><span class="tcard-sub">${esc(loopText(b.play.loop.pack))}</span><span class="tcard-sub tcard-good">${esc(b.play.best[0])}</span></span><span class="tcard-s">${esc(r.tier)}</span></a></li>`;
+    `<span class="tcard-t"><span class="tcard-name">${esc(b.name)}</span><span class="tcard-sub">${esc(loopText((b.play.loop.on || []).slice(0, 1).concat(b.play.loop.pack)))}</span><span class="tcard-sub tcard-good">${esc(b.play.best[0])}</span></span><span class="tcard-s">${esc(r.tier)}</span></a></li>`;
 }
 
 function buildsPage(data) {
@@ -78,7 +78,7 @@ function buildPage(b, data, site, pages) {
   const ctx = { words: Object.assign({}, data.jewels, b.words), types, used: new Set() };
   const nameOf = (n, mark) => P.markedName(n, null, ctx, mark === undefined ? {} : { mark });
   const chips = (list, cls) => `<ul class="chips${cls ? ' ' + cls : ''}">${list.map(n => `<li>${n}</li>`).join('')}</ul>`;
-  const loop = (label, list) => `<div class="loop"><h3>${esc(label)}</h3><ol>${list.map(n => `<li>${nameOf(n)}</li>`).join('')}</ol></div>`;
+  const loop = (label, list) => !list || !list.length ? '' : `<div class="loop${label === B.on ? ' is-on' : ''}"><h3>${esc(label)}</h3><ol>${list.map(n => `<li>${nameOf(n)}</li>`).join('')}</ol></div>`;
 
   // the skill the build is rated on comes first: its tree and gear are the ones drawn
   const main1 = ratedOn(b, site), first = b.play.main || (main1 && main1.skill), who = setupOf(b, site), sums = b.sums !== false;
@@ -125,12 +125,12 @@ function buildPage(b, data, site, pages) {
   const main = `<div class="build">
 <div class="page-head">
 <p class="back"><a href="builds.html">${esc(B.title)}</a></p>
-<h1>${P.mark('gem', { type: types[Y.main || Y.loop.pack[0]] })}<span>${esc(b.name)}</span></h1>
+<h1>${P.mark('gem', { type: types[Y.main || Y.loop.pack[0] || Y.loop.on[0]] })}<span>${esc(b.name)}</span></h1>
 <p class="lead">${esc(b.lead)}</p>
 </div>
 <section class="panel glance" id="glance" aria-label="${esc(B.glance)}">
 <div class="glance-star"><p class="rated-tier"><a class="tier" href="how.html#how-tiers" aria-label="${esc(W.RATE.tier(r.tier))}"><b>${esc(r.tier)}</b></a></p>${star(b.name, r, { size: 280, names: true })}</div>
-<div class="glance-say">${loop(B.packs, Y.loop.pack)}${loop(B.bosses, Y.loop.boss)}
+<div class="glance-say">${loop(B.on, Y.loop.on)}${loop(B.packs, Y.loop.pack)}${loop(B.bosses, Y.loop.boss)}
 <div class="good-bad"><div><h3>${esc(B.best)}</h3>${chips(Y.best.map(esc), 'is-good')}</div><div><h3>${esc(B.worst)}</h3>${chips(Y.worst.map(esc), 'is-bad')}</div></div></div>
 <dl class="glance-facts">${facts.map(f => line(f[0], f[1])).join('')}</dl>
 </section>
@@ -140,7 +140,7 @@ ${full}
 ${wear}
 ${who ? fold('give-fold', W.MINIONS[who].giveHead, (who === 'squire' ? MIN.kitPanels(site, { short: true }) : '') + MIN.givePanel(site.setups, who, site, 'give', 5) + `\n<p class="np-out"><a href="${esc(W.MINIONS[who].file)}${who === 'squire' ? '#strength' : ''}">${esc(W.MINIONS.toBuild)}</a></p>`) : ''}
 ${fold('build-sums', B.sumsHead, `<div class="sure">${sums ? `<p>${esc(W.RATE.basis)}</p>` : `<p>${esc(B.shapeOnly)}</p>`}${onTree}${notes ? `<ul class="build-notes">${notes}</ul>` : ''}${b.second ? `<h3>${esc(b.second.head)}</h3>${b.second.lines.map(t => `<p>${P.rich(t, ctx)}</p>`).join('')}` : ''}${b.stepsNote ? `<p>${esc(b.stepsNote)}</p>` : ''}</div>${steps}${near.length ? `<div class="sure"><h3>${esc(b.near.head)}</h3><p>${esc(b.near.text)}</p>${near.map(p => `<p><a href="${esc(p.slug)}.html">${esc(p.name)}</a></p>`).join('')}</div>` : ''}`)}
-${fold('build-sure', B.sureHead, `<div class="sure"><p>${esc(Y.guide.length ? B.fromGuide : B.fromUs)}</p>${guides}${b.pct ? `<p>${esc(B.played(b.pct, P.num(b.chars), b.plural, data.source.date))}</p><p>${P.outLink(data.source.url, data.source.name)}</p>` : `<p>${esc(B.noShare)}</p>`}${b.parts.some(x => x.early) ? `<p>${esc(B.early(data.early.date))} ${P.outLink(data.early.url, data.source.name)}</p>` : ''}${Y.ladder ? `<p>${esc(B.ladder)} ${P.outLink(P.NINJA_URL, W.poeNinja)}</p>` : ''}${b.caution ? `<p>${esc(b.caution)}</p>` : ''}<p>${esc(B.missing)}</p><ul class="build-miss">${b.missing.map(m => `<li>${esc(m)}</li>`).join('')}</ul></div>`)}
+${fold('build-sure', B.sureHead, `<div class="sure"><p>${esc(Y.guide.length ? B.fromGuide : B.fromUs)}</p>${guides}${b.pct ? `<p>${esc(b.chars ? B.played(b.pct, P.num(b.chars), b.plural, data.source.date) : B.playedPct(b.pct, b.plural, data.source.date))}</p><p>${P.outLink(data.source.url, data.source.name)}</p>` : `<p>${esc(B.noShare)}</p>`}${b.parts.some(x => x.early) ? `<p>${esc(B.early(data.early.date))} ${P.outLink(data.early.url, data.source.name)}</p>` : ''}${Y.ladder ? `<p>${esc(B.ladder)} ${P.outLink(P.NINJA_URL, W.poeNinja)}</p>` : ''}${b.caution ? `<p>${esc(b.caution)}</p>` : ''}<p>${esc(B.missing)}</p><ul class="build-miss">${b.missing.map(m => `<li>${esc(m)}</li>`).join('')}</ul></div>`)}
 </div>
 ${P.cards(ctx)}`;
   return P.frame({ title: W.title(b.name), bodyClass: 'page-build', comment: `${b.name}: how it plays, what goes in it, and the sums behind it.`, main });

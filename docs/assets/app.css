@@ -1208,3 +1208,4 @@ h1 .is-unique { color: var(--unique-text); }
 @media (max-width: 479px) { .glance-facts > div { display: grid; grid-template-columns: 110px minmax(0, 1fr); padding: 6px var(--s4); } .glance-facts dd { font-size: 14px; line-height: 20px; } }
 @media (min-width: 480px) { .glance-facts, .good-bad { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 900px) { .glance { grid-template-columns: 330px minmax(0, 1fr); } .glance-facts { grid-column: 1 / -1; grid-template-columns: repeat(4, minmax(0, 1fr)); } .glance-facts > div { border-bottom: 0; } }
+.loop.is-on li:not(:last-child)::after { display: none; } .loop.is-on ol { gap: var(--s3); }

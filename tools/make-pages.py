@@ -1135,7 +1135,7 @@ def make_builds():
         # how it plays: every skill in the loop, every support gem and item must be in the game
         y = b['play'] = play[b['slug']]
         y.pop('check')
-        for n in y['loop']['pack'] + y['loop']['boss'] + y.get('gives', []):
+        for n in y['loop'].get('on', []) + y['loop']['pack'] + y['loop']['boss'] + y.get('gives', []):
             p = piece(n, ('skill',)) or piece(n, ('ascendancy',))
             assert p, ('in the loop and not in the game', b['slug'], n)
             w.setdefault(n, card_of(p) if p['kind'] == 'skill' else {'name': n, 'kind': 'Ascendancy passive', 'sub': b['asc'], 'lines': p['lines']})

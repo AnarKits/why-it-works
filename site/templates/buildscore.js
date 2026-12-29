@@ -26,13 +26,15 @@ function score(p, pct) {
   const scores = {
     map: clamp(sum('map', START)), boss: clamp(sum('boss', START)),
     alive: clamp(sum('alive', START) + STEP * (LADDER[L.hard] || 0)),
-    ease: clamp(10 - 1.5 * (p.loop.boss.length - 1) - 1.5 * p.swaps),
+    ease: clamp(10 - 1.5 * (new Set(p.loop.boss).size - 1) - 1.5 * p.swaps),
     cost: clamp(sum('cost', 6) + STEP * (LADDER[L.solo] || 0)),
   };
   const avg = FIGHT.reduce((a, k) => a + scores[k], 0) / 3, least = Math.min(...FIGHT.map(k => scores[k]));
-  const proven = L.top !== 'weak' && pct >= PLAYED;
-  const i = TIERS.findIndex(t => avg >= t[1] - 1e-9 && least >= t[2] && (!t[3] || proven));
-  return { scores, avg, least, proven, tier: TIERS[i][0] };
+  const proven = (L.top === 'usual' || L.top === 'strong') && pct >= PLAYED;
+  // fewer of its players get to the top, and Hardcore says nothing better of it: no higher than B
+  const doubt = L.top === 'weak' && !(L.hard === 'usual' || L.hard === 'strong');
+  const i = TIERS.findIndex(t => avg >= t[1] - 1e-9 && least >= t[2] && (!t[3] || proven) && (!doubt || t[1] < 7));
+  return { scores, avg, least, proven, doubt, tier: TIERS[i][0] };
 }
 
 module.exports = { score, AXES, FIGHT, SIGNS, TIERS, START, STEP, PLAYED };

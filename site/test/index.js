@@ -558,7 +558,7 @@ test('the list of builds holds every build once, best tier first, with its dated
 test('each build page names every part, prints the game\'s words for it, links worked skills and says what is missing', () => {
   for (const b of BUILDS.builds) {
     const text = html[`build-${b.slug}.html`], Y = b.play;
-    const named = new Set([...b.parts, ...b.nodes, ...b.uniques].map(x => x.name).concat(Y.loop.pack, Y.loop.boss, Y.gems, Y.items, Y.gives || []));
+    const named = new Set([...b.parts, ...b.nodes, ...b.uniques].map(x => x.name).concat(Y.loop.on || [], Y.loop.pack, Y.loop.boss, Y.gems, Y.items, Y.gives || []));
     for (const n of named) {
       assert.ok(text.includes(P.esc(n)), `${b.slug}: ${n}`);
       for (const line of b.words[n].lines) assert.ok(text.includes(P.esc(line)), `${b.slug}: ${n}: ${line}`);
@@ -574,8 +574,8 @@ test('each build page opens with the star, the loop, and what it is good and bad
   for (const b of BUILDS.builds) {
     const text = html[`build-${b.slug}.html`], a = text.indexOf('id="glance"'), z = text.indexOf('id="build-skills"'), top = text.slice(a, z), Y = b.play;
     assert.ok(a > 0 && a < z, b.slug);
-    for (const l of [Y.loop.pack, Y.loop.boss]) assert.ok(l.length >= 1 && l.length <= 5, `${b.slug}: a loop is one to five presses`);
-    for (const n of Y.loop.pack.concat(Y.loop.boss, Y.best, Y.worst, Y.scales, Y.lives)) assert.ok(top.includes(P.esc(n)), `${b.slug}: ${n}`);
+    for (const l of [Y.loop.pack, Y.loop.boss]) assert.ok((l.length >= 1 || Y.loop.on) && l.length <= 5, `${b.slug}: a loop is one to five presses`);
+    for (const n of (Y.loop.on || []).concat(Y.loop.pack, Y.loop.boss, Y.best, Y.worst, Y.scales, Y.lives)) assert.ok(top.includes(P.esc(n)), `${b.slug}: ${n}`);
     // short phrases, no sentences
     for (const n of Y.best.concat(Y.worst, Y.scales, Y.lives)) assert.ok(n.split(' ').length <= 7 && !n.endsWith('.'), `${b.slug}: ${n}`);
     const words = top.replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, ' ').split(/\s+/).length;
@@ -953,12 +953,13 @@ test('builds: the scores are counted from the signs, and only mapping, bossing a
   // S needs proof: enough players, and as many of them at level 97 as in other builds
   assert.strictEqual(flip({}).tier, 'S');
   assert.strictEqual(BS.score(S, 0.5).tier, 'A'); assert.strictEqual(BS.score(S, null).tier, 'A');
-  assert.strictEqual(flip({ ladder: Object.assign({}, S.ladder, { top: 'weak' }) }).tier, 'A');
+  assert.strictEqual(flip({ ladder: Object.assign({}, S.ladder, { top: 'weak' }) }).tier, 'B');
+  assert.strictEqual(flip({ ladder: { top: 'weak', hard: 'usual', solo: 'usual' } }).tier, 'A', 'Hardcore speaks for it');
   for (const b of BUILDS.builds) {
     const r = buildR(b), three = ['map', 'boss', 'alive'].map(k => r.scores[k]), avg = three.reduce((a, v) => a + v, 0) / 3, low = Math.min(...three);
     assert.ok(BS.AXES.every(k => r.scores[k] >= 0 && r.scores[k] <= 10), b.slug);
     for (const k of ['map', 'boss', 'alive', 'cost']) for (const x of b.play[k]) assert.ok(x in BS.SIGNS[k], `${b.slug}: ${x}`);
-    const meets = BS.TIERS.filter(t => avg >= t[1] - 1e-9 && low >= t[2] && (!/^S/.test(t[0]) || r.proven)).map(t => t[0]);
+    const meets = BS.TIERS.filter(t => avg >= t[1] - 1e-9 && low >= t[2] && (!/^S/.test(t[0]) || r.proven) && (!r.doubt || !/^[SA]/.test(t[0]))).map(t => t[0]);
     assert.strictEqual(r.tier, meets[0], b.slug);
     assert.ok(html[`build-${b.slug}.html`].includes(P.esc(W.BUILDS.starAlt(b.name, r.tier, BS.AXES.map(k => [W.BUILDS.axes[k], r.scores[k]])))), `${b.slug}: the star`);
   }

@@ -1,26 +1,1693 @@
 {
- "_": "How each build plays, as facts. A score is counted from the signs, never typed in: site/templates/buildscore.js holds what each sign is worth. loop: what you press, in order. swaps: weapon sets changed in the boss loop. check: the guide's own ratings out of 5 (Clear, Bossing, Defence), kept only to compare ours with, and never shipped. ladder: how many reach the top, survive in Hardcore and get there without trading, beside other builds: strong, usual or weak. Read by hand on 29 December 2026; the counts themselves are not kept here.",
+ "_": "How each build plays, as facts. A score is counted from the signs, never typed in: site/templates/buildscore.js holds what each sign is worth. loop: what you press, in order. swaps: weapon sets changed in the boss loop. check: the guide's own ratings out of 5 (Clear, Bossing, Defence), kept only to compare ours with, and never shipped. ladder: how many reach the top, survive in Hardcore and get there without trading, beside other builds: strong, usual or weak. Read by hand on 29 December 2026; the counts themselves are not kept here. on: what stays up by itself and is never pressed. pool: a big Life or Energy Shield pool is a main part of the defence.",
  "builds": {
-  "greatsword-master-at-arms": {"loop": {"pack": ["Engage", "Eviscerate"], "boss": ["War Banner", "Engage", "Eviscerate"]}, "swaps": 1, "level": 42, "best": ["Fast maps", "Dense packs"], "worst": ["One lone enemy", "Being low on Life in a crowd"], "scales": ["Level of Melee Skills", "Physical damage on the sword"], "lives": ["Armour", "Life leech"], "map": ["pack", "chain", "away"], "boss": ["burst", "keeps"], "alive": ["armour", "heals"], "cost": ["plain"], "ladder": {"top": "usual", "hard": "weak", "solo": "usual"}, "main": "Eviscerate", "gems": ["Close Combat II", "Heightened Charges", "Momentum", "Vampirism", "Rageforged II"], "items": ["Greentusk"], "guide": ["https://metaroad.gg/poe2/build-guides/eviscerate-master-at-arms-build-guide"], "check": [5, 4, 4]},
-  "charged-slash-master-at-arms": {"loop": {"pack": ["Bloodied Blade", "Charged Slash"], "boss": ["Bloodied Blade", "Charged Slash", "Engage", "Eviscerate"]}, "swaps": 1, "level": null, "best": ["One attack for everything", "Rare gear only"], "worst": ["Chaos damage on you", "Moving between packs"], "scales": ["Level of Melee Skills", "Physical damage on the sword"], "lives": ["Armour", "Life leech"], "map": ["pack", "away"], "boss": ["burst"], "alive": ["armour", "heals"], "cost": ["plain"], "ladder": {"top": "weak", "hard": "weak", "solo": "usual"}, "main": "Charged Slash", "gems": ["Elemental Armament II", "Ancestral Call II", "Lightning Attunement", "Close Combat II", "Rapid Attacks II"], "items": [], "guide": ["https://metaroad.gg/poe2/build-guides/charged-slash-master-at-arms-endgame-guide-poe2-10"], "check": [4, 3, 3]},
-  "sunder-titan": {"loop": {"pack": ["Sunder"], "boss": ["Earthshatter", "Infernal Cry", "Sunder"]}, "swaps": 0, "level": null, "best": ["Bosses", "Taking hits", "Playing without trade"], "worst": ["Slow swings", "Enemies that keep moving"], "scales": ["Chance for Aftershocks", "Level of Melee Skills", "Life"], "lives": ["Armour", "A big Life pool"], "map": ["pack"], "boss": ["burst", "amp"], "alive": ["armour", "pool"], "cost": [], "ladder": {"top": "usual", "hard": "usual", "solo": "strong"}, "main": "Sunder", "gems": [], "items": [], "guide": [], "check": null},
-  "squire-knight": {"loop": {"pack": ["Summon Squire"], "boss": ["War Banner", "Summon Squire"]}, "swaps": 0, "level": 55, "best": ["Letting your squire fight", "The very top levels"], "worst": ["Price", "Starting out"], "scales": ["Strength", "Life"], "lives": ["Armour", "Your squire takes the hits"], "map": ["pack", "away"], "boss": ["keeps", "amp"], "alive": ["armour", "away"], "cost": ["dear"], "ladder": {"top": "strong", "hard": "weak", "solo": "weak"}, "main": null, "gems": [], "items": ["Irongrasp", "Crown of Eyes", "The Hallowed Monarch", "The Fallen Formation"], "guide": [], "check": null},
-  "ice-shot-deadeye": {"loop": {"pack": ["Ice Shot"], "boss": ["Freezing Mark", "Tornado Shot", "Ice Shot", "Snipe"]}, "swaps": 0, "level": 15, "best": ["Killing from range", "Moving fast", "An early start"], "worst": ["Damage over time on you", "Bosses that won’t Freeze"], "scales": ["Added Cold and Physical damage", "Level of Projectile Skills", "Critical Hits"], "lives": ["Evasion", "Frozen enemies"], "map": ["pack", "away"], "boss": ["burst", "amp", "gaps"], "alive": ["away"], "cost": ["plain"], "ladder": {"top": "usual", "hard": "weak", "solo": "weak"}, "main": "Ice Shot", "gems": ["Ricochet II", "Rapid Attacks II", "Ice Bite II", "Elemental Armament II", "Cold Attunement"], "items": [], "guide": ["https://metaroad.gg/poe2/build-guides/ice-shot-deadeye-build-guide"], "check": [4, 3, 2]},
-  "gas-arrow-infiltrator": {"loop": {"pack": ["Blazing Vortex", "Gas Arrow"], "boss": ["Elemental Weakness", "Frost Bomb", "Blazing Vortex", "Gas Arrow"]}, "swaps": 0, "level": null, "best": ["Whole packs at once", "Killing from range"], "worst": ["Enemies that leave the cloud", "Hits that reach you"], "scales": ["Level of Projectile Skills", "Fire damage", "Area"], "lives": ["Evasion", "Distance"], "map": ["pack", "away"], "boss": ["amp", "burst"], "alive": ["away", "hard-weak"], "cost": [], "ladder": null, "main": null, "gems": [], "items": ["The Flame of Hope"], "guide": [], "check": null},
-  "shrapnel-trap-infiltrator": {"loop": {"pack": ["Shrapnel Trap", "Shroud"], "boss": ["Shroud", "Cluster Trap", "Detonate", "Despair", "Shrapnel Trap"]}, "swaps": 1, "level": 53, "best": ["Bosses", "Stopping enemies cold"], "worst": ["The first acts", "Getting the order wrong"], "scales": ["Physical damage with traps", "Impale", "Critical Hits"], "lives": ["Evasion and Energy Shield", "Frozen enemies"], "map": ["pack", "away"], "boss": ["burst", "keeps"], "alive": ["away", "pool", "hard-weak"], "cost": ["dear"], "ladder": null, "main": "Shrapnel Trap", "gems": ["Rearm II", "Multitrap", "Skitterbots", "Heft", "Brutality II"], "items": ["Decree of Acuity"], "guide": ["https://metaroad.gg/poe2/build-guides/shrapnel-trap-infiltrator-build-guide"], "check": [4, 4, 3]},
-  "dagger-chayula": {"loop": {"pack": ["Whirling Blades", "Shroud"], "boss": ["Shroud", "Whirling Blades"]}, "swaps": 0, "level": null, "best": ["Chains of explosions", "Speed"], "worst": ["Bosses with nothing else to kill", "Hits that reach you"], "scales": ["Extra Chaos damage", "Attack Speed", "Critical Hits"], "lives": ["Evasion and Energy Shield"], "map": ["pack", "chain", "away"], "boss": ["amp"], "alive": ["pool"], "cost": [], "ladder": {"top": "usual", "hard": null, "solo": "usual"}, "main": null, "gems": [], "items": [], "guide": [], "check": null},
-  "poisonburst-chayula": {"loop": {"pack": ["Poisonburst Arrow", "Plague Bearer"], "boss": ["Archon of Chayula", "Vine Arrow", "Toxic Growth", "Plague Bearer"]}, "swaps": 0, "level": 79, "best": ["Chains of poison", "A burst for bosses"], "worst": ["Single enemies early on", "Between bursts"], "scales": ["Poison", "Chaos damage", "Projectile Skill levels"], "lives": ["Evasion and Energy Shield", "Distance"], "map": ["pack", "chain", "away", "setup"], "boss": ["burst", "keeps"], "alive": ["pool", "away", "hard-weak"], "cost": [], "ladder": null, "main": "Poisonburst Arrow", "gems": ["Bursting Plague", "Escalating Poison", "Deadly Poison II", "Fork", "Swift Affliction II"], "items": ["Splinterheart", "Plaguefinger"], "guide": ["https://metaroad.gg/poe2/build-guides/poisonburst-arrow-acolyte-of-chayula-build-guide"], "check": [4, 4, 3]},
-  "oil-grenade-gemling": {"loop": {"pack": ["Oil Grenade", "Incendiary Shot"], "boss": ["Oil Grenade", "Incendiary Shot"]}, "swaps": 1, "level": null, "best": ["Cheap gear", "Two buttons"], "worst": ["Flying enemies", "Enemies that resist Fire"], "scales": ["Fire damage", "Ignite", "Cooldown Recovery"], "lives": ["Life", "Armour and Evasion"], "map": ["pack", "away", "setup"], "boss": ["amp", "keeps", "gaps"], "alive": ["armour"], "cost": ["plain"], "ladder": null, "main": "Incendiary Shot", "gems": ["Searing Flame III", "Ignite III", "Swift Affliction II", "Fire Attunement", "Elemental Armament II"], "items": [], "guide": ["https://metaroad.gg/poe2/build-guides/grenades-gemling-legionnaire-build-guide"], "check": [4, 3, 3]},
-  "demon-magus-infernalist": {"loop": {"pack": ["Demon Magus", "Unearth"], "boss": ["Vulnerability", "Pain Offering", "Demon Magus", "Unearth"]}, "swaps": 0, "level": 40, "best": ["Fighting from a safe distance", "Bosses"], "worst": ["Seeing the ground", "Mana early on"], "scales": ["Level of Minion Skills", "Spirit", "Mana"], "lives": ["Energy Shield", "Your army stands in front"], "map": ["pack", "away"], "boss": ["keeps", "amp"], "alive": ["away"], "cost": ["plain"], "ladder": null, "main": "Demon Magus", "gems": [], "gives": ["Thunderstorm", "Entangle", "Detonate Dead", "Living Bomb"], "items": ["Trenchtimbre"], "guide": ["https://metaroad.gg/poe2/build-guides/minion-army-infernalist-build-guide"], "check": [4, 4, 3]},
-  "companion-spirit-walker": {"loop": {"pack": ["Pain Offering", "Wild Protector"], "boss": ["War Banner", "Pain Offering", "Sniper's Mark", "Despair"]}, "swaps": 0, "level": 22, "best": ["Few buttons", "Staying alive", "Playing without trade"], "worst": ["Finding the right beast", "Spirit is always tight"], "scales": ["Spirit", "Level of Minion Skills"], "lives": ["Energy Shield", "Your beasts stand in front"], "map": ["pack", "away"], "boss": ["keeps", "amp"], "alive": ["pool", "away"], "cost": [], "ladder": {"top": "weak", "hard": "usual", "solo": "strong"}, "main": "Wild Protector", "gems": [], "items": ["Pale Sovereign's Demand"], "guide": ["https://metaroad.gg/poe2/build-guides/minion-army-spirit-walker-build-guide"], "check": [4, 4, 4]},
-  "dagger-assassin": {"loop": {"pack": ["Shroud", "Shadow Assault"], "boss": ["Shroud", "Eclipse", "Shadow Assault"]}, "swaps": 0, "level": null, "best": ["Bursts from Stealth", "Speed"], "worst": ["When Darkness runs out", "Hits that reach you"], "scales": ["Physical damage on daggers", "Attack Speed", "Critical Hits"], "lives": ["Stealth", "Evasion"], "map": ["pack", "away"], "boss": ["burst", "gaps"], "alive": ["away"], "cost": [], "ladder": {"top": "weak", "hard": "weak", "solo": "weak"}, "main": null, "gems": [], "items": [], "guide": [], "check": null},
-  "essence-drain-lich": {"loop": {"pack": ["Contagion", "Essence Drain"], "boss": ["Dark Effigy", "Essence Drain", "Contagion", "Despair"]}, "swaps": 1, "level": 31, "best": ["Staying alive", "Hands-off clearing"], "worst": ["Bosses take setting up", "Mana", "Price late on"], "scales": ["Level of Chaos Spell Skills", "Spell damage", "Cast Speed"], "lives": ["A huge Energy Shield", "Less damage taken"], "map": ["pack", "chain", "away", "setup"], "boss": ["keeps", "amp", "ramp"], "alive": ["pool", "armour"], "cost": ["dear"], "ladder": {"top": "weak", "hard": "strong", "solo": "usual"}, "main": "Essence Drain", "gems": ["Deliberation", "Considered Casting", "Chain III", "Swift Affliction II", "Zenith II"], "items": ["Atziri's Disdain"], "guide": ["https://metaroad.gg/poe2/build-guides/essence-drain-contagion-lich-build-guide"], "check": [4, 3, 5]},
-  "comet-stormweaver": {"loop": {"pack": ["Frost Bomb", "Comet"], "boss": ["Frost Bomb", "Firestorm", "Snap", "Comet"]}, "swaps": 0, "level": null, "best": ["One huge hit", "Killing from range"], "worst": ["Long casts", "Moving while you fight"], "scales": ["Level of Spell Skills", "Spell damage", "Cast Speed"], "lives": ["Energy Shield", "Frozen enemies"], "map": ["pack", "away", "setup"], "boss": ["burst", "amp", "gaps"], "alive": ["pool"], "cost": [], "ladder": null, "main": "Comet", "gems": [], "items": [], "guide": [], "check": null},
-  "gas-arrow-pathfinder": {"loop": {"pack": ["Poisonburst Arrow", "Gas Arrow"], "boss": ["Toxic Growth", "Poisonburst Arrow", "Gas Arrow"]}, "swaps": 0, "level": null, "best": ["Poison that spreads", "Killing from range"], "worst": ["No settled recipe yet", "Hits that reach you"], "scales": ["Poison", "Chaos damage", "Projectile Skill levels"], "lives": ["Evasion", "Flasks"], "map": ["pack", "away"], "boss": ["keeps", "amp", "ramp"], "alive": ["away"], "cost": [], "ladder": null, "main": null, "gems": [], "items": [], "guide": [], "check": null},
-  "whirling-assault-martial-artist": {"loop": {"pack": ["Killing Palm", "Whirling Assault"], "boss": ["Killing Palm", "Charged Staff", "Tempest Bell", "Whirling Assault"]}, "swaps": 0, "level": 23, "best": ["Killing on the move", "Dense packs"], "worst": ["Keeping charges up", "Without 4,000 Energy Shield"], "scales": ["Added Elemental damage", "Level of Melee Skills", "Area"], "lives": ["Energy Shield", "Evasion"], "map": ["pack", "away"], "boss": ["burst", "amp", "gaps"], "alive": ["pool", "armour"], "cost": [], "ladder": {"top": "weak", "hard": null, "solo": "weak"}, "main": "Whirling Assault", "gems": ["Rage III", "Ancestral Call II", "Efficiency II", "Elemental Armament II"], "items": [], "guide": ["https://metaroad.gg/poe2/build-guides/whirling-assault-martial-artist-build-guide"], "check": [5, 4, 4]},
-  "glacial-lance-tactician": {"loop": {"pack": ["Engage", "Glacial Lance"], "boss": ["War Banner", "Engage", "Glacial Lance"]}, "swaps": 1, "level": null, "best": ["Bosses", "Pinning enemies down", "A cheap start"], "worst": ["Thin defences", "Swapping weapons every time"], "scales": ["Added Elemental damage", "Level of Projectile Skills", "Frenzy Charges"], "lives": ["Pinned enemies", "Armour"], "map": ["pack", "away"], "boss": ["burst", "amp"], "alive": ["away", "thin"], "cost": ["plain"], "ladder": null, "main": "Glacial Lance", "gems": ["Elemental Armament II", "Magnified Area II", "Retreat III", "Close Combat II"], "items": ["Greentusk", "Riptide"], "guide": ["https://metaroad.gg/poe2/build-guides/glacial-lance-tactician-build-guide"], "check": [4, 4, 2]},
-  "shield-wall-warbringer": {"loop": {"pack": ["Shield Wall", "Fortifying Cry"], "boss": ["Infernal Cry", "Shield Wall", "Fortifying Cry", "Sunder"]}, "swaps": 0, "level": 22, "best": ["Staying alive", "Cheap gear", "Playing without trade"], "worst": ["Slow early attacks", "Top-end damage"], "scales": ["Armour on your shield", "Level of Melee Skills", "Armour Break"], "lives": ["Very high Armour", "Block", "Guard"], "map": ["pack", "away"], "boss": ["amp"], "alive": ["armour", "pool"], "cost": ["plain"], "ladder": {"top": "usual", "hard": "strong", "solo": "strong"}, "main": "Shield Wall", "gems": ["Rapid Attacks II", "Heft", "Rageforged II"], "items": [], "guide": ["https://metaroad.gg/poe2/build-guides/shield-wall-warbringer-build-guide"], "check": [4, 3, 5]},
-  "plants-oracle": {"loop": {"pack": ["Entangle"], "boss": ["Vulnerability", "Thrashing Vines", "Entangle"]}, "swaps": 0, "level": null, "best": ["Huge areas", "Close to one button"], "worst": ["Mana in long fights", "Chaos damage on you"], "scales": ["Level of Physical Spell Skills", "Spell damage", "Cast Speed"], "lives": ["Energy Shield", "Enemies held in place"], "map": ["pack", "chain", "away"], "boss": ["keeps", "amp"], "alive": ["away"], "cost": ["plain"], "ladder": {"top": "usual", "hard": "usual", "solo": "weak"}, "main": "Entangle", "gems": ["Unleash", "Brutality II", "Rapid Casting II", "Zenith II", "Heft"], "items": ["Screamcatcher"], "guide": ["https://metaroad.gg/poe2/build-guides/plants-cast-on-critical-oracle-build-guide"], "check": [5, 4, 3]},
-  "kelari-disciple": {"loop": {"pack": ["Volcano", "Kelari's Deception"], "boss": ["Elemental Weakness", "Pain Offering", "Kelari's Deception", "Frost Bomb", "Ruzhan's Gambit"]}, "swaps": 0, "level": null, "best": ["Bosses", "Staying alive"], "worst": ["Many buttons", "Seeing the ground"], "scales": ["Level of Minion Skills", "Minion damage"], "lives": ["Energy Shield", "Block", "Your Djinn stand in front"], "map": ["pack", "away"], "boss": ["burst", "keeps", "amp"], "alive": ["pool", "away"], "cost": ["plain"], "ladder": null, "main": null, "gems": [], "items": [], "guide": ["https://metaroad.gg/poe2/build-guides/kelari-disciple-of-varashta-build-guide"], "check": [4, 5, 4]}
+  "greatsword-master-at-arms": {
+   "loop": {
+    "pack": [
+     "Engage",
+     "Eviscerate"
+    ],
+    "boss": [
+     "War Banner",
+     "Sandblast",
+     "Engage",
+     "Eviscerate"
+    ]
+   },
+   "swaps": 1,
+   "level": 42,
+   "best": [
+    "Fast maps",
+    "Dense packs"
+   ],
+   "worst": [
+    "Before level 42",
+    "Being low on Life in a crowd"
+   ],
+   "scales": [
+    "Level of Melee Skills",
+    "Physical damage on the sword"
+   ],
+   "lives": [
+    "Armour",
+    "Life leech"
+   ],
+   "map": [
+    "pack",
+    "chain",
+    "away"
+   ],
+   "boss": [
+    "burst",
+    "keeps"
+   ],
+   "alive": [
+    "armour",
+    "heals"
+   ],
+   "cost": [
+    "plain"
+   ],
+   "ladder": {
+    "top": "usual",
+    "hard": "weak",
+    "solo": "usual"
+   },
+   "main": "Eviscerate",
+   "gems": [
+    "Close Combat II",
+    "Heightened Charges",
+    "Vampirism",
+    "Rageforged II"
+   ],
+   "items": [
+    "Greentusk"
+   ],
+   "guide": [
+    "https://metaroad.gg/poe2/build-guides/eviscerate-master-at-arms-build-guide"
+   ],
+   "check": [
+    5,
+    4,
+    4
+   ]
+  },
+  "charged-slash-master-at-arms": {
+   "loop": {
+    "pack": [
+     "Bloodied Blade",
+     "Charged Slash"
+    ],
+    "boss": [
+     "Bloodied Blade",
+     "Charged Slash",
+     "Engage",
+     "Eviscerate"
+    ]
+   },
+   "swaps": 1,
+   "level": null,
+   "best": [
+    "One attack for everything",
+    "Rare gear only"
+   ],
+   "worst": [
+    "Chaos damage on you",
+    "Moving between packs"
+   ],
+   "scales": [
+    "Level of Melee Skills",
+    "Physical damage on the sword"
+   ],
+   "lives": [
+    "Armour",
+    "Life leech"
+   ],
+   "map": [
+    "pack",
+    "away"
+   ],
+   "boss": [
+    "burst"
+   ],
+   "alive": [
+    "armour",
+    "heals"
+   ],
+   "cost": [
+    "plain"
+   ],
+   "ladder": {
+    "top": "weak",
+    "hard": "weak",
+    "solo": "usual"
+   },
+   "main": "Charged Slash",
+   "gems": [
+    "Elemental Armament II",
+    "Ancestral Call II",
+    "Lightning Attunement",
+    "Close Combat II",
+    "Rapid Attacks II"
+   ],
+   "items": [],
+   "guide": [
+    "https://metaroad.gg/poe2/build-guides/charged-slash-master-at-arms-endgame-guide-poe2-10"
+   ],
+   "check": [
+    4,
+    3,
+    3
+   ]
+  },
+  "sunder-titan": {
+   "loop": {
+    "pack": [
+     "Sunder"
+    ],
+    "boss": [
+     "Earthshatter",
+     "Infernal Cry",
+     "Sunder"
+    ]
+   },
+   "swaps": 0,
+   "level": null,
+   "best": [
+    "Huge single hits",
+    "Taking hits",
+    "Playing without trade"
+   ],
+   "worst": [
+    "Slow swings",
+    "Enemies that keep moving"
+   ],
+   "scales": [
+    "Chance for Aftershocks",
+    "Level of Melee Skills",
+    "Life"
+   ],
+   "lives": [
+    "Armour",
+    "A big Life pool"
+   ],
+   "map": [
+    "pack"
+   ],
+   "boss": [
+    "burst",
+    "amp"
+   ],
+   "alive": [
+    "armour",
+    "pool"
+   ],
+   "cost": [],
+   "ladder": {
+    "top": "usual",
+    "hard": "usual",
+    "solo": "strong"
+   },
+   "main": "Sunder",
+   "gems": [],
+   "items": [],
+   "guide": [],
+   "check": null
+  },
+  "squire-knight": {
+   "loop": {
+    "on": [
+     "Summon Squire",
+     "War Banner"
+    ],
+    "pack": [],
+    "boss": []
+   },
+   "swaps": 0,
+   "level": 55,
+   "best": [
+    "Letting your squire fight",
+    "The very top levels"
+   ],
+   "worst": [
+    "Price",
+    "Starting out"
+   ],
+   "scales": [
+    "Strength",
+    "Life"
+   ],
+   "lives": [
+    "Armour",
+    "Your squire takes the hits"
+   ],
+   "map": [
+    "pack",
+    "away"
+   ],
+   "boss": [
+    "keeps",
+    "amp"
+   ],
+   "alive": [
+    "armour",
+    "away"
+   ],
+   "cost": [
+    "dear"
+   ],
+   "ladder": {
+    "top": "strong",
+    "hard": "weak",
+    "solo": "weak"
+   },
+   "main": null,
+   "gems": [],
+   "items": [
+    "Irongrasp",
+    "Crown of Eyes",
+    "The Hallowed Monarch",
+    "The Fallen Formation"
+   ],
+   "guide": [],
+   "check": null
+  },
+  "ice-shot-deadeye": {
+   "loop": {
+    "pack": [
+     "Ice Shot"
+    ],
+    "boss": [
+     "Freezing Mark",
+     "Tornado Shot",
+     "Ice Shot",
+     "Snipe"
+    ]
+   },
+   "swaps": 0,
+   "level": 15,
+   "best": [
+    "Killing from range",
+    "Moving fast",
+    "An early start"
+   ],
+   "worst": [
+    "Damage over time on you",
+    "Bosses that won’t Freeze"
+   ],
+   "scales": [
+    "Added Cold and Physical damage",
+    "Level of Projectile Skills",
+    "Critical Hits"
+   ],
+   "lives": [
+    "Evasion",
+    "Frozen enemies"
+   ],
+   "map": [
+    "pack",
+    "away"
+   ],
+   "boss": [
+    "burst",
+    "amp",
+    "gaps"
+   ],
+   "alive": [
+    "away"
+   ],
+   "cost": [
+    "plain"
+   ],
+   "ladder": {
+    "top": "usual",
+    "hard": "weak",
+    "solo": "weak"
+   },
+   "main": "Ice Shot",
+   "gems": [
+    "Ricochet II",
+    "Rapid Attacks II",
+    "Ice Bite II",
+    "Elemental Armament II",
+    "Cold Attunement"
+   ],
+   "items": [],
+   "guide": [
+    "https://metaroad.gg/poe2/build-guides/ice-shot-deadeye-build-guide"
+   ],
+   "check": [
+    4,
+    3,
+    2
+   ]
+  },
+  "gas-arrow-infiltrator": {
+   "loop": {
+    "pack": [
+     "Blazing Vortex",
+     "Gas Arrow"
+    ],
+    "boss": [
+     "Elemental Weakness",
+     "Frost Bomb",
+     "Blazing Vortex",
+     "Gas Arrow"
+    ]
+   },
+   "swaps": 0,
+   "level": null,
+   "best": [
+    "Whole packs at once",
+    "Killing from range"
+   ],
+   "worst": [
+    "Enemies that leave the cloud",
+    "Hits that reach you"
+   ],
+   "scales": [
+    "Level of Projectile Skills",
+    "Fire damage",
+    "Area"
+   ],
+   "lives": [
+    "Evasion",
+    "Distance"
+   ],
+   "map": [
+    "pack",
+    "away"
+   ],
+   "boss": [
+    "amp",
+    "burst"
+   ],
+   "alive": [
+    "away",
+    "hard-weak"
+   ],
+   "cost": [],
+   "ladder": null,
+   "main": null,
+   "gems": [],
+   "items": [
+    "The Flame of Hope"
+   ],
+   "guide": [],
+   "check": null
+  },
+  "shrapnel-trap-infiltrator": {
+   "loop": {
+    "pack": [
+     "Shrapnel Trap",
+     "Shroud"
+    ],
+    "boss": [
+     "Shroud",
+     "Cluster Trap",
+     "Detonate",
+     "Despair",
+     "Shrapnel Trap"
+    ]
+   },
+   "swaps": 1,
+   "level": 53,
+   "best": [
+    "Bosses",
+    "Killing from Stealth"
+   ],
+   "worst": [
+    "The first acts",
+    "Getting the order wrong"
+   ],
+   "scales": [
+    "Physical damage with traps",
+    "Impale",
+    "Critical Hits"
+   ],
+   "lives": [
+    "Evasion and Energy Shield",
+    "Stealth"
+   ],
+   "map": [
+    "pack",
+    "away"
+   ],
+   "boss": [
+    "burst",
+    "keeps"
+   ],
+   "alive": [
+    "away",
+    "pool",
+    "hard-weak"
+   ],
+   "cost": [
+    "dear"
+   ],
+   "ladder": null,
+   "main": "Shrapnel Trap",
+   "gems": [
+    "Rearm II",
+    "Multitrap",
+    "Skitterbots",
+    "Heft",
+    "Brutality II"
+   ],
+   "items": [
+    "Decree of Acuity"
+   ],
+   "guide": [
+    "https://metaroad.gg/poe2/build-guides/shrapnel-trap-infiltrator-build-guide"
+   ],
+   "check": [
+    4,
+    4,
+    3
+   ]
+  },
+  "dagger-chayula": {
+   "loop": {
+    "pack": [
+     "Whirling Blades",
+     "Shroud"
+    ],
+    "boss": [
+     "Shroud",
+     "Whirling Blades"
+    ]
+   },
+   "swaps": 0,
+   "level": null,
+   "best": [
+    "Chains of explosions",
+    "Speed"
+   ],
+   "worst": [
+    "Bosses with nothing else to kill",
+    "Hits that reach you"
+   ],
+   "scales": [
+    "Extra Chaos damage",
+    "Attack Speed",
+    "Critical Hits"
+   ],
+   "lives": [
+    "Evasion and Energy Shield"
+   ],
+   "map": [
+    "pack",
+    "chain",
+    "away"
+   ],
+   "boss": [],
+   "alive": [
+    "pool"
+   ],
+   "cost": [],
+   "ladder": {
+    "top": "usual",
+    "hard": null,
+    "solo": "usual"
+   },
+   "main": null,
+   "gems": [],
+   "items": [],
+   "guide": [],
+   "check": null
+  },
+  "poisonburst-chayula": {
+   "loop": {
+    "pack": [
+     "Poisonburst Arrow",
+     "Plague Bearer"
+    ],
+    "boss": [
+     "Vine Arrow",
+     "Toxic Growth",
+     "Poisonburst Arrow",
+     "Plague Bearer"
+    ]
+   },
+   "swaps": 0,
+   "level": 79,
+   "best": [
+    "Chains of poison",
+    "A burst for bosses"
+   ],
+   "worst": [
+    "Single enemies early on",
+    "Between bursts"
+   ],
+   "scales": [
+    "Poison",
+    "Chaos damage",
+    "Projectile Skill levels"
+   ],
+   "lives": [
+    "Evasion and Energy Shield",
+    "Distance"
+   ],
+   "map": [
+    "pack",
+    "chain",
+    "away",
+    "setup"
+   ],
+   "boss": [
+    "burst",
+    "keeps",
+    "gaps"
+   ],
+   "alive": [
+    "pool",
+    "away",
+    "hard-weak"
+   ],
+   "cost": [],
+   "ladder": null,
+   "main": "Poisonburst Arrow",
+   "gems": [
+    "Bursting Plague",
+    "Escalating Poison",
+    "Deadly Poison II",
+    "Fork",
+    "Swift Affliction II"
+   ],
+   "items": [
+    "Splinterheart",
+    "Plaguefinger"
+   ],
+   "guide": [
+    "https://metaroad.gg/poe2/build-guides/poisonburst-arrow-acolyte-of-chayula-build-guide"
+   ],
+   "check": [
+    4,
+    4,
+    3
+   ]
+  },
+  "oil-grenade-gemling": {
+   "loop": {
+    "pack": [
+     "Oil Grenade",
+     "Incendiary Shot"
+    ],
+    "boss": [
+     "Oil Grenade",
+     "Incendiary Shot"
+    ]
+   },
+   "swaps": 1,
+   "level": null,
+   "best": [
+    "Cheap gear",
+    "Two buttons"
+   ],
+   "worst": [
+    "Flying enemies",
+    "Enemies that resist Fire"
+   ],
+   "scales": [
+    "Fire damage",
+    "Ignite",
+    "Cooldown Recovery"
+   ],
+   "lives": [
+    "Life",
+    "Armour and Evasion"
+   ],
+   "map": [
+    "pack",
+    "away",
+    "setup"
+   ],
+   "boss": [
+    "amp",
+    "keeps",
+    "gaps"
+   ],
+   "alive": [
+    "armour"
+   ],
+   "cost": [
+    "plain"
+   ],
+   "ladder": null,
+   "main": "Incendiary Shot",
+   "gems": [
+    "Searing Flame III",
+    "Ignite III",
+    "Swift Affliction II",
+    "Fire Attunement",
+    "Elemental Armament II"
+   ],
+   "items": [],
+   "guide": [
+    "https://metaroad.gg/poe2/build-guides/grenades-gemling-legionnaire-build-guide"
+   ],
+   "check": [
+    4,
+    3,
+    3
+   ]
+  },
+  "demon-magus-infernalist": {
+   "loop": {
+    "on": [
+     "Demon Magus"
+    ],
+    "pack": [
+     "Unearth"
+    ],
+    "boss": [
+     "Vulnerability",
+     "Pain Offering",
+     "Unearth"
+    ]
+   },
+   "swaps": 0,
+   "level": 40,
+   "best": [
+    "Fighting from a safe distance",
+    "Bosses"
+   ],
+   "worst": [
+    "Seeing the ground",
+    "Mana early on"
+   ],
+   "scales": [
+    "Level of Minion Skills",
+    "Spirit",
+    "Mana"
+   ],
+   "lives": [
+    "Energy Shield",
+    "Your army stands in front"
+   ],
+   "map": [
+    "pack",
+    "away"
+   ],
+   "boss": [
+    "keeps",
+    "amp"
+   ],
+   "alive": [
+    "pool",
+    "away"
+   ],
+   "cost": [
+    "plain"
+   ],
+   "ladder": null,
+   "main": "Demon Magus",
+   "gems": [],
+   "gives": [
+    "Thunderstorm",
+    "Entangle",
+    "Detonate Dead",
+    "Living Bomb"
+   ],
+   "items": [],
+   "guide": [
+    "https://metaroad.gg/poe2/build-guides/minion-army-infernalist-build-guide"
+   ],
+   "check": [
+    4,
+    4,
+    3
+   ]
+  },
+  "companion-spirit-walker": {
+   "loop": {
+    "on": [
+     "Wild Protector",
+     "Tame Beast"
+    ],
+    "pack": [
+     "Pain Offering"
+    ],
+    "boss": [
+     "Pain Offering",
+     "Sniper's Mark",
+     "Despair"
+    ]
+   },
+   "swaps": 0,
+   "level": 22,
+   "best": [
+    "Few buttons",
+    "Staying alive",
+    "Playing without trade"
+   ],
+   "worst": [
+    "Finding the right beast",
+    "Spirit is always tight"
+   ],
+   "scales": [
+    "Spirit",
+    "Level of Minion Skills"
+   ],
+   "lives": [
+    "Energy Shield",
+    "Your beasts stand in front"
+   ],
+   "map": [
+    "pack",
+    "away"
+   ],
+   "boss": [
+    "keeps",
+    "amp"
+   ],
+   "alive": [
+    "pool",
+    "away"
+   ],
+   "cost": [],
+   "ladder": {
+    "top": "weak",
+    "hard": "usual",
+    "solo": "strong"
+   },
+   "main": "Wild Protector",
+   "gems": [],
+   "items": [
+    "Pale Sovereign's Demand"
+   ],
+   "guide": [
+    "https://metaroad.gg/poe2/build-guides/minion-army-spirit-walker-build-guide"
+   ],
+   "check": [
+    4,
+    4,
+    4
+   ]
+  },
+  "dagger-assassin": {
+   "loop": {
+    "pack": [
+     "Shroud",
+     "Shadow Assault"
+    ],
+    "boss": [
+     "Shroud",
+     "Eclipse",
+     "Shadow Assault"
+    ]
+   },
+   "swaps": 0,
+   "level": null,
+   "best": [
+    "Bursts from Stealth",
+    "Speed"
+   ],
+   "worst": [
+    "When Darkness runs out",
+    "Hits that reach you"
+   ],
+   "scales": [
+    "Physical damage on daggers",
+    "Attack Speed",
+    "Critical Hits"
+   ],
+   "lives": [
+    "Stealth",
+    "Evasion"
+   ],
+   "map": [
+    "pack",
+    "away"
+   ],
+   "boss": [
+    "burst",
+    "gaps"
+   ],
+   "alive": [
+    "away"
+   ],
+   "cost": [],
+   "ladder": {
+    "top": "weak",
+    "hard": "weak",
+    "solo": "weak"
+   },
+   "main": null,
+   "gems": [],
+   "items": [],
+   "guide": [],
+   "check": null
+  },
+  "essence-drain-lich": {
+   "loop": {
+    "pack": [
+     "Contagion",
+     "Essence Drain"
+    ],
+    "boss": [
+     "Despair",
+     "Dark Effigy",
+     "Essence Drain",
+     "Contagion"
+    ]
+   },
+   "swaps": 1,
+   "level": 31,
+   "best": [
+    "Staying alive",
+    "Hands-off clearing"
+   ],
+   "worst": [
+    "Bosses take setting up",
+    "Mana",
+    "Price late on"
+   ],
+   "scales": [
+    "Level of Chaos Spell Skills",
+    "Spell damage",
+    "Cast Speed"
+   ],
+   "lives": [
+    "A huge Energy Shield",
+    "Less damage taken"
+   ],
+   "map": [
+    "pack",
+    "chain",
+    "away",
+    "setup"
+   ],
+   "boss": [
+    "keeps",
+    "amp",
+    "ramp"
+   ],
+   "alive": [
+    "pool",
+    "armour"
+   ],
+   "cost": [
+    "dear"
+   ],
+   "ladder": {
+    "top": "weak",
+    "hard": "strong",
+    "solo": "usual"
+   },
+   "main": "Essence Drain",
+   "gems": [
+    "Deliberation",
+    "Considered Casting",
+    "Chain III",
+    "Swift Affliction II",
+    "Zenith II"
+   ],
+   "items": [
+    "Atziri's Disdain"
+   ],
+   "guide": [
+    "https://metaroad.gg/poe2/build-guides/essence-drain-contagion-lich-build-guide"
+   ],
+   "check": [
+    4,
+    3,
+    5
+   ]
+  },
+  "comet-stormweaver": {
+   "loop": {
+    "pack": [
+     "Frost Bomb",
+     "Comet"
+    ],
+    "boss": [
+     "Frost Bomb",
+     "Firestorm",
+     "Snap",
+     "Comet"
+    ]
+   },
+   "swaps": 0,
+   "level": null,
+   "best": [
+    "One huge hit",
+    "Killing from range"
+   ],
+   "worst": [
+    "Long casts",
+    "Moving while you fight"
+   ],
+   "scales": [
+    "Level of Spell Skills",
+    "Spell damage",
+    "Cast Speed"
+   ],
+   "lives": [
+    "Energy Shield",
+    "Frozen enemies"
+   ],
+   "map": [
+    "pack",
+    "away",
+    "setup"
+   ],
+   "boss": [
+    "burst",
+    "amp",
+    "gaps"
+   ],
+   "alive": [
+    "pool"
+   ],
+   "cost": [],
+   "ladder": null,
+   "main": "Comet",
+   "gems": [],
+   "items": [],
+   "guide": [],
+   "check": null
+  },
+  "gas-arrow-pathfinder": {
+   "loop": {
+    "pack": [
+     "Poisonburst Arrow",
+     "Gas Arrow",
+     "Fire Trap"
+    ],
+    "boss": [
+     "Toxic Growth",
+     "Poisonburst Arrow",
+     "Gas Arrow",
+     "Fire Trap"
+    ]
+   },
+   "swaps": 0,
+   "level": null,
+   "best": [
+    "Poison that spreads",
+    "Killing from range"
+   ],
+   "worst": [
+    "No settled recipe yet",
+    "Hits that reach you"
+   ],
+   "scales": [
+    "Poison",
+    "Chaos damage",
+    "Projectile Skill levels"
+   ],
+   "lives": [
+    "Evasion",
+    "Flasks"
+   ],
+   "map": [
+    "pack",
+    "away"
+   ],
+   "boss": [
+    "keeps",
+    "amp",
+    "ramp"
+   ],
+   "alive": [
+    "away"
+   ],
+   "cost": [],
+   "ladder": null,
+   "main": null,
+   "gems": [],
+   "items": [],
+   "guide": [],
+   "check": null
+  },
+  "whirling-assault-martial-artist": {
+   "loop": {
+    "pack": [
+     "Killing Palm",
+     "Whirling Assault"
+    ],
+    "boss": [
+     "Killing Palm",
+     "Charged Staff",
+     "Whirling Assault",
+     "Tempest Bell",
+     "Whirling Assault"
+    ]
+   },
+   "swaps": 0,
+   "level": 23,
+   "best": [
+    "Killing on the move",
+    "Dense packs"
+   ],
+   "worst": [
+    "Bosses with nothing else to kill",
+    "Without 4,000 Energy Shield"
+   ],
+   "scales": [
+    "Added Elemental damage",
+    "Level of Melee Skills",
+    "Area"
+   ],
+   "lives": [
+    "Energy Shield",
+    "Evasion"
+   ],
+   "map": [
+    "pack",
+    "away"
+   ],
+   "boss": [
+    "burst",
+    "amp",
+    "gaps"
+   ],
+   "alive": [
+    "pool"
+   ],
+   "cost": [],
+   "ladder": {
+    "top": "weak",
+    "hard": null,
+    "solo": "weak"
+   },
+   "main": "Whirling Assault",
+   "gems": [
+    "Rage III",
+    "Ancestral Call II",
+    "Efficiency II",
+    "Elemental Armament II"
+   ],
+   "items": [],
+   "guide": [
+    "https://metaroad.gg/poe2/build-guides/whirling-assault-martial-artist-build-guide"
+   ],
+   "check": [
+    5,
+    4,
+    4
+   ]
+  },
+  "glacial-lance-tactician": {
+   "loop": {
+    "pack": [
+     "Engage",
+     "Glacial Lance"
+    ],
+    "boss": [
+     "War Banner",
+     "Engage",
+     "Glacial Lance"
+    ]
+   },
+   "swaps": 1,
+   "level": null,
+   "best": [
+    "Bosses",
+    "Pinning enemies down",
+    "A cheap start"
+   ],
+   "worst": [
+    "Thin defences",
+    "Swapping weapons every time"
+   ],
+   "scales": [
+    "Added Elemental damage",
+    "Level of Projectile Skills",
+    "Frenzy Charges"
+   ],
+   "lives": [
+    "Pinned enemies",
+    "Armour"
+   ],
+   "map": [
+    "pack",
+    "away"
+   ],
+   "boss": [
+    "burst",
+    "amp"
+   ],
+   "alive": [
+    "away",
+    "thin"
+   ],
+   "cost": [
+    "plain"
+   ],
+   "ladder": null,
+   "main": "Glacial Lance",
+   "gems": [
+    "Elemental Armament II",
+    "Magnified Area II",
+    "Retreat III",
+    "Close Combat II"
+   ],
+   "items": [
+    "Greentusk",
+    "Riptide"
+   ],
+   "guide": [
+    "https://metaroad.gg/poe2/build-guides/glacial-lance-tactician-build-guide"
+   ],
+   "check": [
+    4,
+    4,
+    2
+   ]
+  },
+  "shield-wall-warbringer": {
+   "loop": {
+    "pack": [
+     "Shield Wall",
+     "Fortifying Cry"
+    ],
+    "boss": [
+     "Infernal Cry",
+     "Shield Wall",
+     "Fortifying Cry",
+     "Sunder"
+    ]
+   },
+   "swaps": 0,
+   "level": 22,
+   "best": [
+    "Staying alive",
+    "Cheap gear",
+    "Playing without trade"
+   ],
+   "worst": [
+    "Slow early attacks",
+    "Top-end damage"
+   ],
+   "scales": [
+    "Armour on your shield",
+    "Level of Melee Skills",
+    "Armour Break"
+   ],
+   "lives": [
+    "Very high Armour",
+    "Block",
+    "Guard"
+   ],
+   "map": [
+    "pack",
+    "away"
+   ],
+   "boss": [
+    "amp"
+   ],
+   "alive": [
+    "armour",
+    "pool"
+   ],
+   "cost": [
+    "plain"
+   ],
+   "ladder": {
+    "top": "usual",
+    "hard": "strong",
+    "solo": "strong"
+   },
+   "main": "Shield Wall",
+   "gems": [
+    "Rapid Attacks II",
+    "Heft",
+    "Rageforged II"
+   ],
+   "items": [],
+   "guide": [
+    "https://metaroad.gg/poe2/build-guides/shield-wall-warbringer-build-guide"
+   ],
+   "check": [
+    4,
+    3,
+    5
+   ]
+  },
+  "plants-oracle": {
+   "loop": {
+    "pack": [
+     "Entangle"
+    ],
+    "boss": [
+     "Vulnerability",
+     "Thrashing Vines",
+     "Entangle"
+    ]
+   },
+   "swaps": 0,
+   "level": null,
+   "best": [
+    "Huge areas",
+    "Close to one button"
+   ],
+   "worst": [
+    "Mana in long fights",
+    "Chaos damage on you"
+   ],
+   "scales": [
+    "Level of Physical Spell Skills",
+    "Spell damage",
+    "Cast Speed"
+   ],
+   "lives": [
+    "Energy Shield",
+    "Enemies held in place"
+   ],
+   "map": [
+    "pack",
+    "chain",
+    "away"
+   ],
+   "boss": [
+    "keeps",
+    "amp"
+   ],
+   "alive": [
+    "pool",
+    "away"
+   ],
+   "cost": [
+    "plain"
+   ],
+   "ladder": {
+    "top": "usual",
+    "hard": "usual",
+    "solo": "weak"
+   },
+   "main": "Entangle",
+   "gems": [
+    "Unleash",
+    "Brutality II",
+    "Rapid Casting II",
+    "Zenith II",
+    "Heft"
+   ],
+   "items": [
+    "Screamcatcher"
+   ],
+   "guide": [
+    "https://metaroad.gg/poe2/build-guides/plants-cast-on-critical-oracle-build-guide"
+   ],
+   "check": [
+    5,
+    4,
+    3
+   ]
+  },
+  "kelari-disciple": {
+   "loop": {
+    "pack": [
+     "Volcano",
+     "Kelari's Deception"
+    ],
+    "boss": [
+     "Elemental Weakness",
+     "Pain Offering",
+     "Kelari's Deception",
+     "Frost Bomb",
+     "Ruzhan's Gambit"
+    ]
+   },
+   "swaps": 0,
+   "level": null,
+   "best": [
+    "Bosses",
+    "Staying alive"
+   ],
+   "worst": [
+    "Many buttons",
+    "Seeing the ground"
+   ],
+   "scales": [
+    "Level of Minion Skills",
+    "Minion damage"
+   ],
+   "lives": [
+    "Energy Shield",
+    "Block",
+    "Your Djinn stand in front"
+   ],
+   "map": [
+    "pack",
+    "away"
+   ],
+   "boss": [
+    "burst",
+    "keeps",
+    "amp"
+   ],
+   "alive": [
+    "pool",
+    "away"
+   ],
+   "cost": [
+    "plain"
+   ],
+   "ladder": null,
+   "main": null,
+   "gems": [],
+   "items": [],
+   "guide": [
+    "https://metaroad.gg/poe2/build-guides/kelari-disciple-of-varashta-build-guide"
+   ],
+   "check": [
+    4,
+    5,
+    4
+   ]
+  },
+  "rampage-shaman": {
+   "loop": {
+    "pack": [
+     "Lunar Assault",
+     "Rampage"
+    ],
+    "boss": [
+     "Lunar Assault",
+     "Rampage"
+    ]
+   },
+   "swaps": 0,
+   "level": 56,
+   "best": [
+    "Clearing while you run",
+    "Few buttons"
+   ],
+   "worst": [
+    "Narrow maps",
+    "Running out of Rage",
+    "Lone bosses"
+   ],
+   "scales": [
+    "Physical damage on the talisman",
+    "Level of Attack Skills",
+    "Movement Speed"
+   ],
+   "lives": [
+    "Armour",
+    "Life back before each hit"
+   ],
+   "map": [
+    "pack",
+    "chain",
+    "away"
+   ],
+   "boss": [
+    "gaps",
+    "keeps"
+   ],
+   "alive": [
+    "armour",
+    "heals"
+   ],
+   "cost": [],
+   "ladder": {
+    "top": "weak",
+    "hard": null,
+    "solo": "usual"
+   },
+   "main": null,
+   "gems": [],
+   "items": [
+    "Polcirkeln",
+    "Defiance of Destiny"
+   ],
+   "guide": [],
+   "check": null
+  },
+  "radiant-grief-ritualist": {
+   "loop": {
+    "pack": [
+     "Contagion"
+    ],
+    "boss": [
+     "Elemental Weakness",
+     "Incinerate"
+    ]
+   },
+   "swaps": 0,
+   "level": 45,
+   "best": [
+    "Killing by walking past",
+    "Starting out cheap"
+   ],
+   "worst": [
+    "Enemies that resist Fire",
+    "Playing without trade"
+   ],
+   "scales": [
+    "Light Radius",
+    "Level of Fire Skills",
+    "Ignite Magnitude"
+   ],
+   "lives": [
+    "Armour",
+    "Block",
+    "Blinded enemies"
+   ],
+   "map": [
+    "pack",
+    "chain",
+    "away"
+   ],
+   "boss": [
+    "keeps",
+    "amp",
+    "gaps"
+   ],
+   "alive": [
+    "armour"
+   ],
+   "cost": [],
+   "ladder": {
+    "top": "weak",
+    "hard": null,
+    "solo": "weak"
+   },
+   "main": null,
+   "gems": [],
+   "items": [
+    "Radiant Grief",
+    "Blackflame",
+    "Solerai's Radiance"
+   ],
+   "guide": [],
+   "check": null
+  },
+  "doom-toads-blood-mage": {
+   "loop": {
+    "pack": [
+     "Elemental Weakness"
+    ],
+    "boss": [
+     "Elemental Weakness"
+    ]
+   },
+   "swaps": 0,
+   "level": 33,
+   "best": [
+    "One button",
+    "The very top levels"
+   ],
+   "worst": [
+    "Slow casting",
+    "Playing without trade"
+   ],
+   "scales": [
+    "Mana",
+    "Level of Curse Skills",
+    "Cast Speed"
+   ],
+   "lives": [
+    "A huge Mana pool",
+    "Fighting from range"
+   ],
+   "map": [
+    "pack",
+    "away"
+   ],
+   "boss": [
+    "keeps",
+    "amp"
+   ],
+   "alive": [
+    "pool"
+   ],
+   "cost": [],
+   "ladder": {
+    "top": "usual",
+    "hard": null,
+    "solo": "weak"
+   },
+   "main": "Elemental Weakness",
+   "gems": [
+    "Doedre's Undoing",
+    "Imminent Doom",
+    "Lifetap"
+   ],
+   "items": [
+    "Windscream"
+   ],
+   "guide": [],
+   "check": null
+  },
+  "whirling-blades-infiltrator": {
+   "loop": {
+    "pack": [
+     "Shroud",
+     "Whirling Blades"
+    ],
+    "boss": [
+     "Shroud",
+     "Whirling Blades",
+     "Viper Strike"
+    ]
+   },
+   "swaps": 0,
+   "level": null,
+   "best": [
+    "Dense packs",
+    "Cheap gear"
+   ],
+   "worst": [
+    "Running out of Darkness",
+    "Impales that stay stuck"
+   ],
+   "scales": [
+    "Physical damage on the dagger",
+    "Level of Attack Skills",
+    "Darkness"
+   ],
+   "lives": [
+    "Stealth",
+    "Evasion",
+    "Energy Shield"
+   ],
+   "map": [
+    "pack",
+    "away"
+   ],
+   "boss": [
+    "burst"
+   ],
+   "alive": [
+    "away"
+   ],
+   "cost": [
+    "plain"
+   ],
+   "ladder": {
+    "top": "usual",
+    "hard": "usual",
+    "solo": "usual"
+   },
+   "main": null,
+   "gems": [],
+   "items": [],
+   "guide": [],
+   "check": null
+  },
+  "spark-stormweaver": {
+   "loop": {
+    "pack": [
+     "Spark"
+    ],
+    "boss": [
+     "Mana Tempest",
+     "Spark"
+    ]
+   },
+   "swaps": 0,
+   "level": 32,
+   "best": [
+    "Killing from range",
+    "Frozen screens"
+   ],
+   "worst": [
+    "Bosses you can’t freeze",
+    "Playing without trade"
+   ],
+   "scales": [
+    "Level of Spell Skills",
+    "Cast Speed",
+    "Extra Cold damage"
+   ],
+   "lives": [
+    "Energy Shield",
+    "Frozen enemies"
+   ],
+   "map": [
+    "pack",
+    "away"
+   ],
+   "boss": [
+    "burst",
+    "amp",
+    "gaps"
+   ],
+   "alive": [
+    "pool",
+    "away"
+   ],
+   "cost": [
+    "plain"
+   ],
+   "ladder": {
+    "top": "weak",
+    "hard": null,
+    "solo": "weak"
+   },
+   "main": null,
+   "gems": [],
+   "items": [
+    "Call of the Brotherhood"
+   ],
+   "guide": [],
+   "check": null
+  },
+  "agnar-assassin": {
+   "loop": {
+    "pack": [
+     "Engage",
+     "Eviscerate"
+    ],
+    "boss": [
+     "Engage",
+     "Eviscerate"
+    ]
+   },
+   "swaps": 0,
+   "level": 54,
+   "best": [
+    "Dense packs",
+    "A sword that grows with you"
+   ],
+   "worst": [
+    "Bosses you can’t freeze",
+    "Staying alive in Hardcore"
+   ],
+   "scales": [
+    "Level of Melee Skills",
+    "Cold damage",
+    "Freeze Buildup"
+   ],
+   "lives": [
+    "Energy Shield leech",
+    "Frozen enemies"
+   ],
+   "map": [
+    "pack",
+    "chain"
+   ],
+   "boss": [
+    "burst",
+    "amp",
+    "gaps"
+   ],
+   "alive": [
+    "pool",
+    "heals"
+   ],
+   "cost": [],
+   "ladder": {
+    "top": "usual",
+    "hard": "weak",
+    "solo": "weak"
+   },
+   "main": null,
+   "gems": [],
+   "items": [
+    "Agnar",
+    "The Pandemonius",
+    "Coward's Legacy",
+    "Essentia Sanguis",
+    "Greentusk"
+   ],
+   "guide": [],
+   "check": null
+  }
  }
 }
