@@ -1091,6 +1091,33 @@ test('a page speaks of the skill you opened: none of the three Minions is named 
   for (const f of Object.keys(html)) { const name = f.replace('.html', ''); if (!RATINGS.skills[name]) continue; assert.ok(!/page was gone over|squire|demon magus|spectre/i.test(text(f)), f); }
 });
 
+test('the squire page says what squire players run: where each share comes from, the game\u2019s own wording, our sums for Strength, and links the calculator opens at the same figure', async () => {
+  const data = f => JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'data', f), 'utf8')), PLAYED = data('squire-played.json'), KITS = data('sums/squire-kits.json'), MORE = data('others.json'), U = data('unique-items.json'), K = W.MINIONS.kit, h = html['squire.html'];
+  for (const p of PLAYED.parts) assert.ok(h.includes(`<dt>${P.esc(K.parts[p.k])}</dt>`), p.k);
+  for (const w of PLAYED.why) for (const l of w.lines) assert.ok(h.includes(`<q>${P.esc(l)}</q>`), l);
+  for (const s of PLAYED.sources.concat(PLAYED.shares)) assert.ok(h.includes(`href="${P.esc(s.url)}"`), s.url);
+  for (const t of [K.how, K.left, K.one, K.twice, K.pillar, K.armour, K.ours(P.num(PLAYED.shares.count), PLAYED.shares.site, PLAYED.shares.read)]) assert.ok(h.includes(P.esc(t)), t);
+  // the wording we quote is the item's own, as Path of Building's data has it
+  for (const [n, l] of [['Crown of Eyes', 'Increases and Reductions to Spell damage also apply to Attacks'], ['Pillar of the Caged God', '10% increased Weapon Damage per 10 Strength'], ["Brutus' Lead Sprinkler", '5 to 10 Added Attack Fire Damage per 25 Strength'], ['Irongrasp', 'Iron Will']]) {
+    assert.ok(U.find(u => u.n === n).raw.split('\n').includes(l), n); assert.ok(PLAYED.why.some(w => w.lines.includes(l) || w.from.includes(l)), l);
+  }
+  // two tables, a row for each Strength, and no figure where the stand-in already has more Strength than the row
+  assert.strictEqual((h.match(/<table class="kit-table">/g) || []).length, 1); const tbl = /<table class="kit-table">[\s\S]*?<\/table>/.exec(h)[0]; assert.strictEqual((tbl.match(/<tr><th scope="row">/g) || []).length, KITS.strength.length); assert.ok(/<tr><th scope="row">100<\/th><td><\/td>/.test(tbl), 'a row below the stand-in\u2019s own Strength stays empty');
+  for (const i of ['whirling-assault', 'tempest-bell', 'sunder']) for (const lv of ['52', '65']) { const k = KITS.levels[lv][i]; assert.ok(k.rare.d > 0 && k.wear.by['600'] > k.wear.by['300'] && k.both.by['1200'] > k.both.by['600'], i + lv); }
+  // each link opens the squire's things, and the engine in the page gives the figure the table rests on
+  const links = [...h.matchAll(/calculator\.html#([a-z-]+)~65\.([\w-]+)/g)]; assert.deepStrictEqual(links.map(l => l[1]), ['whirling-assault', 'sunder']);
+  const at = f => path.join(OUT, 'assets', 'calc', f), { start, unpack } = await import(require('url').pathToFileURL(at('engine.mjs')));
+  const e = await start({ pack: await unpack(fs.readFileSync(at('engine.bin'))), wasmBinary: fs.readFileSync(at('lua.wasm')) });
+  for (const [, slug, code] of links) {
+    const s = JSON.parse(require('zlib').inflateSync(Buffer.from(code, 'base64url'))), x = CALC[slug] || MORE[slug], k = KITS.levels['65'][slug][s.i['Weapon 2'] ? 'both' : 'wear']; assert.strictEqual(s.q, 1); assert.strictEqual(!!s.i['Weapon 2'], slug === 'sunder'); assert.ok(s.l.includes('40% more Damage') && s.i.Helmet.includes('Crown of Eyes') && s.i['Body Armour'].includes('Irongrasp'));
+    e.job(x.job, 65); const r = e.ask({ cmd: 'change', set: [], supports: s.g, items: s.i, mods: s.l.filter(l => l !== '40% more Damage'), extra: { gem: null, add: [], off: [] } }).now;
+    assert.ok(Math.abs(r.str - 600) < 1 && Math.abs(r.d / k.by['600'] - 1) < 1e-3, `${slug}: ${r.d} for ${k.by['600']} at ${r.str} Strength`);
+  }
+  const src = fs.readFileSync(path.join(OUT, 'assets', 'calc', 'calc.js'), 'utf8'); assert.ok(src.includes('b.squire ? C.squire') && src.includes('q: b.squire ? 1 : undefined'));
+  // the build's page carries what people run, and points at the sums
+  const b = html['build-squire-knight.html']; assert.ok(b.includes('id="played"') && b.includes('squire.html#strength') && !b.includes('id="strength"'));
+});
+
 test('the squire and the demon: each has a tree and gear of its own, on its page and on its build, and only as many times as with none, never as damage', () => {
   const F = { squire: ['squire.html', 'build-squire-knight.html'], magus: ['demon-magus.html', 'build-demon-magus-infernalist.html'] };
   for (const [who, s] of Object.entries(SETUP_PAGES)) {

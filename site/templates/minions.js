@@ -12,6 +12,9 @@ const { star } = require('./star');
 const { setupTree } = require('./fulltree');
 const { setupWear } = require('./skill');
 
+const zlib = require('zlib');
+const PLAYED = require('../../data/squire-played.json'), KITS = require('../../data/sums/squire-kits.json'), OTHERS = require('../../data/others.json');
+
 const esc = P.esc, M = W.MINIONS, T = W.RATE;
 const LESS = 0.6, MORE = 1.5;
 const cap = s => (s ? s[0].toUpperCase() + s.slice(1) : '');
@@ -82,6 +85,57 @@ ${list(all.map(li), 8)}
 </section>`;
 }
 
+// ---------- the squire as people play them: what the guides agree on, and our own sums for the mace they all use ----------
+const packed = s => zlib.deflateSync(Buffer.from(JSON.stringify(s))).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+function named(site, text, names) {  // the names in a sentence become links to their own pages
+  let out = esc(text); names.forEach(n => { const k = site.byName.get(n); if (k) out = out.replace(esc(n), `<a href="${k.worked ? esc(k.slug) + '.html' : 'name.html#' + esc(k.slug)}">${esc(n)}</a>`); }); return out;
+}
+function kitPanels(site, o) {
+  const K = M.kit, x = o || {}, lv = '65', L = KITS.levels[lv], S = PLAYED.shares;
+  const part = p => `<div><dt>${esc(K.parts[p.k])}</dt><dd>${named(site, p.text, p.names)}</dd></div>`;
+  const why = PLAYED.why.map(w => `<div><dt>${esc(w.from)}</dt><dd>${w.lines.map(l => `<q>${esc(l)}</q>`).join('<br>')}</dd></div>`).join('');
+  const played = `<section class="panel kit" id="played" aria-labelledby="played-h">
+<header class="panel-head"><h2 id="played-h">${esc(K.head)}</h2><span class="panel-note">${esc(K.note(S.read))}</span></header>
+<p class="panel-line">${esc(K.line)}</p>
+<dl class="rated-why kit-parts">${PLAYED.parts.map(part).join('')}</dl>
+<h3 class="kit-h">${esc(K.whyHead)}</h3>
+<dl class="rated-why kit-why">${why}</dl>
+<p class="panel-line">${esc(K.plain)}</p>
+<div class="panel-foot"><p>${esc(K.ours(P.num(S.count), S.site, S.read))}</p></div>
+</section>`;
+  if (x.short) return played;
+  const nameOf = i => (site.calc[i] || OTHERS[i]).name, jobOf = i => (site.calc[i] || OTHERS[i]).job, at = 600;
+  const pct = (d, rare) => (d == null ? '' : K.pct(P.num(Math.round(100 * d / rare))));
+  const cols = [['whirling-assault', 'wear', K.cols.wear, K.held.staff], ['sunder', 'wear', K.cols.wear, K.held.mace], ['sunder', 'both', K.cols.both], ['sunder', 'two', K.cols.alone]];
+  const table = `<div class="kit-wrap"><table class="kit-table"><thead><tr><th scope="col">${esc(K.cols.s)}</th>${cols.map(([i, , head, held]) => `<th scope="col">${esc(head(nameOf(i), held))}</th>`).join('')}</tr></thead>
+<tbody>${KITS.strength.map(s => `<tr><th scope="row">${P.num(s)}</th>${cols.map(([i, c]) => `<td${L[i][c].by[s] >= L[i].rare.d ? ' class="kit-up"' : ''}>${esc(pct(L[i][c].by[s], L[i].rare.d))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const S2 = L.sunder, cross = KITS.strength.find(s => S2.both.by[s] != null && S2.both.by[s] > S2.wear.by[s]);
+  const link = ([i, c]) => { const k = L[i][c], raw = KITS.mace.raw, items = Object.assign(c === 'both' ? { 'Weapon 1': raw, 'Weapon 2': raw } : {}, KITS.wear);
+    return `<p class="np-out"><a href="calculator.html#${esc(i)}~65.${packed({ t: 'none', p: [], g: k.supports, i: items, l: (jobOf(i).levels[lv].mods || []).concat(`+${at - k.own} to Strength`, '40% more Damage'), q: 1 })}">${esc(K.calc(nameOf(i), at))}</a></p>`; };
+  const shown = [cols[0], cols[2]];
+  const rest = Object.keys(L).filter(i => !shown.some(s => s[0] === i) && L[i].wear).map(i => ({ i, w: L[i].wear.by[at] / L[i].rare.d })).sort((a, b) => b.w - a.w)
+    .map(r => `<li>${named(site, K.rest(nameOf(r.i), Math.round(100 * r.w)), [nameOf(r.i)])}</li>`);
+  const sums = `<section class="panel kit" id="strength" aria-labelledby="strength-h">
+<header class="panel-head"><h2 id="strength-h">${esc(K.tblHead)}</h2><span class="panel-note">${esc(K.tblNote(lv))}</span></header>
+<p class="panel-line">${esc(K.tblLine)}</p>
+${table}
+<p class="panel-line">${esc(K.pass(cross))} ${esc(K.own(14, 6 * 14 + 250))}</p>
+${shown.map(link).join('\n')}
+<details class="q"><summary><span>${esc(K.restHead)}</span></summary><ul class="kit-rest">${rest.join('')}</ul></details>
+<div class="panel-foot"><p>${esc(K.calcNote)}</p><p>${esc(K.left)}</p><p>${esc(K.how)}</p><p>${esc(K.armour)}</p><p>${esc(K.pillar)}</p><p>${esc(K.one)}</p><p>${esc(K.twice)}</p></div>
+</section>`;
+  const low = KITS.levels['52']['whirling-assault'], cross52 = K.crossAt(52, Math.round(low.wear.by[300] / low.rare.d));
+  const level = `<section class="panel kit" id="level" aria-labelledby="level-h">
+<header class="panel-head"><h2 id="level-h">${esc(K.levelHead)}</h2><span class="panel-note">${esc(K.levelNote)}</span></header>
+<ol class="kit-steps">${PLAYED.steps.map(s => `<li>${named(site, s.text.replace('{cross}', cross52), s.names)}</li>`).join('')}</ol>
+<h3 class="kit-h">${esc(K.otherHead)}</h3>
+<dl class="rated-why kit-parts">${PLAYED.others.map(q => `<div><dt>${esc(q.name)}</dt><dd>${named(site, q.text, q.names)}</dd></div>`).join('')}</dl>
+<h3 class="kit-h">${esc(K.srcHead)}</h3>
+<ul class="kit-src"><li>${P.outLink(S.url, K.shares(S.site, P.num(S.count)))}, ${esc(S.read)}</li>${PLAYED.sources.map(s => `<li>${P.outLink(s.url, `${s.site}: ${s.title}`)}, ${esc(s.date)}</li>`).join('')}</ul>
+</section>`;
+  return played + '\n' + sums + '\n' + level;
+}
+
 // the tree and the gear for this one alone
 const planPanels = (site, who, ctx) => setupTree(site.setupPages[who], who, M[who].name, ctx) + '\n' + setupWear(site.setupPages[who], who, ctx);
 
@@ -93,7 +147,7 @@ function minionPage(who, setups, builds, site) {
   const main = `<div class="builds minions">
 <div class="page-head"><h1><span>${esc(x.title)}</span></h1>
 <p class="lead">${esc(x.lead)}</p>${played ? `\n<p class="build-src">${played}</p>` : ''}</div>
-${who === 'spectres' ? spectrePanel(setups.spectres) : `${setupPanel(setups, who, site, { id: 'best', head: x.head })}
+${who === 'spectres' ? spectrePanel(setups.spectres) : `${who === 'squire' ? kitPanels(site) + '\n' : ''}${setupPanel(setups, who, site, { id: 'best', head: x.head })}
 ${givePanel(setups, who, site, 'give', 8)}
 ${plan}
 <section class="panel" id="sure" aria-labelledby="sure-h"><header class="panel-head"><h2 id="sure-h">${esc(M.sureHead)}</h2></header>
@@ -104,4 +158,4 @@ ${P.cards(ctx)}`;
 }
 const PAGES = ['squire', 'magus', 'spectres'].map(who => ({ who, file: M[who].file }));
 
-module.exports = { planPanels, minionPage, PAGES, setupPanel, givePanel, bestOf, badge, span, ranked, LESS, MORE };
+module.exports = { kitPanels, planPanels, minionPage, PAGES, setupPanel, givePanel, bestOf, badge, span, ranked, LESS, MORE };

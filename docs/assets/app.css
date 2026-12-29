@@ -1158,3 +1158,16 @@ h1 .is-unique { color: var(--unique-text); }
 /* a character beside yours */
 .cx-versus { margin-bottom: var(--s4); } .cx-vs-do { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s4); } .cx-versus .cx-paste { display: grid; gap: var(--s2); justify-items: start; } .cx-versus textarea { width: 100%; } .cx-versus #c-vs-say:empty, .cx-versus .calc-found:empty { display: none; } .cx-vs-top { margin: 0 0 var(--s2); font: 400 14px/21px var(--sans); }
 .cx-versus .cx-ascs + .cx-ascs { border-top: 1px solid var(--line); padding-top: var(--s3); }
+
+/* the squire as people play them */
+.kit-h { margin: var(--s5) var(--s4) var(--s2); font: inherit; font-weight: 600; }
+.kit-why q { quotes: none; font-style: italic; }
+.kit-wrap { overflow-x: auto; padding: 0 var(--s4); }
+.kit .np-out { padding: 0 var(--s4); }
+.kit-table { border-collapse: collapse; margin: var(--s3) 0; }
+.kit-table th, .kit-table td { padding: var(--s2) var(--s5) var(--s2) 0; text-align: right; font-weight: 400; font-variant-numeric: tabular-nums; border-bottom: 1px solid var(--line); }
+.kit-table thead th { font-weight: 600; }
+.kit-table thead th { vertical-align: bottom; max-width: 12em; min-width: 6em; }
+.kit-table .kit-up { color: var(--gain); font-weight: 600; }
+.kit-steps, .kit-rest, .kit-src { margin: var(--s3) 0; padding-left: var(--s6); }
+.kit-steps li, .kit-rest li, .kit-src li { margin: var(--s2) 0; }
