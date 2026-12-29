@@ -9,7 +9,7 @@
     let their = null, shown = false, turn = 0, going = '', said = '', aim = '';
     const R = () => Q.known(), wear = (z, slot, x) => { z.items = Object.assign({}, z.items, { [slot]: { name: x.name, raw: x.raw, unread: list(x.unread) } }); z.bare = Object.assign({}, z.bare); delete z.bare[slot]; };
     const strip = (z, slot) => { z.items = Object.assign({}, z.items); delete z.items[slot]; z.bare = Object.assign({}, z.bare, { [slot]: true }); };
-    const same = (a, b) => String(a || '').replace(/\s+/g, ' ').trim() === String(b || '').replace(/\s+/g, ' ').trim(), nameOn = (b, s) => (b.items[s] || !b.bare[s] && (b.mine && b.o.items[s] || (b.own[s] ? { name: Q.standName(b.own[s]) } : {})) || {}).name || '';
+    const same = (a, b) => String(a || '').replace(/\s+/g, ' ').trim() === String(b || '').replace(/\s+/g, ' ').trim(), nameOn = (b, s) => plainOf(b.items[s] || !b.bare[s] && (b.mine && b.o.items[s] || (b.own[s] ? { name: Q.standName(b.own[s]) } : {})) || {}), plainOf = x => (/^(Stand-in|Plain) /.test(x.name || '') && x.raw && Q.standName(x.raw)) || x.name || '';
 
     // ---------- what they have and you don't. Each part knows how to be put on a copy of your build ----------
     // their tree cut down to the points you have: the passive at the end of a way that does least comes off first
@@ -17,14 +17,15 @@
       let l = set.slice(); const lens = Q.lens() === 'a';
       while (l.length > room && on()) {
         const ends = l.filter(i => !Q.lost(l, l.filter(j => j !== i)).length); if (!ends.length) break; const f = await ask({ cmd: 'near', set: l, drop: ends }); if (!on()) return null; const v = (x, y) => (x.err ? -1 : lens ? Q.truly(x) / Q.truly(y) : x.d / Math.max(1e-9, y.d));
-        const off = new Set(ends.map((i, k) => ({ i, v: v(f.drop[k], f.base) })).sort((x, y) => y.v - x.v).slice(0, Math.min(l.length - room, Math.max(1, Math.floor(ends.length / 3)))).map(x => x.i)); l = l.filter(i => !off.has(i));
+        const worst = ends.map((i, k) => ({ i, v: v(f.drop[k], f.base) })).sort((x, y) => y.v - x.v), most = Math.min(l.length - room, Math.max(1, Math.floor(ends.length / 3))); let n = 0;
+        for (const { i } of worst) { if (n >= most) break; const rest = l.filter(j => j !== i); if (Q.lost(l, rest).length) continue; l = rest; n++; } // two on one loop can each go alone, but not both
       }
       return l;
     }
     async function parts(b, on) {
       const t = their, out = [], put = (k, name, what, make, more) => out.push(Object.assign({ k, name, what, make }, more)), it = t.items, had = s => same((b.items[s] || {}).raw || (b.bare[s] ? '' : b.own[s]), (it[s] || {}).raw);
       if (!t.plan) {
-        const hands = ['Weapon 1', 'Weapon 2'].filter(s => it[s]), rings = ['Ring 1', 'Ring 2', 'Ring 3'].filter(s => it[s] && (s !== 'Ring 3' || b.own[s])), both = (l, k, name) => { if (l.length && !l.every(had)) put(k, l.map(s => (/^(Stand-in|Plain) /.test(it[s].name) && Q.standName(it[s].raw)) || it[s].name).join(T.and), say(T.piece, { slot: name, now: l.map(s => nameOn(b, s)).filter(Boolean).join(T.and) || T.none }), z => { l.forEach(s => wear(z, s, it[s])); if (k === 'hands' && l.length === 1 && l[0] === 'Weapon 1' && nameOn(z, 'Weapon 2')) strip(z, 'Weapon 2'); }, { gear: true }); };
+        const hands = ['Weapon 1', 'Weapon 2'].filter(s => it[s]), rings = ['Ring 1', 'Ring 2', 'Ring 3'].filter(s => it[s] && (s !== 'Ring 3' || b.own[s])), both = (l, k, name) => { if (l.length && !l.every(had)) put(k, l.map(s => plainOf(it[s])).join(T.and), say(T.piece, { slot: name, now: l.map(s => nameOn(b, s)).filter(Boolean).join(T.and) || T.none }), z => { l.forEach(s => wear(z, s, it[s])); if (k === 'hands' && l.length === 1 && l[0] === 'Weapon 1' && nameOn(z, 'Weapon 2')) strip(z, 'Weapon 2'); }, { gear: true }); };
         both(hands, 'hands', slotName('Weapon 1')); ['Helmet', 'Body Armour', 'Gloves', 'Boots', 'Amulet', 'Belt'].filter(s => it[s]).forEach(s => both([s], s, slotName(s))); both(rings, 'rings', rings.length > 1 ? T.rings : slotName('Ring 1'));
       }
       if (t.match) {
@@ -48,32 +49,32 @@
 
     // ---------- each of them on your build, one at a time ----------
     async function hold(b, makes, asc) {
-      const z = Object.assign({}, b, copy(b)); makes.forEach(m => m(z)); const p = pieces(b), q = pieces(z), slots = Array.from(new Set(Object.keys(p).concat(Object.keys(q)))).filter(s => p[s] !== q[s]); if (slots.some(s => /^Weapon/.test(s))) ['Weapon 1', 'Weapon 2'].forEach(s => { if (slots.indexOf(s) < 0) slots.push(s); });
+      const z = Object.assign({}, b, copy(b)); makes.forEach(m => m(z)); const p = pieces(b), q = pieces(z), slots = Array.from(new Set(Object.keys(p).concat(Object.keys(q)))).filter(s => p[s] !== q[s]); if (slots.some(s => /^Weapon/.test(s)) || p['Weapon 1'] && p['Weapon 2'] && b.mine) /* a passive may be what holds the two of them: without it the engine takes one off */ ['Weapon 1', 'Weapon 2'].forEach(s => { if (slots.indexOf(s) < 0) slots.push(s); });
       const pack = (x, all) => { const items = {}; slots.forEach(s => { items[s] = all[s] || ''; }); return Object.assign({ supports: x.gems.filter(Boolean), extra: x.extra, mods: mods(x), set: setOf(x) }, slots.length ? { items } : {}); };
       const r = await ask({ cmd: 'hold', with: Object.assign(pack(z, q), asc ? { asc } : {}), back: Object.assign(pack(b, p), asc ? { asc: { name: b.asc, take: b.ascs } } : {}) }); if (r.lost) await Q.work(() => Q.again(b)); return r;
     }
     async function count() {
-      const b = Q.at(); if (!their || !shown || !b || Q.busy() || going === b.key + Q.lens() || document.hidden) return; const me = ++turn, key = b.key, lens = Q.lens(), on = () => me === turn && Q.at() === b && b.key === key && Q.lens() === lens && !Q.busy() && shown; if ((R().vs || {})[lens]) return draw(); going = key + lens; aim = lens; said = T.start; draw();
+      const b = Q.at(); if (!their || !shown || !b || Q.busy() || going === b.key + Q.lens() || document.hidden) return; going = ''; const me = ++turn, key = b.key, lens = Q.lens(), on = () => me === turn && Q.at() === b && b.key === key && Q.lens() === lens && !Q.busy() && shown; if ((R().vs || {})[lens]) return draw(); going = key + lens; aim = lens; said = T.start; draw();
       try {
         const l = await parts(b, on); if (l === false) { going = ''; return setTimeout(count, 700); } if (!l || !on()) { if (me === turn) going = ''; return; } const got = [];
-        for (const x of l) { let r = await hold(b, [x.make], x.asc); if (!on()) { if (me === turn) going = ''; return; } if (x.less && (r.bad || r.error)) { Object.assign(x, x.less); r = await hold(b, [x.make], x.asc); if (!on()) { if (me === turn) going = ''; return; } } got.push(Object.assign(x, { f: r.f, no: r.bad || r.error || !r.f || r.f.err ? r.bad || 'gone' : '', req: r.req })); said = say(T.trying, { n: Math.round(got.length / (l.length + 1) * 100) }); draw(); }
+        for (const x of l) { let r = await hold(b, [x.make], x.asc); if (!on()) { if (me === turn) going = ''; return; } if (x.less && (r.bad || r.error)) { Object.assign(x, x.less); r = await hold(b, [x.make], x.asc); if (!on()) { if (me === turn) going = ''; return; } } got.push(Object.assign(x, { f: r.f, no: r.bad || r.error || !r.f || r.f.err ? r.bad || 'gone' : '', req: Math.max(r.req || 0, x.k === 'level' ? r.needs || 0 : 0), off: nameOn(b, 'Weapon 2') && (list(r.cleared).length || x.k === 'hands' && !their.items['Weapon 2']) ? nameOn(b, 'Weapon 2') : '' })); said = say(T.trying, { n: Math.round(got.length / (l.length + 1) * 100) }); draw(); }
         const good = got.filter(x => !x.no && worth(share(x.f)) > 1.002); let all = null; if (good.length > 1) { const a = good.find(x => x.asc), r = await hold(b, good.map(x => x.make), a && a.asc); if (!on()) { if (me === turn) going = ''; return; } if (r.f && !r.f.err && !r.bad && !r.error) all = { f: r.f, l: good }; }
         const K = R(); K.vs = Object.assign({}, K.vs, { [lens]: { l: got, all } }); going = ''; draw();
       } catch (e) { if (me === turn) { going = ''; said = T.broke; draw(); } }
     }
-    const use = l => { const items = {}, b = Q.at(), z = Object.assign({}, b, copy(b)); l.forEach(x => x.make(z)); const p = pieces(b), q = pieces(z); Object.keys(q).forEach(s => { if (p[s] !== q[s]) items[s] = q[s]; }); return change(async y => { l.forEach(x => { if (!x.asc) x.make(y); }); const a = l.find(x => x.asc); if (a) await Q.ascend(y, a.asc.name, a.asc.take); await Q.needLoose(y); y.says = l.length > 1 ? T.didAll : say(C.did.on, { a: l[0].name }); }, Object.keys(items).length ? { items } : undefined); };
+    const use = l => { const items = {}, b = Q.at(), z = Object.assign({}, b, copy(b)); l.forEach(x => x.make(z)); const p = pieces(b), q = pieces(z); Object.keys(q).forEach(s => { if (p[s] !== q[s]) items[s] = q[s]; }); return change(async y => { l.forEach(x => { if (!x.asc) x.make(y); }); const a = l.find(x => x.asc); if (a) await Q.ascend(y, a.asc.name, a.asc.take); await Q.needLoose(y); y.says = l.length > 1 ? T.didAll : say(C.did.on, { a: l[0].name }); const off = l.find(x => x.off && x.k === 'hands'); return off ? say(T.handOff, { name: off.off }) : ''; }, Object.keys(items).length ? { items } : undefined); };
 
     // ---------- reading theirs ----------
     async function read(text) {
-      const b = Q.at(); if (!b || Q.busy()) return; if (!text.trim()) { said = C.mineEmpty; return draw(); } turn++; going = ''; their = null; said = T.reading; draw();
+      const b = Q.at(); if (!b || Q.busy()) return; if (!text.trim()) { said = C.mineEmpty; return draw(); } turn++; going = ''; their = null; R().vs = null; said = T.reading; draw();
       await Q.work(async () => { const r = await Q.peek(b, text); if (r.bad) { said = r.bad; return draw(); } their = r; said = ''; $('c-vs-code').value = ''; draw(); });
       count();
     }
 
     // ---------- the list ----------
     function row(u, x, best) {
-      const s = share(x.f), k = Q.lens() === 'a' ? 1 : 0, li = el('li'), d = el('div'); d.appendChild(el('b', null, x.name)); d.appendChild(el('p', 'calc-say', [x.what, x.req > Q.at().level ? say(T.req, { n: x.req }) : '', Q.short(x.f)].filter(Boolean).join(' '))); if (s[1 - k] < 0.985) d.appendChild(el('p', 'calc-say is-cost', say(k ? C.costsDamage : Q.named(C.costsAlive), { a: percent(1, s[1 - k]).slice(1) })));
-      li.appendChild(d); li.appendChild(el('span', 'cx-v is-gain', percent(1, s[k]))); const a = button(best ? T.useAll : C.use, () => use(best ? best : [x]), 'btn-text cx-act'); a.dataset.k = 'vs-' + x.k; a.setAttribute('aria-label', `${best ? T.useAll : C.use}: ${x.name}`); li.appendChild(a); u.appendChild(li);
+      const s = share(x.f), k = Q.lens() === 'a' ? 1 : 0, li = el('li'), d = el('div'); d.appendChild(el('b', null, x.name)); d.appendChild(el('p', 'calc-say', [x.what, x.req > Q.at().level ? say(T.req, { n: x.req }) : '', x.off ? say(x.k === 'hands' ? T.handOff : T.handTree, { name: x.off }) : '', Q.short(x.f)].filter(Boolean).join(' '))); if (s[1 - k] < 0.985) d.appendChild(el('p', 'calc-say is-cost', say(k ? C.costsDamage : Q.named(C.costsAlive), { a: percent(1, s[1 - k]).slice(1) })));
+      li.appendChild(d); li.appendChild(el('span', 'cx-v is-gain', s[k] === Infinity ? say(T.first, { n: num(x.f.d) }) : percent(1, s[k]))); const a = button(best ? T.useAll : C.use, () => use(best ? best : [x]), 'btn-text cx-act'); a.dataset.k = 'vs-' + x.k; a.setAttribute('aria-label', `${best ? T.useAll : C.use}: ${x.name}`); li.appendChild(a); u.appendChild(li);
     }
     function make() {
       const p = $('c-vs-found'), b = Q.at(), t = their; $('c-versus').hidden = !shown || !b; $('c-vs').setAttribute('aria-expanded', shown ? 'true' : 'false'); p.textContent = ''; $('c-vs-say').textContent = t ? '' : said; if (!t || !b || !shown) return; const add = (s, cls) => s && p.appendChild(el('p', cls || 'calc-say', s)), D = (R().vs || {})[Q.lens()];
@@ -82,7 +83,7 @@
       if (!D) { const q = el('p', 'calc-say', said || T.start); q.setAttribute('role', 'status'); p.appendChild(q); return; }
       const k = Q.lens() === 'a' ? 1 : 0, l = D.l.filter(x => !x.no).map(x => ({ x, v: share(x.f)[k] })).sort((x, y) => y.v - x.v), good = l.filter(o => o.v > 1.002), rest = l.filter(o => o.v <= 1.002), no = D.l.filter(x => x.no), u = el('ul', 'cx-ascs'); good.forEach(o => row(u, o.x)); if (u.children.length) p.appendChild(u);
       if (D.all && worth(share(D.all.f)) > 1.002) { const u2 = el('ul', 'cx-ascs'); row(u2, { k: 'all', name: T.all, what: t.level > b.level ? say(T.allLeft, { n: t.level, n2: b.level }) : T.allLine, f: D.all.f }, D.all.l); p.appendChild(u2); }
-      add(good.length ? T.each : say(T.nothing, { a: Q.lens() === 'a' ? T.alive : T.damage })); if (rest.length) add(say(T.rest, { list: rest.map(o => o.x.name).join('; ') })); if (no.length) add(say(T.cant, { list: no.map(x => x.name).join('; ') }));
+      if (!(b.now.d > 0)) add(T.zero); add(good.length ? T.each : say(T.nothing, { a: Q.lens() === 'a' ? T.alive : T.damage })); if (rest.length) add(say(T.rest, { list: rest.map(o => o.x.name).join('; ') })); if (no.length) add(say(T.cant, { list: no.map(x => x.name).join('; ') }));
     }
     function draw() { Q.paint('c-vs-found', make); }
     $('c-vs').addEventListener('click', () => { shown = !shown; if (!their) said = ''; draw(); if (shown) { count(); const f = $('c-vs-code'); if (!their) f.focus(); } }); $('c-vs-go').addEventListener('click', () => read($('c-vs-code').value)); $('c-vs-file').addEventListener('click', () => $('c-vs-file-in').click());

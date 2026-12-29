@@ -1529,11 +1529,32 @@ test('calculator: making the best changes keeps what adds, gives back what does 
   await X.back(); assert.deepStrictEqual(b.gems, ['A', '', ''], 'as it was'); assert.strictEqual(b.past.length, 0);
 });
 
+test('calculator: a shield beside a two-handed weapon stays on through another skill, a look at someone\u2019s things, and back', async () => {
+  const e = await calcEngine(), xml = fs.readFileSync(path.join(__dirname, 'shield-character.xml'), 'utf8'), o = e.job({ xml }, '00').own, set = o.ids, now = () => e.ask({ cmd: 'eval', sets: [set] })[0], was = now(), pieces = {}; Object.keys(o.items).forEach(k => { pieces[k] = o.items[k].raw; }); assert.ok(pieces['Weapon 1'] && pieces['Weapon 2']);
+  const base = { supports: o.gems, extra: { gem: null, add: [], off: [] }, mods: [] }, other = o.skills.find(s => s.g !== o.main); assert.ok(other);
+  // as the page does it when another skill is chosen: the character's own passives are named, so nothing comes off
+  const r = e.ask(Object.assign({ cmd: 'change', items: {}, set }, base)); assert.deepStrictEqual([].concat(r.cleared || []), []); calcSame(r.now, was, 'named'); e.ask({ cmd: 'main', g: other.g, k: other.k, p: other.p }); const back = e.ask({ cmd: 'main', g: o.main, k: o.part || 1, p: o.hit }); calcSame(back.now, was, 'back on the first skill');
+  // a look with no passives at all takes the shield off for the look, says so, and puts it back
+  const look = e.ask({ cmd: 'hold', with: Object.assign({ set: [], items: { 'Weapon 1': pieces['Weapon 1'], 'Weapon 2': pieces['Weapon 2'] } }, base), back: Object.assign({ set, items: { 'Weapon 1': pieces['Weapon 1'], 'Weapon 2': pieces['Weapon 2'] } }, base) });
+  assert.ok(!look.lost && !look.error, JSON.stringify(look).slice(0, 200)); assert.deepStrictEqual([].concat(look.cleared), ['Weapon 2']); assert.ok(look.f.ehp < was.ehp); calcSame(now(), was, 'after the look');
+  const src = fs.readFileSync(path.join(OUT, 'assets/calc/calc.js'), 'utf8'); assert.ok(/items: pieces\(clean, Object\.keys\(b\.items\)\), set: b\.o\.ids/.test(src), 'the page names them');
+});
+
+test('calculator: a guide\u2019s file opens on the part of a skill our own page counts', async () => {
+  const e = await calcEngine();
+  for (const [id, want] of [['gas-arrow', s => s.p === 3], ['essence-drain', s => /over time/i.test(s.label || '')]]) {
+    const x = CALC[id], set = x.sets.hard; e.job(x.job, 65); const mine = e.ask({ cmd: 'eval', sets: [set] })[0], p = JSON.parse(e.ask({ cmd: 'planfile', set, turn: 2, name: id, description: 'd', order: set.map(i => parseInt(i, 10)), spread: true }).text);
+    const r = e.ask({ cmd: 'planread', plan: p, level: 65, like: x.job, main: 1, class: x.cls }), o = e.job({ xml: r.xml }, '00').own, mates = o.skills.filter(s => s.g === o.main && s.k === (x.job.k || 1)), hit = mates.find(want); assert.ok(hit, `${id}: ${JSON.stringify(mates)}`);
+    const m = e.ask({ cmd: 'main', g: hit.g, k: hit.k, p: hit.p }); assert.ok(!m.error); if (id === 'essence-drain') { const f = e.ask({ cmd: 'change', set: m.ids, mods: r.mods.filter(q => !/Elemental Resistances/.test(q)).concat('+135% to all Elemental Resistances') }).now; assert.ok(Math.abs(f.d / mine.d - 1) < 1e-3, `${f.d}, was ${mine.d}`); }
+  }
+  const src = fs.readFileSync(path.join(OUT, 'assets/calc/calc.js'), 'utf8'); assert.ok(src.includes('the one our own page counts'));
+});
+
 test('calculator: the list for the game takes passives in an order the tree allows, and leaves none out', () => {
   const ctx = { window: {} }; require('vm').runInNewContext(fs.readFileSync(path.join(OUT, 'assets/calc/todo.js'), 'utf8'), ctx); const C = require('../templates/words').CALC, list = x => (Array.isArray(x) ? x : []);
   const D = ctx.window.WIW_TODO({ C, list, say: (t, o) => t.replace(/\{(\w+)\}/g, (_, k) => o[k]), plain: i => +String(i).split(':')[0] });
   const n = (id, t, ...e) => [id, { id, t, n: 'P' + id, e: e.map(x => [x, 0]), start: t === 'ClassStart' }], web = new Map([n(1, 'ClassStart', 2), n(2, 'Normal', 3, 5), n(3, 'Normal', 4), n(4, 'Notable'), n(5, 'Normal', 6), n(6, 'Normal'), n(7, 'Notable', 8), n(8, 'Normal')]);
   const l = D.order(web, [2], [6, 4, 3, 5]), flat = l.flat(); assert.strictEqual(flat.slice().sort().join(), '3,4,5,6'); assert.strictEqual(l[0].join(), '3,4', 'the way to a big one first');
   const have = new Set([1, 2]), link = (a, b) => list(web.get(a).e).some(x => x[0] === b) || list(web.get(b).e).some(x => x[0] === a); flat.forEach(i => { assert.ok([...have].some(k => link(k, i)), `${i} hangs on nothing yet`); have.add(i); });
-  assert.strictEqual(D.order(web, [2], [8, 7]).flat().sort().join(), '7,8', 'what a jewel lets you take without a way there is still named');
+  const far = D.order(web, [2], [8, 7, 3]); assert.strictEqual(far.flat().sort().join(), '3,7,8', 'what a jewel lets you take without a way there is still named'); assert.strictEqual(far.loose.slice().sort().join(), '7,8', 'and kept apart, to come after the jewel'); assert.strictEqual(far[far.length - 1], far.loose); assert.ok(!D.order(web, [2], [3]).loose);
 });

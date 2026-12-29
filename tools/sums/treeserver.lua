@@ -394,7 +394,7 @@ for line in io.stdin:lines() do local q=json.decode(line)
   elseif q.cmd=="asctry" then local have,with=q.take or {},{} for i,t in ipairs(have) do with[i]=t end with[#with+1]=q.try local ok,r=pcall(ascend,{take=with,way=true,set=q.set}) local ok2,b=pcall(ascend,{take=have,set=q.set}) say(ok2 and (ok and r or {error=tostring(r)}) or {error=tostring(b),lost=true})
   -- somebody else's pieces, gems, passives or ascendancy on this build for one look, and then the build as it was
   elseif q.cmd=="hold" then local function put(x) if x.asc then ascend({name=x.asc.name,take=x.asc.take or {},set=x.set}) end return change(x) end
-    local ok,r=pcall(function() local c=put(q.with) return {bad=c.bad,req=c.req,f=not c.bad and (c.gone and {err="gone"} or figures(setOf(q.with.set or {}))) or nil} end) local ok2,e=pcall(put,q.back) if ok2 and e.gone then ok2,e=false,"gone" end say(ok2 and (ok and r or {error=tostring(r)}) or {error=tostring(e),lost=true})
+    local ok,r=pcall(function() local c=put(q.with) return {bad=c.bad,req=c.req,needs=c.needs,cleared=c.cleared,f=not c.bad and (c.gone and {err="gone"} or figures(setOf(q.with.set or {}))) or nil} end) local ok2,e=pcall(put,q.back) if ok2 and e.gone then ok2,e=false,"gone" end say(ok2 and (ok and r or {error=tostring(r)}) or {error=tostring(e),lost=true})
   elseif q.cmd=="weigh" then say(weigh(q))
   elseif q.cmd=="runes" then say(runes(q))
   elseif q.cmd=="mineasc" then local ok,r=pcall(mineAsc) say(ok and r or {error=tostring(r)})
