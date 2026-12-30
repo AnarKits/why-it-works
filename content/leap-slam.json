@@ -110,7 +110,7 @@
    "slot": "weapon",
    "label": "Weapon",
    "text": "Two-handed mace with Physical Damage",
-   "sub": "Step {wstep}.",
+   "sub": null,
    "trade": "weapon"
   },
   {
@@ -194,7 +194,7 @@
      "shape": "gem",
      "type": "physical"
     },
-    "text": "Then slam from where you landed. Sunder has its own page."
+    "text": "Then slam from where you landed."
    }
   ],
   "note": "A slam and a way to travel in one gem. Don’t leap onto an enemy whose Armour you have just broken if Sunder is next: the landing uses the broken Armour up. Used over and over it empties your Mana fast, so it goes well beside a cheaper main skill."
@@ -207,17 +207,17 @@
   },
   {
    "symptom": "You miss a lot",
-   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land. Only the costly ninth step helps with that: it makes it {last.hitChance}. Accuracy on gear raises it further. The sums count none.",
+   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land at level 65.",
    "step": 9
   },
   {
    "symptom": "You run out of Mana",
-   "fix": "Drink a Mana flask between fights. One leap costs {last.cost} Mana by the end, up from {first.cost}, and no step here adds much Mana. You can keep going for {last.lasts} seconds without stopping.",
+   "fix": "Drink a Mana flask between fights.",
    "step": null
   },
   {
    "symptom": "You keep dying",
-   "fix": "See Staying alive, below. The steps here add barely any Life and no Resistances.",
+   "fix": "Put your own character into the calculator. It says what to change first.",
    "step": null
   }
  ],

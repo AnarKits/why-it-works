@@ -116,7 +116,7 @@
    "slot": "weapon",
    "label": "Weapon",
    "text": "Two-handed sword with Physical Damage",
-   "sub": "Step {wstep}.",
+   "sub": null,
    "trade": "weapon"
   },
   {
@@ -203,7 +203,7 @@
     "text": "Then hit the blades with this. For 4 seconds each one zaps whatever comes close. Lightning beams that Chain charge them too. This one has its own page."
    }
   ],
-  "note": "The numbers count the line itself. The blade that comes up at the end hits too, and that isn’t in them."
+  "note": "The calculator counts the line itself. The blade that comes up at the end hits too, and that isn’t counted."
  },
  "fixes": [
   {
@@ -213,17 +213,17 @@
   },
   {
    "symptom": "You miss a lot",
-   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land. These steps bring that to {last.hitChance}, and Accuracy on gear raises it further. The sums count none.",
+   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land at level 65.",
    "step": 4
   },
   {
    "symptom": "You run out of Mana",
-   "fix": "Drink a Mana flask between fights. One attack costs {last.cost} Mana by the end, up from {first.cost}, and no step here adds much Mana. You can keep going for {last.lasts} seconds without stopping.",
+   "fix": "Drink a Mana flask between fights.",
    "step": null
   },
   {
    "symptom": "You keep dying",
-   "fix": "See Staying alive, below. The steps here add barely any Life and no Resistances.",
+   "fix": "Put your own character into the calculator. It says what to change first.",
    "step": null
   }
  ],

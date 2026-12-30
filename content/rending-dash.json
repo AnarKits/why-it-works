@@ -117,7 +117,7 @@
    "slot": "weapon",
    "label": "Weapon",
    "text": "Two-handed sword with Physical Damage",
-   "sub": "Step {wstep}.",
+   "sub": null,
    "trade": "weapon"
   },
   {
@@ -201,10 +201,10 @@
      "shape": "gem",
      "type": "physical"
     },
-    "text": "Each kill gives you a Frenzy Charge, and this one spends them. It has its own page."
+    "text": "Each kill gives you a Frenzy Charge, and this one spends them."
    }
   ],
-  "note": "The numbers count the dash on an enemy with nothing else on it. If it has lost Life to {w:Bleeding}, the dash takes off nearly half that much again. If it carries {w:Wind Blades}, they all go off at once and hit over four times as hard. {w:Slicing Winds} is a skill that puts them there. Neither is in the numbers."
+  "note": "The calculator counts the dash on an enemy with nothing else on it. If it has lost Life to {w:Bleeding}, the dash takes off nearly half that much again. If it carries {w:Wind Blades}, they all go off at once and hit over four times as hard. {w:Slicing Winds} is a skill that puts them there. Neither is counted."
  },
  "fixes": [
   {
@@ -214,17 +214,17 @@
   },
   {
    "symptom": "You miss a lot",
-   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land. The first nine steps bring that to {r9.hitChance}, and the costly tenth to {last.hitChance}. Accuracy on gear raises it further. The sums count none.",
+   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land at level 65.",
    "step": 9
   },
   {
    "symptom": "You wait for it",
-   "fix": "It comes back every {first.time} seconds, or {last.time} once you have the steps. Fight with another skill in between.",
+   "fix": "It comes back every {first.time} seconds. Fight with another skill in between.",
    "step": null
   },
   {
    "symptom": "You keep dying",
-   "fix": "See Staying alive, below. The steps here add barely any Life and no Resistances.",
+   "fix": "Put your own character into the calculator. It says what to change first.",
    "step": null
   }
  ],

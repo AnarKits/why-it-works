@@ -117,7 +117,7 @@
    "slot": "weapon",
    "label": "Weapon",
    "text": "Spear with Physical Damage",
-   "sub": "Step {wstep}.",
+   "sub": null,
    "trade": "weapon"
   },
   {
@@ -204,7 +204,7 @@
     "text": "Enemies you can finish are lit up. Dash to one and it dies at once, then you go straight on to others that are lit. Each kill gives you a Frenzy Charge."
    }
   ],
-  "note": "Finishing an enemy isn’t in the numbers, and it is the point of the skill. An ordinary enemy dies at once below 35% of its Life, a Magic one below 20%, a Rare one below 10% and a boss below 5%. None of these steps changes those limits. They only make the strike itself hit harder."
+  "note": "Finishing an enemy isn’t counted, and it is the point of the skill. An ordinary enemy dies at once below 35% of its Life, a Magic one below 20%, a Rare one below 10% and a boss below 5%."
  },
  "fixes": [
   {
@@ -214,12 +214,12 @@
   },
   {
    "symptom": "You run out of Mana",
-   "fix": "Drink a Mana flask between fights. One strike costs {last.cost} Mana by the end, up from {first.cost}, and no step here adds much Mana. You can keep going for {last.lasts} seconds without stopping.",
+   "fix": "Drink a Mana flask between fights.",
    "step": null
   },
   {
    "symptom": "You keep dying",
-   "fix": "See Staying alive, below. The steps here add barely any Life and no Resistances.",
+   "fix": "Put your own character into the calculator. It says what to change first.",
    "step": null
   }
  ],

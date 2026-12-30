@@ -115,7 +115,7 @@
    "slot": "weapon",
    "label": "Weapon",
    "text": "Bow with Physical Damage",
-   "sub": "Step {wstep}.",
+   "sub": null,
    "trade": "weapon"
   },
   {
@@ -199,10 +199,10 @@
      "shape": "gem",
      "type": "cold"
     },
-    "text": "Shoot with this while the Seals come back. It has its own page."
+    "text": "Shoot with this while the Seals come back."
    }
   ],
-  "note": "The numbers count one missile a shot, with no Seals at all. A full ten makes the first shot of a fight far bigger than this page says. Even if you never stop shooting, a Seal should be ready for most shots, so the real figure is nearer double. With Ice Fragments on the ground, each Seal fires a second missile at one of them. It also builds up {w:Freeze} faster than its damage suggests."
+  "note": "The calculator counts one missile a shot, with no Seals at all. A full ten makes the first shot of a fight far bigger than the calculator says. Even if you never stop shooting, a Seal should be ready for most shots, so the real figure is nearer double. With Ice Fragments on the ground, each Seal fires a second missile at one of them. It also builds up {w:Freeze} faster than its damage suggests."
  },
  "fixes": [
   {
@@ -212,17 +212,17 @@
   },
   {
    "symptom": "You miss a lot",
-   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land. These steps bring that to {last.hitChance}, and Accuracy on gear raises it further. The sums count none, and they put the enemy 2 metres away. The further off it is, the more you miss.",
+   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land at level 65. The further off the enemy is, the more you miss.",
    "step": 8
   },
   {
    "symptom": "You run out of Mana",
-   "fix": "Wait for Seals between shots, and drink a Mana flask between fights. One shot costs {last.cost} Mana by the end, up from {first.cost}, and no step here adds much Mana. You can keep going for {last.lasts} seconds without stopping.",
+   "fix": "Wait for Seals between shots, and drink a Mana flask between fights.",
    "step": null
   },
   {
    "symptom": "You keep dying",
-   "fix": "See Staying alive, below. The steps here add barely any Life and no Resistances.",
+   "fix": "Put your own character into the calculator. It says what to change first.",
    "step": null
   }
  ],

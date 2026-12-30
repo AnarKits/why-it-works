@@ -37,7 +37,7 @@ const CODE = () => fs.readFileSync(path.join(ROOT, 'site', 'test', 'own-characte
 
 it('the calculator still gives the figures it gave, and a link brings the same build back', async () => {
   const v = await visit('index.html#lightning-arrow~41.'); await v.ready('Lightning Arrow'); const a = await v.says();
-  assert.strictEqual(a.damage, '916', 'Lightning Arrow at level 41, against a boss of level 38'); assert.strictEqual(a.level, '41');
+  assert.strictEqual(a.damage, '1,619', 'Lightning Arrow at level 41, against a boss of level 38'); assert.strictEqual(a.level, '41');
   await v.p.click('#c-pass-on .own-act'); await v.ready(); const b = await v.says(); assert.notStrictEqual(b.damage, a.damage, 'a passive given back changes the damage'); assert.notStrictEqual(b.hash, a.hash);
   await v.p.reload(); await v.ready(); assert.deepStrictEqual(await v.says(), b, 'the link holds the change');
   assert.deepStrictEqual(v.wrong, []); await v.end();
@@ -53,7 +53,7 @@ it('a pasted character takes the place of a build, and Undo brings the build bac
   const v = await visit('index.html#lightning-arrow~41.'); await v.ready('Lightning Arrow'); await v.p.click('#c-pass-on .own-act'); await v.ready(); const a = await v.says();
   await v.p.evaluate(t => { document.getElementById('c-code').value = t; document.getElementById('c-load').click(); }, CODE()); await v.p.waitForFunction(() => !document.getElementById('c-own').hidden); await v.ready(); const b = await v.says(); assert.notStrictEqual(b.name + b.damage, a.name + a.damage);
   await v.undo(a.name); assert.deepStrictEqual(await v.says(), a);
-  await v.undo(a.name); assert.strictEqual((await v.says()).damage, '916', 'and the steps before it are still there'); assert.deepStrictEqual(v.wrong, []); await v.end();
+  await v.undo(a.name); assert.strictEqual((await v.says()).damage, '1,619', 'and the steps before it are still there'); assert.deepStrictEqual(v.wrong, []); await v.end();
 });
 
 it('a skill chosen beside a pasted character, and Undo brings the character back', async () => {
@@ -142,7 +142,7 @@ it('the full tree on a phone says what is left to spend, and has an Undo', async
 
 const PHONE = { width: 390, height: 844, touch: true }, spent = v => v.p.evaluate(() => +document.getElementById('c-map-sum').textContent.match(/(\d+) of/)[1]), mid = v => v.p.evaluate(() => { const r = document.querySelector('#c-map canvas').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
 it('on a phone the button is beside the passive, and a second tap on the passive takes it', async () => {
-  const v = await visit('index.html#lightning-arrow~41.', PHONE); await v.ready('Lightning Arrow'); await v.p.evaluate(() => document.getElementById('c-map-open').click()); await v.p.fill('#c-hunt', 'Catalysis'); await v.p.press('#c-hunt', 'Enter'); await v.p.waitForTimeout(1300); const n = await spent(v), [x, y] = await mid(v);
+  const v = await visit('index.html#lightning-arrow~41.', PHONE); await v.ready('Lightning Arrow'); await v.p.evaluate(() => document.getElementById('c-map-open').click()); await v.p.fill('#c-hunt', 'Heavy Ammunition'); await v.p.press('#c-hunt', 'Enter'); await v.p.waitForTimeout(1300); const n = await spent(v), [x, y] = await mid(v);
   const r = await v.p.evaluate(() => { const c = document.getElementById('c-node').getBoundingClientRect(), b = document.querySelector('#c-node .is-main').getBoundingClientRect(); return { l: c.left, r: c.right, t: c.top, b: c.bottom, by: (b.top + b.bottom) / 2, h: b.height, wide: innerWidth }; });
   assert.ok(Math.abs(r.by - y) < 110, `the button is ${Math.round(Math.abs(r.by - y))} pixels from the passive`); assert.ok(r.h >= 44 && r.l >= 0 && r.r <= r.wide && !(y > r.t && y < r.b), JSON.stringify(r) + ' and the passive itself is not covered');
   await v.p.touchscreen.tap(x, y); await v.p.waitForFunction(k => +document.getElementById('c-map-sum').textContent.match(/(\d+) of/)[1] > k, n); assert.ok(await v.p.isHidden('#c-node'), 'the card is out of the way again'); assert.ok(await v.p.isVisible('[data-k="map-undo"]')); assert.deepStrictEqual(v.wrong, []); await v.end();
@@ -181,7 +181,7 @@ it('the menu never runs under the search box', async () => {
 const RING = 'Item Class: Rings\nRarity: Rare\nDoom Loop\nIron Ring\n--------\nItem Level: 60\n--------\n+25% to Fire Resistance\n+20% to Cold Resistance\n+20% to Lightning Resistance\n';
 const paste = (v, t) => v.p.evaluate(x => { const i = document.getElementById('c-item'); i.value = x; i.dispatchEvent(new Event('input', { bubbles: true })); }, t);
 it('a ring with Resistances is worth something in the campaign, and the page says once what it guessed', async () => {
-  const v = await visit('index.html#lightning-arrow~41.'); await v.ready('Lightning Arrow'); assert.strictEqual((await v.says()).damage, '916');
+  const v = await visit('index.html#lightning-arrow~41.'); await v.ready('Lightning Arrow'); assert.strictEqual((await v.says()).damage, '1,619');
   const g = await v.p.evaluate(() => ({ guess: document.querySelectorAll('#c-gears .is-guess').length, said: (document.getElementById('calc').innerText.match(/our guess/g) || []).length, boxes: document.getElementById('c-as').textContent })); assert.ok(g.guess >= 8, `${g.guess} pieces are marked`); assert.strictEqual(g.said, 1); assert.doesNotMatch(g.boxes, /Your (other )?gear .*(Life|Fire)/);
   await paste(v, RING); await v.p.waitForFunction(() => document.querySelector('#c-weigh .cx-tryline .is-gain'), null, { timeout: LONG }); assert.match(await v.p.textContent('#c-weigh .cx-tryline'), /\+/); assert.deepStrictEqual(v.wrong, []); await v.end();
 });

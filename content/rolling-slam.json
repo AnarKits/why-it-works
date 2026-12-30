@@ -110,7 +110,7 @@
    "slot": "weapon",
    "label": "Weapon",
    "text": "Two-handed mace with Physical Damage",
-   "sub": "Step {wstep}.",
+   "sub": null,
    "trade": "weapon"
   },
   {
@@ -188,7 +188,7 @@
     "text": "Start it a few steps away. The first slam staggers what is in front, and you roll on into the second."
    }
   ],
-  "note": "The second slam deals 50% more damage to an enemy that is already Heavy Stunned. That isn’t in the numbers. It carries you forward, so aim it at the far side of a pack."
+  "note": "The second slam deals 50% more damage to an enemy that is already Heavy Stunned. That isn’t counted. It carries you forward, so aim it at the far side of a pack."
  },
  "fixes": [
   {
@@ -198,17 +198,17 @@
   },
   {
    "symptom": "You miss a lot",
-   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land. Only the costly ninth step helps with that: it makes it {last.hitChance}. Accuracy on gear raises it further. The sums count none.",
+   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land at level 65.",
    "step": 9
   },
   {
    "symptom": "You run out of Mana",
-   "fix": "Drink a Mana flask between fights. One use costs {last.cost} Mana by the end, up from {first.cost}, and no step here adds much Mana. You can keep going for {last.lasts} seconds without stopping.",
+   "fix": "Drink a Mana flask between fights.",
    "step": null
   },
   {
    "symptom": "You keep dying",
-   "fix": "See Staying alive, below. The steps here add barely any Life and no Resistances.",
+   "fix": "Put your own character into the calculator. It says what to change first.",
    "step": null
   }
  ],

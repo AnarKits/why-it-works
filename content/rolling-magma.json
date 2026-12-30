@@ -119,7 +119,7 @@
    "slot": "weapon",
    "label": "Weapon",
    "text": "Talisman with Physical Damage",
-   "sub": "Step {wstep}.",
+   "sub": null,
    "trade": "weapon"
   },
   {
@@ -197,17 +197,17 @@
     "text": "Lob it at the front of the pack. It bounces forward 3 to 5 times, more as the gem levels up."
    }
   ],
-  "note": "The numbers count one impact on one enemy. A big enemy, or one with others behind it, can be in the way of more than one bounce."
+  "note": "The calculator counts one impact on one enemy. A big enemy, or one with others behind it, can be in the way of more than one bounce."
  },
  "fixes": [
   {
    "symptom": "You run out of Mana",
-   "fix": "This skill empties your Mana fast: about {last.lasts} seconds of attacking with every step done. Carry a Mana flask, and look for Mana Regeneration on your gear.",
+   "fix": "This skill empties your Mana fast. Carry a Mana flask, and look for Mana Regeneration on your gear.",
    "step": null
   },
   {
    "symptom": "You miss a lot",
-   "fix": "Look for Accuracy on your gear. With none, only {last.hitChance} in 100 attacks land, and none of these steps change that. The sums count none.",
+   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land at level 65.",
    "step": null
   },
   {
@@ -217,7 +217,7 @@
   },
   {
    "symptom": "You keep dying",
-   "fix": "See Staying alive, below. The steps here add barely any Life and no Resistances.",
+   "fix": "Put your own character into the calculator. It says what to change first.",
    "step": null
   }
  ],

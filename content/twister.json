@@ -116,7 +116,7 @@
    "slot": "weapon",
    "label": "Weapon",
    "text": "Spear with Physical Damage",
-   "sub": "Step {wstep}.",
+   "sub": null,
    "trade": "weapon"
   },
   {
@@ -191,7 +191,7 @@
      "shape": "gem",
      "type": "physical"
     },
-    "text": "Throw this first. It leaves a whirlwind that stays for 15 seconds. It has its own page."
+    "text": "Throw this first. It leaves a whirlwind that stays for 15 seconds."
    },
    {
     "name": "Twister",
@@ -203,7 +203,7 @@
     "text": "Then send a twister into the whirlwind. It eats the whirlwind and comes out as more twisters that hit far harder. Don’t walk into the whirlwind yourself: that sets it off before the twister gets there."
    }
   ],
-  "note": "The numbers count one hit a second, from one twister that stays on the enemy. It lives for 3 seconds, and twisters sent out together can’t hit the same enemy more often than that. Ones you throw one after another may hit side by side, which isn’t counted. The extra twisters from a whirlwind aren’t either: each stage of the whirlwind adds another twister and 80% more damage."
+  "note": "The calculator counts one hit a second, from one twister that stays on the enemy. It lives for 3 seconds, and twisters sent out together can’t hit the same enemy more often than that. Ones you throw one after another may hit side by side, which isn’t counted. The extra twisters from a whirlwind aren’t either: each stage of the whirlwind adds another twister and 80% more damage."
  },
  "fixes": [
   {
@@ -213,17 +213,17 @@
   },
   {
    "symptom": "You miss a lot",
-   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land. The first nine steps bring that to {r9.hitChance}, and the costly tenth to {last.hitChance}. Accuracy on gear raises it further. The sums count none, and they put the enemy 2 metres away. The further off it is, the more you miss.",
+   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land at level 65. The further off the enemy is, the more you miss.",
    "step": 9
   },
   {
    "symptom": "You run out of Mana",
-   "fix": "You’re throwing them as fast as you can. One flick costs {last.cost} Mana by the end, up from {first.cost}. A new twister every 3 seconds, as these sums count, never empties you. Faster than that, drink a Mana flask between fights.",
+   "fix": "You’re throwing them as fast as you can. A new twister every 3 seconds is enough for one enemy. Faster than that, drink a Mana flask between fights.",
    "step": null
   },
   {
    "symptom": "You keep dying",
-   "fix": "See Staying alive, below. The steps here add barely any Life and no Resistances.",
+   "fix": "Put your own character into the calculator. It says what to change first.",
    "step": null
   }
  ],

@@ -116,7 +116,7 @@
    "slot": "weapon",
    "label": "Weapon",
    "text": "Quarterstaff with Physical Damage",
-   "sub": "Step {wstep}.",
+   "sub": null,
    "trade": "weapon"
   },
   {
@@ -194,7 +194,7 @@
     "text": "Keep pressing. The first two uses strike once, the third strikes three times, and the fourth calls down a bolt that hits more than three times as hard. Then it starts again."
    }
   ],
-  "note": "The numbers count only the ordinary strikes. The third use is slower and so is the fourth, and the bolt from the fourth hits hardest of all, so a full round should do better than this page says. How much better isn’t worked out yet. That bolt also {w:Shock|Shocks} easily."
+  "note": "The calculator counts only the ordinary strikes. The third use is slower and so is the fourth, and the bolt from the fourth hits hardest of all, so a full round should do better than the calculator says. How much better isn’t worked out yet. That bolt also {w:Shock|Shocks} easily."
  },
  "fixes": [
   {
@@ -204,17 +204,17 @@
   },
   {
    "symptom": "You miss a lot",
-   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land. The first nine steps bring that to {r9.hitChance}, and the costly tenth to {last.hitChance}. Accuracy on gear raises it further. The sums count none.",
+   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land at level 65.",
    "step": 9
   },
   {
    "symptom": "You run out of Mana",
-   "fix": "Drink a Mana flask between fights. One attack costs {last.cost} Mana by the end, up from {first.cost}, and only step 6 gives a little back. You can keep going for {last.lasts} seconds without stopping.",
+   "fix": "Drink a Mana flask between fights.",
    "step": null
   },
   {
    "symptom": "You keep dying",
-   "fix": "See Staying alive, below. The steps here add barely any Life and no Resistances.",
+   "fix": "Put your own character into the calculator. It says what to change first.",
    "step": null
   }
  ],

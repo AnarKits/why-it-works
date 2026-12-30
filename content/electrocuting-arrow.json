@@ -114,7 +114,7 @@
    "slot": "weapon",
    "label": "Weapon",
    "text": "Bow with Physical Damage",
-   "sub": "Step {wstep}.",
+   "sub": null,
    "trade": "weapon"
   },
   {
@@ -201,7 +201,7 @@
     "text": "Then keep shooting it with Lightning. Every hit now builds towards Electrocuting it. This one has its own page."
    }
   ],
-  "note": "An Electrocuted enemy can’t act at all, for 5 seconds by default. That isn’t in the numbers. Each hit on an enemy with a rod in it also adds a fifth of its damage as Lightning. That is in the numbers, so your first shot on each enemy, before the rod is in, hits for less."
+  "note": "An Electrocuted enemy can’t act at all, for 5 seconds by default. That isn’t counted. Each hit on an enemy with a rod in it also adds a fifth of its damage as Lightning. That is counted, so your first shot on each enemy, before the rod is in, hits for less."
  },
  "fixes": [
   {
@@ -211,17 +211,17 @@
   },
   {
    "symptom": "You miss a lot",
-   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land. The steps bring that to {r9.hitChance}, and the costly tenth one to {last.hitChance}. Accuracy on gear raises it further. The sums count none, and they put the enemy 2 metres away. The further off it is, the more you miss.",
+   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land at level 65. The further off the enemy is, the more you miss.",
    "step": 9
   },
   {
    "symptom": "You run out of Mana",
-   "fix": "Drink a Mana flask between fights. One shot costs {last.cost} Mana by the end, up from {first.cost}, and no step here adds much Mana. You can keep going for {last.lasts} seconds without stopping.",
+   "fix": "Drink a Mana flask between fights.",
    "step": null
   },
   {
    "symptom": "You keep dying",
-   "fix": "See Staying alive, below. The steps here add barely any Life and no Resistances.",
+   "fix": "Put your own character into the calculator. It says what to change first.",
    "step": null
   }
  ],

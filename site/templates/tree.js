@@ -158,30 +158,4 @@ ${hits.join('')}
 </div></div>`;
 }
 
-// page.tree is {kinds, box, start, nodes, edges, steps}. Returns the whole panel, or '' with no tree.
-function treePanel(page, ctx, pointsNote) {
-  const t = page.tree;
-  if (!t || !t.steps || !t.steps.length) return '';
-  const N = t.nodes;
-  const drawn = picture(t, ctx, { id: 't-hit-', start: page.class ? W.classStart(page.class) : W.youStartHere, alt: W.treeAlt(page.name) });
-
-  // the list under the picture: how a thumb, a keyboard or a screen reader reaches the names
-  const rows = t.steps.map(s => {
-    const big = s.path.filter(i => N[i][2] === NOTABLE || N[i][2] === KEYSTONE);
-    const small = s.path.length - big.length;
-    // the step's own passive is said last, whichever way round the data lists the path
-    const names = big.slice().sort((x, y) => (N[x][3] === s.name) - (N[y][3] === s.name))
-      .map(i => P.markedName(N[i][3], null, ctx, { mark: P.mark('passive') }));
-    return `<li data-s="${s.step}"><a class="onstep-n" href="#step-${s.step}" data-step="${s.step}">${P.esc(W.step(s.step))}</a> ` +
-      `<span class="onstep-names">${names.join(' ')}${small ? ' ' + P.esc(W.andSmall(small)) : ''}</span></li>`;
-  });
-
-  return `<section class="panel tree" id="tree" aria-labelledby="tree-h">
-<header class="panel-head"><h3 id="tree-h" tabindex="-1">${P.esc(W.tree)}</h3><span class="panel-note" id="tree-points">${P.esc(pointsNote || '')}</span></header>
-${drawn}
-<div class="onstep"><p class="onstep-h">${P.esc(W.onThisStep)}</p><ul>${rows.join('')}</ul></div>
-<p class="panel-foot">${P.esc(W.treeLegend)}</p>
-</section>`;
-}
-
-module.exports = { treePanel, picture, backdrop };
+module.exports = { picture, backdrop };

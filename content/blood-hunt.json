@@ -116,7 +116,7 @@
    "slot": "weapon",
    "label": "Weapon",
    "text": "Spear with Physical Damage",
-   "sub": "Step {wstep}.",
+   "sub": null,
    "trade": "weapon"
   },
   {
@@ -191,7 +191,7 @@
      "shape": "gem",
      "type": "physical"
     },
-    "text": "Dash in from far off with this and make them {w:Bleeding|Bleed}. It has its own page."
+    "text": "Dash in from far off with this and make them {w:Bleeding|Bleed}."
    },
    {
     "name": "Blood Hunt",
@@ -203,7 +203,7 @@
     "text": "Give the Bleeding a few seconds to work, then lunge. The more Life they have lost to it, the wider the blast. It uses the Bleeding up."
    }
   ],
-  "note": "The numbers count the lunge alone. The blast hits twice as hard as the lunge and takes off a quarter of the {w:Blood Loss} on top. Neither is in them, so with Bleeding on the enemy the true figure is far higher."
+  "note": "The calculator counts the lunge alone. The blast hits twice as hard as the lunge and takes off a quarter of the {w:Blood Loss} on top. Neither is counted, so with Bleeding on the enemy the true figure is far higher."
  },
  "fixes": [
   {
@@ -213,17 +213,17 @@
   },
   {
    "symptom": "You miss a lot",
-   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land. These steps bring that to {last.hitChance}, and Accuracy on gear raises it further. The sums count none.",
+   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land at level 65.",
    "step": 3
   },
   {
    "symptom": "You run out of Mana",
-   "fix": "Drink a Mana flask between fights. One lunge costs {last.cost} Mana by the end, up from {first.cost}, and no step here adds much Mana. You can keep going for {last.lasts} seconds without stopping.",
+   "fix": "Drink a Mana flask between fights.",
    "step": null
   },
   {
    "symptom": "You keep dying",
-   "fix": "See Staying alive, below. The steps here add barely any Life and no Resistances.",
+   "fix": "Put your own character into the calculator. It says what to change first.",
    "step": null
   }
  ],

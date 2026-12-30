@@ -116,7 +116,7 @@
    "slot": "weapon",
    "label": "Weapon",
    "text": "Dagger with Physical Damage",
-   "sub": "Step {wstep}.",
+   "sub": null,
    "trade": "weapon"
   },
   {
@@ -192,7 +192,7 @@
      "shape": "gem",
      "type": "physical"
     },
-    "text": "Open with this. What it cuts is Engulfed in Darkness for 6 seconds. It has its own page."
+    "text": "Open with this. What it cuts is Engulfed in Darkness for 6 seconds."
    },
    {
     "name": "Shadow Extraction",
@@ -204,7 +204,7 @@
     "text": "Then spin through the same enemies. Each one that is Engulfed gives you a {w:Shade}, up to 3 at a time, and the Shade stabs it in the back."
    }
   ],
-  "note": "The numbers count one cut a use. The game says each target is hit twice, but the calculator counts one, so against one enemy the true figure should be near double. The Shade’s stab hits twice as hard as a cut and isn’t in them either."
+  "note": "The calculator counts one cut a use. The game says each target is hit twice, but the calculator counts one, so against one enemy the true figure should be near double. The Shade’s stab hits twice as hard as a cut and isn’t counted either."
  },
  "fixes": [
   {
@@ -214,17 +214,17 @@
   },
   {
    "symptom": "You miss a lot",
-   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land. These steps bring that to {last.hitChance}, and Accuracy on gear raises it further. The sums count none.",
+   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land at level 65.",
    "step": 3
   },
   {
    "symptom": "You run out of Mana",
-   "fix": "Drink a Mana flask between fights. One use costs {last.cost} Mana by the end, up from {first.cost}, and no step here adds much Mana. You can keep going for {last.lasts} seconds without stopping.",
+   "fix": "Drink a Mana flask between fights.",
    "step": null
   },
   {
    "symptom": "You keep dying",
-   "fix": "See Staying alive, below. The steps here add barely any Life and no Resistances.",
+   "fix": "Put your own character into the calculator. It says what to change first.",
    "step": null
   }
  ],

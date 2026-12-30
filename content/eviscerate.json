@@ -116,7 +116,7 @@
    "slot": "weapon",
    "label": "Weapon",
    "text": "Two-handed sword with Physical Damage",
-   "sub": "Step {wstep}.",
+   "sub": null,
    "trade": "weapon"
   },
   {
@@ -191,7 +191,7 @@
      "shape": "gem",
      "type": "physical"
     },
-    "text": "Parry a hit, then stab that enemy with this. Each time gives you a Frenzy Charge: 2 from gem level 8, 3 from gem level 16. You need Parry for that. A buckler, a targe or two swords held at once give it, and the single two-handed sword in these steps doesn’t."
+    "text": "Parry a hit, then stab that enemy with this. Each time gives you a Frenzy Charge: 2 from gem level 8, 3 from gem level 16. You need Parry for that. A buckler, a targe or two swords held at once give it, and a single two-handed sword doesn’t."
    },
    {
     "name": "Eviscerate",
@@ -203,12 +203,12 @@
     "text": "With 3 charges, use it next to the enemy you want dead. Each charge is worth 3 strikes, and every kill adds more."
    }
   ],
-  "note": "Save your charges for something worth them, or for a pack where the kills keep it going. Each strike hits 5% harder than the one before. That is in the numbers. The strikes that kills add are not."
+  "note": "Save your charges for something worth them, or for a pack where the kills keep it going. Each strike hits 5% harder than the one before. That is counted. The strikes that kills add are not."
  },
  "fixes": [
   {
    "symptom": "Nothing happens when you press it",
-   "fix": "It needs at least one Frenzy Charge. Engage gives you some for each stab at an enemy you have Parried. You need Parry for that. A buckler, a targe or two swords held at once give it, and the single two-handed sword in these steps doesn’t.",
+   "fix": "It needs at least one Frenzy Charge. Engage gives you some for each stab at an enemy you have Parried. You need Parry for that. A buckler, a targe or two swords held at once give it, and a single two-handed sword doesn’t.",
    "step": null
   },
   {
@@ -218,17 +218,17 @@
   },
   {
    "symptom": "You miss a lot",
-   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land. These steps bring that to {last.hitChance}, and Accuracy on gear raises it further. The sums count none.",
+   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land at level 65.",
    "step": 3
   },
   {
    "symptom": "You run out of Mana",
-   "fix": "One use costs {last.cost} Mana by the end, up from {first.cost}. Drink a Mana flask while you build charges again.",
+   "fix": "One use costs a lot. Drink a Mana flask while you build charges again.",
    "step": null
   },
   {
    "symptom": "You keep dying",
-   "fix": "See Staying alive, below. The steps here add barely any Life and no Resistances.",
+   "fix": "Put your own character into the calculator. It says what to change first.",
    "step": null
   }
  ],

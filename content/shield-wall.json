@@ -117,7 +117,7 @@
    "slot": "offhand",
    "label": "Second slot",
    "text": "Shield with Armour",
-   "sub": "Step {wstep}.",
+   "sub": null,
    "trade": "weapon"
   },
   {
@@ -205,10 +205,10 @@
      "shape": "gem",
      "type": "physical"
     },
-    "text": "Or slam them down. It has its own page."
+    "text": "Or slam them down."
    }
   ],
-  "note": "The numbers count one blast hitting one enemy for each wall you raise, not doubled. The game doubles it when your own skill breaks the wall, a shout or a slam. An enemy close to several pieces of the wall may be hit by more than one, and we haven’t seen that tested."
+  "note": "The calculator counts one blast hitting one enemy for each wall you raise, not doubled. The game doubles it when your own skill breaks the wall, a shout or a slam. An enemy close to several pieces of the wall may be hit by more than one, and we haven’t seen that tested."
  },
  "fixes": [
   {
@@ -223,17 +223,17 @@
   },
   {
    "symptom": "You miss a lot",
-   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 blasts land, or {last.hitChance} with the costly last step. The sums count none.",
+   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 blasts land at level 65.",
    "step": 9
   },
   {
    "symptom": "You run out of Mana",
-   "fix": "Drink a Mana flask between fights. One wall costs {last.cost} Mana by the end, up from {first.cost}, and no step here adds Mana. You can keep going for {last.lasts} seconds without stopping.",
+   "fix": "Drink a Mana flask between fights.",
    "step": null
   },
   {
    "symptom": "You keep dying",
-   "fix": "See Staying alive, below. The steps here add barely any Life and no Resistances.",
+   "fix": "Put your own character into the calculator. It says what to change first.",
    "step": null
   }
  ],

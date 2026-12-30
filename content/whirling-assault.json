@@ -124,7 +124,7 @@
    "slot": "weapon",
    "label": "Weapon",
    "text": "Quarterstaff with Physical Damage",
-   "sub": "Step {wstep}.",
+   "sub": null,
    "trade": "weapon"
   },
   {
@@ -208,10 +208,10 @@
      "shape": "gem",
      "type": "physical"
     },
-    "text": "Finish weak enemies with this for a {w:Charges|Power Charge}. It has its own page."
+    "text": "Finish weak enemies with this for a {w:Charges|Power Charge}."
    }
   ],
-  "note": "The numbers count one hit for each use. You hit several times as you spin, and the game doesn’t say how often, so this page is a floor. The builds that lead with it add bells: {w:Hollow Focus} makes them near you, and each one rings when you hit it."
+  "note": "The calculator counts one hit for each use. You hit several times as you spin, and the game doesn’t say how often, so expect more than it says. The builds that lead with it add bells: {w:Hollow Focus} makes them near you, and each one rings when you hit it."
  },
  "fixes": [
   {
@@ -221,17 +221,17 @@
   },
   {
    "symptom": "You miss a lot",
-   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land. The last step brings that to {last.hitChance}. Accuracy on gear raises it further. The sums count none.",
+   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land at level 65.",
    "step": 9
   },
   {
    "symptom": "You run out of Mana",
-   "fix": "Take Conservative Casting, which cuts what each use costs. With every step done you can keep going for {last.lasts} seconds without stopping.",
+   "fix": "Take Conservative Casting, which cuts what each use costs.",
    "step": 10
   },
   {
    "symptom": "You keep dying",
-   "fix": "See Staying alive, below. The steps here add barely any Life and no Resistances.",
+   "fix": "Put your own character into the calculator. It says what to change first.",
    "step": null
   }
  ],

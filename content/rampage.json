@@ -120,7 +120,7 @@
    "slot": "weapon",
    "label": "Weapon",
    "text": "Talisman with Physical Damage",
-   "sub": "Step {wstep}.",
+   "sub": null,
    "trade": "weapon"
   },
   {
@@ -195,7 +195,7 @@
      "shape": "gem",
      "type": "cold"
     },
-    "text": "Claw at the first enemies as a werewolf, to chill and freeze them. It has its own page."
+    "text": "Claw at the first enemies as a werewolf, to chill and freeze them."
    },
    {
     "name": "Rampage",
@@ -207,7 +207,7 @@
     "text": "Then hold this down and steer through the pack. You run at your Movement Speed and slam the ground on the way. The first 2.5 seconds are free. After that it eats {w:Rage}, and it stops when you have none."
    }
   ],
-  "note": "The numbers count every slam hitting the same enemy, so on a boss you have to keep running circles through it. Boots with Movement Speed make you run faster. They don’t make you slam faster."
+  "note": "The calculator counts every slam hitting the same enemy, so on a boss you have to keep running circles through it. Boots with Movement Speed make you run faster. They don’t make you slam faster."
  },
  "fixes": [
   {
@@ -217,17 +217,17 @@
   },
   {
    "symptom": "You miss a lot",
-   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land. The last step brings that to {last.hitChance}. Accuracy on gear raises it further. The sums count none.",
+   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land at level 65.",
    "step": 9
   },
   {
    "symptom": "You run out of Mana",
-   "fix": "Take Sturdy Mind, and carry a Mana flask. With every step done you can keep going for {last.lasts} seconds without stopping.",
+   "fix": "Take Sturdy Mind, and carry a Mana flask.",
    "step": 10
   },
   {
    "symptom": "You keep dying",
-   "fix": "See Staying alive, below. The steps here add barely any Life and no Resistances.",
+   "fix": "Put your own character into the calculator. It says what to change first.",
    "step": null
   }
  ],

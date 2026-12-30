@@ -95,26 +95,25 @@ function statusNote(status) {
 
 const ISSUES_URL = 'https://github.com/AnarKits/why-it-works/issues/new';
 
-// What stands in a step (or on an item page) before script runs: one plain link to GitHub's form,
+// What stands at the foot of a skill or item page before script runs: one plain link to GitHub's form,
 // not filled in. Script puts the "I played this" button and its panel in its place.
-// o: {played, n, step, level, version}. An item page gives no n, step or level.
+// o: {played, version}
 function playedLink(o) {
-  const data = ['played', 'n', 'step', 'level', 'version'].filter(k => o[k] !== undefined && o[k] !== null)
+  const data = ['played', 'version']
     .map(k => ` data-${k}="${esc(o[k])}"`).join('');
   return `<span class="played"${data}>${outLink(ISSUES_URL + '?template=played.yml', W.PLAYED.onGitHub, 'btn')}</span>`;
 }
 
-// The panel "I played this" opens, printed once in a page. Script copies it into the step that asks.
+// The panel "I played this" opens, printed once in a page. Script copies it to where it was asked for.
 function playedTemplate() {
   const D = W.PLAYED;
   const words = { open: D.open, opened: D.opened, copied: D.copied, report: D.report,
-    line: D.line('{played}', '{n}', '{step}', '{level}', '{version}'), lineItem: W.playedItemLine('{played}', '{version}') };
+    line: W.playedItemLine('{played}', '{version}') };
   return `<script type="application/json" id="played-words">${JSON.stringify(words).replace(/</g, '\\u003c')}</script>
 <template id="played-tpl" data-issues="${esc(ISSUES_URL)}">
 <div class="played-panel">
 <h4 class="played-h">${esc(D.head)}</h4>
 <p class="played-line" data-p="line"></p>
-<p class="played-small" data-p="wrong">${esc(D.wrongLevel)}</p>
 <fieldset class="played-q"><legend>${esc(D.legend)}</legend>
 <label class="played-a"><input type="radio" value="worked"><span>${esc(D.worked)}</span></label>
 <label class="played-a"><input type="radio" value="didnt"><span>${esc(D.didnt)}</span></label>

@@ -115,7 +115,7 @@
    "slot": "weapon",
    "label": "Weapon",
    "text": "Spear with Physical Damage",
-   "sub": "Step {wstep}.",
+   "sub": null,
    "trade": "weapon"
   },
   {
@@ -191,7 +191,7 @@
      "shape": "gem",
      "type": "lightning"
     },
-    "text": "{w:Shock} them first with this. It has its own page."
+    "text": "{w:Shock} them first with this."
    },
    {
     "name": "Primal Strikes",
@@ -203,7 +203,7 @@
     "text": "Then stab three times. The first two each send a spirit charging if the enemy is Shocked. The third is a wide swipe that uses up the Shock for a whole stampede."
    }
   ],
-  "note": "The numbers count the first two stabs and no spirits. A spirit hits harder than the stab that calls it, so against Shocked enemies this skill does much better than its page says. The third strike also lowers their Elemental Resistances, which the game calls {w:Exposure}: the boss’s 50% becomes 25%. That is in the numbers, so your first round on each enemy does less. Every third use is that slower swipe, so the two stabs come a little less often than counted."
+  "note": "The calculator counts the first two stabs and no spirits. A spirit hits harder than the stab that calls it, so against Shocked enemies this skill does much better than the calculator says. The third strike also lowers their Elemental Resistances, which the game calls {w:Exposure}: the boss’s 50% becomes 25%. That is counted, so your first round on each enemy does less. Every third use is that slower swipe, so the two stabs come a little less often than counted."
  },
  "fixes": [
   {
@@ -213,17 +213,17 @@
   },
   {
    "symptom": "You miss a lot",
-   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land. The first nine steps bring that to {r9.hitChance}, and the costly tenth to {last.hitChance}. Accuracy on gear raises it further. The sums count none.",
+   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land at level 65.",
    "step": 6
   },
   {
    "symptom": "You run out of Mana",
-   "fix": "Drink a Mana flask between fights. One stab costs {last.cost} Mana by the end, up from {first.cost}, and no step here adds much Mana. You can keep going for {last.lasts} seconds without stopping.",
+   "fix": "Drink a Mana flask between fights.",
    "step": null
   },
   {
    "symptom": "You keep dying",
-   "fix": "See Staying alive, below. The steps here add barely any Life and no Resistances.",
+   "fix": "Put your own character into the calculator. It says what to change first.",
    "step": null
   }
  ],

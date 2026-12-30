@@ -121,14 +121,14 @@
    "slot": "weapon",
    "label": "Weapon",
    "text": "Dagger with Physical Damage",
-   "sub": "Step {wstep}.",
+   "sub": null,
    "trade": "weapon"
   },
   {
    "slot": "offhand",
    "label": "Second slot",
    "text": "A second dagger like the first",
-   "sub": "Each stab then hits with both daggers, 30% weaker each, and one more of your Poisons works at the same time. We tried it on the finished steps: 20% more damage. The rest of this page counts one."
+   "sub": "Each stab then hits with both daggers, 30% weaker each, and one more of your Poisons works at the same time. We tried it on a small tree: 20% more damage. The rest of this page counts one."
   },
   {
    "slot": "body",
@@ -206,30 +206,30 @@
      "shape": "gem",
      "type": "physical"
     },
-    "text": "Throw it at the enemy you Poisoned to carry the Poison to others near it. It has its own page."
+    "text": "Throw it at the enemy you Poisoned to carry the Poison to others near it."
    }
   ],
-  "note": "Started from further away it dashes in and sets off Virulent Burst as well. That burst isn’t in the numbers."
+  "note": "Started from further away it dashes in and sets off Virulent Burst as well. That burst isn’t counted."
  },
  "fixes": [
   {
    "symptom": "You Poison the boss, but it barely moves",
-   "fix": "Poisons don’t pile up by themselves: an enemy takes one at a time from you, the strongest. Step 3 makes it two. Past that, a harder stab helps more than a faster one.",
+   "fix": "Poisons don’t pile up by themselves: an enemy takes one at a time from you, the strongest. Escalating Poison makes it two. Past that, a harder stab helps more than a faster one.",
    "step": 3
   },
   {
    "symptom": "You miss a lot",
-   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land. These steps bring that to {last.hitChance}, and Accuracy on gear raises it further. The sums count none.",
+   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land at level 65.",
    "step": null
   },
   {
    "symptom": "You run out of Mana",
-   "fix": "Drink a Mana flask between fights. One stab costs {last.cost} Mana by the end, up from {first.cost}, and no step here adds much Mana. You can keep going for only {last.lasts} seconds without stopping.",
+   "fix": "Drink a Mana flask between fights.",
    "step": null
   },
   {
    "symptom": "You keep dying",
-   "fix": "See Staying alive, below. The steps here add barely any Life and no Resistances.",
+   "fix": "Put your own character into the calculator. It says what to change first.",
    "step": null
   }
  ],

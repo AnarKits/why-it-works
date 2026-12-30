@@ -131,10 +131,6 @@ function build(opts) {
   for (const f of ['app.css', 'app.js', 'icon.svg', 'stars.svg']) fs.copyFileSync(path.join(staticDir, f), path.join(outDir, 'assets', f));
   for (const f of fs.readdirSync(path.join(staticDir, 'fonts'))) fs.copyFileSync(path.join(staticDir, 'fonts', f), path.join(outDir, 'assets', 'fonts', f));
 
-  // each full tree as a file for the game's own Build Planner
-  const planner = path.join(dataDir, 'planner');
-  if (fs.existsSync(planner)) { fs.mkdirSync(path.join(outDir, 'planner')); for (const f of fs.readdirSync(planner)) fs.copyFileSync(path.join(planner, f), path.join(outDir, 'planner', f)); }
-
   // which files become pages: a kind the site has no template for is left out, and said
   const statusOf = new Map();
   for (const page of pages) {
@@ -149,8 +145,8 @@ function build(opts) {
     const isStep = u.step !== null && u.step !== undefined;
     const page = pages.find(p => p.slug === u.slug);
     if (isStep && !page.steps.some(s => s.n === u.step)) throw new Error(`data/names.json: ${u.name} has no step ${u.step}.`);
-    return isStep ? { slug: u.slug, name: u.name, step: u.step, href: `${u.slug}.html#step-${u.step}` }
-      : { slug: u.slug, name: u.name, step: null, gear: u.gear || null, href: `${u.slug}.html#l${topLevel.get(u.slug)}-wear` };
+    return isStep ? { slug: u.slug, name: u.name, step: u.step, href: `index.html#${u.slug}` }
+      : { slug: u.slug, name: u.name, step: null, gear: u.gear || null, href: `index.html#${u.slug}` };
   });
 
   // what each unique item did for the worked skills
@@ -226,6 +222,10 @@ function build(opts) {
   const all = Object.assign({}, others, calc), gemTags = new Map(names.filter(n => n.sub).map(n => [n.slug, n.sub.split(', ')]));
   for (const k of Object.keys(all)) if (gemTags.has(k)) all[k] = Object.assign({}, all[k], { tags: gemTags.get(k) });
   write(path.join(calcDir, 'skills.json'), JSON.stringify(all));
+  // the trade searches: for each skill, at each level the sums were done at, the search for each slot. A person presses them; nothing here ever does
+  const seen = new Map(), slotOf = { body: 'Body Armour', belt: 'Belt', boots: 'Boots', amulet: 'Amulet', ring1: 'Ring 1', ring2: 'Ring 2', helmet: 'Helmet', gloves: 'Gloves' }, ref = u => { if (!seen.has(u)) seen.set(u, seen.size); return seen.get(u); };
+  const trade = Object.fromEntries(pages.filter(p => p.kind === 'skill').map(p => [p.slug, Object.fromEntries(p.levels.map(l => { const at = p.byLevel[l], w = at.weapon && at.weapon.trade, main = (calc[p.slug].job.levels[l].items || {})['Weapon 1'] ? 'Weapon 1' : 'Weapon 2'; return [l, Object.assign(w ? { [main]: ref(w.url) } : {}, Object.fromEntries(Object.entries(at.gearTrade || {}).map(([s, t]) => [slotOf[s], ref(t.url)])))]; }))]));
+  write(path.join(calcDir, 'trade.json'), JSON.stringify({ urls: Array.from(seen.keys()), skills: trade }));
   write(path.join(calcDir, 'uniques.json'), JSON.stringify(readJson(path.join(dataDir, 'unique-items.json'))));
   fs.copyFileSync(path.join(dataDir, 'tree-map.json'), path.join(calcDir, 'tree.json'));
   write(path.join(outDir, 'index.html'), calcPage(calc, others, ratings));
@@ -249,6 +249,10 @@ function build(opts) {
     league: (priced.prices && priced.prices.league) || namesFile.league || '',
   }));
   write(path.join(outDir, '404.html'), notFoundPage(site, SITE_BASE));
+
+  // the trees a page offers as a file for the game's own Build Planner, and no other
+  const planner = path.join(dataDir, 'planner'), linked = new Set(fs.readdirSync(outDir).filter(f => f.endsWith('.html')).flatMap(f => [...fs.readFileSync(path.join(outDir, f), 'utf8').matchAll(/href="planner\/([\w.-]+)"/g)].map(m => m[1])));
+  if (linked.size) { fs.mkdirSync(path.join(outDir, 'planner')); for (const f of linked) fs.copyFileSync(path.join(planner, f), path.join(outDir, 'planner', f)); }
 
   const files = countFiles(outDir);
   if (files >= FILE_LIMIT) throw new Error(`docs/ holds ${files} files. The limit is fewer than ${FILE_LIMIT}.`);

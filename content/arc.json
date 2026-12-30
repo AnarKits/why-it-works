@@ -141,7 +141,7 @@
    "slot": "weapon",
    "label": "Weapon",
    "text": "Staff with +2 to Lightning spells",
-   "sub": "Step {wstep}.",
+   "sub": null,
    "trade": "weapon"
   },
   {
@@ -228,12 +228,12 @@
     "text": "Aim at one enemy. The bolt jumps to others nearby by itself."
    }
   ],
-  "note": "The numbers are for one Arc hitting one enemy once. It then jumps on to others, and each of those takes a hit of its own."
+  "note": "The calculator counts one Arc hitting one enemy once. It then jumps on to others, and each of those takes a hit of its own."
  },
  "fixes": [
   {
    "symptom": "You run out of Mana",
-   "fix": "Drink a Mana flask between casts. Then take Efficient Casting: with it you can keep casting for {last.lasts} seconds without a stop.",
+   "fix": "Drink a Mana flask between casts. Then take Efficient Casting.",
    "step": 11
   },
   {
@@ -243,12 +243,12 @@
   },
   {
    "symptom": "Nothing gets Shocked",
-   "fix": "Take {w:Elemental Focus} out if you have it. It stops the skill inflicting {w:Elemental Ailments}, and {w:Shock} is one of them. That is why it isn’t in the steps.",
+   "fix": "Take {w:Elemental Focus} out if you have it. It stops the skill inflicting {w:Elemental Ailments}, and {w:Shock} is one of them.",
    "step": null
   },
   {
    "symptom": "You keep dying",
-   "fix": "See Staying alive, below. The steps here add barely any Life and next to no Resistances.",
+   "fix": "Put your own character into the calculator. It says what to change first.",
    "step": null
   }
  ],

@@ -656,7 +656,7 @@ def far_off(c, last):
         return None
     assert abs(q['plain'] - last['dps']) <= last['dps'] * 0.01, ('run run-extras.sh again', c['slug'])
     miss = next(x for x in c['fixes'] if x['symptom'] == 'You miss a lot')
-    miss['fix'] = (f"Stand closer first: it costs nothing. Aim is at its best within 2 metres and gets worse the further off the enemy is. With every step done at level 65, {round(last['hitChance'])} in 100 land that close, and {round(r['hitChance'])} from 6 metres. "
+    miss['fix'] = (f"Stand closer first: it costs nothing. Aim is at its best within 2 metres and gets worse the further off the enemy is. "
                    + miss['fix'])
     c['counts'] = c['counts'].rstrip() + f" The boss stands 2 metres away. From 6 metres the damage is {round((1 - r['dps'] / r['way']) * 100)}% lower, because more attacks miss."
     return r
@@ -804,8 +804,7 @@ def make_skill(c):
                              + [[f[0], fill(f[1], {**ctx, 'i': len(rows) - 1})] for f in c.get('facts', [])]
                              + [x for x in [attributes_fact(L['asks'])] if x]
                              + [['For scale', f"a plain level {lv} monster has {n(MONSTER['life'][str(lv)])} Life in Path of Building’s table, before anything is added for its kind"]],
-                             'fixes': [{'symptom': f['symptom'], 'fix': fill(f['fix'], ctx), 'step': f.get('step')} for f in c.get('fixes', [])]
-                             + [{'symptom': 'You can’t equip the weapon or a gem', 'fix': 'The weapon in our sums and the gems ask for ' + x[1], 'step': None} for x in [attributes_fact(L['asks'])] if x],
+                             'fixes': [{'symptom': f['symptom'], 'fix': fill(f['fix'], ctx)} for f in c.get('fixes', [])],
                              'sure': [fill(p, ctx) for p in c.get('sure', [])],
                              'mana': round(rows[-1]['pool']), 'life': round(rows[-1]['life']),
                              'totals': {'points': rows[-1]['points'], 'ex': ex_total, 'dps': dv(rows[-1]['dps']),

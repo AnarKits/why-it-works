@@ -1,6 +1,6 @@
 /*
-  fulltree.js: the panel that shows every passive point placed for a worked skill: what it is worth
-  against the page's own steps, a picture, the order to take the points in, the jewel where one wins,
+  fulltree.js: the panel that shows every passive point placed for a build's main skill: what it is worth,
+  a picture, the order to take the points in, the jewel where one wins,
   and a file for the game's own Build Planner.
 
   Every figure is one Path of Building gave for that exact tree (tools/sums/treeplan.py, treewalk.py).
@@ -47,24 +47,19 @@ function jewelOf(kind, slug, site) {
   return { was: j.was, text: F.ownJewel(j.name, j.lines, Array.from(new Set(j.give.map(i => at(i).n))), P.dmg(j.was), P.dmg(j.d)) };
 }
 
-// o.jewel: that jewel. page.full comes from tools/make-pages.py. o.build: the panel stands on a build's page, away from the steps.
+// o.jewel: that jewel. page.full comes from tools/make-pages.py.
 function fullPanel(page, ctx, o) {
   const f = page.full;
   if (!f) return '';
-  const [hard, ...rest] = f.plans, jewel = rest.find(p => p.by), a = P.dmg(f.now.d), b = P.dmg(hard.d);
-  const cols = [[F.stepsCol, f.now]].concat(f.plans.map(p => [F.names[p.key], p]));
+  const [hard, ...rest] = f.plans, jewel = rest.find(p => p.by);
+  const cols = f.plans.map(p => [F.names[p.key], p]);
   const table = `<div class="ft-wrap"><table class="ft-table"><thead><tr><td></td>${cols.map(c => `<th scope="col">${esc(c[0])}</th>`).join('')}</tr></thead><tbody>` +
     [['d', P.dmg], ['life', P.num], ['es', P.num], ['hit', P.num], ['ele', P.num]].map(([k, say], i) => cols.some(c => c[1][k])
       ? `<tr><th scope="row">${esc(F.cols[i])}</th>${cols.map(c => `<td>${esc(say(c[1][k]))}</td>`).join('')}</tr>` : '').join('') + '</tbody></table></div>';
-  const lead = o && o.build ? F.leadBuild(page.name, f.points, a, b, f.level) : F.lead(f.now.points, f.points, a, b, f.level, f.back);
-  // the same steps can come to another figure here than on the page: say why
-  const top = page.byLevel[Math.max(...page.levels)].totals.dps, off = Math.abs(f.now.d / top - 1) > 0.01;
-  const why = off ? (f.far ? F.farNote(P.dmg(top), a, f.now.pick) : F.attrNote(f.now.pick, P.dmg(top), a)) : '';
   const more = rest.map(p => `<details class="q ft-more"><summary><span>${esc(p.by ? F.pictureJewel(p.by.name) : F.picture[p.key])}</span></summary><div class="ft-in">${body(page, p, ctx)}</div></details>`).join('\n');
-  const H = o && o.build ? 'h2' : 'h3';
   return `<section class="panel full" id="full" aria-labelledby="full-h">
-<header class="panel-head"><${H} id="full-h">${esc(F.head(f.level))}</${H}><span class="panel-note">${esc(F.note(f.points))}</span></header>
-<p class="panel-line">${esc((o && o.build ? [lead, page.burst ? F.burst(page.burst) : ''] : [lead, page.burst ? F.burst(page.burst) : '', why]).filter(Boolean).join(' '))}</p>
+<header class="panel-head"><h2 id="full-h">${esc(F.head(f.level))}</h2><span class="panel-note">${esc(F.note(f.points))}</span></header>
+<p class="panel-line">${esc([F.leadBuild(page.name), page.burst ? F.burst(page.burst) : ''].filter(Boolean).join(' '))}</p>
 ${table}
 <p class="panel-line">${esc(F.gear(f.gear.life, f.gear.mana))}</p>
 ${backdrop(f.plans.map(p => p.tree), 'ft-back')}

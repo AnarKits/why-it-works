@@ -45,7 +45,7 @@
     }
     const clsOf = b => (b.mine ? b.o.class : b.cls);
     // one choice on a passive that offers several, changed to theirs: it comes off without what hangs on it, for they have that too
-    function takeOff2(z, ids) { const gone = new Set(ids.map(plain)), base = new Set(z.x.sets[z.tree].map(plain)); z.cut = z.cut.concat(Array.from(gone).filter(i => base.has(i) && z.cut.indexOf(i) < 0)); z.taken = z.taken.map(t => ({ name: t.name, ids: t.ids.filter(i => !gone.has(plain(i))) })).filter(t => t.ids.length); }
+    function takeOff2(z, ids) { const gone = new Set(ids.map(plain)), base = new Set(Q.baseOf(z).map(plain)); z.cut = z.cut.concat(Array.from(gone).filter(i => base.has(i) && z.cut.indexOf(i) < 0)); z.taken = z.taken.map(t => ({ name: t.name, ids: t.ids.filter(i => !gone.has(plain(i))) })).filter(t => t.ids.length); }
 
     // ---------- each of them on your build, one at a time ----------
     async function hold(b, makes, asc) {

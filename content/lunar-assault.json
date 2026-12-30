@@ -126,7 +126,7 @@
    "slot": "weapon",
    "label": "Weapon",
    "text": "Talisman with Physical Damage",
-   "sub": "Step {wstep}.",
+   "sub": null,
    "trade": "weapon"
   },
   {
@@ -204,22 +204,22 @@
     "text": "Swipe at the pack. A crescent of ice flies forward from your claws."
    }
   ],
-  "note": "Its hits build up Freeze much faster than most: the game text gives it more than three times the usual. A Frozen enemy can’t hit you. That isn’t in the numbers."
+  "note": "Its hits build up Freeze much faster than most: the game text gives it more than three times the usual. A Frozen enemy can’t hit you. That isn’t counted."
  },
  "fixes": [
   {
    "symptom": "You miss a lot",
-   "fix": "Take Heightened Accuracy I sooner if you can spare a socket: {last.hitChance} in 100 attacks land with it, against {first.hitChance} without. Accuracy on your gear helps too. The sums count none.",
+   "fix": "Take Heightened Accuracy I if you can spare a socket. Accuracy on your gear helps too.",
    "step": null
   },
   {
    "symptom": "You run out of Mana",
-   "fix": "Take Sturdy Mind, and carry a Mana flask. With every step done you can attack for {last.lasts} seconds without stopping.",
+   "fix": "Take Sturdy Mind, and carry a Mana flask.",
    "step": 11
   },
   {
    "symptom": "You keep dying",
-   "fix": "See Staying alive, below. The steps here add barely any Life and no Resistances.",
+   "fix": "Put your own character into the calculator. It says what to change first.",
    "step": null
   }
  ],

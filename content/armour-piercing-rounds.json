@@ -113,7 +113,7 @@
    "slot": "weapon",
    "label": "Weapon",
    "text": "Crossbow with Physical Damage",
-   "sub": "Step {wstep}.",
+   "sub": null,
    "trade": "weapon"
   },
   {
@@ -197,10 +197,10 @@
      "shape": "gem",
      "type": "physical"
     },
-    "text": "Then switch to the heavy bolt if you have it. It hits hardest on an enemy whose Armour is fully broken. It has its own page."
+    "text": "Then switch to the heavy bolt if you have it. It hits hardest on an enemy whose Armour is fully broken."
    }
   ],
-  "note": "You can also just keep firing: the numbers here are for this skill alone."
+  "note": "You can also just keep firing: the calculator counts this skill alone."
  },
  "fixes": [
   {
@@ -215,22 +215,22 @@
   },
   {
    "symptom": "You miss a lot",
-   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land. These steps bring that to {last.hitChance}, and Accuracy on gear raises it further. The sums count none, and they put the enemy 2 metres away. The further off it is, the more you miss.",
+   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land at level 65. The further off the enemy is, the more you miss.",
    "step": 9
   },
   {
    "symptom": "You keep having to reload",
-   "fix": "The reload is in the numbers. Reload between packs, so you start each fight with a full clip.",
+   "fix": "Reload between packs, so you start each fight with a full clip.",
    "step": null
   },
   {
    "symptom": "You run out of Mana",
-   "fix": "Drink a Mana flask between fights. Each bolt costs {last.cost} Mana by the end, up from {first.cost}.",
+   "fix": "Drink a Mana flask between fights.",
    "step": null
   },
   {
    "symptom": "You keep dying",
-   "fix": "See Staying alive, below. The steps here add barely any Life and no Resistances.",
+   "fix": "Put your own character into the calculator. It says what to change first.",
    "step": null
   }
  ],

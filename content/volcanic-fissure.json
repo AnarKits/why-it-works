@@ -117,7 +117,7 @@
    "slot": "weapon",
    "label": "Weapon",
    "text": "Two-handed mace with Physical Damage",
-   "sub": "Step {wstep}.",
+   "sub": null,
    "trade": "weapon"
   },
   {
@@ -204,7 +204,7 @@
     "text": "Use a different slam on the crack. Fire bursts out along it again."
    }
   ],
-  "note": "The bursts from a second slam are the point of this skill, and they aren’t in the numbers. The game text says they deal 40% less than the first. That is also why Aftershock I isn’t a step here: the calculator leaves that 40% out, so its gain would read too high."
+  "note": "The bursts from a second slam are the point of this skill, and they aren’t counted. The game text says they deal 40% less than the first."
  },
  "fixes": [
   {
@@ -214,12 +214,12 @@
   },
   {
    "symptom": "You miss a lot",
-   "fix": "Take Strike True, and look for Accuracy on your gear. {first.hitChance} in 100 slams land at the start and {last.hitChance} by the end. The sums count none from gear.",
+   "fix": "Take Strike True, and look for Accuracy on your gear. With none, only {first.hitChance} in 100 slams land at level 65.",
    "step": 9
   },
   {
    "symptom": "You keep dying",
-   "fix": "See Staying alive, below. The steps here add barely any Life and no Resistances.",
+   "fix": "Put your own character into the calculator. It says what to change first.",
    "step": null
   }
  ],

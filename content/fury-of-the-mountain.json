@@ -114,7 +114,7 @@
    "slot": "weapon",
    "label": "Weapon",
    "text": "Talisman with Physical Damage",
-   "sub": "Step {wstep}.",
+   "sub": null,
    "trade": "weapon"
   },
   {
@@ -198,10 +198,10 @@
      "shape": "gem",
      "type": "physical"
     },
-    "text": "Your hits give you 3 {w:Rage} at a time, at most twice a second. Spend 10 of it on this for a much bigger slam. Slam on the cracks: the game says that makes them deal their damage again, at 40% less. It has its own page."
+    "text": "Your hits give you 3 {w:Rage} at a time, at most twice a second. Spend 10 of it on this for a much bigger slam. Slam on the cracks: the game says that makes them deal their damage again, at 40% less."
    }
   ],
-  "note": "The numbers count one hit on one enemy for each pound. The cracks wander, so on a small enemy some will miss and on a big one you may do better. How often isn’t something we have seen."
+  "note": "The calculator counts one hit on one enemy for each pound. The cracks wander, so on a small enemy some will miss and on a big one you may do better. How often isn’t something we have seen."
  },
  "fixes": [
   {
@@ -211,7 +211,7 @@
   },
   {
    "symptom": "You miss a lot",
-   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land, and the first nine steps don’t change that. The costly tenth brings it to {last.hitChance}. The sums count no Accuracy from gear.",
+   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land at level 65.",
    "step": 10
   },
   {
@@ -221,7 +221,7 @@
   },
   {
    "symptom": "You keep dying",
-   "fix": "See Staying alive, below. The steps here add barely any Life and no Resistances.",
+   "fix": "Put your own character into the calculator. It says what to change first.",
    "step": null
   }
  ],

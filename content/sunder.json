@@ -115,7 +115,7 @@
    "slot": "weapon",
    "label": "Weapon",
    "text": "Two-handed mace with Physical Damage",
-   "sub": "Step {wstep}.",
+   "sub": null,
    "trade": "weapon"
   },
   {
@@ -198,22 +198,22 @@
  "fixes": [
   {
    "symptom": "You miss a lot",
-   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land. Only the costly tenth step helps with that: it makes it {last.hitChance}. Accuracy on gear raises it further. The sums count none.",
+   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land at level 65.",
    "step": 10
   },
   {
    "symptom": "You get hit in the middle of a slam",
-   "fix": "A slam takes {first.time} seconds. {w:Blood Rush} on the tree brings that to {r9.time}. Then see Staying alive, below.",
+   "fix": "A slam takes {first.time} seconds. {w:Blood Rush} on the tree makes it quicker. Start when the enemy has just finished an attack.",
    "step": 9
   },
   {
    "symptom": "You run out of Mana",
-   "fix": "Drink a Mana flask between fights. One attack costs {last.cost} Mana by the end, up from {first.cost}, and no step here adds much Mana. A fix on the passive tree isn’t worked out yet.",
+   "fix": "Drink a Mana flask between fights.",
    "step": null
   },
   {
    "symptom": "You keep dying",
-   "fix": "See Staying alive, below. The steps here add barely any Life and no Resistances.",
+   "fix": "Put your own character into the calculator. It says what to change first.",
    "step": null
   }
  ],

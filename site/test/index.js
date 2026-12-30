@@ -162,8 +162,8 @@ test('the stylesheet and the script ask no other site for anything', () => {
   for (const f of files.filter(x => x.endsWith('.js'))) {
     const js = fs.readFileSync(path.join(OUT, f), 'utf8');
     for (const word of ['fetch(', 'XMLHttpRequest', 'serviceWorker', 'sendBeacon', 'WebSocket', 'EventSource', 'import(', 'innerHTML', 'insertAdjacentHTML', 'document.write'])
-      assert.ok(!js.includes(word) || word === 'fetch(' && ['assets/calc/calc.js', 'assets/calc/uniques.js'].includes(f), `${f} uses ${word}`);
-    // the two that load anything name a file of our own, written out
+      assert.ok(!js.includes(word) || word === 'fetch(' && ['assets/calc/calc.js', 'assets/calc/uniques.js', 'assets/calc/gear.js'].includes(f), `${f} uses ${word}`);
+    // the three that load anything name a file of our own, written out
     for (const m of js.matchAll(/fetch\((.{0,40})/g)) assert.ok(/^'assets\/calc\/[a-z]+\.json'\)/.test(m[1]), `${f} fetches ${m[1]}`);
   }
   const inline = Object.values(html).join('\n').match(/<script(?![^>]*\ssrc=)[^>]*>[\s\S]*?<\/script>/g) || [];
@@ -190,13 +190,12 @@ test('names.js sets one global, names-words.js two, and nothing else', () => {
   assert.deepStrictEqual(window.WIW_NAMES.names.filter(n => n.worked).map(n => n.slug).sort(), made.built.slice().sort(), 'a name is worked out only where its page was made');
 });
 
-test('a skill page starts at the level its first gem can be used, and a unique item says what it asks for', () => {
+test('no sum of a skill is at a level before its first gem, or with a unique item before it can be worn', () => {
   const K = require('../checks/kit'), R = JSON.parse(fs.readFileSync(path.join(DATA, 'game-rules.json'), 'utf8'));
   for (const p of pages.filter(x => x.kind === 'skill')) {
     for (const L of p.levels) assert.ok(L >= K.unlock(p.name, R), `${p.slug} shows level ${L}`);
     for (const [L, u] of Object.entries(p.uniques)) for (const r of u.rows) {
       assert.ok(R.uniques[r.name].q[0] <= Number(L), `${p.slug}: ${r.name} at level ${L}`);
-      r.asks.forEach(([a, want]) => assert.ok(html[p.slug + '.html'].includes(`${want} ${a}`), `${p.slug}: ${r.name} asks for ${want} ${a}`));
     }
   }
   assert.ok(pages.some(p => p.kind === 'skill' && !p.levels.includes(41)));
@@ -209,7 +208,7 @@ test('a passive\u2019s card is the passive the tree takes, not another of the sa
   for (const n of T.values()) assert.ok(!(n.n === 'Strength' && (n.sd || []).includes('+5 to Strength')), 'an attribute passive lets you choose');
 });
 
-test('unique items: every worked skill was tried with them, and the pages and the lookup agree', () => {
+test('unique items: every worked skill was tried with them, and its data and the lookup agree', () => {
   const tried = JSON.parse(fs.readFileSync(path.join(DATA, 'uniques-tried.json'), 'utf8'));
   const skills = pages.filter(p => p.kind === 'skill');
   assert.strictEqual(tried.skills, skills.length, 'run tools/sums/run-uniques.sh for the new skill');
@@ -219,7 +218,6 @@ test('unique items: every worked skill was tried with them, and the pages and th
     for (const L of ['41', '52'].filter(l => p.levels.includes(Number(l)))) {
       const low = p.uniques[L].rows;
       assert.ok(low.length <= 5 && new Set(low.map(r => r.slot)).size === low.length, `${p.slug}: one item for each slot at level ${L}`);
-      assert.ok(html[p.slug + '.html'].includes(`id="l${L}-uniques"`), `${p.slug} lists the items for level ${L}`);
       for (const r of low) assert.ok(tried.items[names.find(n => n.name === r.name && n.kind === 'Unique item').slug].low[L].top.gain >= Number(r.gain.slice(1, -1)), `${p.slug}: ${r.name} at level ${L}`);
     }
     const rows = p.uniques['65'].rows;
@@ -227,7 +225,6 @@ test('unique items: every worked skill was tried with them, and the pages and th
     for (const r of rows) {
       const t = tried.items[names.find(n => n.name === r.name && n.kind === 'Unique item').slug];
       assert.ok(t.on.some(u => u.slug === p.slug && `+${u.gain}%` === r.gain), `${p.slug}: ${r.name} says ${r.gain}, and the lookup does not`);
-      assert.ok(html[p.slug + '.html'].includes(r.mind ? r.mind.slice(0, 20).replace(/'/g, '&#39;') : r.name.slice(0, 5)), `${p.slug}: ${r.name} has lost its catch`);
     }
   }
 });
@@ -241,7 +238,7 @@ test('marked names: none is left as a raw mark, and each one that opens a card h
   }
   // and the other way round: a mark in the data either has a card or is printed as plain words
   for (const page of pages.filter(p => p.kind === 'skill')) {
-    const text = JSON.stringify(page, (k, v) => (k === 'tree' ? undefined : v));
+    const top = Math.max(...page.levels), text = JSON.stringify([page.lead, page.plays, page.byLevel[top].fixes]);
     for (const m of text.matchAll(/\{w:([^}|]+)(?:\|([^}]*))?\}/g)) {
       const name = JSON.parse('"' + m[1] + '"');
       if (page.words[name]) assert.ok(html[page.slug + '.html'].includes(`data-card="card-${P.slug(name)}"`), `${page.slug}: ${name} opens its card`);
@@ -268,19 +265,31 @@ test('no page shows an unfilled token', () => {
   }
 });
 
-test('a skill page prints every level, with tabs that are real links, and every step open before script runs', () => {
+test('a skill page holds how it plays and what to try, one way to the calculator, and nothing of the old plan', () => {
   for (const page of pages.filter(p => p.kind === 'skill')) {
-    const text = html[page.slug + '.html'];
-    for (const L of page.levels) {
-      assert.ok(text.includes(`id="level-${L}"`), `${page.slug}: level ${L} is printed`);
-      assert.ok(text.includes(`href="?level=${L}#level-${L}"`), `${page.slug}: the tab for level ${L} is a link`);
-    }
-    const top = Math.max(...page.levels);
-    for (const s of page.steps) assert.ok(text.includes(`id="step-${s.n}"`), `${page.slug}: step ${s.n} can be linked to`);
-    assert.strictEqual((text.match(/class="step-row" aria-expanded="true"/g) || []).length, page.steps.length * page.levels.length);
-    assert.ok(text.includes(`data-top="${top}"`));
-    assert.ok(!/aria-expanded="false"[^>]*class="step-row"|class="step-row" aria-expanded="false"/.test(text));
+    const text = html[page.slug + '.html'], say = text.replace(/<script[\s\S]*?<\/script>|<div class="cards"[\s\S]*/g, ' ').replace(/<[^>]+>/g, ' ');
+    assert.ok(text.includes('id="plays"') && text.includes('id="fixes"'), page.slug);
+    assert.strictEqual((text.match(/class="skill-go"/g) || []).length, 1, page.slug);
+    assert.ok(new RegExp(`class="skill-go"><a class="btn" href="index\\.html#${page.slug}["~]`).test(text), `${page.slug}: the button opens this skill`);
+    assert.ok(!/id="(level|step)-|id="(tree|full)"|\blevel=\d/.test(text), `${page.slug}: something of the old plan is left`);
+    assert.ok(!/\bstep \d|\b(our|the|these|every|its) steps?\b|\bon this page\b|\{\w+[.}]/i.test(say), `${page.slug}: ${(/.{40}(\bstep \d|\b(our|the|these|every|its) steps?\b|\bon this page\b|\{\w+[.}]).{20}/i.exec(say) || [])[0]}`);
+    for (const f of page.byLevel[Math.max(...page.levels)].fixes) assert.ok(text.includes(P.esc(f.symptom)), `${page.slug}: ${f.symptom}`);
   }
+});
+
+test('the calculator has a trade search for the slots of every skill, each on the trade site and for a slot that is there', () => {
+  const T = JSON.parse(fs.readFileSync(path.join(OUT, 'assets/calc/trade.json'), 'utf8')), slots = ['Weapon 1', 'Weapon 2', 'Helmet', 'Body Armour', 'Gloves', 'Boots', 'Belt', 'Amulet', 'Ring 1', 'Ring 2'];
+  T.urls.forEach(u => assert.ok(u.startsWith('https://www.pathofexile.com/trade2/search/poe2/'), u));
+  for (const p of pages.filter(q => q.kind === 'skill')) { const by = T.skills[p.slug]; assert.deepStrictEqual(Object.keys(by).map(Number), p.levels, p.slug);
+    for (const [l, s] of Object.entries(by)) { assert.ok(Object.keys(s).length >= 6, `${p.slug} ${l}`); for (const [k, i] of Object.entries(s)) assert.ok(slots.includes(k) && T.urls[i], `${p.slug} ${l} ${k}`); const w = p.byLevel[l].weapon; if (w && w.trade) assert.strictEqual(T.urls[s[/shield/i.test(w.trade.label) ? 'Weapon 2' : 'Weapon 1']], w.trade.url, p.slug); } }
+});
+
+test('our tree for a skill is in the order that does most first, so part of it is already a plan', () => {
+  // tools/tree-order.mjs puts it in order; its first points must hang from the class's start, whatever level cuts it off
+  const T = JSON.parse(fs.readFileSync(path.join(DATA, 'tree-map.json'), 'utf8')), at = new Map(T.nodes.map(n => [n.id, n])), near = new Map(T.nodes.map(n => [n.id, []])); T.nodes.forEach(n => (n.e || []).forEach(([k]) => { near.get(n.id).push(k); near.get(k).push(n.id); }));
+  for (const [s, x] of Object.entries(CALC)) { const on = new Set(T.nodes.filter(n => n.c && n.c.includes(x.job.class)).map(n => n.id)), left = []; assert.ok(on.size, s);
+    for (const id of x.sets.hard.map(i => +String(i).split(':')[0])) { assert.ok(at.has(id), `${s}: ${id}`); if (!near.get(id).some(k => on.has(k))) left.push(at.get(id).n); on.add(id); }
+    assert.deepStrictEqual(left, [], `${s}: taken before the way to it`); }
 });
 
 test('every file the site is made of opens by saying what it is', () => {
@@ -319,12 +328,11 @@ test('no page says "I have this": it is cut from version one', () => {
   assert.deepStrictEqual(app.match(/sessionStorage[^;]*/g), ["sessionStorage.getItem('wiw-at') || ''"], 'it only reads which build the calculator had open in this tab');
 });
 
-test('"I played this": every step and every item page has the plain link to the form, and the panel is printed once', () => {
+test('"I played this": every skill and every item page has the plain link to the form, and the panel is printed once', () => {
   for (const p of pages) {
     const text = html[p.slug + '.html'];
     const links = (text.match(/<span class="played"[^>]*><a class="btn" href="https:\/\/github\.com\/AnarKits\/why-it-works\/issues\/new\?template=played\.yml" target="_blank" rel="noopener noreferrer">/g) || []).length;
-    const want = p.kind === 'skill' ? p.steps.length * Object.keys(p.byLevel).length : 1;
-    assert.strictEqual(links, want, `${p.slug}: ${links} report links for ${want} places`);
+    assert.strictEqual(links, 1, `${p.slug}: ${links} report links`);
     assert.strictEqual((text.match(/<template id="played-tpl"/g) || []).length, 1, `${p.slug}: one panel to copy`);
     assert.ok(!/<input type="radio"[^>]*\schecked/.test(text), `${p.slug}: no answer is picked for the reader`);
     assert.ok(!/labels=/.test(text), `${p.slug}: no label is asked for in a link`);
@@ -373,7 +381,7 @@ function readForm(file) {
   return form;
 }
 
-for (const [file, label, ids] of [['played.yml', 'played', ['played', 'step', 'level', 'version', 'result', 'note']], ['ask.yml', 'asked', ['asked', 'playwith']]]) {
+for (const [file, label, ids] of [['played.yml', 'played', ['played', 'level', 'version', 'result', 'note']], ['ask.yml', 'asked', ['asked', 'playwith']]]) {
   test(`.github/ISSUE_TEMPLATE/${file} reads as a GitHub issue form: a name, a description, a body, and an id on each field that takes an answer`, () => {
     const form = readForm(file);
     assert.ok(typeof form.name === 'string' && form.name, 'name');
@@ -445,7 +453,7 @@ test('search: spaces, hyphens, apostrophes and capitals are ignored on both side
   assert.deepStrictEqual(hits(data.names.concat(data.also), 'zzqx'), [], 'and what is in no name finds nothing');
 });
 
-test('names that are steps: all of data/names.json "also" reach the site, each with its card, and every link lands on a step that is on that page', () => {
+test('names that help a skill: all of data/names.json "also" reach the site, each with its card, and every link opens that skill in the calculator', () => {
   const { data } = shipped();
   const source = JSON.parse(fs.readFileSync(path.join(DATA, 'names.json'), 'utf8'));
   assert.strictEqual(data.also.length, source.also.length, 'every "also" entry is shipped');
@@ -458,9 +466,7 @@ test('names that are steps: all of data/names.json "also" reach the site, each w
     assert.ok(sandbox.window.WIW_WORDS[n.slug], `${n.name} has its wording card`);
     for (const u of n.usedOn) {
       const [file, id] = u.href.split('#');
-      assert.ok(html[file], `${n.name}: ${file} is a page`);
-      assert.ok(id && html[file].includes(` id="${id}"`), `${n.name}: ${u.href} lands on something that is there`);
-      if (u.step !== null) assert.strictEqual(id, 'step-' + u.step, `${n.name}: a step's link goes to the step`);
+      assert.strictEqual(file, 'index.html'); assert.ok(CALC[id], `${n.name}: ${u.href} opens a skill the calculator has`);
       links++;
     }
   }
@@ -468,12 +474,12 @@ test('names that are steps: all of data/names.json "also" reach the site, each w
   assert.ok(!data.also.some(a => data.names.some(n => n.slug === a.slug)), 'no slug is both a name and a step');
 });
 
-test('how.html#how-sure is there, and the home page and every status line lead to it', () => {
+test('how.html#how-sure is there, and the list of skills and every status line lead to it', () => {
   assert.ok(html['how.html'].includes('<section class="how-part" id="how-sure"'), 'the part "How sure we are" carries the id');
   assert.ok(html['skills.html'].includes('<a href="how.html#how-sure">What each status means</a>'), 'the home page links to it by name');
   const all = JSON.parse(fs.readFileSync(path.join(DATA, 'names.json'), 'utf8')).names.length;
   assert.ok(html['skills.html'].includes(`So far we have worked out ${pages.length} of ${all} names, and tried `), 'the home page says how many names are worked out, in figures read from the data');
-  for (const p of pages) assert.ok(html[p.slug + '.html'].includes('<a href="how.html#how-sure">'), `${p.slug}: its status leads there`);
+  for (const p of pages.filter(q => q.kind !== 'skill')) assert.ok(html[p.slug + '.html'].includes('<a href="how.html#how-sure">'), `${p.slug}: its status leads there`);
   assert.ok(!/\blabels?\b/i.test(html['how.html'].replace(/<[^>]+>/g, ' ').replace(/aria-label/g, '')), 'how.html says "status", never "label"');
 });
 
@@ -513,13 +519,6 @@ test('a damage figure under 100 is shown to one decimal place, always; from 100 
   assert.strictEqual(P.dmg(99.3), '99.3');
   assert.strictEqual(P.dmg(100), '100');
   assert.strictEqual(P.dmg(2688), '2,688');
-  const bone = pages.find(p => p.slug === 'boneshatter');
-  const L = Math.min(...Object.keys(bone.byLevel).map(Number));
-  const first = bone.byLevel[L].rows[0];
-  assert.ok(first.dps < 100, 'Boneshatter starts under 100 at its lowest level');
-  const text = html['boneshatter.html'];
-  assert.ok(text.includes(`<span class="c-fig">${P.dmg(first.dps)}</span>`), 'the row shows it');
-  assert.ok(text.includes(`</span>${P.dmg(first.sum.result)}</span>`), 'the sum shows it');
 });
 
 // ---- the two last small things ----
@@ -588,11 +587,11 @@ test('a letter is earned: a tree to follow, and the damage counted or proof from
   }
 });
 
-test('the jewel in a finished tree is the one the calculator names, it earns its place, and the page says so', () => {
+test('the jewel in a finished tree is the one the calculator names, it earns its place, and a build\u2019s page says so', () => {
   const J = JSON.parse(fs.readFileSync(path.join(DATA, 'tree-jewels.json'), 'utf8')); let n = 0; assert.deepStrictEqual(Object.keys(J.skills), Object.keys(CALC).sort());
   for (const j of Object.values(J.skills).concat(Object.values(J.builds)).filter(Boolean)) { n++; assert.ok(j.d > j.was, j.slot); assert.strictEqual(j.take.length, j.give.length, j.slot); }
   assert.ok(n > 80); for (const [s, j] of Object.entries(J.builds)) { const go = goOf({ slug: s }), t = unzip(go[2]); assert.strictEqual(!!(t.i || {})[j ? j.slot : 'none'], !!j, s); }
-  assert.ok(html['ice-shot.html'].includes('Last, a jewel.') && html['build-gas-arrow-infiltrator.html'].includes('Last, a jewel.'));
+  assert.ok(html['build-gas-arrow-infiltrator.html'].includes('Last, a jewel.'));
 });
 
 test('each build page names every part, prints the game\'s words for it, links worked skills and says what is missing', () => {
@@ -673,7 +672,6 @@ test('skills that help: every worked skill was tried with them, the banner raise
     }
     const look = JSON.parse(fs.readFileSync(path.join(DATA, 'uniques-tried.json'), 'utf8')).items;
     for (const r of p.helps.rows) assert.ok(look[r.name.toLowerCase().replace(/ /g, '-')].on.some(u => u.slug === p.slug && u.gain === r.gain), `${p.slug}: the lookup of ${r.name} disagrees`);
-    assert.equal(html[p.slug + '.html'].includes('id="l65-helps"'), p.helps.rows.length > 0, p.slug);
   }
 });
 
@@ -681,7 +679,6 @@ test('a skill that spends charges says its damage lasts only as long as its stri
   const burst = pages.filter(p => p.burst);
   assert.ok(burst.length, 'Eviscerate is one');
   for (const p of burst) {
-    assert.ok(html[p.slug + '.html'].includes(`while the ${p.burst} strikes last`), p.slug);
     for (const L of Object.keys(p.byLevel)) for (const r of p.byLevel[L].rows) assert.ok(r.sum.links.some(l => l.key === 'strikes'), `${p.slug} ${L}: the strikes have a line in the sum`);
   }
   assert.ok(html['build-greatsword-master-at-arms.html'].includes('but only while its 9 strikes last'));
@@ -726,10 +723,9 @@ test('jewels: each worked skill is there once, on the skill\u2019s own figures, 
   assert.ok(text.includes(`for ${J.rows.filter(r => r.owned.gain > 0).length} of the ${J.rows.length} skills`));
 });
 
-test('Snipe: the two figures in its sentence on Frozen enemies are the sums\u2019 own', () => {
-  const last = id => { const r = JSON.parse(fs.readFileSync(path.join(DATA, 'sums', id + '.json'), 'utf8')).levels['65'].rows; return P.dmg(r[r.length - 1].dps); };
-  const note = pages.find(p => p.slug === 'snipe').plays.note;
-  assert.ok(note.includes(`${last('snipe-frozen')} a second at level 65, against ${last('snipe')}`), note);
+test('Snipe: what its page says of Frozen enemies is what the sums say', () => {
+  const last = id => { const r = JSON.parse(fs.readFileSync(path.join(DATA, 'sums', id + '.json'), 'utf8')).levels['65'].rows; return r[r.length - 1].dps; };
+  assert.ok(pages.find(p => p.slug === 'snipe').plays.note.includes('weaker, not stronger')); assert.ok(last('snipe-frozen') < last('snipe'));
 });
 
 test('the worked-out list can be narrowed by the weapon you hold, and the counts are true', () => {
@@ -782,28 +778,26 @@ test('dagger skills: what a second dagger adds is what the sums say', () => {
     const d = JSON.parse(fs.readFileSync(path.join(DATA, 'sums', 'extras', slug + '.json'), 'utf8'));
     const last = JSON.parse(fs.readFileSync(path.join(DATA, 'sums', slug + '.json'), 'utf8')).levels['65'].rows.slice(-1)[0].dps;
     assert.ok(Math.abs(d.plain / last - 1) < 0.01, 'run run-extras.sh again: ' + slug);
-    const r = d.rows.find(x => x.id === 'second-dagger');
-    assert.ok(html[slug + '.html'].includes(`${Math.round((r.dps / r.way - 1) * 100)}% more damage`), slug);
+    const r = d.rows.find(x => x.id === 'second-dagger'), g = pages.find(p => p.slug === slug).gear.find(x => x.slot === 'offhand');
+    assert.ok(g.sub.includes(`${Math.round((r.dps / r.way - 1) * 100)}% more damage`), slug);
   }
 });
 
-test('skills that Poison: the hits and the Poison add up to the figure, and the Poison has a line of its own', () => {
+test('skills that Poison: the hits and the Poison add up to the figure', () => {
   for (const slug of ['viper-strike', 'poisonburst-arrow']) {
     const d = JSON.parse(fs.readFileSync(path.join(DATA, 'sums', slug + '.json'), 'utf8'));
     for (const lv of Object.values(d.levels)) for (const r of lv.rows) {
       assert.ok(r.poison > 0 && r.hitDps > 0 && Math.abs(r.hitDps + r.poison - r.dps) < 0.01, slug);
       assert.ok(!/Low Tolerance/.test(r.name), 'it pays only on a target that is not Poisoned');
     }
-    assert.ok(html[slug + '.html'].includes('Poison on top'));
   }
-  assert.ok(!/latest stabs/.test(html['poisonburst-arrow.html']) && /latest stabs/.test(html['viper-strike.html']), 'a bow does not stab');
 });
 
 test('the dagger builds lead to the dagger attacks that are worked out', () => {
   for (const slug of ['dagger-chayula', 'dagger-assassin']) for (const to of ['viper-strike.html', 'cobra-lash.html']) assert.ok(html[`build-${slug}.html`].includes(`href="${to}"`), slug + ' to ' + to);
 });
 
-test('thrown and shot skills say how far off the boss stands, and what a longer shot costs', () => {
+test('thrown and shot skills that lose damage with distance say to stand closer', () => {
   const dir = path.join(DATA, 'sums', 'extras');
   let n = 0;
   for (const f of fs.readdirSync(dir)) {
@@ -811,9 +805,7 @@ test('thrown and shot skills say how far off the boss stands, and what a longer 
     const r = d.rows.find(x => x.id === 'six-metres');
     if (!r) continue;
     n++;
-    const page = html[f.replace('.json', '.html')];
-    assert.ok(page.includes(`and ${Math.round(r.hitChance)} from 6 metres`), f);
-    assert.ok(page.includes(`From 6 metres the damage is ${Math.round((1 - r.dps / r.way) * 100)}% lower`), f);
+    assert.ok(r.dps < r.way && html[f.replace('.json', '.html')].includes('Stand closer first: it costs nothing.'), f);
   }
   assert.strictEqual(n, 19);
 });
@@ -897,22 +889,19 @@ test('Gas Arrow: half its clouds are counted, on a line of its own, and nothing 
   }
 });
 
-test('full trees: the page shows the sums\u2019 own figures, and a jewel only where the two together come out ahead', () => {
+test('full trees: all the points do more than a few, and a jewel only where the two together come out ahead', () => {
   for (const page of pages.filter(p => p.kind === 'skill')) {
-    const d = JSON.parse(fs.readFileSync(path.join(TREES, page.slug + '.json'), 'utf8')), text = html[page.slug + '.html'];
-    const own = text.slice(text.indexOf('id="full"'));
-    for (const p of [...d.plans, d.plans[0].jewel].filter(Boolean)) assert.ok(own.includes(`<td>${P.dmg(p.figures.d)}</td>`), page.slug);
+    const d = JSON.parse(fs.readFileSync(path.join(TREES, page.slug + '.json'), 'utf8'));
     const [hard] = d.plans, j = hard.jewel;
     assert.ok(hard.figures.d > d.page.figures.d, `${page.slug}: all the points do more than a few`);
     if (j) assert.ok(j.figures.d * j.alive > hard.figures.d * hard.alive * 1.02, page.slug);
-    assert.strictEqual(own.includes(P.esc('with no path to them.')), !!j, page.slug);
   }
 });
 
-test('full trees: each file for the game\u2019s Build Planner holds the same passives as the page, in the game\u2019s own layout', () => {
+test('full trees: each file for the game\u2019s Build Planner holds the same passives as our tree, in the game\u2019s own layout', () => {
   const files = fs.readdirSync(path.join(DATA, 'planner'));
   for (const page of pages.filter(p => p.kind === 'skill')) for (const plan of page.full.plans) {
-    assert.ok(files.includes(plan.file) && html[page.slug + '.html'].includes(`href="planner/${plan.file}"`), plan.file);
+    assert.ok(files.includes(plan.file), plan.file);
     const b = JSON.parse(fs.readFileSync(path.join(DATA, 'planner', plan.file), 'utf8'));
     assert.deepStrictEqual(Object.keys(b), ['name', 'author', 'description', 'passives', 'skills']);
     assert.strictEqual(b.passives.length, plan.tree.steps[0].path.length, plan.file);
@@ -931,6 +920,8 @@ test('full trees: each file for the game\u2019s Build Planner holds the same pas
     assert.strictEqual(f.passives.length, plan.tree.steps[0].path.length, plan.file);
     assert.ok(f.description.startsWith(b.cls + '. '), plan.file + ' is made for the class that plays it');
   }
+  const linked = new Set(Object.values(html).flatMap(h => [...h.matchAll(/href="planner\/([^"]+)"/g)].map(m => m[1])));
+  assert.deepStrictEqual(fs.readdirSync(path.join(OUT, 'planner')).sort(), [...linked].sort(), 'the site carries the files a page links to, and no other');
   assert.strictEqual(files.length, pages.filter(p => p.full).reduce((s, p) => s + p.full.plans.length, 0) + own.length + classed.reduce((s, b) => s + b.own.full.plans.length, 0), 'no file is left over');
 
 });
@@ -959,8 +950,6 @@ test('a skill that brings Minions counts them: one of them times how many the Sp
       assert.ok(Math.abs(r.army.n * r.army.each - r.sum.result) <= Math.max(r.army.n, r.sum.result * 0.005), `${p.slug} ${L} ${i}`);
       assert.strictEqual(r.sum.links[r.sum.links.length - 1].key, 'army');
     });
-    assert.ok(html[p.slug + '.html'].includes('How many: what your Spirit pays for'), p.slug);
-    assert.ok(!/Mana lasts/.test(html[p.slug + '.html']), p.slug + ': Minions cost no Mana to use, so nothing on their page counts it');
   }
 });
 
@@ -1086,7 +1075,6 @@ test('gear: the lines on each piece are the measured ones, best first, and fit o
       const dmg = x.top.filter(l => l[1] > 0).map(l => l[1]);
       assert.deepStrictEqual(dmg, dmg.slice().sort((a, b) => b - a), `${p.slug}: ${slot}`);
       assert.ok(x.top.every(l => l[1] > 0 || l[2] > 0 || l[3]), `${p.slug}: ${slot} shows a line worth nothing`);
-      for (const l of x.top) if (!p.gear.some(g => g.slot === slot && (g.gain || g.card))) assert.ok(html[p.slug + '.html'].includes(P.esc(l[0][0])), `${p.slug}: ${slot} ${l[0][0]}`);
     }
   }
 });
@@ -1833,16 +1821,13 @@ test('a build can use what it holds, wears and presses: its tree and a few piece
     for (const p of t.plans) for (const [k, v] of Object.entries(p.lack)) assert.ok(v <= CAN, `${b.slug}: the tree for ${p.for} leaves ${v} ${k} to gear`);
   }
   assert.ok(seen >= 12, `${seen} builds have a tree to hold this to`);
-  // the same for every skill page's own tree, and the page says what gear still has to give
-  let said = 0;
+  // the same for every skill's own tree
   for (const page of pages.filter(p => p.full)) {
     const t = treeOf(`data/sums/tree/${page.slug}.json`); if (!t) continue;
     for (const p of page.full.plans) for (const [k, v] of p.lack || []) assert.ok(v <= CAN, `${page.slug}: ${v} ${k}`);
     const left = Object.entries(t.plans[0].lack).filter(([, v]) => v > 0);
-    assert.deepStrictEqual((page.full.plans[0].lack || []).slice().sort(), left.sort(), `${page.slug}: what gear has to give is on the page`);
-    if (left.length) { said++; assert.ok(html[page.slug + '.html'].includes(`${left[0][1]} ${left[0][0]}`), `${page.slug} says it`); }
+    assert.deepStrictEqual((page.full.plans[0].lack || []).slice().sort(), left.sort(), `${page.slug}: what gear has to give`);
   }
-  assert.ok(said >= 1, 'at least one tree leaves something to gear, so the sentence is seen');
 });
 
 test('an ascendancy passive costs the points the game\'s own tree says, with the passives on the way to it', () => {
@@ -1908,23 +1893,6 @@ test('patch notes: the old and new value, a percentage only between like figures
   assert.ok(one('Skeletal Snipers now have 10% more Life.').found[0].n === 'Skeletal Sniper');
   assert.ok(one('Brutality now grants 25% more Physical damage (previously 30%).').found[0].b.length > 4, 'a support gem brings every build that uses it');
   assert.ok(html['patch.html'].includes('pn-text'));
-});
-
-test('a step table names how sure it is on each row only where a step differs from the page', () => {
-  for (const p of pages.filter(q => q.steps)) {
-    const same = p.steps.every(s => s.status === p.status.label);
-    assert.strictEqual(html[p.slug + '.html'].includes('class="c-status"'), !same, p.slug);
-  }
-});
-
-test('a jewel tree that adds next to no damage says what it is for', () => {
-  let said = 0;
-  for (const p of pages.filter(q => q.full)) {
-    const [hard, ...rest] = p.full.plans, j = rest.find(x => x.by);
-    const want = !!j && j.d < hard.d * 1.02 && j.hit > hard.hit;
-    assert.strictEqual(html[p.slug + '.html'].includes('It adds no damage worth having here.'), want, p.slug); if (want) said++;
-  }
-  assert.ok(said > 10);
 });
 
 /* ---------- the opening screen, and a build of your own ---------- */

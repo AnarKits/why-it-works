@@ -3,8 +3,7 @@
 
   It makes the pages easier to use; it never works anything out. Every number, price and
   address on a page was printed there when the site was made. This script only shows and
-  hides what is printed: the search, the level tabs, the steps that open, the floating
-  wording card, the passive tree's lit path and the reading beside the steps.
+  hides what is printed: the search, the floating wording card and the report "I played this".
 
   It asks no other site for anything and fetches nothing after the page has loaded. The
   names come from assets/names.js, a file loaded with the page. Without this script every
@@ -27,7 +26,6 @@
     NAMES.forEach(function (n) { if (n.kind === 'Unique item' && times[n.name] > 1 && n.sub) SHARED[n.slug] = true; });
   })();
   var phone = window.matchMedia('(max-width: 719px)');
-  var wide = window.matchMedia('(min-width: 1080px)');
 
   // the way back to the build you had open in this tab
   function backToBuild() {
@@ -843,202 +841,6 @@
     });
   }
 
-  /* ---------- a skill page: levels, steps, the tree, the reading ---------- */
-
-  function setUpSkill() {
-    var skill = $('.skill');
-    if (!skill) return;
-    var top = skill.getAttribute('data-top');
-    var levels = $$('.level', skill);
-    var tabs = $$('.tab', skill);
-    var shared = {};
-    $$('[data-shared]', skill).forEach(function (d) { if (d.firstElementChild) shared[d.getAttribute('data-shared')] = d.firstElementChild; });
-    var tree = doc.getElementById('tree');
-    var treePoints = doc.getElementById('tree-points');
-    var now = null;        // the level shown
-    var openN = null;      // the number of the open step, or null
-    var lastN = {};        // per level: the step the reading follows
-
-    function levelEl(L) { for (var i = 0; i < levels.length; i++) if (levels[i].getAttribute('data-level') === String(L)) return levels[i]; return null; }
-    function stepEl(n, L) { var lv = levelEl(L || now); return lv ? $('.step[data-n="' + n + '"]', lv) : null; }
-    function address() {
-      setAddress(window.location.pathname + (now !== top ? '?level=' + now : '') + (openN !== null ? '#step-' + openN : ''));
-    }
-
-    // The reading: with nothing opened yet, "Before step 1"; then whichever step was opened last.
-    function putText(node, text) {
-      node.textContent = '';
-      var m = /about [\d,.]+ Exalted/.exec(text);
-      if (!m) { node.textContent = text; return; }
-      node.appendChild(doc.createTextNode(text.slice(0, m.index)));
-      node.appendChild(el('span', 'orb', m[0]));
-      node.appendChild(doc.createTextNode(text.slice(m.index + m[0].length)));
-    }
-    function reading() {
-      var lv = levelEl(now);
-      var box = lv && $('.reading', lv);
-      if (!box) return;
-      var from = null;
-      var n = lastN[now];
-      if (n !== undefined && n !== null) { var li = stepEl(n); if (li) from = li.getAttribute('data-r'); }
-      if (!from) from = box.getAttribute('data-r0');
-      if (!from) return; // nothing printed for "before step 1": the page's last figures stay
-      var r;
-      try { r = JSON.parse(from); } catch (e) { return; }
-      $$('[data-k]', box).forEach(function (node) { var v = r[node.getAttribute('data-k')]; if (v !== undefined && v !== null) putText(node, String(v)); });
-    }
-
-    // The tree: the open step's points lit, the steps before it taken, the steps after it dimmed.
-    function light() {
-      if (!tree) return;
-      var has = false;
-      $$('[data-s]', tree).forEach(function (node) {
-        var s = Number(node.getAttribute('data-s'));
-        var isNow = openN !== null && s === Number(openN);
-        node.classList.toggle('is-now', isNow);
-        node.classList.toggle('is-later', openN !== null && s > Number(openN));
-        if (isNow) has = true;
-      });
-      var on = $('.onstep', tree);
-      if (on) on.classList.toggle('has-step', has);
-    }
-
-    function setOpen(li, open) {
-      li.classList.toggle('is-open', open);
-      var row = $('.step-row', li);
-      if (row) row.setAttribute('aria-expanded', open ? 'true' : 'false');
-    }
-    // One step open at a time. The pressed row stays where it is on the screen.
-    function openStep(n, opts) {
-      var o = opts || {};
-      var li = n === null ? null : stepEl(n);
-      var anchor = o.anchor || (li && $('.step-row', li));
-      var before = anchor ? anchor.getBoundingClientRect().top : 0;
-      $$('.step.is-open', skill).forEach(function (x) { if (x !== li) setOpen(x, false); });
-      if (li) { setOpen(li, true); openN = String(n); lastN[now] = String(n); } else { openN = null; }
-      if (anchor && !o.scroll) window.scrollBy(0, anchor.getBoundingClientRect().top - before);
-      reading();
-      light();
-      if (!o.quiet) address();
-      if (li && o.scroll) {
-        li.scrollIntoView({ block: 'start' });
-        var row = $('.step-row', li);
-        if (row && o.focus) { try { row.focus({ preventScroll: true }); } catch (e) { row.focus(); } }
-      }
-    }
-
-    var navs = {};
-    levels.forEach(function (l) { navs[l.getAttribute('data-level')] = $('.onpage', l); });
-    var navSlot = $('[data-slot="onpage"]', skill);
-    function place() {
-      var lv = levelEl(now);
-      if (!lv) return;
-      if (navSlot) levels.forEach(function (l) {
-        var nav = navs[l.getAttribute('data-level')], rail = $('.rail', l);
-        if (!nav || !rail) return;
-        var want = (!wide.matches && l === lv) ? navSlot : rail;
-        if (nav.parentNode !== want) want.appendChild(nav);
-      });
-      ['ends', 'tree', 'full', 'plays', 'parts'].forEach(function (k) {
-        var slot = $('[data-slot="' + k + '"]', lv);
-        if (slot && shared[k] && shared[k].parentNode !== slot) slot.appendChild(shared[k]);
-      });
-      // The star too: beside the steps where there is room.
-      var starSlot = $('[data-slot="' + (wide.matches ? 'rated-rail' : 'rated-main') + '"]', lv);
-      if (starSlot && shared.rated && shared.rated.parentNode !== starSlot) starSlot.appendChild(shared.rated);
-      // Staying alive sits beside the steps on a wide screen, and after them on a narrow one.
-      levels.forEach(function (l) {
-        var alive = $('.alive', l);
-        var slot = $('[data-slot="' + (wide.matches ? 'alive-rail' : 'alive-main') + '"]', l);
-        if (alive && slot && alive.parentNode !== slot) slot.appendChild(alive);
-      });
-      var rail = $('.rail', lv);
-      if (rail) {
-        rail.classList.remove('is-tall');
-        if (wide.matches && rail.offsetHeight > window.innerHeight - 72) rail.classList.add('is-tall');
-      }
-    }
-
-    function setLevel(L, opts) {
-      var o = opts || {};
-      var lv = levelEl(L);
-      if (!lv) return;
-      var keep = openN;
-      $$('.step.is-open', skill).forEach(function (x) { setOpen(x, false); });
-      now = String(L);
-      levels.forEach(function (l) { l.classList.toggle('is-on', l === lv); });
-      tabs.forEach(function (t) { if (t.getAttribute('data-level') === now) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current'); });
-      if (treePoints && lv.getAttribute('data-points')) treePoints.textContent = lv.getAttribute('data-points');
-      place();
-      openN = null;
-      if (keep !== null && stepEl(keep)) { setOpen(stepEl(keep), true); openN = keep; lastN[now] = keep; }
-      reading();
-      light();
-      if (!o.quiet) address();
-    }
-
-    // first arrival: every step closed; the level in the address, or else the highest
-    $$('.step', skill).forEach(function (li) { setOpen(li, false); });
-    var asked = /[?&]level=(\d+)/.exec(window.location.search);
-    setLevel(asked && levelEl(asked[1]) ? asked[1] : top, { quiet: true });
-    var hash = /^#step-(\d+)$/.exec(window.location.hash);
-    if (hash && stepEl(hash[1])) {
-      openStep(hash[1], { quiet: true, scroll: true });
-    } else if (window.location.hash.length > 1) {
-      var target = null;
-      try { target = doc.getElementById(decodeURIComponent(window.location.hash.slice(1))); } catch (e) { target = null; }
-      if (target && target.offsetParent !== null) target.scrollIntoView({ block: 'start' });
-    }
-
-    skill.addEventListener('click', function (e) {
-      if (!e.target.closest) return;
-      var tab = e.target.closest('.tab');
-      if (tab) {
-        e.preventDefault();
-        var y = tab.getBoundingClientRect().top;
-        setLevel(tab.getAttribute('data-level'));
-        window.scrollBy(0, tab.getBoundingClientRect().top - y);
-        return;
-      }
-      var row = e.target.closest('.step-row');
-      if (row) {
-        var li = row.parentNode;
-        if (li.classList.contains('is-open')) openStep(null, { anchor: row }); else openStep(li.getAttribute('data-n'));
-        return;
-      }
-      var toStep = e.target.closest('a[data-step]');
-      if (toStep) {
-        var n = toStep.getAttribute('data-step');
-        if (stepEl(n)) { e.preventDefault(); openStep(n, { scroll: true, focus: true }); }
-        return;
-      }
-      var toTree = e.target.closest('a[data-show-tree]');
-      if (toTree && tree) {
-        e.preventDefault();
-        tree.scrollIntoView({ block: 'start' });
-        var treeHead = doc.getElementById('tree-h');
-        if (treeHead) { try { treeHead.focus({ preventScroll: true }); } catch (err) { treeHead.focus(); } }
-        return;
-      }
-      var jump = e.target.closest('a[data-jump]');
-      if (jump) {
-        var to = doc.getElementById(jump.getAttribute('data-jump'));
-        if (to) { e.preventDefault(); if (to.tagName === 'DETAILS') to.open = true; to.scrollIntoView({ block: 'start' }); }
-      }
-    });
-    onChange(wide, place);
-    window.addEventListener('resize', function () {
-      var lv = levelEl(now), rail = lv && $('.rail', lv);
-      if (!rail) return;
-      rail.classList.remove('is-tall');
-      if (wide.matches && rail.offsetHeight > window.innerHeight - 72) rail.classList.add('is-tall');
-    });
-    window.addEventListener('hashchange', function () {
-      var h = /^#step-(\d+)$/.exec(window.location.hash);
-      if (h && stepEl(h[1]) && openN !== h[1]) openStep(h[1], { quiet: true, scroll: true });
-    });
-  }
-
   /* ---------- "I played this" ---------- */
 
   // Each step (and an item page) is printed with one plain link to GitHub's form. Here that link
@@ -1054,17 +856,14 @@
     var issues = tpl.getAttribute('data-issues');
 
     function build(holder, slot) {
-      var d = { played: holder.getAttribute('data-played') || '', n: holder.getAttribute('data-n'), step: holder.getAttribute('data-step'),
-        level: holder.getAttribute('data-level'), version: holder.getAttribute('data-version') || '' };
+      var d = { played: holder.getAttribute('data-played') || '', version: holder.getAttribute('data-version') || '' };
       slot.appendChild(tpl.content.cloneNode(true));
       var panel = slot.lastElementChild;
       var id = 'played-' + (++playedCount);
       var q = function (k) { return $('[data-p="' + k + '"]', panel); };
-      var isStep = d.n !== null;
-      var line = isStep ? PW.line : PW.lineItem;
-      ['played', 'n', 'step', 'level', 'version'].forEach(function (k) { line = fill(line, k, d[k] === null ? '' : d[k]); });
+      var line = PW.line;
+      ['played', 'version'].forEach(function (k) { line = fill(line, k, d[k]); });
       q('line').textContent = line;
-      if (!isStep) q('wrong').hidden = true;
       var radios = $$('input[type="radio"]', panel);
       radios.forEach(function (r) { r.name = id; });
 
@@ -1073,16 +872,14 @@
         radios.forEach(function (r) { if (r.checked) v = r.value; });
         return v === 'worked' ? PW.report.worked : v === 'didnt' ? PW.report.didnt : null;
       }
-      function stepText() { return d.n + ', ' + d.step; }
-      function title() { return d.played + (isStep ? ', step ' + stepText() : '') + ': ' + (result() || PW.report.notSaid); }
+      function title() { return d.played + ': ' + (result() || PW.report.notSaid); }
       function text() {
         var R = PW.report, out = [R.head, R.played + ': ' + d.played];
-        if (isStep) { out.push(R.step + ': ' + stepText()); out.push(R.level + ': ' + d.level); }
         out.push(R.version + ': ' + d.version);
         out.push(R.result + ': ' + (result() || R.notSaid));
         // the page's address, left out when the site is opened from a folder
         if (/^https?:$/.test(window.location.protocol)) {
-          out.push(R.page + ': ' + window.location.origin + window.location.pathname + (isStep ? '?level=' + d.level + '#step-' + d.n : ''));
+          out.push(R.page + ': ' + window.location.origin + window.location.pathname);
         }
         out.push(R.note + ':');
         return out.join('\n');
@@ -1090,7 +887,6 @@
       function link() {
         var e = encodeURIComponent;
         var url = issues + '?template=played.yml&title=' + e(title()) + '&played=' + e(d.played);
-        if (isStep) url += '&step=' + e(stepText()) + '&level=' + e(d.level);
         url += '&version=' + e(d.version);
         if (result()) url += '&result=' + e(result());
         // GitHub turns away a very long address: then the form opens with its title only
@@ -1123,8 +919,6 @@
       var scope = holder.closest('.step-body') || holder.closest('.item-played');
       var slot = scope && $('.played-slot', scope);
       if (!slot) return;
-      var lv = holder.closest('[data-level]');
-      if (lv && !holder.getAttribute('data-level')) holder.setAttribute('data-level', lv.getAttribute('data-level'));
       var btn = el('button', 'btn', PW.open);
       btn.type = 'button';
       btn.setAttribute('aria-expanded', 'false');
@@ -1138,20 +932,6 @@
         btn.setAttribute('aria-expanded', open ? 'true' : 'false');
       });
     });
-  }
-
-  // The read-out fixed to the bottom of a small screen: the page keeps that much room under its
-  // last line, whatever height the read-out takes, so it never sits over the end of the page.
-  function setUpBar() {
-    if (!$('.reading')) return;
-    function measure() {
-      var h = 0;
-      $$('.reading').forEach(function (b) { if (window.getComputedStyle(b).position === 'fixed') h = Math.max(h, b.offsetHeight); });
-      root.style.setProperty('--bar-h', h + 'px');
-    }
-    measure();
-    window.addEventListener('resize', measure);
-    doc.addEventListener('click', function () { window.setTimeout(measure, 0); });
   }
 
   // The list of builds or skills, sorted by one of the five scores instead of by tier, and narrowed to a class.
@@ -1188,10 +968,8 @@
     setUpPlayed();
     setUpSearch();
     setUpOpeners();
-    setUpSkill();
     setUpCards();
     setUpNamePage();
-    setUpBar();
     backToBuild();
   }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', start); else start();

@@ -120,7 +120,7 @@
    "slot": "weapon",
    "label": "Weapon",
    "text": "Sceptre with Spirit and Minion damage",
-   "sub": "Step {wstep}.",
+   "sub": null,
    "trade": "weapon"
   },
   {
@@ -186,7 +186,7 @@
    "linkWord": "rings"
   }
  ],
- "gearNote": "The searches ask only for Life and at least one Resistance, except the one for body armour, which asks for the Spirit in step 2.",
+ "gearNote": "The searches ask only for Life and at least one Resistance, except the one for body armour, which asks for the Spirit.",
  "plays": {
   "steps": [
    {
@@ -204,14 +204,14 @@
      "shape": "gem",
      "type": "cold"
     },
-    "text": "The skill your Frost Mages get for you to order: Minions in an area take less damage from hits, and enemies that hit them get hurt. It isn’t in the numbers."
+    "text": "The skill your Frost Mages get for you to order: Minions in an area take less damage from hits, and enemies that hit them get hurt. It isn’t counted."
    }
   ],
   "note": "Your part is to stay near them, keep out of trouble and hit something now and then. Read {w:Reviving Minions} for how long they take to come back."
  },
  "fixes": [
   {
-   "symptom": "You can’t summon as many as this page says",
+   "symptom": "You can’t summon many",
    "fix": "Something else is using your {w:Spirit}. The skill that comes on your sceptre can be one. Or you wield a weapon that gives none. A sceptre gives 100 before its own line. No other kind of weapon gives any on its own.",
    "step": 1
   },
@@ -221,13 +221,13 @@
    "step": 4
   },
   {
-   "symptom": "The damage feels lower than here",
+   "symptom": "The damage feels low",
    "fix": "Stay within 4 metres of them, and hit something yourself every few seconds. The sceptre’s line and Emboldening Lead both need it.",
    "step": 8
   },
   {
    "symptom": "You keep dying",
-   "fix": "See Staying alive, below. The steps here add barely any Life and no Resistances. Stand behind your Minions, not in front.",
+   "fix": "Put your own character into the calculator. It says what to change first. Stand behind your Minions, not in front.",
    "step": null
   }
  ],

@@ -113,7 +113,7 @@
    "slot": "weapon",
    "label": "Weapon",
    "text": "Bow with Physical Damage",
-   "sub": "Step {wstep}.",
+   "sub": null,
    "trade": "weapon"
   },
   {
@@ -191,7 +191,7 @@
     "text": "Spin into the middle of a pack with it. You fire 25 arrows, and they go for enemies when there are any. Each enemy can be hit only once a volley."
    }
   ],
-  "note": "The numbers count one arrow, because one enemy can take only one. That makes it weak on a lone boss and good in a crowd. With a {w:Charges|Frenzy Charge} to spend, every arrow hits about three times as hard and jumps to other enemies. That isn’t in the numbers, and nothing in these steps gives you a charge. The skill gem Combat Frenzy does, when you Freeze, Electrocute or Pin an enemy, so you’d need another skill that does one of those."
+  "note": "The calculator counts one arrow, because one enemy can take only one. That makes it weak on a lone boss and good in a crowd. With a {w:Charges|Frenzy Charge} to spend, every arrow hits about three times as hard and jumps to other enemies. That isn’t counted. The skill gem Combat Frenzy does, when you Freeze, Electrocute or Pin an enemy, so you’d need another skill that does one of those."
  },
  "fixes": [
   {
@@ -201,17 +201,17 @@
   },
   {
    "symptom": "You miss a lot",
-   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land. These steps bring that to {last.hitChance}, and Accuracy on gear raises it further. The sums count none, and they put the enemy 2 metres away. The further off it is, the more you miss.",
+   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land at level 65. The further off the enemy is, the more you miss.",
    "step": 3
   },
   {
    "symptom": "You run out of Mana",
-   "fix": "Drink a Mana flask between fights. One volley costs {last.cost} Mana by the end, up from {first.cost}, and no step here adds much Mana. You can keep going for {last.lasts} seconds without stopping.",
+   "fix": "Drink a Mana flask between fights.",
    "step": null
   },
   {
    "symptom": "You keep dying",
-   "fix": "See Staying alive, below. The steps here add barely any Life and no Resistances.",
+   "fix": "Put your own character into the calculator. It says what to change first.",
    "step": null
   }
  ],

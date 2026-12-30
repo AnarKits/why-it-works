@@ -117,7 +117,7 @@
    "slot": "weapon",
    "label": "Weapon",
    "text": "Two-handed sword with Physical Damage",
-   "sub": "Step {wstep}.",
+   "sub": null,
    "trade": "weapon"
   },
   {
@@ -201,10 +201,10 @@
      "shape": "gem",
      "type": "lightning"
     },
-    "text": "Keep them standing in it and carry on with this. It has its own page."
+    "text": "Keep them standing in it and carry on with this."
    }
   ],
-  "note": "The numbers count the one hit. What the Shocked Ground adds isn’t in them: whatever stands in it is {w:Shock|Shocked}, so all your other hits do more."
+  "note": "The calculator counts the one hit. What the Shocked Ground adds isn’t counted: whatever stands in it is {w:Shock|Shocked}, so all your other hits do more."
  },
  "fixes": [
   {
@@ -214,12 +214,12 @@
   },
   {
    "symptom": "You miss a lot",
-   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land. The first nine steps bring that to {r9.hitChance}, and the costly tenth to {last.hitChance}. Accuracy on gear raises it further. The sums count none.",
+   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 attacks land at level 65.",
    "step": 9
   },
   {
    "symptom": "You wait for it",
-   "fix": "It has a cooldown of 6 seconds, and {last.time} seconds by the end. Use it to open, then fight with Charged Slash.",
+   "fix": "It has a cooldown of 6 seconds. Use it to open, then fight with Charged Slash.",
    "step": null
   },
   {
@@ -229,7 +229,7 @@
   },
   {
    "symptom": "You keep dying",
-   "fix": "See Staying alive, below. The steps here add barely any Life and no Resistances.",
+   "fix": "Put your own character into the calculator. It says what to change first.",
    "step": null
   }
  ],

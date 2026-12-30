@@ -226,7 +226,7 @@
    "linkWord": "rings"
   }
  ],
- "gearNote": "The three unique items are each counted at level 65 against an empty slot: Doedre’s Tenure on top of the eleven steps, as on its own page, and the other two on top of all twelve. Their prices aren’t on this page. The other searches ask only for Life and at least one Resistance.",
+ "gearNote": "The three unique items are counted at level 65 against an empty slot, each on top of our gems and a small tree. Their prices aren’t on this page. The other searches ask only for Life and at least one Resistance.",
  "plays": {
   "steps": [
    {
@@ -267,7 +267,7 @@
   },
   {
    "symptom": "You die while casting",
-   "fix": "A cast holds you still for {first.time} seconds. Cast Speed on your staff and Practiced Signs bring that down to {r10.time}. Then see Staying alive, below.",
+   "fix": "A cast holds you still for {first.time} seconds. Cast Speed on your staff and Practiced Signs bring that down. Make room before you start.",
    "step": 10
   },
   {
@@ -277,7 +277,7 @@
   },
   {
    "symptom": "The big blast feels weak",
-   "fix": "Take out {w:Cold Attunement} if it is in: it halves Fire damage, and the blast’s second half is Fire. If it isn’t in, go back to step 1: the blast only comes when the Comet has a Fire Infusion to use up.",
+   "fix": "Take out {w:Cold Attunement} if it is in: it halves Fire damage, and the blast’s second half is Fire. The blast only comes when the Comet has a Fire Infusion to use up.",
    "step": null
   }
  ],

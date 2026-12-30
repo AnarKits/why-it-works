@@ -106,7 +106,7 @@ function buildPage(b, data, site, pages) {
   const kindOf = n => (b.slots || {})[n], held = q => V.hold(q, n => nameOf(n, ''), kindOf);
   const skill = x => {
     const page = worked.find(p => p.name === x.name);
-    const link = page ? ` <a href="${esc(page.slug)}.html">${esc(B.toSteps)}</a>` : MIN_OF[x.name] && MIN_OF[x.name] === who ? ` <a href="#give">${esc(W.MINIONS[who].giveHead)}</a>` : '';
+    const link = page ? ` <a href="${esc(page.slug)}.html">${esc(B.toPage)}</a>` : MIN_OF[x.name] && MIN_OF[x.name] === who ? ` <a href="#give">${esc(W.MINIONS[who].giveHead)}</a>` : '';
     const in1 = x.name === lead1 ? gems : [], gives = x.name === 'Demon Magus' ? Y.gives : null;
     return `<li class="suit"><span class="suit-mark">${P.mark('gem', { type: types[x.name] })}</span><span class="suit-name">${nameOf(x.name, '')}</span><span class="suit-gain">${x.share ? esc(`${x.share}%`) : ''}</span>` +
       `<span class="suit-text">${esc(x.text)}${x.from ? ` ${esc(B.from(x.from.item))} ${nameOf(x.from.name, '')}.` : ''}${link}${in1.length ? chips(in1.map(n => nameOf(n))) : ''}${gives ? chips(gives.map(n => nameOf(n))) : ''}</span></li>`;
@@ -123,12 +123,12 @@ function buildPage(b, data, site, pages) {
     const L = p.byLevel[top(p)], core = p.steps.map((s, i) => ({ s, r: L.rows[i] })).filter(x => !x.s.optional);
     const uniq = p.uniques['65'].rows.slice(0, 3).map(u => { ctx.words[u.name] = p.words[u.name]; return `<span class="build-item">${nameOf(u.name, '')} ${esc(u.gain)}</span>`; }).join('');
     const own = p.class === b.cls, F = own ? p.full : null, best = F && F.plans.find(x => x.by);
-    const tree = F ? `${esc(B.tree(P.dmg(F.plans[0].d), F.points, p.burst, p.given))}${fifth(p) ? ` ${esc(B.fifth(fifth(p)))}` : ''} <a href="${p === worked[0] && p.name === first && p.class === b.cls ? '' : esc(p.slug) + '.html'}#full">${esc(B.seeTree)}</a>` : '';
+    const tree = F ? `${esc(B.tree(P.dmg(F.plans[0].d), F.points, p.burst, p.given))}${fifth(p) ? ` ${esc(B.fifth(fifth(p)))}` : ''} <a href="index.html#${esc(p.slug)}">${esc(B.openTree)}</a>` : '';
     const jewel = best ? `${nameOf(best.by.name, '')} ${esc(B.treeJewel(P.dmg(best.d), P.dmg(F.plans[0].d), P.num(best.hit), P.num(F.plans[0].hit)))}` : '';
     const names = kind => core.filter(x => x.s.kind === kind).map(x => x.s.name).join(', ');
     return `<div class="build-steps"><h3><a href="${esc(p.slug)}.html">${esc(p.name)}</a></h3>
-<p>${esc((p.burst ? B.fromToBurst : B.fromTo)(P.dmg(core[0].r.dps), P.dmg(core[core.length - 1].r.dps), top(p), p.burst, p.given))}${own ? '' : ` ${esc(B.otherClass(p.class, b.cls))}`}</p>
-<dl class="lv">${line(B.oursGems, esc(names('support')))}${line(B.passives, esc(names('passive')))}${uniq ? line(B.uniques, uniq) : ''}${tree ? line(W.FULL.link, tree) : ''}${jewel ? line(B.jewel, jewel) : ''}</dl></div>`;
+${own ? '' : `<p>${esc(B.otherClass(p.class, b.cls))}</p>`}
+<dl class="lv">${line(B.oursGems, esc(names('support')))}${uniq ? line(B.uniques, uniq) : ''}${tree ? line(W.FULL.link, tree) : ''}${jewel ? line(B.jewel, jewel) : ''}</dl></div>`;
   }).join('\n');
   const own = b.own && worked[0] && worked[0].name === b.own.skill ? Object.assign({}, worked[0], { slug: b.slug, class: b.cls, full: b.own.full, byLevel: Object.assign({}, worked[0].byLevel, { 65: Object.assign({}, worked[0].byLevel['65'], { gearTrade: Object.assign({}, worked[0].byLevel['65'].gearTrade, b.own.gearTrade) }) }) }) : null;
   // the gear table wears the kit: its named items, the second hand and the other weapon set
@@ -142,7 +142,7 @@ function buildPage(b, data, site, pages) {
   if (own) Object.keys(b.own.words).forEach(k => { ctx.words[k] = ctx.words[k] || b.own.words[k]; });
   const SLOT = { Helmet: 'helmet', 'Body Armour': 'body', Gloves: 'gloves', Boots: 'boots', Belt: 'belt', Amulet: 'amulet', 'Ring 1': 'ring1' };
   const worn = Object.fromEntries((K.wear || []).filter(w => SLOT[w.slot]).map(w => [SLOT[w.slot], w.item]));
-  const full = who ? MIN.planPanels(site, who, ctx, worn) : dressed ? fullPanel(dressed, ctx, { build: true, jewel: jewelOf('builds', b.slug, site) }) : '';
+  const full = who ? MIN.planPanels(site, who, ctx, worn) : dressed ? fullPanel(dressed, ctx, { jewel: jewelOf('builds', b.slug, site) }) : '';
   // the gear is ranked on the same tree, so it shows only where that tree does
   const wear = full && !who ? wearPanel(dressed, '65', ctx, own ? { level: site.wear.level, skills: site.wear.builds } : site.wear, { id: 'build-wear', head: B.wearHead(worked[0].name) }) : '';
   const says = x => [x.text, x.adds ? (b.nodes.includes(x) ? B.adds : B.partAdds)(x.adds) : '', x.say || ''].filter(Boolean).join(' ');

@@ -98,7 +98,9 @@ The living tree becomes the one plan. The page keeps what the calculator lacks: 
 - **Risk:** this is the largest job here. The ordered steps must work in the calculator before anything is taken off the pages.
 - **Where it already works:** ExileSmith shows levelling steps inside its planner.
 - **Size:** large.
-- **Built so far, 30 December 2026:** the ordered steps in the calculator ("What to do in the game"): gems by what each adds, then every passive in order of what its road gives for the points, with the damage after it and the level it fits. The file for the game uses the same order. **Not yet:** nothing is off the pages, the menu is as it was, the browser does not remember the character.
+- **Built so far, 30 December 2026:** the ordered steps in the calculator ("What to do in the game"): gems by what each adds, then every passive in order of what its road gives for the points, with the damage after it and the level it fits. The file for the game uses the same order. **Not yet:** the menu is as it was, and the browser does not remember the character.
+- **The old plans are off the 104 skill pages, 30 December 2026.** A page holds how the skill plays, what to try when it isn't working, its star, and one button to the calculator. Below level 65 the calculator now opens our one tree up to your points, best first, in place of a second small tree. Against the old 27-point plan, by damage: at level 20 between 0.80 and 1.96 times as much for the lowest and the middle skill, at 41 from 1.26 and 2.56, at 52 from 1.99 and 3.37. The trade searches moved into the calculator's gear rows.
+- **Gone with the old plans:** the list of unique items and helping skills on each skill page. The items page and the calculator still have them.
 - **Advice tried on made-up characters** (`tools/coach.mjs`: other classes, stray points, poor supports). Every row gave what it said. Two faults found and mended: staying alive never came up, and a tree that went astray was never offered our finished one. Not tried: pasted gear, bad gear, a level below 65 with a finished tree in mind.
 
 ## Repairs that need no decision

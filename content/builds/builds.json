@@ -152,7 +152,7 @@
      "share": 60,
      "text": "A warcry: it strengthens your next attacks and shatters the pillars.",
      "early": false,
-     "say": "That is an attack it has empowered, on a boss. It adds Fire damage, and Brutality II in our steps halves that, so it does less here than you would think."
+     "say": "That is an attack it has empowered, on a boss. It adds Fire damage, and Brutality II among our gems halves that, so it does less here than you would think."
     },
     {
      "name": "Forge Hammer",
@@ -297,7 +297,7 @@
      "name": "Price of Power",
      "text": "Spends a Power Charge on a spell for 40% more damage.",
      "share": null,
-     "say": "That is a cast with a Power Charge to spend. Our steps give you none."
+     "say": "That is a cast with a Power Charge to spend. Our tree gives you none."
     }
    ],
    "older": {
@@ -436,8 +436,8 @@
    "second": {
     "head": "The second sword",
     "lines": [
-     "The passive {w:Giant's Blood} lets you hold a two-handed sword in each hand. From the end of Eviscerate’s steps it is {second-sword.eviscerate.points} more points.",
-     "By our sums a second sword like the first adds {second-sword.eviscerate.gain}% to Eviscerate, which strikes with both, and {second-sword.sandblast.gain}% to Sandblast, whose disk hits with both. Those sums are from each skill’s own page, with one plain sword and that page’s gems.",
+     "The passive {w:Giant's Blood} lets you hold a two-handed sword in each hand. It is {second-sword.eviscerate.points} more points from the small tree we tried it on.",
+     "By our sums a second sword like the first adds {second-sword.eviscerate.gain}% to Eviscerate, which strikes with both, and {second-sword.sandblast.gain}% to Sandblast, whose disk hits with both. Those sums are with one plain sword and our gems for each.",
      "The passive also triples what a sword asks for, and halves the Life that Strength gives. The one in our sums then needs {asks}. Even if every small passive that lets you choose goes to those, gear has to bring {left} of that."
     ]
    },
@@ -545,7 +545,7 @@
    "caution": null,
    "near": {
     "head": "Dagger attacks we have worked out",
-    "text": "What we read doesn’t say which attack most of them lead with. These two work with the same daggers, and their steps start from a Shadow.",
+    "text": "What we read doesn’t say which attack most of them lead with. These two work with the same daggers, and our trees for them start from a Shadow.",
     "slugs": [
      "viper-strike",
      "cobra-lash"
@@ -647,7 +647,7 @@
     "links": []
    },
    "missing": [
-    "How a Shadow gets there. Our Gas Arrow steps are for a Ranger, who starts nearer the bow passives",
+    "How a Shadow gets there. Our Gas Arrow tree is for a Ranger, who starts nearer the bow passives",
     "Whether Gas Arrow or Elemental Weakness really sets the gas off with Leave No Trace",
     "What Blazing Vortex’s copies add. They could be a lot, and nobody has counted them for us",
     "Support gems for the other three skills",
@@ -1056,7 +1056,7 @@
    "caution": null,
    "near": {
     "head": "Dagger attacks we have worked out",
-    "text": "What we read doesn’t say which attack most of them lead with. These two work with the same daggers, and their steps start from a Shadow.",
+    "text": "What we read doesn’t say which attack most of them lead with. These two work with the same daggers, and our trees for them start from a Shadow.",
     "slugs": [
      "viper-strike",
      "cobra-lash"
@@ -1165,7 +1165,7 @@
    },
    "missing": [
     "What Refracted Infusion adds",
-    "Which skill feeds Comet its Fire Infusion here. Our Comet steps use Living Bomb",
+    "Which skill feeds Comet its Fire Infusion here. Our Comet uses Living Bomb",
     "Staying alive in maps",
     "What Freezes, Shocks or Ignites an enemy for Snap"
    ],

@@ -106,7 +106,7 @@
    "slot": "weapon",
    "label": "Weapon",
    "text": "Bow with Physical Damage",
-   "sub": "Step {wstep}.",
+   "sub": null,
    "trade": "weapon"
   },
   {
@@ -181,7 +181,7 @@
      "shape": "gem",
      "type": "cold"
     },
-    "text": "Clears the packs, and chills and freezes what lives. It has its own page."
+    "text": "Clears the packs, and chills and freezes what lives."
    },
    {
     "name": "Snipe",
@@ -193,7 +193,7 @@
     "text": "Hold, and let go at the moment of Perfect Timing. Save it for bosses and big enemies."
    }
   ],
-  "note": "On a Frozen enemy the explosion uses up the Freeze and turns to Cold. With these steps our sums make that weaker, not stronger, on a boss with 50% Cold Resistance: 2,697 a second at level 65, against 3,997."
+  "note": "On a Frozen enemy the explosion uses up the Freeze and turns to Cold. In our sums that is weaker, not stronger, on a boss with 50% Cold Resistance."
  },
  "fixes": [
   {
@@ -203,17 +203,17 @@
   },
   {
    "symptom": "You miss a lot",
-   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 shots land. These steps bring that to {last.hitChance}. The sums count none from gear, and they put the enemy 2 metres away. The further off it is, the more you miss.",
+   "fix": "Look for Accuracy on your gear. With none, only {first.hitChance} in 100 shots land at level 65. The further off the enemy is, the more you miss.",
    "step": 7
   },
   {
    "symptom": "You run out of Mana",
-   "fix": "You pay Mana the whole time you hold. One shot costs about {last.cost} by the end, up from {first.cost}, and no step here adds much Mana. Drink a Mana flask between shots.",
+   "fix": "You pay Mana the whole time you hold. Drink a Mana flask between shots.",
    "step": null
   },
   {
    "symptom": "You keep dying",
-   "fix": "See Staying alive, below. The steps here add barely any Life and no Resistances.",
+   "fix": "Put your own character into the calculator. It says what to change first.",
    "step": null
   }
  ],

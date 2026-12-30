@@ -120,7 +120,7 @@
    "slot": "weapon",
    "label": "Weapon",
    "text": "Talisman with Physical Damage",
-   "sub": "Step {wstep}.",
+   "sub": null,
    "trade": "weapon"
   },
   {
@@ -198,27 +198,27 @@
     "text": "Slam next to the pack, and stay in bear form between fights. Turning into a bear makes the first slam slower."
    }
   ],
-  "note": "With 10 {w:Rage} to spend, the slam gets bigger and hits about 1.6 times as hard. That isn’t in the numbers."
+  "note": "With 10 {w:Rage} to spend, the slam gets bigger and hits about 1.6 times as hard. That isn’t counted."
  },
  "fixes": [
   {
    "symptom": "You miss a lot",
-   "fix": "Take Heightened Accuracy I sooner if you can spare a socket: {last.hitChance} in 100 attacks land with it, against {first.hitChance} without. Accuracy on your gear helps too. The sums count none.",
+   "fix": "Take Heightened Accuracy I if you can spare a socket. Accuracy on your gear helps too.",
    "step": null
   },
   {
    "symptom": "The slam feels slow",
-   "fix": "The game adds 0.4 seconds when you first turn into the bear, and 0.4 more whenever the bear isn’t already standing. Neither is in the numbers. Stay in bear form and keep slamming.",
+   "fix": "The game adds 0.4 seconds when you first turn into the bear, and 0.4 more whenever the bear isn’t already standing. Stay in bear form and keep slamming.",
    "step": null
   },
   {
    "symptom": "You run out of Mana",
-   "fix": "Take Sturdy Mind, and carry a Mana flask. With every step done you can slam for {last.lasts} seconds without stopping.",
+   "fix": "Take Sturdy Mind, and carry a Mana flask.",
    "step": 10
   },
   {
    "symptom": "You keep dying",
-   "fix": "See Staying alive, below. The steps here add barely any Life and no Resistances.",
+   "fix": "Put your own character into the calculator. It says what to change first.",
    "step": null
   }
  ],

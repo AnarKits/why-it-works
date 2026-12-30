@@ -119,7 +119,7 @@
    "slot": "weapon",
    "label": "Weapon",
    "text": "Staff with +2 to Cold spells",
-   "sub": "Step {wstep}.",
+   "sub": null,
    "trade": "weapon"
   },
   {
@@ -194,7 +194,7 @@
      "shape": "gem",
      "type": "cold"
     },
-    "text": "{w:Chill} them first with this. It has its own page."
+    "text": "{w:Chill} them first with this."
    },
    {
     "name": "Frost Darts",
@@ -206,7 +206,7 @@
     "text": "Then throw the darts at the Chilled enemy. Each one that hits breaks into two chunks of ice, and those hit too."
    }
   ],
-  "note": "The numbers count one dart of the three, on an enemy that isn’t Chilled. Each chunk of ice hits a little harder than a dart, so against a Chilled enemy one dart is worth more than three. The game’s rule is that only one of the three can hit the same enemy, and nothing in this skill’s text says otherwise. The others are for the enemies beside it."
+  "note": "The calculator counts one dart of the three, on an enemy that isn’t Chilled. Each chunk of ice hits a little harder than a dart, so against a Chilled enemy one dart is worth more than three. The game’s rule is that only one of the three can hit the same enemy, and nothing in this skill’s text says otherwise. The others are for the enemies beside it."
  },
  "fixes": [
   {
@@ -216,12 +216,12 @@
   },
   {
    "symptom": "You run out of Mana",
-   "fix": "Drink a Mana flask between fights. One cast costs {last.cost} Mana by the end, up from {first.cost}, and no step here adds much Mana. You can keep going for {last.lasts} seconds without stopping.",
+   "fix": "Drink a Mana flask between fights.",
    "step": null
   },
   {
    "symptom": "You keep dying",
-   "fix": "See Staying alive, below. The steps here add barely any Life and next to no Resistances.",
+   "fix": "Put your own character into the calculator. It says what to change first.",
    "step": null
   }
  ],
