@@ -9,7 +9,7 @@
 
 const W = require('./words');
 const P = require('./parts');
-const { fullPanel } = require('./fulltree');
+const { fullPanel, jewelOf } = require('./fulltree');
 const { score, AXES, TIERS } = require('./buildscore');
 const { wearPanel } = require('./skill');
 const MIN = require('./minions');
@@ -40,35 +40,47 @@ const setupOf = (b, site) => { const x = site.ratings && site.ratings.builds[b.s
 // the skill whose tree and gear are drawn for this build, when we have worked one out for its class
 const ratedOn = (b, site) => { const x = site.ratings && site.ratings.builds[b.slug]; return typeof x === 'string' ? site.ratings.skills[x] : null; };
 const rated = b => score(b.play, b.pct, b.sums !== false);
+// A letter has to be earned: a tree you can follow, and most of the damage counted or proof that players do well with it.
+// What a build still lacks, in the card's words, or nothing when it has earned its letter.
+const lacks = (b, site) => {
+  const to = openBuild(b, site), x = site.ratings.builds[b.slug];
+  if (/#own~/.test(to)) return treeless(to) ? B.noTree : B.noFigures;
+  return x && x.no && !rated(b).proven ? B.halfCounted : '';
+};
+// strength first, then round the tree, as the class pick has them
+const CLASSES = ['Warrior', 'Duelist', 'Mercenary', 'Ranger', 'Huntress', 'Monk', 'Shadow', 'Sorceress', 'Witch', 'Druid'];
 const fold = (id, head, body, note) => body ? `<details class="panel fold" id="${id}"><summary><h2>${esc(head)}</h2>${note ? `<span class="panel-note">${esc(note)}</span>` : ''}</summary>\n${body}\n</details>` : '';
 const typeOf = (name, site) => { const n = site.byName.get(name); return n && n.type; };
 const price = r => B.price[r.scores.cost >= 8 ? 0 : r.scores.cost >= 6 ? 1 : r.scores.cost >= 4 ? 2 : 3];
 const byRank = (x, y) => TIERS.findIndex(t => t[0] === x.r.tier) - TIERS.findIndex(t => t[0] === y.r.tier) || y.r.avg - x.r.avg || (y.b.chars || 0) - (x.b.chars || 0);
-// a card can open on a class with no passives picked yet, or on a tree the engine finds no figures for: the card says so before it is pressed
+// a build can have no passives picked yet, or a tree the engine finds no figures for
 const treeless = to => !JSON.parse(require('zlib').inflateSync(Buffer.from(to.split('~')[1].replace(/-/g, '+').replace(/_/g, '/'), 'base64')).toString()).p.length;
 const loopText = l => l.join(', ');
 
 function card(b, site) {
-  const r = rated(b), to = openBuild(b, site), own = /#own~/.test(to), short = own ? treeless(to) ? B.noTree : B.noFigures : '';
-  return `<li class="tcard"${AXES.map(k => ` data-${k}="${r.scores[k]}"`).join('')}><a class="tcard-main" href="${esc(to)}">${star(b.name, r, { size: 104 })}` +
-    `<span class="tcard-t"><span class="tcard-name">${esc(b.name)}</span><span class="tcard-sub">${esc(loopText((b.play.loop.on || []).slice(0, 1).concat(b.play.loop.pack)))}</span><span class="tcard-sub tcard-good">${esc(b.play.best[0])}</span><span class="tcard-sub">${esc(`${b.cls}, ${b.asc}`)}</span>${short ? `<span class="tcard-sub tcard-short">${esc(short)}</span>` : ''}</span><span class="tcard-s">${esc(r.tier)}</span></a><p class="tcard-more"><a href="${esc(hrefOf(b))}">${esc(B.about)}<span class="vh">: ${esc(b.name)}</span></a></p></li>`;
+  const r = rated(b), short = lacks(b, site);
+  return `<li class="tcard" data-cls="${esc(b.cls)}"${AXES.map(k => ` data-${k}="${r.scores[k]}"`).join('')}><a class="tcard-main" href="${esc(hrefOf(b))}">${star(b.name, short ? Object.assign({}, r, { tier: '' }) : r, { size: 168, tags: true })}` +
+    `<span class="tcard-t"><span class="tcard-name">${esc(b.name)}</span><span class="tcard-sub">${esc(loopText((b.play.loop.on || []).slice(0, 1).concat(b.play.loop.pack)))}</span><span class="tcard-sub tcard-good">${esc(b.play.best[0])}</span><span class="tcard-sub">${esc(`${b.cls}, ${b.asc}`)}</span><span class="tcard-sub tcard-from">${esc(B.fromLevel(b.play.level))}</span>${short ? `<span class="tcard-sub tcard-short">${esc(short)}</span>` : ''}</span><span class="tcard-s">${esc(short ? '' : r.tier)}</span></a></li>`;
 }
 
 function buildsPage(data, site) {
-  const all = data.builds.map(b => ({ b, r: rated(b) })).sort(byRank);
+  const all = data.builds.map(b => ({ b, r: rated(b) })).sort(byRank), earned = all.filter(x => !lacks(x.b, site)), rest = all.filter(x => lacks(x.b, site)).sort((x, y) => x.b.play.level - y.b.play.level);
   const tiers = TIERS.map(([t]) => {
-    const list = all.filter(x => x.r.tier === t), id = 'tier-' + (t === 'S+' ? 's-plus' : t.toLowerCase());
-    return list.length ? `<section class="panel tl-tier" id="${id}" aria-labelledby="${id}-h"><header class="panel-head"><h2 class="tl-letter" id="${id}-h">${esc(t)}</h2></header>
+    const list = earned.filter(x => x.r.tier === t), id = 'tier-' + (t === 'S+' ? 's-plus' : t.toLowerCase());
+    return list.length ? `<section class="tl-tier" id="${id}" aria-labelledby="${id}-h"><h2 class="tl-letter" id="${id}-h">${esc(t)}</h2>
 <ul class="tcards">${list.map(x => card(x.b, site)).join('')}</ul></section>` : '';
   }).filter(Boolean).join('\n');
   const main = `<div class="builds tiers">
 <div class="page-head"><h1><span>${esc(B.title)}</span></h1>
 <p class="lead">${esc(B.lead)}</p>
-<div class="tl-by" role="group" aria-label="${esc(W.RATE.by)}" hidden><span>${esc(W.RATE.by)}</span>${['all'].concat(AXES).map(k => `<button type="button" data-by="${k}" aria-pressed="${k === 'all'}">${esc(k === 'all' ? W.RATE.all : B.axes[k])}</button>`).join('')}</div></div>
-<section class="panel" id="tl-flat" hidden><ul class="tcards"></ul></section>
+<div class="tl-by" role="group" aria-label="${esc(W.RATE.by)}" hidden><span>${esc(W.RATE.by)}</span>${['all'].concat(AXES).map(k => `<button type="button" data-by="${k}" aria-pressed="${k === 'all'}">${esc(k === 'all' ? W.RATE.all : B.axes[k])}</button>`).join('')}</div>
+<div class="tl-by tl-cls" role="group" aria-label="${esc(B.cls)}" hidden>${[''].concat(CLASSES.filter(c => data.builds.some(b => b.cls === c))).map(c => `<button type="button" data-cls="${esc(c)}" aria-pressed="${!c}">${esc(c || B.everyClass)}</button>`).join('')}</div></div>
+<section class="tl-tier" id="tl-flat" hidden><ul class="tcards"></ul></section>
 <div id="tl-tiers">
 ${tiers}
 </div>
+${rest.length ? `<section class="tl-tier tl-still" id="tl-still" aria-labelledby="tl-still-h"><h2 id="tl-still-h">${esc(B.still2)}</h2>
+<ul class="tcards">${rest.map(x => card(x.b, site)).join('')}</ul></section>` : ''}
 <p class="build-src"><a href="how.html#how-tiers">${esc(W.RATE.how)}</a> <a href="tiers.html">${esc(W.RATE.title)}</a> <a href="jewels.html">${esc(B.jewelsLink)}</a> <a href="patch.html">${esc(W.PATCH.title)}</a> ${P.outLink(P.NINJA_URL, W.poeNinja)}</p>
 <p class="build-src">${esc(B.source(data.source.date, P.num(data.source.chars)))} ${P.outLink(data.source.url, data.source.name)}</p>
 </div>`;
@@ -76,7 +88,7 @@ ${tiers}
 }
 
 function buildPage(b, data, site, pages) {
-  const types = {}, Y = b.play, r = rated(b);
+  const types = {}, Y = b.play, r = rated(b), short = lacks(b, site), open = short === B.noTree ? '' : openBuild(b, site);
   Object.keys(b.words).forEach(k => { const t = typeOf(k, site); if (t) types[k] = t; });
   const ctx = { words: Object.assign({}, data.jewels, b.words), types, used: new Set() };
   const nameOf = (n, mark) => P.markedName(n, null, ctx, mark === undefined ? {} : { mark });
@@ -130,7 +142,7 @@ function buildPage(b, data, site, pages) {
   if (own) Object.keys(b.own.words).forEach(k => { ctx.words[k] = ctx.words[k] || b.own.words[k]; });
   const SLOT = { Helmet: 'helmet', 'Body Armour': 'body', Gloves: 'gloves', Boots: 'boots', Belt: 'belt', Amulet: 'amulet', 'Ring 1': 'ring1' };
   const worn = Object.fromEntries((K.wear || []).filter(w => SLOT[w.slot]).map(w => [SLOT[w.slot], w.item]));
-  const full = who ? MIN.planPanels(site, who, ctx, worn) : dressed ? fullPanel(dressed, ctx, { build: true }) : '';
+  const full = who ? MIN.planPanels(site, who, ctx, worn) : dressed ? fullPanel(dressed, ctx, { build: true, jewel: jewelOf('builds', b.slug, site) }) : '';
   // the gear is ranked on the same tree, so it shows only where that tree does
   const wear = full && !who ? wearPanel(dressed, '65', ctx, own ? { level: site.wear.level, skills: site.wear.builds } : site.wear, { id: 'build-wear', head: B.wearHead(worked[0].name) }) : '';
   const says = x => [x.text, x.adds ? (b.nodes.includes(x) ? B.adds : B.partAdds)(x.adds) : '', x.say || ''].filter(Boolean).join(' ');
@@ -145,7 +157,7 @@ function buildPage(b, data, site, pages) {
 <p class="lead">${esc(b.lead)}</p>
 </div>
 <section class="panel glance" id="glance" aria-label="${esc(B.glance)}">
-<div class="glance-star"><p class="rated-tier"><a class="tier" href="how.html#how-tiers" aria-label="${esc(W.RATE.tier(r.tier))}"><b>${esc(r.tier)}</b></a></p>${star(b.name, r, { size: 280, names: true })}</div>
+<div class="glance-star"><p class="rated-tier">${short ? `<a class="glance-short" href="how.html#how-tiers">${esc(short)}</a>` : `<a class="tier" href="how.html#how-tiers" aria-label="${esc(W.RATE.tier(r.tier))}"><b>${esc(r.tier)}</b></a>`}</p>${star(b.name, short ? Object.assign({}, r, { tier: '' }) : r, { size: 280, names: true })}${open ? `<p class="glance-go"><a class="btn" href="${esc(open)}">${esc(B.openTree)}</a></p>` : ''}</div>
 <div class="glance-say">${loop(B.on, Y.loop.on)}${loop(B.packs, Y.loop.pack)}${loop(B.bosses, Y.loop.boss)}
 <div class="good-bad"><div><h2>${esc(B.best)}</h2>${chips(Y.best.map(esc), 'is-good')}</div><div><h2>${esc(B.worst)}</h2>${chips(Y.worst.map(esc), 'is-bad')}</div></div></div>
 <dl class="glance-facts">${facts.map(f => line(f[0], f[1])).join('')}</dl>
@@ -162,4 +174,4 @@ ${P.cards(ctx)}`;
   return P.frame({ title: W.title(b.name), bodyClass: 'page-build', comment: `${b.name}: how it plays, what goes in it, and the sums behind it.`, main });
 }
 
-module.exports = { buildsPage, buildPage, hrefOf, rated };
+module.exports = { buildsPage, buildPage, hrefOf, rated, lacks };

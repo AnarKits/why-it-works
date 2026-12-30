@@ -36,7 +36,7 @@
       R.jewel = best;
     }
     const names = ids => { const m = new Map(); ids.forEach(i => { const n = Q.web().get(i).n; m.set(n, (m.get(n) || 0) + 1); }); return Array.from(m, ([n, k]) => (k > 1 ? `${n} \u00d7${k}` : n)).join(', '); };
-    const use = j => { const slot = 'Jewel ' + j.s.id; return change(z => { if (j.s.give.length) takeOff(z, j.s.give); if (j.s.ids.length) takeOn(z, j.name, j.s.ids); z.items = Object.assign({}, z.items, { [slot]: { name: j.name, raw: j.raw, unread: [] } }); z.bare = Object.assign({}, z.bare); delete z.bare[slot]; }, { items: { [slot]: j.raw } }); };
+    const use = j => { const slot = 'Jewel ' + j.s.id; return change(z => { /* the way there first: what is left may hang from it */ if (j.s.ids.length) takeOn(z, j.name, j.s.ids); if (j.s.give.length) takeOff(z, j.s.give); z.items = Object.assign({}, z.items, { [slot]: { name: j.name, raw: j.raw, unread: [] } }); z.bare = Object.assign({}, z.bare); delete z.bare[slot]; }, { items: { [slot]: j.raw } }); };
     // its row in the list of what to change next
     function row(R) { const j = R.jewel; if (!j) return null; const n = j.s.ids.length; return { kind: 'item', name: j.name, words: j.lines, wide: true, where: n ? say(n === 1 ? T.near : T.far, { n }) : T.empty, more: [j.s.give.length && say(T.give, { list: names(j.s.give) }), T.low].filter(Boolean).join(' '), act: C.goUse, go: () => use(j), f: j.f }; }
     return { find, row };

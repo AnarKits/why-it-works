@@ -28,7 +28,7 @@ const { jewelsPage } = require('./templates/jewels');
 const { tiersPage } = require('./templates/star');
 const { minionPage, PAGES: MINION_PAGES } = require('./templates/minions');
 const { patchPage, patchTerms } = require('./templates/patch');
-const { calcPage } = require('./templates/calc');
+const { calcPage, openBuild } = require('./templates/calc');
 const { buildsPage, buildPage, hrefOf } = require('./templates/builds');
 const P = require('./templates/parts');
 const W = require('./templates/words');
@@ -180,7 +180,7 @@ function build(opts) {
     .map(n => { const p = pages.find(x => x.slug === n.slug); return Object.assign({}, n, { lead: p.lead, weapon: p.weaponWord || null }); }); // only the home list shows these
   const ratings = readJson(path.join(dataDir, 'ratings.json'));
   const setups = readJson(path.join(dataDir, 'setups.json'));
-  const site = { setups, setupPages: readJson(path.join(dataDir, 'setup-pages.json')), calc: readJson(path.join(dataDir, 'calc.json')), wear: readJson(path.join(dataDir, 'wear.json')), ratings, classOf: Object.fromEntries(pages.map(p => [p.slug, p.class])), names, worked, tried: tried.items, byName: new Map(names.map(n => [n.name, n])) };
+  const site = { treeMap: readJson(path.join(dataDir, 'tree-map.json')), treeJewels: fs.existsSync(path.join(dataDir, 'tree-jewels.json')) ? readJson(path.join(dataDir, 'tree-jewels.json')) : null, setups, setupPages: readJson(path.join(dataDir, 'setup-pages.json')), calc: readJson(path.join(dataDir, 'calc.json')), wear: readJson(path.join(dataDir, 'wear.json')), ratings, classOf: Object.fromEntries(pages.map(p => [p.slug, p.class])), names, worked, tried: tried.items, byName: new Map(names.map(n => [n.name, n])) };
 
   // the pages
   for (const page of pages) {
@@ -208,7 +208,7 @@ function build(opts) {
   // the builds people play, and a page for each
   const builds = readJson(path.join(dataDir, 'builds.json'));
   const jewelRows = readJson(path.join(dataDir, 'jewels.json'));
-  Object.assign(site, { builds, others, plans: readJson(path.join(dataDir, 'planner-ids.json')), treeMap: readJson(path.join(dataDir, 'tree-map.json')) });
+  Object.assign(site, { builds, others, plans: readJson(path.join(dataDir, 'planner-ids.json')) });
   // what each build wears where its own page counts it, so that its card opens the Calculator in the same gear
   const jobs = path.join(__dirname, '..', 'tools', 'sums', 'builds'); site.wears = Object.fromEntries(fs.readdirSync(jobs).filter(f => f.endsWith('.json')).map(f => [f.slice(0, -5), readJson(path.join(jobs, f)).levels['65'].items]));
   write(path.join(outDir, 'builds.html'), buildsPage(builds, site));
@@ -252,7 +252,7 @@ function build(opts) {
 
   const files = countFiles(outDir);
   if (files >= FILE_LIMIT) throw new Error(`docs/ holds ${files} files. The limit is fewer than ${FILE_LIMIT}.`);
-  return { built, skipped, warnings, files, outDir };
+  return { built, skipped, warnings, files, outDir, bare: () => builds.builds.map(b => [b.slug, openBuild(b, Object.assign({}, site, { treeJewels: null }))]) };
 }
 
 if (require.main === module) {

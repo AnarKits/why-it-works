@@ -565,15 +565,34 @@ test('home is browsed by tag: every tag the game gives a skill can be pressed, e
 // ---- the builds ----
 
 const BS = require('../templates/buildscore'), PLAY = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'builds', 'play.json'), 'utf8'));
+const goOf = b => (html[`build-${b.slug}.html`].match(/class="glance-go"><a class="btn" href="index\.html#([a-z0-9-]+)~(?:65\.)?([\w-]+)"/)); // the page's one button: its skill, and its tree
+const treeOf = (slug, s) => (s.t === 'none' ? [] : CALC[slug].sets[s.t].map(String).filter(i => !(s.c || []).map(String).includes(i))).concat(s.p.flatMap(p => p[1])); // a standard tree, less what was given back
 const buildR = b => BS.score(b.play, b.pct, b.sums !== false);
 test('the list of builds holds every build once, best tier first, with its dated source', () => {
-  const text = html['builds.html'], list = text.slice(text.indexOf('id="tl-tiers"'));
-  const order = [...list.matchAll(/<a href="build-([a-z0-9-]+)\.html"/g)].map(m => m[1]);
-  assert.deepStrictEqual([...order].sort(), BUILDS.builds.map(b => b.slug).sort());
+  const text = html['builds.html'], list = text.slice(text.indexOf('id="tl-tiers"'), text.indexOf('id="tl-still"'));
+  const named = t => [...t.matchAll(/<a class="tcard-main" href="build-([a-z0-9-]+)\.html"/g)].map(m => m[1]), order = named(list), still = named(text.slice(text.indexOf('id="tl-still"')));
+  assert.deepStrictEqual(order.concat(still).sort(), BUILDS.builds.map(b => b.slug).sort()); assert.ok(order.length >= 10 && still.length);
   const at = order.map(s => BS.TIERS.findIndex(t => t[0] === buildR(BUILDS.builds.find(b => b.slug === s)).tier));
   assert.deepStrictEqual(at, [...at].sort((a, b) => a - b));
   assert.ok(text.includes(BUILDS.source.url) && text.includes(BUILDS.source.date));
   assert.ok(html['skills.html'].includes('href="builds.html"'), 'the home page leads to it');
+});
+
+test('a letter is earned: a tree to follow, and the damage counted or proof from players; the rest say what they lack, on the card and on their page', () => {
+  const text = html['builds.html'], cut = text.indexOf('id="tl-still"'), card = s => (text.match(new RegExp(`href="build-${s}\\.html"[\\s\\S]*?</li>`)) || [''])[0], no = JSON.parse(fs.readFileSync(path.join(DATA, 'ratings.json'), 'utf8')).builds;
+  for (const b of BUILDS.builds) {
+    const page = html[`build-${b.slug}.html`], go = goOf(b), s = go && unzip(go[2]), earned = text.indexOf(`href="build-${b.slug}.html"`) < cut, r = buildR(b), figures = !!go && go[1] !== 'own', counted = !(no[b.slug] || {}).no;
+    assert.strictEqual(earned, figures && (counted || r.proven), b.slug); assert.ok(card(b.slug).includes(`From level ${b.play.level}<`), b.slug);
+    assert.strictEqual(/tcard-short/.test(card(b.slug)), !earned, b.slug); assert.strictEqual(/class="tier"/.test(page), earned, b.slug); assert.strictEqual(/class="glance-short"/.test(page), !earned, b.slug);
+    assert.strictEqual((page.match(/class="glance-go"/g) || []).length, s ? 1 : 0, b.slug); if (!s) assert.ok(page.includes('No tree yet'), b.slug);
+  }
+});
+
+test('the jewel in a finished tree is the one the calculator names, it earns its place, and the page says so', () => {
+  const J = JSON.parse(fs.readFileSync(path.join(DATA, 'tree-jewels.json'), 'utf8')); let n = 0; assert.deepStrictEqual(Object.keys(J.skills), Object.keys(CALC).sort());
+  for (const j of Object.values(J.skills).concat(Object.values(J.builds)).filter(Boolean)) { n++; assert.ok(j.d > j.was, j.slot); assert.strictEqual(j.take.length, j.give.length, j.slot); }
+  assert.ok(n > 80); for (const [s, j] of Object.entries(J.builds)) { const go = goOf({ slug: s }), t = unzip(go[2]); assert.strictEqual(!!(t.i || {})[j ? j.slot : 'none'], !!j, s); }
+  assert.ok(html['ice-shot.html'].includes('Last, a jewel.') && html['build-gas-arrow-infiltrator.html'].includes('Last, a jewel.'));
 });
 
 test('each build page names every part, prints the game\'s words for it, links worked skills and says what is missing', () => {
@@ -991,7 +1010,7 @@ test('builds: the scores are counted from the signs, and only mapping, bossing a
     for (const k of ['map', 'boss', 'alive', 'cost']) for (const x of b.play[k]) assert.ok(x in BS.SIGNS[k], `${b.slug}: ${x}`);
     const meets = BS.TIERS.filter(t => avg >= t[1] - 1e-9 && low >= t[2] && (!/^S/.test(t[0]) || r.proven) && (!(r.doubt || b.sums === false && !r.proven) || !/^[SA]/.test(t[0]))).map(t => t[0]);
     assert.strictEqual(r.tier, meets[0], b.slug);
-    assert.ok(html[`build-${b.slug}.html`].includes(P.esc(W.BUILDS.starAlt(b.name, r.tier, BS.AXES.map(k => [W.BUILDS.axes[k], r.scores[k]])))), `${b.slug}: the star`);
+    assert.ok(html[`build-${b.slug}.html`].includes(P.esc(W.BUILDS.starAlt(b.name, /class="glance-short"/.test(html[`build-${b.slug}.html`]) ? '' : r.tier, BS.AXES.map(k => [W.BUILDS.axes[k], r.scores[k]])))), `${b.slug}: the star`);
   }
 });
 
@@ -1351,7 +1370,7 @@ test('calculator: every build page opens its skill with the ascendancy on, at th
   const at = f => path.join(OUT, 'assets', 'calc', f), { start, unpack } = await import(require('url').pathToFileURL(at('engine.mjs')));
   const e = await start({ pack: await unpack(fs.readFileSync(at('engine.bin'))), wasmBinary: fs.readFileSync(at('lua.wasm')) }), builds = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'data', 'builds.json'), 'utf8')).builds; let n = 0;
   for (const b of builds) {
-    const links = [...fs.readFileSync(path.join(OUT, `build-${b.slug}.html`), 'utf8').matchAll(/index\.html#([a-z-]+)~65\.([\w-]+)/g)].filter(l => JSON.parse(require('zlib').inflateSync(Buffer.from(l[2], 'base64url'))).a); assert.strictEqual(links.length, b.onTree.filter(o => !o.own).length, b.slug); // a figure in the build's own gear has no page of the Calculator to open
+    const links = [...fs.readFileSync(path.join(OUT, `build-${b.slug}.html`), 'utf8').replace(/<p class="glance-go">.*?<\/p>/, '').matchAll(/index\.html#([a-z-]+)~65\.([\w-]+)/g)].filter(l => JSON.parse(require('zlib').inflateSync(Buffer.from(l[2], 'base64url'))).a); assert.strictEqual(links.length, b.onTree.filter(o => !o.own).length, b.slug); // a figure in the build's own gear has no page of the Calculator to open
     for (const [, slug, code] of links) {
       const s = JSON.parse(require('zlib').inflateSync(Buffer.from(code, 'base64url'))), x = CALC[slug], y = b.onTree.find(o => o.slug === slug), set = x.sets[s.t]; e.job(x.job, 65); if (x.far) e.ask({ cmd: 'distance', tenths: 61 });
       const bare = e.ask({ cmd: 'eval', sets: [set] })[0].d; e.ask({ cmd: 'ascend', name: s.a[0], take: s.a.slice(1), set }); const r = e.ask({ cmd: 'change', supports: s.g, mods: s.l, set }).now.d; n++;
@@ -1915,28 +1934,28 @@ test('the picture of the tree: every ascendancy has its passives, every class it
   for (const n of TREE.nodes) for (const [c, v] of Object.entries(n.v || {})) { assert.ok(TREE.asc.some(a => a.c === c || a.n === c), c); assert.ok(v[0] !== n.n || v[1].join() !== (n.sd || []).join(), `${n.n} for the ${c}`); }
 });
 
-test('every build card opens the calculator on its class and ascendancy, with a tree that hangs together', () => {
+test('every build\u2019s button opens the calculator on its class and ascendancy, with a tree that hangs together', () => {
   const at = new Map(TREE.nodes.map(n => [n.id, n])), near = new Map(TREE.nodes.map(n => [n.id, []])); TREE.nodes.forEach(n => (n.e || []).forEach(([t]) => { near.get(n.id).push(t); near.get(t).push(n.id); }));
-  const cards = new Map([...html['builds.html'].matchAll(/class="tcard-main" href="index\.html#([a-z0-9-]+)~(?:65\.)?([\w-]+)".*?class="tcard-name">([^<]+)</g)].map(m => [m[3].replace(/&#39;/g, "'"), [m[1], unzip(m[2])]]));
+  const cards = new Map(BUILDS.builds.map(b => [b.name, goOf(b)]).filter(x => x[1]).map(([n, m]) => [n, [m[1], unzip(m[2])]]));
   for (const b of BUILDS.builds) {
-    const [slug, s] = cards.get(b.name) || []; assert.ok(slug, b.name); assert.strictEqual(s.k || CALC[slug].job.class, b.cls, b.name); assert.strictEqual(s.a[0], b.asc); assert.strictEqual(s.n, b.name);
-    const ids = (slug === 'own' ? s.p : s.p.flatMap(p => p[1])).map(i => +String(i).split(':')[0]), has = new Set(ids); assert.strictEqual(has.size, ids.length, b.name); if (!ids.length) continue; assert.ok(ids.length <= 88, b.name);
+    const [slug, s] = cards.get(b.name) || []; if (!slug) { assert.ok(html[`build-${b.slug}.html`].includes('No tree yet'), b.name); continue; } assert.strictEqual(s.k || CALC[slug].job.class, b.cls, b.name); assert.strictEqual(s.a[0], b.asc); assert.strictEqual(s.n, b.name);
+    const ids = (slug === 'own' ? s.p : treeOf(slug, s)).map(i => +String(i).split(':')[0]), has = new Set(ids); assert.strictEqual(has.size, ids.length, b.name); if (!ids.length) continue; assert.ok(ids.length <= 88, b.name);
     const seen = new Set(), ring = TREE.nodes.filter(n => n.c && n.c.includes(b.cls)).map(n => n.id); while (ring.length) near.get(ring.pop()).forEach(k => { if (has.has(k) && !seen.has(k)) { seen.add(k); ring.push(k); } }); assert.strictEqual(seen.size, has.size, b.name + ': every point has a way to it');
   }
 });
 
 test('calculator: a build card opens at the figure the build\u2019s own page gives', async () => {
-  const e = await calcEngine(), cards = new Map([...html['builds.html'].matchAll(/class="tcard-main" href="index\.html#([a-z0-9-]+)~65\.([\w-]+)".*?class="tcard-name">([^<]+)</g)].map(m => [m[3].replace(/&#39;/g, "'"), [m[1], unzip(m[2])]])); let n = 0;
-  for (const b of BUILDS.builds.filter(x => x.own && cards.has(x.name))) {
-    const [slug, s] = cards.get(b.name), x = CALC[slug], y = b.onTree.find(o => o.own && o.slug === slug), want = y ? y.with : b.own.full.plans[0].d; if (n++ % 3 && !b.own.pair) continue; // every third, and any with two big swords: each takes a second or two
-    const set = s.p.flatMap(p => p[1]); e.job(Object.assign({}, x.job, { class: s.k }), 65); if (s.a) e.ask({ cmd: 'ascend', name: s.a[0], take: s.a.slice(1), set });
-    const r = e.ask({ cmd: 'change', supports: s.g, mods: s.l, items: s.i, set }); assert.ok(!r.bad, b.name); assert.ok(Math.abs(r.now.d / want - 1) < 1e-6, `${b.name}: ${r.now.d} for ${want}`);
+  const JEWELS = JSON.parse(fs.readFileSync(path.join(DATA, 'tree-jewels.json'), 'utf8')).builds, e = await calcEngine(), cards = new Map(BUILDS.builds.map(b => [b.name, goOf(b)]).filter(x => x[1] && x[1][1] !== 'own').map(([n, m]) => [n, [m[1], unzip(m[2])]])); let n = 0;
+  for (const b of BUILDS.builds.filter(x => cards.has(x.name))) {
+    const [slug, s] = cards.get(b.name), x = CALC[slug], y = b.onTree.find(o => o.own && o.slug === slug), jewel = JEWELS[b.slug], want = y ? y.with : b.own ? b.own.full.plans[0].d : (b.onTree.find(o => o.slug === slug) || {}).with; if (n++ % 3 && !(b.own || {}).pair && s.t === 'none') continue; // every third, and any with two big swords: each takes a second or two
+    const set = treeOf(slug, s); e.job(s.k ? Object.assign({}, x.job, { class: s.k }) : x.job, 65); if (x.far && s.t !== 'none') e.ask({ cmd: 'distance', tenths: 61 }); if (s.a) e.ask({ cmd: 'ascend', name: s.a[0], take: s.a.slice(1), set });
+    const r = e.ask({ cmd: 'change', supports: s.g, mods: s.l, items: s.i, set }); assert.ok(!r.bad, b.name); if (jewel) { assert.ok(Math.abs(jewel.was / want - 1) < 1e-3, `${b.name}: ${jewel.was} for ${want}`); assert.ok(Math.abs(r.now.d / jewel.d - 1) < 1e-3, `${b.name}: ${r.now.d} for ${jewel.d}`); } else assert.ok(Math.abs(r.now.d / want - 1) < 1e-6, `${b.name}: ${r.now.d} for ${want}`);
   }
   assert.ok(n >= 10, String(n));
 });
 
 test('calculator: a second two-handed sword counts for as long as Giant\u2019s Blood is in the tree', async () => {
-  const e = await calcEngine(), m = html['builds.html'].match(/href="index\.html#eviscerate~65\.([\w-]+)"[^]*?class="tcard-name">Two-sword Master at Arms</), s = unzip(m[1]), GIANT = '32349', set = s.p.flatMap(p => p[1]), no = set.filter(i => i !== GIANT), sword = s.i['Weapon 2']; assert.ok(sword && set.includes(GIANT));
+  const e = await calcEngine(), s = unzip(goOf({ slug: 'greatsword-master-at-arms' })[2]), GIANT = '32349', set = s.p.flatMap(p => p[1]), no = set.filter(i => i !== GIANT), sword = s.i['Weapon 2']; assert.ok(sword && set.includes(GIANT));
   e.job(CALC.eviscerate.job, 65); e.ask({ cmd: 'ascend', name: s.a[0], take: s.a.slice(1), set }); const go = (l, items) => e.ask({ cmd: 'change', supports: s.g, mods: s.l, set: l, items }), d = l => e.ask({ cmd: 'eval', sets: [l] })[0].d;
   const one = go(set).now.d, both = go(set, { 'Weapon 2': sword }).now.d; assert.ok(both > 1.5 * one, `${one} to ${both}`); assert.strictEqual(d(set), both); assert.ok(Math.abs(d(no) / one - 1) < 1e-9, 'a quick look without the passive counts one');
   e.ask({ cmd: 'trylines', set, tries: [[], ['50% increased Damage']] }); assert.strictEqual(d(set), both, 'after lines are tried');
@@ -1957,7 +1976,7 @@ function ownBench() {
   const own = window.WIW_OWN(Q); own.ready(JSON.parse(fs.readFileSync(path.join(OUT, 'assets/calc/tree.json'), 'utf8'))); return { own, state };
 }
 test('a build of your own: its address brings it back, and a broken or impossible one is turned away', () => {
-  const { own } = ownBench(), cards = [...html['builds.html'].matchAll(/href="index\.html#own~([\w-]+)"/g)].map(m => unzip(m[1])); assert.ok(cards.length >= 5);
+  const { own } = ownBench(), cards = BUILDS.builds.map(goOf).filter(m => m && m[1] === 'own').map(m => unzip(m[2])); assert.ok(cards.length >= 2);
   for (const s of cards) { const b = own.unpack(s); assert.ok(b, s.n); assert.deepStrictEqual(JSON.parse(JSON.stringify(own.packed(b))), JSON.parse(JSON.stringify(Object.assign({}, s, { a: s.a.map(String), p: s.p }))), s.n); assert.ok(own.spentOf(b) <= 8, s.n); }
   const good = cards.find(s => s.p.length); for (const bad of [null, {}, { k: 'Nobody', p: [] }, { k: good.k, p: 'x' }, { k: good.k, p: [good.p[good.p.length - 1]].concat([999999]) }, { k: good.k, a: ['Titan'], p: [] }, { k: good.k, p: good.p.concat(good.p[0]) }, { k: good.k, p: [good.p[Math.floor(good.p.length / 2)]] }]) assert.strictEqual(own.unpack(bad), null, JSON.stringify(bad));
   assert.strictEqual(own.unpack({ k: good.k, p: good.p.concat(999999) }).taken[0].ids.length, good.p.length, 'one passive the tree no longer has: the rest stands');

@@ -83,21 +83,23 @@ ${panel('c-gear', C.gear, `<div class="cx-paste"><label class="vh" for="c-item">
 }
 
 // a link that opens one of a worked skill's full trees, with these ascendancy passives taken if any, in the form the page itself uses for a changed build
-function openAt(calc, slug, tree, asc, ids, name) {
+function openAt(calc, slug, tree, asc, ids, name, more) {
   const x = calc[slug], L = x.job.levels['65'];
-  const s = { n: name, t: tree, p: [], a: asc ? [asc, ...ids.map(String)] : undefined, g: x.job.steps.filter(y => y.kind === 'support').map(y => y.name).slice(0, 5), i: {}, l: [...(L.mods || []), '+135% to all Elemental Resistances'] };
+  const s = { n: name, t: tree, p: [], a: asc ? [asc, ...ids.map(String)] : undefined, g: x.job.steps.filter(y => y.kind === 'support').map(y => y.name).slice(0, 5), i: {}, l: [...(L.mods || []), '+135% to all Elemental Resistances'] }; Object.assign(s, more || {});
   return `index.html#${slug}~65.${zlib.deflateSync(JSON.stringify(s)).toString('base64url')}`;
 }
 
 // a link that opens the calculator on a whole build: its class, its ascendancy, its tree and its gems. Without a full tree of ours for it, on its class and ascendancy
 const packed = s => zlib.deflateSync(JSON.stringify(s)).toString('base64url');
 function openBuild(b, site) {
+  const J = site.treeJewels && site.treeJewels.builds[b.slug]; // the finished tree holds the jewel the calculator would name for it
+  const jewelIn = J ? { [J.slot]: ['Rarity: MAGIC', J.name, 'Implicits: 0', ...J.lines].join('\n') } : {}, withJewel = l => J ? l.filter(i => !J.give.includes(String(i))).concat(J.take) : l;
   const by = name => { for (const l of [site.calc, site.others]) for (const k of Object.keys(l)) if (l[k].name === name) return [k, l[k]]; return null; };
   const on = b.onTree || [], best = on.find(x => x.name === b.play.main) || on[0], plan = site.plans[b.slug] || site.plans[{ 'squire-knight': 'squire-tree', 'demon-magus-infernalist': 'magus-tree' }[b.slug]], asc = site.treeMap.asc.findIndex(a => a.n === b.asc), twin = site.treeMap.nodes.some(n => n.a === asc) ? asc : site.treeMap.asc.findIndex(a => a.x === site.treeMap.asc[asc].x);
   const ids = best && !(best.name !== b.play.main && plan) ? best.ids.map(String) : b.nodes.map(x => site.treeMap.nodes.find(n => n.a === twin && !n.o && (n.n === x.name || n.v && n.v[b.asc] && n.v[b.asc][0] === x.name))).filter(Boolean).map(n => String(n.id));
   const main = by(b.play.main), a = [b.asc, ...ids];
-  if (main && plan) { const L = main[1].job.levels['65'], mine = site.wears[b.slug] || {}, i = Object.fromEntries(Object.entries(mine).filter(([k, raw]) => (L.items || {})[k] !== raw)), own = main[1].job.steps ? main[1].job.steps.filter(y => y.kind === 'support').map(y => y.name) : []; return `index.html#${main[0]}~65.${packed({ k: b.cls, n: b.name, t: 'none', p: [[b.name, plan.map(String)]], a, g: (b.play.gems.length ? b.play.gems : own).slice(0, 5), i, l: [...(L.mods || []), '+135% to all Elemental Resistances'] })}`; }
-  const slug = best && site.calc[best.slug] && site.calc[best.slug].job.class === b.cls ? best.slug : ''; if (slug) return openAt(site.calc, slug, 'hard', b.asc, best.ids, b.name);
+  if (main && plan) { const L = main[1].job.levels['65'], mine = site.wears[b.slug] || {}, i = Object.fromEntries(Object.entries(mine).filter(([k, raw]) => (L.items || {})[k] !== raw)), own = main[1].job.steps ? main[1].job.steps.filter(y => y.kind === 'support').map(y => y.name) : []; return `index.html#${main[0]}~65.${packed({ k: b.cls, n: b.name, t: 'none', p: [[b.name, withJewel(plan.map(String))]], a, g: (b.play.gems.length ? b.play.gems : own).slice(0, 5), i: Object.assign(i, jewelIn), l: [...(L.mods || []), '+135% to all Elemental Resistances'] })}`; }
+  const slug = best && site.calc[best.slug] && site.calc[best.slug].job.class === b.cls ? best.slug : ''; if (slug) return openAt(site.calc, slug, 'hard', b.asc, best.ids, b.name, J && { c: J.give, p: J.take.length ? [[J.name, J.take]] : [], i: jewelIn });
   return `index.html#own~${packed({ k: b.cls, a, p: (plan || []).map(String), n: b.name, m: [b.play.main, main ? 1 : 0] })}`;
 }
 module.exports = { calcPage, openAt, openBuild };

@@ -1154,23 +1154,31 @@
     doc.addEventListener('click', function () { window.setTimeout(measure, 0); });
   }
 
-  // The tier list, sorted by one of the five scores instead of by tier.
+  // The list of builds or skills, sorted by one of the five scores instead of by tier, and narrowed to a class.
   function setUpTiers() {
-    var by = $('.tl-by'), flat = doc.getElementById('tl-flat'), tiers = doc.getElementById('tl-tiers');
+    var by = $('.tl-by:not(.tl-cls)'), cls = $('.tl-cls'), flat = doc.getElementById('tl-flat'), tiers = doc.getElementById('tl-tiers');
     if (!by || !flat || !tiers) return;
     var cards = $$('.tcard', tiers).map(function (c) { return { el: c, home: c.parentNode, score: $('.tcard-s', c), tier: $('.tcard-s', c).textContent }; });
+    function press(group, b) { $$('button', group).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); }
     by.hidden = false;
     by.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
-      var k = b.getAttribute('data-by'), all = k === 'all';
-      $$('button', by).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      var k = b.getAttribute('data-by'), all = k === 'all'; press(by, b);
       var list = all ? cards : cards.slice().sort(function (x, y) { return y.el.getAttribute('data-' + k) - x.el.getAttribute('data-' + k); });
       list.forEach(function (c) {
-        (all ? c.home : flat.firstElementChild).appendChild(c.el);
+        (all ? c.home : $('.tcards', flat)).appendChild(c.el);
         c.score.textContent = '';
         c.score.appendChild(el(all ? 'span' : 'b', null, all ? c.tier : String(c.el.getAttribute('data-' + k))));
       });
       flat.hidden = all; tiers.hidden = !all;
+    });
+    if (!cls) return;
+    cls.hidden = false;
+    cls.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      var c = b.getAttribute('data-cls'); press(cls, b);
+      $$('.tcard').forEach(function (x) { x.hidden = !!c && x.getAttribute('data-cls') !== c; });
+      $$('.tl-tier').forEach(function (s) { if (s !== flat) s.hidden = !$('.tcard:not([hidden])', s) && !!$('.tcard', s); });
     });
   }
 

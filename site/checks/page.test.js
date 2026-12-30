@@ -153,8 +153,13 @@ it('the gold stars are the few that help most, move with the goal, and can be hi
   await v.p.click('[data-k="gold-off"]'); assert.doesNotMatch(await alt(), /Gold stars/); await v.p.click('[data-k="gold-all"]'); await starred(); assert.strictEqual(await v.p.getAttribute('[data-k="gold-all"]', 'aria-pressed'), 'true'); assert.deepStrictEqual(v.wrong, []); await v.end();
 });
 
-it('a build card that opens without a tree or without figures says so', async () => {
-  const v = await visit('builds.html'); const l = await v.p.evaluate(() => Array.from(document.querySelectorAll('.tcard')).map(c => ({ own: /#own~/.test(c.querySelector('.tcard-main').getAttribute('href')), says: (c.querySelector('.tcard-short') || {}).textContent || '' }))); assert.ok(l.filter(c => c.own).length >= 5); for (const c of l) assert.strictEqual(!!c.says, c.own); assert.deepStrictEqual(v.wrong, []); await v.end();
+it('the builds narrow to a class and sort by a score, and only one with its letter is sorted', async () => {
+  const v = await visit('builds.html'), seen = () => v.p.evaluate(() => Array.from(document.querySelectorAll('.tcard')).filter(c => c.offsetParent).map(c => [c.dataset.cls, +c.dataset.boss, !!c.closest('.tl-still')])), heads = () => v.p.evaluate(() => Array.from(document.querySelectorAll('.tl-tier h2')).filter(h => h.offsetParent).map(h => h.textContent));
+  const all = await seen(); assert.ok(all.length >= 28); await v.p.click('.tl-cls [data-cls="Duelist"]'); const few = await seen(); assert.ok(few.length >= 3 && few.length < all.length && few.every(c => c[0] === 'Duelist')); await v.p.click('.tl-cls [data-cls="Huntress"]'); assert.deepStrictEqual(await heads(), ['Still working on'], 'a letter with nothing under it goes');
+  await v.p.click('.tl-cls [data-cls=""]'); await v.p.click('.tl-by [data-by="boss"]'); const l = (await seen()).filter(c => !c[2]).map(c => c[1]); assert.deepStrictEqual(l, l.slice().sort((a, b) => b - a)); assert.strictEqual((await seen()).length, all.length); await v.p.click('.tl-cls [data-cls="Witch"]'); assert.ok((await seen()).every(c => c[0] === 'Witch'));
+  // the corner names stand clear of the words beside them
+  await v.p.click('.tl-by [data-by="all"]'); await v.p.click('.tl-cls [data-cls=""]'); const out = await v.p.evaluate(() => Array.from(document.querySelectorAll('.tcard')).filter(c => { const s = c.querySelector('.star').getBoundingClientRect(); return Array.from(c.querySelectorAll('.star-tag')).some(t => { const r = t.getBoundingClientRect(); return r.right > s.right + 0.5 || r.left < s.left - 0.5 || r.top < s.top - 0.5 || r.bottom > s.bottom + 0.5; }); }).length); assert.strictEqual(out, 0);
+  await v.p.click('.tcard-main'); await v.p.waitForURL(/build-/); await v.p.click('.glance-go a'); await v.ready(); assert.match(await v.p.textContent('#c-points'), /^88 of 88/); assert.deepStrictEqual(v.wrong, []); await v.end();
 });
 
 it('an item you already wear is not offered again', async () => {
@@ -220,6 +225,11 @@ it('a jewel worth looking for is named with its lines, and using it spends no po
   await v.p.reload(); await v.ready(); assert.strictEqual((await v.says()).damage, b.damage, 'a link keeps it'); assert.deepStrictEqual(v.wrong, []); await v.end();
 });
 
+it('a point given back for a jewel takes nothing else with it, where the rest hangs from the socket', async () => {
+  const v = await visit('index.html#blood-hunt'); await v.ready(); const a = await v.says(), n = s => +s.replace(/\D/g, ''); await v.p.waitForFunction(() => { const b = document.querySelector('[data-k=help-later]'); if (b && b.getAttribute('aria-expanded') !== 'true') b.click(); return !!document.querySelector('#c-helps .cx-help.is-jewel:not(.is-old)'); }, null, { timeout: LONG });
+  await v.p.evaluate(() => document.querySelector('#c-helps .cx-help.is-jewel:not(.is-old) .cx-act').click()); await v.p.waitForFunction(h => location.hash !== h && !document.getElementById('calc').classList.contains('is-busy'), a.hash); assert.match(await v.p.textContent('#c-points'), /^88 of 88/); const b = await v.says(); assert.ok(n(b.damage) > n(a.damage), `${a.damage} to ${b.damage}`); assert.deepStrictEqual(v.wrong, []); await v.end();
+});
+
 it('the damage opens to what is left of it on an enemy that resists it, only for those who ask', async () => {
   const v = await visit('index.html#essence-drain'); await v.ready(); await v.p.click('#fig-d'); await v.p.waitForSelector('[data-k=fig-resist]', { timeout: LONG }); assert.strictEqual(await v.p.$$eval('#c-figs .cx-hits li', l => l.length), 0, 'shut until asked'); await v.p.click('[data-k=fig-resist]'); await v.p.waitForSelector('#c-figs .cx-hits li');
   const l = await v.p.$$eval('#c-figs .cx-hits li b', l => l.map(b => +b.textContent.replace(/\D/g, ''))); assert.strictEqual(l.length, 4); assert.ok(l[0] > l[1] && l[1] > l[2] && l[2] > l[3] && l[3] > 0, l.join()); assert.deepStrictEqual(v.wrong, []); await v.end();
@@ -239,7 +249,7 @@ it('a build at a lower level is a path to follow: you take the points, other gea
 });
 
 it('a picked build puts its own items aside while you level, and brings them back with the change', async () => {
-  const v = await visit('builds.html'), to = await v.p.evaluate(() => Array.from(document.querySelectorAll('.tcard')).find(c => /Agnar/.test(c.textContent)).querySelector('.tcard-main').getAttribute('href')); await v.p.goto(base + to); await v.ready('Eviscerate'); const full = await v.says();
+  const v = await visit('build-agnar-assassin.html'), to = await v.p.getAttribute('.glance-go a', 'href'); await v.p.goto(base + to); await v.ready('Eviscerate'); const full = await v.says();
   await atLevel(v, 24); await found(v, 'ahead'); assert.strictEqual(await points(v), 0); assert.ok(!/The Pandemonius/.test(await v.p.textContent('#c-gear')), 'an amulet for later is not worn yet'); const low = await v.says(); assert.notStrictEqual(low.damage, full.damage);
   await atLevel(v, 80); await v.p.waitForFunction(() => /^88/.test(document.getElementById('c-points').textContent)); assert.match(await v.p.textContent('#c-gear'), /The Pandemonius/, 'nothing was taken, so the whole build is back'); assert.deepStrictEqual(v.wrong, []); await v.end();
 });

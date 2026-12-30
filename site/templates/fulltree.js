@@ -40,7 +40,14 @@ ${order(page, plan, ctx, say)}
 <p class="ft-file"><a class="btn" href="planner/${esc(plan.file)}" download>${esc(F.file)}</a></p>`;
 }
 
-// page.full comes from tools/make-pages.py. o.build: the panel stands on a build's page, away from the steps.
+// The jewel the calculator itself names for a finished tree, and what it does there: tools/tree-jewels.mjs. kind: 'skills' or 'builds'.
+function jewelOf(kind, slug, site) {
+  const j = site.treeJewels && site.treeJewels[kind][slug]; if (!j) return null;
+  const at = id => site.treeMap.nodes.find(n => n.id === +String(id).split(':')[0]);
+  return { was: j.was, text: F.ownJewel(j.name, j.lines, Array.from(new Set(j.give.map(i => at(i).n))), P.dmg(j.was), P.dmg(j.d)) };
+}
+
+// o.jewel: that jewel. page.full comes from tools/make-pages.py. o.build: the panel stands on a build's page, away from the steps.
 function fullPanel(page, ctx, o) {
   const f = page.full;
   if (!f) return '';
@@ -62,6 +69,7 @@ ${table}
 <p class="panel-line">${esc(F.gear(f.gear.life, f.gear.mana))}</p>
 ${backdrop(f.plans.map(p => p.tree), 'ft-back')}
 ${body(page, hard, ctx)}
+${o && o.jewel ? `<div class="sure"><p>${P.rich(o.jewel.text, ctx)}</p></div>` : ''}
 ${jewel ? '' : `<div class="sure"><p>${P.rich(F.noJewel, ctx)}</p></div>`}
 ${f.keys.length ? `<div class="sure">${f.keys.map(k => `<p>${P.rich(F.keys[k.name](Object.assign({}, k, { d: k.d.map(P.dmg), hit: k.hit.map(P.num) })), ctx)}</p>`).join('')}</div>` : ''}
 ${more}
@@ -91,4 +99,4 @@ ${more}
 </section>`;
 }
 
-module.exports = { fullPanel, setupTree };
+module.exports = { fullPanel, jewelOf, setupTree };

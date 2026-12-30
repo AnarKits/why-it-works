@@ -312,7 +312,7 @@ const NOT_FOUND = {
 };
 // The list of builds and the page of each build (writing.md 12).
 const BUILDS = {
-  about: 'How it plays and what to wear', noTree: 'No tree yet', noFigures: 'No figures yet',
+  noTree: 'No tree yet', noFigures: 'No figures yet', halfCounted: 'Most of its damage isn\u2019t counted yet', still2: 'Still working on', everyClass: 'Every class', openTree: 'Open this tree', fromLevel: n => `From level ${n}`,
   wearHead: s => `What to wear for ${s}`,
   title: 'Builds',
   jewelsLink: 'Jewels that skip the path',
@@ -330,7 +330,7 @@ const BUILDS = {
   arrives: (n, lv) => `${n} from level ${lv}`,
   later: list => `${list} after your first 8 ascendancy points`,
   still: list => `${list.join(' and ')} ${list.length > 1 ? 'add' : 'adds'} nothing to the damage we count.`,
-  noFigure: 'Not worked out, so no higher than B',
+  noFigure: 'Not worked out yet',
   secondSlot: 'Second slot',
   sameAgain: 'The same again',
   keystone: 'Keystone',
@@ -350,7 +350,7 @@ const BUILDS = {
   link: 'Builds',
   lead: 'What people play in 1.0, by how well it clears, kills bosses and stays alive.',
   axes: { map: 'Mapping', boss: 'Bossing', alive: 'Survival', ease: 'Easy', cost: 'Cheap' },
-  starAlt: (name, t, list) => `${name}, tier ${t}. ${list.map(([a, n]) => `${a} ${n}`).join(', ')}. Each out of 10.`,
+  starAlt: (name, t, list) => `${name}${t ? `, tier ${t}` : ''}. ${list.map(([a, n]) => `${a} ${n}`).join(', ')}. Each out of 10.`,
   source: (date, n) => `Shares are of ${n} trade characters on ${date}.`,
   share: (pct, asc) => `${pct}% play ${asc}`,
   shareNote: plural => `share of ${plural}`,
@@ -409,6 +409,8 @@ const FULL = {
   jewelLives: n => `It adds no damage worth having here. You live through a Physical hit ${n}% bigger.`,
   noJewel: 'We tried {w:From Nothing} and {w:Controlled Metamorphosis} in this tree too. None we tried came out more than 2% better.',
   toughJewel: (name, what, d, was) => `In this sturdier tree {w:${name}}${name === 'From Nothing' ? ` (the one that names ${what})` : ''} does better than no jewel, counting staying alive: ${d} damage against ${was}, and harder to kill.`,
+  // the jewel the calculator names for this very tree (data/tree-jewels.json)
+  ownJewel: (name, lines, give, was, d) => `Last, a jewel. ${/^[AEIOU]/.test(name) ? 'An' : 'A'} ${name} with ${lines.join(' and ')}, in the jewel socket${give.length ? ` in place of ${give.join(', ').replace(/, ([^,]*)$/, ' and $1')}` : ''}: ${was} to ${d} damage a second, at its lowest rolls.`,
   drop: 'It drops from one boss, The King in the Mists, so you may not have it by level 65.',
   pick: list => `Some passives let you pick +5 to one attribute. Pick ${list.map(([a, k]) => `${a} on ${k}`).join(', ').replace(/, ([^,]*)$/, ' and $1')}. Use any of them for each.`,
   pickAll: a => `Some passives let you pick +5 to one attribute. Pick ${a} on all of them.`,
@@ -573,7 +575,7 @@ const RATE = {
     '**Bossing** goes up for a burst, for damage that carries on while you dodge, and for making the boss take more. It goes down for gaps between bursts and for a slow build-up.',
     '**Survival** goes up for a big pool, for Armour or Block, for healing as you fight, and for enemies kept away from you. It goes up or down with how the build does in Hardcore, where we could read that.',
     `**S asks for proof.** At least ${S.PLAYED}% of players must be on that ascendancy, and as many of its players must reach level 97 as in other builds. If fewer do, and it does no better in Hardcore, it stays at B or below.`,
-    '**A asks for a reason to believe it.** Either we could count its damage, or it has the proof that S asks for. Otherwise it stays at B or below.',
+    '**A letter has to be earned.** A build needs a tree you can follow, and either most of its damage counted or the proof that S asks for. The rest are listed as \u201cStill working on\u201d.',
     `${S.TIERS.filter(t => t[1]).map(t => `${t[0]}: ${t[1]} on average, none under ${t[2]}`).join('. ')}. D is the rest.`,
     'The signs are our reading of guides, the game’s text and what players run. Most of our scores match the guides’ own ratings, because we had read them first.',
   ],

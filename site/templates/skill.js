@@ -14,7 +14,7 @@
 const W = require('./words');
 const P = require('./parts');
 const { treePanel } = require('./tree');
-const { fullPanel } = require('./fulltree');
+const { fullPanel, jewelOf } = require('./fulltree');
 const { starPanel } = require('./star');
 const { rate } = require('../static/rate');
 
@@ -402,7 +402,8 @@ function skillPage(page, site) {
 
   const ends = endsPanel(page, ctx);
   const tree = treePanel(page, ctx, W.pointsInAll(P.num((page.byLevel[top].totals || {}).points || 0)));
-  const full = fullPanel(page, ctx);
+  // only where the calculator stands on the very tree drawn here
+  const J = jewelOf('skills', page.slug, site), full = fullPanel(page, ctx, { jewel: J && page.full && Math.abs(page.full.plans[0].d / J.was - 1) < 0.002 ? J : null });
   const plays = playsPanel(page, ctx);
   const rated = site && site.ratings && site.ratings.skills[page.slug], star = rated ? starPanel(page.name, rated, { calc: page.slug, jobs: site.calc }) : '';
 
