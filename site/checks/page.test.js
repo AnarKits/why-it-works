@@ -41,7 +41,7 @@ const CODE = () => fs.readFileSync(path.join(ROOT, 'site', 'test', 'own-characte
 
 it('the calculator still gives the figures it gave, and a link brings the same build back', async () => {
   const v = await visit('index.html#lightning-arrow~41.'); await v.ready('Lightning Arrow'); const a = await v.says();
-  assert.strictEqual(a.damage, '1,619', 'Lightning Arrow at level 41, against a boss of level 38'); assert.strictEqual(a.level, '41');
+  assert.strictEqual(a.damage, '1,695', 'Lightning Arrow at level 41, against a boss of level 38'); assert.strictEqual(a.level, '41');
   await v.p.click('#c-pass-on .own-act'); await v.ready(); const b = await v.says(); assert.notStrictEqual(b.damage, a.damage, 'a passive given back changes the damage'); assert.notStrictEqual(b.hash, a.hash);
   await v.p.reload(); await v.ready(); assert.deepStrictEqual(await v.says(), b, 'the link holds the change');
   assert.deepStrictEqual(v.wrong, []); await v.end();
@@ -57,7 +57,7 @@ it('a pasted character takes the place of a build, and Undo brings the build bac
   const v = await visit('index.html#lightning-arrow~41.'); await v.ready('Lightning Arrow'); await v.p.click('#c-pass-on .own-act'); await v.ready(); const a = await v.says();
   await v.p.evaluate(t => { document.getElementById('c-code').value = t; document.getElementById('c-load').click(); }, CODE()); await v.p.waitForFunction(() => !document.getElementById('c-own').hidden); await v.ready(); const b = await v.says(); assert.notStrictEqual(b.name + b.damage, a.name + a.damage);
   await v.undo(a.name); assert.deepStrictEqual(await v.says(), a);
-  await v.undo(a.name); assert.strictEqual((await v.says()).damage, '1,619', 'and the steps before it are still there'); assert.deepStrictEqual(v.wrong, []); await v.end();
+  await v.undo(a.name); assert.strictEqual((await v.says()).damage, '1,695', 'and the steps before it are still there'); assert.deepStrictEqual(v.wrong, []); await v.end();
 });
 
 it('a skill chosen beside a pasted character, and Undo brings the character back', async () => {
@@ -108,8 +108,8 @@ const helps = v => v.p.evaluate(() => Array.from(document.querySelectorAll('#c-h
 const settled = v => v.p.waitForFunction(() => { const s = document.getElementById('c-still').textContent; return !document.getElementById('calc').classList.contains('is-busy') && s && !/^Still/.test(s); }, null, { timeout: LONG });
 
 it('the advice puts what you can use first, and folds the rest with what is missing', async () => {
-  const v = await visit('index.html#comet~14.'); await v.ready('Comet'); await settled(v); const l = await helps(v), cut = l.findIndex(x => /not usable yet/i.test(x)); assert.ok(cut > 0 && cut <= 3, 'three at most, and the rest folded: ' + l.join(' // ')); assert.ok(!l.slice(0, cut).some(x => /more than you have/.test(x)), 'none of the first ones asks for more than you have');
-  await v.p.click('[data-k="help-later"]'); await v.p.waitForFunction(() => (document.querySelector('[data-k="help-later"]') || { getAttribute: () => '' }).getAttribute('aria-expanded') === 'true'); const all = await helps(v); const no = all.slice(cut + 1).map(x => /more than you have/.test(x)); assert.ok(no.includes(true) && !no.slice(no.indexOf(true)).includes(false), 'what you can’t use yet comes last: ' + all.slice(cut + 1).join(' // ')); assert.ok(all.some(x => /\d+ Spirit more than you have/.test(x)), 'Spirit is named'); assert.deepStrictEqual(v.wrong, []); await v.end();
+  const v = await visit('index.html#lightning-arrow~41.'); await v.ready('Lightning Arrow'); await settled(v); const l = await helps(v), cut = l.findIndex(x => /not usable yet/i.test(x)); assert.ok(cut > 0 && cut <= 3, 'three at most, and the rest folded: ' + l.join(' // ')); assert.ok(!l.slice(0, cut).some(x => /more than you have/.test(x)), 'none of the first ones asks for more than you have');
+  await v.p.click('[data-k="help-later"]'); await v.p.waitForFunction(() => (document.querySelector('[data-k="help-later"]') || { getAttribute: () => '' }).getAttribute('aria-expanded') === 'true'); const all = await helps(v); const no = all.slice(cut + 1).map(x => /more than you have/.test(x)); assert.ok(no.includes(true) && !no.slice(no.indexOf(true)).includes(false), 'what you can’t use yet comes last: ' + all.slice(cut + 1).join(' // ')); assert.ok(all.some(x => /\d+ (Spirit|Intelligence) more than you have/.test(x)), 'what is missing is named'); assert.deepStrictEqual(v.wrong, []); await v.end();
 });
 
 it('Resistances far too low are the first advice, also while you look at damage', async () => {
@@ -142,6 +142,29 @@ it('the search on the items page finds the items we have worked out', async () =
 
 it('the full tree on a phone says what is left to spend, and has an Undo', async () => {
   const v = await visit('index.html#lightning-arrow~41.', { width: 390, height: 844 }); await v.ready('Lightning Arrow'); await v.p.evaluate(() => document.querySelector('#c-pass-on .own-act').click()); await v.ready(); const n = await taken(v); await v.p.evaluate(() => document.getElementById('c-map-open').click()); assert.match(await v.p.innerText('#c-map-sum'), /\d+ of \d+/); await v.p.click('[data-k="map-undo"]'); await v.p.waitForFunction(t => document.getElementById('c-pass-n').textContent !== t, n); assert.deepStrictEqual(v.wrong, []); await v.end();
+});
+
+it('the gold line stays while you walk it, a press on it follows it, and the card says where it leads', async () => {
+  const v = await visit('index.html#viper-strike'); await v.ready('Viper Strike'); await atLevel(v, 16); await found(v, '^19 to take next'); const way = () => v.p.evaluate(() => (/The path ahead: (.*)\.$/.exec(document.querySelector('#c-map canvas').getAttribute('aria-label')) || [])[1] || ''), stops = (await way()).split(', '); assert.ok(stops.length >= 3, stops.join());
+  await v.p.fill('#c-hunt', stops[1]); await v.p.press('#c-hunt', 'Enter'); await v.p.waitForTimeout(600); const n = +(/\d+/.exec(await v.p.textContent('#c-node .is-main')) || [1])[0];
+  // from here the row is looked at in every frame: it must never go, and the page must not jump
+  await v.p.evaluate(() => { window.seen = []; const p = document.getElementById('c-path'), c = document.querySelector('#c-map canvas'), look = () => { window.seen.push([p.hidden ? '' : p.textContent, Math.round(c.getBoundingClientRect().top + scrollY)]); window.raf = requestAnimationFrame(look); }; look(); });
+  await v.p.click('#c-node .is-main'); assert.ok(await v.p.isHidden('#c-node'), 'the card is out of the way'); await v.p.waitForFunction(k => +(/^\d+/.exec(document.getElementById('c-points').textContent) || [0])[0] === k, n); await v.ready(); await v.p.waitForTimeout(1500);
+  const seen = await v.p.evaluate(() => { cancelAnimationFrame(window.raf); return window.seen; }), said = [...new Set(seen.map(x => x[0]))]; assert.deepStrictEqual(said, ['19 to take next', `${19 - n} to take next`], 'the rest of the line is there at once'); assert.strictEqual(new Set(seen.map(x => x[1])).size, 1, 'the tree does not move under your hand');
+  assert.deepStrictEqual((await way()).split(', '), stops.slice(2), 'and it goes on where it went'); assert.strictEqual(await v.p.evaluate(() => document.activeElement.tagName), 'CANVAS'); assert.deepStrictEqual(v.wrong, []); await v.end();
+});
+
+it('before a skill is picked you can say your level and press a class name on the tree', async () => {
+  const v = await visit('index.html'); await v.p.waitForFunction(() => document.querySelectorAll('#c-who option').length > 20 && document.querySelector('#c-map canvas').width > 300); await v.p.waitForTimeout(800); const r = await v.p.evaluate(() => { const b = document.querySelector('#c-map canvas').getBoundingClientRect(); return [b.left, b.top, b.width, b.height]; });
+  let hit = null; for (let g = -60; g < 60 && !hit; g += 3) { const x = r[0] + r[2] / 2 + Math.cos(g * Math.PI / 180) * r[3] * 0.335, y = r[1] + r[3] / 2 + Math.sin(g * Math.PI / 180) * r[3] * 0.335; await v.p.mouse.move(x, y); if (await v.p.evaluate(() => document.querySelector('#c-map canvas').style.cursor === 'pointer')) { await v.p.mouse.click(x, y); hit = await v.p.inputValue('#c-who'); } }
+  assert.match(hit || '', /^\w+\|None$/, 'a class name can be pressed'); await v.p.fill('#c-who-level', '20'); await v.p.press('#c-who-level', 'Tab'); assert.match(await v.p.textContent('#c-who-info'), /0 of 23 passive points/); await v.p.fill('#c-skill', 'Comet'); await v.p.press('#c-skill', 'Enter'); await v.ready('Comet'); assert.strictEqual((await v.says()).level, '20', 'the level you said is the level it opens at'); assert.deepStrictEqual(v.wrong, []); await v.end();
+});
+
+it('a passive taken in the list under the tree costs what it says, you go on typing there, and a new level keeps your undo', async () => {
+  const v = await visit('index.html#viper-strike'); await v.ready('Viper Strike'); await atLevel(v, 16); await found(v, '^19 to take next'); assert.strictEqual(await v.p.textContent('#c-state'), '', 'a new level says nothing when nothing of yours was at stake');
+  const last = await v.p.evaluate(() => /The path ahead: (.*)\.$/.exec(document.querySelector('#c-map canvas').getAttribute('aria-label'))[1].split(', ').pop()); await v.p.fill('#c-pass-find', last); const n = +(/\d+/.exec(await v.p.textContent('#c-pass-hits .own-act')) || [1])[0]; await v.p.press('#c-pass-find', 'Enter');
+  await v.p.waitForFunction(k => +(/^\d+/.exec(document.getElementById('c-points').textContent) || [0])[0] === k, n); await v.ready(); assert.strictEqual(await v.p.evaluate(() => document.activeElement.id), 'c-pass-find');
+  await atLevel(v, 18); assert.strictEqual(await v.p.evaluate(() => +(/^\d+/.exec(document.getElementById('c-points').textContent) || [0])[0]), n); await v.p.click('#c-undo'); await v.p.waitForFunction(() => /^0/.test(document.getElementById('c-points').textContent)); assert.strictEqual((await v.says()).level, '18'); assert.deepStrictEqual(v.wrong, []); await v.end();
 });
 
 const PHONE = { width: 390, height: 844, touch: true }, spent = v => v.p.evaluate(() => +document.getElementById('c-map-sum').textContent.match(/(\d+) of/)[1]), mid = v => v.p.evaluate(() => { const r = document.querySelector('#c-map canvas').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
@@ -217,7 +240,7 @@ it('the menu never runs under the search box', async () => {
 const RING = 'Item Class: Rings\nRarity: Rare\nDoom Loop\nIron Ring\n--------\nItem Level: 60\n--------\n+25% to Fire Resistance\n+20% to Cold Resistance\n+20% to Lightning Resistance\n';
 const paste = (v, t) => v.p.evaluate(x => { const i = document.getElementById('c-item'); i.value = x; i.dispatchEvent(new Event('input', { bubbles: true })); }, t);
 it('a ring with Resistances is worth something in the campaign, and the page says once what it guessed', async () => {
-  const v = await visit('index.html#lightning-arrow~41.'); await v.ready('Lightning Arrow'); assert.strictEqual((await v.says()).damage, '1,619');
+  const v = await visit('index.html#lightning-arrow~41.'); await v.ready('Lightning Arrow'); assert.strictEqual((await v.says()).damage, '1,695');
   const g = await v.p.evaluate(() => ({ guess: document.querySelectorAll('#c-gears .is-guess').length, said: (document.getElementById('calc').innerText.match(/our guess/g) || []).length, boxes: document.getElementById('c-as').textContent })); assert.ok(g.guess >= 8, `${g.guess} pieces are marked`); assert.strictEqual(g.said, 1); assert.doesNotMatch(g.boxes, /Your (other )?gear .*(Life|Fire)/);
   await paste(v, RING); await v.p.waitForFunction(() => document.querySelector('#c-weigh .cx-tryline .is-gain'), null, { timeout: LONG }); assert.match(await v.p.textContent('#c-weigh .cx-tryline'), /\+/); assert.deepStrictEqual(v.wrong, []); await v.end();
 });
@@ -282,16 +305,16 @@ const path2 = v => v.p.evaluate(() => { const p = document.getElementById('c-pat
 const atLevel = async (v, n) => { await v.p.evaluate(k => { const f = document.getElementById('c-level'); f.value = k; f.dispatchEvent(new Event('change')); }, n); await v.p.waitForFunction(k => !document.getElementById('calc').classList.contains('is-busy') && location.hash.includes('~' + k + '.'), n); await v.ready(); };
 
 it('a build at a lower level is a path to follow: you take the points, other gear bends it, and at the end it shows what to change', async () => {
-  const v = await visit('index.html#comet'); await v.ready('Comet'); const full = await v.says(); assert.strictEqual(await path2(v), '', 'nothing ahead of a finished tree'); await atLevel(v, 24); await found(v, '^27 points ahead'); assert.strictEqual(await points(v), 0, 'no point is taken for you');
-  const way = () => v.p.evaluate(() => (/The path ahead: (.*)\.$/.exec(document.querySelector('#c-map canvas').getAttribute('aria-label')) || [])[1] || ''), plain = await way(); assert.ok(plain.split(', ').length > 2, plain); await v.p.evaluate(() => { document.getElementById('c-line').value = '400% increased Spell Damage'; document.getElementById('c-add').click(); }); await v.p.waitForFunction(w => { const l = document.querySelector('#c-map canvas').getAttribute('aria-label'); return !document.getElementById('calc').classList.contains('is-busy') && /The path ahead: /.test(l) && !l.includes(w); }, 'The path ahead: ' + plain); assert.notStrictEqual(await way(), plain, 'gear full of spell damage makes other passives worth more'); await v.undo('Comet'); await found(v, '^27 points ahead');
-  await v.p.fill('#c-hunt', 'Raw Power'); await v.p.press('#c-hunt', 'Enter'); await v.p.click('#c-node .is-main'); await v.p.waitForFunction(() => !/^0/.test(document.getElementById('c-points').textContent)); await v.ready(); await found(v, 'ahead'); const some = await points(v), left = +/^\d+/.exec(await path2(v))[0]; assert.ok(some > 0 && some + left <= 27 && left > 0, `${some} taken, ${left} ahead`);
-  const hash = (await v.says()).hash; await v.p.reload(); await v.ready('Comet'); await found(v, 'ahead'); assert.strictEqual(await points(v), some, 'a link keeps them'); assert.strictEqual((await v.says()).hash, hash);
+  const v = await visit('index.html#comet'); await v.ready('Comet'); const full = await v.says(); assert.strictEqual(await path2(v), '', 'nothing ahead of a finished tree'); await atLevel(v, 24); await found(v, '^27 to take next'); assert.strictEqual(await points(v), 0, 'no point is taken for you');
+  const way = () => v.p.evaluate(() => (/The path ahead: (.*)\.$/.exec(document.querySelector('#c-map canvas').getAttribute('aria-label')) || [])[1] || ''), plain = await way(); assert.ok(plain.split(', ').length > 2, plain); await v.p.evaluate(() => { document.getElementById('c-line').value = '400% increased Spell Damage'; document.getElementById('c-add').click(); }); await v.p.waitForFunction(w => { const l = document.querySelector('#c-map canvas').getAttribute('aria-label'); return !document.getElementById('calc').classList.contains('is-busy') && /The path ahead: /.test(l) && !l.includes(w); }, 'The path ahead: ' + plain); assert.notStrictEqual(await way(), plain, 'gear full of spell damage makes other passives worth more'); await v.undo('Comet'); await found(v, '^27 to take next');
+  await v.p.fill('#c-hunt', 'Raw Power'); await v.p.press('#c-hunt', 'Enter'); await v.p.click('#c-node .is-main'); await v.p.waitForFunction(() => !/^0/.test(document.getElementById('c-points').textContent)); await v.ready(); await found(v, '^\\d+ to take next'); const some = await points(v), left = +/^\d+/.exec(await path2(v))[0]; assert.ok(some > 0 && some + left <= 27 && left > 0, `${some} taken, ${left} ahead`);
+  const hash = (await v.says()).hash; await v.p.reload(); await v.ready('Comet'); await found(v, '^\\d+ to take next'); assert.strictEqual(await points(v), some, 'a link keeps them'); assert.strictEqual((await v.says()).hash, hash);
   await atLevel(v, 65); await found(v, 'Take \\d+'); assert.strictEqual(await points(v), some, 'they stay yours at 65'); await v.p.click('[data-k=path-go]'); await v.p.waitForFunction(() => document.getElementById('c-path').hidden && /^88/.test(document.getElementById('c-points').textContent)); await v.ready(); assert.strictEqual((await v.says()).damage, full.damage, 'the switch ends at the finished tree');
   assert.deepStrictEqual(v.wrong, []); await v.end();
 });
 
 it('a picked build puts its own items aside while you level, and brings them back with the change', async () => {
   const v = await visit('build-agnar-assassin.html'), to = await v.p.getAttribute('.glance-go a', 'href'); await v.p.goto(base + to); await v.ready('Eviscerate'); const full = await v.says();
-  await atLevel(v, 24); await found(v, 'ahead'); assert.strictEqual(await points(v), 0); assert.ok(!/The Pandemonius/.test(await v.p.textContent('#c-gear')), 'an amulet for later is not worn yet'); const low = await v.says(); assert.notStrictEqual(low.damage, full.damage);
+  await atLevel(v, 24); await found(v, '^\\d+ to take next'); assert.strictEqual(await points(v), 0); assert.ok(!/The Pandemonius/.test(await v.p.textContent('#c-gear')), 'an amulet for later is not worn yet'); const low = await v.says(); assert.notStrictEqual(low.damage, full.damage);
   await atLevel(v, 80); await v.p.waitForFunction(() => /^88/.test(document.getElementById('c-points').textContent)); assert.match(await v.p.textContent('#c-gear'), /The Pandemonius/, 'nothing was taken, so the whole build is back'); assert.deepStrictEqual(v.wrong, []); await v.end();
 });

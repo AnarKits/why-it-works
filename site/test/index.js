@@ -915,6 +915,7 @@ test('builds: the ascendancy passives on the full tree are the sums\u2019 own fi
     seen++;
     const html = fs.readFileSync(path.join(ROOT, 'docs', `build-${b.slug}.html`), 'utf8');
     assert.ok(x.points > 0 && x.points <= 8, x.name);
+    if (x.hit) { assert.strictEqual(x.with, x.d); assert.ok(html.includes(`${x.name} does ${Math.round(x.d).toLocaleString('en-US')} damage a second, with or without`), x.name); continue; } // passives whose worth is no damage
     const mixed = b.onTree.some(y => y.with < y.d) && b.onTree.some(y => y.with >= y.d);
     if (mixed) assert.ok(html.includes(`${x.name} ${x.with < x.d ? 'down' : 'up'} from`), x.name + ': says which way it goes');
     else assert.strictEqual(x.with < x.d, html.includes('on the full tree, they cost damage'), x.name + ': a loss is called one');
@@ -1568,7 +1569,7 @@ test('calculator: every word and every place its scripts ask for is on the page'
     const t = fs.readFileSync(path.join(__dirname, '..', 'static', 'calc', n + '.js'), 'utf8');
     for (const m of t.matchAll(/\bC\.(\w+)(?:\.(\w+))?/g)) { assert.ok(m[1] in C, `${n}.js: C.${m[1]}`); if (m[2] && typeof C[m[1]] === 'object' && !Array.isArray(C[m[1]])) assert.ok(m[2] in C[m[1]], `${n}.js: C.${m[1]}.${m[2]}`); }
     const own = { uniques: C.uq, anoint: C.anoint, runes: C.runes, also: C.also, path: C.path, every: C.every, versus: C.vs, todo: C.todo, nothing: C.nothing2, jewels: C.jewels, best: C.best2, own: C.own, look: C.warn }[n]; if (own) for (const m of t.matchAll(/\bT\.(\w+)/g)) assert.ok(m[1] in own, `${n}.js: T.${m[1]}`);
-    for (const m of t.matchAll(/\$\('(c-[\w-]+)'\)/g)) assert.ok(ids.has(m[1]), `${n}.js: ${m[1]}`);
+    for (const m of t.matchAll(/\$\('(c-[\w-]+)'\)/g)) assert.ok(ids.has(m[1]) || t.includes(`.id = '${m[1]}'`), `${n}.js: ${m[1]}`);
     assert.ok(html['index.html'].includes(`assets/calc/${n}.js`), n + '.js is on the page');
   }
 });
@@ -1937,7 +1938,7 @@ function ownBench() {
   const node = () => ({ hidden: false, value: '', textContent: '', dataset: {}, options: [], appendChild() {}, addEventListener() {}, setAttribute() {}, focus() {}, querySelector: () => null, querySelectorAll: () => [], classList: { add() {}, remove() {}, toggle() {} } }), ids = {}, $ = id => ids[id] || (ids[id] = node());
   const C = require('../templates/words').CALC, window = {}, state = { cur: null, busy: false }, plain = i => +String(i).split(':')[0];
   vm.runInNewContext(fs.readFileSync(path.join(OUT, 'assets/calc/own.js'), 'utf8'), { window, document: { createElement: node }, Option: function () { return node(); } });
-  const Q = { $, el: node, button: node, say: (t, o) => String(t).replace(/\{(\w+)\}/g, (_, k) => o[k]), C, num: String, list: l => Array.from(l || []), plain, setOf: b => b.taken.flatMap(t => t.ids), ASC: 8, POINTS: 88, NOEXTRA: {}, picture: {}, cur: () => state.cur, at: () => null, busy: () => state.busy, web: () => null, paint() {}, change: f => { state.changed = (state.changed || 0) + 1; f(state.cur); }, draft: d => { state.cur = d; } };
+  const Q = { $, el: node, button: node, say: (t, o) => String(t).replace(/\{(\w+)\}/g, (_, k) => o[k]), C, num: String, list: l => Array.from(l || []), plain, setOf: b => b.taken.flatMap(t => t.ids), ASC: 8, POINTS: 88, NOEXTRA: {}, level: () => 65, pointsAt: () => 88, picture: {}, cur: () => state.cur, at: () => null, busy: () => state.busy, web: () => null, paint() {}, change: f => { state.changed = (state.changed || 0) + 1; f(state.cur); }, draft: d => { state.cur = d; } };
   const own = window.WIW_OWN(Q); own.ready(JSON.parse(fs.readFileSync(path.join(OUT, 'assets/calc/tree.json'), 'utf8'))); return { own, state };
 }
 test('a build of your own: its address brings it back, and a broken or impossible one is turned away', () => {

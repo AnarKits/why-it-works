@@ -2627,6 +2627,308 @@
    ],
    "uniques": [],
    "caution": null
+  },
+  {
+   "slug": "ethereal-knives-assassin",
+   "name": "Ethereal Knives Assassin",
+   "cls": "Shadow",
+   "asc": "Assassin",
+   "plural": "Assassins",
+   "pct": 5,
+   "chars": 5615,
+   "lead": "A fan of eleven knives thrown as you flip away. Up close, several can hit the same enemy.",
+   "parts": [
+    {
+     "name": "Ethereal Knives",
+     "share": null,
+     "text": "Your main attack, from level 14. The backflip carries you out of reach.",
+     "early": false
+    },
+    {
+     "name": "Shroud",
+     "share": null,
+     "text": "Dash into Stealth. Knives thrown from Stealth do no damage and leave strong Impales instead.",
+     "early": false
+    },
+    {
+     "name": "Shadow Extraction",
+     "share": null,
+     "text": "From level 22. Spins in and hits all round you twice.",
+     "early": false
+    }
+   ],
+   "nodes": [
+    {
+     "name": "Reaper's Touch",
+     "text": "15% more damage against Rare and Unique enemies.",
+     "share": null
+    }
+   ],
+   "older": {
+    "kept": false,
+    "text": "None to look for. The Shadow class was added in 1.0, so nobody could play this before.",
+    "links": []
+   },
+   "missing": [
+    "Ten of the eleven knives",
+    "The Impales left from Stealth"
+   ],
+   "uniques": [],
+   "caution": null
+  },
+  {
+   "slug": "shadow-assault-infiltrator",
+   "name": "Shadow Assault Infiltrator",
+   "cls": "Shadow",
+   "asc": "Infiltrator",
+   "plural": "Infiltrators",
+   "pct": 8,
+   "chars": 9919,
+   "lead": "Three quick stabs. The third leaves a Shade that dashes through the enemy, and every Shade you have joins in.",
+   "parts": [
+    {
+     "name": "Shadow Assault",
+     "share": null,
+     "text": "Your main attack, from level 14. Finish all three stabs: the third makes the Shade.",
+     "early": false
+    },
+    {
+     "name": "Shroud",
+     "share": null,
+     "text": "Dash into Stealth and leave another Shade. From Stealth, Shadow Assault goes straight to the third stab.",
+     "early": false
+    },
+    {
+     "name": "Shadow Extraction",
+     "share": null,
+     "text": "From level 22. Spins in and hits all round you twice.",
+     "early": false
+    }
+   ],
+   "nodes": [
+    {
+     "name": "Perfect Crime",
+     "text": "Your nearest Shade takes 20% of each hit for you.",
+     "share": null
+    }
+   ],
+   "older": {
+    "kept": false,
+    "text": "None to look for. The Shadow class was added in 1.0, so nobody could play this before.",
+    "links": []
+   },
+   "missing": [
+    "The second dagger",
+    "The Shades and their dashes"
+   ],
+   "uniques": [],
+   "caution": null
+  },
+  {
+   "slug": "lightning-spear-amazon",
+   "name": "Lightning Spear Amazon",
+   "cls": "Huntress",
+   "asc": "Amazon",
+   "plural": "Amazons",
+   "pct": 0.4,
+   "chars": null,
+   "lead": "Throw one spear, and lightning bursts from whoever it hits to everyone near them.",
+   "parts": [
+    {
+     "name": "Lightning Spear",
+     "share": 29,
+     "text": "Your main attack, from level 6. Safe from range, and it spends Frenzy Charges to split.",
+     "early": false
+    },
+    {
+     "name": "Primal Strikes",
+     "share": null,
+     "text": "From level 31. Close combat for a Shocked boss.",
+     "early": false
+    },
+    {
+     "name": "Herald of Thunder",
+     "share": null,
+     "text": "Stays on. Shocked enemies you kill charge your next hits with lightning.",
+     "early": false
+    }
+   ],
+   "nodes": [
+    {
+     "name": "Critical Strike",
+     "text": "Accuracy you don’t need to hit becomes Critical Hit Chance.",
+     "share": null
+    },
+    {
+     "name": "Penetrate",
+     "text": "Accuracy on your spear adds Physical damage to it.",
+     "share": null
+    },
+    {
+     "name": "Predatory Instinct",
+     "text": "25% more damage to a Rare or Unique enemy once you hit its Weakness.",
+     "share": null
+    }
+   ],
+   "older": null,
+   "missing": [
+    "The spears it splits into with a Frenzy Charge",
+    "The bolts from Herald of Thunder"
+   ],
+   "uniques": [],
+   "caution": null
+  },
+  {
+   "slug": "arc-chronomancer",
+   "name": "Arc Chronomancer",
+   "cls": "Sorceress",
+   "asc": "Chronomancer",
+   "plural": "Chronomancers",
+   "pct": null,
+   "chars": null,
+   "lead": "Lightning that jumps from enemy to enemy, from someone who can stop time.",
+   "parts": [
+    {
+     "name": "Arc",
+     "share": null,
+     "text": "Your main spell, from level 14. It finds its own next target.",
+     "early": false
+    },
+    {
+     "name": "Orb of Storms",
+     "share": null,
+     "text": "Fires at enemies by itself, and leaves a Lightning Infusion when it ends. Arc spends it to hit harder and jump further.",
+     "early": false
+    },
+    {
+     "name": "Frost Bomb",
+     "share": null,
+     "text": "For bosses. Its pulses lower their Resistances.",
+     "early": false
+    }
+   ],
+   "nodes": [
+    {
+     "name": "Phased Form",
+     "text": "You take 30% less damage, and the rest of it four seconds later.",
+     "share": null
+    },
+    {
+     "name": "Apex of the Moment",
+     "text": "Enemies near you are Slowed by 20%.",
+     "share": null
+    }
+   ],
+   "older": null,
+   "missing": [
+    "Arc with an Infusion",
+    "The Orb of Storms"
+   ],
+   "uniques": [],
+   "caution": null
+  },
+  {
+   "slug": "molten-blast-smith-of-kitava",
+   "name": "Molten Blast Smith",
+   "cls": "Warrior",
+   "asc": "Smith of Kitava",
+   "plural": "Smiths of Kitava",
+   "pct": 1,
+   "chars": null,
+   "lead": "Rip burning rock out of the ground and throw it. Plain body armour does the rest.",
+   "parts": [
+    {
+     "name": "Molten Blast",
+     "share": null,
+     "text": "Your main attack, from level 14. A mace that throws, so you can stand back.",
+     "early": false
+    },
+    {
+     "name": "Infernal Cry",
+     "share": null,
+     "text": "Shout with enemies near. Your next melee hits are Empowered, and those who die in it burst.",
+     "early": false
+    },
+    {
+     "name": "Leap Slam",
+     "share": null,
+     "text": "From level 22. Jump in, or out.",
+     "early": false
+    }
+   ],
+   "nodes": [
+    {
+     "name": "Smith's Masterwork",
+     "text": "Only a Normal body armour, which grows stronger with every passive joined to this one.",
+     "share": null
+    },
+    {
+     "name": "Molten Symbol",
+     "text": "A quarter of the Physical damage from hits comes in as Fire, which Resistance stops.",
+     "share": null
+    }
+   ],
+   "older": null,
+   "missing": [
+    "The shrapnel behind the target",
+    "What Infernal Cry adds"
+   ],
+   "uniques": [],
+   "caution": null
+  },
+  {
+   "slug": "explosive-shot-witchhunter",
+   "name": "Explosive Shot Witchhunter",
+   "cls": "Mercenary",
+   "asc": "Witchhunter",
+   "plural": "Witchhunters",
+   "pct": 0.4,
+   "chars": null,
+   "lead": "Bolts that blow up, and set off every grenade they land on.",
+   "parts": [
+    {
+     "name": "Explosive Shot",
+     "share": null,
+     "text": "Your main attack, from level 22. Aim it at your own grenades.",
+     "early": false
+    },
+    {
+     "name": "Explosive Grenade",
+     "share": null,
+     "text": "Throw first. A shot on top makes it go off at once.",
+     "early": false
+    },
+    {
+     "name": "Gas Grenade",
+     "share": null,
+     "text": "From level 14. A cloud of gas that your shot blows up.",
+     "early": false
+    }
+   ],
+   "nodes": [
+    {
+     "name": "No Mercy",
+     "text": "Up to 40% more damage as an enemy loses Concentration.",
+     "share": null
+    },
+    {
+     "name": "Zealous Inquisition",
+     "text": "Enemies you kill have a 10% chance to explode.",
+     "share": null
+    },
+    {
+     "name": "Pitiless Killer",
+     "text": "Culling Strike: enemies nearly dead die at once.",
+     "share": null
+    }
+   ],
+   "older": null,
+   "missing": [
+    "The grenades it sets off",
+    "Enemies that explode"
+   ],
+   "uniques": [],
+   "caution": null
   }
  ]
 }

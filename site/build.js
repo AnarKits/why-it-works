@@ -223,6 +223,8 @@ function build(opts) {
   // the gem's own tags go with each, so that the page can tell which passives speak of it
   const all = Object.assign({}, others, Object.fromEntries(Object.entries(site.starts).filter(([, x]) => x.start).map(([k, x]) => [k, x.start])), calc), gemTags = new Map(names.filter(n => n.sub).map(n => [n.slug, n.sub.split(', ')]));
   for (const k of Object.keys(all)) if (gemTags.has(k)) all[k] = Object.assign({}, all[k], { tags: gemTags.get(k) });
+  // the line each takes through the campaign (tools/gold-line.mjs)
+  const goldLines = path.join(dataDir, 'gold-lines.json'), lines = fs.existsSync(goldLines) ? readJson(goldLines) : {}; for (const k of Object.keys(all)) if (lines[k]) all[k] = Object.assign({}, all[k], { line: lines[k] });
   write(path.join(calcDir, 'skills.json'), JSON.stringify(all));
   // the trade searches: for each skill, at each level the sums were done at, the search for each slot. A person presses them; nothing here ever does
   const seen = new Map(), slotOf = { body: 'Body Armour', belt: 'Belt', boots: 'Boots', amulet: 'Amulet', ring1: 'Ring 1', ring2: 'Ring 2', helmet: 'Helmet', gloves: 'Gloves' }, ref = u => { if (!seen.has(u)) seen.set(u, seen.size); return seen.get(u); };
@@ -230,7 +232,7 @@ function build(opts) {
   write(path.join(calcDir, 'trade.json'), JSON.stringify({ urls: Array.from(seen.keys()), skills: trade }));
   write(path.join(calcDir, 'uniques.json'), JSON.stringify(readJson(path.join(dataDir, 'unique-items.json'))));
   fs.copyFileSync(path.join(dataDir, 'tree-map.json'), path.join(calcDir, 'tree.json'));
-  write(path.join(outDir, 'index.html'), calcPage(calc, others, ratings));
+  write(path.join(outDir, 'index.html'), calcPage(calc, others, ratings, readJson(path.join(dataDir, 'game-rules.json'))));
   // patch notes: the page, what it looks for, and the reader
   write(path.join(outDir, 'patch.html'), patchPage());
   fs.copyFileSync(path.join(staticDir, 'patch.js'), path.join(outDir, 'assets', 'patch.js'));

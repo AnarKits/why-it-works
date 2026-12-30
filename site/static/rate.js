@@ -27,6 +27,16 @@
     return p.dry + (life - d * p.dry) / (d * share);
   }
 
+  // the Mana Flasks by level: [level, Mana a use, seconds a use lasts, uses in a full one] (Path of Building's data/bases/flask.lua)
+  const FLASKS = [[60, 310, 3, 7], [50, 285, 3.5, 7], [40, 185, 2, 7], [30, 165, 2.5, 7], [23, 165, 3.5, 7], [16, 110, 2.5, 7], [10, 90, 2.5, 7], [4, 70, 3, 6], [1, 50, 2, 6]];
+  // damage a second as it holds up over so many seconds, with the Mana you have and one plain flask of your level, half full: how full it is when the fight starts is our guess
+  function held(p, secs, level) {
+    if (!p.dry || p.dry >= secs) return p.d; const f = FLASKS.find(q => level >= q[0]), use = p.mana / p.dry, last = (p.mana + (f ? f[1] * Math.min(f[3] / 2, secs / f[2]) : 0)) / use;
+    return last >= secs ? p.d : p.d * (last + p.regen / (p.regen + use) * (secs - last)) / secs;
+  }
+  // skills that go on by themselves, or are pressed now and then: how often they are pressed isn't in the figures, so neither is what they cost
+  const alone = x => x.rate.kind === 'army' || x.rate.skip === 'est' && (x.tags || []).some(t => /^(Minion|Totem|Sustained)$/.test(t));
+
   function one(e, p) {
     const over = e.kind === 'dot' || e.kind === 'army' || e.kind === 'own';
     const each = e.cooldown > 1 ? p.wait || e.cooldown : p.each;
@@ -68,7 +78,8 @@
     const k = x.rate, still = k.kind === 'army' || k.kind === 'own';
     const use = f.cost * (k.kind === 'dot' && x.holds ? Math.min(f.speed, 1 / x.holds) : f.speed) - f.regen, dry = use > 0 ? f.mana / use : 9999;
     const big = Math.exp(f.mh.slice(0, 4).reduce((a, v) => a + Math.log(Math.max(v, 1)), 0) / 4);
-    return { key: key || 'yours', d: f.d, alive: Math.round(Math.sqrt(Math.max(f.ehp, 1) * big)), each: still ? x.time : f.speed ? x.time * x.speed / f.speed : 1, mana: Math.round(f.mana), regen: f.regen,
+    return { key: key || 'yours', d: f.d, live: Math.sqrt(Math.max(f.ehp, 1) * big), alive: Math.round(Math.sqrt(Math.max(f.ehp, 1) * big)), // live: the same, not rounded, for telling two trees apart
+      each: still ? x.time : f.speed ? x.time * x.speed / f.speed : 1, mana: Math.round(f.mana), regen: f.regen,
       dry: dry < 9999 ? dry : null, wait: k.cooldown > 1 && f.speed ? 1 / f.speed : null, phys: Math.round(f.mh[0]), elem: Math.round(Math.min(f.mh[1], f.mh[2], f.mh[3])) };
   }
 
@@ -79,5 +90,5 @@
     const plan = e.plans.find(p => p.key === best.key), white = e.kept ? one(e, Object.assign({}, plan, { d: plan.d * e.kept })) : null;
     return Object.assign({ floor: e.floor, other: both[1] || null, good: GOOD.filter(g => best.scores[g[0]] >= g[1]).map(g => g[0]), kept: e.kept, white }, best);
   }
-  return { rate, one, plan, AXES, FIGHT, ENDS, LIFE, STAGES, BOSS, CARRY, GOOD, WALK, FETCH };
+  return { rate, one, plan, held, alone, AXES, FIGHT, ENDS, LIFE, STAGES, BOSS, CARRY, GOOD, WALK, FETCH };
 });

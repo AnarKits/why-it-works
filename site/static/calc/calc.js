@@ -19,6 +19,7 @@
     s.setAttribute('class', 'mk c-mark' + (type ? ' t-' + type : '')); s.setAttribute('width', 14); s.setAttribute('height', 14); s.setAttribute('viewBox', '0 0 14 14'); s.setAttribute('aria-hidden', 'true'); const line = { fill: 'none', stroke: 'currentColor', 'stroke-width': 1.75 };
     if (kind === 'gem') at('path', { d: 'M7 1.6 12.4 7 7 12.4 1.6 7Z', fill: 'currentColor' }); else if (kind === 'support') at('path', Object.assign({ d: 'M7 2.4 11.6 7 7 11.6 2.4 7Z' }, line)); else if (kind === 'passive') at('circle', Object.assign({ cx: 7, cy: 7, r: 4.4 }, line)); else at('rect', Object.assign({ x: 2.6, y: 2.6, width: 8.8, height: 8.8 }, line)); return s;
   }
+  const LASTS = 20; // seconds a fight goes on, for the gold line (tools/gold-line.mjs has the same)
   const SLOTS = 5, FAR = 61, NEAR = 20; // tenths of a metre: where the site puts the boss for what is thrown or shot, in the full trees and in the steps on a skill's page
   const POINTS = 88, QUESTS = [[61, 20], [54, 16], [46, 12], [33, 8], [16, 4]], pointsAt = l => (l >= 65 ? POINTS + l - 65 : l - 1 + (QUESTS.find(q => l >= q[0]) || [0, 0])[1]), ASC = 8, // from level 65 on, all there are. Below it, one a level and those the campaign has given by then (Path of Building's own table)
      plain = id => Number(String(id).split(':')[0]); // what a level 65 character has to spend, and what the trials give
@@ -78,7 +79,7 @@
       return new Set(fam).size === fam.length && new Set(all).size === all.length ? s : null;
     } catch (e) { return null; }
   }
-  const where = () => { const m = /^#?([a-z0-9-]*)(?:~(.*))?$/.exec(location.hash) || []; return { slug: m[1] || '', code: m[2] || (m[1] ? '65.' : '') }; }; // a link that names no level means 65
+  const where = () => { const m = /^#?([a-z0-9-]*)(?:~(.*))?$/.exec(location.hash) || []; return { slug: m[1] || '', code: m[2] || (m[1] ? (draft && !at ? level : 65) + '.' : '') }; }; // a link that names no level means 65, or the one you gave with your class
   // the other pages' link to the calculator comes back to it, for as long as this tab is open. A pasted character has no address: it is the last one kept
   const hold = () => { try { sessionStorage.setItem('wiw-at', at && at.mine ? '#kept' : shown); } catch (e) { /* then it opens empty */ } };
   let shown = '', going = '', goal = 0; // going: the skill being worked out, until it stands. goal: the level it is worked out for
@@ -86,7 +87,7 @@
 
   // ---------- one build ----------
   const family = n => n.replace(/ (I|II|III|IV|V)$/, '');
-  const upTo = (x, k, lv) => { const l = list(x.sets[k]); return k === 'hard' && lv < 65 ? l.slice(0, pointsAt(lv)) : l; }; // our tree stands in the order to take it: below level 65 it is as much of it as that level has points for
+  const upTo = (x, k, lv) => { const l = list(x.sets[k]); return k === 'hard' && lv < 65 ? (x.line || l).slice(0, pointsAt(lv)) : l; }; // our tree stands in the order to take it: below level 65 it is as much of it as that level has points for
   const baseOf = b => upTo(b.x, b.tree, b.level), setOf = b => (b.cut.length ? baseOf(b).filter(i => b.cut.indexOf(plain(i)) < 0) : baseOf(b)).concat(...b.taken.map(t => t.ids)); // cut: passives of the tree you started from that you took off
   const mods = b => b.lines.map(l => l.text);
   // the lines that stand for the gear of a worked skill: the first of each kind. The page shows them as figures you can change. Life, Mana and Resistances are on the plain pieces themselves (ordinary.js)
@@ -128,7 +129,7 @@
   const steps = b => b.past.length || b.before; // what Undo has to go back to
   // one build opened over another remembers it, whole, so that Undo can bring it back. A few of them are kept
   function open(b, back) {
-    const was = cur(); if (!back && was && was !== b && !was.preview && (was.touched || was.mine || !was.draft || setOf(was).length || was.ascs.length)) { b.before = was; let k = b; for (let n = 0; k && n < 6; n++) k = k.before; if (k) k.before = null; }
+    const was = cur(); if (!back && was && was !== b && !was.preview && (was.touched || was.mine || !was.draft || setOf(was).length || was.ascs.length)) { b.before = !b.draft && !was.draft && b.slug === was.slug && b.cls === was.cls && b.level !== was.level ? was.before : was; let k = b; /* another level of the same skill is one press away in its own box */ for (let n = 0; k && n < 6; n++) k = k.before; if (k) k.before = null; }
     at = b; draft = null; mode(); $('c-other').hidden = false; $('c-start').hidden = true; $('c-other').setAttribute('aria-expanded', 'false'); clear(); }
 
   let home = null; // the full tree you had at level 65, while you look at a lower level. Starting again or changing skill lets go of it
@@ -150,11 +151,13 @@
         const steps = !carry.fresh && !(carry.whole && carry.taken.reduce((n, t) => n + t.ids.length, 0) > (top ? Infinity : pointsAt(lvl))) && (carry.home || carry.hit || carry.full || carry.tree === 'steps' || carry.tree === 'none') && (carry.hit || carry.tree !== 'steps' || list(x.sets.steps).length <= pointsAt(lvl)), first = mods(b), had = carry.first;
         const extra = carry.lines.slice(); had.forEach(t => { const i = extra.indexOf(t); if (i >= 0) extra.splice(i, 1); });
         const now = first.filter((t, i) => i >= had.length || carry.lines.indexOf(had[i]) >= 0).concat(extra); // our own lines are for the new lvl, yours stay
+        // the same skill at another level: what you did before can still be undone, as far as it fits the points of this level
+        if (at && at.slug === slug && at.free === free && at.cls === cls) b.past = at.past.filter(p => p.tree === 'none' && p.taken.reduce((n, t) => n + t.ids.length, 0) <= pointsAt(lvl)).map(p => { const its = p.lines.slice(); had.forEach(t => { const i = its.indexOf(t); if (i >= 0) its.splice(i, 1); }); return Object.assign({}, p, { gems: p.gems.join() === at.zero.gems.join() ? start.slice() : p.gems, lines: marked(its.concat(first.filter((t, i) => i >= had.length || p.lines.indexOf(had[i]) >= 0))), extra: p.extra.gem ? Object.assign({}, p.extra, { gem: carryGem(p.extra.gem, carry.gem0, L.gemLevel) }) : p.extra }); });
         Object.assign(b, { squire: carry.squire, tree: steps ? carry.tree : b.tree, taken: steps ? carry.taken : [], cut: steps ? carry.cut : [], gems: carry.asIs ? b.gems : carry.gems, conf: carry.conf, extra: Object.assign({}, carry.extra, carry.hit || !carry.extra.gem ? {} : { gem: carryGem(carry.extra.gem, carry.gem0, L.gemLevel) }), lines: marked(extra.concat(now.slice(0, now.length - extra.length))) }); if (carry.asc !== 'None') await ascend(b, carry.asc, carry.ascs);
         const put = {}; Object.keys(carry.items).forEach(k => { put[k] = carry.items[k].raw; });
         const r = await settle(b, Object.keys(put).length ? { items: put } : null, true); Object.keys(r.items || {}).forEach(k => { b.items[k] = carry.items[k]; }); b.last = null; b.title = carry.title; b.goal = carry.goal; b.auto = carry.auto; if (b.squire || carry.fromDraft) b.start = b.now; // the squire is compared with the squire, not with the page's own character
         if (!steps && !carry.fresh) b.left = { tree: carry.tree, taken: carry.taken, cut: carry.cut, whole: carry.whole };
-        note = carry.say !== undefined ? carry.say : (carry.hit || carry.fresh ? C.carried : carry.home ? C.carriedBack : top && steps && b.tree === 'steps' ? C.carriedSteps : steps ? C.carried : C.carriedTree) + (r.req > lvl ? ' ' + say(C.tooHigh, { n: r.req, lv: lvl }) : '');
+        note = carry.say !== undefined ? carry.say : (carry.hit || carry.fresh ? C.carried : carry.home ? C.carriedBack : top && steps && b.tree === 'steps' ? C.carriedSteps : steps ? at && at.slug === slug ? '' : C.carried : C.carriedTree) + (r.req > lvl ? ' ' + say(C.tooHigh, { n: r.req, lv: lvl }) : '');
       }
       if (packed) { const s = pre; bad = !s || s.t !== 'none' && cls !== x.job.class || !top && s.t === 'tough'; if (!bad) {
         try {
@@ -317,7 +320,7 @@
   // back to the opening screen, or another skill or class for the build as it stands
   function leave() { if (busy) return; draft = at = null; home = null; memory.none(); picture.fresh(own.webOf('', '')); gone(); shown = ''; hold(); if (location.hash) history.replaceState(null, '', location.pathname + location.search); state(''); window.scrollTo(0, 0); }
   function count2(slug) {
-    const b = cur(), x = skills && skills[slug]; if (!x) return; home = null; const lv = at && !at.mine ? at.level : 65; if (b && b.preview) return later(slug, '65.'); const open2 = !b || b.auto && b.asc === 'None' && !b.ascs.length && !setOf(b).length; if (open2 && (!b || b.cls !== x.job.class)) { if (at) at = null; own.start(x.job.class, 'None'); } const c = cur(); if (open2) c.auto = true; // the class came with the skill, so it goes with it too
+    const b = cur(), x = skills && skills[slug]; if (!x) return; home = null; const lv = at ? at.mine ? 65 : at.level : level; if (b && b.preview) return later(slug, '65.'); const open2 = !b || b.auto && b.asc === 'None' && !b.ascs.length && !setOf(b).length; if (open2 && (!b || b.cls !== x.job.class)) { if (at) at = null; own.start(x.job.class, 'None'); } const c = cur(); if (open2) c.auto = true; // the class came with the skill, so it goes with it too
     if (c.mine) return later(slug, lv + '.');
     const keep = { auto: c.auto, cls: c.cls, free: true, turn: true, fromDraft: true, title: c.draft ? c.title : undefined, asc: c.asc, ascs: c.ascs, tree: 'none', cut: [], taken: c.draft || c.free ? c.taken : [], gems: [], items: c.draft ? {} : c.items, conf: {}, extra: NOEXTRA, lines: [], first: [], say: C.own.opened };
     later(slug, lv + '.', keep); window.scrollTo(0, 0);
@@ -365,7 +368,7 @@
   const against = () => say(C.against, { kind: C.chain.types[KINDS[foe]] }), named = t => (foe < 0 ? t : t.replace(/(of )?staying alive/, against()).replace(/Staying alive/, against().replace(/^./, c => c.toUpperCase())));
   const share = f => [at.now.d > 0 ? f.d / at.now.d : f.d > 0 ? Infinity : 1, tough(f) / tough(at.now)], worth = s => s[lens === 'a' ? 1 : 0];
   // how easy the character is to kill, 0 to 1: the worst ordinary hit of the boss, against what they survive. The engine knows no boss's big slam, so this counts how few ordinary ones it takes: twenty is safe, seven or fewer is not. Where those two lie is our own judgement
-  const frail = () => { const a = at && known().about; if (!a || !a.taken) return 0; const p = Math.max(0, ...KINDS.map(k => { const x = a.taken[k]; return x && x.most ? x.hit / x.most : 0; })); return Math.max(0, Math.min(1, (p - 0.05) * 10)); };
+  const frail = of => { const a = of || at && known().about; if (!a || !a.taken) return 0; const p = Math.max(0, ...KINDS.map(k => { const x = a.taken[k]; return x && x.most ? x.hit / x.most : 0; })); return Math.max(0, Math.min(1, (p - 0.05) * 10)); };
   // what a change is worth to this character, for sorting only: the figures shown are always the plain ones
   const care = s => (lens === 'a' ? s[1] - 1 : Math.min(s[0], 1e6) - 1 + 0.7 * frail() * (s[1] - 1));
   // what is known about the build exactly as it stands. It is kept for the last few builds, so that undoing shows it at once
@@ -395,7 +398,7 @@
   const hitOf = b => (b.x.est ? b.x.est.hits[b.hit] : null), damageName = b => { const h = hitOf(b); return h ? C.est.rows[h.how] : C.rows.d; };
   function guess(b) {
     const E = C.est, h = hitOf(b), box2 = $('c-est'), s = $('c-hit-pick'), full = b.tree === 'hard' || b.tree === 'tough', a = t => box2.appendChild(el('p', 'panel-line', t)); box2.textContent = '';
-    a(E.line); a(say(E.how[h.how], { label: h.label })); a(say(b.x.est.own ? E.own : full && b.level >= 65 ? E.onTree : E.on, { weapon: b.x.weapon, name: b.x.est[b.tree] })); if (h.miss) a(say(E.miss, { list: h.miss.join('. ') }));
+    if (!b.title) a(E.line); a(say(E.how[h.how], { label: h.label })); a(say(b.x.est.own ? E.own : full && b.level >= 65 ? E.onTree : E.on, { weapon: b.x.weapon, name: b.x.est[b.tree] })); if (h.miss) a(say(E.miss, { list: h.miss.join('. ') }));
     s.textContent = ''; b.x.est.hits.forEach((q, i) => s.appendChild(new Option(q.label, i))); s.value = b.hit;
   }
   // everything that waits for what is worked out ahead
@@ -460,12 +463,12 @@
   }
   // wording that means something has to happen first: our sums take it as done
   const RECOVERS = /(recover|regenerat|leech).*(life|energy shield)|(life|energy shield).*(recover|regenerat|leech)|movement speed/i; // counted in neither figure
-  const ASKS = /can only be used|requirement|long Cooldown|every few seconds|sufficient distance|if you |while you |you have moved|when you |periodically|chance to|spend|consum|accumulat|within \d/i;
+  const ASKS = /can only be used|requirement|long Cooldown|every few seconds|sufficient distance|if you |while you |you have moved|when you |periodically|chance to|spend|consum|accumulat|within \d|not Poisoned|if you've Hit/i;
   const slotName = s => (JEWEL.test(s) ? C.jewel : C.slots[s] || s.toLowerCase());
 
   // ---------- the panels ----------
-  const Q = { cur, folded, load, goTo: to => { if (location.hash === to) route(true); else location.hash = to; }, baseOf, draft: d => setDraft(d), setDraft, undoAny: () => undo(), hasUndo: () => { const b = cur(); return !!b && !!(b.draft ? b.past.length : steps(b)); }, leave, moveTo, makeMain, canMain, countSkill: count2, RESIST: [0, 25, 50, 75], NOEXTRA, POINTS, skills: () => skills, tiers: W.tiers, damageName, peek, again, standName: raw => { const l = String(raw).split('\n'); return /NORMAL/.test(l[0]) ? say(C.common, { name: l[1] }) : plainName(`${l[1]}, ${l[2]}`); }, keepAddress: () => { if (location.hash !== shown) history.replaceState(null, '', shown || location.pathname + location.search); }, $, el, button, mark, say, C, num, percent, way, ask, work, change, undo, hold: v => ahead.hold(v), copy, past, settle, setOf, mods, marked, plain, ways, takeOn, takeOff, lost, apart, hung, needLoose, loose, looseOnes, short, alive: tough, truly: alive, share, worth, care, frail, paint, progress, shut, state, address, draw, show, list, family, ascend, ascOf, ascTake, ascDrop, slotName, wearing, noAnoint, metres, pieces, pointsAt, SLOTS, ASC, JEWEL, FIGHTS, ASKS, RECOVERS,
-    at: () => at, web: () => web, turns: () => turns, known, lens: () => lens, aim, foe: () => foe, named, against: (k, go) => look2('a', k, go), busy: () => busy, halt: () => halt, stop: () => { halt = true; }, gem0, plan: f => RATE.plan(at.x, f), phone: () => window.matchMedia('(max-width: 719px)').matches };
+  const Q = { cur, folded, load, goTo: to => { if (location.hash === to) route(true); else location.hash = to; }, baseOf, draft: d => setDraft(d), setDraft, undoAny: () => undo(), hasUndo: () => { const b = cur(); return !!b && !!(b.draft ? b.past.length : steps(b)); }, leave, moveTo, makeMain, canMain, countSkill: count2, RESIST: [0, 25, 50, 75], NOEXTRA, POINTS, skills: () => skills, tiers: W.tiers, gemFrom: W.from, level: n => { if (n !== undefined && whole(n, 1, 100)) level = n; return level; }, damageName, peek, again, standName: raw => { const l = String(raw).split('\n'); return /NORMAL/.test(l[0]) ? say(C.common, { name: l[1] }) : plainName(`${l[1]}, ${l[2]}`); }, keepAddress: () => { if (location.hash !== shown) history.replaceState(null, '', shown || location.pathname + location.search); }, $, el, button, mark, say, C, num, percent, way, ask, work, change, undo, hold: v => ahead.hold(v), copy, past, settle, setOf, mods, marked, plain, ways, takeOn, takeOff, lost, apart, hung, needLoose, loose, looseOnes, short, alive: tough, truly: alive, share, worth, care, frail, paint, progress, shut, state, address, draw, show, list, family, ascend, ascOf, ascTake, ascDrop, slotName, wearing, noAnoint, metres, pieces, pointsAt, SLOTS, ASC, JEWEL, FIGHTS, ASKS, RECOVERS,
+    at: () => at, web: () => web, turns: () => turns, known, lens: () => lens, aim, foe: () => foe, named, against: (k, go) => look2('a', k, go), busy: () => busy, halt: () => halt, stop: () => { halt = true; }, gem0, plan: f => RATE.plan(at.x, f), lives: f => RATE.plan(at.x, f).live, dries: f => !RATE.alone(at.x) && (RATE.plan(at.x, f).dry || LASTS) < LASTS, held: f => (RATE.alone(at.x) ? f.d : RATE.held(RATE.plan(at.x, f), LASTS, at.level)), phone: () => window.matchMedia('(max-width: 719px)').matches };
   let own = null, look = null, memory = null; const sum = window.WIW_SUM(Q), setup = window.WIW_SETUP(Q), also = window.WIW_ALSO(Q), every = window.WIW_EVERY(Q), todo = window.WIW_TODO(Q), gear = window.WIW_GEAR(Q), picture = window.WIW_PASSIVES(Q), uniques = window.WIW_UNIQUES(Q), anoint = window.WIW_ANOINT(Q), nothing = window.WIW_NOTHING(Q), jewels = window.WIW_JEWELS(Q), versus = window.WIW_VERSUS(Q), best = window.WIW_BEST(Q), path = window.WIW_PATH(Q), runes = Q.runes = window.WIW_RUNES(Q), ahead = window.WIW_AHEAD(Q); Object.assign(Q, { own, look, sum, setup, also, every, count: v => { $('c-own-skill').value = v; count(v); }, todo, gear, uniques, anoint, nothing, jewels, versus, best, path, picture, ahead });
 
   // ---------- pressing things ----------

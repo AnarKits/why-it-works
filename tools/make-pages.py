@@ -1206,14 +1206,14 @@ def make_builds():
             if not b['nodes'] or not mine(y['name']) or not os.path.exists(os.path.join(ROOT, 'data', 'sums', *at[0])):
                 continue
             q, full = J('data', 'sums', *at[0]), J('data', 'sums', *at[1])['plans'][0]['figures']['d']
-            if q['ascendancy'] != b['asc'] or q['after']['d'] == q['before']['d']:
-                continue  # another build's ascendancy, or passives whose worth isn't damage the calculator counts
+            if q['ascendancy'] != b['asc'] or q['after']['d'] == q['before']['d'] and not (mine(y['name']) == 'page' and y['name'] == b['play']['main']):
+                continue  # another build's ascendancy, or passives of a side skill whose worth isn't damage the calculator counts
             if mine(y['name']) == 'page' and y['name'] != b['play']['main'] and sorted(q['names'] + list(q['over'])) != sorted(x['name'] for x in b['nodes']):
                 continue  # a second skill whose page counted the ascendancy passives of the build that leads with it, not this build's
             # WIW_FIRST=1: the first of two passes after a build's passives change (run-treeasc.sh reads the builds this writes)
             assert os.environ.get('WIW_FIRST') or abs(q['before']['d'] - full) < 1e-6 * full and sorted(q['names'] + list(q['over'])) == sorted(x['name'] for x in b['nodes']), ('run run-treeasc.sh again', b['slug'], k)
             assert sorted(q['over']) == sorted(b['kit'].get('later', [])), ('the kit and the sums leave different passives for later', b['slug'], q['over'])
-            b['onTree'].append({'name': y['name'], 'slug': k, 'ids': q['ids'], 'd': full, 'with': q['after']['d'], 'points': q['points'], 'over': list(q['over']), 'choice': q.get('choice'), 'uncounted': q.get('uncounted'), **({'own': True} if mine(y['name']) == 'own' else {})})
+            b['onTree'].append({'name': y['name'], 'slug': k, 'ids': q['ids'], 'd': full, 'with': q['after']['d'], 'points': q['points'], 'over': list(q['over']), 'choice': q.get('choice'), 'uncounted': q.get('uncounted'), **({'own': True} if mine(y['name']) == 'own' else {}), **({'hit': [q['before']['hit'], q['after']['hit']]} if q['after']['d'] == q['before']['d'] else {})})
         # a part that makes the build's worked skills stronger says by how much
         for y in b['parts']:
             k = re.sub(r'[^a-z0-9]+', '-', y['name'].lower().replace("'", ''))

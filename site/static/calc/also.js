@@ -20,7 +20,9 @@
     const cost = (b, o) => (o.x.combo ? say(T.feeds, { s: o.x.combo }) + '.' + (SPENT.test(o.x.combo) ? ' ' + T.ready : '') : o.x.curse ? T.curse : spirit(b, o.f) > 0 ? say(T.takes, { n: num(spirit(b, o.f)) }) : ''), without = (x, o) => (!o ? x : o.g === undefined ? Object.assign({}, x, { add: x.add.filter(n => n !== o.n) }) : Object.assign({}, x, { off: x.off.indexOf(o.g) >= 0 ? x.off.filter(i => i !== o.g) : x.off.concat(o.g) }));
     // puts a gem in: in a free slot, or in place of the one that stands there
     const add = (n, instead) => change(z => { if (z.extra.add.indexOf(n) >= 0 || !instead && full(z)) return; const x = without(z.extra, instead), i = instead && instead.g === undefined ? z.extra.add.indexOf(instead.n) : -1, l = x.add.slice(); l.splice(i < 0 ? l.length : i, 0, n); z.extra = Object.assign({}, x, { add: l }); open = -1; });
-    const ranked = R => (R.runs ? R.runs.l.map(o => ({ o, s: share(o.f) })).filter(y => worth(y.s) > 1.0005).sort((x, y) => worth(y.s) - worth(x.s)) : []);
+    // the level a skill gem can first be cut at. Below it the gem is never advised, and its name says so
+    const from = n => (Q.gemFrom || {})[n] || 0;
+    const ranked = R => (R.runs ? R.runs.l.map(o => ({ o, s: share(o.f) })).filter(y => worth(y.s) > 1.0005 && from(y.o.x.n) <= (Q.at() || { level: 100 }).level).sort((x, y) => worth(y.s) - worth(x.s)) : []);
     // for the list of what to change next: the best that simply works and that you have the Spirit for
     const top = (b, R, k, n) => ranked(R).filter(y => !ASKS.test(y.o.x.w || '') && y.s[k] > 1.004).slice(0, n || 2).map(({ o }) => ({ kind: 'skill', name: o.x.n, words: [o.x.w], where: o.x.combo ? say(T.feeds, { s: o.x.combo }) : o.x.curse ? T.beside : say(T.besideFor, { n: num(spirit(b, o.f)) }), more: o.x.curse ? T.curse : '', later: full(b) ? say(C.lacks, { list: T.slot }) : short(b, o.f) ? say(C.lacks, { list: say(T.spirit, { n: num(-o.f.sp) }) }) : '', act: C.goUse, go: () => add(o.x.n), f: o.f }));
     function gem(into, b) {
@@ -63,7 +65,7 @@
         li.appendChild(el('span', 'cx-v is-gain', percent(1, worth(s)))); const a = button(C.use, () => add(o.x.n, old), 'btn-text cx-act'); a.setAttribute('aria-label', `${C.use}: ${o.x.n}`); li.appendChild(a); ul.appendChild(li);
       });
       if (some.length) u.appendChild(ul);
-      const have = [b.x.name].concat(names.map(o => o.n), b.extra.add), s = el('select'), part = (label, l) => { const g = el('optgroup'); g.label = label; l.forEach(x => g.appendChild(new Option(x.n, x.n))); s.appendChild(g); }, free = every.filter(x => have.indexOf(x.n) < 0); s.setAttribute('aria-label', T.any); s.dataset.k = 'slot-any'; s.appendChild(new Option(T.any, '-')); part(T.lasting, free.filter(x => x.s)); part(T.pressed, free.filter(x => !x.s)); s.addEventListener('change', () => { if (s.value !== '-') add(s.value, old); }); u.appendChild(s);
+      const have = [b.x.name].concat(names.map(o => o.n), b.extra.add), s = el('select'), part = (label, l) => { const g = el('optgroup'); g.label = label; l.forEach(x => g.appendChild(new Option(from(x.n) > b.level ? say(T.from, { a: x.n, n: from(x.n) }) : x.n, x.n))); s.appendChild(g); }, free = every.filter(x => have.indexOf(x.n) < 0); s.setAttribute('aria-label', T.any); s.dataset.k = 'slot-any'; s.appendChild(new Option(T.any, '-')); part(T.lasting, free.filter(x => x.s)); part(T.pressed, free.filter(x => !x.s)); s.addEventListener('change', () => { if (s.value !== '-') add(s.value, old); }); u.appendChild(s);
       u.appendChild(el('p', 'calc-say', [some.length ? T.note : '', b.mine ? '' : T.check].filter(Boolean).join(' '))); return u;
     }
     return { find, top, short, draw: () => Q.paint('c-also', make), own: g => names.find(o => o.g === g), total, used, forget() { open = -1; names = []; } };

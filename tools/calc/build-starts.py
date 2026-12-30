@@ -28,6 +28,9 @@ COUNTS = {
     # their own pages count the hit alone; here the Bleeding is most of it
     'cobra-lash-assassin': {'like': 'cobra-lash', 'type': 'physical', 'hits': [{'k': 1, 'p': 1, 'label': 'Lash', 'how': 'second'}]},
     'blade-of-night-assassin': {'like': 'blade-of-night', 'type': 'physical', 'hits': [{'k': 1, 'p': 1, 'label': 'Cleave', 'how': 'second'}]},
+    # one knife of the eleven, and the stabs without the Shades. Their own pages count the hit alone; here the Bleeding is counted too, with both daggers held
+    'ethereal-knives-assassin': {'like': 'ethereal-knives', 'type': 'physical', 'hits': [{'k': 1, 'p': 1, 'label': 'A knife', 'how': 'second'}]},
+    'shadow-assault-infiltrator': {'like': 'shadow-assault', 'type': 'physical', 'hits': [{'k': 1, 'p': 1, 'label': 'Stabs', 'how': 'second'}]},
     'explosive-concoction-pathfinder': {'like': 'lightning-arrow', 'skill': 'Explosive Concoction', 'gem': 'AscendancyExplosiveConcoction', 'type': 'fire', 'far': True, 'empty': True, 'hits': [{'k': 1, 'p': 1, 'label': 'Flask', 'how': 'second'}]},
     'ice-strike-invoker': {'like': 'ice-strike', 'hits': None},
     'storm-mage-infernalist': {'like': 'skeletal-storm-mage', 'hits': None},

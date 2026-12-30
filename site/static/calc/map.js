@@ -15,7 +15,7 @@
     const doc = document, cv = box.querySelector('canvas'), pen = cv.getContext('2d'), css = getComputedStyle(doc.documentElement), ink = k => css.getPropertyValue('--' + k).trim();
     const INK = { faint: ink('tree-line'), small: ink('tree-small'), big: ink('tree-big'), key: ink('tree-key'), lit: ink('violet'), warn: ink('cost'), well: ink('well'), text: ink('text'), dim: ink('text-3'), mid: ink('text-2'), gain: ink('gain'), cost: ink('cost'), panel: ink('panel'), mine: ['tree-mine-1', 'tree-mine-1', 'tree-mine-2', 'tree-mine-3'].map(ink), gold: ink('amber'), helps: ink('tree-helps'), tag: ink('tree-tag') };
     const m = { all: new Map(), taken: new Set(), cut: new Set(), fresh: new Set(), way: new Set(), found: new Set(), gone: new Set(), come: new Set(), tone: new Map(), warn: new Set(), marks: new Set(), lit: new Set(), star: new Map(), tag: new Set(), path: new Set(), back: new Set(), give: new Set(), at: null, pin: null, wide: null, home: -1, cls: '' };
-    let edges = [], base = null, asc = [], inAsc = new Map(), boxes = [], hot = -1, mix = 0, flight = 0, auto = 'whole', grid = new Map(), v = { x: 0, y: 0, k: 0.05 }, w = 0, h = 0, due = false, ratio = 1, moved = 0;
+    let edges = [], base = null, asc = [], inAsc = new Map(), boxes = [], names2 = [], hot = -1, mix = 0, flight = 0, auto = 'whole', grid = new Map(), v = { x: 0, y: 0, k: 0.05 }, w = 0, h = 0, due = false, ratio = 1, moved = 0;
     const CELL = 600, cell = (x, y) => Math.floor(x / CELL) + ',' + Math.floor(y / CELL);
 
     function set(nodes) { // the passives of one class's tree, by number
@@ -70,6 +70,7 @@
       const x = l.map(n => n.x), y = l.map(n => n.y); if (m.home >= 0 && !room) { x.push(-1400, 1400); y.push(-1400, 1400); } const a = Math.min(...x), b = Math.max(...x), c = Math.min(...y), d = Math.max(...y), pad = room || 900, o = left(), k = Math.min((w - o) / (b - a + 2 * pad), h / (d - c + 2 * pad), 0.22);
       auto = room ? '' : list; go({ x: (a + b) / 2 - o / 2 / k, y: (c + d) / 2, k }, 700);
     }
+    const reach = ids => { if (auto) fit(ids); }; // as long as you haven't moved the picture yourself
     const again = () => { if (Array.isArray(auto)) { const l = auto; fit(l); } else if (auto) see(auto, 1); };
     // moves only as far as it takes to have this one in view, clear of the card
     function show(id) { const n = m.all.get(id); if (!n || n.asc) return; auto = ''; const k = Math.max(v.k, 0.09), x = X(n.x), y = Y(n.y), far = k !== v.k || x < 60 || y < 60 || x > w - 60 || y > h - 60; if (far) go({ x: n.x - left() / 2 / k, y: n.y, k }, 500); else draw(); }
@@ -92,7 +93,7 @@
       edges.forEach(e => { if (!inside(e.x1, e.y1) && !inside(e.x2, e.y2)) return; (has(e.a) && has(e.b) ? mine : (onPath(e.a) || onPath(e.b)) && (onPath(e.a) || has(e.a) || starts(e.a)) && (onPath(e.b) || has(e.b) || starts(e.b)) && !(m.gone.size + m.come.size) ? gold : m.way.size && way(e.a) && way(e.b) && (m.way.has(e.a) || m.way.has(e.b)) ? walk : []).push(e); });
       const shine = (n, make, col) => { pen.shadowColor = col || INK.lit; pen.shadowBlur = n * ratio; make(); make(); pen.shadowBlur = 0; };
       pen.strokeStyle = INK.lit; pen.lineWidth = thin; shine(7, () => path(mine));
-      if (gold.length) { pen.strokeStyle = INK.gold; pen.lineWidth = thin; shine(6, () => path(gold), INK.gold); }
+      if (gold.length) { pen.strokeStyle = INK.gold; pen.lineWidth = thin; if (m.soft) { pen.globalAlpha = 0.4; path(gold); pen.globalAlpha = 1; } else shine(6, () => path(gold), INK.gold); }
       if (walk.length) { pen.strokeStyle = INK.mid; pen.setLineDash([1, 5]); path(walk); pen.setLineDash([]); }
       const names = [], hunt = m.found.size > 0, planned = m.gone.size + m.come.size > 0; // while one change is shown, only that change is coloured
       grid.forEach((l, c) => { const [gx, gy] = c.split(',').map(Number); if ((gx + 1) * CELL < x0 || gx * CELL > x1 || (gy + 1) * CELL < y0 || gy * CELL > y1) return;
@@ -144,9 +145,9 @@
         const lit = a.nodes.filter(n => m.lit.has(n.id)); if (lit.length) { pen.fillStyle = INK.mine[3]; shine(8, () => { pen.beginPath(); lit.forEach(n => { const o = place(a, n), r = radius(n); pen.moveTo(X(o.x) + r, Y(o.y)); pen.arc(X(o.x), Y(o.y), r, 0, 7); }); pen.fill(); }); }
         a.nodes.forEach(n => { const o = Object.assign({}, n, place(a, n)), r = radius(n), px = X(o.x), py = Y(o.y), me = n.id === m.pin || n.id === m.at; if (me) dot(o, r + 5, null, INK.text, n.id === m.pin ? 2.5 : 1.25); if (n.t === 'Notable' && px > 2 && py > 2 && px < w - 2 && py < h - 2 && (me || v.k > 0.075)) names.push({ n, p: me ? 9 : m.lit.has(n.id) ? 5 : 1, r, px, py, s: '' }); });
       }
-      boxes = []; if (small() || !asc.length) return; const s = v.k, far = whole().k, fade = Math.max(0, Math.min(1, 1 - (s - far * 1.25) / (far * 0.8))); if (!fade) return; pen.globalAlpha = fade; pen.textBaseline = 'middle'; const own = asc[m.home];
+      boxes = []; names2 = []; if (small() || !asc.length) return; const s = v.k, far = whole().k, fade = Math.max(0, Math.min(1, 1 - (s - far * 1.25) / (far * 0.8))); if (!fade) return; pen.globalAlpha = fade; pen.textBaseline = 'middle'; const own = asc[m.home];
       const classes = new Map(); asc.forEach(a => { if (a.twin === undefined) { if (!classes.has(a.c)) classes.set(a.c, []); classes.get(a.c).push(a); } }); pen.lineJoin = 'round';
-      classes.forEach((l, c) => { const g = Math.atan2(l.reduce((t, a) => t + a.y, 0), l.reduce((t, a) => t + a.x, 0)), t = c.length; pen.save(); pen.translate(X(Math.cos(g) * 13850), Y(Math.sin(g) * 13850)); pen.rotate(g + Math.PI / 2 + (Math.sin(g) > 0 ? Math.PI : 0)); pen.font = '700 16px ' + ink('head'); pen.textAlign = 'center'; pen.lineWidth = 5; pen.strokeStyle = INK.well; pen.strokeText(c, 0, 0, t * 20); pen.fillStyle = m.cls === c ? INK.lit : INK.text; pen.fillText(c, 0, 0); pen.restore(); });
+      classes.forEach((l, c) => { const g = Math.atan2(l.reduce((t, a) => t + a.y, 0), l.reduce((t, a) => t + a.x, 0)), t = c.length; pen.save(); pen.translate(X(Math.cos(g) * 13850), Y(Math.sin(g) * 13850)); pen.rotate(g + Math.PI / 2 + (Math.sin(g) > 0 ? Math.PI : 0)); pen.font = '700 16px ' + ink('head'); pen.textAlign = 'center'; pen.lineWidth = 5; pen.strokeStyle = INK.well; pen.strokeText(c, 0, 0, t * 20); pen.fillStyle = m.cls === c ? INK.lit : INK.text; pen.fillText(c, 0, 0); const wide = pen.measureText(c).width / 2 + 8, gx = X(Math.cos(g) * 13850), gy = Y(Math.sin(g) * 13850), ax = Math.abs(Math.sin(g)) * wide + 12, ay = Math.abs(Math.cos(g)) * wide + 12; names2.push([gx - ax, gy - ay, gx + ax, gy + ay, c]); pen.restore(); });
       asc.forEach(a => {
         if (a.twin !== undefined) return; const on2 = own && (own === a || own.twin === a.i) || hot === a.i, cx = Math.cos(a.ang), cy = Math.sin(a.ang), two = asc.find(o => o.twin === a.i); let l = two ? [a.n + ' or', two.n] : a.n.length > 10 && a.n.includes(' ') ? [a.n.split(' ').slice(0, -1).join(' '), a.n.split(' ').pop()] : [a.n]; if (Math.abs(cy) < 0.8 && !two) l = [l.join(' ')];
         const x = X(cx * (RING + 1330)) + cx * 8; let y = Y(cy * (RING + 1330)) + cy * (8 + (l.length - 1) * 8); const near = y; pen.font = (on2 ? 700 : 500) + ' 14.5px ' + ink('sans'); const side = cx > 0.42 ? 'left' : cx < -0.42 ? 'right' : 'center', wide = Math.max(...l.map(t => pen.measureText(t).width)), high = l.length * 16;
@@ -157,6 +158,7 @@
       pen.globalAlpha = 1; pen.textAlign = 'left';
     }
     // an ascendancy round the tree, by its name or by the ring it fills
+    const classAt = (px, py) => { const b = names2.find(o => px >= o[0] && px <= o[2] && py >= o[1] && py <= o[3]); return b ? b[4] : ''; };
     function ascAt(px, py) { const b = boxes.find(o => px >= o[0] && px <= o[2] && py >= o[1] && py <= o[3]); if (b) return b[4]; const x = v.x + (px - w / 2) / v.k, y = v.y + (py - h / 2) / v.k, a = asc.find(o => o.twin === undefined && !o.p && Math.hypot(o.x - x, o.y - y) < 1420); return a ? a.i : -1; }
 
     // the nearest passive to a spot on the picture, if one is close enough to be meant
@@ -176,12 +178,12 @@
       if (!finger) cancelAnimationFrame(flight); try { cv.setPointerCapture(e.pointerId); } catch (x) { /* a made-up press */ } down.set(e.pointerId, spot(e)); moved = down.size > 1 ? 99 : 0; last = spot(e); gap = 0; });
     cv.addEventListener('pointermove', e => {
       const p = spot(e);
-      if (!down.has(e.pointerId)) { if (e.pointerType === 'touch') return; const n = near(p[0], p[1], 6), id = n ? n.id : null, a = n ? -1 : ascAt(p[0], p[1]); cv.style.cursor = n || a >= 0 ? 'pointer' : 'grab'; if (a !== hot) { hot = a; draw(); } if (id !== m.at) { m.at = id; on.point(id); draw(); } return; }
+      if (!down.has(e.pointerId)) { if (e.pointerType === 'touch') return; const n = near(p[0], p[1], 6), id = n ? n.id : null, a = n ? -1 : ascAt(p[0], p[1]); cv.style.cursor = n || a >= 0 || classAt(p[0], p[1]) ? 'pointer' : 'grab'; if (a !== hot) { hot = a; draw(); } if (id !== m.at) { m.at = id; on.point(id); draw(); } return; }
       const q = down.get(e.pointerId); down.set(e.pointerId, p); moved += Math.hypot(p[0] - q[0], p[1] - q[1]);
       if (finger) return; if (down.size === 1) { const t = performance.now(), dt = Math.max(1, t - when); pace = [0, 1].map(i => pace[i] * 0.4 + (p[i] - q[i]) / dt * 0.6); when = t; if (moved > (e.pointerType === 'touch' ? 9 : 5)) { auto = ''; v.x -= (p[0] - q[0]) / v.k; v.y -= (p[1] - q[1]) / v.k; keep(); cv.style.cursor = 'grabbing'; draw(); } return; }
       const [a, b] = Array.from(down.values()), g = Math.hypot(a[0] - b[0], a[1] - b[1]); if (gap) zoom(g / gap, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); gap = g; moved = 99;
     });
-    const up = e => { if (!down.delete(e.pointerId)) return; gap = 0; cv.style.cursor = 'grab'; const touch = e.pointerType === 'touch'; if (e.type === 'pointerup' && !finger && !down.size && moved > 9 && moved !== 99) glide(); if (e.type === 'pointerup' && moved <= (touch ? 9 : 5) && !down.size) { const n = near(last[0], last[1], touch ? 24 : 6); const a = n ? -1 : ascAt(last[0], last[1]); if (a >= 0 && on.pick) { hot = -1; on.pick(a); } else on.press(n ? n.id : null, { touch, x: v.x + (last[0] - w / 2) / v.k, y: v.y + (last[1] - h / 2) / v.k }); } };
+    const up = e => { if (!down.delete(e.pointerId)) return; gap = 0; cv.style.cursor = 'grab'; const touch = e.pointerType === 'touch'; if (e.type === 'pointerup' && !finger && !down.size && moved > 9 && moved !== 99) glide(); if (e.type === 'pointerup' && moved <= (touch ? 9 : 5) && !down.size) { const n = near(last[0], last[1], touch ? 24 : 6); const a = n ? -1 : ascAt(last[0], last[1]); if (a >= 0 && on.pick) { hot = -1; on.pick(a); } else if (!n && on.pickClass && classAt(last[0], last[1])) on.pickClass(classAt(last[0], last[1])); else on.press(n ? n.id : null, { touch, x: v.x + (last[0] - w / 2) / v.k, y: v.y + (last[1] - h / 2) / v.k }); } };
     cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
     cv.addEventListener('pointerleave', () => { used = used && doc.activeElement === cv; if (hot >= 0) { hot = -1; draw(); } if (m.at !== null) { m.at = null; on.point(null); draw(); } });
     // the wheel moves the page until the tree has been pressed, so that scrolling past it never gets stuck
@@ -189,6 +191,6 @@
     doc.addEventListener('pointerdown', e => { if (!box.contains(e.target)) used = false; });
     cv.addEventListener('keydown', e => { const s = 90 / v.k, k = { ArrowLeft: [-s, 0], ArrowRight: [s, 0], ArrowUp: [0, -s], ArrowDown: [0, s] }[e.key]; if (k) { auto = ''; v.x += k[0]; v.y += k[1]; keep(); draw(); } else if (e.key === '+' || e.key === '=') zoom(1.35); else if (e.key === '-') zoom(1 / 1.35); else return; e.preventDefault(); });
     if (root.ResizeObserver) new ResizeObserver(size).observe(cv.parentNode); if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(draw);
-    return Object.assign(m, { world, see, set, draw, fit, show, zoom, size, view: () => Object.assign({ w, h }, v), grow, to: (x, y, k) => { auto = ''; go({ x, y, k: Math.max(v.k, k) }, 450); }, where: id => { const a = asc[m.home], o = a && a.p === 1 && a.at.get(id), n = o ? place(a, o) : m.all.get(id); return n && n.x !== undefined ? [X(n.x), Y(n.y), radius(o || n)] : null; } });
+    return Object.assign(m, { world, see, set, draw, fit, reach, show, zoom, size, view: () => Object.assign({ w, h }, v), grow, to: (x, y, k) => { auto = ''; go({ x, y, k: Math.max(v.k, k) }, 450); }, where: id => { const a = asc[m.home], o = a && a.p === 1 && a.at.get(id), n = o ? place(a, o) : m.all.get(id); return n && n.x !== undefined ? [X(n.x), Y(n.y), radius(o || n)] : null; } });
   };
 })(window);

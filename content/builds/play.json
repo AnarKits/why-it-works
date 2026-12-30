@@ -1805,6 +1805,274 @@
    "main": "Skeletal Storm Mage",
    "guide": [],
    "check": null
+  },
+  "ethereal-knives-assassin": {
+   "loop": {
+    "pack": [
+     "Ethereal Knives"
+    ],
+    "boss": [
+     "Shroud",
+     "Ethereal Knives",
+     "Shadow Extraction"
+    ]
+   },
+   "best": [
+    "Packs in front of you",
+    "Getting out of reach"
+   ],
+   "worst": [
+    "Lone enemies far away"
+   ],
+   "scales": [
+    "Physical damage on both daggers",
+    "Attack Speed",
+    "Critical Hits"
+   ],
+   "lives": [
+    "Distance",
+    "Stealth",
+    "Evasion"
+   ],
+   "map": [
+    "pack",
+    "away"
+   ],
+   "boss": [
+    "burst"
+   ],
+   "alive": [
+    "away"
+   ],
+   "cost": [
+    "plain"
+   ],
+   "ladder": null,
+   "main": "Ethereal Knives",
+   "guide": [],
+   "check": null
+  },
+  "shadow-assault-infiltrator": {
+   "loop": {
+    "pack": [
+     "Shadow Assault"
+    ],
+    "boss": [
+     "Shroud",
+     "Shadow Assault"
+    ]
+   },
+   "best": [
+    "Staying on one enemy",
+    "Bosses that stand still"
+   ],
+   "worst": [
+    "Enemies that keep moving"
+   ],
+   "scales": [
+    "Physical damage on both daggers",
+    "Attack Speed",
+    "Critical Hits"
+   ],
+   "lives": [
+    "Shades that take hits for you",
+    "Stealth",
+    "Evasion"
+   ],
+   "map": [
+    "pack"
+   ],
+   "boss": [
+    "keeps"
+   ],
+   "alive": [],
+   "cost": [
+    "plain"
+   ],
+   "ladder": null,
+   "main": "Shadow Assault",
+   "guide": [],
+   "check": null
+  },
+  "lightning-spear-amazon": {
+   "loop": {
+    "pack": [
+     "Lightning Spear"
+    ],
+    "boss": [
+     "Lightning Spear",
+     "Primal Strikes"
+    ]
+   },
+   "best": [
+    "Packs",
+    "Fighting from range"
+   ],
+   "worst": [
+    "Lone bosses"
+   ],
+   "scales": [
+    "Physical damage on the spear",
+    "Accuracy on the spear",
+    "Critical Hits"
+   ],
+   "lives": [
+    "Distance",
+    "Evasion"
+   ],
+   "map": [
+    "pack",
+    "away"
+   ],
+   "boss": [],
+   "alive": [
+    "away"
+   ],
+   "cost": [
+    "plain"
+   ],
+   "ladder": null,
+   "main": "Lightning Spear",
+   "guide": [],
+   "check": null
+  },
+  "arc-chronomancer": {
+   "loop": {
+    "pack": [
+     "Orb of Storms",
+     "Arc"
+    ],
+    "boss": [
+     "Frost Bomb",
+     "Orb of Storms",
+     "Arc"
+    ]
+   },
+   "best": [
+    "Packs",
+    "Fighting from range"
+   ],
+   "worst": [
+    "Long walks to one enemy"
+   ],
+   "scales": [
+    "Spell damage on the staff",
+    "Lightning damage",
+    "Cast Speed"
+   ],
+   "lives": [
+    "Distance",
+    "Slowed enemies",
+    "Energy Shield"
+   ],
+   "map": [
+    "pack",
+    "chain",
+    "away"
+   ],
+   "boss": [
+    "amp"
+   ],
+   "alive": [
+    "away"
+   ],
+   "cost": [
+    "plain"
+   ],
+   "ladder": null,
+   "main": "Arc",
+   "guide": [],
+   "check": null
+  },
+  "molten-blast-smith-of-kitava": {
+   "loop": {
+    "pack": [
+     "Molten Blast"
+    ],
+    "boss": [
+     "Molten Blast"
+    ]
+   },
+   "best": [
+    "Standing back with a mace",
+    "Cheap armour"
+   ],
+   "worst": [
+    "Speed"
+   ],
+   "scales": [
+    "Physical damage on the mace",
+    "Fire damage",
+    "Area"
+   ],
+   "lives": [
+    "Armour",
+    "Life",
+    "Fire Resistance"
+   ],
+   "map": [
+    "pack"
+   ],
+   "boss": [
+    "keeps"
+   ],
+   "alive": [
+    "armour"
+   ],
+   "cost": [
+    "plain"
+   ],
+   "ladder": null,
+   "main": "Molten Blast",
+   "guide": [],
+   "check": null
+  },
+  "explosive-shot-witchhunter": {
+   "loop": {
+    "pack": [
+     "Explosive Grenade",
+     "Explosive Shot"
+    ],
+    "boss": [
+     "Gas Grenade",
+     "Explosive Grenade",
+     "Explosive Shot"
+    ]
+   },
+   "best": [
+    "Packs",
+    "Big explosions"
+   ],
+   "worst": [
+    "Enemies that won’t stand still"
+   ],
+   "scales": [
+    "Physical damage on the crossbow",
+    "Fire damage",
+    "Area"
+   ],
+   "lives": [
+    "Distance",
+    "Life"
+   ],
+   "map": [
+    "pack",
+    "setup",
+    "away"
+   ],
+   "boss": [
+    "burst"
+   ],
+   "alive": [
+    "away"
+   ],
+   "cost": [
+    "plain"
+   ],
+   "ladder": null,
+   "main": "Explosive Shot",
+   "guide": [],
+   "check": null
   }
  }
 }

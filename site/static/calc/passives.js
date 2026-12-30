@@ -10,7 +10,7 @@
     const box = $('c-map'), card = $('c-node'), hunt = $('c-hunt'); if (!box || !root.WIW_MAP) return { draw() {}, fresh() {}, idle() {}, asc() {}, tones() {} };
     let web = null, w = null, seen = new Map(), stamp = 0, wait = 0, sure = null, turned = null, shows = false, tries = false;
     const phone = () => root.matchMedia('(pointer: coarse), (max-width: 719px)').matches, full = () => box.classList.contains('is-full');
-    const map = root.WIW_MAP(box, { pick: i => Q.own.pickAt(i), left: () => { const p = $('c-pick'); return p.offsetParent && !phone() ? p.offsetWidth + 24 : 0; }, at: (x, y) => { const l = $('c-logo'); if (l) l.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`; beside(); }, point: id => { if (map.pin === null) look(id); else walk(map.pin); }, press: tapped, shut: () => !!Q.cur() && !full() });
+    const map = root.WIW_MAP(box, { pick: i => Q.own.pickAt(i), pickClass: c => Q.own.pick(c, 'None'), left: () => { const p = $('c-pick'); return p.offsetParent && !phone() ? p.offsetWidth + 24 : 0; }, at: (x, y) => { const l = $('c-logo'); if (l) l.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`; beside(); }, point: id => { if (map.pin === null) look(id); else walk(map.pin); }, press: tapped, shut: () => !!Q.cur() && !full() });
     // on a phone the card stands beside the passive it is about, so the button is where the finger already is
     function beside() {
       const by = phone() && full() && map.pin !== null && !card.hidden; card.classList.toggle('is-by', by); if (!by) { card.style.transform = card.style.maxHeight = card.style.visibility = ''; return; }
@@ -28,7 +28,17 @@
     // ---------- the figures for one passive ----------
     const turnOf = () => { const b = Q.cur(); if (b.draft) return turned; return turned || +(setOf(b).map(i => String(i).split(':')[1]).filter(Boolean)[0]) || (b.now.ri > b.now.rs && b.now.ri > b.now.rd ? 3 : b.now.rd > b.now.rs ? 2 : 1); };
     const mark2 = k => { const t = web.get(k).attr && turnOf(); return t ? k + ':' + t : k; };
-    const road = id => { if (w.free.has(id)) return [mark2(id)]; const p = []; for (let k = id; w.chain.get(k) > 0; k = w.from.get(k)) p.unshift(mark2(k)); return p; };
+    // several at once: each travel passive goes to the attribute you are shortest of by then
+    const marks = l => { const b = Q.cur(), t = turnOf(), so = l.map(plain).filter(i => web.get(i).attr); if (turned || b.draft || !so.length || !t) return l.map(i => mark2(plain(i))); const m = root.WIW_ROUTE.spread(so, t, [b.now.str, b.now.dex, b.now.int], [b.now.rs, b.now.rd, b.now.ri]); return l.map(plain).map(i => (m.has(i) ? i + ':' + m.get(i) : i)); };
+    // the way to a passive: along the gold line where it is on it, and otherwise the shortest
+    const line = () => { const P = mode !== 'off' && Q.path && Q.path.now(); return P && !P.turn && P.ids.length ? P : null; };
+    let near2 = null; // which of the line's passives touch: worked out once for a line and what you hold
+    function along(id) {
+      const P = line(); if (!P) return null; const on = new Set(P.ids.map(plain)); if (!on.has(id) || map.taken.has(id)) return null; const back = new Map([[id, null]]), l = [id], as = new Map(P.ids.map(i => [plain(i), i]));
+      if (!near2 || near2.P !== P || near2.taken !== map.taken || near2.n !== map.taken.size) near2 = { P, taken: map.taken, n: map.taken.size, by: new Map(P.ids.map(i => [plain(i), new Set(web.get(plain(i)).l)])) }; const by = near2.by; if (!near2.all) web.forEach(n => { if (on.has(n.id) || map.taken.has(n.id) || n.start) n.l.forEach(k => { if (by.has(k)) by.get(k).add(n.id); }); }); near2.all = true; // a line is told of at one of its two ends
+      for (const i of l) { if (Array.from(by.get(i)).some(k => map.taken.has(k) || (web.get(k) || {}).start)) { const p = []; for (let k = i; k !== null; k = back.get(k)) p.push(as.get(k)); return p; } by.get(i).forEach(k => { if (on.has(k) && !back.has(k) && !map.taken.has(k)) { back.set(k, i); l.push(k); } }); } return null;
+    }
+    const road = id => { if (w.free.has(id)) return [mark2(id)]; const g = along(id); if (g) return g; const p = []; for (let k = id; w.chain.get(k) > 0; k = w.from.get(k)) p.unshift(k); return marks(p); };
     const withOut = id => { const was = setOf(Q.cur()), now = was.filter(i => plain(i) !== id); return [id].concat(lost(was, now)); };
     async function priced(id) {
       const b = Q.at(), set = setOf(b), on = map.taken.has(id), ids = on ? withOut(id) : road(id); if (!ids.length) return null;
@@ -36,6 +46,11 @@
       const sets = on ? [set.filter(i => ids.indexOf(plain(i)) < 0)] : ids.length > 1 ? [set.concat(ids), set.concat(ids.slice(0, -1))] : [set.concat(ids)];
       const r = await ask({ cmd: 'eval', sets }); if (now !== stamp || r[0].err) return null;
       const x = { ids, on, f: r[0], way: r[1] && !r[1].err ? r[1] : null }; seen.set(key, x); return x;
+    }
+    // which of its lines does the work: each is tried alone. One that asks for something, or heals you, or can't be read is left without a word
+    async function each(n) {
+      const b = Q.at(), key = 'l' + n.id, had = seen.get(key); if (had) return had; const now = stamp, own = Q.mods(b), r = await ask({ cmd: 'trylines', set: setOf(b), tries: [own].concat(n.sd.map(l => own.concat(l))) }); if (now !== stamp || r[0].err) return null; const d0 = r[0].d, a0 = Q.truly(r[0]);
+      const x = n.sd.map((l, i) => { const f = r[i + 1]; if (f.err || ASKS.test(l) || Q.RECOVERS.test(l) || list(n.u).includes(i + 1)) return null; const d = f.d / d0, a = Q.truly(f) / a0; return Math.abs(d - 1) < 0.0005 && Math.abs(a - 1) < 0.0005 ? 'none' : [[T.damage, d], [Q.named(T.alive), a]].filter(v => Math.abs(v[1] - 1) >= 0.0005); }); seen.set(key, x); return x;
     }
     function worth(d, a) { // the change in words, coloured. Nothing at all is said in one line
       const p = el('p', 'calc-worth'), part = (name, x) => { const s = el('span', x > 1.0005 ? 'is-gain' : x < 0.9995 ? 'is-cost' : ''); s.textContent = percent(1, x); const o = el('span', 'calc-worth-1', name + ' '); o.appendChild(s); p.appendChild(o); };
@@ -57,22 +72,23 @@
       if (id === null) { card.hidden = true; box.classList.remove('has-card'); return; }
       const n = web.get(id), on = map.taken.has(id), pinned = map.pin === id; card.textContent = ''; card.hidden = false; box.classList.add('has-card');
       const h = el('div', 'calc-node-h'); h.appendChild(el('b', null, n.n)); h.appendChild(el('span', null, T.kind[n.t] || '')); card.appendChild(h);
-      const body = el('div', 'calc-node-b'); card.appendChild(body); if (n.attr) body.appendChild(el('p', 'calc-node-l', on ? T.attrOn : T.attr)); else (n.sd || []).forEach((l, i) => { body.appendChild(el('p', 'calc-node-l', l)); if (list(n.u).indexOf(i + 1) >= 0) body.appendChild(el('p', 'calc-say', T.unreadLine)); });
+      const rows = [], body = el('div', 'calc-node-b'); card.appendChild(body); if (n.attr) body.appendChild(el('p', 'calc-node-l', on ? T.attrOn : T.attr)); else (n.sd || []).forEach((l, i) => { const p = body.appendChild(el('p', 'calc-node-l', l)); rows.push(p); if (list(n.u).indexOf(i + 1) >= 0) body.appendChild(el('p', 'calc-say', T.unreadLine)); });
       if (n.t === 'Socket') { const j = b.items['Jewel ' + id] || b.mine && !b.bare['Jewel ' + id] && b.o.items['Jewel ' + id]; body.appendChild(el('p', 'calc-say', j ? say(T.socketHas, { name: j.name }) : T.socket)); }
       if (n.cq) { if (!(b.turned || {})[id]) body.appendChild(el('p', 'calc-say', T.becameAsk)); if (pinned) body.appendChild(became(n)); }
-      const far = on ? 0 : w.far.get(id), out = el('div'), acts = el('div', 'calc-node-a'); body.appendChild(out); body.appendChild(acts);
-      if (n.lock || far === undefined && !on) { out.appendChild(el('p', 'calc-say', T.locked)); return; }
+      const far = on ? 0 : w.far.get(id) && road(id).length, out = el('div'), acts = el('div', 'calc-node-a'); body.appendChild(out); body.appendChild(acts);
+      if (n.lock || !w.far.has(id) && !on) { out.appendChild(el('p', 'calc-say', T.locked)); return; }
       const ids = on ? withOut(id) : road(id); if (!on && w.free.has(id)) out.appendChild(el('p', 'calc-say', T.free)); if (!on && far > 1) out.appendChild(el('p', 'calc-say', say(T.far, { n: far }))); if (on && ids.length > 1) out.appendChild(el('p', 'calc-say', say(ids.length === 2 ? T.hangs1 : T.hangs, { n: ids.length - 1 })));
-      const sum = el('div'); out.appendChild(sum); if (!b.draft && (n.sd || []).some(l => ASKS.test(l))) out.appendChild(el('p', 'calc-say', T.asks)); if ((n.sd || []).some(l => Q.RECOVERS.test(l)) && !b.draft) out.appendChild(el('p', 'calc-say', T.recovers));
+      const P = on ? null : line(), next = P && P.ids.some(i => plain(i) === id) && P.stops.find(k => k !== id && road(k).some(i => plain(i) === id)); if (next) out.appendChild(el('p', 'calc-say is-next', say(T.onWay, { a: web.get(next).n }))); const sum = el('div'); out.appendChild(sum); if (!b.draft && (n.sd || []).some(l => ASKS.test(l))) out.appendChild(el('p', 'calc-say', T.asks)); if ((n.sd || []).some(l => Q.RECOVERS.test(l)) && !b.draft) out.appendChild(el('p', 'calc-say', T.recovers));
       if (pinned) {
         if (n.attr) { const which = on ? +String(setOf(b).find(i => plain(i) === id)).split(':')[1] || 0 : turnOf(); T.attributes.forEach((name, i) => { const k = i + 1, x = button(name, () => { if (on) { if (which !== k) change(z => { turn(z, id, k); }); } else { turned = k; look(id); } }, 'btn'); x.setAttribute('aria-pressed', which === k ? 'true' : 'false'); acts.appendChild(x); }); }
         acts.appendChild(button(on ? ids.length > 1 ? say(T.offMany, { n: ids.length }) : T.off : far > 1 ? say(T.takeMany, { n: far }) : T.take, () => act(id), 'btn is-main calc-free')); acts.appendChild(button(T.close, () => { free(); map.draw(); $('c-map').querySelector('canvas').focus({ preventScroll: true }); }, 'btn-text'));
         acts.querySelectorAll('button:not(.calc-free)').forEach(x => { x.disabled = Q.busy(); });
       }
       const show = async () => {
-        if (Q.busy() || b.draft) return; let x; try { x = await priced(id); } catch (e) { return; } if (!x || (map.pin !== null ? map.pin : map.at) !== id) return; sum.textContent = ''; const [d, a] = share(x.f); sum.appendChild(worth(d, a)); if (map.star.has(id) && d < 1.004 && a > 1.004) sum.appendChild(el('p', 'calc-say', T.bigger)); beside();
+        if (Q.busy() || b.draft) return; let x; try { x = await priced(id); } catch (e) { return; } if (!x || (map.pin !== null ? map.pin : map.at) !== id) return; sum.textContent = ''; const [d, a] = share(x.f); if (!next || Math.abs(d - 1) >= 0.0005 || Math.abs(a - 1) >= 0.0005) sum.appendChild(worth(d, a)); if (map.star.has(id) && d < 1.004 && a > 1.004) sum.appendChild(el('p', 'calc-say', T.bigger)); beside();
         if (x.way) { const [wd, wa] = share(x.way), own = [d / wd, a / wa]; if (Math.abs(own[0] - 1) < 0.0005 && Math.abs(own[1] - 1) < 0.0005 && (Math.abs(d - 1) > 0.0005 || Math.abs(a - 1) > 0.0005)) sum.appendChild(el('p', 'calc-say', T.allWay)); }
         if (!x.on && !b.mine && setOf(b).length + x.ids.length > pointsAt(b.level)) sum.appendChild(el('p', 'calc-say', say(T.over, { n: setOf(b).length + x.ids.length - pointsAt(b.level), lv: b.level }))); const give = x.on ? [] : spare(b, x.ids); if (give.length) { sum.appendChild(el('p', 'calc-say', say(give.length === 1 ? T.spare1 : T.spare, { n: give.length }))); map.give = new Set(give.map(n => n.id)); map.draw(); }
+        if (!x.on && rows.length > 1) { let r; try { r = await each(n); } catch (e) { return; } if (r && (map.pin !== null ? map.pin : map.at) === id) r.forEach((v, i) => { if (!v) return; if (v === 'none') return rows[i].classList.add('is-idle'); v.forEach(([name, k]) => rows[i].appendChild(el('span', k > 1 ? 'is-gain' : 'is-cost', `${name} ${percent(1, k)}`))); }); }
       };
       if (pinned) show(); else wait = setTimeout(show, 70);
     }
@@ -97,11 +113,11 @@
     function turn(b, id, k) { let hit = false; b.taken = b.taken.map(t => ({ name: t.name, ids: t.ids.map(i => { if (plain(i) !== id) return i; hit = true; return id + ':' + k; }) })); if (!hit) { b.cut = b.cut.concat(id); b.taken = b.taken.concat({ name: web.get(id).n, ids: [id + ':' + k] }); } }
     // it lights up, or goes out, at once. The sums follow, and more can be pressed meanwhile
     const soon = new Map();
-    function act(id) {
-      const on = map.taken.has(id), n = web.get(id), ids = (on ? withOut(id) : road(id)).map(plain); if (!ids.length) return; ids.forEach(i => { soon.set(i, !on); if (on) map.taken.delete(i); else map.taken.add(i); });
-      if (phone()) { map.pin = null; map.way = new Set(); look2(); try { root.navigator.vibrate && root.navigator.vibrate(8); } catch (e) { /* it needn't */ } } map.draw();
-      const done = () => { ids.forEach(i => soon.delete(i)); const b = Q.cur(); if (b) { map.taken = lit(b); map.draw(); } const x = card.querySelector('.is-main'); if (x && !card.hidden && doc.activeElement === doc.body) x.focus({ preventScroll: true }); };
-      Promise.resolve(change(b => { const has = setOf(b).some(i => plain(i) === id); if (has !== on) return ''; if (on) return Q.hung(takeOff(b, [id])); takeOn(b, n.n, road(id)); return ''; })).then(done, done);
+    function act(id, stay) { // stay: pressed in a list under the tree, and that is where you go on
+      const on = map.taken.has(id), n = web.get(id), way = on ? [] : road(id), ids = (on ? withOut(id) : way).map(plain); if (!ids.length) return; ids.forEach(i => { soon.set(i, !on); if (on) map.taken.delete(i); else map.taken.add(i); });
+      map.pin = null; map.way = new Set(); look2(); if (!stay) $('c-map').querySelector('canvas').focus({ preventScroll: true }); if (phone()) { try { root.navigator.vibrate && root.navigator.vibrate(8); } catch (e) { /* it needn't */ } } map.draw();
+      const done = () => { ids.forEach(i => soon.delete(i)); const b = Q.cur(); if (b) { map.taken = lit(b); map.draw(); } if (!stay && doc.activeElement === doc.body) $('c-map').querySelector('canvas').focus({ preventScroll: true }); };
+      Promise.resolve(change(b => { const has = setOf(b).some(i => plain(i) === id); if (has !== on) return ''; if (on) return Q.hung(takeOff(b, [id])); takeOn(b, n.n, way); return ''; })).then(done, done);
     }
     const lit = b => { const l = new Set(setOf(b).map(plain)); soon.forEach((yes, i) => { if (yes) l.add(i); else l.delete(i); }); return l; };
 
@@ -123,7 +139,7 @@
     // the few that help you most now: the best for each point, each on a way of its own. The list beside the tree says the same ones
     function best(n) {
       const R = Q.known(), W = mode === 'all' && R.whole && R.whole.best, l = (W ? W.map(x => ({ id: x.id, f: x.f, ids: road(x.id) })) : Array.from(R.near).map(([id, x]) => ({ id, f: x.f, way: x.way, ids: x.ids }))).filter(x => !x.f.err && !x.f.through && !map.taken.has(x.id) && x.ids.length && !(web.get(x.id).sd || []).some(s => ASKS.test(s)));
-      if (R.path && R.path.turn) { const to = new Set(R.path.ids.map(plain)); for (let i = l.length - 1; i >= 0; i--) if (!l[i].ids.every(k => to.has(plain(k)))) l.splice(i, 1); } // the finished tree is within reach: nothing off it is offered
+      const P = Q.path && Q.path.now(), to = P && P.ids.length && (P.turn || mode === 'best' && !P.soft) && new Set(P.ids.map(plain)); if (to) { for (let i = l.length - 1; i >= 0; i--) if (!l[i].ids.every(k => to.has(plain(k)))) l.splice(i, 1); } // one answer at a time: nothing off the line, or off the finished tree, is starred
       const used = new Set(), out = [], pick = (k, most) => l.map(x => Object.assign(x, { s: share(x.f) })).filter(x => x.s[k] > 1.004 && itself(x)[k] > 1.002).sort((x, y) => (y.s[k] - 1) / y.ids.length - (x.s[k] - 1) / x.ids.length).forEach(x => { if (out.length >= most || x.ids.some(i => used.has(plain(i)))) return; x.ids.forEach(i => used.add(plain(i))); out.push(x); });
       const weak = Q.lens() === 'a' ? 0 : Q.frail(), keep = weak >= 0.5 ? Math.ceil(n / 3) : weak > 0 ? 1 : 0; pick(Q.lens() === 'a' ? 1 : 0, n - keep); if (keep) pick(1, out.length + keep); return out; // a character who is easy to kill gets one or two for staying alive among them
     }
@@ -139,7 +155,7 @@
       const helps = (f, id, x) => { if (!f.err && !f.through && !map.tone.has(id) && !map.taken.has(id) && Q.care(x ? itself(x) : share(f)) > 0.002) map.tone.set(id, { n: 1 }); }; if (all2) { R.near.forEach((x, id) => helps(x.f, id, x)); if (R.whole) R.whole.f.forEach((f, id) => helps(f, id)); }
       // the stars stay where they were until the new ones are known, so they move once
       if (mode === 'off') map.star = new Map(); else if (R.done.near) map.star = new Map(best(all2 ? 8 : 5).map(x => { const k = x.s[1] > x.s[0] && x.s[0] < 1.004 || Q.lens() === 'a' ? 1 : 0; return [x.id, percent(1, x.s[k])]; }));
-      const P = mode === 'off' ? null : R.path; if (!P) { map.path = new Set(); map.back = new Set(); } else { map.path = new Set(P.ids.map(plain)); map.back = new Set(P.gone || []); } if (Q.path) Q.path.draw();
+      const P = mode === 'off' ? null : Q.path ? Q.path.now() : R.path; map.soft = !!(P && P.soft); if (!P) { map.path = new Set(); map.back = new Set(); } else { map.path = new Set(P.ids.map(plain)); map.back = new Set(P.gone || []); } if (Q.path) Q.path.draw();
       const named = Array.from(map.star).map(([id, v]) => `${web.get(id).n} ${v}`); $('c-map').querySelector('canvas').setAttribute('aria-label', T.alt + (named.length ? ' ' + say(T.altStar, { list: named.join(', ') }) : '') + (P && (P.stops || []).length ? ' ' + say(T.altPath, { list: P.stops.map(i => web.get(i).n).join(', ') }) : ''));
       const of = [b.load, b.x.name, mode].join(); if (matched !== of) { matched = of; map.tag = mode === 'off' ? new Set() : matching(b); }
       idles(R); Q.paint('c-whole', gold); map.draw();
@@ -269,11 +285,12 @@ acts.appendChild(button(T.doIt, () => useTree(x), 'btn')); t.appendChild(acts); 
       itself, byWay, better2() { const r = Q.known().tree[Q.aim()]; if (half && r && !$('c-better-found').hidden && !map.gone.size && !map.come.size) tellBetter(r); }, plan: p => { if (web) showPlan(p); }, fresh(all) { web = all; first = true; turned = null; seen = new Map(); map.tone = new Map(); map.star = new Map(); map.tag = new Set(); matched = ''; map.pin = map.at = null; map.set(all); seek(); if (!Q.cur()) { map.taken = new Set(); map.tone = new Map(); } map.give = new Set(); look2(); this.draw(); },
       draw() {
         const b = Q.cur(); if (!web || !b) return; const set = setOf(b); if (b.key !== was) { was = b.key; stamp++; seen = new Map(); map.gone = new Set(); map.come = new Set(); map.tone = new Map(); }
-        w = ways(set); map.taken = lit(b); if (b.draft) { map.star = new Map(); map.tag = new Set(); matched = ''; } Q.paint('c-turned', changed); if (first) { first = false; map.fit(map.taken); } const p = $('c-map-sum'), all = b.draft ? POINTS : pointsAt(b.level); p.textContent = ''; p.appendChild(el('span', set.length > all ? 'is-cost' : '', b.mine ? say(T.points, { n: set.length }) : say(C.own.spent, { n: set.length, all }))); if (Q.hasUndo()) { const x = button(C.undo, () => Q.undoAny(), 'btn-text' + (b.draft ? ' calc-free' : '')); x.dataset.k = 'map-undo'; p.appendChild(x); }
+        w = ways(set); map.taken = lit(b); if (b.draft) { map.star = new Map(); map.tag = new Set(); matched = ''; } Q.paint('c-turned', changed); if (first) { first = false; map.fit(map.taken); } const p = $('c-map-sum'), all = pointsAt(b.draft ? Q.level() : b.level); p.textContent = ''; p.appendChild(el('span', set.length > all ? 'is-cost' : '', b.mine ? say(T.points, { n: set.length }) : say(C.own.spent, { n: set.length, all }))); if (Q.hasUndo()) { const x = button(C.undo, () => Q.undoAny(), 'btn-text' + (b.draft ? ' calc-free' : '')); x.dataset.k = 'map-undo'; p.appendChild(x); }
         if (b.draft) { if (map.pin !== null) look(map.pin); else walk(null); return; } [[T.damage, b.start.d, b.now.d], [T.alive, Q.truly(b.start), Q.truly(b.now)]].forEach(([name, x, y]) => { const o = el('span', null, name + ' ' + num(y) + ' '); if (b.touched && Math.abs(y / x - 1) > 0.0005) o.appendChild(el('span', y > x ? 'is-gain' : 'is-cost', percent(x, y))); p.appendChild(o); });
         if (map.pin !== null) look(map.pin); else walk(null); map.draw();
       },
-      idle() { if (map.pin !== null) look(map.pin); }, asc: () => Q.paint('c-asc', asc), tones, quiet: () => mode === 'off', mark: mark2, nearby, road, spare, all, price, whole: () => mode === 'all', best, find, parts, names, useTree, better, map, turnOf, wide, act, hangs: withOut, ways: () => w, unsure, fixed: t => FIXED.test(t), sure: n => !unsure(n) && !(n.sd || []).some(l => FIXED.test(l) || Q.RECOVERS.test(l) || ASKS.test(l)),
+      idle() { if (map.pin !== null) look(map.pin); }, asc: () => Q.paint('c-asc', asc), tones, quiet: () => mode === 'off', mark: mark2, marks, nearby, road, spare, all, price, whole: () => mode === 'all', best, find, parts, names, useTree, better, map, turnOf, wide, act, hangs: withOut, ways: () => w, unsure, fixed: t => FIXED.test(t), sure: n => !unsure(n) && !(n.sd || []).some(l => FIXED.test(l) || Q.RECOVERS.test(l) || ASKS.test(l)),
+      reach(ids) { map.reach(Array.from(map.taken).concat(ids.map(plain))); }, // the way to the next stop, in view
       show(id) { $('c-tree').scrollIntoView({ block: 'start' }); if (Q.phone()) wide(true); map.show(id); press(id); }
     };
   };

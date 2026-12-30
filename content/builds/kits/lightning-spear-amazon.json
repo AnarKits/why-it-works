@@ -1,0 +1,38 @@
+{
+ "level": 31,
+ "sets": [
+  {
+   "main": "Spear",
+   "off": null
+  }
+ ],
+ "wear": [],
+ "gems": {
+  "Lightning Spear": [
+   "Elemental Penetration",
+   "Lightning Attunement",
+   "Chaos Attunement",
+   "Elemental Armament II",
+   "Deliberation"
+  ]
+ },
+ "needs": [
+  {
+   "by": "Lightning Spear",
+   "need": "a Frenzy Charge",
+   "skip": "it is thrown without one, and only splits further with it"
+  },
+  {
+   "by": "Primal Strikes",
+   "need": "a Shocked enemy",
+   "skip": "a bonus the build does not lean on"
+  }
+ ],
+ "spirit": [
+  "Herald of Thunder"
+ ],
+ "sources": [
+  "No guide: worked out from the game's own text and our sums, 30 Dec 2026. Levels: Lightning Spear is Tier 3 (level 6), Herald of Thunder Tier 4 (level 10), Primal Strikes Tier 9 (level 31). The share is MetaRoad’s, 26 Dec 2026.",
+  "Supports: the ones our own sums picked for the skill, as on its page."
+ ]
+}

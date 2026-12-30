@@ -14,7 +14,8 @@ const esc = P.esc, C = W.CALC, M = C.map;
 
 const mark = P.mark;
 
-function calcPage(calc, others, ratings) {
+function calcPage(calc, others, ratings, rules) {
+  const from = {}; if (rules) Object.entries(rules.gems).forEach(([n, g]) => { const l = g.kind !== 'Support' && g.tier > 1 ? rules.gemLevel[g.tier - 1] : 0; if (l > 1) from[n] = l; }); // the level a skill gem can first be cut at
   const tiers = {}; Object.entries(ratings.skills).forEach(([k, e]) => { const r = RATE.rate(e); if (!r.skip) tiers[k] = [r.tier, Math.round(r.fight * 100) / 100]; });
   const cap = s => (s ? s[0].toUpperCase() + s.slice(1) : C.noWeapon);
   const doorsOf = all => { const groups = {}; Object.entries(all).forEach(([slug, x]) => { (groups[x.weapon || ''] = groups[x.weapon || ''] || []).push([slug, x.name, x.type]); });
@@ -77,9 +78,9 @@ ${panel('c-gear', C.gear, `<div class="cx-paste"><label class="vh" for="c-item">
 </div></div>
 <div class="calc-sure"><p>${esc(C.sure)}</p><p>${esc(C.privacy)}</p></div>
 <div class="calc-bar" id="c-bar" hidden aria-hidden="true"></div>
-<script type="application/json" id="calc-words">${JSON.stringify({ C, tiers, RATE: { axes: W.RATE.axes }, at: '.' }).replace(/</g, '\\u003c')}</script>
+<script type="application/json" id="calc-words">${JSON.stringify({ C, tiers, from, RATE: { axes: W.RATE.axes }, at: '.' }).replace(/</g, '\\u003c')}</script>
 </div>`;
-  return P.frame({ title: W.site, bodyClass: 'page-builds page-calc', comment: 'The calculator.', main, calc: true, extraScripts: ['ordinary', 'rate', 'star-draw', 'map', 'search', 'passives', 'sum', 'setup', 'also', 'path', 'every', 'versus', 'todo', 'gear', 'uniques', 'anoint', 'nothing', 'jewels', 'best', 'runes', 'ahead', 'own', 'look', 'kept', 'calc'].map(n => `assets/calc/${n}.js`) });
+  return P.frame({ title: W.site, bodyClass: 'page-builds page-calc', comment: 'The calculator.', main, calc: true, extraScripts: ['ordinary', 'rate', 'star-draw', 'map', 'search', 'passives', 'sum', 'setup', 'also', 'route', 'path', 'every', 'versus', 'todo', 'gear', 'uniques', 'anoint', 'nothing', 'jewels', 'best', 'runes', 'ahead', 'own', 'look', 'kept', 'calc'].map(n => `assets/calc/${n}.js`) });
 }
 
 // a link that opens one of a worked skill's full trees, with these ascendancy passives taken if any, in the form the page itself uses for a changed build
