@@ -32,8 +32,13 @@
     }
     const row = (ol, name, b, words) => { const li = el('li'); li.appendChild(el('span', 'cx-cn', name)); li.appendChild(el('b', null, b)); if (words) li.appendChild(el('span', 'cx-cw', words)); ol.appendChild(li); };
 
+    // the other hit of the same skill, that something in the build lets land: added below the sum of the usual one
     function damage(into, R) {
-      const w = R.why; if (!w || !w.you) return into.appendChild(el('p', 'calc-say', C.counting)); const f = Q.at().now, you = w.you, m = w.minion;
+      usual(into, R); const own = Q.at().now, also = list(own.more).filter(x => x.w !== 'instead'); if (!also.length || !R.why || !R.why.you) return;
+      const ol = el('ol', 'cx-chain'); also.forEach(x => row(ol, x.w === 'vines' ? say(S.vines, { n: x.n }) : say(S.extraHit, { s: x.s }), '+' + num(x.d))); row(ol, S.together, num(own.d)); into.appendChild(ol); if (also.some(x => x.w === 'vines')) into.appendChild(el('p', 'calc-say', S.vinesNote));
+    }
+    function usual(into, R) {
+      const w = R.why; if (!w || !w.you) return into.appendChild(el('p', 'calc-say', C.counting)); const own = Q.at().now, also = list(own.more).filter(x => x.w !== 'instead'), f = Object.assign({}, own, { d: own.d - also.reduce((n, x) => n + x.d, 0) }), you = w.you, m = w.minion;
       // each way of adding up that the engine uses, and the one that comes out at the figure is shown
       const hits = you.hits && you.hits.ok !== false ? you.hits : null, dot = you.dot && you.dot.ok !== false ? you.dot : null, close = v => Math.abs(v - f.d) <= Math.max(0.5, f.d * 0.002), boost = w.boost || 1, ail = list(you.ailments);
       const mh = m && (m.hits && m.hits.ok !== false ? m.hits : m.dot), army = mh && close(mh.product * (w.count || 1) * boost), tail = (ol, parts) => { parts.forEach(p => row(ol, p[0], p[1], p[2])); };
@@ -44,7 +49,7 @@
       else if (hits && close((hits.product + (w.poison || 0)) * boost)) { chain(hits, into); const extra = (w.poison ? [[S.poison, '+' + num(w.poison)]] : []).concat(isBoost); if (extra.length) into.appendChild(small(extra)); }
       else if (hits && close(((you.sum || 0)) * boost)) { chain(hits, into); into.appendChild(small((dot && !dot.burning ? [[S.lasting, '+' + num(dot.product)]] : []).concat(ail.map(a => [say(S.ail, { name: S.ailments[a.k] || a.k }), '+' + num(a.total)])).concat(isBoost))); into.appendChild(el('p', 'calc-say', C.chainAdd)); return; }
       else return into.appendChild(el('p', 'calc-say', S.none));
-      into.appendChild(el('p', 'calc-say', C.chainNote));
+      if (!also.length) into.appendChild(el('p', 'calc-say', C.chainNote));
     }
     // a hit that kills you: everything that stands between it and you, and the share of it that gets through
     function pool(into, R, t) {

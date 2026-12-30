@@ -1453,6 +1453,28 @@ test('calculator: the search for a better tree keeps to its points and to paths,
 });
 
 const calcEngine = async () => { const at = f => path.join(OUT, 'assets', 'calc', f), { start, unpack } = await import(require('url').pathToFileURL(at('engine.mjs'))); return start({ pack: await unpack(fs.readFileSync(at('engine.bin'))), wasmBinary: fs.readFileSync(at('lua.wasm')) }); };
+
+// skills that work together: data/combos.csv, and what the engine makes of it
+const some2 = v => (Array.isArray(v) ? v : []);
+test('the chart of combos reads, and the engine holds the same one', () => {
+  const lines = fs.readFileSync(path.join(__dirname, '..', '..', 'data', 'combos.csv'), 'utf8').trim().split('\n').slice(1).map(l => l.split(',')), lua = fs.readFileSync(path.join(__dirname, '..', '..', 'tools', 'sums', 'combos-data.lua'), 'utf8');
+  assert.ok(lines.length > 60); lines.forEach(l => { assert.strictEqual(l.length, 10, l.join()); assert.ok(lua.includes(`state="${l[0]}",does="${l[1]}",name="${l[2]}"`), l[2] + ': run python3 tools/combos.py'); }); assert.strictEqual(lua.trim().split('\n').length, lines.length + 2);
+});
+test('a skill in a slot turns on what the main one can use: Entangle and Thunderstorm, and back', async () => {
+  const e = await calcEngine(), open = id => { const x = CALC[id]; e.job({ ...x.job, combos: true }, 65); return x.sets.hard; }, now = set => e.ask({ cmd: 'eval', sets: [set] })[0], put = (add, set) => e.ask({ cmd: 'change', extra: { add, off: [] }, set });
+  let set = open('entangle'); const dry = now(set); put(['Thunderstorm'], set); const wet = now(set); assert.ok(Math.abs((wet.d - dry.d) - dry.more[0].d) < 0.01, 'twice the vines, and nothing else'); assert.strictEqual(wet.more[0].n, 6);
+  const link = e.ask({ cmd: 'runs', list: true, set }).links[0]; assert.strictEqual(link.on, true); assert.strictEqual(link.by[0].n, 'Thunderstorm'); assert.ok(Math.abs(e.ask({ cmd: 'runs', drop: ['Thunderstorm'], set }).f[0].d - dry.d) < 0.01); put([], set); assert.strictEqual(now(set).d, dry.d, 'as it was');
+  put(['Leap Slam'], set); assert.strictEqual(now(set).d, dry.d, 'one that gives nothing changes nothing'); put(['Thunderstorm'], set); e.ask({ cmd: 'config', input: { comboOvergrown: false } }); assert.strictEqual(now(set).d, dry.d, 'switched off by hand');
+  for (const [id, gem, x] of [['arc', 'Orb of Storms', 2], ['comet', 'Living Bomb', 1.554], ['ice-nova', 'Frost Bomb', 3.364]]) { set = open(id); const a = now(set).d; put([gem], set); const b = now(set).d; assert.ok(Math.abs(b / a - x) < 0.01, `${id}: ${b / a}`); const w = e.ask({ cmd: 'why', set }); assert.ok(Math.abs(w.you.hits.product - b) < b * 0.002, id + ': the sum shown comes out at the figure'); }
+});
+test('combos are the calculator’s alone, and a unique can stand in for a state', async () => {
+  const e = await calcEngine(); let x = CALC.entangle; e.job(x.job, 65); const f = e.ask({ cmd: 'eval', sets: [x.sets.hard] })[0]; assert.strictEqual(f.more, undefined, 'the page’s own sum has no vines in it'); assert.ok(!e.ask({ cmd: 'runs', list: true, set: x.sets.hard }).links);
+  x = CALC['fangs-of-frost']; const raw = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'data', 'unique-items.json'), 'utf8')).find(u => u.n === 'Greentusk').raw; e.job({ ...x.job, combos: true }, 65); e.ask({ cmd: 'change', items: { 'Weapon 1': raw }, set: x.sets.hard }); const g = e.ask({ cmd: 'eval', sets: [x.sets.hard] })[0]; assert.strictEqual(some2(g.more).length, 1, 'Greentusk: every hit counts as though the enemy were Parried'); assert.strictEqual(g.more[0].s, 'Parried');
+});
+test('a passive that only helps by way of a gem beside the main one is told apart', async () => {
+  const e = await calcEngine(), x = CALC.arc, set = x.sets.hard; e.job({ ...x.job, combos: true }, 65); const ns = e.ask({ cmd: 'tree' }).nodes.filter(n => /^(Zone of Control|Lingering Whispers|Melding|Blood of the Wolf)$/.test(n.n) && !set.map(String).includes(String(n.id))), ask = () => e.ask({ cmd: 'eval', through: set, sets: ns.map(n => set.concat(n.id)) }).map((f, i) => f.through && ns[i].n).filter(Boolean).sort();
+  assert.deepStrictEqual(ask(), []); const before = e.ask({ cmd: 'eval', sets: [set] })[0]; e.ask({ cmd: 'change', extra: { add: ['Enfeeble'], off: [] }, set }); const on = e.ask({ cmd: 'eval', sets: [set] })[0]; assert.deepStrictEqual(ask(), ['Lingering Whispers', 'Zone of Control']); assert.strictEqual(e.ask({ cmd: 'eval', sets: [set] })[0].ehp, on.ehp, 'the gem is back in'); assert.ok(on.ehp > before.ehp);
+});
 const FIGS = ['d', 'life', 'es', 'ehp', 'mana', 'str', 'dex', 'int'], calcSame = (a, b, why) => { assert.ok(!a.err && !b.err, `${why}: ${a.err || b.err}`); for (const k of FIGS) assert.ok(Math.abs((a[k] || 0) - (b[k] || 0)) <= 1e-6 * Math.max(1, Math.abs(b[k] || 0)), `${why}: ${k} ${a[k]} for ${b[k]}`); };
 
 test('calculator: a loaded character\u2019s own passives come off, and what is left is what a fresh copy without them gives', async () => {

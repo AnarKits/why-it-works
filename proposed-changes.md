@@ -165,7 +165,14 @@ Plain faults, fixed in small groups, worst first.
    - Tags are read from each passive's own words. The best few show rings on the big passives only.
    - "Worth a look" is now a folded line under what to change next, and passives that do nothing are ringed red.
    - On a phone (the owner, 30 Dec 2026): the button stands beside the passive, a second tap on the same passive takes it or gives it back, it lights up before the sums are done, and scrolling past the tree no longer opens it.
-4. **The path that grows with you** (change 2), then **Builds** (change 4).
+4. **The path that grows with you** (change 2), then **Builds** (change 4). The path and the nine skill slots: *built 30 December 2026.* Before Builds, the owner asked for **skills that work together** and **a main skill**. *Built 30 December 2026.*
+   - The chart is `data/combos.csv`: what gives a state (Overgrown, an Infusion, a charge), what uses it, and which uniques stand in for it. Every row names the line in the game's data it rests on, and all were checked against Path of Building's 1.0 data and an export of game version 1.0.1.
+   - A skill in a slot that always gives the state turns it on. One that gives it by chance, on a kill or only now and then is drawn with a broken line and not counted; it can be switched on by hand. An Infusion or a charge is counted as ready for every use, and the page says so.
+   - Entangle's vines are counted in the calculator: three hits a second on one enemy, six when Overgrown. That rate is our reading of the gem's lines, and the page says so. Its own page still leaves them out.
+   - Where nobody can say how many of the extra hits land (Fireball's ring, Rain of Arrows), the slot says what happens and that it is not counted.
+   - The first slot is the main skill, and any skill in a slot can be made the main one. A passive that keeps you alive only by way of a gem beside it (a curse, a shield) is never suggested.
+   - Plant passives light up for Plant skills.
+   - Not in the chart yet: what ascendancies and passives give, supports in other slots, and how often a state really comes round.
 5. **One plan for each skill** (change 5), the smaller menu, and remembering the character.
 6. **The look carried through** to every page.
 

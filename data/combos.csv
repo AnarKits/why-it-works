@@ -1,0 +1,86 @@
+state,does,name,kind,how,value,part,when,words,watch
+Overgrown,gives,Thunderstorm,skill,,,,,Plants in the rain become Overgrown,ThunderstormPlayer:description~Overgrown
+Overgrown,gives,Toxic Domain,skill,,,,,Plant skills used inside the bloom are Overgrown,ToxicDomainPlayer:text~Overgrown
+Overgrown,maybe,Lifesprig,unique,,,,after spending 200 Mana,Only the next Plant skill is Overgrown,item~your next Plant skill will be Overgrown
+Overgrown,uses,Entangle,skill,vines,3>6,2,,Twice as many vines hold each enemy,EntanglePlayer:entangle_vines_additional_number_of_vines_allowed_when_wet=3
+Overgrown,uses,Thrashing Vines,skill,more,plant_skill_damage_+%_final_when_wet,,,Vines deal 50% more damage,ThrashingVinesPlayer:plant_skill_damage_+%_final_when_wet=50
+Overgrown,uses,Brambleslam,support,note,,,,Brambles deal 50% more damage,TriggeredBrambleslamPlayer:plant_skill_damage_+%_final_when_wet=50
+Overgrown,uses,Briarpatch,skill,note,,,,Thorns hurt 50% more often,BriarpatchPlayer:text~Overgrown
+Overgrown,uses,Vine Arrow,skill,note,,,,A larger area and no more damage to one enemy,VineArrowPlayer:text~Overgrown
+Overgrown,uses,Toxic Growth,skill,note,,,,Pustules grow as though the target were Poisoned harder,ToxicGrowthPlayer:text~Overgrown
+Fire Infusion,gives,Living Bomb,skill,,,,when the bomb goes off,Leaves a Fire Infusion behind,LivingBombPlayer:description~Fire Infusion
+Fire Infusion,maybe,Snap,skill,,,,on an Ignited enemy,Leaves an Infusion of the element it ate,SnapPlayer:description~Infusion Remnant
+Fire Infusion,maybe,Siphon Elements,skill,,,,when you Ignite,Has a chance to leave an Infusion,SiphonElementsPlayer:description~Infusion Remnant
+Fire Infusion,uses,Comet,skill,instead,,2,,The comet lands with fire as well as ice,CometPlayer:description~Fire Infusion
+Fire Infusion,uses,Firestorm,skill,more,firestorm_damage_+%_final_if_consumed_fire_infusion,,,Bolts deal twice the damage,FirestormPlayer:firestorm_damage_+%_final_if_consumed_fire_infusion=100
+Fire Infusion,uses,Ball Lightning,skill,add,,2,,The ball explodes at the end,BallLightningPlayer:description~Fire Infusion
+Fire Infusion,uses,Fireball,skill,note,,,,A ring of small firebolts and nobody can say how many hit,FireballPlayer:description~Fire Infusion
+Fire Infusion,uses,Incinerate,skill,note,,,,Leaves Ignited Ground,IncineratePlayer:description~Fire Infusion
+Cold Infusion,gives,Frost Bomb,skill,,,,when the bomb goes off,Leaves a Cold Infusion behind,FrostBombPlayer:description~Cold Infusion
+Cold Infusion,maybe,Snap,skill,,,,on a Frozen enemy,Leaves an Infusion of the element it ate,SnapPlayer:description~Infusion Remnant
+Cold Infusion,maybe,Siphon Elements,skill,,,,when you Freeze,Has a chance to leave an Infusion,SiphonElementsPlayer:description~Infusion Remnant
+Cold Infusion,uses,Ice Nova,skill,instead,,2,,A harder nova,IceNovaPlayer:description~Cold Infusion
+Cold Infusion,uses,Spark,skill,instead,,2,,Sparks carry cold damage too,SparkPlayer:description~Cold Infusion
+Cold Infusion,uses,Frost Darts,skill,add,,2,,Darts lodge in the enemy and explode,FrostDartsPlayer:description~Cold Infusion
+Cold Infusion,uses,Firestorm,skill,note,,,,Ice bolts fall too and nobody can say how many hit,FirestormPlayer:description~Cold-Infused
+Lightning Infusion,gives,Orb of Storms,skill,,,,when the orb runs out,Leaves a Lightning Infusion behind,OrbOfStormsPlayer:description~Lightning Infusion
+Lightning Infusion,gives,Lightning Warp,skill,,,,,Makes a Lightning Infusion,LightningWarpPlayer:description~Lightning Infusion
+Lightning Infusion,maybe,Snap,skill,,,,on a Shocked enemy,Leaves an Infusion of the element it ate,SnapPlayer:description~Infusion Remnant
+Lightning Infusion,maybe,Siphon Elements,skill,,,,when you Shock,Has a chance to leave an Infusion,SiphonElementsPlayer:description~Infusion Remnant
+Lightning Infusion,uses,Arc,skill,switch,arcLightningInfused,,,Arc deals more damage and jumps further,ArcPlayer:description~Lightning Infusion
+Lightning Infusion,uses,Frost Wall,skill,add,,2,,A Lightning explosion when the wall breaks,FrostWallPlayer:description~Lightning Infusion
+Lightning Infusion,uses,Ember Fusillade,skill,note,,,,Embers turn into beams and nobody can say how many hit,EmberFusilladePlayer:description~Lightning Infusion
+Lightning Infusion,uses,Flame Wall,skill,note,,,,Helps projectiles fired through the wall and not the wall,FlameWallPlayer:description~Lightning Infusion
+Lightning Infusion,uses,Firestorm,skill,note,,,,Lightning falls too and nobody can say how much hits,FirestormPlayer:description~Lightning-Infused
+Frenzy Charges,gives,Combat Frenzy,skill,,,,when you Freeze Electrocute or Pin,Gives Frenzy Charges,CombatFrenzyPlayer:description~Frenzy Charge
+Frenzy Charges,gives,Sniper's Mark,skill,,,,when the Mark is hit by a Critical Hit,Gives Frenzy Charges,SnipersMarkPlayer:description~Frenzy Charge
+Frenzy Charges,gives,Blood Rage,skill,,,,while you have Rage,Turns Rage into Frenzy Charges,BloodRagePlayer:description~Frenzy Charge
+Frenzy Charges,gives,Engage,skill,,,,on a Parried enemy,Gives Frenzy Charges,EngagePlayer:description~Frenzy Charge
+Frenzy Charges,gives,Disengage,skill,,,,on a Parried enemy,Gives Frenzy Charges,DisengagePlayer:description~Frenzy Charge
+Frenzy Charges,maybe,Cull the Weak,skill,,,,on a kill,Gives Frenzy Charges,CullTheWeakPlayer:description~Frenzy Charge
+Frenzy Charges,maybe,Rending Dash,skill,,,,on a kill,Gives Frenzy Charges,RendingDashPlayer:description~Frenzy Charge
+Frenzy Charges,maybe,Valako's Roar,unique,,,,when you use the charm,Gives a Frenzy Charge,item~Grants a Frenzy Charge on use
+Frenzy Charges,maybe,Oro's Sacrifice,unique,,,,at full Sacrificial Flame,Gives a Frenzy Charge every second,item~Gain 1 Frenzy Charge every 1 second while at maximum Sacrificial Flame
+Frenzy Charges,maybe,Briskwrap,unique,,,,when you use up a Corpse,Has a chance to give a Frenzy Charge,item~chance to gain a Frenzy Charge when you Consume a Corpse
+Frenzy Charges,uses,Spiral Volley,skill,switch,useFrenzyCharges,,,Arrows hit harder for each charge,SpiralVolleyPlayer:description~Frenzy Charge
+Frenzy Charges,uses,Eviscerate,skill,switch,useFrenzyCharges,,,Strikes once more for each charge,EvisceratePlayer:description~Frenzy Charge
+Frenzy Charges,uses,Rain of Arrows,skill,note,,,,More arrows fall and nobody can say how many hit,RainOfArrowsPlayer:description~Frenzy Charge
+Frenzy Charges,uses,Lightning Spear,skill,note,,,,The spear splits and nobody can say how many hit,LightningSpearPlayer:description~Frenzy Charge
+Frenzy Charges,uses,Glacial Lance,skill,note,,,,The ice explodes and nobody can say how much hits,GlacialLancePlayer:description~Frenzy Charge
+Frenzy Charges,uses,Storm Lance,skill,note,,,,The lodged spear fires faster for a shorter time,StormLancePlayer:description~Frenzy Charge
+Frenzy Charges,uses,Explosive Spear,skill,note,,,,The spear explodes at once and harder,ExplosiveSpearPlayer:description~Frenzy Charge
+Frenzy Charges,uses,Whirlwind Lance,skill,note,,,,The whirlwind starts a stage larger,WhirlwindLancePlayer:description~Frenzy Charge
+Frenzy Charges,uses,Wind Serpent's Fury,skill,note,,,,A serpent follows for each charge,WindSerpentsFuryPlayer:description~Frenzy Charge
+Frenzy Charges,uses,Sand Scour,skill,note,,,,Sand Disks fly out as well,ChannelledSandScourPlayer:description~Frenzy Charge
+Power Charges,gives,Profane Ritual,skill,,,,when the ritual finishes on a Corpse,Gives a Power Charge,ProfaneRitualPlayer:description~Power Charge
+Power Charges,gives,Siphoning Strike,skill,,,,on a Shocked enemy,Gives a Power Charge,SiphoningStrikePlayer:description~Power Charge
+Power Charges,gives,Devour,skill,,,,with a Corpse near,Gives a Power Charge,WyvernDevourPlayer:description~Power Charge
+Power Charges,maybe,Killing Palm,skill,,,,on a kill,Gives Power Charges,KillingPalmPlayer:description~Power Charge
+Power Charges,maybe,Power Siphon,skill,,,,on a kill,Gives a Power Charge,PowerSiphonPlayer:description~Power Charge
+Power Charges,maybe,Wing Blast,skill,,,,when it Heavy Stuns,Has a chance to give a Power Charge,WingBlastPlayer:description~Power Charge
+Power Charges,maybe,Lingering Illusion,skill,,,,when an enemy breaks the copy,Leaves a Power Charge to pick up,LingeringIllusionPlayer:description~Power Charge
+Power Charges,maybe,Breath of the Mountains,unique,,,,when you use the charm,Gives a Power Charge,item~Grants a Power Charge on use
+Power Charges,maybe,Voll's Protector,unique,,,,on a Critical Hit,Has a chance to give a Power Charge,item~chance to gain a Power Charge on Critical Hit
+Power Charges,maybe,Redflare Conduit,unique,,,,on a hit,Has a chance to give a Power Charge,item~chance to gain a Power Charge on Hit
+Power Charges,maybe,Fellflight,unique,,,,while Sprinting,Gives a Power Charge every 3 seconds,item~Gain a Power Charge every 3 seconds while Sprinting
+Power Charges,uses,Flicker Strike,skill,switch,usePowerCharges,,,Strikes once more for each charge,FlickerStrikePlayer:description~Power Charge
+Power Charges,uses,Falling Thunder,skill,add,,2,,Bolts fly out and one is counted,FallingThunderPlayer:description~Power Charge
+Power Charges,uses,Bonestorm,skill,note,,,,The spikes explode over a larger area,BonestormPlayer:description~Power Charge
+Power Charges,uses,Oil Barrage,skill,note,,,,The barrage becomes a channelled stream,OilBarragePlayer:description~Power Charge
+Parried,uses,Fangs of Frost,skill,add,,2,,An explosion of frost,FangsOfFrostPlayer:description~Parried
+Parried,uses,Engage,skill,add,,2,,An explosion around the enemy,EngagePlayer:description~Parried
+Parried,uses,Disengage,skill,add,,2,,A shockwave,DisengagePlayer:description~Parried
+Parried,uses,Bloodied Blade,skill,add,,2,,An explosion that Bleeds,ChannelledBloodiedBladePlayer:description~Parried
+Parried,skips,Greentusk,unique,,,,in your main hand,Every hit counts as though the enemy were Parried,item~All Hits count as Consuming the Parried Debuff
+Shocked,uses,Siphoning Strike,skill,add,,2,,A Lightning shockwave,SiphoningStrikePlayer:description~Shocked
+Shocked,uses,Shockchain Arrow,skill,note,,,,The arrow jumps to more enemies,ShockchainArrowPlayer:text~Shocked
+Frozen,uses,Fragmentation Rounds,skill,add,,2,,An explosion of ice,FragmentationRoundsPlayer:description~Frozen
+Frozen,uses,Snipe,skill,note,,,,A colder blast that this gear may not make harder,SnipePlayer:description~Consume Freeze
+Frozen,uses,Glacial Cascade,skill,switch,conditionEnemyFrozen,,,The last spike hits far harder,GlacialCascadePlayer:description~Frozen
+Frozen,uses,Siege Cascade,skill,switch,conditionEnemyFrozen,,,Bolts hit an enemy held in place far harder,SiegeCascadePlayer:text~mmobilised
+Armour Broken,gives,Armour Breaker,skill,,,,after enough hits,Breaks the enemy's Armour,ArmourBreakerPlayer:text~Armour
+Armour Broken,uses,High Velocity Rounds,skill,instead,,2,,The bolt hits far harder,HighVelocityRoundsPlayer:description~Fully Broken Armour
+Armour Broken,uses,Resonating Shield,skill,switch,conditionEnemyArmourBroken,,,Hits harder on Broken Armour,ResonatingShieldPlayer:text~Armour
+Curse half gone,uses,Hexblast,skill,more,hexblast_damage_+%_final_while_curse_is_50%_expired,,,Three times the damage,HexblastPlayer:hexblast_damage_+%_final_while_curse_is_50%_expired=200
+Hit by your Slam,uses,Shield Wall,skill,more,shield_wall_damage_+%_final_when_slammed,,,Twice the damage when your own skill breaks it,ShieldWallPlayer:shield_wall_damage_+%_final_when_slammed=100
+Detonated,uses,Stormblast Bolts,skill,note,,,,The bolts explode for 30% more,StormblastBoltsPlayer:active_skill_damage_+%_final_if_detonated_by_detonator=30
