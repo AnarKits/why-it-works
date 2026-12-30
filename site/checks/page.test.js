@@ -72,3 +72,29 @@ it('the file we make for the game opens here again, at its own level', async () 
   const v = await visit('index.html#lightning-arrow~41.'); await v.ready('Lightning Arrow'); const [d] = await Promise.all([v.p.waitForEvent('download'), v.p.evaluate(() => document.getElementById('c-game').click())]), f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'respekit-')), 'one.build'); await d.saveAs(f); await v.ready();
   await v.p.setInputFiles('#c-file-in', f); await v.p.waitForFunction(() => !document.getElementById('c-own').hidden, null, { timeout: 60000 }); await v.ready(); const s = await v.p.evaluate(() => ({ says: document.getElementById('c-state').textContent, who: document.getElementById('c-who').value })); assert.match(s.says, /41/); assert.match(s.who, /^Ranger/); fs.rmSync(path.dirname(f), { recursive: true }); assert.deepStrictEqual(v.wrong, []); await v.end();
 });
+
+// ---------- links ----------
+const zlib = require('zlib'), pack = o => zlib.deflateSync(Buffer.from(JSON.stringify(o))).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''), unpack = t => JSON.parse(zlib.inflateSync(Buffer.from(t.replace(/-/g, '+').replace(/_/g, '/'), 'base64')).toString());
+const taken = v => v.p.evaluate(() => document.getElementById('c-pass-n').textContent);
+
+it('a shared link holds its own passives, so a better tree of ours never changes it', async () => {
+  const v = await visit('index.html#lightning-arrow'); await v.ready('Lightning Arrow'); await v.p.click('#c-pass-on .own-act'); await v.ready(); const a = await v.says(), s = unpack(a.hash.split('.').pop()); assert.ok(Array.isArray(s.w) && s.w.length > 60, 'the passives themselves are in it'); await v.end();
+  // the same link, on a day when our tree for the skill is another one
+  const c = await browser.newContext(), p = await c.newPage(); p.setDefaultTimeout(LONG); await p.route('**/calc/skills.json', async r => { const x = await r.fetch(), j = await x.json(); j['lightning-arrow'].sets.hard = j['lightning-arrow'].sets.tough; await r.fulfill({ response: x, json: j }); });
+  await p.goto(base + 'index.html' + a.hash); await p.waitForFunction(() => document.getElementById('calc').classList.contains('is-open') && !document.getElementById('calc').classList.contains('is-busy')); assert.strictEqual(((await p.textContent('#c-bar')).match(/[\d,]{3,}/) || [])[0], a.damage, 'the same damage'); assert.strictEqual(await p.textContent('#c-pass-n'), a.points, 'the same passives'); await c.close();
+});
+
+it('a link with passives the game no longer has opens with the rest, and says so', async () => {
+  const v = await visit('index.html#lightning-arrow~41.'); await v.ready('Lightning Arrow'); await v.p.click('#c-pass-on .own-act'); await v.ready(); const a = await v.says(), s = unpack(a.hash.split('.').pop()); s.w.push('999999'); await v.end();
+  const w = await visit('index.html#lightning-arrow~41.' + pack(s)); await w.ready('Lightning Arrow'); const b = await w.says(); assert.strictEqual(b.points, a.points); assert.strictEqual(b.damage, a.damage); assert.match(await w.p.textContent('#c-state'), /1 passive/); assert.deepStrictEqual(w.wrong, []); await w.end();
+});
+
+it('a tree with no skill opens with what still exists', async () => {
+  const v = await visit(); await v.p.waitForFunction(() => document.querySelector('#c-who option[value^="Witch"]')); await v.end(); const T = JSON.parse(fs.readFileSync(path.join(DOCS, 'assets/calc/tree.json'))), at = T.nodes.find(n => (n.c || []).includes('Ranger')), next = T.nodes.filter(n => n.a === undefined && !n.lock && ((at.e || []).some(e => e[0] === n.id) || (n.e || []).some(e => e[0] === at.id)))[0];
+  const w = await visit('index.html#own~' + pack({ k: 'Ranger', p: [next.id, 999999] })); await w.p.waitForFunction(() => document.getElementById('calc').classList.contains('is-draft')); assert.match(await w.p.textContent('#c-who-info'), /^\D*1 of 88/); assert.match(await w.p.textContent('#c-who-info'), /1 passive /); await w.end();
+});
+
+it('the link you copy holds the build even when you changed nothing', async () => {
+  const v = await visit('index.html#lightning-arrow~41.'); await v.ready('Lightning Arrow'); await v.p.evaluate(() => { window.__c = ''; Object.defineProperty(navigator, 'clipboard', { value: { writeText: t => { window.__c = t; return Promise.resolve(); } } }); }); await v.p.click('#c-link'); await v.p.waitForFunction(() => window.__c); const u = await v.p.evaluate(() => window.__c); assert.ok(unpack(u.split('.').pop()).w.length > 10); const a = await v.says(); await v.end();
+  const w = await visit(u.slice(base.length)); await w.ready('Lightning Arrow'); const b = await w.says(); assert.strictEqual(b.damage, a.damage); assert.strictEqual(b.points, a.points); assert.ok(!(await w.p.isVisible('#c-reset')), 'it opens as unchanged'); await w.end();
+});

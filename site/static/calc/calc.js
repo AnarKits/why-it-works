@@ -51,8 +51,9 @@
   // ---------- a build in the address: what was changed, packed small. It never leaves the browser unless you share it ----------
   const turnOver = async (bytes, S) => new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(S)).arrayBuffer());
   const folded = async t => { const z = await turnOver(new TextEncoder().encode(t), new CompressionStream('deflate')); return btoa(Array.from(z, c => String.fromCharCode(c)).join('')).replace(/\+/g, '-').replace(/\//g, '_'); };
-  async function code(b) {
-    if (b.mine) return ''; const head = b.level + (b.hit ? 'h' + b.hit : '') + '.'; if (!b.touched && !b.free) return head === '65.' ? '' : head; const s = { k: b.free || b.cls !== b.x.job.class ? b.cls : undefined, n: b.title, t: b.tree, p: b.taken.map(t => [t.name, t.ids]), c: b.cut.length ? b.cut : undefined, a: b.asc !== 'None' ? [b.asc].concat(b.ascs) : undefined, g: b.gems, i: {}, l: mods(b), x: some(b.extra) ? b.extra : undefined, f: Object.keys(b.conf).length ? b.conf : undefined, q: b.squire ? 1 : undefined }; Object.keys(b.items).forEach(k => { s.i[k] = b.items[k].raw; });
+  // the passives are in it by number, not only the name of our tree they came from: our tree gets better, and a link must go on showing what was shared. pin: a link to share, which holds the build even when nothing was changed
+  async function code(b, pin) {
+    if (b.mine) return ''; const head = b.level + (b.hit ? 'h' + b.hit : '') + '.'; if (!b.touched && !b.free && !pin) return head === '65.' ? '' : head; const w = b.cut.length ? baseOf(b).filter(i => b.cut.indexOf(plain(i)) < 0) : baseOf(b), s = { w: w.length ? w.map(String) : undefined, u: b.touched ? undefined : 1, k: b.free || b.cls !== b.x.job.class ? b.cls : undefined, n: b.title, t: b.tree, p: b.taken.map(t => [t.name, t.ids]), c: b.cut.length ? b.cut : undefined, a: b.asc !== 'None' ? [b.asc].concat(b.ascs) : undefined, g: b.gems, i: {}, l: mods(b), x: some(b.extra) ? b.extra : undefined, f: Object.keys(b.conf).length ? b.conf : undefined, q: b.squire ? 1 : undefined }; Object.keys(b.items).forEach(k => { s.i[k] = b.items[k].raw; });
     return head + (await folded(JSON.stringify(s))).replace(/=+$/, '');
   }
   const JEWEL = /^Jewel \d{1,6}$/, FIGHTS = ['None', 'Boss', 'Pinnacle', 'Uber'];
@@ -69,6 +70,7 @@
       if (s.k !== undefined && !(typeof s.k === 'string' && own.classes().includes(s.k)) || s.n !== undefined && !str(s.n, 60)) return null;
       if (!C.trees[s.t] || !Array.isArray(s.g) || s.g.length > SLOTS || !s.g.every(g => str(g, 60)) || !Array.isArray(s.l) || s.l.length > 60 || !s.l.every(l => str(l, 160))) return null;
       if (!Array.isArray(s.p) || s.p.length > 200 || !s.p.every(p => Array.isArray(p) && str(p[0], 600) && ids(p[1])) || !s.i || !Object.keys(s.i).every(k => (C.slots[k] && k !== 'Ring 3' || JEWEL.test(k)) && str(s.i[k], 6000))) return null;
+      if (s.w !== undefined && !ids(s.w)) return null;
       if (s.a !== undefined && (!Array.isArray(s.a) || s.a.length > 9 || !str(s.a[0], 30) || !s.a.slice(1).every(i => /^\d{1,6}(:\d)?$/.test(String(i))))) return null;
       if (s.c !== undefined && (!Array.isArray(s.c) || s.c.length > 200 || !s.c.every(i => Number.isInteger(i) && i > 0 && i < 1e6))) return null;
       if (s.f !== undefined && !confOk(s.f) || s.x !== undefined && !extraOk(s.x)) return null;
@@ -135,7 +137,7 @@
     return work(async () => {
       const x = skills[slug], pre = packed ? await decode(packed) : null, cls = carry && carry.cls || pre && pre.k || x.job.class, free = !!(carry && carry.free || pre && pre.k), H = x.est && x.est.hits[hit], page = x.job.steps.filter(s => s.kind === 'support').map(s => s.name), top = lvl >= 65;
       if (worker) state(say(C.working, { name: x.name }));
-      if (!at && (!draft || draft.preview)) { const d = own.unpack({ k: cls, a: pre && pre.a, p: pre ? pre.p.flatMap(p => p[1]).concat(free ? [] : (x.sets[pre.t] || []).filter(i => !(pre.c || []).includes(plain(i)))) : x.sets[top ? 'hard' : 'none'] || [], n: pre && pre.n }); if (d) { d.preview = true; setDraft(d); } } // the tree at once, while the engine is on its way
+      if (!at && (!draft || draft.preview)) { const d = own.unpack({ k: cls, a: pre && pre.a, p: pre ? pre.p.flatMap(p => p[1]).concat(pre.w || (free ? [] : x.sets[pre.t] || []).filter(i => !(pre.c || []).includes(plain(i)))) : x.sets[top ? 'hard' : 'none'] || [], n: pre && pre.n }); if (d) { d.preview = true; setDraft(d); } } // the tree at once, while the engine is on its way
       web = null; sent = ''; touched.clear(); const job0 = H && hit ? Object.assign({}, x.job, { k: H.k, part: H.p, once: H.how === 'once', measure: H.how === 'dot' ? 'dot' : undefined }) : x.job, job = cls === x.job.class ? job0 : Object.assign({}, job0, { class: cls }), start = free ? [] : page.slice(0, lvl < 41 ? 2 : SLOTS), first = Object.assign({}, job, top ? {} : { config: Object.assign({ enemyIsBoss: 'Boss' }, job.config), steps: job.steps.filter(q => q.kind !== 'support' || start.indexOf(q.name) >= 0) }), hello = await send({ job: first, level: lvl }), L = x.job.levels[lvl] || hello.made; // below level 65 the fight is with a boss of that level, as it is for a character you paste
       const b = { job: { job: first, level: lvl }, L, load: ++loads, slug, x, cls, free, level: lvl, hit: H ? hit : 0, tree: free ? 'none' : top ? 'hard' : list(x.sets.steps).length > pointsAt(lvl) ? 'none' : 'steps', taken: [], cut: [], past: [], off: [], gems: start.slice(), items: {}, conf: {}, extra: NOEXTRA, lines: marked(list(L.mods).filter(l => !STAND.resist.test(l)).concat(RESIST)) };
       b.bare = {}; b.own = Object.assign({}, L.start, L.items); Object.keys(hello.worn || {}).forEach(k => { b.own[k] = 'Rarity: NORMAL\n' + hello.worn[k]; });
@@ -154,10 +156,14 @@
       }
       if (packed) { const s = pre; bad = !s || s.t !== 'none' && cls !== x.job.class || !top && s.t !== 'none' && s.t !== 'steps'; if (!bad) {
         try {
+          let miss = 0; if (s.w || s.p.length) { // what the tree no longer has is left out, and the rest stands
+            await needWeb(); const still = l => { const k = l.filter(i => web.has(plain(i))); miss += l.length - k.length; return k; }; s.p = s.p.map(p => [p[0], still(p[1])]).filter(p => p[1].length);
+            if (s.w) { const had = new Set(still(s.w).map(String)), ours = new Set(list(x.sets[s.t]).map(String)), more = Array.from(had).filter(i => !ours.has(i)); s.c = Array.from(ours).filter(i => !had.has(i)).map(plain); if (more.length) s.p.unshift([C.linkTree, more]); }
+          }
           Object.assign(b, { tree: s.t, taken: s.p.map(p => ({ name: p[0], ids: p[1] })), cut: s.c || [], gems: s.g.slice(), conf: s.f || {}, extra: s.x ? { gem: s.x.gem ? { level: s.x.gem.level, quality: s.x.gem.quality } : null, add: s.x.add.slice(), off: s.x.off.slice() } : NOEXTRA, lines: marked(s.l), squire: s.q === 1, title: own.text(s.n) || undefined }); if (b.title) note = Object.keys(s.i).length ? C.own.geared : C.own.plain; if (s.a) { const r = await ascend(b, s.a[0], s.a.slice(1)); if (r.spent > ASC || b.ascs.length < s.a.length - 1) throw Error('points'); }
           const r = await settle(b, Object.keys(s.i).length ? { items: s.i } : null, true); Object.keys(r.items || {}).forEach(k => { b.items[k] = { name: whichOne(plainName(r.items[k]), s.i[k]), raw: s.i[k], unread: list((r.unread || {})[k]) }; });
-          if (b.taken.length || b.cut.length) { await needWeb(); await needLoose(b); const all = setOf(b).map(plain), base = baseOf(b).map(plain); bad = new Set(all).size !== all.length || all.length > 220 || b.cut.some(i => base.indexOf(i) < 0) || all.some(i => !web.has(i)) || lost(baseOf(b), setOf(b), b).length > 0; }
-          bad = bad || !!r.bad; b.last = null; if ((b.squire || b.free) && !bad) b.start = b.now; if (r.req > lvl) note = say(C.tooHigh, { n: r.req, lv: lvl });
+          if (b.taken.length || b.cut.length) { await needWeb(); await needLoose(b); if (miss) { const off = lost(baseOf(b), setOf(b), b); if (off.length) { miss += off.length; takeOff(b, off); await settle(b, null, true); } note = say(miss === 1 ? C.linkGone1 : C.linkGone, { n: miss }); } const all = setOf(b).map(plain), base = baseOf(b).map(plain); bad = new Set(all).size !== all.length || all.length > 220 || b.cut.some(i => base.indexOf(i) < 0) || all.some(i => !web.has(i)) || lost(baseOf(b), setOf(b), b).length > 0; }
+          bad = bad || !!r.bad; b.last = null; if (s.u && !b.taken.length && !b.cut.length) b.touched = false; if ((b.squire || b.free) && !bad) b.start = b.now; if (r.req > lvl) note = say(C.tooHigh, { n: r.req, lv: lvl });
         } catch (e) { bad = true; }
       } }
       if (bad) { waitingFor = { slug, code: lvl + (b.hit ? 'h' + b.hit : '') + '.', note: C.badLink }; return; } // never half a build: the skill from the start instead
@@ -515,7 +521,7 @@
     const r = await ask({ cmd: 'planfile', set: setOf(b), turn, name: title, order, spread: !b.mine, slots: b.mine ? undefined : ['Weapon 1', 'Weapon 2'].concat(Object.keys(b.items)), description: say(C.gameSays, { cls: b.mine ? (b.o.asc && b.asc !== 'None' ? b.asc : b.o.class) : b.asc !== 'None' ? b.asc : b.cls, d: num(b.now.d), a: num(tough(b.now)), dn: damageName(b) }) });
     const a = el('a'), u = URL.createObjectURL(new Blob([r.text], { type: 'application/json' })); a.href = u; a.download = `${b.x.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}-${b.level}.build`; doc.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 1e4); $('c-link-say').textContent = C.gameDone;
   }); });
-  $('c-link').addEventListener('click', () => { const say2 = $('c-link-say'); if (busy || !at) return; Promise.resolve().then(() => navigator.clipboard.writeText(location.href)).then(() => { say2.textContent = C.linked; }, () => { say2.textContent = C.linkBar; }); });
+  $('c-link').addEventListener('click', () => { const say2 = $('c-link-say'), b = at; if (busy || !b) return; code(b, true).then(c => { shown = '#' + b.slug + '~' + c; history.replaceState(null, '', shown); hold(); return navigator.clipboard.writeText(location.href); }).then(() => { say2.textContent = C.linked; }, () => { say2.textContent = C.linkBar; }); });
   // what the address asks for: a skill worked out, a build with no skill yet, or the opening screen
   async function route(moved) {
     const w = where(); home = null; if (skills[w.slug]) return moved ? later(w.slug, w.code) : choose(w.slug, w.code); if (busy) return;
