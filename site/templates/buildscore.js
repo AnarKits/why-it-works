@@ -17,11 +17,14 @@ const SIGNS = {
 // [tier, average of the three, least of the three, needs proof]
 const TIERS = [['S+', 9, 8, true], ['S', 8, 6, true], ['A', 7, 4, false], ['B', 6, 4, false], ['C', 5, 2, false], ['D', 0, 0, false]];
 const PLAYED = 2; // percent of the ladder: under this too few play it to call it proven
+// how many of all players run the build itself, in percent: its ascendancy's share, times the share of those who use its main skill. Null where nobody has counted the skill, or where we don't know which skill leads (unsure)
+const reach = b => { const x = (b.parts || []).find(q => q.name === b.play.main); return b.pct && x && x.share && !b.play.unsure ? b.pct * x.share / 100 : null; };
 const clamp = v => Math.max(1, Math.min(10, v));
 const LADDER = { strong: 1, usual: 0, weak: -1 };
 
 // figure: false for a build whose damage we could not count
-function score(p, pct, figure) {
+// many: reach(b). A build this many people stay with works, whatever we could count of it (the owner, 30 December 2026). Few players say nothing against one
+function score(p, pct, figure, many) {
   const sum = (axis, from) => (p[axis] || []).reduce((a, k) => { if (!(k in SIGNS[axis])) throw new Error(`no such sign: ${axis} ${k}`); return a + STEP * SIGNS[axis][k]; }, from);
   const L = p.ladder || {};
   const scores = {
@@ -31,13 +34,13 @@ function score(p, pct, figure) {
     cost: clamp(sum('cost', 6) + STEP * (LADDER[L.solo] || 0)),
   };
   const avg = FIGHT.reduce((a, k) => a + scores[k], 0) / 3, least = Math.min(...FIGHT.map(k => scores[k]));
-  const proven = (L.top === 'usual' || L.top === 'strong') && pct >= PLAYED;
+  const popular = many >= PLAYED, climbs = (L.top === 'usual' || L.top === 'strong') && pct >= PLAYED, proven = popular || climbs; // a crowd earns a letter; S asks that its players get to the top as well
   // fewer of its players get to the top, and Hardcore says nothing better of it: no higher than B
   const doubt = L.top === 'weak' && !(L.hard === 'usual' || L.hard === 'strong');
   // no figure from us and no proof from players: nothing backs an A
   const bare = figure === false && !proven;
-  const i = TIERS.findIndex(t => avg >= t[1] - 1e-9 && least >= t[2] && (!t[3] || proven) && (!(doubt || bare) || t[1] < 7));
-  return { scores, avg, least, proven, doubt, bare, tier: TIERS[i][0] };
+  const i = TIERS.findIndex(t => avg >= t[1] - 1e-9 && least >= t[2] && (!t[3] || climbs) && (!(doubt || bare) || t[1] < 7));
+  return { scores, avg, least, proven, climbs, popular, doubt, bare, tier: TIERS[i][0] };
 }
 
-module.exports = { score, AXES, FIGHT, SIGNS, TIERS, START, STEP, PLAYED };
+module.exports = { score, reach, AXES, FIGHT, SIGNS, TIERS, START, STEP, PLAYED };

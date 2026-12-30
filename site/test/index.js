@@ -566,7 +566,7 @@ const BS = require('../templates/buildscore'), PLAY = JSON.parse(fs.readFileSync
 const STARTS = JSON.parse(fs.readFileSync(path.join(DATA, 'build-starts.json'), 'utf8')); // builds on a tree of their own, whose main skill has no page
 const goOf = b => (html[`build-${b.slug}.html`].match(/class="glance-go"><a class="btn" href="index\.html#([a-z0-9-]+)~(?:65\.)?([\w-]+)"/)); // the page's one button: its skill, and its tree
 const treeOf = (slug, s) => (s.t === 'none' ? [] : CALC[slug].sets[s.t].map(String).filter(i => !(s.c || []).map(String).includes(i))).concat(s.p.flatMap(p => p[1])); // a standard tree, less what was given back
-const buildR = b => BS.score(b.play, b.pct, b.sums !== false);
+const buildR = b => BS.score(b.play, b.pct, b.sums !== false, BS.reach(b));
 test('the list of builds holds every build once, best tier first, with its dated source', () => {
   const text = html['builds.html'], list = text.slice(text.indexOf('id="tl-tiers"'), text.indexOf('id="tl-still"'));
   const named = t => [...t.matchAll(/<a class="tcard-main" href="build-([a-z0-9-]+)\.html"/g)].map(m => m[1]), order = named(list), still = named(text.slice(text.indexOf('id="tl-still"')));
@@ -580,7 +580,7 @@ test('the list of builds holds every build once, best tier first, with its dated
 test('a letter is earned: a tree to follow, and the damage counted or proof from players; the rest say what they lack, on the card and on their page', () => {
   const text = html['builds.html'], cut = text.indexOf('id="tl-still"'), card = s => (text.match(new RegExp(`href="build-${s}\\.html"[\\s\\S]*?</li>`)) || [''])[0], no = JSON.parse(fs.readFileSync(path.join(DATA, 'ratings.json'), 'utf8')).builds;
   for (const b of BUILDS.builds) {
-    const page = html[`build-${b.slug}.html`], go = goOf(b), s = go && unzip(go[2]), earned = text.indexOf(`href="build-${b.slug}.html"`) < cut, r = buildR(b), figures = !!go && go[1] !== 'own', counted = !(no[b.slug] || {}).no;
+    const page = html[`build-${b.slug}.html`], go = goOf(b), s = go && unzip(go[2]), earned = text.indexOf(`href="build-${b.slug}.html"`) < cut, r = buildR(b), figures = !!go && (go[1] !== 'own' || !!setupOfTest(b) && r.proven), counted = !(no[b.slug] || {}).no;
     assert.strictEqual(earned, figures && (counted || r.proven), b.slug); assert.ok(card(b.slug).includes(`From level ${b.play.level}<`), b.slug);
     assert.strictEqual(/tcard-short/.test(card(b.slug)), !earned, b.slug); assert.strictEqual(/class="tier"/.test(page), earned, b.slug); assert.strictEqual(/class="glance-short"/.test(page), !earned, b.slug);
     assert.strictEqual((page.match(/class="glance-go"/g) || []).length, s ? 1 : 0, b.slug); if (!s) assert.ok(page.includes('No tree yet'), b.slug);
@@ -971,6 +971,9 @@ test('builds: the scores are counted from the signs, and only mapping, bossing a
   // S needs proof: enough players, and as many of them at level 97 as in other builds
   assert.strictEqual(flip({}).tier, 'S');
   assert.strictEqual(BS.score(S, 0.5).tier, 'A'); assert.strictEqual(BS.score(S, null).tier, 'A');
+  // a crowd on the build itself is proof, a crowd on its ascendancy alone is not, and few players never lower one
+  const none = Object.assign({}, S, { ladder: null }); assert.strictEqual(BS.score(none, 23, false).proven, false); assert.ok(BS.score(none, 5, false, 3).proven); assert.strictEqual(BS.score(none, 5, false, 3).tier, 'A', 'S asks for more than a crowd'); assert.strictEqual(BS.score(S, 0.5, true, 0.1).tier, BS.score(S, 0.5).tier);
+  assert.strictEqual(BS.reach({ pct: 5, play: { main: 'X' }, parts: [{ name: 'X', share: 60 }] }), 3); assert.strictEqual(BS.reach({ pct: 5, play: { main: 'X', unsure: true }, parts: [{ name: 'X', share: 60 }] }), null);
   assert.strictEqual(BS.score(S, 0.5, false).tier, 'B', 'no figure and too few players'); assert.strictEqual(BS.score(S, 23, false).tier, 'S', 'players prove it');
   assert.strictEqual(flip({ ladder: Object.assign({}, S.ladder, { top: 'weak' }) }).tier, 'B');
   assert.strictEqual(flip({ ladder: { top: 'weak', hard: 'usual', solo: 'usual' } }).tier, 'A', 'Hardcore speaks for it');
@@ -978,7 +981,7 @@ test('builds: the scores are counted from the signs, and only mapping, bossing a
     const r = buildR(b), three = ['map', 'boss', 'alive'].map(k => r.scores[k]), avg = three.reduce((a, v) => a + v, 0) / 3, low = Math.min(...three);
     assert.ok(BS.AXES.every(k => r.scores[k] >= 0 && r.scores[k] <= 10), b.slug);
     for (const k of ['map', 'boss', 'alive', 'cost']) for (const x of b.play[k]) assert.ok(x in BS.SIGNS[k], `${b.slug}: ${x}`);
-    const meets = BS.TIERS.filter(t => avg >= t[1] - 1e-9 && low >= t[2] && (!/^S/.test(t[0]) || r.proven) && (!(r.doubt || b.sums === false && !r.proven) || !/^[SA]/.test(t[0]))).map(t => t[0]);
+    const meets = BS.TIERS.filter(t => avg >= t[1] - 1e-9 && low >= t[2] && (!/^S/.test(t[0]) || r.climbs) && (!(r.doubt || b.sums === false && !r.climbs) || !/^[SA]/.test(t[0]))).map(t => t[0]);
     assert.strictEqual(r.tier, meets[0], b.slug);
     assert.ok(html[`build-${b.slug}.html`].includes(P.esc(W.BUILDS.starAlt(b.name, /class="glance-short"/.test(html[`build-${b.slug}.html`]) ? '' : r.tier, BS.AXES.map(k => [W.BUILDS.axes[k], r.scores[k]])))), `${b.slug}: the star`);
   }

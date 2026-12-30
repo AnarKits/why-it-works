@@ -10,7 +10,7 @@
 const W = require('./words');
 const P = require('./parts');
 const { fullPanel, jewelOf } = require('./fulltree');
-const { score, AXES, TIERS } = require('./buildscore');
+const { score, reach, AXES, TIERS } = require('./buildscore');
 const { wearPanel } = require('./skill');
 const MIN = require('./minions');
 const V = require('./kitview');
@@ -39,12 +39,12 @@ const MIN_OF = { 'Summon Squire': 'squire', 'Demon Magus': 'magus' };
 const setupOf = (b, site) => { const x = site.ratings && site.ratings.builds[b.slug]; return x && x.setup; };
 // the skill whose tree and gear are drawn for this build, when we have worked one out for its class
 const ratedOn = (b, site) => { const x = site.ratings && site.ratings.builds[b.slug]; return typeof x === 'string' ? site.ratings.skills[x] : null; };
-const rated = b => score(b.play, b.pct, b.sums !== false);
+const rated = b => score(b.play, b.pct, b.sums !== false, reach(b));
 // A letter has to be earned: a tree you can follow, and most of the damage counted or proof that players do well with it.
 // What a build still lacks, in the card's words, or nothing when it has earned its letter.
 const lacks = (b, site) => {
   const to = openBuild(b, site), x = site.ratings.builds[b.slug];
-  if (/#own~/.test(to)) return treeless(to) ? B.noTree : !setupOf(b, site) ? B.noFigures : B.onlyGuess; // a Minion the engine doesn't have: an estimate of ours, on the build's own tree
+  if (/#own~/.test(to)) return treeless(to) ? B.noTree : !setupOf(b, site) ? B.noFigures : rated(b).proven ? '' : B.onlyGuess; // a Minion the engine doesn't have: an estimate of ours, on the build's own tree
   return x && x.no && !rated(b).proven ? B.halfCounted : '';
 };
 // strength first, then round the tree, as the class pick has them
@@ -52,7 +52,7 @@ const CLASSES = ['Warrior', 'Duelist', 'Mercenary', 'Ranger', 'Huntress', 'Monk'
 const fold = P.fold;
 const typeOf = (name, site) => { const n = site.byName.get(name); return n && n.type; };
 const price = r => B.price[r.scores.cost >= 8 ? 0 : r.scores.cost >= 6 ? 1 : r.scores.cost >= 4 ? 2 : 3];
-const byRank = (x, y) => TIERS.findIndex(t => t[0] === x.r.tier) - TIERS.findIndex(t => t[0] === y.r.tier) || y.r.avg - x.r.avg || (y.b.chars || 0) - (x.b.chars || 0);
+const byRank = (x, y) => TIERS.findIndex(t => t[0] === x.r.tier) - TIERS.findIndex(t => t[0] === y.r.tier) || y.r.avg - x.r.avg || (reach(y.b) || 0) - (reach(x.b) || 0) || (y.b.chars || 0) - (x.b.chars || 0);
 // a build can have no passives picked yet, or a tree the engine finds no figures for
 const treeless = to => !JSON.parse(require('zlib').inflateSync(Buffer.from(to.split('~')[1].replace(/-/g, '+').replace(/_/g, '/'), 'base64')).toString()).p.length;
 const loopText = l => l.join(', ');
@@ -114,7 +114,7 @@ function buildPage(b, data, site, pages) {
   const picks = [...new Set(b.nodes.map(x => x.name).concat(b.parts.filter(x => x.from && !x.from.item).map(x => x.from.name)))];
   const items = Y.items, extra = K.optional || [], keys = Y.keystones || [];
   const facts = [...(r.bare ? [[B.damage, esc(B.noFigure)]] : []), [B.cls, esc(`${b.cls}, ${b.asc}`)], ...K.sets.map((q, i) => [K.sets.length > 1 ? B.set(i + 1) : B.weapon, `${held(q)}${K.sets.length > 1 && q.skills && q.skills.length ? `<span class="set-for">${esc(B.setFor(W.list(q.skills)))}</span>` : ''}`]), [B.scales, esc(Y.scales.join(', '))], [B.lives, esc(Y.lives.join(', '))],
-    [B.cost, esc(price(r))], Y.level && [B.ready, esc([B.readyAt(Y.level), ...Object.entries(K.arrive || {}).map(([n, lv]) => B.arrives(n, lv))].join('. '))], b.pct && [B.popular, esc(B.share(b.pct, b.asc))], Y.ladder && Y.ladder.top && [B.top, esc(B.tops[Y.ladder.top])]].filter(Boolean);
+    [B.cost, esc(price(r))], Y.level && [B.ready, esc([B.readyAt(Y.level), ...Object.entries(K.arrive || {}).map(([n, lv]) => B.arrives(n, lv))].join('. '))], b.pct && [B.popular, esc(B.share(b.pct, b.asc, reach(b)))], Y.ladder && Y.ladder.top && [B.top, esc(B.tops[Y.ladder.top])]].filter(Boolean);
   const line = (head, body) => `<div><dt>${esc(head)}</dt><dd>${body}</dd></div>`;
 
   // the sums behind it, folded away
