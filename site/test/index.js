@@ -1537,7 +1537,7 @@ test('calculator: a look at someone else\u2019s things on your build gives what 
 });
 
 test('calculator: every word and every place its scripts ask for is on the page', () => {
-  const C = require('../templates/words').CALC, ids = new Set([...html['index.html'].matchAll(/ id="([\w-]+)"/g)].map(m => m[1])), names = ['calc', 'sum', 'setup', 'also', 'path', 'every', 'versus', 'todo', 'gear', 'uniques', 'anoint', 'nothing', 'jewels', 'best', 'runes', 'ahead', 'passives', 'map', 'own', 'look'];
+  const C = require('../templates/words').CALC, ids = new Set([...html['index.html'].matchAll(/ id="([\w-]+)"/g)].map(m => m[1])), names = ['calc', 'sum', 'setup', 'also', 'path', 'every', 'versus', 'todo', 'gear', 'uniques', 'anoint', 'nothing', 'jewels', 'best', 'runes', 'ahead', 'passives', 'map', 'own', 'look', 'kept'];
   for (const n of names) {
     const t = fs.readFileSync(path.join(__dirname, '..', 'static', 'calc', n + '.js'), 'utf8');
     for (const m of t.matchAll(/\bC\.(\w+)(?:\.(\w+))?/g)) { assert.ok(m[1] in C, `${n}.js: C.${m[1]}`); if (m[2] && typeof C[m[1]] === 'object' && !Array.isArray(C[m[1]])) assert.ok(m[2] in C[m[1]], `${n}.js: C.${m[1]}.${m[2]}`); }

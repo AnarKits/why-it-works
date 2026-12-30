@@ -21,7 +21,11 @@ test.after(async () => { if (browser) await browser.close(); if (server) server.
 // one visitor, with a page of their own. Anything the page throws fails the test
 const LONG = 90000;
 async function visit(at, size) {
-  const c = await browser.newContext({ viewport: size || { width: 1280, height: 900 }, acceptDownloads: true, hasTouch: !!(size && size.touch), isMobile: !!(size && size.touch) }), p = await c.newPage(), wrong = []; p.on('pageerror', e => { if (!/^Transition was (aborted|skipped)/.test(e.message)) wrong.push(e.message); }); /* a busy browser may leave out the slide from page to page: nothing is lost by it */ p.setDefaultTimeout(LONG); await p.goto(base + (at || 'index.html'));
+  return visitIn(await browser.newContext({ viewport: size || { width: 1280, height: 900 }, acceptDownloads: true, hasTouch: !!(size && size.touch), isMobile: !!(size && size.touch) }), at);
+}
+// the same visitor in a new tab, as on another day
+async function visitIn(c, at) {
+  const p = await c.newPage(), wrong = []; p.on('pageerror', e => { if (!/^Transition was (aborted|skipped)/.test(e.message)) wrong.push(e.message); }); /* a busy browser may leave out the slide from page to page: nothing is lost by it */ p.setDefaultTimeout(LONG); await p.goto(base + (at || 'index.html'));
   const V = {
     p, wrong, end: () => c.close(),
     // the build is on the page and nothing you asked for is still being worked out
@@ -171,6 +175,31 @@ it('the builds narrow to a class and sort by a score, and only one with its lett
 it('an item you already wear is not offered again', async () => {
   const v = await visit('index.html#lightning-arrow~41.'); await v.ready('Lightning Arrow'); const ring = 'Item Class: Rings\nRarity: Rare\nDoom Turn\nSapphire Ring\n--------\nItem Level: 40\n--------\n+30% to Cold Resistance (implicit)\n--------\n+60 to maximum Life'; await v.p.evaluate(t => { const i = document.getElementById('c-item'); for (let n = i; n; n = n.parentElement) if (n.tagName === 'DETAILS') n.open = true; i.value = t; i.dispatchEvent(new Event('input')); }, ring);
   await v.p.waitForSelector('#c-weigh button.btn', { state: 'attached' }); await v.p.evaluate(() => document.querySelector('#c-weigh button.btn').click()); await v.p.waitForFunction(() => /You wear this/.test(document.getElementById('c-weigh').textContent), null, { timeout: 20000 }); assert.deepStrictEqual(v.wrong, []); await v.end();
+});
+
+const kept = v => v.p.evaluate(() => JSON.parse(localStorage.getItem('wiw-characters') || '[]').map(x => x.name)), again = async (v, at) => { const c = v.p.context(); await v.p.close(); const n = await visitIn(c, at); return n; };
+it('the build you left is there when you come back, a link you only look at does not take its place, and a new start stays empty', async () => {
+  let v = await visit('index.html#lightning-arrow~41.'); await v.ready('Lightning Arrow'); await v.p.waitForTimeout(400); assert.deepStrictEqual(await kept(v), [], 'a link is only looked at');
+  await v.p.click('#c-pass-on .own-act'); await v.ready(); const a = await v.says(); assert.deepStrictEqual(await kept(v), ['Lightning Arrow, level 41 Ranger']);
+  v = await again(v, 'index.html#comet'); await v.ready('Comet'); assert.deepStrictEqual(await kept(v), ['Lightning Arrow, level 41 Ranger']);
+  v = await again(v); await v.ready('Lightning Arrow'); assert.deepStrictEqual(await v.says(), a, 'the same build, to the point');
+  await v.p.click('.own-acts button:last-child'); const bare = () => v.p.waitForFunction(() => document.getElementById('calc').classList.contains('is-bare')); await bare(); await v.p.reload(); await v.p.waitForFunction(() => document.querySelector('#c-who option[value^="Witch"]')); await v.p.waitForTimeout(400); await bare();
+  await v.p.click('#c-kept-list button'); await v.ready('Lightning Arrow'); assert.deepStrictEqual(await v.says(), a); assert.strictEqual((await kept(v)).length, 1, 'one character, kept once'); assert.deepStrictEqual(v.wrong, []); await v.end();
+});
+
+it('a pasted character comes back with what you changed on it, from another page and on another day, until you press Forget', async () => {
+  let v = await visit(); await v.p.waitForFunction(() => document.querySelector('#c-who option[value^="Witch"]')); await v.p.evaluate(t => { document.getElementById('c-code').value = t; document.getElementById('c-load').click(); }, CODE()); await v.ready();
+  const size = () => v.p.evaluate(() => localStorage.getItem('wiw-characters')); await v.p.waitForFunction(() => localStorage.getItem('wiw-characters')); const was = await size();
+  await v.p.click('#c-pass-on .own-act'); await v.p.waitForFunction(w => localStorage.getItem('wiw-characters') !== w, was); await v.ready(); const a = await v.says();
+  await v.p.click('.bar-nav a[href="builds.html"]'); await v.p.waitForURL(/builds\.html/); await v.p.click('.bar-nav a[href^="index.html"]'); await v.ready(a.name); assert.deepStrictEqual(await v.says(), a, 'from another page');
+  v = await again(v); await v.ready(a.name); assert.deepStrictEqual(await v.says(), a, 'on another day'); assert.strictEqual((await kept(v)).length, 1);
+  await v.p.click('#c-other'); await v.p.click('#c-kept-list li button:last-child'); assert.deepStrictEqual(await kept(v), []); v = await again(v); await v.p.waitForTimeout(800); assert.ok(await v.p.evaluate(() => document.getElementById('calc').classList.contains('is-bare')), 'forgotten is forgotten'); assert.deepStrictEqual(v.wrong, []); await v.end();
+});
+
+it('a memory that can’t be read never stops the page from opening', async () => {
+  for (const bad of ['{', '[{"name":"x","at":"javascript:1"},{"name":1}]', '[{"name":"Old","at":"#comet~41.zzz","id":"a"}]']) {
+    const v = await visit(); await v.p.evaluate(t => localStorage.setItem('wiw-characters', t), bad); const n = await again(v); if (/Old/.test(bad)) await n.ready('Comet'); else { await n.p.waitForFunction(() => document.querySelector('#c-who option[value^="Witch"]')); assert.ok(await n.p.evaluate(() => document.getElementById('calc').classList.contains('is-bare'))); } assert.deepStrictEqual(n.wrong, []); await n.end();
+  }
 });
 
 it('a Witch presses her class and sees her 21 skills, with only the weapons she has skills for', async () => {

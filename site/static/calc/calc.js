@@ -41,7 +41,7 @@
     worker.onerror = fail;
     state(say(C.loading, { n: 0 }));
   }
-  function gone() { at = null; web = null; mode(); $('c-bar').hidden = $('c-lv').hidden = $('c-own').hidden = $('c-other').hidden = $('c-keep').hidden = $('c-vs').hidden = $('c-versus').hidden = true; $('c-start').hidden = false; $('c-name').textContent = C.title; $('c-mark').textContent = ''; if (draft) setDraft(draft); else own.sync(); }
+  function gone() { at = null; web = null; mode(); $('c-bar').hidden = $('c-lv').hidden = $('c-own').hidden = $('c-other').hidden = $('c-vs').hidden = $('c-versus').hidden = true; $('c-start').hidden = false; $('c-name').textContent = C.title; $('c-mark').textContent = ''; if (draft) setDraft(draft); else own.sync(); }
   function fail() { gone(); if (worker) worker.terminate(); worker = null; waiting.forEach(w => w[1](Error('stopped'))); waiting.clear(); state(C.failed); }
   const send = m => new Promise((yes, no) => { if (!worker) return no(Error('stopped')); m.id = next++; if (m.job) m.job = Object.assign({ combos: true }, m.job); /* what one gem does for another is counted here, and not on the skill's own page */ waiting.set(m.id, [yes, no]); worker.postMessage(m); });
   const ask = q => send({ ask: q });
@@ -79,10 +79,10 @@
     } catch (e) { return null; }
   }
   const where = () => { const m = /^#?([a-z0-9-]*)(?:~(.*))?$/.exec(location.hash) || []; return { slug: m[1] || '', code: m[2] || (m[1] ? '65.' : '') }; }; // a link that names no level means 65
-  // the other pages' link to the calculator comes back to it, for as long as this tab is open
-  const hold = () => { try { sessionStorage.setItem('wiw-at', shown); } catch (e) { /* then it opens empty */ } };
+  // the other pages' link to the calculator comes back to it, for as long as this tab is open. A pasted character has no address: it is the last one kept
+  const hold = () => { try { sessionStorage.setItem('wiw-at', at && at.mine ? '#kept' : shown); } catch (e) { /* then it opens empty */ } };
   let shown = '', going = '', goal = 0; // going: the skill being worked out, until it stands. goal: the level it is worked out for
-  async function address(b) { const c = await code(b); shown = b.mine ? '' : '#' + b.slug + (c ? '~' + c : ''); if (location.hash !== shown) history.replaceState(null, '', shown || location.pathname + location.search); hold(); }
+  async function address(b) { const c = await code(b); shown = b.mine ? '' : '#' + b.slug + (c ? '~' + c : ''); if (location.hash !== shown) history.replaceState(null, '', shown || location.pathname + location.search); hold(); memory.note(b, shown); }
 
   // ---------- one build ----------
   const family = n => n.replace(/ (I|II|III|IV|V)$/, '');
@@ -96,7 +96,7 @@
 
   // work you asked for: one at a time. What runs ahead by itself stops for it, and goes on after
   // The boxes you type in stay open meanwhile
-  const controls = () => box.querySelectorAll('#c-in button:not(.calc-stop):not(.calc-free), #c-in select:not(.calc-free), #c-load, #c-own-skill, #c-keep, #c-versus button:not(#c-vs-file)');
+  const controls = () => box.querySelectorAll('#c-in button:not(.calc-stop):not(.calc-free), #c-in select:not(.calc-free), #c-load, #c-own-skill, #c-versus button:not(#c-vs-file)');
   const lock = () => controls().forEach(c => { if (busy) { if (!c.disabled) { if (c === doc.activeElement) wasOn = place(); c.disabled = true; c.dataset.locked = '1'; } } else if (c.dataset.locked) { c.disabled = false; delete c.dataset.locked; } });
   let wasOn = null; // the control the keyboard was on when it was greyed out for a moment
   // where the keyboard was: the control itself, or the same one after its panel is drawn again
@@ -169,7 +169,7 @@
         } catch (e) { bad = true; }
       } }
       if (bad) { waitingFor = { slug, code: lvl + (b.hit ? 'h' + b.hit : '') + '.', note: C.badLink }; return; } // never half a build: the skill from the start instead
-      if (b.free) b.touched = true; open(b); draw(); await address(b); state(note || ''); await withTree();
+      if (b.free) b.touched = true; const old = cur(); memory.turn(!!carry || !!old && !old.preview && old.slug === slug); open(b); draw(); await address(b); state(note || ''); await withTree();
     }).then(() => { if (at && doc.activeElement === doc.body) $('c-name').focus({ preventScroll: true }); if (seek && at && at.slug === slug) uniques.seek(seek[1]); });
   }
   // ---------- your own character, out of a Path of Building code. It is read here, in the browser, and sent nowhere ----------
@@ -231,7 +231,7 @@
         const top = best ? best.s : o.skills[0], m = await ask({ cmd: 'main', g: top.g, k: top.k, p: top.p }), now = m.now; begin(b, mind(m), now);
       }
       b.fits = list(await ask({ cmd: 'supports' })); b.web = await askAsc(); b.plan = !!r.plan; if (b.plan) { b.x.far = r.far; b.x.near = r.near; } if (r.plan) { const on = PLAIN.dress(b.own, r.plan, b.level); b.own = on.own; b.stage = PLAIN.stage(b.level); r.plan = marked(on.lines); } b.given = r.plan || (lines && lines.length ? lines.map(text => ({ text })) : null); b.turned = turnedOf(turned); if (Object.keys(b.turned).length) b.given = b.given || []; if (b.given) await assumed(b);
-      open(b); $('c-code').value = ''; window.scrollTo(0, 0); draw(); await address(b); const short2 = r.plan ? r.points - list(o.ids).length : 0; state([r.note, short2 > 0 ? say(short2 === 1 ? C.planLoose1 : C.planLoose, { n: short2 }) : '', b.now.d > 0 ? '' : C.mineZero].filter(Boolean).join(' ')); await withTree();
+      memory.turn(); open(b); $('c-code').value = ''; window.scrollTo(0, 0); draw(); await address(b); const short2 = r.plan ? r.points - list(o.ids).length : 0; state([r.note, short2 > 0 ? say(short2 === 1 ? C.planLoose1 : C.planLoose, { n: short2 }) : '', b.now.d > 0 ? '' : C.mineZero].filter(Boolean).join(' ')); await withTree();
     }).then(() => { if (at && at.mine && doc.activeElement === doc.body) $('c-own-skill').focus({ preventScroll: true }); });
   }
   // somebody else's character, read beside yours: what it wears, takes and runs. The engine holds one build at a time, so yours is loaded again afterwards
@@ -257,7 +257,7 @@
       await needWeb(); const base = new Set(baseOf(b).map(plain)); Object.assign(b, { items: kept.items, bare: kept.bare, conf: kept.conf, extra: { gem: null, add: kept.extra.add, off: kept.extra.off.filter(n => n !== g) }, lines: kept.lines, cut: kept.cut.filter(i => base.has(plain(i))) }); const had = new Set(setOf(b).map(plain)); b.taken = kept.taken.map(t => ({ name: t.name, ids: t.ids.filter(i => !had.has(plain(i))) })).filter(t => t.ids.length);
       const off = lost(baseOf(b), setOf(b)); if (off.length) takeOff(b, off); if (kept.asc !== b.asc || kept.ascs.join() !== b.ascs.join()) await ascend(b, kept.asc, kept.ascs); await settle(b, { items: pieces(b) }, true); past(b, bare); b.did = C.did.carried; note = C.countKept;
     } catch (e) { const r = await goBack(b, bare); b.now = r.now; b.last = null; note = C.countLost; } }
-    draw(); state(b.now.d > 0 ? note : C.mineZero); await withTree();
+    draw(); memory.note(b, ''); state(b.now.d > 0 ? note : C.mineZero); await withTree();
   }).catch(e => { if (at && at.mine) $('c-own-skill').value = at.x.main; throw e; });
 
   function clear() { ['c-better-found', 'c-asc-found', 'c-item-say', 'c-line-say', 'c-weigh', 'c-idle'].forEach(i => { $(i).hidden = true; $(i).textContent = ''; }); $('c-item').value = ''; $('c-line').value = ''; gear.forget(); uniques.forget(); anoint.forget(); nothing.forget(); versus.forget(); best.forget(); also.forget(); todo.forget(); $('c-uq').value = ''; setup.forget(); }
@@ -294,7 +294,7 @@
   }
   // back to the build this one was opened over, as it stood
   const reopen = p => work(async () => {
-    const b = at; shut(); home = null; if (p.draft) { gone(); setDraft(p); return; }
+    const b = at; shut(); home = null; memory.back(p); if (p.draft) { gone(); setDraft(p); return; }
     boot(); state(say(C.working, { name: p.x.name })); web = null; touched.clear(); level = p.mine ? level : p.level;
     try { await again(p); } catch (e) { if (!worker) throw e; web = null; await again(b); draw(); await withTree(); state(C.broke); return; }
     if (p.mine) options(p); p.last = null; open(p, true); draw(); await address(p); state(''); await withTree();
@@ -312,10 +312,10 @@
   function setDraft(d) { draft = d; at = null; mode(); web = d ? own.webOf(d.cls, d.asc) : null; if (d) { d.for = d.cls + '|' + d.asc; picture.fresh(web); } fresh(); }
   function fresh() {
     if (!draft) return; const b = draft; if (b.for !== b.cls + '|' + b.asc) return setDraft(b); b.key = JSON.stringify([b.cls, b.asc, b.ascs, setOf(b)]); picture.draw(); own.sync(); const c = own.packed(b), bare = !b.taken.length && !b.ascs.length && b.asc === 'None';
-    folded(JSON.stringify(c)).then(t => { if (draft !== b || at || busy) return; shown = '#own~' + t.replace(/=+$/, ''); if (location.hash !== shown) history.replaceState(null, '', shown); hold(); }); if (!busy) state(''); $('c-bar').hidden = true;
+    folded(JSON.stringify(c)).then(t => { if (draft !== b || at || busy) return; shown = '#own~' + t.replace(/=+$/, ''); if (location.hash !== shown) history.replaceState(null, '', shown); hold(); memory.note(b, shown); }); if (!busy) state(''); $('c-bar').hidden = true;
   }
   // back to the opening screen, or another skill or class for the build as it stands
-  function leave() { if (busy) return; draft = at = null; home = null; picture.fresh(own.webOf('', '')); gone(); shown = ''; hold(); if (location.hash) history.replaceState(null, '', location.pathname + location.search); state(''); window.scrollTo(0, 0); }
+  function leave() { if (busy) return; draft = at = null; home = null; memory.none(); picture.fresh(own.webOf('', '')); gone(); shown = ''; hold(); if (location.hash) history.replaceState(null, '', location.pathname + location.search); state(''); window.scrollTo(0, 0); }
   function count2(slug) {
     const b = cur(), x = skills && skills[slug]; if (!x) return; home = null; const lv = at && !at.mine ? at.level : 65; if (b && b.preview) return later(slug, '65.'); const open2 = !b || b.auto && b.asc === 'None' && !b.ascs.length && !setOf(b).length; if (open2 && (!b || b.cls !== x.job.class)) { if (at) at = null; own.start(x.job.class, 'None'); } const c = cur(); if (open2) c.auto = true; // the class came with the skill, so it goes with it too
     if (c.mine) return later(slug, lv + '.');
@@ -376,7 +376,7 @@
   function known() { let R = memo.get(at.key); if (R) { memo.delete(at.key); memo.set(at.key, R); } else { R = { done: {}, drop: new Map(), near: new Map(), lines: {}, own: {}, swaps: {}, tree: {} }; memo.set(at.key, R); if (memo.size > 8) memo.delete(memo.keys().next().value); } return R; }
   function draw() {
     $('c-link-say').textContent = ''; $('c-pob-code').hidden = true; const b = at; b.key = keyOf(b); retell(b);
-    $('c-name').textContent = b.squire ? say(C.squireName, { a: b.x.name }) : b.x.name; $('c-mark').textContent = ''; $('c-mark').appendChild(mark('gem', b.x.type)); $('c-lv').hidden = !!b.mine; if (doc.activeElement !== $('c-level') || !typing) $('c-level').value = b.level; $('c-own').hidden = $('c-keep').hidden = !b.mine; $('c-vs').hidden = false;
+    $('c-name').textContent = b.squire ? say(C.squireName, { a: b.x.name }) : b.x.name; $('c-mark').textContent = ''; $('c-mark').appendChild(mark('gem', b.x.type)); $('c-lv').hidden = !!b.mine; if (doc.activeElement !== $('c-level') || !typing) $('c-level').value = b.level; $('c-own').hidden = !b.mine; $('c-vs').hidden = false;
     const p = RATE.plan(b.x, b.now), q = RATE.plan(b.x, b.start);
     if (b.x.est) guess(b);
     $('c-hit').hidden = !b.x.est || b.x.est.hits.length < 2; $('c-est').hidden = !b.x.est && (!!b.mine || b.touched); if (!b.x.est) { $('c-est').textContent = ''; $('c-est').appendChild(el('p', 'panel-line', say(C.example, { n: b.level }) + (b.level < 41 ? ' ' + C.twoGems : ''))); }
@@ -464,18 +464,9 @@
   const slotName = s => (JEWEL.test(s) ? C.jewel : C.slots[s] || s.toLowerCase());
 
   // ---------- the panels ----------
-  const Q = { cur, baseOf, draft: d => setDraft(d), setDraft, undoAny: () => undo(), hasUndo: () => { const b = cur(); return !!b && !!(b.draft ? b.past.length : steps(b)); }, leave, moveTo, makeMain, canMain, countSkill: count2, RESIST: [0, 25, 50, 75], NOEXTRA, POINTS, skills: () => skills, tiers: W.tiers, damageName, peek, again, standName: raw => { const l = String(raw).split('\n'); return /NORMAL/.test(l[0]) ? say(C.common, { name: l[1] }) : plainName(`${l[1]}, ${l[2]}`); }, keepAddress: () => { if (location.hash !== shown) history.replaceState(null, '', shown || location.pathname + location.search); }, $, el, button, mark, say, C, num, percent, way, ask, work, change, undo, hold: v => ahead.hold(v), copy, past, settle, setOf, mods, marked, plain, ways, takeOn, takeOff, lost, apart, hung, needLoose, loose, looseOnes, short, alive: tough, truly: alive, share, worth, care, frail, paint, progress, shut, state, address, draw, show, list, family, ascend, ascOf, ascTake, ascDrop, slotName, wearing, noAnoint, metres, pieces, pointsAt, SLOTS, ASC, JEWEL, FIGHTS, ASKS, RECOVERS,
+  const Q = { cur, folded, load, goTo: to => { if (location.hash === to) route(true); else location.hash = to; }, baseOf, draft: d => setDraft(d), setDraft, undoAny: () => undo(), hasUndo: () => { const b = cur(); return !!b && !!(b.draft ? b.past.length : steps(b)); }, leave, moveTo, makeMain, canMain, countSkill: count2, RESIST: [0, 25, 50, 75], NOEXTRA, POINTS, skills: () => skills, tiers: W.tiers, damageName, peek, again, standName: raw => { const l = String(raw).split('\n'); return /NORMAL/.test(l[0]) ? say(C.common, { name: l[1] }) : plainName(`${l[1]}, ${l[2]}`); }, keepAddress: () => { if (location.hash !== shown) history.replaceState(null, '', shown || location.pathname + location.search); }, $, el, button, mark, say, C, num, percent, way, ask, work, change, undo, hold: v => ahead.hold(v), copy, past, settle, setOf, mods, marked, plain, ways, takeOn, takeOff, lost, apart, hung, needLoose, loose, looseOnes, short, alive: tough, truly: alive, share, worth, care, frail, paint, progress, shut, state, address, draw, show, list, family, ascend, ascOf, ascTake, ascDrop, slotName, wearing, noAnoint, metres, pieces, pointsAt, SLOTS, ASC, JEWEL, FIGHTS, ASKS, RECOVERS,
     at: () => at, web: () => web, turns: () => turns, known, lens: () => lens, aim, foe: () => foe, named, against: (k, go) => look2('a', k, go), busy: () => busy, halt: () => halt, stop: () => { halt = true; }, gem0, plan: f => RATE.plan(at.x, f), phone: () => window.matchMedia('(max-width: 719px)').matches };
-  let own = null, look = null; const sum = window.WIW_SUM(Q), setup = window.WIW_SETUP(Q), also = window.WIW_ALSO(Q), every = window.WIW_EVERY(Q), todo = window.WIW_TODO(Q), gear = window.WIW_GEAR(Q), picture = window.WIW_PASSIVES(Q), uniques = window.WIW_UNIQUES(Q), anoint = window.WIW_ANOINT(Q), nothing = window.WIW_NOTHING(Q), jewels = window.WIW_JEWELS(Q), versus = window.WIW_VERSUS(Q), best = window.WIW_BEST(Q), path = window.WIW_PATH(Q), runes = Q.runes = window.WIW_RUNES(Q), ahead = window.WIW_AHEAD(Q); Object.assign(Q, { own, look, sum, setup, also, every, count: v => { $('c-own-skill').value = v; count(v); }, todo, gear, uniques, anoint, nothing, jewels, versus, best, path, picture, ahead });
-
-  // ---------- characters remembered in this browser ----------
-  const SHELF = 'wiw-characters', shelf = () => { try { return list(JSON.parse(localStorage.getItem(SHELF) || '[]')).filter(x => x && typeof x.code === 'string' && typeof x.name === 'string'); } catch (e) { return []; } };
-  function drawKept() { const l = shelf(), u = $('c-kept-list'); u.textContent = ''; $('c-kept').hidden = !l.length; l.forEach((x, i) => { const li = el('li'); li.appendChild(button(x.name, () => load(x.code, list(x.lines).filter(l => typeof l === 'string' && l.length <= 160).slice(0, 60), x.turned), 'btn-text calc-free')); li.appendChild(el('span', 'calc-where', String(x.day || ''))); li.appendChild(button(C.forget, () => { const all = shelf(); all.splice(i, 1); try { localStorage.setItem(SHELF, JSON.stringify(all)); } catch (e) { /* it stays */ } drawKept(); }, 'btn-text calc-free')); u.appendChild(li); }); }
-  $('c-keep').addEventListener('click', () => { if (busy || !at || !at.mine) return; work(async () => {
-    const b = at, lines = mods(b); if (lines.length) await ask({ cmd: 'change', mods: [], set: setOf(b) }); const text = await folded((await ask({ cmd: 'save', set: setOf(b), turn: 1 })).xml); if (lines.length) await ask({ cmd: 'change', mods: lines, set: setOf(b) }); // your added lines are kept beside it, so that they can be taken off again
-    const all = shelf(), first = [b.o.asc && b.o.asc !== 'None' ? b.o.asc : b.o.class, b.level, b.x.name].join(' '), day = new Date().toLocaleDateString(), turned = b.turned || {}, same = x => x.code === text && JSON.stringify(list(x.lines)) === JSON.stringify(lines) && JSON.stringify(x.turned || {}) === JSON.stringify(turned); let name = first; for (let n = 2; all.some(x => x.name === name && !same(x)); n++) name = `${first} (${n})`;
-    try { localStorage.setItem(SHELF, JSON.stringify([{ name, day, code: text, lines, turned }].concat(all.filter(x => !same(x))).slice(0, 8))); state(C.keptDone); } catch (e) { state(C.keptNo); } drawKept();
-  }); });
+  let own = null, look = null, memory = null; const sum = window.WIW_SUM(Q), setup = window.WIW_SETUP(Q), also = window.WIW_ALSO(Q), every = window.WIW_EVERY(Q), todo = window.WIW_TODO(Q), gear = window.WIW_GEAR(Q), picture = window.WIW_PASSIVES(Q), uniques = window.WIW_UNIQUES(Q), anoint = window.WIW_ANOINT(Q), nothing = window.WIW_NOTHING(Q), jewels = window.WIW_JEWELS(Q), versus = window.WIW_VERSUS(Q), best = window.WIW_BEST(Q), path = window.WIW_PATH(Q), runes = Q.runes = window.WIW_RUNES(Q), ahead = window.WIW_AHEAD(Q); Object.assign(Q, { own, look, sum, setup, also, every, count: v => { $('c-own-skill').value = v; count(v); }, todo, gear, uniques, anoint, nothing, jewels, versus, best, path, picture, ahead });
 
   // ---------- pressing things ----------
   $('c-load').addEventListener('click', () => load($('c-code').value)); $('c-file').addEventListener('click', () => $('c-file-in').click());
@@ -533,13 +524,19 @@
     const r = await ask({ cmd: 'planfile', set: setOf(b), turn, name: title, order, spread: !b.mine, slots: b.mine ? undefined : ['Weapon 1', 'Weapon 2'].concat(Object.keys(b.items)), description: say(C.gameSays, { cls: b.mine ? (b.o.asc && b.asc !== 'None' ? b.asc : b.o.class) : b.asc !== 'None' ? b.asc : b.cls, d: num(b.now.d), a: num(tough(b.now)), dn: damageName(b) }) });
     const a = el('a'), u = URL.createObjectURL(new Blob([r.text], { type: 'application/json' })); a.href = u; a.download = `${b.x.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}-${b.level}.build`; doc.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 1e4); $('c-link-say').textContent = C.gameDone;
   }); });
-  $('c-link').addEventListener('click', () => { const say2 = $('c-link-say'), b = at; if (busy || !b) return; code(b, true).then(c => { shown = '#' + b.slug + '~' + c; history.replaceState(null, '', shown); hold(); return navigator.clipboard.writeText(location.href); }).then(() => { say2.textContent = C.linked; }, () => { say2.textContent = C.linkBar; }); });
+  $('c-link').addEventListener('click', () => { const say2 = $('c-link-say'), b = at; if (busy || !b) return; code(b, true).then(c => { shown = '#' + b.slug + '~' + c; history.replaceState(null, '', shown); hold(); memory.note(b, shown); return navigator.clipboard.writeText(location.href); }).then(() => { say2.textContent = C.linked; }, () => { say2.textContent = C.linkBar; }); });
+  // the first thing you see: what the address asks for, or your own character where it asks for nothing. "Start a new build" leaves the page empty for as long as this tab is open
+  function arrive() {
+    let empty = false; try { empty = sessionStorage.getItem('wiw-at') === ''; } catch (e) { /* then it is a first visit */ }
+    const none = !location.hash || location.hash === '#kept', x = none && !(empty && !location.hash) && memory.last(); if (location.hash === '#kept') history.replaceState(null, '', location.pathname + location.search);
+    if (x) return memory.open(x); if (!none) memory.arrive(location.hash); return route();
+  }
   // what the address asks for: a skill worked out, a build with no skill yet, or the opening screen
   async function route(moved) {
     const w = where(); home = null; if (skills[w.slug]) return moved ? later(w.slug, w.code) : choose(w.slug, w.code); if (busy) return;
-    if (w.slug === 'own') { let s = null; try { if (w.code.length < 8000) s = own.unpack(JSON.parse(new TextDecoder().decode(await turnOver(Uint8Array.from(atob(w.code.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)), new DecompressionStream('deflate'))))); } catch (e) { /* said below */ } if (s) { if (at) gone(); setDraft(s); return; } leave(); state(C.own.badLink); return; }
+    if (w.slug === 'own') { let s = null; try { if (w.code.length < 8000) s = own.unpack(JSON.parse(new TextDecoder().decode(await turnOver(Uint8Array.from(atob(w.code.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)), new DecompressionStream('deflate'))))); } catch (e) { /* said below */ } if (s) { memory.turn(); if (at) gone(); setDraft(s); return; } leave(); state(C.own.badLink); return; }
     if (moved) leave(); state(w.slug ? C.noSkill : '');
   }
-  own = Q.own = window.WIW_OWN(Q); look = Q.look = window.WIW_LOOK(Q); mode(); drawKept(); const got = r => { if (!r.ok) throw Error(r.status); return r.json(); };
-  Promise.all([fetch('assets/calc/skills.json').then(got), fetch('assets/calc/tree.json').then(got)]).then(([s, t]) => { skills = s; own.ready(t); picture.fresh(own.webOf('', '')); route(); }, () => { $('calc').classList.add('is-off'); state(location.protocol === 'file:' ? C.folder : C.failed); });
+  own = Q.own = window.WIW_OWN(Q); look = Q.look = window.WIW_LOOK(Q); memory = window.WIW_KEPT(Q); mode(); memory.draw(); const got = r => { if (!r.ok) throw Error(r.status); return r.json(); };
+  Promise.all([fetch('assets/calc/skills.json').then(got), fetch('assets/calc/tree.json').then(got)]).then(([s, t]) => { skills = s; own.ready(t); picture.fresh(own.webOf('', '')); arrive(); }, () => { $('calc').classList.add('is-off'); state(location.protocol === 'file:' ? C.folder : C.failed); });
 })();

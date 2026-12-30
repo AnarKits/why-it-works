@@ -26,7 +26,7 @@ function calcPage(calc, others, ratings) {
 <div class="cx-lv" id="c-lv" hidden><label class="cx-lab" for="c-level">${esc(C.level)}</label><input type="text" class="cx-val" id="c-level" inputmode="numeric" maxlength="3" size="3" autocomplete="off"></div>
 <div class="cx-lv" id="c-own" hidden><label class="cx-lab" for="c-own-skill">${esc(C.mineSkill)}</label><select id="c-own-skill"></select></div>
 <div class="cx-lv" id="c-hit" hidden><label class="cx-lab" for="c-hit-pick">${esc(C.est.count)}</label><select id="c-hit-pick"></select></div>
-<button type="button" class="btn-text" id="c-other" aria-expanded="false" aria-controls="c-start" hidden>${esc(C.other)}</button><button type="button" class="btn-text" id="c-keep" hidden>${esc(C.keep)}</button><button type="button" class="btn-text" id="c-vs" aria-expanded="false" aria-controls="c-versus" hidden>${esc(C.vs.go)}</button></div>
+<button type="button" class="btn-text" id="c-other" aria-expanded="false" aria-controls="c-start" hidden>${esc(C.other)}</button><button type="button" class="btn-text" id="c-vs" aria-expanded="false" aria-controls="c-versus" hidden>${esc(C.vs.go)}</button></div>
 <noscript><p class="lead calc-noscript">${esc(C.noScript)}</p></noscript>
 <p class="calc-state" id="c-state" role="status"></p>
 <section class="panel cx-versus" id="c-versus" aria-labelledby="c-versus-h" hidden><header class="panel-head"><h2 id="c-versus-h">${esc(C.vs.head)}</h2><span class="panel-note">${esc(C.vs.note)}</span></header>
@@ -79,7 +79,7 @@ ${panel('c-gear', C.gear, `<div class="cx-paste"><label class="vh" for="c-item">
 <div class="calc-bar" id="c-bar" hidden aria-hidden="true"></div>
 <script type="application/json" id="calc-words">${JSON.stringify({ C, tiers, RATE: { axes: W.RATE.axes }, at: '.' }).replace(/</g, '\\u003c')}</script>
 </div>`;
-  return P.frame({ title: W.site, bodyClass: 'page-builds page-calc', comment: 'The calculator.', main, calc: true, extraScripts: ['ordinary', 'rate', 'star-draw', 'map', 'search', 'passives', 'sum', 'setup', 'also', 'path', 'every', 'versus', 'todo', 'gear', 'uniques', 'anoint', 'nothing', 'jewels', 'best', 'runes', 'ahead', 'own', 'look', 'calc'].map(n => `assets/calc/${n}.js`) });
+  return P.frame({ title: W.site, bodyClass: 'page-builds page-calc', comment: 'The calculator.', main, calc: true, extraScripts: ['ordinary', 'rate', 'star-draw', 'map', 'search', 'passives', 'sum', 'setup', 'also', 'path', 'every', 'versus', 'todo', 'gear', 'uniques', 'anoint', 'nothing', 'jewels', 'best', 'runes', 'ahead', 'own', 'look', 'kept', 'calc'].map(n => `assets/calc/${n}.js`) });
 }
 
 // a link that opens one of a worked skill's full trees, with these ascendancy passives taken if any, in the form the page itself uses for a changed build

@@ -631,7 +631,7 @@ const CALC = {
     rows: { once: 'Damage of one hit', second: 'Damage a second', dot: 'Damage a second', one: 'Damage a second of one Minion' }, open: 'Open it in the calculator', openLine: 'It starts from ordinary gear. Nobody has checked its sums yet.',
   },
   lead: 'Pick a skill or load your character. Change anything, and see what it does to your damage and to what you survive.',
-  doorSkill: 'Start from a skill', other: 'Another skill or character', meant: 'Did you mean', noSuch: 'Nothing by that name here. Curses, buffs and the like deal no damage of their own that we can count.', keep: 'Remember this character', forget: 'Forget', kept: 'Remembered on this computer', keptDone: 'Remembered in this browser. You’ll find it under “Another skill or character”.', keptNo: 'This browser doesn’t let us remember it.', open: 'Open',
+  doorSkill: 'Start from a skill', other: 'Another skill or character', meant: 'Did you mean', noSuch: 'Nothing by that name here. Curses, buffs and the like deal no damage of their own that we can count.', forget: 'Forget', kept: 'Your characters', keptName: '{a}, level {n} {c}', open: 'Open',
   mine: 'Start from your own character', mineLine: 'In Path of Building, the free planner, open your character. Go to Import/Export Build, press Generate, then Copy. Paste that code here, or open the file it saved.', mineNo: 'No Path of Building? Pick the skill you play, paste your items under Gear, then lower the Life and Resistances we assume.', mineEmpty: 'Paste a code first.', mineCode: 'A Path of Building code', mineGrey: 'Paste the code', mineGo: 'Load it', mineFile: 'Open its saved file',
   mineReading: 'Reading your character.', mineLink: 'That is a link. Open it and copy the code itself, because nothing here goes to other sites.', mineBad: 'That doesn’t read as a Path of Building code for Path of Exile 2. Copy it again and paste all of it.', mineOld: 'The passive tree in that code is from another version of the game than the one we use. Bring the tree up to date in Path of Building, then copy the code again.', mineNone: 'That character has no skill set up in Path of Building, so there is nothing to count.',
   mineReady: '{asc}, level {n}.', mineSkill: 'Count this skill', minePoints: '{n} passives, and {a} from your ascendancy.', mineTier: 'No scores here. They compare skills on the same plain gear, and this is your own.', mineDamage: 'Damage is what the skill hits for, and what it leaves burning, bleeding or poisoned.',
@@ -719,7 +719,7 @@ better: 'Improve my tree', spare: 'The {n} ringed red do least for you now.', sp
   claims: 'Other things that could be true', claimsLine: 'Answer yes only if something in your build does it. We don’t check.',
   line: 'A line to add', lineGrey: 'Add a line, as 20% increased Attack Speed', add: 'Add', lineBad: 'The calculator can’t read that line. Word it as the game does.', forDamage: 'For damage', forAlive: 'For staying alive',
   sure: 'Path of Building’s own engine does these sums. They cover one skill at a time. The scores are ours. Nobody has played your changes to check them.',
-  privacy: 'It all runs in your browser. What you paste is not sent anywhere.', licences: 'Licences',
+  privacy: 'It all runs in your browser. What you paste is not sent anywhere. Your last 8 characters are remembered in this browser, until you press Forget.', licences: 'Licences',
 };
 
 // The patch-note page
