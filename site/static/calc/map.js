@@ -11,10 +11,10 @@
 
   const RING = 15673, WIDE = 17600; // where the ascendancies lie, and all of it with their names
 
-  root.WIW_MAP = function (box, on) { // on: {point(id or null), press(id), room(): is the picture free to move, pick(ascendancy), left(): how much of the picture a panel covers}
+  root.WIW_MAP = function (box, on) { // on: {point(id or null), press(id, how), shut(): is a finger only to open it, pick(ascendancy), left(): how much of the picture a panel covers}
     const doc = document, cv = box.querySelector('canvas'), pen = cv.getContext('2d'), css = getComputedStyle(doc.documentElement), ink = k => css.getPropertyValue('--' + k).trim();
-    const INK = { faint: ink('tree-line'), small: ink('tree-small'), big: ink('tree-big'), key: ink('tree-key'), lit: ink('violet'), warn: ink('amber'), well: ink('well'), text: ink('text'), dim: ink('text-3'), mid: ink('text-2'), gain: ink('gain'), cost: ink('cost'), panel: ink('panel'), mine: ['tree-mine-1', 'tree-mine-1', 'tree-mine-2', 'tree-mine-3'].map(ink), near: ['well', 'tree-near-1', 'tree-near-2', 'gain'].map(ink) };
-    const m = { all: new Map(), taken: new Set(), cut: new Set(), fresh: new Set(), way: new Set(), found: new Set(), gone: new Set(), come: new Set(), tone: new Map(), warn: new Set(), marks: new Set(), lit: new Set(), at: null, pin: null, wide: null, home: -1, cls: '' };
+    const INK = { faint: ink('tree-line'), small: ink('tree-small'), big: ink('tree-big'), key: ink('tree-key'), lit: ink('violet'), warn: ink('cost'), well: ink('well'), text: ink('text'), dim: ink('text-3'), mid: ink('text-2'), gain: ink('gain'), cost: ink('cost'), panel: ink('panel'), mine: ['tree-mine-1', 'tree-mine-1', 'tree-mine-2', 'tree-mine-3'].map(ink), gold: ink('amber'), helps: ink('tree-helps'), tag: ink('tree-tag') };
+    const m = { all: new Map(), taken: new Set(), cut: new Set(), fresh: new Set(), way: new Set(), found: new Set(), gone: new Set(), come: new Set(), tone: new Map(), warn: new Set(), marks: new Set(), lit: new Set(), star: new Map(), tag: new Set(), at: null, pin: null, wide: null, home: -1, cls: '' };
     let edges = [], base = null, asc = [], inAsc = new Map(), boxes = [], hot = -1, mix = 0, flight = 0, auto = 'whole', grid = new Map(), v = { x: 0, y: 0, k: 0.05 }, w = 0, h = 0, due = false, ratio = 1, moved = 0;
     const CELL = 600, cell = (x, y) => Math.floor(x / CELL) + ',' + Math.floor(y / CELL);
 
@@ -62,6 +62,8 @@
     function near2() { const a = asc[m.home], s = a ? a.s : m.wide && startAt(); if (!s) return whole(); const l = left(), k = Math.min(h / 2 / 4300, (w - l) / 2 / 3600); return { x: s[0] * 1.35 - l / 2 / k, y: s[1] * 1.35, k }; }
     const startAt = () => { for (const n of m.all.values()) if (n.start) return [n.x, n.y]; return null; };
     // where the picture is by itself: all of it, the picked class with its ascendancy, or these passives. Moving it by hand lets go of that
+    // nearer, with this passive kept exactly where it is on the screen
+    function grow(id, k) { const n = m.all.get(id); if (!n || v.k >= k) return; const sx = X(n.x) - w / 2, sy = Y(n.y) - h / 2; auto = ''; go({ x: n.x - sx / k, y: n.y - sy / k, k }, 260); }
     const views = { whole, home: near2 }; function see(what, ms) { auto = what; if (w) go((views[what] || views.home)(), ms === undefined ? 1100 : ms); }
     function fit(ids, room) { // brings these into view
       const list = Array.from(ids), l = list.map(i => m.all.get(i)).filter(n => n && n.x !== undefined && !n.asc); if (!l.length) return see(m.cls ? 'home' : 'whole', 700); if (!w) { auto = list; return; }
@@ -75,6 +77,7 @@
     function draw() { if (due) return; due = true; root.requestAnimationFrame(() => { due = false; paint(); }); }
     function path(l) { pen.beginPath(); l.forEach(e => { if (e.r) { pen.moveTo(X(e.x1), Y(e.y1)); pen.arc(X(e.cx), Y(e.cy), e.r * v.k, e.s, e.t, e.back); } else { pen.moveTo(X(e.x1), Y(e.y1)); pen.lineTo(X(e.x2), Y(e.y2)); } }); pen.stroke(); }
     function dot(n, r, fill, edge, wide) { pen.beginPath(); pen.arc(X(n.x), Y(n.y), r, 0, 7); if (fill) { pen.fillStyle = fill; pen.fill(); } if (edge) { pen.lineWidth = wide || 1.5; pen.strokeStyle = edge; pen.stroke(); } }
+    const star = (x, y, r) => { pen.beginPath(); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4 - Math.PI / 2, q = i % 2 ? r * 0.3 : r; pen.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } pen.closePath(); pen.fillStyle = INK.gold; pen.fill(); };
     const radius = n => Math.max((LEAST[n.t] || 1.1) * (small() && v.k < 0.02 ? 0.55 : 1), (SIZE[n.t] || 34) * v.k);
 
     function paint() {
@@ -97,16 +100,17 @@
           const r = radius(n), big = BIG[n.t], mineToo = has(n.id), tone = m.tone.get(n.id), green = tone && !tone.mine && !planned ? tone.n : 0;
           if (n.hid) return; if (n.t === 'ClassStart') { dot(n, r, INK.well, INK.text, 1.5); dot(n, r * 0.55, INK.text); return; }
           if (m.gone.has(n.id)) dot(n, Math.max(r, 3), INK.well, INK.cost, 2);
-          else if (m.come.has(n.id)) dot(n, Math.max(r, 3), INK.gain);
+          else if (m.come.has(n.id)) dot(n, Math.max(r, 3), INK.gold);
           else if (mineToo) glow[tone ? tone.n : 2].push(n);
           else if (m.way.has(n.id)) dot(n, r, INK.well, INK.text, 1.5);
-          else if (green) dot(n, Math.max(r, 1.4 + 0.8 * green), INK.near[green]);
+          else if (m.star.has(n.id) && !planned) star(px, py, Math.max(7.5, Math.min(13, r + 5)));
+          else if (green) dot(n, Math.max(r, 2.2), INK.helps);
+          else if (m.tag.has(n.id) && !planned) dot(n, Math.max(r - 0.5, 1.8), INK.well, INK.tag, Math.max(1.2, r * 0.22));
           if (m.marks.has(n.id) && !mineToo) dot(n, r + 2.5, null, INK.mid, 1.25);
           if (m.warn.has(n.id) && mineToo) dot(n, r + 3.5, null, INK.warn, 2);
-          if (m.fresh.has(n.id) && mineToo) dot(n, r + 3, null, INK.gain, 1.5);
           if (hunt && m.found.has(n.id)) dot(n, r + 4, null, INK.text, 1.5);
           if (n.id === m.pin || n.id === m.at) dot(n, r + 5, null, INK.text, n.id === m.pin ? 2.5 : 1.25);
-          if (big && n.t !== 'Socket' && px > 2 && py > 2 && px < w - 2 && py < h - 2) { const p = n.id === m.pin || n.id === m.at ? 9 : hunt && m.found.has(n.id) ? 6 : m.come.has(n.id) || m.gone.has(n.id) ? 7 : mineToo ? 5 : m.way.has(n.id) ? 5 : green > 1 && !tone.quiet ? 2 + green / 2 : v.k > 0.15 ? 1 : 0; if (p) names.push({ n, p, r, px, py, s: tone && tone.say || '' }); }
+          if (big && n.t !== 'Socket' && px > 2 && py > 2 && px < w - 2 && py < h - 2) { const p = n.id === m.pin || n.id === m.at ? 9 : hunt && m.found.has(n.id) ? 6 : m.come.has(n.id) || m.gone.has(n.id) ? 7 : m.star.has(n.id) && !mineToo && !planned ? 8 : mineToo ? 5 : m.way.has(n.id) ? 5 : v.k > 0.15 ? 1 : 0; if (p) names.push({ n, p, r, px, py, s: mineToo ? tone && tone.say || '' : planned ? '' : m.star.get(n.id) || '' }); }
         });
       });
       glow.forEach((l, t) => { if (!l.length) return; pen.fillStyle = INK.mine[t]; shine(8, () => { pen.beginPath(); l.forEach(n => { const r = radius(n); pen.moveTo(X(n.x) + r, Y(n.y)); pen.arc(X(n.x), Y(n.y), r, 0, 7); }); pen.fill(); }); });
@@ -118,7 +122,7 @@
         const l0 = pen.measureText(n.n).width, l = l0 + (s ? 5 + pen.measureText(s).width : 0); let b = [px + r + 6, py - 8, px + r + 8 + l, py + 8]; if (b[2] > w - 4) b = [px - r - 8 - l, py - 8, px - r - 6, py + 8]; const inside2 = q => { const o = q[0] < 4 ? 4 - q[0] : q[2] > w - 4 ? w - 4 - q[2] : 0; return [q[0] + o, q[1], q[2] + o, q[3]]; }; // never off the picture's edge
         if (b[0] < 4 || clash(b)) { const under = inside2([px - l / 2, py + r + 4, px + l / 2, py + r + 20]); if (clash(under) && p < 9) return; b = under; }
         put.push(b); used.push(n.id); pen.fillStyle = INK.well; pen.globalAlpha = 0.72; pen.fillRect(b[0] - 2, b[1], b[2] - b[0] + 4, 16); pen.globalAlpha = 1;
-        pen.fillStyle = p === 7 ? (m.come.has(n.id) ? INK.gain : INK.cost) : p >= 5 ? INK.text : p >= 3 ? INK.gain : INK.dim; pen.fillText(n.n, b[0], b[1] + 8.5); if (s) { pen.fillStyle = has(n.id) ? INK.dim : INK.gain; pen.fillText(s, b[0] + l0 + 5, b[1] + 8.5); }
+        pen.fillStyle = p === 7 ? (m.come.has(n.id) ? INK.gold : INK.cost) : p === 8 ? INK.gold : p >= 5 ? INK.text : INK.dim; pen.fillText(n.n, b[0], b[1] + 8.5); if (s) { pen.fillStyle = has(n.id) ? INK.dim : INK.gold; pen.fillText(s, b[0] + l0 + 5, b[1] + 8.5); }
       });
     }
 
@@ -162,17 +166,20 @@
     }
 
     // ---------- moving about ----------
-    const down = new Map(); let gap = 0, last = null, used = false, finger = false;
+    const down = new Map(); let gap = 0, last = null, used = false, finger = false, pace = [0, 0], when = 0;
+    // let go while it moves and it glides on, slower and slower
+    function glide() { let [x, y] = pace, t0 = performance.now(); if (calm.matches || t0 - when > 60 || Math.hypot(x, y) < 0.15) return; const step = now => { const dt = Math.min(40, now - t0); t0 = now; v.x -= x * dt / v.k; v.y -= y * dt / v.k; keep(); paint(); const f = Math.exp(-dt / 260); x *= f; y *= f; if (Math.hypot(x, y) > 0.02) flight = root.requestAnimationFrame(step); }; flight = root.requestAnimationFrame(step); }
     const spot = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-    cv.addEventListener('pointerdown', e => { if (e.button) return; if (on.room && !on.room(e)) return; used = true; finger = e.pointerType === 'touch' && !m.cls; if (!finger) cancelAnimationFrame(flight); try { cv.setPointerCapture(e.pointerId); } catch (x) { /* a made-up press */ } down.set(e.pointerId, spot(e)); moved = down.size > 1 ? 99 : 0; last = spot(e); gap = 0; });
+    cv.addEventListener('pointerdown', e => { if (e.button) return; used = true; finger = e.pointerType === 'touch' && (!m.cls || on.shut && on.shut()); pace = [0, 0]; // a finger that only scrolls past leaves the tree alone
+      if (!finger) cancelAnimationFrame(flight); try { cv.setPointerCapture(e.pointerId); } catch (x) { /* a made-up press */ } down.set(e.pointerId, spot(e)); moved = down.size > 1 ? 99 : 0; last = spot(e); gap = 0; });
     cv.addEventListener('pointermove', e => {
       const p = spot(e);
       if (!down.has(e.pointerId)) { if (e.pointerType === 'touch') return; const n = near(p[0], p[1], 6), id = n ? n.id : null, a = n ? -1 : ascAt(p[0], p[1]); cv.style.cursor = n || a >= 0 ? 'pointer' : 'grab'; if (a !== hot) { hot = a; draw(); } if (id !== m.at) { m.at = id; on.point(id); draw(); } return; }
       const q = down.get(e.pointerId); down.set(e.pointerId, p); moved += Math.hypot(p[0] - q[0], p[1] - q[1]);
-      if (finger) return; if (down.size === 1) { if (moved > 5) { auto = ''; v.x -= (p[0] - q[0]) / v.k; v.y -= (p[1] - q[1]) / v.k; keep(); cv.style.cursor = 'grabbing'; draw(); } return; }
+      if (finger) return; if (down.size === 1) { const t = performance.now(), dt = Math.max(1, t - when); pace = [0, 1].map(i => pace[i] * 0.4 + (p[i] - q[i]) / dt * 0.6); when = t; if (moved > (e.pointerType === 'touch' ? 9 : 5)) { auto = ''; v.x -= (p[0] - q[0]) / v.k; v.y -= (p[1] - q[1]) / v.k; keep(); cv.style.cursor = 'grabbing'; draw(); } return; }
       const [a, b] = Array.from(down.values()), g = Math.hypot(a[0] - b[0], a[1] - b[1]); if (gap) zoom(g / gap, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); gap = g; moved = 99;
     });
-    const up = e => { if (!down.delete(e.pointerId)) return; gap = 0; cv.style.cursor = 'grab'; if (e.type === 'pointerup' && moved <= 5 && !down.size) { const n = near(last[0], last[1], e.pointerType === 'touch' ? 16 : 6); const a = n ? -1 : ascAt(last[0], last[1]); if (a >= 0 && on.pick) { hot = -1; on.pick(a); } else on.press(n ? n.id : null); } };
+    const up = e => { if (!down.delete(e.pointerId)) return; gap = 0; cv.style.cursor = 'grab'; const touch = e.pointerType === 'touch'; if (e.type === 'pointerup' && !finger && !down.size && moved > 9 && moved !== 99) glide(); if (e.type === 'pointerup' && moved <= (touch ? 9 : 5) && !down.size) { const n = near(last[0], last[1], touch ? 24 : 6); const a = n ? -1 : ascAt(last[0], last[1]); if (a >= 0 && on.pick) { hot = -1; on.pick(a); } else on.press(n ? n.id : null, { touch, x: v.x + (last[0] - w / 2) / v.k, y: v.y + (last[1] - h / 2) / v.k }); } };
     cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
     cv.addEventListener('pointerleave', () => { used = used && doc.activeElement === cv; if (hot >= 0) { hot = -1; draw(); } if (m.at !== null) { m.at = null; on.point(null); draw(); } });
     // the wheel moves the page until the tree has been pressed, so that scrolling past it never gets stuck
@@ -180,6 +187,6 @@
     doc.addEventListener('pointerdown', e => { if (!box.contains(e.target)) used = false; });
     cv.addEventListener('keydown', e => { const s = 90 / v.k, k = { ArrowLeft: [-s, 0], ArrowRight: [s, 0], ArrowUp: [0, -s], ArrowDown: [0, s] }[e.key]; if (k) { auto = ''; v.x += k[0]; v.y += k[1]; keep(); draw(); } else if (e.key === '+' || e.key === '=') zoom(1.35); else if (e.key === '-') zoom(1 / 1.35); else return; e.preventDefault(); });
     if (root.ResizeObserver) new ResizeObserver(size).observe(cv.parentNode); if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(draw);
-    return Object.assign(m, { world, see, set, draw, fit, show, zoom, size, view: () => Object.assign({ w, h }, v), where: id => { const n = m.all.get(id); return n && [X(n.x), Y(n.y)]; } });
+    return Object.assign(m, { world, see, set, draw, fit, show, zoom, size, view: () => Object.assign({ w, h }, v), grow, to: (x, y, k) => { auto = ''; go({ x, y, k: Math.max(v.k, k) }, 450); }, where: id => { const a = asc[m.home], o = a && a.p === 1 && a.at.get(id), n = o ? place(a, o) : m.all.get(id); return n && n.x !== undefined ? [X(n.x), Y(n.y), radius(o || n)] : null; } });
   };
 })(window);

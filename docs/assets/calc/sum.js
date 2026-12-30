@@ -5,7 +5,7 @@
 (function (root) {
   'use strict';
   root.WIW_SUM = function (Q) { // Q: what calc.js lends
-    const { $, el, button, say, C, num, percent, way, alive, list } = Q, S = C.chain, open = new Set();
+    const { $, el, button, say, C, num, percent, way, alive, list } = Q, S = C.chain, open = new Set(); let rest = false;
     const TYPES = ['Physical', 'Fire', 'Cold', 'Lightning', 'Chaos'], two = x => (Math.abs(x) >= 100 ? num(x) : Math.abs(x) >= 10 ? String(+x.toFixed(1)) : String(+x.toFixed(2))), pct = x => (x < 0 ? '\u2212' : '') + (+Math.abs(x).toFixed(Math.abs(x) < 10 ? 1 : 0)) + '%';
 
     // what gave a step: passives, gems and lines, the largest first. The engine names some passives by number only, and the tree knows them
@@ -65,12 +65,13 @@
     function make() {
       const u = $('c-figs'), b = Q.at(); if (!b) return; const R = Q.known(), p = Q.plan(b.now), q = Q.plan(b.start), a = b.now, z = b.start, el3 = f => [['Fire', f.mh[1]], ['Cold', f.mh[2]], ['Lightning', f.mh[3]]].sort((x, y) => x[1] - y[1])[0]; u.textContent = '';
       const rows = [['d', a.d, z.d, i => damage(i, R)], a.hit < 99.5 && !a.minion ? ['hit', a.hit, z.hit, null, '%'] : null, ['alive', p.alive, q.alive, i => hits(i, R)], ['phys', p.phys, q.phys, i => pool(i, R, 'Physical')], ['elem', p.elem, q.elem, i => pool(i, R, el3(a)[0])], ['life', a.life, z.life], a.es > 0 || z.es > 0 ? ['es', a.es, z.es] : null, ['dry', p.dry, q.dry, i => dry(i, R, p)]];
-      rows.filter(Boolean).forEach(([k, now, was, body, unit]) => {
+      const l = rows.filter(Boolean), keep = r => rest || ['d', 'hit', 'alive'].indexOf(r[0]) >= 0; l.filter(keep).forEach(([k, now, was, body, unit]) => {
         const li = el('li', 'cx-fig'), on = open.has(k) && !!body, r = el(body ? 'button' : 'div', 'cx-figrow'); if (body) { r.type = 'button'; r.classList.add('calc-free'); r.dataset.k = 'fig-' + k; r.setAttribute('aria-expanded', on ? 'true' : 'false'); }
         r.id = 'fig-' + k; r.appendChild(el('span', null, k === 'd' ? Q.damageName(b) : C.rows[k])); const never = k === 'dry' && now === null; r.appendChild(el('b', null, never ? C.noEnd : k === 'dry' ? say(C.seconds, { n: num(now) }) : num(now) + (unit || ''))); if (never) r.classList.add('is-wordy');
         const moved = b.touched && now !== null && was !== null && percent(was, now) !== C.same; r.appendChild(el('span', 'cx-ch ' + (moved ? way(was, now) : ''), moved ? percent(was, now) : '')); if (body) { const s = el('span', 'c-pm'); s.setAttribute('aria-hidden', 'true'); r.appendChild(s); } li.appendChild(r);
         if (body) { const d = el('div', 'cx-why'); d.hidden = !on; if (on) body(d); li.appendChild(d); r.addEventListener('click', () => { if (open.has(k)) open.delete(k); else open.add(k); Q.paint('c-figs', make); }); } u.appendChild(li);
       });
+      const li = el('li', 'cx-later'), x = button(rest ? C.fewerFigs : C.moreFigs, () => { rest = !rest; Q.paint('c-figs', make); }, 'btn-text calc-free'); x.dataset.k = 'fig-rest'; x.setAttribute('aria-expanded', rest ? 'true' : 'false'); li.appendChild(x); u.appendChild(li);
     }
     return { draw: () => Q.paint('c-figs', make) };
   };

@@ -21,7 +21,7 @@ test.after(async () => { if (browser) await browser.close(); if (server) server.
 // one visitor, with a page of their own. Anything the page throws fails the test
 const LONG = 90000;
 async function visit(at, size) {
-  const c = await browser.newContext({ viewport: size || { width: 1280, height: 900 }, acceptDownloads: true }), p = await c.newPage(), wrong = []; p.on('pageerror', e => { if (!/^Transition was (aborted|skipped)/.test(e.message)) wrong.push(e.message); }); /* a busy browser may leave out the slide from page to page: nothing is lost by it */ p.setDefaultTimeout(LONG); await p.goto(base + (at || 'index.html'));
+  const c = await browser.newContext({ viewport: size || { width: 1280, height: 900 }, acceptDownloads: true, hasTouch: !!(size && size.touch), isMobile: !!(size && size.touch) }), p = await c.newPage(), wrong = []; p.on('pageerror', e => { if (!/^Transition was (aborted|skipped)/.test(e.message)) wrong.push(e.message); }); /* a busy browser may leave out the slide from page to page: nothing is lost by it */ p.setDefaultTimeout(LONG); await p.goto(base + (at || 'index.html'));
   const V = {
     p, wrong, end: () => c.close(),
     // the build is on the page and nothing you asked for is still being worked out
@@ -104,8 +104,8 @@ const helps = v => v.p.evaluate(() => Array.from(document.querySelectorAll('#c-h
 const settled = v => v.p.waitForFunction(() => { const s = document.getElementById('c-still').textContent; return !document.getElementById('calc').classList.contains('is-busy') && s && !/^Still/.test(s); }, null, { timeout: LONG });
 
 it('the advice puts what you can use first, and folds the rest with what is missing', async () => {
-  const v = await visit('index.html#comet~14.'); await v.ready('Comet'); await settled(v); const l = await helps(v), cut = l.findIndex(x => /later/i.test(x)); assert.ok(cut > 0, 'some are for later: ' + l.join(' // ')); assert.ok(!l.slice(0, cut).some(x => /more than you have/.test(x)), 'none of the first ones asks for more than you have');
-  await v.p.click('[data-k="help-later"]'); await v.p.waitForFunction(() => (document.querySelector('[data-k="help-later"]') || { getAttribute: () => '' }).getAttribute('aria-expanded') === 'true'); const all = await helps(v); assert.ok(all.slice(cut + 1).length && all.slice(cut + 1).every(x => /more than you have/.test(x)), all.slice(cut + 1).join(' // ')); assert.ok(all.some(x => /\d+ Spirit more than you have/.test(x)), 'Spirit is named'); assert.deepStrictEqual(v.wrong, []); await v.end();
+  const v = await visit('index.html#comet~14.'); await v.ready('Comet'); await settled(v); const l = await helps(v), cut = l.findIndex(x => /not usable yet/i.test(x)); assert.ok(cut > 0 && cut <= 3, 'three at most, and the rest folded: ' + l.join(' // ')); assert.ok(!l.slice(0, cut).some(x => /more than you have/.test(x)), 'none of the first ones asks for more than you have');
+  await v.p.click('[data-k="help-later"]'); await v.p.waitForFunction(() => (document.querySelector('[data-k="help-later"]') || { getAttribute: () => '' }).getAttribute('aria-expanded') === 'true'); const all = await helps(v); const no = all.slice(cut + 1).map(x => /more than you have/.test(x)); assert.ok(no.includes(true) && !no.slice(no.indexOf(true)).includes(false), 'what you can’t use yet comes last: ' + all.slice(cut + 1).join(' // ')); assert.ok(all.some(x => /\d+ Spirit more than you have/.test(x)), 'Spirit is named'); assert.deepStrictEqual(v.wrong, []); await v.end();
 });
 
 it('Resistances far too low are the first advice, also while you look at damage', async () => {
@@ -132,6 +132,25 @@ it('the search on the items page finds the items we have worked out', async () =
 
 it('the full tree on a phone says what is left to spend, and has an Undo', async () => {
   const v = await visit('index.html#lightning-arrow~41.', { width: 390, height: 844 }); await v.ready('Lightning Arrow'); await v.p.evaluate(() => document.querySelector('#c-pass-on .own-act').click()); await v.ready(); const n = await taken(v); await v.p.evaluate(() => document.getElementById('c-map-open').click()); assert.match(await v.p.innerText('#c-map-sum'), /\d+ of \d+/); await v.p.click('[data-k="map-undo"]'); await v.p.waitForFunction(t => document.getElementById('c-pass-n').textContent !== t, n); assert.deepStrictEqual(v.wrong, []); await v.end();
+});
+
+const PHONE = { width: 390, height: 844, touch: true }, spent = v => v.p.evaluate(() => +document.getElementById('c-map-sum').textContent.match(/(\d+) of/)[1]), mid = v => v.p.evaluate(() => { const r = document.querySelector('#c-map canvas').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
+it('on a phone the button is beside the passive, and a second tap on the passive takes it', async () => {
+  const v = await visit('index.html#lightning-arrow~41.', PHONE); await v.ready('Lightning Arrow'); await v.p.evaluate(() => document.getElementById('c-map-open').click()); await v.p.fill('#c-hunt', 'Catalysis'); await v.p.press('#c-hunt', 'Enter'); await v.p.waitForTimeout(1300); const n = await spent(v), [x, y] = await mid(v);
+  const r = await v.p.evaluate(() => { const c = document.getElementById('c-node').getBoundingClientRect(), b = document.querySelector('#c-node .is-main').getBoundingClientRect(); return { l: c.left, r: c.right, t: c.top, b: c.bottom, by: (b.top + b.bottom) / 2, h: b.height, wide: innerWidth }; });
+  assert.ok(Math.abs(r.by - y) < 110, `the button is ${Math.round(Math.abs(r.by - y))} pixels from the passive`); assert.ok(r.h >= 44 && r.l >= 0 && r.r <= r.wide && !(y > r.t && y < r.b), JSON.stringify(r) + ' and the passive itself is not covered');
+  await v.p.touchscreen.tap(x, y); await v.p.waitForFunction(k => +document.getElementById('c-map-sum').textContent.match(/(\d+) of/)[1] > k, n); assert.ok(await v.p.isHidden('#c-node'), 'the card is out of the way again'); assert.ok(await v.p.isVisible('[data-k="map-undo"]')); assert.deepStrictEqual(v.wrong, []); await v.end();
+});
+
+it('scrolling past the tree on a phone does not open it, and a tap does', async () => {
+  const v = await visit('index.html#lightning-arrow~41.', PHONE); await v.ready('Lightning Arrow'); await v.p.evaluate(() => document.querySelector('.calc-map-pic').scrollIntoView({ block: 'center' })); const [x, y] = await mid(v), full = () => v.p.evaluate(() => document.getElementById('c-map').classList.contains('is-full')), from = await v.p.evaluate(() => scrollY);
+  const d = await v.p.context().newCDPSession(v.p); const go = (type, k) => d.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y: y - k }] }); await go('touchStart', 0); for (let k = 20; k <= 260; k += 20) { await go('touchMove', k); await v.p.waitForTimeout(16); } await go('touchEnd'); await v.p.waitForTimeout(300); assert.strictEqual(await full(), false); assert.ok(await v.p.evaluate(() => scrollY) > from + 100, 'the page scrolled'); await v.p.evaluate(() => document.querySelector('.calc-map-pic').scrollIntoView({ block: 'center' })); const p = await mid(v); await v.p.touchscreen.tap(p[0], p[1]); await v.p.waitForTimeout(300); assert.strictEqual(await full(), true); assert.deepStrictEqual(v.wrong, []); await v.end();
+});
+
+it('the gold stars are the few that help most, move with the goal, and can be hidden', async () => {
+  const v = await visit('index.html#lightning-arrow~41.'); await v.ready('Lightning Arrow'); const alt = () => v.p.getAttribute('#c-map canvas', 'aria-label'), starred = () => v.p.waitForFunction(() => /Gold stars:/.test(document.querySelector('#c-map canvas').getAttribute('aria-label')), null, { timeout: LONG });
+  await starred(); await settled(v); const a = await alt(); assert.ok(a.match(/\+[\d.]+%/g).length <= 5, a); await v.p.click('[data-k="help-later"]'); assert.ok((await helps(v)).some(x => /Lets you survive a bigger hit/.test(x)), 'one that keeps you alive is among them, and says so'); await v.p.click('[data-lens="a"]'); await v.p.waitForFunction(t => document.querySelector('#c-map canvas').getAttribute('aria-label') !== t, a, { timeout: LONG });
+  await v.p.click('[data-k="gold-off"]'); assert.doesNotMatch(await alt(), /Gold stars/); await v.p.click('[data-k="gold-all"]'); await starred(); assert.strictEqual(await v.p.getAttribute('[data-k="gold-all"]', 'aria-pressed'), 'true'); assert.deepStrictEqual(v.wrong, []); await v.end();
 });
 
 it('a build card that opens without a tree or without figures says so', async () => {

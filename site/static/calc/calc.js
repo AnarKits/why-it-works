@@ -9,7 +9,6 @@
   if (!box || typeof fetch !== 'function') return;
   const W = JSON.parse($('calc-words').textContent), C = W.C, RATE = window.WIW_RATE;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-  const star = window.WIW_STAR(Object.assign({ alt: (n, t, l) => `${n}, tier ${t}. ${l.map(x => x.join(' ')).join(', ')}` }, W.RATE), esc);
   const say = (t, o) => t.replace(/\{(\w+)\}/g, (m, k) => (o && k in o ? o[k] : m));
   const num = n => Math.round(n).toLocaleString('en-US');
   function el(tag, cls, text) { const e = doc.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
@@ -356,6 +355,10 @@
   let foe = -1; const KINDS = ['Physical', 'Fire', 'Cold', 'Lightning', 'Chaos'], tough = f => (foe < 0 ? alive(f) : Math.max(1, (f.mh || [])[foe] || 1)), aim = () => (lens === 'a' && foe >= 0 ? 'a' + foe : lens);
   const against = () => say(C.against, { kind: C.chain.types[KINDS[foe]] }), named = t => (foe < 0 ? t : t.replace(/(of )?staying alive/, against()).replace(/Staying alive/, against().replace(/^./, c => c.toUpperCase())));
   const share = f => [at.now.d > 0 ? f.d / at.now.d : f.d > 0 ? Infinity : 1, tough(f) / tough(at.now)], worth = s => s[lens === 'a' ? 1 : 0];
+  // how easy the character is to kill, 0 to 1: the worst ordinary hit of the boss, against what they survive. The engine knows no boss's big slam, so this counts how few ordinary ones it takes: twenty is safe, seven or fewer is not. Where those two lie is our own judgement
+  const frail = () => { const a = at && known().about; if (!a || !a.taken) return 0; const p = Math.max(0, ...KINDS.map(k => { const x = a.taken[k]; return x && x.most ? x.hit / x.most : 0; })); return Math.max(0, Math.min(1, (p - 0.05) * 10)); };
+  // what a change is worth to this character, for sorting only: the figures shown are always the plain ones
+  const care = s => (lens === 'a' ? s[1] - 1 : Math.min(s[0], 1e6) - 1 + 0.7 * frail() * (s[1] - 1));
   // what is known about the build exactly as it stands. It is kept for the last few builds, so that undoing shows it at once
   const memo = new Map();
   const keyOf = b => JSON.stringify([b.load, b.x.name, metres(b) && (b.conf.enemyDistance || metres(b)), setOf(b), b.gems, Object.keys(b.items).sort().map(k => [k, b.items[k].raw]), Object.keys(b.bare).filter(k => b.bare[k]).sort(), mods(b), b.asc, b.ascs, b.conf, b.extra, b.turned]);
@@ -365,20 +368,14 @@
   function draw() {
     $('c-link-say').textContent = ''; $('c-pob-code').hidden = true; const b = at; b.key = keyOf(b); retell(b);
     $('c-name').textContent = b.squire ? say(C.squireName, { a: b.x.name }) : b.x.name; $('c-mark').textContent = ''; $('c-mark').appendChild(mark('gem', b.x.type)); $('c-lv').hidden = !!b.mine; if (doc.activeElement !== $('c-level') || !typing) $('c-level').value = b.level; $('c-own').hidden = $('c-keep').hidden = !b.mine; $('c-vs').hidden = false;
-    const now = rateOf(b, b.now), first = rateOf(b, b.start), p = RATE.plan(b.x, b.now), q = RATE.plan(b.x, b.start);
-    const tier = $('c-tier'), pic = $('c-star'); tier.textContent = pic.textContent = ''; $('c-starline').hidden = !!(b.mine || b.x.est || b.squire);
-    if (b.x.est) guess(b); else if (b.level !== 65 && !b.mine) pic.appendChild(el('p', 'panel-line', C.tierAt));
-    else if (now.skip) { if (!b.mine) pic.appendChild(el('p', 'panel-line', now.bare ? now.skip : say(C.noTier, { why: now.skip }))); }
-    else {
-      tier.appendChild(el('span', 'rated-good', C.starLine));
-      pic.appendChild(doc.importNode(new DOMParser().parseFromString(star(b.x.name, now, { size: 280, names: true, white: b.touched ? first : null }), 'text/html').body.firstChild, true)); if (b.touched) pic.appendChild(el('p', 'panel-line', C.dashed));
-    }
+    const p = RATE.plan(b.x, b.now), q = RATE.plan(b.x, b.start);
+    if (b.x.est) guess(b);
     $('c-hit').hidden = !b.x.est || b.x.est.hits.length < 2; $('c-est').hidden = !b.x.est && (!!b.mine || b.touched); if (!b.x.est) { $('c-est').textContent = ''; $('c-est').appendChild(el('p', 'panel-line', say(C.example, { n: b.level }) + (b.level < 41 ? ' ' + C.twoGems : ''))); }
     const l = $('c-last'); l.hidden = !b.last && !steps(b); $('c-last-say').textContent = b.last ? '' : b.past.length || !b.before ? C.did.from : say(C.did.before, { a: b.before.draft ? b.before.cls : b.before.x.name + (b.before.x.name !== b.x.name ? '' : b.before.cls !== b.cls ? ', ' + b.before.cls : b.before.level !== b.level ? ', ' + say(C.atLevel, { n: b.before.level }) : '') }); if (b.last) { const s = $('c-last-say'); s.textContent = ''; if (b.did) s.appendChild(el('b', null, b.did)); s.appendChild(el('span', null, say(C.last, { d: percent(b.last.d, b.now.d), a: percent(alive(b.last), alive(b.now)) }) + (foe < 0 ? '' : say(C.lastFoe, { a: percent(tough(b.last), tough(b.now)), against: against() })))); }
     const need = [['str', 'rs'], ['dex', 'rd'], ['int', 'ri']].filter(k => b.now[k[1]] > b.now[k[0]]).map(k => `${num(b.now[k[1]] - b.now[k[0]])} ${C.attributes[k[0]]}`);
     const over = Math.max(0, -(b.now.sp || 0)); if (over > 0.5) need.push(say(C.also.spirit, { n: num(over) }));
     $('c-lack').hidden = !need.length || !!b.squire; const worse = [['str', 'rs'], ['dex', 'rd'], ['int', 'ri']].some(k => Math.max(0, b.now[k[1]] - b.now[k[0]]) > Math.max(0, b.start[k[1]] - b.start[k[0]]) + 0.5) || over > Math.max(0, -(b.start.sp || 0)) + 0.5; $('c-lack').textContent = need.length ? say(worse ? C.lack : C.lackFirst, { list: need.join(', ') }) : ''; $('c-lack').classList.toggle('is-cost', worse);
-    $('c-reset').hidden = $('c-from').hidden = !b.touched; $('c-undo').hidden = !steps(b); $('c-link').hidden = !!b.mine;
+    $('c-reset').hidden = !b.touched; $('c-undo').hidden = !steps(b); $('c-link').hidden = !!b.mine;
     $('c-basis').textContent = b.mine ? [b.now.minion ? C.mineMinion : pageOf(b) && pageOf(b).pob === 'other' ? say(C.mineOther, { a: b.x.name }) : '', b.now.boost && say(C.mineBoost, { n: percent(1, b.now.boost) })].filter(Boolean).join(' ') : b.squire ? C.squire : ''; $('c-basis').hidden = !$('c-basis').textContent;
     const bar = $('c-bar'); bar.hidden = false; bar.textContent = '';
     bar.appendChild(el('span', null, `${damageName(b)} ${num(b.now.d)}`)); if (b.touched) bar.appendChild(el('span', way(b.start.d, b.now.d), percent(b.start.d, b.now.d))); if (b.touched && percent(q.alive, p.alive) !== C.same) { bar.appendChild(el('span', null, C.barAlive)); bar.appendChild(el('span', way(q.alive, p.alive), percent(q.alive, p.alive))); }
@@ -458,7 +455,7 @@
   const slotName = s => (JEWEL.test(s) ? C.jewel : C.slots[s] || s.toLowerCase());
 
   // ---------- the panels ----------
-  const Q = { cur, draft: d => setDraft(d), setDraft, undoAny: () => undo(), hasUndo: () => { const b = cur(); return !!b && !!(b.draft ? b.past.length : steps(b)); }, leave, moveTo, countSkill: count2, NOEXTRA, POINTS, skills: () => skills, tiers: W.tiers, damageName, peek, again, standName: raw => { const l = String(raw).split('\n'); return /NORMAL/.test(l[0]) ? say(C.common, { name: l[1] }) : plainName(`${l[1]}, ${l[2]}`); }, keepAddress: () => { if (location.hash !== shown) history.replaceState(null, '', shown || location.pathname + location.search); }, $, el, button, mark, say, C, num, percent, way, ask, work, change, undo, hold: v => ahead.hold(v), copy, past, settle, setOf, mods, marked, plain, ways, takeOn, takeOff, lost, apart, hung, needLoose, loose, looseOnes, short, alive: tough, truly: alive, share, worth, paint, progress, shut, state, address, draw, show, list, family, ascend, ascOf, ascTake, ascDrop, slotName, wearing, noAnoint, metres, pieces, pointsAt, SLOTS, ASC, JEWEL, FIGHTS, ASKS, RECOVERS,
+  const Q = { cur, draft: d => setDraft(d), setDraft, undoAny: () => undo(), hasUndo: () => { const b = cur(); return !!b && !!(b.draft ? b.past.length : steps(b)); }, leave, moveTo, countSkill: count2, NOEXTRA, POINTS, skills: () => skills, tiers: W.tiers, damageName, peek, again, standName: raw => { const l = String(raw).split('\n'); return /NORMAL/.test(l[0]) ? say(C.common, { name: l[1] }) : plainName(`${l[1]}, ${l[2]}`); }, keepAddress: () => { if (location.hash !== shown) history.replaceState(null, '', shown || location.pathname + location.search); }, $, el, button, mark, say, C, num, percent, way, ask, work, change, undo, hold: v => ahead.hold(v), copy, past, settle, setOf, mods, marked, plain, ways, takeOn, takeOff, lost, apart, hung, needLoose, loose, looseOnes, short, alive: tough, truly: alive, share, worth, care, frail, paint, progress, shut, state, address, draw, show, list, family, ascend, ascOf, ascTake, ascDrop, slotName, wearing, noAnoint, metres, pieces, pointsAt, SLOTS, ASC, JEWEL, FIGHTS, ASKS, RECOVERS,
     at: () => at, web: () => web, turns: () => turns, known, lens: () => lens, aim, foe: () => foe, named, against: (k, go) => look2('a', k, go), busy: () => busy, halt: () => halt, stop: () => { halt = true; }, gem0, plan: f => RATE.plan(at.x, f), phone: () => window.matchMedia('(max-width: 719px)').matches };
   let own = null, look = null; const sum = window.WIW_SUM(Q), setup = window.WIW_SETUP(Q), also = window.WIW_ALSO(Q), every = window.WIW_EVERY(Q), todo = window.WIW_TODO(Q), gear = window.WIW_GEAR(Q), picture = window.WIW_PASSIVES(Q), uniques = window.WIW_UNIQUES(Q), anoint = window.WIW_ANOINT(Q), nothing = window.WIW_NOTHING(Q), versus = window.WIW_VERSUS(Q), best = window.WIW_BEST(Q), runes = Q.runes = window.WIW_RUNES(Q), ahead = window.WIW_AHEAD(Q); Object.assign(Q, { own, look, sum, setup, also, every, count: v => { $('c-own-skill').value = v; count(v); }, todo, gear, uniques, anoint, nothing, versus, best, picture, ahead });
 
@@ -505,9 +502,7 @@
   doc.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'z' && !/^(INPUT|TEXTAREA)$/.test((doc.activeElement || {}).tagName || '')) { if (cur()) { e.preventDefault(); undo(); } } });
   $('c-reset').addEventListener('click', () => { if (busy || !at) return; home = null; const b = at, kept = copy(b), had = b.past.slice(), was = b.now;
     Promise.resolve(b.mine ? count($('c-own-skill').value, true) : choose(b.slug, `${b.level}h${b.hit}.`, '', b.free ? { cls: b.cls, free: true, asc: b.asc, ascs: [], tree: 'none', cut: [], taken: [], gems: [], items: {}, conf: {}, extra: NOEXTRA, lines: [], first: [], say: '' } : undefined)).then(() => { if (at && at.slug === b.slug && (!at.touched || at.free) && !waitingFor) { at.past = had.concat(kept); at.before = b.before; at.last = was; at.did = C.did.reset; draw(); } }); }); // one step back brings it all again
-  $('c-from').addEventListener('click', () => { if (busy || !at) return; at.start = at.now; at.last = null; draw(); state(C.fromDone); });
   $('c-from-tree').addEventListener('click', () => { const g = $('c-trees'); g.hidden = !g.hidden; $('c-from-tree').setAttribute('aria-expanded', g.hidden ? 'false' : 'true'); });
-  $('c-starline').addEventListener('click', () => { const on = $('c-rate').classList.toggle('is-on'); $('c-starline').setAttribute('aria-expanded', on ? 'true' : 'false'); });
   // on a phone each panel folds, its heading holding the button, and gear comes before the small print in the page as it does on the screen
   const fold = (p, on) => { p.classList.toggle('is-open', on); const t = p.querySelector('.cx-foldb'); if (t) t.setAttribute('aria-expanded', on ? 'true' : 'false'); }; Q.unfold = id => fold($(id), true);
   if (Q.phone()) $('c-gear').after($('c-count'));

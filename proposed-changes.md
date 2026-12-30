@@ -149,7 +149,13 @@ Plain faults, fixed in small groups, worst first.
 
 1. **A browser check** that guards the figures, then **links that can't change build**, then the other repairs. *Built 30 December 2026.* Left for later steps: a Path of Building copy that carries our guesses (step 2, done), and two damage figures for one build (steps 4 and 5).
 2. **Ordinary gear and the right enemy** (change 3). The suggestions are only as good as these. *Built 30 December 2026.* Our judgement in it: how much Resistance plain gear holds at each level, and the enemy put at the middle of the experience window (2 levels under you early, 4 by level 64). At 65 and above no damage, Life or score changed. Spirit from gear is still a figure you can change, and still travels to Path of Building as a line.
-3. **The living tree** (change 1).
+3. **The living tree** (change 1). **Built 30 Dec 2026.** Judgement calls made on the way:
+   - The panel sits beside the tree as in the sketch, and on a phone the tree comes first, then the figures, then what to change.
+   - A star is given for the most gain for each point, at most five, each on a way of its own. A passive that asks for something, such as an enemy within 2 metres, never gets a star; it still shows as a dot.
+   - Easy to kill is measured in ordinary boss hits, because Path of Building's sums hold no size for a boss's big slam. Under twenty of them to die gives one of the five stars to staying alive, and under ten gives two. Those limits are ours. Every figure shown is the plain one.
+   - Tags are read from each passive's own words. The best few show rings on the big passives only.
+   - "Worth a look" is now a folded line under what to change next, and passives that do nothing are ringed red.
+   - On a phone (the owner, 30 Dec 2026): the button stands beside the passive, a second tap on the same passive takes it or gives it back, it lights up before the sums are done, and scrolling past the tree no longer opens it.
 4. **The path that grows with you** (change 2), then **Builds** (change 4).
 5. **One plan for each skill** (change 5), the smaller menu, and remembering the character.
 6. **The look carried through** to every page.

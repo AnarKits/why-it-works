@@ -35,15 +35,13 @@ function calcPage(calc, others, ratings) {
 <div class="cx-side"><section class="panel rated" id="c-out" aria-labelledby="c-out-h"><header class="panel-head"><h2 id="c-out-h">${esc(C.out)}</h2><span class="panel-note">${esc(C.tap)}</span></header>
 <ul class="cx-figs" id="c-figs"></ul>
 <div class="cx-last" id="c-last" hidden><p id="c-last-say" role="status"></p><button type="button" class="btn-text" id="c-undo">${esc(C.undo)}</button></div>
-<div class="cx-do" id="c-todo" hidden></div>
 <p class="panel-line is-cost" id="c-lack" hidden></p>
-<button type="button" class="cx-starline" id="c-starline" aria-expanded="false"><span>${esc(C.starLine)}</span><span class="c-pm" aria-hidden="true"></span></button>
-<div class="cx-star" id="c-rate"><p class="rated-tier" id="c-tier"></p><div id="c-star"></div></div>
-<p class="panel-line" id="c-basis"></p><div class="cx-est" id="c-est" hidden></div>
-<div class="panel-foot"><button type="button" class="btn-text" id="c-from">${esc(C.from)}</button><button type="button" class="btn-text" id="c-reset">${esc(C.reset)}</button><button type="button" class="btn-text" id="c-link">${esc(C.link)}</button><button type="button" class="btn-text" id="c-pob">${esc(C.pob)}</button><button type="button" class="btn-text" id="c-game">${esc(C.game)}</button><p id="c-link-say" role="status"></p><textarea id="c-pob-code" rows="2" readonly aria-label="${esc(C.pobCode)}" hidden></textarea></div></section>
-<section class="panel" id="c-look" aria-labelledby="c-look-h" hidden><header class="panel-head"><h2 id="c-look-h">${esc(C.warn.head)} <span class="look-n" id="c-look-n" hidden></span></h2></header>
-<div id="c-look-in"><ul class="look-list" id="c-look-list"></ul><p class="panel-line" id="c-look-say" role="status"></p></div>
-<label class="look-all"><input type="checkbox" class="calc-free" id="c-look-all"> ${esc(C.warn.all)}</label></section>
+<p class="panel-line" id="c-basis"></p><div class="cx-est" id="c-est" hidden></div></section>
+<section class="panel" id="c-most" aria-labelledby="c-most-h"><header class="panel-head"><h2 id="c-most-h">${esc(C.most)}</h2><div class="cx-lens" role="group" aria-label="${esc(C.lens)}"><button type="button" class="calc-free" aria-pressed="true" data-lens="d">${esc(C.forDamage)}</button><button type="button" class="calc-free" aria-pressed="false" data-lens="a">${esc(C.forAlive)}</button></div></header>
+<p class="cx-foe" id="c-foe-row" hidden><label for="c-foe">${esc(C.foe)}</label><select id="c-foe" class="calc-free"></select><span id="c-foe-by"></span></p>
+<div class="cx-do cx-best2" id="c-best"></div>
+<ul class="cx-helps" id="c-helps"></ul><p class="panel-line cx-still" id="c-still" role="status"></p><details class="cx-more" id="c-look" hidden><summary>${esc(C.warn.head)} <span class="look-n" id="c-look-n" hidden></span></summary><div id="c-look-in"><ul class="look-list" id="c-look-list"></ul><p class="panel-line" id="c-look-say" role="status"></p></div><label class="look-all"><input type="checkbox" class="calc-free" id="c-look-all"> ${esc(C.warn.all)}</label></details></section>
+<section class="panel" id="c-hand" aria-label="${esc(C.handOver)}"><div class="cx-do" id="c-todo" hidden></div><div class="panel-foot"><button type="button" class="btn-text" id="c-reset">${esc(C.reset)}</button><button type="button" class="btn-text" id="c-link">${esc(C.link)}</button><button type="button" class="btn-text" id="c-pob">${esc(C.pob)}</button><button type="button" class="btn-text" id="c-game">${esc(C.game)}</button><p id="c-link-say" role="status"></p><textarea id="c-pob-code" rows="2" readonly aria-label="${esc(C.pobCode)}" hidden></textarea></div></section>
 <section class="panel" id="c-every" aria-labelledby="c-every-h" hidden><header class="panel-head"><h2 id="c-every-h">${esc(C.every.head)}</h2><span class="panel-note">${esc(C.every.note)}</span></header><ul class="cx-figs" id="c-every-list"></ul><p class="panel-line" id="c-every-say"></p></section></div>
 <div class="cx-main">
 <section class="panel" id="c-tree" aria-labelledby="c-tree-h"><header class="panel-head"><h2 id="c-tree-h">${esc(C.tree)}</h2><span class="panel-note" id="c-points"></span></header>
@@ -52,7 +50,7 @@ function calcPage(calc, others, ratings) {
 <p class="calc-map-sum" id="c-map-sum"></p>
 <div class="own-stage"><section class="own-pick" id="c-pick" aria-labelledby="c-pick-h"><h2 id="c-pick-h">${esc(C.own.head)}</h2><label class="vh" for="c-who">${esc(C.own.head)}</label><select id="c-who" class="calc-free"><option value="">${esc(C.own.pick)}</option></select><p class="calc-say" id="c-who-say">${esc(C.own.or)}</p><div id="c-who-info" aria-live="polite" hidden></div><button type="button" class="btn calc-free is-main" id="c-mode">${esc(C.own.mode)}</button></section>
 <div class="calc-map-pic"><div class="own-logo" id="c-logo" aria-hidden="true">${logo('own-mark', 150)}<span class="site-word"><small><i>A</i>nar<b>K</b>it’s</small> Respe<b>K</b>it</span></div><canvas tabindex="0" role="img" aria-label="${esc(M.alt)}"></canvas><div class="calc-map-btn"><button type="button" class="btn calc-free" id="c-map-in" aria-label="${esc(M.zoomIn)}">+</button><button type="button" class="btn calc-free" id="c-map-out" aria-label="${esc(M.zoomOut)}">−</button><button type="button" class="btn calc-free" id="c-map-mine">${esc(M.mine)}</button></div><button type="button" class="btn calc-free cx-open" id="c-map-open">${esc(M.open)}</button><div class="calc-node" id="c-node" aria-live="polite" hidden></div></div></div>
-<div class="cx-key"><span><i class="k-mine"></i><i class="k-mine2"></i><i class="k-mine3"></i>${esc(M.keyMine)}</span><span><i class="k-near"></i><i class="k-near2"></i><i class="k-near3"></i>${esc(M.keyNear)}</span></div><div class="cx-whole" id="c-whole"></div>
+<div class="cx-key"><span><i class="k-mine2"></i>${esc(M.keyMine)}</span><span class="k-gold"><i class="k-star"></i>${esc(M.keyStar)}</span><span class="k-gold k-all"><i class="k-dot"></i>${esc(M.keyHelps)}</span><span class="k-gold"><i class="k-tag"></i>${esc(M.keyTag)}</span></div><div class="cx-gold" id="c-whole" role="group" aria-label="${esc(M.gold)}"></div>
 <div class="calc-found" id="c-better-found" data-back="#c-better" hidden></div></div>
 <div class="cx-turned" id="c-turned" hidden></div>
 <div class="cx-idle"><p id="c-idle-say"></p><ul class="calc-worn" id="c-idle" hidden></ul></div>
@@ -76,10 +74,6 @@ ${panel('c-count', C.assume, `<ul class="cx-as" id="c-as"></ul><details class="c
 </div>
 ${panel('c-gear', C.gear, `<div class="cx-paste"><label class="vh" for="c-item">${esc(C.item)}</label><textarea id="c-item" rows="2" placeholder="${esc(C.itemGrey)}" spellcheck="false"></textarea><p class="calc-say" id="c-item-say" role="status" hidden></p></div><ul class="cx-weigh" id="c-weigh" hidden></ul><div class="cx-uq"><label class="vh" for="c-uq">${esc(C.uq.type)}</label><input id="c-uq" type="text" autocomplete="off" placeholder="${esc(C.uq.type)}"><button type="button" class="btn calc-free" id="c-uq-all">${esc(C.uq.all)}</button><p class="calc-say" id="c-uq-say" role="status" hidden></p></div><ul class="cx-uqs" id="c-uqs" hidden></ul><ul class="cx-gears" id="c-gears"></ul>`, `<span class="panel-note">${esc(C.look)}</span>`, 'cx-fold')}
 </div>
-<section class="panel" id="c-most" aria-labelledby="c-most-h"><header class="panel-head"><h2 id="c-most-h">${esc(C.most)}</h2><div class="cx-lens" role="group" aria-label="${esc(C.lens)}"><button type="button" class="calc-free" aria-pressed="true" data-lens="d">${esc(C.forDamage)}</button><button type="button" class="calc-free" aria-pressed="false" data-lens="a">${esc(C.forAlive)}</button></div></header>
-<p class="cx-foe" id="c-foe-row" hidden><label for="c-foe">${esc(C.foe)}</label><select id="c-foe" class="calc-free"></select><span id="c-foe-by"></span></p>
-<div class="cx-do cx-best2" id="c-best"></div>
-<ul class="cx-helps" id="c-helps"></ul><p class="panel-line cx-still" id="c-still" role="status"></p></section>
 </div></div>
 <div class="calc-sure"><p>${esc(C.sure)}</p><p>${esc(C.privacy)} <a href="assets/calc/LICENCES.txt">${esc(C.licences)}</a></p></div>
 <div class="calc-bar" id="c-bar" hidden aria-hidden="true"></div>

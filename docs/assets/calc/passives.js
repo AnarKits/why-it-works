@@ -10,7 +10,20 @@
     const box = $('c-map'), card = $('c-node'), hunt = $('c-hunt'); if (!box || !root.WIW_MAP) return { draw() {}, fresh() {}, idle() {}, asc() {}, tones() {} };
     let web = null, w = null, seen = new Map(), stamp = 0, wait = 0, sure = null, turned = null, shows = false, tries = false;
     const phone = () => root.matchMedia('(pointer: coarse), (max-width: 719px)').matches, full = () => box.classList.contains('is-full');
-    const map = root.WIW_MAP(box, { pick: i => Q.own.pickAt(i), left: () => { const p = $('c-pick'); return p.offsetParent && !phone() ? p.offsetWidth + 24 : 0; }, at: (x, y) => { const l = $('c-logo'); if (l) l.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`; }, point: id => { if (map.pin === null) look(id); else walk(map.pin); }, press, room: e => { if (!Q.cur()) return true; if (e.pointerType === 'touch' && !full()) { wide(true); return false; } return true; } });
+    const map = root.WIW_MAP(box, { pick: i => Q.own.pickAt(i), left: () => { const p = $('c-pick'); return p.offsetParent && !phone() ? p.offsetWidth + 24 : 0; }, at: (x, y) => { const l = $('c-logo'); if (l) l.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`; beside(); }, point: id => { if (map.pin === null) look(id); else walk(map.pin); }, press: tapped, shut: () => !!Q.cur() && !full() });
+    // on a phone the card stands beside the passive it is about, so the button is where the finger already is
+    function beside() {
+      const by = phone() && full() && map.pin !== null && !card.hidden; card.classList.toggle('is-by', by); if (!by) { card.style.transform = card.style.maxHeight = card.style.visibility = ''; return; }
+      const p = map.where(map.pin), { w: W, h: H } = map.view(); if (!p) return; card.style.visibility = p[0] < -20 || p[1] < -20 || p[0] > W + 20 || p[1] > H + 20 ? 'hidden' : ''; const off = p[2] + 14, over = p[1] - off - 8, under = H - p[1] - off - 8; card.style.maxHeight = Math.max(120, Math.min(H * 0.6, Math.max(over, under))) + 'px';
+      const cw = card.offsetWidth, ch = card.offsetHeight, up = ch <= over || over >= under; card.classList.toggle('is-under', !up); card.style.transform = `translate(${Math.round(Math.max(8, Math.min(W - cw - 8, p[0] - cw / 2)))}px, ${Math.round(up ? p[1] - off - ch : p[1] + off)}px)`;
+    }
+    // a press on the picture. The second one on the same passive takes it, or gives it back where nothing hangs from it
+    function tapped(id, how) {
+      if (how.touch && !full() && Q.cur()) { wide(true, () => { if (id !== null) { map.show(id); press(id); } else map.to(how.x, how.y, 0.09); }); return; }
+      if (id === null || id !== map.pin) { press(id); if (id !== null && how.touch && !Q.own.ascNode(id)) map.grow(id, 0.075); return; }
+      const n = web && web.get(id), b = Q.cur(), small = b && Q.own.ascNode(id); if (small) { const x = !small.o && card.querySelector('.is-main, .calc-node-a .btn'); if (x) x.click(); return; }
+      if (!n || n.lock || !map.taken.has(id) && !(w.far.get(id) > 0) && !w.free.has(id) || map.taken.has(id) && withOut(id).length > 1) return; act(id);
+    }
 
     // ---------- the figures for one passive ----------
     const turnOf = () => { const b = Q.cur(); if (b.draft) return turned; return turned || +(setOf(b).map(i => String(i).split(':')[1]).filter(Boolean)[0]) || (b.now.ri > b.now.rs && b.now.ri > b.now.rd ? 3 : b.now.rd > b.now.rs ? 2 : 1); };
@@ -53,11 +66,11 @@
       const sum = el('div'); out.appendChild(sum); if (!b.draft && (n.sd || []).some(l => ASKS.test(l))) out.appendChild(el('p', 'calc-say', T.asks)); if ((n.sd || []).some(l => Q.RECOVERS.test(l)) && !b.draft) out.appendChild(el('p', 'calc-say', T.recovers));
       if (pinned) {
         if (n.attr) { const which = on ? +String(setOf(b).find(i => plain(i) === id)).split(':')[1] || 0 : turnOf(); T.attributes.forEach((name, i) => { const k = i + 1, x = button(name, () => { if (on) { if (which !== k) change(z => { turn(z, id, k); }); } else { turned = k; look(id); } }, 'btn'); x.setAttribute('aria-pressed', which === k ? 'true' : 'false'); acts.appendChild(x); }); }
-        acts.appendChild(button(on ? ids.length > 1 ? say(T.offMany, { n: ids.length }) : T.off : far > 1 ? say(T.takeMany, { n: far }) : T.take, () => act(id), 'btn is-main')); acts.appendChild(button(T.close, () => { free(); map.draw(); $('c-map').querySelector('canvas').focus({ preventScroll: true }); }, 'btn-text'));
-        acts.querySelectorAll('button').forEach(x => { x.disabled = Q.busy(); });
+        acts.appendChild(button(on ? ids.length > 1 ? say(T.offMany, { n: ids.length }) : T.off : far > 1 ? say(T.takeMany, { n: far }) : T.take, () => act(id), 'btn is-main calc-free')); acts.appendChild(button(T.close, () => { free(); map.draw(); $('c-map').querySelector('canvas').focus({ preventScroll: true }); }, 'btn-text'));
+        acts.querySelectorAll('button:not(.calc-free)').forEach(x => { x.disabled = Q.busy(); });
       }
       const show = async () => {
-        if (Q.busy() || b.draft) return; let x; try { x = await priced(id); } catch (e) { return; } if (!x || (map.pin !== null ? map.pin : map.at) !== id) return; sum.textContent = ''; const [d, a] = share(x.f); sum.appendChild(worth(d, a));
+        if (Q.busy() || b.draft) return; let x; try { x = await priced(id); } catch (e) { return; } if (!x || (map.pin !== null ? map.pin : map.at) !== id) return; sum.textContent = ''; const [d, a] = share(x.f); sum.appendChild(worth(d, a)); if (map.star.has(id) && d < 1.004 && a > 1.004) sum.appendChild(el('p', 'calc-say', T.bigger)); beside();
         if (x.way) { const [wd, wa] = share(x.way), own = [d / wd, a / wa]; if (Math.abs(own[0] - 1) < 0.0005 && Math.abs(own[1] - 1) < 0.0005 && (Math.abs(d - 1) > 0.0005 || Math.abs(a - 1) > 0.0005)) sum.appendChild(el('p', 'calc-say', T.allWay)); }
         if (!x.on && !b.mine && setOf(b).length + x.ids.length > pointsAt(b.level)) sum.appendChild(el('p', 'calc-say', say(T.over, { n: setOf(b).length + x.ids.length - pointsAt(b.level), lv: b.level })));
       };
@@ -76,7 +89,15 @@
     const free = () => { map.pin = null; look(map.at); };
     function press(id) { map.pin = id; if (id !== null && full()) $('c-better-found').hidden = true; if (id === null) { map.at = null; look(null); } else look(id); map.draw(); }
     function turn(b, id, k) { let hit = false; b.taken = b.taken.map(t => ({ name: t.name, ids: t.ids.map(i => { if (plain(i) !== id) return i; hit = true; return id + ':' + k; }) })); if (!hit) { b.cut = b.cut.concat(id); b.taken = b.taken.concat({ name: web.get(id).n, ids: [id + ':' + k] }); } }
-    function act(id) { if (Q.busy()) return; const on = map.taken.has(id), n = web.get(id); if (on) change(b => Q.hung(takeOff(b, [id]))); else { const ids = road(id); change(b => { takeOn(b, n.n, ids); }).then(() => { const x = card.querySelector('.is-main'); if (x && !card.hidden && doc.activeElement === doc.body) x.focus({ preventScroll: true }); }); } }
+    // it lights up, or goes out, at once. The sums follow, and more can be pressed meanwhile
+    const soon = new Map();
+    function act(id) {
+      const on = map.taken.has(id), n = web.get(id), ids = (on ? withOut(id) : road(id)).map(plain); if (!ids.length) return; ids.forEach(i => { soon.set(i, !on); if (on) map.taken.delete(i); else map.taken.add(i); });
+      if (phone()) { map.pin = null; map.way = new Set(); look2(); try { root.navigator.vibrate && root.navigator.vibrate(8); } catch (e) { /* it needn't */ } } map.draw();
+      const done = () => { ids.forEach(i => soon.delete(i)); const b = Q.cur(); if (b) { map.taken = lit(b); map.draw(); } const x = card.querySelector('.is-main'); if (x && !card.hidden && doc.activeElement === doc.body) x.focus({ preventScroll: true }); };
+      Promise.resolve(change(b => { const has = setOf(b).some(i => plain(i) === id); if (has !== on) return ''; if (on) return Q.hung(takeOff(b, [id])); takeOn(b, n.n, road(id)); return ''; })).then(done, done);
+    }
+    const lit = b => { const l = new Set(setOf(b).map(plain)); soon.forEach((yes, i) => { if (yes) l.add(i); else l.delete(i); }); return l; };
 
     // ---------- finding one ----------
     let hits = [], turnAt = -1;
@@ -93,15 +114,30 @@
     const nearby = () => { const l = []; web.forEach(n => { const far = w.far.get(n.id); if (n.asc || n.attr || n.lock || n.t === 'ClassStart' || n.t === 'Socket' || n.x === undefined || !(n.sd || []).length || !far || far > 4 || map.taken.has(n.id)) return; l.push(n); }); return l.sort((x, y) => w.far.get(x.id) - w.far.get(y.id)); };
     // what a passive adds by itself, where the way to it already does something
     const itself = x => { const s = share(x.f); if (!x.way || x.way.err) return s; const t = share(x.way); return [s[0] / t[0], s[1] / t[1]]; };
+    // the few that help you most now: the best for each point, each on a way of its own. The list beside the tree says the same ones
+    function best(n) {
+      const R = Q.known(), W = mode === 'all' && R.whole && R.whole.best, l = (W ? W.map(x => ({ id: x.id, f: x.f, ids: road(x.id) })) : Array.from(R.near).map(([id, x]) => ({ id, f: x.f, way: x.way, ids: x.ids }))).filter(x => !x.f.err && !map.taken.has(x.id) && x.ids.length && !(web.get(x.id).sd || []).some(s => ASKS.test(s)));
+      const used = new Set(), out = [], pick = (k, most) => l.map(x => Object.assign(x, { s: share(x.f) })).filter(x => x.s[k] > 1.004 && itself(x)[k] > 1.002).sort((x, y) => (y.s[k] - 1) / y.ids.length - (x.s[k] - 1) / x.ids.length).forEach(x => { if (out.length >= most || x.ids.some(i => used.has(plain(i)))) return; x.ids.forEach(i => used.add(plain(i))); out.push(x); });
+      const weak = Q.lens() === 'a' ? 0 : Q.frail(), keep = weak >= 0.5 ? Math.ceil(n / 3) : weak > 0 ? 1 : 0; pick(Q.lens() === 'a' ? 1 : 0, n - keep); if (keep) pick(1, out.length + keep); return out; // a character who is easy to kill gets one or two for staying alive among them
+    }
+    // the passives whose own words speak of the gem: the same kind of skill and the same kind of damage. It says nothing about how much they help
+    const KIND = { Attack: /\battacks?\b/i, Spell: /\bspells?\b/i, Projectile: /\b(projectiles?|arrows?)\b/i, Melee: /\bmelee\b/i, Minion: /\bminions?\b/i, Totem: /\btotems?\b/i, Grenade: /\bgrenades?\b/i, Slam: /\bslams?\b/i, Warcry: /\bwarcr(y|ies)\b/i, Herald: /\bheralds?\b/i, Mark: /\bmarks?\b/i, Companion: /\bcompanions?\b/i, Channelling: /\bchannell?ing\b/i, Shapeshift: /\bshapeshift/i, Hazard: /\bhazards?\b/i }, ALSO = { Area: /\barea (of effect|damage)\b/i, Chaining: /\bchain/i, Strike: /\bstrikes?\b/i };
+    const ELEMENT = { Fire: /\b(fire|elemental)\b/i, Cold: /\b(cold|elemental)\b/i, Lightning: /\b(lightning|elemental)\b/i, Physical: /\bphysical\b/i, Chaos: /\bchaos\b/i }, HELD = ['Sword', 'Axe', 'Mace', 'Bow', 'Crossbow', 'Spear', 'Quarterstaff', 'Dagger', 'Claw', 'Flail', 'Wand', 'Sceptre'], GUARD = /resistance|damage taken|armour appl/i;
+    const speaks = (l, tags, weapon) => { const has = k => tags.indexOf(k) >= 0, of = o => Object.keys(o).filter(k => o[k].test(l)); if (GUARD.test(l) || of(KIND).some(k => !has(k)) || HELD.some(h => new RegExp('\\b' + h + 's?\\b', 'i').test(l) && String(weapon || '').indexOf(h) < 0)) return false; const e = of(ELEMENT); if (e.length && !e.some(has)) return false; return e.length > 0 || of(KIND).concat(of(ALSO)).some(has); };
+    function matching(b) { const x = b.mine ? Object.values(Q.skills() || {}).find(o => o.name === b.x.name) || b.x : b.x, tags = list(x.tags), out = new Set(); if (tags.length) web.forEach(n => { if (!n.asc && n.x !== undefined && (mode === 'all' || n.t !== 'Normal') && (n.sd || []).some(l => speaks(l, tags, x.weapon))) out.add(n.id); }); return out; }
+    let mode = 'best', matched = '';
     function tones() {
-      const b = Q.at(); if (!web || !w || !b) return; const R = Q.known(); map.tone = new Map();
+      const b = Q.at(); if (!web || !w || !b) return; const R = Q.known(), all2 = mode === 'all'; map.tone = new Map();
       R.drop2 && R.drop2.forEach((f, id) => { const n = web.get(id), v = f.err ? 1 : worthOf(share(f)), much = 1 - v; if (n) map.tone.set(id, { mine: true, n: step3(much, 0.0005, 0.01, 0.03), say: much >= 0.0005 ? percent(1, v) : unsure(n) ? '?' : '' }); });
-      R.near.forEach((x, id) => { const v = x.f.err ? 1 : worthOf(share(x.f)), n = step3((x.f.err ? 1 : worthOf(itself(x))) - 1, 0.002, 0.015, 0.04), on = web.get(id); if (n) map.tone.set(id, { n, say: percent(1, v) }); else if (on && on.t !== 'Normal' && unsure(on)) map.tone.set(id, { n: 0, say: '?' }); });
-      if (whole && R.whole) R.whole.f.forEach((f, id) => { if (f.err || map.tone.has(id) || map.taken.has(id)) return; const v = worthOf(share(f)), n = step3(v - 1, 0.002, 0.015, 0.04); if (n) map.tone.set(id, { n, say: percent(1, v), quiet: true }); });
-      idles(R); Q.paint('c-whole', wholeList); map.draw();
+      const helps = (f, id, x) => { if (!f.err && !map.tone.has(id) && !map.taken.has(id) && Q.care(x ? itself(x) : share(f)) > 0.002) map.tone.set(id, { n: 1 }); }; if (all2) { R.near.forEach((x, id) => helps(x.f, id, x)); if (R.whole) R.whole.f.forEach((f, id) => helps(f, id)); }
+      // the stars stay where they were until the new ones are known, so they move once
+      if (mode === 'off') map.star = new Map(); else if (R.done.near) map.star = new Map(best(all2 ? 8 : 5).map(x => { const k = x.s[1] > x.s[0] && x.s[0] < 1.004 || Q.lens() === 'a' ? 1 : 0; return [x.id, percent(1, x.s[k])]; }));
+      const named = Array.from(map.star).map(([id, v]) => `${web.get(id).n} ${v}`); $('c-map').querySelector('canvas').setAttribute('aria-label', T.alt + (named.length ? ' ' + say(T.altStar, { list: named.join(', ') }) : ''));
+      const of = [b.load, b.x.name, mode].join(); if (matched !== of) { matched = of; map.tag = mode === 'off' ? new Set() : matching(b); }
+      idles(R); Q.paint('c-whole', gold); map.draw();
     }
     // the whole tree: every passive you don't have, by itself wherever it lies, and then the strongest of them with the way there
-    let whole = false; const FAR = 40;
+    const FAR = 40;
     const rest = () => { const l = []; web.forEach(n => { if (n.asc || n.attr || n.lock || n.t === 'ClassStart' || n.t === 'Socket' || n.x === undefined || !(n.sd || []).length || !(w.far.get(n.id) > 0) || map.taken.has(n.id)) return; l.push(n); }); return l; };
     // what each of these adds by itself, wherever it lies. Small ones that say the same are counted once
     async function price(l, R, set, on, tell) {
@@ -114,12 +150,9 @@
       if (!on()) return; const own = f => (f.err ? 1 : worthOf(share(f))), some = l.filter(n => n.t !== 'Normal' && own(W.f.get(n.id)) > 1.002).map(n => ({ n, far: w.far.get(n.id), v: Math.log(own(W.f.get(n.id))) })).sort((a, b) => b.v / b.far - a.v / a.far).slice(0, FAR).concat(l.filter(n => n.t !== 'Normal' && own(W.f.get(n.id)) > 1.01).sort((a, b) => own(W.f.get(b.id)) - own(W.f.get(a.id))).slice(0, 12).map(n => ({ n, far: w.far.get(n.id) }))).filter((o, i, x) => x.findIndex(y => y.n.id === o.n.id) === i);
       const best = []; for (let i = 0; i < some.length && on(); i += 24) { const p = some.slice(i, i + 24), r = await ask({ cmd: 'eval', sets: p.map(o => set.concat(road(o.n.id))) }); if (!on()) return; p.forEach((o, j) => { if (!r[j].err) best.push({ id: o.n.id, far: o.far, f: r[j] }); }); } W.best = best; tones();
     }
-    function wholeList() {
-      const box2 = $('c-whole'), R = Q.known(), W = R.whole; box2.textContent = ''; const go = button(whole ? T.wholeOff : T.whole, () => { whole = !whole; tones(); if (whole && !Q.busy()) Q.ahead.run(); }, 'btn-text calc-free'); go.dataset.k = 'whole'; go.setAttribute('aria-pressed', whole ? 'true' : 'false'); box2.appendChild(go); if (!whole) return;
-      if (!W || !W.best) { box2.appendChild(el('span', 'calc-say', ' ' + (W && W.n ? say(T.wholeAt, { n: Math.floor(W.at / W.n * 100) }) : T.wholeWait))); return; }
-      const l = W.best.map(o => ({ o, v: worthOf(share(o.f)) })).filter(x => x.v > 1.002).sort((a, b) => Math.log(b.v) / b.o.far - Math.log(a.v) / a.o.far), shownOnes = [], used = new Set(); l.forEach(x => { const ids = road(x.o.id).map(plain); if (shownOnes.length >= 8 || ids.some(i => used.has(i))) return; ids.forEach(i => used.add(i)); shownOnes.push(x); }); // one for each way out, the best a point on it
-      if (!shownOnes.length) { box2.appendChild(el('p', 'calc-say', T.wholeNone)); return; } box2.appendChild(el('p', 'calc-say', T.wholeSay)); const u = el('ul', 'cx-runes');
-      shownOnes.forEach(({ o, v }) => { const n = web.get(o.id), li = el('li'), t = el('div'), see = () => { if (Q.phone()) wide(true); else if (!full()) $('c-tree').scrollIntoView({ block: 'start' }); map.show(n.id); press(n.id); }; t.appendChild(el('b', null, n.n)); (n.sd || []).forEach(x => t.appendChild(el('span', 'cx-words', x))); t.appendChild(el('span', 'calc-say', o.far === 1 ? T.oneAway : say(T.wayOff, { n: o.far, v: percent(1, Math.pow(v, 1 / o.far)) }))); li.appendChild(t); li.appendChild(el('span', 'cx-v is-gain', percent(1, v))); const a = button(T.seeIt, see, 'btn-text cx-act calc-free'); a.setAttribute('aria-label', `${T.seeIt}: ${n.n}`); li.appendChild(a); u.appendChild(li); }); box2.appendChild(u);
+    function gold() {
+      const p = $('c-whole'), W = Q.known().whole; p.textContent = ''; box.dataset.gold = mode; if (mode === 'all' && !(W && W.best)) p.appendChild(el('span', 'calc-say', W && W.n ? Math.floor(W.at / W.n * 100) + '%' : ''));
+      [['best', T.goldBest], ['all', T.goldAll], ['off', T.goldOff]].forEach(([k, name]) => { const x = button(name, () => { mode = k; tones(); if (k === 'all' && !Q.busy()) Q.ahead.run(); }, 'calc-free'); x.dataset.k = 'gold-' + k; x.setAttribute('aria-pressed', mode === k ? 'true' : 'false'); p.appendChild(x); });
     }
     // points that change neither figure by themselves. Most are the way to something, so only the notable ones are worth a look
     function idles(R) {
@@ -208,10 +241,10 @@ acts.appendChild(button(T.doIt, () => useTree(x), 'btn')); t.appendChild(acts); 
     // full screen is a page of its own to a phone's Back button, and nothing behind it can be reached with the keyboard
     let pushed = false, closing = false; const behind = yes => { for (let n = box; n && n !== doc.body; n = n.parentElement) Array.from(n.parentElement.children).forEach(s => { if (s !== n && !/^(SCRIPT|STYLE|LINK)$/.test(s.tagName)) s.inert = yes; }); };
     root.addEventListener('popstate', () => { if (closing) { closing = false; Q.keepAddress(); } else if (pushed) { pushed = false; wide(false); Q.keepAddress(); } });
-    function wide(yes) {
+    function wide(yes, then) {
       if (yes === full()) return; if (yes) { try { history.pushState({ tree: true }, ''); pushed = true; } catch (e) { pushed = false; } } else if (pushed) { pushed = false; closing = true; history.back(); } behind(yes); box.classList.toggle('is-full', yes); doc.documentElement.classList.toggle('has-full', yes); $('c-map-full').textContent = yes ? T.small : T.big; sure = yes ? doc.activeElement : sure; map.size();
       if (yes) { box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); $('c-map-full').focus({ preventScroll: true }); } else { box.removeAttribute('role'); box.removeAttribute('aria-modal'); free(); if (sure && sure.focus) sure.focus({ preventScroll: true }); }
-      setTimeout(() => map.fit(map.taken), 30);
+      setTimeout(() => { if (then) then(); else map.fit(map.taken); }, 30);
     }
     $('c-map-in').addEventListener('click', () => map.zoom(1.5)); $('c-map-out').addEventListener('click', () => map.zoom(1 / 1.5)); $('c-map-mine').addEventListener('click', () => { map.pin = null; map.at = null; look(null); map.fit(map.taken); }); $('c-map-full').addEventListener('click', () => wide(!full())); $('c-map-open').addEventListener('click', () => wide(true));
     doc.addEventListener('keydown', e => { if (e.key === 'Escape' && !e.defaultPrevented && (full() || box.contains(e.target))) { if (map.pin !== null) { free(); map.draw(); if (doc.activeElement === doc.body) $('c-map').querySelector('canvas').focus({ preventScroll: true }); } else if (full()) wide(false); else return; e.stopPropagation(); } });
@@ -219,14 +252,14 @@ acts.appendChild(button(T.doIt, () => useTree(x), 'btn')); t.appendChild(acts); 
     // ---------- when the build changes ----------
     let first = true, was = '';
     return {
-      itself, byWay, better2() { const r = Q.known().tree[Q.aim()]; if (half && r && !$('c-better-found').hidden && !map.gone.size && !map.come.size) tellBetter(r); }, plan: p => { if (web) showPlan(p); }, fresh(all) { web = all; first = true; turned = null; seen = new Map(); map.tone = new Map(); map.pin = map.at = null; map.set(all); seek(); if (!Q.cur()) { map.taken = new Set(); map.tone = new Map(); look2(); } this.draw(); },
+      itself, byWay, better2() { const r = Q.known().tree[Q.aim()]; if (half && r && !$('c-better-found').hidden && !map.gone.size && !map.come.size) tellBetter(r); }, plan: p => { if (web) showPlan(p); }, fresh(all) { web = all; first = true; turned = null; seen = new Map(); map.tone = new Map(); map.star = new Map(); map.tag = new Set(); matched = ''; map.pin = map.at = null; map.set(all); seek(); if (!Q.cur()) { map.taken = new Set(); map.tone = new Map(); look2(); } this.draw(); },
       draw() {
         const b = Q.cur(); if (!web || !b) return; const set = setOf(b); if (b.key !== was) { was = b.key; stamp++; seen = new Map(); map.gone = new Set(); map.come = new Set(); map.tone = new Map(); }
-        w = ways(set); map.taken = new Set(set.map(plain)); map.fresh = new Set(b.draft || b.free ? [] : b.taken.flatMap(t => t.ids).map(plain)); Q.paint('c-turned', changed); if (first) { first = false; map.fit(map.taken); } const p = $('c-map-sum'), all = b.draft ? POINTS : pointsAt(b.level); p.textContent = ''; p.appendChild(el('span', set.length > all ? 'is-cost' : '', b.mine ? say(T.points, { n: set.length }) : say(C.own.spent, { n: set.length, all }))); if (Q.hasUndo()) { const x = button(C.undo, () => Q.undoAny(), 'btn-text' + (b.draft ? ' calc-free' : '')); x.dataset.k = 'map-undo'; p.appendChild(x); }
+        w = ways(set); map.taken = lit(b); if (b.draft) { map.star = new Map(); map.tag = new Set(); matched = ''; } Q.paint('c-turned', changed); if (first) { first = false; map.fit(map.taken); } const p = $('c-map-sum'), all = b.draft ? POINTS : pointsAt(b.level); p.textContent = ''; p.appendChild(el('span', set.length > all ? 'is-cost' : '', b.mine ? say(T.points, { n: set.length }) : say(C.own.spent, { n: set.length, all }))); if (Q.hasUndo()) { const x = button(C.undo, () => Q.undoAny(), 'btn-text' + (b.draft ? ' calc-free' : '')); x.dataset.k = 'map-undo'; p.appendChild(x); }
         if (b.draft) { if (map.pin !== null) look(map.pin); else walk(null); return; } [[T.damage, b.start.d, b.now.d], [T.alive, Q.truly(b.start), Q.truly(b.now)]].forEach(([name, x, y]) => { const o = el('span', null, name + ' ' + num(y) + ' '); if (b.touched && Math.abs(y / x - 1) > 0.0005) o.appendChild(el('span', y > x ? 'is-gain' : 'is-cost', percent(x, y))); p.appendChild(o); });
         if (map.pin !== null) look(map.pin); else walk(null); map.draw();
       },
-      idle() { if (map.pin !== null) look(map.pin); }, asc: () => Q.paint('c-asc', asc), tones, nearby, road, all, price, whole: () => whole, find, parts, names, useTree, better, map, turnOf, wide, act, hangs: withOut, ways: () => w, unsure, fixed: t => FIXED.test(t), sure: n => !unsure(n) && !(n.sd || []).some(l => FIXED.test(l) || Q.RECOVERS.test(l) || ASKS.test(l)),
+      idle() { if (map.pin !== null) look(map.pin); }, asc: () => Q.paint('c-asc', asc), tones, nearby, road, all, price, whole: () => mode === 'all', best, find, parts, names, useTree, better, map, turnOf, wide, act, hangs: withOut, ways: () => w, unsure, fixed: t => FIXED.test(t), sure: n => !unsure(n) && !(n.sd || []).some(l => FIXED.test(l) || Q.RECOVERS.test(l) || ASKS.test(l)),
       show(id) { $('c-tree').scrollIntoView({ block: 'start' }); if (Q.phone()) wide(true); map.show(id); press(id); }
     };
   };
