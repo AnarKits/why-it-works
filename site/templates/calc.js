@@ -93,7 +93,9 @@ function openAt(calc, slug, tree, asc, ids, name, more) {
 const packed = s => zlib.deflateSync(JSON.stringify(s)).toString('base64url');
 function openBuild(b, site) {
   const J = site.treeJewels && site.treeJewels.builds[b.slug]; // the finished tree holds the jewel the calculator would name for it
-  const jewelIn = J ? { [J.slot]: ['Rarity: MAGIC', J.name, 'Implicits: 0', ...J.lines].join('\n') } : {}, withJewel = l => J ? l.filter(i => !J.give.includes(String(i))).concat(J.take) : l;
+  const jewelIn = J ? { [J.slot]: ['Rarity: MAGIC', J.name, ...(/^Time-Lost/.test(J.name) ? ['Radius: Small'] : []), 'Implicits: 0', ...J.lines].join('\n') } : {}, withJewel = l => J ? l.filter(i => !J.give.includes(String(i))).concat(J.take) : l;
+  const start = site.starts && site.starts[b.slug]; // a full tree of ours for a build whose main skill has no page (tools/calc/build-starts.py)
+  if (start) return `index.html#${start.key}~65.${packed({ k: b.cls, n: b.name, t: 'none', p: [[b.name, withJewel(start.path)]], a: [b.asc, ...(start.asc || [])], g: start.gems, i: Object.assign({}, start.items, jewelIn), l: [...start.mods, '+135% to all Elemental Resistances'] })}`;
   const by = name => { for (const l of [site.calc, site.others]) for (const k of Object.keys(l)) if (l[k].name === name) return [k, l[k]]; return null; };
   const on = b.onTree || [], best = on.find(x => x.name === b.play.main) || on[0], plan = site.plans[b.slug] || site.plans[{ 'squire-knight': 'squire-tree', 'demon-magus-infernalist': 'magus-tree' }[b.slug]], asc = site.treeMap.asc.findIndex(a => a.n === b.asc), twin = site.treeMap.nodes.some(n => n.a === asc) ? asc : site.treeMap.asc.findIndex(a => a.x === site.treeMap.asc[asc].x);
   const ids = best && !(best.name !== b.play.main && plan) ? best.ids.map(String) : b.nodes.map(x => site.treeMap.nodes.find(n => n.a === twin && !n.o && (n.n === x.name || n.v && n.v[b.asc] && n.v[b.asc][0] === x.name))).filter(Boolean).map(n => String(n.id));

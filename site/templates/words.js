@@ -243,7 +243,7 @@ const NOT_FOUND = {
 };
 // The list of builds and the page of each build (writing.md 12).
 const BUILDS = {
-  noTree: 'No tree yet', noFigures: 'No figures yet', halfCounted: 'Most of its damage isn\u2019t counted yet', still2: 'Still working on', everyClass: 'Every class', openTree: 'Open this tree', fromLevel: n => `From level ${n}`,
+  noTree: 'No tree yet', noFigures: 'No figures yet', onlyGuess: 'Only an estimate so far', halfCounted: 'Most of its damage isn\u2019t counted yet', still2: 'Still working on', everyClass: 'Every class', openTree: 'Open this tree', fromLevel: n => `From level ${n}`,
   wearHead: s => `What to wear for ${s}`,
   title: 'Builds',
   cls: 'Class',
@@ -266,6 +266,7 @@ const BUILDS = {
   passives: 'Passives',
   uniques: 'Unique items',
   jewel: 'Jewel',
+  started: (skill, d, n, bare, asc, near) => `${skill}: ${d} damage a second with all ${n} points${asc ? ' and the ascendancy passives' : ''} placed, ${bare} with none.${near ? ' That is from 2 metres away. Further off it does less.' : ''}`,
   tree: (d, n, burst, given) => `${d} damage a second with all ${n} points placed${burst ? `, but only while its ${burst} strikes last` : given ? `, ${given}` : ''}.`,
   otherClass: (c, mine) => `Our tree for it is for a ${c}, who starts elsewhere on the passive tree. For a ${mine} the support gems hold, and the passives cost other points.`,
   fifth: name => `That counts ${name} in a fifth socket, which costs a lot.`,
@@ -464,7 +465,7 @@ const RATE = {
     '**Bossing** goes up for a burst, for damage that carries on while you dodge, and for making the boss take more. It goes down for gaps between bursts and for a slow build-up.',
     '**Survival** goes up for a big pool, for Armour or Block, for healing as you fight, and for enemies kept away from you. It goes up or down with how the build does in Hardcore, where we could read that.',
     `**S asks for proof.** At least ${S.PLAYED}% of players must be on that ascendancy, and as many of its players must reach level 97 as in other builds. If fewer do, and it does no better in Hardcore, it stays at B or below.`,
-    '**A letter has to be earned.** A build needs a tree you can follow, and either most of its damage counted or the proof that S asks for. The rest are listed as \u201cStill working on\u201d.',
+    '**A letter has to be earned.** A build needs a tree you can follow, and either most of its damage counted or the proof that S asks for. Where Path of Building can\u2019t count a Minion, our estimate and that proof together will do. The rest are listed as \u201cStill working on\u201d.',
     `${S.TIERS.filter(t => t[1]).map(t => `${t[0]}: ${t[1]} on average, none under ${t[2]}`).join('. ')}. D is the rest.`,
     'The signs are our reading of guides, the game’s text and what players run. Most of our scores match the guides’ own ratings, because we had read them first.',
   ],
@@ -623,6 +624,7 @@ const CALC = {
     line: 'We haven’t worked this skill out, and nobody has checked these sums. Use them to compare one change with another.',
     how: { once: 'Counted: one hit. How often you can use it isn’t in here, so more speed shows no gain.', second: 'Counted: what it hits for if you use it over and over.', dot: 'Counted: one of them, for each second an enemy stands in it or has it on.', one: 'Counted: one of your Minions. You may have several.' },
     on: 'It starts on ordinary {weapon} gear, with the five supports that added most when we tried them all.', onTree: 'It starts on ordinary {weapon} gear, with the five supports that added most when we tried them all, and our tree for {name}, the best of ours for it. “Improve my tree” fits it better.', miss: 'Left out, because Path of Building has no rule for it: “{list}”.',
+    own: 'It starts on the gear and gems this build wears, with ordinary pieces for the rest.',
     rows: { once: 'Damage of one hit', second: 'Damage a second', dot: 'Damage a second', one: 'Damage a second of one Minion' }, open: 'Open it in the calculator', openLine: 'It starts from ordinary gear. Nobody has checked its sums yet.',
   },
   lead: 'Pick a skill or load your character. Change anything, and see what it does to your damage and to what you survive.',
@@ -670,7 +672,7 @@ const CALC = {
   noSkill: 'We haven’t worked that skill out yet. Choose one from the list.', carried: 'Your changes came along.', carriedTree: 'Your changes came along, without your own passives: this level has fewer points.',
   link: 'Copy a link to this build', linked: 'Copied. It holds everything you changed here.', linkBar: 'Your browser would not copy it. The link is in the address bar.', badLink: 'That link could not be read in full, so this is the skill as we open it.',
   most: 'What to change next', again: 'The faint ones are from before your change.', addFrom: '{n} from {name}', lookLine: 'Look for: {line}', still: 'Still trying: {what}', stillOf: { gems: 'gems', gear: 'gear', runes: 'runes', near: 'passives', asc: 'your ascendancy', tree: 'a better tree' }, mostNone: 'Nothing we tried adds to this.', mostDone: 'Each is counted alone, on top of what you have. Gear lines are middling rolls and need room on the piece.', mostNoAsc: 'Choose your ascendancy under the tree to have it tried too.', mostNoLate: 'Gems that are rare drops or need a condition are left out here. “Swap” shows them.',
-  goTree: 'Show it', goGear: 'See gear', goTake: 'Take it', goUse: 'Use it', movePts: 'Move {n} points in your tree', move1: 'Move 1 point in your tree', spendPts: 'Spend {n} more points', fromTo: 'Give back {give}. Take {take}.', ascPts: '{n} points in {asc}', ascPt: '1 point in {asc}', treePt: '1 point from your tree', treePts: '{n} points from your tree', inPlace: 'in place of {name}', inEmpty: 'in an empty socket', onYour: 'on your {slot}',
+  goTree: 'Show it', goGear: 'See gear', goTake: 'Take it', goUse: 'Use it', movePts: 'Move {n} points in your tree', move1: 'Move 1 point in your tree', spendPts: 'Spend {n} more points', fromTo: 'Give back {give}. Take {take}.', ascPts: '{n} points in {asc}', ascPt: '1 point in {asc}', treePt: '1 point from your tree', treePts: '{n} points from your tree', inPlace: 'in place of {name}', inEmpty: 'in an empty socket', unseen: 'Our sums can\u2019t see what {name} does, so read it before you swap.', onYour: 'on your {slot}',
   costsAlive: 'It costs {a} of staying alive.', costsDamage: 'It costs {a} of your damage.', runsDry: 'Your Mana then lasts {n} s.', fillRes: 'Fill your {list} Resistance', fillTo: 'to 75%, from any piece', forAlive: 'for staying alive', atLevel: 'level {n}', laterHide: 'Show fewer', resists: 'Fire', elements: { Fire: 'Fire', Cold: 'Cold', Lightning: 'Lightning' }, noneOn: '(you have none on)',
   asc: 'Ascendancy', ascName: 'Yours', ascNone: 'None yet', ascNext: 'Which one is worth it?', ascPoints: '{n} of {all} points spent. You earn them in the trials, so you may not have all {all} yet.', ascPointsOwn: '{n} of {all} points spent.', ascFull: 'Your {all} points are spent. Take one off to see what else is worth it.',
   ascTry: 'Trying {name}', ascSkill: 'Gives a skill, counted as always on', ascKept: { 'Gathering Winds': 'Counted with all 10 stacks of Tailwind. A Hit on you takes them away.', 'Eldritch Empowerment': 'Counted while you have Energy Shield to spend.' }, ascOff: 'Only one of these can be taken, so {list} came off.',

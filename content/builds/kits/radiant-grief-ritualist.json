@@ -26,7 +26,15 @@
    "item": "Solerai's Radiance"
   }
  ],
- "gems": {},
+ "gems": {
+  "Radiance": [
+   "Searing Flame III",
+   "Swift Affliction II",
+   "Ignite III",
+   "Fire Attunement",
+   "Fire Mastery"
+  ]
+ },
  "spirit": [],
  "needs": [
   {
@@ -36,6 +44,7 @@
   }
  ],
  "sources": [
-  "Weapon, a judgement: no skill here asks for a weapon (Contagion, Elemental Weakness and Incinerate are spells; Radiance comes with the helmet), and the page asked for one that adds levels to Fire Skills. No rare weapon has that line; the nearest, +Level of all Fire Spell Skills, rolls on staves and wands only (Path of Building, Data/ModItem.lua, GlobalFireSpellGemsLevel...Prefix). The focus beside the wand is what the game lets a wand take there; the page never named it. The three uniques: each one's own wording and slot; the page's level, 45, is the belt's. Radiance: Path of Building's data gives it no Spirit to keep. No sums exist for this build."
+  "Weapon, a judgement: no skill here asks for a weapon (Contagion, Elemental Weakness and Incinerate are spells; Radiance comes with the helmet), and the page asked for one that adds levels to Fire Skills. No rare weapon has that line; the nearest, +Level of all Fire Spell Skills, rolls on staves and wands only (Path of Building, Data/ModItem.lua, GlobalFireSpellGemsLevel...Prefix). The focus beside the wand is what the game lets a wand take there; the page never named it. The three uniques: each one's own wording and slot; the page's level, 45, is the belt's. Radiance: Path of Building's data gives it no Spirit to keep. No sums exist for this build.",
+  "Radiance's supports: picked by our own sums, each the one that added most to what was there (tools/calc/build-starts.py)."
  ]
 }

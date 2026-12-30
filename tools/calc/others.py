@@ -15,7 +15,7 @@ J = lambda *p: json.load(open(os.path.join(ROOT, *p), encoding='utf8'))
 LEFT = set("Detonate Dead|Detonate Minion|Herald of Blood|Bloodhound's Mark|Infernal Cry|Arctic Howl|Seismic Cry|Shroud|Ancestral Cry|Charged Staff|Slicing Winds|Ice-Tipped Arrows|Shock and Awe|Intimidate|Lunar Blessing|Toxic Domain|Wind Dancer|Magma Barrier|Seething Metal|Spirits of Solerai|Walking Calamity|Nightmare|Duplicity".split('|'))
 SECOND = set("Fragmentation Rounds|Glacial Bolt|Ice Shards|Incendiary Shot|Lightning Conduit|Lightning Rod|Permafrost Bolts|Pestilent Volley|Rapid Assault|Resonating Shield|Shield Throw|Shockburst Shards|Siege Cascade|Stormblast Bolts|Whirling Blades|Explosive Spear|Earthquake|Ember Fusillade".split('|'))
 WORD = {'Two Hand Mace': 'two-handed mace', 'Two Hand Sword': 'two-handed sword', 'One Hand Mace': 'mace and shield'}
-ASKS = re.compile(r'can only be used|requirement|long Cooldown|every few seconds|sufficient distance|if you |while you |you have moved|when you |periodically|chance to|spend|consum|within \d', re.I)  # as in calc.js: a support that wants something to happen first
+ASKS = re.compile(r'can only be used|requirement|long Cooldown|every few seconds|sufficient distance|if you |while you |you have moved|when you |periodically|chance to|spend|consum|accumulat|within \d', re.I)  # as in calc.js: a support that wants something to happen first
 def tells(s):  # a number of the gem's that changes what a hit deals, and that the engine has no rule for
     return bool(re.search(r'damage|gain_%|additional_stage|per_stage', s)) and not re.search(r'^(is_|display_|quality_|has_|can_|cannot_)|taken|threshold|killed_by_self|slammed|hit_effect|prediction|max_damage_and_area|detonat', s)
 FAMILY = lambda n: re.sub(r' (I|II|III|IV|V)$', '', n)

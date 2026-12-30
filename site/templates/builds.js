@@ -44,7 +44,7 @@ const rated = b => score(b.play, b.pct, b.sums !== false);
 // What a build still lacks, in the card's words, or nothing when it has earned its letter.
 const lacks = (b, site) => {
   const to = openBuild(b, site), x = site.ratings.builds[b.slug];
-  if (/#own~/.test(to)) return treeless(to) ? B.noTree : B.noFigures;
+  if (/#own~/.test(to)) return treeless(to) ? B.noTree : !setupOf(b, site) ? B.noFigures : rated(b).proven ? '' : B.onlyGuess; // a Minion the engine doesn't have: an estimate of ours, on the build's own tree
   return x && x.no && !rated(b).proven ? B.halfCounted : '';
 };
 // strength first, then round the tree, as the class pick has them
@@ -103,7 +103,7 @@ function buildPage(b, data, site, pages) {
   const lead1 = first;
   if (b.own) Object.keys(b.own.words).forEach(k => { ctx.words[k] = ctx.words[k] || b.own.words[k]; });
   const gems = Y.gems;
-  const kindOf = n => (b.slots || {})[n], held = q => V.hold(q, n => nameOf(n, ''), kindOf);
+  const start = site.starts[b.slug], kindOf = n => (b.slots || {})[n], held = q => V.hold(q, n => nameOf(n, ''), kindOf);
   const skill = x => {
     const page = worked.find(p => p.name === x.name);
     const link = page ? ` <a href="${esc(page.slug)}.html">${esc(B.toPage)}</a>` : MIN_OF[x.name] && MIN_OF[x.name] === who ? ` <a href="#give">${esc(W.MINIONS[who].giveHead)}</a>` : '';
@@ -166,7 +166,7 @@ ${keys.length || picks.length || items.length || extra.length || Y.wornBy ? pane
 ${P.folded(full)}
 ${P.folded(wear)}
 ${who ? fold('give-fold', W.MINIONS[who].giveHead, (who === 'squire' ? MIN.kitPanels(site, { short: true }) : '') + MIN.givePanel(site.setups, who, site, 'give', 5) + `\n<p class="np-out"><a href="${esc(W.MINIONS[who].file)}${who === 'squire' ? '#strength' : ''}">${esc(W.MINIONS.toBuild)}</a></p>`) : ''}
-${fold('build-sums', B.sumsHead, `<div class="sure">${sums ? `<p>${esc(W.RATE.basis)}</p>${own ? `<p>${esc(`${b.own.skill}: ${B.tree(P.dmg(own.full.plans[0].d), own.full.points, own.burst, own.given)}`)}</p>${b.own.still.length ? `<p>${esc(B.still(b.own.still))}</p>` : ''}` : ''}` : `<p>${esc(B.shapeOnly)}</p>`}${b.mind ? `<p>${esc(b.mind)}</p>` : ''}${onTree}${notes ? `<ul class="build-notes">${notes}</ul>` : ''}${b.second ? `<h3>${esc(b.second.head)}</h3>${b.second.lines.map(t => `<p>${P.rich(t, ctx)}</p>`).join('')}` : ''}${b.stepsNote ? `<p>${esc(b.stepsNote)}</p>` : ''}</div>${steps}${near.length ? `<div class="sure"><h3>${esc(b.near.head)}</h3><p>${esc(b.near.text)}</p>${near.map(p => `<p><a href="${esc(p.slug)}.html">${esc(p.name)}</a></p>`).join('')}</div>` : ''}`)}
+${fold('build-sums', B.sumsHead, `<div class="sure">${sums ? `<p>${esc(W.RATE.basis)}</p>${own ? `<p>${esc(`${b.own.skill}: ${B.tree(P.dmg(own.full.plans[0].d), own.full.points, own.burst, own.given)}`)}</p>${b.own.still.length ? `<p>${esc(B.still(b.own.still))}</p>` : ''}` : ''}${start ? `<p>${esc(B.started(start.skill, P.dmg(start.d), start.path.length, P.dmg(start.bare), !!start.asc, (start.start || site.others[start.key]).far))}</p>` : ''}` : `<p>${esc(B.shapeOnly)}</p>`}${b.mind ? `<p>${esc(b.mind)}</p>` : ''}${onTree}${notes ? `<ul class="build-notes">${notes}</ul>` : ''}${b.second ? `<h3>${esc(b.second.head)}</h3>${b.second.lines.map(t => `<p>${P.rich(t, ctx)}</p>`).join('')}` : ''}${b.stepsNote ? `<p>${esc(b.stepsNote)}</p>` : ''}</div>${steps}${near.length ? `<div class="sure"><h3>${esc(b.near.head)}</h3><p>${esc(b.near.text)}</p>${near.map(p => `<p><a href="${esc(p.slug)}.html">${esc(p.name)}</a></p>`).join('')}</div>` : ''}`)}
 ${fold('build-sure', B.sureHead, `<div class="sure"><p>${esc(Y.guide.length ? B.fromGuide : B.fromUs)}</p>${b.pct ? `<p>${esc(b.chars ? B.played(b.pct, P.num(b.chars), b.plural, data.source.date) : B.playedPct(b.pct, b.plural, data.source.date))}</p>` : `<p>${esc(B.noShare)}</p>`}${b.parts.some(x => x.early) ? `<p>${esc(B.early(data.early.date))}</p>` : ''}${Y.ladder ? `<p>${esc(B.ladder)}</p>` : ''}${b.caution ? `<p>${esc(b.caution)}</p>` : ''}<p>${esc(B.missing)}</p><ul class="build-miss">${b.missing.map(m => `<li>${esc(m)}</li>`).join('')}</ul><p><a href="credits.html#builds">${esc(B.who)}</a></p></div>`)}
 </div>
 ${P.cards(ctx)}`;

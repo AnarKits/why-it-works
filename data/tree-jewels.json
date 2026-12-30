@@ -1640,6 +1640,22 @@
    "was": 8259,
    "d": 8578
   },
+  "companion-spirit-walker": {
+   "name": "Sapphire",
+   "lines": [
+    "Minions deal 8% increased Damage",
+    "Minions have 16% increased Critical Damage Bonus"
+   ],
+   "slot": "Jewel 28544",
+   "take": [
+    "28544"
+   ],
+   "give": [
+    "14033"
+   ],
+   "was": 29823,
+   "d": 30231
+  },
   "cyclone-master-at-arms": {
    "name": "Emerald",
    "lines": [
@@ -1661,6 +1677,34 @@
    ],
    "was": 8191,
    "d": 8407
+  },
+  "dagger-chayula": {
+   "name": "Time-Lost Ruby",
+   "lines": [
+    "Notable Passive Skills in Radius also grant 6% increased Magnitude of Damaging Ailments you inflict with Critical Hits",
+    "Notable Passive Skills in Radius also grant 6% increased Critical Damage Bonus"
+   ],
+   "slot": "Jewel 60735",
+   "take": [],
+   "give": [],
+   "was": 4363,
+   "d": 4967
+  },
+  "doom-toads-blood-mage": {
+   "name": "Emerald",
+   "lines": [
+    "12% increased Damage with Hits against Rare and Unique Enemies",
+    "12% increased Critical Damage Bonus"
+   ],
+   "slot": "Jewel 47055",
+   "take": [
+    "47055"
+   ],
+   "give": [
+    "4061"
+   ],
+   "was": 27838,
+   "d": 28664
   },
   "essence-drain-lich": null,
   "gas-arrow-infiltrator": {
@@ -1765,6 +1809,22 @@
    "was": 24607,
    "d": 25734
   },
+  "radiant-grief-ritualist": {
+   "name": "Time-Lost Emerald",
+   "lines": [
+    "Notable Passive Skills in Radius also grant 6% increased Magnitude of Damaging Ailments you inflict with Critical Hits",
+    "Notable Passive Skills in Radius also grant Damaging Ailments deal damage 2% faster"
+   ],
+   "slot": "Jewel 33631",
+   "take": [
+    "33631"
+   ],
+   "give": [
+    "22821"
+   ],
+   "was": 11806,
+   "d": 12580
+  },
   "rampage-shaman": null,
   "shield-wall-warbringer": {
    "name": "Emerald",
@@ -1777,6 +1837,22 @@
    "give": [],
    "was": 4945,
    "d": 5143
+  },
+  "shrapnel-trap-infiltrator": {
+   "name": "Emerald",
+   "lines": [
+    "12% increased Damage with Hits against Rare and Unique Enemies",
+    "6% increased Cooldown Recovery Rate for throwing Traps"
+   ],
+   "slot": "Jewel 53779",
+   "take": [
+    "53779"
+   ],
+   "give": [
+    "55088"
+   ],
+   "was": 976,
+   "d": 1010
   },
   "spark-stormweaver": {
    "name": "Sapphire",
@@ -1823,6 +1899,26 @@
    ],
    "was": 858,
    "d": 895
+  },
+  "whirling-blades-infiltrator": {
+   "name": "Ruby",
+   "lines": [
+    "12% increased Magnitude of Damaging Ailments you inflict with Critical Hits",
+    "12% increased Critical Damage Bonus"
+   ],
+   "slot": "Jewel 60735",
+   "take": [
+    "64747",
+    "33838",
+    "60735"
+   ],
+   "give": [
+    "30973",
+    "49320",
+    "52215"
+   ],
+   "was": 4092,
+   "d": 4133
   }
  }
 }

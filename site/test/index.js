@@ -563,6 +563,7 @@ test('home is browsed by tag: every tag the game gives a skill can be pressed, e
 // ---- the builds ----
 
 const BS = require('../templates/buildscore'), PLAY = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'builds', 'play.json'), 'utf8'));
+const STARTS = JSON.parse(fs.readFileSync(path.join(DATA, 'build-starts.json'), 'utf8')); // builds on a tree of their own, whose main skill has no page
 const goOf = b => (html[`build-${b.slug}.html`].match(/class="glance-go"><a class="btn" href="index\.html#([a-z0-9-]+)~(?:65\.)?([\w-]+)"/)); // the page's one button: its skill, and its tree
 const treeOf = (slug, s) => (s.t === 'none' ? [] : CALC[slug].sets[s.t].map(String).filter(i => !(s.c || []).map(String).includes(i))).concat(s.p.flatMap(p => p[1])); // a standard tree, less what was given back
 const buildR = b => BS.score(b.play, b.pct, b.sums !== false);
@@ -579,7 +580,7 @@ test('the list of builds holds every build once, best tier first, with its dated
 test('a letter is earned: a tree to follow, and the damage counted or proof from players; the rest say what they lack, on the card and on their page', () => {
   const text = html['builds.html'], cut = text.indexOf('id="tl-still"'), card = s => (text.match(new RegExp(`href="build-${s}\\.html"[\\s\\S]*?</li>`)) || [''])[0], no = JSON.parse(fs.readFileSync(path.join(DATA, 'ratings.json'), 'utf8')).builds;
   for (const b of BUILDS.builds) {
-    const page = html[`build-${b.slug}.html`], go = goOf(b), s = go && unzip(go[2]), earned = text.indexOf(`href="build-${b.slug}.html"`) < cut, r = buildR(b), figures = !!go && go[1] !== 'own', counted = !(no[b.slug] || {}).no;
+    const page = html[`build-${b.slug}.html`], go = goOf(b), s = go && unzip(go[2]), earned = text.indexOf(`href="build-${b.slug}.html"`) < cut, r = buildR(b), figures = !!go && (go[1] !== 'own' || !!setupOfTest(b) && r.proven), counted = !(no[b.slug] || {}).no;
     assert.strictEqual(earned, figures && (counted || r.proven), b.slug); assert.ok(card(b.slug).includes(`From level ${b.play.level}<`), b.slug);
     assert.strictEqual(/tcard-short/.test(card(b.slug)), !earned, b.slug); assert.strictEqual(/class="tier"/.test(page), earned, b.slug); assert.strictEqual(/class="glance-short"/.test(page), !earned, b.slug);
     assert.strictEqual((page.match(/class="glance-go"/g) || []).length, s ? 1 : 0, b.slug); if (!s) assert.ok(page.includes('No tree yet'), b.slug);
@@ -1748,7 +1749,7 @@ test('the sums wear what the page says: the same weapon, the same named items an
     for (const n of b.kit.same) assert.ok(KIT.pageHolds(n, kit, jobOf(n), { build: src }, KCTX), `${b.slug}: ${n}`);
     const html = buildHtml(b.slug), sums = html.slice(html.indexOf('id="build-sums"'), html.indexOf('id="build-sure"'));
     for (const x of b.parts) if (x.name !== main && !b.kit.same.includes(x.name)) assert.ok(!sums.includes(`<h3><a href="${P.slug(x.name)}.html">`), `${b.slug} quotes ${x.name}, counted with another weapon`);
-    assert.strictEqual(b.sums, !!(b.figures || b.kit.same.length || setupOfTest(b)), b.slug);
+    assert.strictEqual(b.sums, !!(b.figures || b.kit.same.length || setupOfTest(b) || STARTS[b.slug]), b.slug);
   }
   assert.ok(own >= 8 && page >= 3, `${own} with sums of their own, ${page} on their skill's page`);
 });
@@ -1897,9 +1898,9 @@ test('every build\u2019s button opens the calculator on its class and ascendancy
 });
 
 test('calculator: a build card opens at the figure the build\u2019s own page gives', async () => {
-  const JEWELS = JSON.parse(fs.readFileSync(path.join(DATA, 'tree-jewels.json'), 'utf8')).builds, e = await calcEngine(), cards = new Map(BUILDS.builds.map(b => [b.name, goOf(b)]).filter(x => x[1] && x[1][1] !== 'own').map(([n, m]) => [n, [m[1], unzip(m[2])]])); let n = 0;
+  const JEWELS = JSON.parse(fs.readFileSync(path.join(DATA, 'tree-jewels.json'), 'utf8')).builds, e = await calcEngine(), cards = new Map(BUILDS.builds.map(b => [b.name, goOf(b)]).filter(x => x[1] && x[1][1] !== 'own').map(([n, m]) => [n, [m[1], unzip(m[2])]])), OTHERS = JSON.parse(fs.readFileSync(path.join(DATA, 'others.json'), 'utf8')); let n = 0;
   for (const b of BUILDS.builds.filter(x => cards.has(x.name))) {
-    const [slug, s] = cards.get(b.name), x = CALC[slug], y = b.onTree.find(o => o.own && o.slug === slug), jewel = JEWELS[b.slug], want = y ? y.with : b.own ? b.own.full.plans[0].d : (b.onTree.find(o => o.slug === slug) || {}).with; if (n++ % 3 && !(b.own || {}).pair && s.t === 'none') continue; // every third, and any with two big swords: each takes a second or two
+    const [slug, s] = cards.get(b.name), st = STARTS[b.slug], x = CALC[slug] || st.start || OTHERS[slug], y = b.onTree.find(o => o.own && o.slug === slug), jewel = JEWELS[b.slug], want = st ? st.d : y ? y.with : b.own ? b.own.full.plans[0].d : (b.onTree.find(o => o.slug === slug) || {}).with; if (n++ % 3 && !st && !(b.own || {}).pair && s.t === 'none') continue; // every third, and any with two big swords: each takes a second or two
     const set = treeOf(slug, s); e.job(s.k ? Object.assign({}, x.job, { class: s.k }) : x.job, 65); if (x.far && s.t !== 'none') e.ask({ cmd: 'distance', tenths: 61 }); if (s.a) e.ask({ cmd: 'ascend', name: s.a[0], take: s.a.slice(1), set });
     const r = e.ask({ cmd: 'change', supports: s.g, mods: s.l, items: s.i, set }); assert.ok(!r.bad, b.name); if (jewel) { assert.ok(Math.abs(jewel.was / want - 1) < 1e-3, `${b.name}: ${jewel.was} for ${want}`); assert.ok(Math.abs(r.now.d / jewel.d - 1) < 1e-3, `${b.name}: ${r.now.d} for ${jewel.d}`); } else assert.ok(Math.abs(r.now.d / want - 1) < 1e-6, `${b.name}: ${r.now.d} for ${want}`);
   }

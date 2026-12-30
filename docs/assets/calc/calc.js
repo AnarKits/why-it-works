@@ -395,7 +395,7 @@
   const hitOf = b => (b.x.est ? b.x.est.hits[b.hit] : null), damageName = b => { const h = hitOf(b); return h ? C.est.rows[h.how] : C.rows.d; };
   function guess(b) {
     const E = C.est, h = hitOf(b), box2 = $('c-est'), s = $('c-hit-pick'), full = b.tree === 'hard' || b.tree === 'tough', a = t => box2.appendChild(el('p', 'panel-line', t)); box2.textContent = '';
-    a(E.line); a(say(E.how[h.how], { label: h.label })); a(say(full && b.level >= 65 ? E.onTree : E.on, { weapon: b.x.weapon, name: b.x.est[b.tree] })); if (h.miss) a(say(E.miss, { list: h.miss.join('. ') }));
+    a(E.line); a(say(E.how[h.how], { label: h.label })); a(say(b.x.est.own ? E.own : full && b.level >= 65 ? E.onTree : E.on, { weapon: b.x.weapon, name: b.x.est[b.tree] })); if (h.miss) a(say(E.miss, { list: h.miss.join('. ') }));
     s.textContent = ''; b.x.est.hits.forEach((q, i) => s.appendChild(new Option(q.label, i))); s.value = b.hit;
   }
   // everything that waits for what is worked out ahead
@@ -460,7 +460,7 @@
   }
   // wording that means something has to happen first: our sums take it as done
   const RECOVERS = /(recover|regenerat|leech).*(life|energy shield)|(life|energy shield).*(recover|regenerat|leech)|movement speed/i; // counted in neither figure
-  const ASKS = /can only be used|requirement|long Cooldown|every few seconds|sufficient distance|if you |while you |you have moved|when you |periodically|chance to|spend|consum|within \d/i;
+  const ASKS = /can only be used|requirement|long Cooldown|every few seconds|sufficient distance|if you |while you |you have moved|when you |periodically|chance to|spend|consum|accumulat|within \d/i;
   const slotName = s => (JEWEL.test(s) ? C.jewel : C.slots[s] || s.toLowerCase());
 
   // ---------- the panels ----------

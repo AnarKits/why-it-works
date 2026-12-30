@@ -207,7 +207,7 @@ function build(opts) {
 
   // the builds people play, and a page for each
   const builds = readJson(path.join(dataDir, 'builds.json'));
-  Object.assign(site, { builds, others, plans: readJson(path.join(dataDir, 'planner-ids.json')) });
+  Object.assign(site, { builds, others, plans: readJson(path.join(dataDir, 'planner-ids.json')), starts: readJson(path.join(dataDir, 'build-starts.json')) });
   // what each build wears where its own page counts it, so that its card opens the Calculator in the same gear
   const jobs = path.join(__dirname, '..', 'tools', 'sums', 'builds'); site.wears = Object.fromEntries(fs.readdirSync(jobs).filter(f => f.endsWith('.json')).map(f => [f.slice(0, -5), readJson(path.join(jobs, f)).levels['65'].items]));
   write(path.join(outDir, 'builds.html'), buildsPage(builds, site));
@@ -221,7 +221,7 @@ function build(opts) {
   const calc = site.calc;
   for (const k of Object.keys(ratings.skills)) if (!calc[k]) throw new Error(`data/calc.json has no ${k}: run tools/calc/skills.py`);
   // the gem's own tags go with each, so that the page can tell which passives speak of it
-  const all = Object.assign({}, others, calc), gemTags = new Map(names.filter(n => n.sub).map(n => [n.slug, n.sub.split(', ')]));
+  const all = Object.assign({}, others, Object.fromEntries(Object.entries(site.starts).filter(([, x]) => x.start).map(([k, x]) => [k, x.start])), calc), gemTags = new Map(names.filter(n => n.sub).map(n => [n.slug, n.sub.split(', ')]));
   for (const k of Object.keys(all)) if (gemTags.has(k)) all[k] = Object.assign({}, all[k], { tags: gemTags.get(k) });
   write(path.join(calcDir, 'skills.json'), JSON.stringify(all));
   // the trade searches: for each skill, at each level the sums were done at, the search for each slot. A person presses them; nothing here ever does

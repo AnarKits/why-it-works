@@ -1194,7 +1194,7 @@ def make_builds():
         # the same passives together, on the skill's full tree
         # is there any figure of ours behind it: its own sums, a skill page that counts it as it is played here, or the squire's and the Demon Magus's own
         assert 'sums' not in b, ('whether a build is worked out follows from its kit and its sums', b['slug'])
-        b['sums'] = bool(b['figures'] or b['kit']['same'] or isinstance(noted.get(b['slug']), dict) and noted[b['slug']].get('setup'))
+        b['sums'] = bool(b['slug'] in STARTS or b['figures'] or b['kit']['same'] or isinstance(noted.get(b['slug']), dict) and noted[b['slug']].get('setup'))
         if isinstance(noted.get(b['slug']), dict) and noted[b['slug']].get('no'):
             b['mind'] = noted[b['slug']]['no']  # what the figure leaves out or takes for granted: said beside it
         b['onTree'] = []
@@ -1283,6 +1283,7 @@ def make_builds():
 
 
 TRIED_FILE = 'uniques-tried.json'
+STARTS = J('data', 'build-starts.json')  # builds counted on a tree of their own, whose main skill has no page (tools/calc/build-starts.py)
 WEAR = J('data', 'wear.json')
 RULES = J('data', 'game-rules.json')
 NOT_PAGES = (TRIED_FILE, 'helpers.json', 'ratings.json')

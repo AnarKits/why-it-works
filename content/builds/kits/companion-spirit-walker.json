@@ -17,7 +17,15 @@
    "why": "one to save for, late in the build"
   }
  ],
- "gems": {},
+ "gems": {
+  "Wild Protector": [
+   "Bleed III",
+   "Feeding Frenzy II",
+   "Pure Brutality",
+   "Heavy Swing",
+   "Heft"
+  ]
+ },
  "needs": [
   {
    "by": "Pain Offering",
@@ -30,6 +38,7 @@
  ],
  "spirit": [],
  "sources": [
-  "MetaRoad’s Minion Army Spirit Walker guide (26 December 2026): from early maps a spear with a sceptre beside it, and no weapon swap. It gives the crossbow only for the levels before 22, and does not say whether it is kept. Tiers and wording from the game’s data"
+  "MetaRoad’s Minion Army Spirit Walker guide (26 December 2026): from early maps a spear with a sceptre beside it, and no weapon swap. It gives the crossbow only for the levels before 22, and does not say whether it is kept. Tiers and wording from the game’s data",
+  "Wild Protector's supports: picked by our own sums, each the one that added most to what was there (tools/calc/build-starts.py)."
  ]
 }

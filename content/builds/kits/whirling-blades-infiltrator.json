@@ -14,6 +14,13 @@
   ],
   "Viper Strike": [
    "Excision"
+  ],
+  "Whirling Blades": [
+   "Bleed III",
+   "Pure Brutality",
+   "Heft",
+   "Close Combat II",
+   "Heavy Projectiles II"
   ]
  },
  "needs": [
@@ -34,6 +41,7 @@
  ],
  "spirit": [],
  "sources": [
-  "No guide notes on file. The supports are the ones the page's own text gives (Conceal and Beguiling Shades in Shroud, Excision in Viper Strike), each checked to fit in data/game-rules.json. Two daggers as the page had them: all three skills ask for a Dagger. Darkness comes from Conceal and Impales from Whirling Blades, by their wording in concept/lists/pieces.json. Level: Whirling Blades is Tier 7 (level 22)."
+  "No guide notes on file. The supports are the ones the page's own text gives (Conceal and Beguiling Shades in Shroud, Excision in Viper Strike), each checked to fit in data/game-rules.json. Two daggers as the page had them: all three skills ask for a Dagger. Darkness comes from Conceal and Impales from Whirling Blades, by their wording in concept/lists/pieces.json. Level: Whirling Blades is Tier 7 (level 22).",
+  "Whirling Blades's supports: picked by our own sums, each the one that added most to what was there (tools/calc/build-starts.py)."
  ]
 }
