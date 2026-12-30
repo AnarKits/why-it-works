@@ -44,7 +44,7 @@ const rated = b => score(b.play, b.pct, b.sums !== false);
 // What a build still lacks, in the card's words, or nothing when it has earned its letter.
 const lacks = (b, site) => {
   const to = openBuild(b, site), x = site.ratings.builds[b.slug];
-  if (/#own~/.test(to)) return treeless(to) ? B.noTree : !setupOf(b, site) ? B.noFigures : rated(b).proven ? '' : B.onlyGuess; // a Minion the engine doesn't have: an estimate of ours, on the build's own tree
+  if (/#own~/.test(to)) return treeless(to) ? B.noTree : !setupOf(b, site) ? B.noFigures : B.onlyGuess; // a Minion the engine doesn't have: an estimate of ours, on the build's own tree
   return x && x.no && !rated(b).proven ? B.halfCounted : '';
 };
 // strength first, then round the tree, as the class pick has them

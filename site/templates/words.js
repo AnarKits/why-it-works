@@ -465,7 +465,7 @@ const RATE = {
     '**Bossing** goes up for a burst, for damage that carries on while you dodge, and for making the boss take more. It goes down for gaps between bursts and for a slow build-up.',
     '**Survival** goes up for a big pool, for Armour or Block, for healing as you fight, and for enemies kept away from you. It goes up or down with how the build does in Hardcore, where we could read that.',
     `**S asks for proof.** At least ${S.PLAYED}% of players must be on that ascendancy, and as many of its players must reach level 97 as in other builds. If fewer do, and it does no better in Hardcore, it stays at B or below.`,
-    '**A letter has to be earned.** A build needs a tree you can follow, and either most of its damage counted or the proof that S asks for. Where Path of Building can\u2019t count a Minion, our estimate and that proof together will do. The rest are listed as \u201cStill working on\u201d.',
+    '**A letter has to be earned.** A build needs a tree you can follow, and either most of its damage counted or the proof that S asks for. The rest are listed as \u201cStill working on\u201d.',
     `${S.TIERS.filter(t => t[1]).map(t => `${t[0]}: ${t[1]} on average, none under ${t[2]}`).join('. ')}. D is the rest.`,
     'The signs are our reading of guides, the game’s text and what players run. Most of our scores match the guides’ own ratings, because we had read them first.',
   ],
