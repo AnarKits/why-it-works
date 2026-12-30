@@ -980,6 +980,9 @@ h1.hatch-say { font: 500 15px/22px var(--sans); }
 .give-known .give-bar { background: var(--line); }
 @media (min-width: 720px) { .give { grid-template-columns: 64px minmax(0, 1fr) 200px; } .give.give-plain { grid-template-columns: minmax(0, 1fr) 200px; } }
 .tcard-played { color: var(--text); }
+.tcard-short { font-style: italic; }
+.cx-later { padding: var(--s2) var(--s4); border-top: 1px solid var(--line); }
+.calc-map-sum { align-items: center; } .calc-map-sum .btn-text { min-height: 0; padding: 0; margin: 0; }
 .build-src a + a { margin-left: var(--s4); }
 
 /* ---------- the calculator (calculator.html) ---------- */

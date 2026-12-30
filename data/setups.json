@@ -4193,8 +4193,8 @@
   "top": [
    {
     "name": "Vaal Guard",
-    "spirit": 50,
-    "count": 5,
+    "spirit": 32,
+    "count": 8,
     "life": 1907,
     "attack": "Explosive Grenade",
     "far": true,
@@ -4203,7 +4203,7 @@
      "Found in Maps",
      "Utzaal (Act 3)"
     ],
-    "d": 28368,
+    "d": 45389,
     "supports": [
      "Concentrated Area",
      "Feeding Frenzy I",
@@ -4230,7 +4230,7 @@
      "plans": [
       {
        "key": "hard",
-       "d": 28368.2,
+       "d": 45389.2,
        "alive": 7140,
        "each": 1,
        "mana": 738,
@@ -4242,7 +4242,386 @@
       },
       {
        "key": "tough",
-       "d": 20509.8,
+       "d": 32815.7,
+       "alive": 9366,
+       "each": 1,
+       "mana": 747,
+       "regen": 52,
+       "dry": null,
+       "wait": null,
+       "phys": 4367,
+       "elem": 15597
+      }
+     ]
+    }
+   },
+   {
+    "name": "Crag Leaper",
+    "spirit": 22,
+    "count": 11,
+    "life": 1144,
+    "attack": "Basic Attack",
+    "far": false,
+    "where": [
+     "Found in Maps",
+     "Vastiri Outskirts (Act 2)"
+    ],
+    "d": 26400,
+    "supports": [
+     "Feeding Frenzy I",
+     "Brutality II",
+     "Chaos Attunement",
+     "Rapid Attacks I",
+     "Cold Attunement"
+    ],
+    "tree": "skeletal-brute",
+    "rated": {
+     "skill": "Crag Leaper",
+     "kind": "army",
+     "reach": 1,
+     "reachFrom": "ours",
+     "radius": null,
+     "moving": 100,
+     "cooldown": 0,
+     "lasts": 0,
+     "carries": null,
+     "also": [],
+     "needs": [],
+     "floor": false,
+     "skip": null,
+     "kept": null,
+     "plans": [
+      {
+       "key": "hard",
+       "d": 26400.3,
+       "alive": 7140,
+       "each": 1,
+       "mana": 738,
+       "regen": 44.3,
+       "dry": null,
+       "wait": null,
+       "phys": 3376,
+       "elem": 12057
+      },
+      {
+       "key": "tough",
+       "d": 17073.1,
+       "alive": 9366,
+       "each": 1,
+       "mana": 747,
+       "regen": 52,
+       "dry": null,
+       "wait": null,
+       "phys": 4367,
+       "elem": 15597
+      }
+     ]
+    }
+   },
+   {
+    "name": "Searot Harpooner",
+    "spirit": 32,
+    "count": 8,
+    "life": 1907,
+    "attack": "Puncture",
+    "far": true,
+    "where": [
+     "Castaway (Map)",
+     "Kedge Bay (Act 4)",
+     "Found in Maps"
+    ],
+    "d": 23689,
+    "supports": [
+     "Feeding Frenzy I",
+     "Brutality II",
+     "Heavy Projectiles II",
+     "Chaos Attunement",
+     "Rapid Attacks I"
+    ],
+    "tree": "skeletal-brute",
+    "rated": {
+     "skill": "Searot Harpooner",
+     "kind": "army",
+     "reach": 1,
+     "reachFrom": "ours",
+     "radius": null,
+     "moving": 100,
+     "cooldown": 0,
+     "lasts": 0,
+     "carries": null,
+     "also": [],
+     "needs": [],
+     "floor": false,
+     "skip": null,
+     "kept": null,
+     "plans": [
+      {
+       "key": "hard",
+       "d": 23688.9,
+       "alive": 7140,
+       "each": 1,
+       "mana": 738,
+       "regen": 44.3,
+       "dry": null,
+       "wait": null,
+       "phys": 3376,
+       "elem": 12057
+      },
+      {
+       "key": "tough",
+       "d": 15573.9,
+       "alive": 9366,
+       "each": 1,
+       "mana": 747,
+       "regen": 52,
+       "dry": null,
+       "wait": null,
+       "phys": 4367,
+       "elem": 15597
+      }
+     ]
+    }
+   },
+   {
+    "name": "Searot Sniper",
+    "spirit": 32,
+    "count": 8,
+    "life": 1907,
+    "attack": "Puncture",
+    "far": true,
+    "where": [
+     "Castaway (Map)",
+     "Kedge Bay (Act 4)",
+     "Found in Maps"
+    ],
+    "d": 23689,
+    "supports": [
+     "Feeding Frenzy I",
+     "Brutality II",
+     "Heavy Projectiles II",
+     "Chaos Attunement",
+     "Rapid Attacks I"
+    ],
+    "tree": "skeletal-brute",
+    "rated": {
+     "skill": "Searot Sniper",
+     "kind": "army",
+     "reach": 1,
+     "reachFrom": "ours",
+     "radius": null,
+     "moving": 100,
+     "cooldown": 0,
+     "lasts": 0,
+     "carries": null,
+     "also": [],
+     "needs": [],
+     "floor": false,
+     "skip": null,
+     "kept": null,
+     "plans": [
+      {
+       "key": "hard",
+       "d": 23688.9,
+       "alive": 7140,
+       "each": 1,
+       "mana": 738,
+       "regen": 44.3,
+       "dry": null,
+       "wait": null,
+       "phys": 3376,
+       "elem": 12057
+      },
+      {
+       "key": "tough",
+       "d": 15573.9,
+       "alive": 9366,
+       "each": 1,
+       "mana": 747,
+       "regen": 52,
+       "dry": null,
+       "wait": null,
+       "phys": 4367,
+       "elem": 15597
+      }
+     ]
+    }
+   },
+   {
+    "name": "The Punished",
+    "spirit": 32,
+    "count": 8,
+    "life": 1907,
+    "attack": "Basic Attack",
+    "far": false,
+    "where": [
+     "The Dreadnought's Wake (Act 2)"
+    ],
+    "d": 18974,
+    "supports": [
+     "Feeding Frenzy I",
+     "Brutality II",
+     "Chaos Attunement",
+     "Rapid Attacks I",
+     "Cold Attunement"
+    ],
+    "tree": "skeletal-brute",
+    "rated": {
+     "skill": "The Punished",
+     "kind": "army",
+     "reach": 1,
+     "reachFrom": "ours",
+     "radius": null,
+     "moving": 100,
+     "cooldown": 0,
+     "lasts": 0,
+     "carries": null,
+     "also": [],
+     "needs": [],
+     "floor": false,
+     "skip": null,
+     "kept": null,
+     "plans": [
+      {
+       "key": "hard",
+       "d": 18974.1,
+       "alive": 7140,
+       "each": 1,
+       "mana": 738,
+       "regen": 44.3,
+       "dry": null,
+       "wait": null,
+       "phys": 3376,
+       "elem": 12057
+      },
+      {
+       "key": "tough",
+       "d": 12417.7,
+       "alive": 9366,
+       "each": 1,
+       "mana": 747,
+       "regen": 52,
+       "dry": null,
+       "wait": null,
+       "phys": 4367,
+       "elem": 15597
+      }
+     ]
+    }
+   },
+   {
+    "name": "Burdened Wretch",
+    "spirit": 44,
+    "count": 5,
+    "life": 2383,
+    "attack": "Slam",
+    "far": false,
+    "where": [
+     "Cemetery of the Eternals (Act 1)",
+     "Found in Maps"
+    ],
+    "d": 18724,
+    "supports": [
+     "Feeding Frenzy I",
+     "Brutality II",
+     "Chaos Attunement",
+     "Rapid Attacks I",
+     "Cold Attunement"
+    ],
+    "tree": "skeletal-sniper",
+    "rated": {
+     "skill": "Burdened Wretch",
+     "kind": "army",
+     "reach": 1,
+     "reachFrom": "ours",
+     "radius": null,
+     "moving": 100,
+     "cooldown": 0,
+     "lasts": 0,
+     "carries": null,
+     "also": [],
+     "needs": [],
+     "floor": false,
+     "skip": null,
+     "kept": null,
+     "plans": [
+      {
+       "key": "hard",
+       "d": 18723.9,
+       "alive": 6114,
+       "each": 1,
+       "mana": 820,
+       "regen": 45.9,
+       "dry": null,
+       "wait": null,
+       "phys": 2785,
+       "elem": 9947
+      },
+      {
+       "key": "tough",
+       "d": 12640.4,
+       "alive": 9242,
+       "each": 1,
+       "mana": 734,
+       "regen": 41.1,
+       "dry": null,
+       "wait": null,
+       "phys": 4312,
+       "elem": 15401
+      }
+     ]
+    }
+   },
+   {
+    "name": "Swamp Golem",
+    "spirit": 42,
+    "count": 6,
+    "life": 2746,
+    "attack": "Basic Attack",
+    "far": false,
+    "where": [
+     "Cenotes (Map)",
+     "Found in Maps"
+    ],
+    "d": 17517,
+    "supports": [
+     "Feeding Frenzy I",
+     "Brutality II",
+     "Chaos Attunement",
+     "Rapid Attacks I",
+     "Cold Attunement"
+    ],
+    "tree": "skeletal-brute",
+    "rated": {
+     "skill": "Swamp Golem",
+     "kind": "army",
+     "reach": 1,
+     "reachFrom": "ours",
+     "radius": null,
+     "moving": 100,
+     "cooldown": 0,
+     "lasts": 0,
+     "carries": null,
+     "also": [],
+     "needs": [],
+     "floor": false,
+     "skip": null,
+     "kept": null,
+     "plans": [
+      {
+       "key": "hard",
+       "d": 17517.0,
+       "alive": 7140,
+       "each": 1,
+       "mana": 738,
+       "regen": 44.3,
+       "dry": null,
+       "wait": null,
+       "phys": 3376,
+       "elem": 12057
+      },
+      {
+       "key": "tough",
+       "d": 11542.6,
        "alive": 9366,
        "each": 1,
        "mana": 747,
@@ -4324,27 +4703,29 @@
     }
    },
    {
-    "name": "Crag Leaper",
-    "spirit": 34,
-    "count": 7,
-    "life": 1144,
-    "attack": "Basic Attack",
-    "far": false,
+    "name": "Sandflesh Mage",
+    "spirit": 32,
+    "count": 8,
+    "life": 1907,
+    "attack": "Basic Spell (Cold)",
+    "far": true,
     "where": [
+     "Ashlands (Map)",
+     "The Titan Grotto (Act 2)",
      "Found in Maps",
-     "Vastiri Outskirts (Act 2)"
+     "Trial of the Sekhemas (Floor 4)"
     ],
-    "d": 17079,
+    "d": 16561,
     "supports": [
+     "Elemental Penetration",
      "Feeding Frenzy I",
-     "Brutality II",
      "Chaos Attunement",
-     "Rapid Attacks I",
+     "Controlled Destruction",
      "Cold Attunement"
     ],
-    "tree": "skeletal-sniper",
+    "tree": "skeletal-brute",
     "rated": {
-     "skill": "Crag Leaper",
+     "skill": "Sandflesh Mage",
      "kind": "army",
      "reach": 1,
      "reachFrom": "ours",
@@ -4361,27 +4742,27 @@
      "plans": [
       {
        "key": "hard",
-       "d": 17078.8,
-       "alive": 6114,
+       "d": 16560.8,
+       "alive": 7140,
        "each": 1,
-       "mana": 820,
-       "regen": 45.9,
+       "mana": 738,
+       "regen": 44.3,
        "dry": null,
        "wait": null,
-       "phys": 2785,
-       "elem": 9947
+       "phys": 3376,
+       "elem": 12057
       },
       {
        "key": "tough",
-       "d": 10953.7,
-       "alive": 9242,
+       "d": 11927.7,
+       "alive": 9366,
        "each": 1,
-       "mana": 734,
-       "regen": 41.1,
+       "mana": 747,
+       "regen": 52,
        "dry": null,
        "wait": null,
-       "phys": 4312,
-       "elem": 15401
+       "phys": 4367,
+       "elem": 15597
       }
      ]
     }
@@ -4442,6 +4823,264 @@
       {
        "key": "tough",
        "d": 10882.3,
+       "alive": 9366,
+       "each": 1,
+       "mana": 747,
+       "regen": 52,
+       "dry": null,
+       "wait": null,
+       "phys": 4367,
+       "elem": 15597
+      }
+     ]
+    }
+   },
+   {
+    "name": "Lost Men Zealot",
+    "spirit": 50,
+    "count": 5,
+    "life": 2188,
+    "attack": "Lightning Storm",
+    "far": true,
+    "where": [
+     "Lightless Passage (Act 2)",
+     "Lost Men Ritual Site (Act 4)",
+     "Mastodon Badlands (Act 2)",
+     "Penitentiary (Map)",
+     "The Bone Pits (Act 2)",
+     "Found in Maps",
+     "Wayward Isle (Map)"
+    ],
+    "d": 15715,
+    "supports": [
+     "Elemental Penetration",
+     "Feeding Frenzy I",
+     "Chaos Attunement",
+     "Controlled Destruction",
+     "Lightning Attunement"
+    ],
+    "tree": "skeletal-brute",
+    "rated": {
+     "skill": "Lost Men Zealot",
+     "kind": "army",
+     "reach": 1,
+     "reachFrom": "ours",
+     "radius": null,
+     "moving": 100,
+     "cooldown": 0,
+     "lasts": 0,
+     "carries": null,
+     "also": [],
+     "needs": [],
+     "floor": false,
+     "skip": null,
+     "kept": null,
+     "plans": [
+      {
+       "key": "hard",
+       "d": 15715.2,
+       "alive": 7140,
+       "each": 1,
+       "mana": 738,
+       "regen": 44.3,
+       "dry": null,
+       "wait": null,
+       "phys": 3376,
+       "elem": 12057
+      },
+      {
+       "key": "tough",
+       "d": 11313.4,
+       "alive": 9366,
+       "each": 1,
+       "mana": 747,
+       "regen": 52,
+       "dry": null,
+       "wait": null,
+       "phys": 4367,
+       "elem": 15597
+      }
+     ]
+    }
+   },
+   {
+    "name": "Chaos Zealot",
+    "spirit": 39,
+    "count": 6,
+    "life": 1754,
+    "attack": "Spark",
+    "far": true,
+    "where": [
+     "Necromancer's Gathering (Map)"
+    ],
+    "d": 15702,
+    "supports": [
+     "Elemental Penetration",
+     "Feeding Frenzy I",
+     "Chaos Attunement",
+     "Controlled Destruction",
+     "Lightning Attunement"
+    ],
+    "tree": "skeletal-storm-mage",
+    "rated": {
+     "skill": "Chaos Zealot",
+     "kind": "army",
+     "reach": 1,
+     "reachFrom": "ours",
+     "radius": null,
+     "moving": 100,
+     "cooldown": 0,
+     "lasts": 0,
+     "carries": null,
+     "also": [],
+     "needs": [],
+     "floor": false,
+     "skip": null,
+     "kept": null,
+     "plans": [
+      {
+       "key": "hard",
+       "d": 15702.2,
+       "alive": 7689,
+       "each": 1,
+       "mana": 738,
+       "regen": 44.3,
+       "dry": null,
+       "wait": null,
+       "phys": 3620,
+       "elem": 12929
+      },
+      {
+       "key": "tough",
+       "d": 9900.5,
+       "alive": 10128,
+       "each": 1,
+       "mana": 734,
+       "regen": 41.1,
+       "dry": null,
+       "wait": null,
+       "phys": 4707,
+       "elem": 16810
+      }
+     ]
+    }
+   },
+   {
+    "name": "Powered Zealot",
+    "spirit": 39,
+    "count": 6,
+    "life": 1754,
+    "attack": "Spark",
+    "far": true,
+    "where": [
+     "Found in Maps"
+    ],
+    "d": 15702,
+    "supports": [
+     "Elemental Penetration",
+     "Feeding Frenzy I",
+     "Chaos Attunement",
+     "Controlled Destruction",
+     "Lightning Attunement"
+    ],
+    "tree": "skeletal-storm-mage",
+    "rated": {
+     "skill": "Powered Zealot",
+     "kind": "army",
+     "reach": 1,
+     "reachFrom": "ours",
+     "radius": null,
+     "moving": 100,
+     "cooldown": 0,
+     "lasts": 0,
+     "carries": null,
+     "also": [],
+     "needs": [],
+     "floor": false,
+     "skip": null,
+     "kept": null,
+     "plans": [
+      {
+       "key": "hard",
+       "d": 15702.2,
+       "alive": 7689,
+       "each": 1,
+       "mana": 738,
+       "regen": 44.3,
+       "dry": null,
+       "wait": null,
+       "phys": 3620,
+       "elem": 12929
+      },
+      {
+       "key": "tough",
+       "d": 9900.5,
+       "alive": 10128,
+       "each": 1,
+       "mana": 734,
+       "regen": 41.1,
+       "dry": null,
+       "wait": null,
+       "phys": 4707,
+       "elem": 16810
+      }
+     ]
+    }
+   },
+   {
+    "name": "Lost Men Necromancer",
+    "spirit": 42,
+    "count": 6,
+    "life": 1830,
+    "attack": "Basic Spell (Lightning)",
+    "far": true,
+    "where": [
+     "Lost Men Ritual Site (Act 4)",
+     "Mastodon Badlands (Act 2)",
+     "The Bone Pits (Act 2)",
+     "Found in Maps",
+     "Wayward Isle (Map)"
+    ],
+    "d": 15556,
+    "supports": [
+     "Elemental Penetration",
+     "Feeding Frenzy I",
+     "Chaos Attunement",
+     "Controlled Destruction",
+     "Lightning Attunement"
+    ],
+    "tree": "skeletal-brute",
+    "rated": {
+     "skill": "Lost Men Necromancer",
+     "kind": "army",
+     "reach": 1,
+     "reachFrom": "ours",
+     "radius": null,
+     "moving": 100,
+     "cooldown": 0,
+     "lasts": 0,
+     "carries": null,
+     "also": [],
+     "needs": [],
+     "floor": false,
+     "skip": null,
+     "kept": null,
+     "plans": [
+      {
+       "key": "hard",
+       "d": 15556.0,
+       "alive": 7140,
+       "each": 1,
+       "mana": 738,
+       "regen": 44.3,
+       "dry": null,
+       "wait": null,
+       "phys": 3376,
+       "elem": 12057
+      },
+      {
+       "key": "tough",
+       "d": 11202.6,
        "alive": 9366,
        "each": 1,
        "mana": 747,
@@ -4518,464 +5157,9 @@
     }
    },
    {
-    "name": "Burdened Wretch",
-    "spirit": 59,
-    "count": 4,
-    "life": 2383,
-    "attack": "Slam",
-    "far": false,
-    "where": [
-     "Cemetery of the Eternals (Act 1)",
-     "Found in Maps"
-    ],
-    "d": 13962,
-    "supports": [
-     "Feeding Frenzy I",
-     "Brutality II",
-     "Chaos Attunement",
-     "Rapid Attacks I",
-     "Cold Attunement"
-    ],
-    "tree": "skeletal-brute",
-    "rated": {
-     "skill": "Burdened Wretch",
-     "kind": "army",
-     "reach": 1,
-     "reachFrom": "ours",
-     "radius": null,
-     "moving": 100,
-     "cooldown": 0,
-     "lasts": 0,
-     "carries": null,
-     "also": [],
-     "needs": [],
-     "floor": false,
-     "skip": null,
-     "kept": null,
-     "plans": [
-      {
-       "key": "hard",
-       "d": 13962.1,
-       "alive": 7140,
-       "each": 1,
-       "mana": 738,
-       "regen": 44.3,
-       "dry": null,
-       "wait": null,
-       "phys": 3376,
-       "elem": 12057
-      },
-      {
-       "key": "tough",
-       "d": 9411.1,
-       "alive": 9366,
-       "each": 1,
-       "mana": 747,
-       "regen": 52,
-       "dry": null,
-       "wait": null,
-       "phys": 4367,
-       "elem": 15597
-      }
-     ]
-    }
-   },
-   {
-    "name": "Gargoyle Demon",
-    "spirit": 84,
-    "count": 3,
-    "life": 3814,
-    "attack": "Basic Attack",
-    "far": false,
-    "where": [
-     "Crimson Cemetery (Act 1)",
-     "Noble Necropolis (Map)",
-     "The Manor Ramparts (Act 1)",
-     "Found in Maps"
-    ],
-    "d": 13896,
-    "supports": [
-     "Feeding Frenzy I",
-     "Brutality II",
-     "Chaos Attunement",
-     "Rapid Attacks I",
-     "Cold Attunement"
-    ],
-    "tree": "skeletal-brute",
-    "rated": {
-     "skill": "Gargoyle Demon",
-     "kind": "army",
-     "reach": 1,
-     "reachFrom": "ours",
-     "radius": null,
-     "moving": 100,
-     "cooldown": 0,
-     "lasts": 0,
-     "carries": null,
-     "also": [],
-     "needs": [],
-     "floor": false,
-     "skip": null,
-     "kept": null,
-     "plans": [
-      {
-       "key": "hard",
-       "d": 13895.9,
-       "alive": 7140,
-       "each": 1,
-       "mana": 738,
-       "regen": 44.3,
-       "dry": null,
-       "wait": null,
-       "phys": 3376,
-       "elem": 12057
-      },
-      {
-       "key": "tough",
-       "d": 9279.7,
-       "alive": 9366,
-       "each": 1,
-       "mana": 747,
-       "regen": 52,
-       "dry": null,
-       "wait": null,
-       "phys": 4367,
-       "elem": 15597
-      }
-     ]
-    }
-   },
-   {
-    "name": "Lost Men Necromancer",
-    "spirit": 57,
-    "count": 4,
-    "life": 1830,
-    "attack": "Basic Spell (Lightning)",
-    "far": true,
-    "where": [
-     "Lost Men Ritual Site (Act 4)",
-     "Mastodon Badlands (Act 2)",
-     "The Bone Pits (Act 2)",
-     "Found in Maps",
-     "Wayward Isle (Map)"
-    ],
-    "d": 12963,
-    "supports": [
-     "Elemental Penetration",
-     "Feeding Frenzy I",
-     "Chaos Attunement",
-     "Controlled Destruction",
-     "Lightning Attunement"
-    ],
-    "tree": "skeletal-storm-mage",
-    "rated": {
-     "skill": "Lost Men Necromancer",
-     "kind": "army",
-     "reach": 1,
-     "reachFrom": "ours",
-     "radius": null,
-     "moving": 100,
-     "cooldown": 0,
-     "lasts": 0,
-     "carries": null,
-     "also": [],
-     "needs": [],
-     "floor": false,
-     "skip": null,
-     "kept": null,
-     "plans": [
-      {
-       "key": "hard",
-       "d": 12963.3,
-       "alive": 7689,
-       "each": 1,
-       "mana": 738,
-       "regen": 44.3,
-       "dry": null,
-       "wait": null,
-       "phys": 3620,
-       "elem": 12929
-      },
-      {
-       "key": "tough",
-       "d": 8176.7,
-       "alive": 10128,
-       "each": 1,
-       "mana": 734,
-       "regen": 41.1,
-       "dry": null,
-       "wait": null,
-       "phys": 4707,
-       "elem": 16810
-      }
-     ]
-    }
-   },
-   {
-    "name": "Antlion Charger",
-    "spirit": 84,
-    "count": 3,
-    "life": 3814,
-    "attack": "Basic Attack",
-    "far": false,
-    "where": [
-     "Infested Barrens (Act 3)",
-     "Jungle Ruins (Act 3)",
-     "Found in Maps",
-     "Woodland (Map)"
-    ],
-    "d": 12733,
-    "supports": [
-     "Feeding Frenzy I",
-     "Brutality II",
-     "Chaos Attunement",
-     "Rapid Attacks I",
-     "Cold Attunement"
-    ],
-    "tree": "skeletal-brute",
-    "rated": {
-     "skill": "Antlion Charger",
-     "kind": "army",
-     "reach": 1,
-     "reachFrom": "ours",
-     "radius": null,
-     "moving": 100,
-     "cooldown": 0,
-     "lasts": 0,
-     "carries": null,
-     "also": [],
-     "needs": [],
-     "floor": false,
-     "skip": null,
-     "kept": null,
-     "plans": [
-      {
-       "key": "hard",
-       "d": 12733.2,
-       "alive": 7140,
-       "each": 1,
-       "mana": 738,
-       "regen": 44.3,
-       "dry": null,
-       "wait": null,
-       "phys": 3376,
-       "elem": 12057
-      },
-      {
-       "key": "tough",
-       "d": 8424.8,
-       "alive": 9366,
-       "each": 1,
-       "mana": 747,
-       "regen": 52,
-       "dry": null,
-       "wait": null,
-       "phys": 4367,
-       "elem": 15597
-      }
-     ]
-    }
-   },
-   {
-    "name": "Lost Men Zealot",
-    "spirit": 62,
-    "count": 4,
-    "life": 2188,
-    "attack": "Lightning Storm",
-    "far": true,
-    "where": [
-     "Lightless Passage (Act 2)",
-     "Lost Men Ritual Site (Act 4)",
-     "Mastodon Badlands (Act 2)",
-     "Penitentiary (Map)",
-     "The Bone Pits (Act 2)",
-     "Found in Maps",
-     "Wayward Isle (Map)"
-    ],
-    "d": 12572,
-    "supports": [
-     "Elemental Penetration",
-     "Feeding Frenzy I",
-     "Chaos Attunement",
-     "Controlled Destruction",
-     "Lightning Attunement"
-    ],
-    "tree": "skeletal-brute",
-    "rated": {
-     "skill": "Lost Men Zealot",
-     "kind": "army",
-     "reach": 1,
-     "reachFrom": "ours",
-     "radius": null,
-     "moving": 100,
-     "cooldown": 0,
-     "lasts": 0,
-     "carries": null,
-     "also": [],
-     "needs": [],
-     "floor": false,
-     "skip": null,
-     "kept": null,
-     "plans": [
-      {
-       "key": "hard",
-       "d": 12572.2,
-       "alive": 7140,
-       "each": 1,
-       "mana": 738,
-       "regen": 44.3,
-       "dry": null,
-       "wait": null,
-       "phys": 3376,
-       "elem": 12057
-      },
-      {
-       "key": "tough",
-       "d": 9050.7,
-       "alive": 9366,
-       "each": 1,
-       "mana": 747,
-       "regen": 52,
-       "dry": null,
-       "wait": null,
-       "phys": 4367,
-       "elem": 15597
-      }
-     ]
-    }
-   },
-   {
-    "name": "Lightning Wraith",
-    "spirit": 71,
-    "count": 3,
-    "life": 1983,
-    "attack": "Basic Spell",
-    "far": true,
-    "where": [
-     "Mausoleum of the Praetor (Act 1)",
-     "Found in Maps",
-     "Willow (Map)"
-    ],
-    "d": 12572,
-    "supports": [
-     "Elemental Penetration",
-     "Feeding Frenzy I",
-     "Chaos Attunement",
-     "Controlled Destruction",
-     "Lightning Attunement"
-    ],
-    "tree": "skeletal-storm-mage",
-    "rated": {
-     "skill": "Lightning Wraith",
-     "kind": "army",
-     "reach": 1,
-     "reachFrom": "ours",
-     "radius": null,
-     "moving": 100,
-     "cooldown": 0,
-     "lasts": 0,
-     "carries": null,
-     "also": [],
-     "needs": [],
-     "floor": false,
-     "skip": null,
-     "kept": null,
-     "plans": [
-      {
-       "key": "hard",
-       "d": 12572.2,
-       "alive": 7689,
-       "each": 1,
-       "mana": 738,
-       "regen": 44.3,
-       "dry": null,
-       "wait": null,
-       "phys": 3620,
-       "elem": 12929
-      },
-      {
-       "key": "tough",
-       "d": 7927.4,
-       "alive": 10128,
-       "each": 1,
-       "mana": 734,
-       "regen": 41.1,
-       "dry": null,
-       "wait": null,
-       "phys": 4707,
-       "elem": 16810
-      }
-     ]
-    }
-   },
-   {
-    "name": "Rattling Gibbet",
-    "spirit": 84,
-    "count": 3,
-    "life": 3814,
-    "attack": "Basic Attack",
-    "far": false,
-    "where": [
-     "Abandoned Prison (Act 4)",
-     "Stronghold (Map)",
-     "Found in Maps"
-    ],
-    "d": 11603,
-    "supports": [
-     "Feeding Frenzy I",
-     "Brutality II",
-     "Chaos Attunement",
-     "Rapid Attacks I",
-     "Cold Attunement"
-    ],
-    "tree": "skeletal-brute",
-    "rated": {
-     "skill": "Rattling Gibbet",
-     "kind": "army",
-     "reach": 1,
-     "reachFrom": "ours",
-     "radius": null,
-     "moving": 100,
-     "cooldown": 0,
-     "lasts": 0,
-     "carries": null,
-     "also": [],
-     "needs": [],
-     "floor": false,
-     "skip": null,
-     "kept": null,
-     "plans": [
-      {
-       "key": "hard",
-       "d": 11603.3,
-       "alive": 7140,
-       "each": 1,
-       "mana": 738,
-       "regen": 44.3,
-       "dry": null,
-       "wait": null,
-       "phys": 3376,
-       "elem": 12057
-      },
-      {
-       "key": "tough",
-       "d": 7711.3,
-       "alive": 9366,
-       "each": 1,
-       "mana": 747,
-       "regen": 52,
-       "dry": null,
-       "wait": null,
-       "phys": 4367,
-       "elem": 15597
-      }
-     ]
-    }
-   },
-   {
     "name": "Druid of the Broken Circle",
-    "spirit": 67,
-    "count": 3,
+    "spirit": 58,
+    "count": 4,
     "life": 2860,
     "attack": "Basic Spell (Cold)",
     "far": true,
@@ -4992,7 +5176,7 @@
      "Elemental Penetration",
      "Cold Attunement"
     ],
-    "tree": "skeletal-storm-mage",
+    "tree": "skeletal-brute",
     "rated": {
      "skill": "Druid of the Broken Circle",
      "kind": "army",
@@ -5012,71 +5196,6 @@
       {
        "key": "hard",
        "d": 11317.4,
-       "alive": 7689,
-       "each": 1,
-       "mana": 738,
-       "regen": 44.3,
-       "dry": null,
-       "wait": null,
-       "phys": 3620,
-       "elem": 12929
-      },
-      {
-       "key": "tough",
-       "d": 7137.3,
-       "alive": 10128,
-       "each": 1,
-       "mana": 734,
-       "regen": 41.1,
-       "dry": null,
-       "wait": null,
-       "phys": 4707,
-       "elem": 16810
-      }
-     ]
-    }
-   },
-   {
-    "name": "Blood Priestess",
-    "spirit": 113,
-    "count": 2,
-    "life": 3775,
-    "attack": "Basic Attack",
-    "far": false,
-    "where": [
-     "Aggorat (Act 3)",
-     "Lost Towers (Map)",
-     "Sealed Vault (Map)",
-     "Found in Maps"
-    ],
-    "d": 10441,
-    "supports": [
-     "Feeding Frenzy I",
-     "Brutality II",
-     "Chaos Attunement",
-     "Rapid Attacks I",
-     "Cold Attunement"
-    ],
-    "tree": "skeletal-brute",
-    "rated": {
-     "skill": "Blood Priestess",
-     "kind": "army",
-     "reach": 1,
-     "reachFrom": "ours",
-     "radius": null,
-     "moving": 100,
-     "cooldown": 0,
-     "lasts": 0,
-     "carries": null,
-     "also": [],
-     "needs": [],
-     "floor": false,
-     "skip": null,
-     "kept": null,
-     "plans": [
-      {
-       "key": "hard",
-       "d": 10441.4,
        "alive": 7140,
        "each": 1,
        "mana": 738,
@@ -5088,136 +5207,7 @@
       },
       {
        "key": "tough",
-       "d": 6996.9,
-       "alive": 9366,
-       "each": 1,
-       "mana": 747,
-       "regen": 52,
-       "dry": null,
-       "wait": null,
-       "phys": 4367,
-       "elem": 15597
-      }
-     ]
-    }
-   },
-   {
-    "name": "Giant Maw",
-    "spirit": 99,
-    "count": 2,
-    "life": 4767,
-    "attack": "Basic Attack",
-    "far": false,
-    "where": [
-     "Rugosa (Map)",
-     "Singing Caverns (Act 4)",
-     "Found in Maps"
-    ],
-    "d": 10441,
-    "supports": [
-     "Feeding Frenzy I",
-     "Brutality II",
-     "Chaos Attunement",
-     "Rapid Attacks I",
-     "Cold Attunement"
-    ],
-    "tree": "skeletal-brute",
-    "rated": {
-     "skill": "Giant Maw",
-     "kind": "army",
-     "reach": 1,
-     "reachFrom": "ours",
-     "radius": null,
-     "moving": 100,
-     "cooldown": 0,
-     "lasts": 0,
-     "carries": null,
-     "also": [],
-     "needs": [],
-     "floor": false,
-     "skip": null,
-     "kept": null,
-     "plans": [
-      {
-       "key": "hard",
-       "d": 10441.4,
-       "alive": 7140,
-       "each": 1,
-       "mana": 738,
-       "regen": 44.3,
-       "dry": null,
-       "wait": null,
-       "phys": 3376,
-       "elem": 12057
-      },
-      {
-       "key": "tough",
-       "d": 6996.9,
-       "alive": 9366,
-       "each": 1,
-       "mana": 747,
-       "regen": 52,
-       "dry": null,
-       "wait": null,
-       "phys": 4367,
-       "elem": 15597
-      }
-     ]
-    }
-   },
-   {
-    "name": "Sandflesh Mage",
-    "spirit": 50,
-    "count": 5,
-    "life": 1907,
-    "attack": "Basic Spell (Cold)",
-    "far": true,
-    "where": [
-     "Ashlands (Map)",
-     "The Titan Grotto (Act 2)",
-     "Found in Maps",
-     "Trial of the Sekhemas (Floor 4)"
-    ],
-    "d": 10350,
-    "supports": [
-     "Elemental Penetration",
-     "Feeding Frenzy I",
-     "Chaos Attunement",
-     "Controlled Destruction",
-     "Cold Attunement"
-    ],
-    "tree": "skeletal-brute",
-    "rated": {
-     "skill": "Sandflesh Mage",
-     "kind": "army",
-     "reach": 1,
-     "reachFrom": "ours",
-     "radius": null,
-     "moving": 100,
-     "cooldown": 0,
-     "lasts": 0,
-     "carries": null,
-     "also": [],
-     "needs": [],
-     "floor": false,
-     "skip": null,
-     "kept": null,
-     "plans": [
-      {
-       "key": "hard",
-       "d": 10350.5,
-       "alive": 7140,
-       "each": 1,
-       "mana": 738,
-       "regen": 44.3,
-       "dry": null,
-       "wait": null,
-       "phys": 3376,
-       "elem": 12057
-      },
-      {
-       "key": "tough",
-       "d": 7454.8,
+       "d": 8147.5,
        "alive": 9366,
        "each": 1,
        "mana": 747,
@@ -5235,22 +5225,42 @@
    {
     "name": "Zealous Excavator",
     "attack": "Orb Explosion",
-    "d": 2496.2
-   },
-   {
-    "name": "Nymph Wasp",
-    "attack": "Laser",
-    "d": 1883.3
+    "d": 3120.2
    },
    {
     "name": "Crawler Sentinel",
     "attack": "Grenade Explosion",
-    "d": 1738.8
+    "d": 2608.2
+   },
+   {
+    "name": "Nymph Wasp",
+    "attack": "Laser",
+    "d": 2354.2
    },
    {
     "name": "Tombshrieker",
     "attack": "Sonic Projectile",
-    "d": 1577.1
+    "d": 1971.4
+   },
+   {
+    "name": "Zealous Courser",
+    "attack": "Slam",
+    "d": 1900.6
+   },
+   {
+    "name": "Vaal Skeletal Priest",
+    "attack": "Mortar",
+    "d": 1780.8
+   },
+   {
+    "name": "Adorned Beetle",
+    "attack": "Lightning Nova",
+    "d": 1714.8
+   },
+   {
+    "name": "Tarnished Beetle",
+    "attack": "Lightning Nova",
+    "d": 1714.8
    },
    {
     "name": "Filthy First-born",
@@ -5261,26 +5271,6 @@
     "name": "Cultist Witch",
     "attack": "Chaos Bolt",
     "d": 1529.6
-   },
-   {
-    "name": "Sun Clan Scavenger",
-    "attack": "Spear Throw",
-    "d": 1281.3
-   },
-   {
-    "name": "Zealous Courser",
-    "attack": "Slam",
-    "d": 1267.1
-   },
-   {
-    "name": "Vaal Skeletal Priest",
-    "attack": "Mortar",
-    "d": 1113.0
-   },
-   {
-    "name": "Adorned Beetle",
-    "attack": "Lightning Nova",
-    "d": 952.7
    }
   ]
  }

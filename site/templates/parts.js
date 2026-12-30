@@ -353,7 +353,7 @@ const NINJA_URL = 'https://poe.ninja/poe2/builds/conquerorsofwraeclast';
 // The fixed words script needs, handed over in the page so that words.js stays their one home.
 const SCRIPT_WORDS = {
   site: W.site, worked: W.worked, notWorked: W.notWorked, allOnHome: W.allOnHome('{n}'), empty: W.emptySearch('{q}'),
-  close: W.close, gamesWords: W.gamesWords, partsHead: [W.tabs.head(1), W.tabs.head(2)], partsNote: [W.tabs.note(1, 14), W.tabs.note(2, 14)], noWording: W.noWording, matchOne: W.namesMatch(1), matchMany: W.namesMatch(2).replace('2', '{n}'),
+  close: W.close, gamesWords: W.gamesWords, partsHead: [W.tabs.head(1), W.tabs.head(2)], partsNote: [W.tabs.note(1, 14), W.tabs.note(2, 14)], noWording: W.noWording, meant: W.CALC.meant, matchOne: W.namesMatch(1), matchMany: W.namesMatch(2).replace('2', '{n}'),
   isNotWorked: W.isNotWorked('{name}'), notChecked: W.notChecked('{name}'), noAddress: W.noAddress, usedRest: W.usedRest, allSkills: W.allSkills, allItems: W.allItems,
   title: W.title('{name}'), kindItem: W.kindItem, clear: W.clear,
   askTitle: W.ASK.title('{name}'), askOpened: W.ASK.opened, titleNoName: W.titleNoName,

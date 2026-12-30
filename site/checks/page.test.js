@@ -119,3 +119,26 @@ it('a passive for Minions on a bow is called what it is', async () => {
 it('what to do in the game lists the whole tree of a build that is not your own character', async () => {
   const v = await visit('index.html#comet'); await v.ready('Comet'); await v.p.click('[data-k="todo"]'); const t = await v.p.innerText('#c-todo'); assert.match(t, /Take \d\d passives/); assert.ok(t.split('\n').length > 6); assert.deepStrictEqual(v.wrong, []); await v.end();
 });
+
+// ---------- finding things ----------
+it('one wrong letter still finds the name, and it is offered, not opened', async () => {
+  const v = await visit(); await v.p.waitForFunction(() => document.querySelector('#c-doors li a')); for (const [typed, name] of [['coment', 'Comet'], ['lightning arow', 'Lightning Arrow'], ['sprak', 'Spark']]) { await v.p.fill('#c-skill', typed); assert.match(await v.p.textContent('#c-skill-none'), new RegExp('Did you mean ' + name)); }
+  await v.p.click('#c-skill-none button'); assert.ok(await v.p.isVisible('#c-doors a[href$="#spark"]')); await v.p.goto(base + 'builds.html'); await v.p.fill('#q', 'coment'); assert.match(await v.p.innerText('.search'), /Did you mean[\s\S]*Comet/); await v.p.press('#q', 'Enter'); await v.p.waitForTimeout(200); assert.match(v.p.url(), /builds/); assert.deepStrictEqual(v.wrong, []); await v.end();
+});
+
+it('the search on the items page finds the items we have worked out', async () => {
+  const v = await visit('items.html'); for (const n of ['doedre’s tenure', 'The Hallowed Monarch']) { await v.p.fill('#q', n); assert.ok(await v.p.isVisible('#all-items .tl-rows li:not([hidden])'), n); } await v.p.fill('#q', 'hallowed monrach'); assert.match(await v.p.textContent('#match-say'), /Did you mean The Hallowed Monarch/); assert.deepStrictEqual(v.wrong, []); await v.end();
+});
+
+it('the full tree on a phone says what is left to spend, and has an Undo', async () => {
+  const v = await visit('index.html#lightning-arrow~41.', { width: 390, height: 844 }); await v.ready('Lightning Arrow'); await v.p.evaluate(() => document.querySelector('#c-pass-on .own-act').click()); await v.ready(); const n = await taken(v); await v.p.evaluate(() => document.getElementById('c-map-open').click()); assert.match(await v.p.innerText('#c-map-sum'), /\d+ of \d+/); await v.p.click('[data-k="map-undo"]'); await v.p.waitForFunction(t => document.getElementById('c-pass-n').textContent !== t, n); assert.deepStrictEqual(v.wrong, []); await v.end();
+});
+
+it('a build card that opens without a tree or without figures says so', async () => {
+  const v = await visit('builds.html'); const l = await v.p.evaluate(() => Array.from(document.querySelectorAll('.tcard')).map(c => ({ own: /#own~/.test(c.querySelector('.tcard-main').getAttribute('href')), says: (c.querySelector('.tcard-short') || {}).textContent || '' }))); assert.ok(l.filter(c => c.own).length >= 5); for (const c of l) assert.strictEqual(!!c.says, c.own); assert.deepStrictEqual(v.wrong, []); await v.end();
+});
+
+it('an item you already wear is not offered again', async () => {
+  const v = await visit('index.html#lightning-arrow~41.'); await v.ready('Lightning Arrow'); const ring = 'Item Class: Rings\nRarity: Rare\nDoom Turn\nSapphire Ring\n--------\nItem Level: 40\n--------\n+30% to Cold Resistance (implicit)\n--------\n+60 to maximum Life'; await v.p.evaluate(t => { const i = document.getElementById('c-item'); for (let n = i; n; n = n.parentElement) if (n.tagName === 'DETAILS') n.open = true; i.value = t; i.dispatchEvent(new Event('input')); }, ring);
+  await v.p.waitForSelector('#c-weigh button.btn', { state: 'attached' }); await v.p.evaluate(() => document.querySelector('#c-weigh button.btn').click()); await v.p.waitForFunction(() => /You wear this/.test(document.getElementById('c-weigh').textContent), null, { timeout: 20000 }); assert.deepStrictEqual(v.wrong, []); await v.end();
+});

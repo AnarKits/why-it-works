@@ -4,7 +4,7 @@
  "monsters": [
   {
    "name": "Vaal Guard",
-   "bare": 1841.9776855986,
+   "bare": 2947.1642969578,
    "supports": [
     "Concentrated Area",
     "Feeding Frenzy I",
@@ -17,7 +17,7 @@
     {
      "cost": 0,
      "crit": 0,
-     "d": 28368.237229888,
+     "d": 45389.179567822,
      "dex": 7,
      "ehp": 5812.8875856062,
      "es": 1221,
@@ -34,10 +34,16 @@
       12057,
       2765
      ],
+     "miss": {
+      "Cold": 0,
+      "Fire": 0,
+      "Lightning": 0
+     },
      "rd": 5,
      "regen": 44.3,
      "ri": 113,
      "rs": 5,
+     "sp": 224,
      "speed": 1.1764705882353,
      "str": 82,
      "walk": 0.999
@@ -45,7 +51,7 @@
     {
      "cost": 0,
      "crit": 0,
-     "d": 20509.795108189,
+     "d": 32815.672173102,
      "dex": 7,
      "ehp": 7731.2687090263,
      "es": 2004,
@@ -62,10 +68,180 @@
       15597,
       3365
      ],
+     "miss": {
+      "Cold": 0,
+      "Fire": 0,
+      "Lightning": 0
+     },
      "rd": 5,
      "regen": 52,
      "ri": 113,
      "rs": 5,
+     "sp": 224,
+     "speed": 1.1764705882353,
+     "str": 97,
+     "walk": 0.97
+    }
+   ]
+  },
+  {
+   "name": "Burdened Wretch",
+   "bare": 1140.4864286069,
+   "supports": [
+    "Feeding Frenzy I",
+    "Brutality II",
+    "Chaos Attunement",
+    "Rapid Attacks I",
+    "Cold Attunement"
+   ],
+   "tree": "skeletal-sniper",
+   "plans": [
+    {
+     "cost": 0,
+     "crit": 0,
+     "d": 18723.854548178,
+     "dex": 12,
+     "ehp": 5166.2727998935,
+     "es": 231,
+     "hit": 100,
+     "int": 115,
+     "lc": 0,
+     "life": 1890,
+     "lr": 0,
+     "mana": 820,
+     "mh": [
+      2785,
+      9947,
+      9947,
+      9947,
+      2670
+     ],
+     "miss": {
+      "Cold": 0,
+      "Fire": 0,
+      "Lightning": 0
+     },
+     "rd": 5,
+     "regen": 45.9,
+     "ri": 113,
+     "rs": 5,
+     "sp": 217,
+     "speed": 1.1764705882353,
+     "str": 97,
+     "walk": 0.97
+    },
+    {
+     "cost": 0,
+     "crit": 0,
+     "d": 12640.424319978,
+     "dex": 12,
+     "ehp": 7624.8901444548,
+     "es": 1873,
+     "hit": 100,
+     "int": 113,
+     "lc": 0,
+     "life": 1805,
+     "lr": 0,
+     "mana": 734,
+     "mh": [
+      4312,
+      15401,
+      15401,
+      15401,
+      3376
+     ],
+     "miss": {
+      "Cold": 0,
+      "Fire": 0,
+      "Lightning": 0
+     },
+     "rd": 5,
+     "regen": 41.1,
+     "ri": 113,
+     "rs": 5,
+     "sp": 217,
+     "speed": 1.1764705882353,
+     "str": 102,
+     "walk": 0.97
+    }
+   ]
+  },
+  {
+   "name": "Sandflesh Mage",
+   "bare": 1129.92,
+   "supports": [
+    "Elemental Penetration",
+    "Feeding Frenzy I",
+    "Chaos Attunement",
+    "Controlled Destruction",
+    "Cold Attunement"
+   ],
+   "tree": "skeletal-brute",
+   "plans": [
+    {
+     "cost": 0,
+     "crit": 0,
+     "d": 16560.768,
+     "dex": 7,
+     "ehp": 5812.8875856062,
+     "es": 1221,
+     "hit": 100,
+     "int": 115,
+     "lc": 0,
+     "life": 1767,
+     "lr": 0,
+     "mana": 738,
+     "mh": [
+      3376,
+      12057,
+      12057,
+      12057,
+      2765
+     ],
+     "miss": {
+      "Cold": 0,
+      "Fire": 0,
+      "Lightning": 0
+     },
+     "rd": 0,
+     "regen": 44.3,
+     "ri": 113,
+     "rs": 0,
+     "sp": 224,
+     "speed": 1.1764705882353,
+     "str": 82,
+     "walk": 0.999
+    },
+    {
+     "cost": 0,
+     "crit": 0,
+     "d": 11927.744,
+     "dex": 7,
+     "ehp": 7731.2687090263,
+     "es": 2004,
+     "hit": 100,
+     "int": 120,
+     "lc": 0,
+     "life": 1796,
+     "lr": 0,
+     "mana": 747,
+     "mh": [
+      4367,
+      15597,
+      15597,
+      15597,
+      3365
+     ],
+     "miss": {
+      "Cold": 0,
+      "Fire": 0,
+      "Lightning": 0
+     },
+     "rd": 0,
+     "regen": 52,
+     "ri": 113,
+     "rs": 0,
+     "sp": 224,
      "speed": 1.1764705882353,
      "str": 97,
      "walk": 0.97
@@ -104,10 +280,16 @@
       12057,
       2765
      ],
+     "miss": {
+      "Cold": 0,
+      "Fire": 0,
+      "Lightning": 0
+     },
      "rd": 5,
      "regen": 44.3,
      "ri": 113,
      "rs": 5,
+     "sp": 179,
      "speed": 1.1764705882353,
      "str": 82,
      "walk": 0.999
@@ -132,10 +314,508 @@
       15597,
       3365
      ],
+     "miss": {
+      "Cold": 0,
+      "Fire": 0,
+      "Lightning": 0
+     },
      "rd": 5,
      "regen": 52,
      "ri": 113,
      "rs": 5,
+     "sp": 179,
+     "speed": 1.1764705882353,
+     "str": 97,
+     "walk": 0.97
+    }
+   ]
+  },
+  {
+   "name": "Lost Men Zealot",
+   "bare": 1060.8833333333,
+   "supports": [
+    "Elemental Penetration",
+    "Feeding Frenzy I",
+    "Chaos Attunement",
+    "Controlled Destruction",
+    "Lightning Attunement"
+   ],
+   "tree": "skeletal-brute",
+   "plans": [
+    {
+     "cost": 0,
+     "crit": 0,
+     "d": 15715.226666667,
+     "dex": 7,
+     "ehp": 5812.8875856062,
+     "es": 1221,
+     "hit": 100,
+     "int": 115,
+     "lc": 0,
+     "life": 1767,
+     "lr": 0,
+     "mana": 738,
+     "mh": [
+      3376,
+      12057,
+      12057,
+      12057,
+      2765
+     ],
+     "miss": {
+      "Cold": 0,
+      "Fire": 0,
+      "Lightning": 0
+     },
+     "rd": 5,
+     "regen": 44.3,
+     "ri": 113,
+     "rs": 0,
+     "sp": 206,
+     "speed": 1.1764705882353,
+     "str": 82,
+     "walk": 0.999
+    },
+    {
+     "cost": 0,
+     "crit": 0,
+     "d": 11313.36,
+     "dex": 7,
+     "ehp": 7731.2687090263,
+     "es": 2004,
+     "hit": 100,
+     "int": 120,
+     "lc": 0,
+     "life": 1796,
+     "lr": 0,
+     "mana": 747,
+     "mh": [
+      4367,
+      15597,
+      15597,
+      15597,
+      3365
+     ],
+     "miss": {
+      "Cold": 0,
+      "Fire": 0,
+      "Lightning": 0
+     },
+     "rd": 5,
+     "regen": 52,
+     "ri": 113,
+     "rs": 0,
+     "sp": 206,
+     "speed": 1.1764705882353,
+     "str": 97,
+     "walk": 0.97
+    }
+   ]
+  },
+  {
+   "name": "Lost Men Necromancer",
+   "bare": 1040.9414853713,
+   "supports": [
+    "Elemental Penetration",
+    "Feeding Frenzy I",
+    "Chaos Attunement",
+    "Controlled Destruction",
+    "Lightning Attunement"
+   ],
+   "tree": "skeletal-brute",
+   "plans": [
+    {
+     "cost": 0,
+     "crit": 0,
+     "d": 15555.960990248,
+     "dex": 7,
+     "ehp": 5812.8875856062,
+     "es": 1221,
+     "hit": 100,
+     "int": 115,
+     "lc": 0,
+     "life": 1767,
+     "lr": 0,
+     "mana": 738,
+     "mh": [
+      3376,
+      12057,
+      12057,
+      12057,
+      2765
+     ],
+     "miss": {
+      "Cold": 0,
+      "Fire": 0,
+      "Lightning": 0
+     },
+     "rd": 5,
+     "regen": 44.3,
+     "ri": 113,
+     "rs": 0,
+     "sp": 214,
+     "speed": 1.1764705882353,
+     "str": 82,
+     "walk": 0.999
+    },
+    {
+     "cost": 0,
+     "crit": 0,
+     "d": 11202.616654164,
+     "dex": 7,
+     "ehp": 7731.2687090263,
+     "es": 2004,
+     "hit": 100,
+     "int": 120,
+     "lc": 0,
+     "life": 1796,
+     "lr": 0,
+     "mana": 747,
+     "mh": [
+      4367,
+      15597,
+      15597,
+      15597,
+      3365
+     ],
+     "miss": {
+      "Cold": 0,
+      "Fire": 0,
+      "Lightning": 0
+     },
+     "rd": 5,
+     "regen": 52,
+     "ri": 113,
+     "rs": 0,
+     "sp": 214,
+     "speed": 1.1764705882353,
+     "str": 97,
+     "walk": 0.97
+    }
+   ]
+  },
+  {
+   "name": "Crag Leaper",
+   "bare": 1026.6730550713,
+   "supports": [
+    "Feeding Frenzy I",
+    "Brutality II",
+    "Chaos Attunement",
+    "Rapid Attacks I",
+    "Cold Attunement"
+   ],
+   "tree": "skeletal-brute",
+   "plans": [
+    {
+     "cost": 0,
+     "crit": 0,
+     "d": 26400.324158103,
+     "dex": 7,
+     "ehp": 5812.8875856062,
+     "es": 1221,
+     "hit": 100,
+     "int": 115,
+     "lc": 0,
+     "life": 1767,
+     "lr": 0,
+     "mana": 738,
+     "mh": [
+      3376,
+      12057,
+      12057,
+      12057,
+      2765
+     ],
+     "miss": {
+      "Cold": 0,
+      "Fire": 0,
+      "Lightning": 0
+     },
+     "rd": 5,
+     "regen": 44.3,
+     "ri": 113,
+     "rs": 5,
+     "sp": 234,
+     "speed": 1.1764705882353,
+     "str": 82,
+     "walk": 0.999
+    },
+    {
+     "cost": 0,
+     "crit": 0,
+     "d": 17073.11519073,
+     "dex": 7,
+     "ehp": 7731.2687090263,
+     "es": 2004,
+     "hit": 100,
+     "int": 120,
+     "lc": 0,
+     "life": 1796,
+     "lr": 0,
+     "mana": 747,
+     "mh": [
+      4367,
+      15597,
+      15597,
+      15597,
+      3365
+     ],
+     "miss": {
+      "Cold": 0,
+      "Fire": 0,
+      "Lightning": 0
+     },
+     "rd": 5,
+     "regen": 52,
+     "ri": 113,
+     "rs": 5,
+     "sp": 234,
+     "speed": 1.1764705882353,
+     "str": 97,
+     "walk": 0.97
+    }
+   ]
+  },
+  {
+   "name": "Druid of the Broken Circle",
+   "bare": 1013.8109527382,
+   "supports": [
+    "Feeding Frenzy I",
+    "Chaos Attunement",
+    "Controlled Destruction",
+    "Elemental Penetration",
+    "Cold Attunement"
+   ],
+   "tree": "skeletal-brute",
+   "plans": [
+    {
+     "cost": 0,
+     "crit": 0,
+     "d": 11317.353338335,
+     "dex": 7,
+     "ehp": 5812.8875856062,
+     "es": 1221,
+     "hit": 100,
+     "int": 115,
+     "lc": 0,
+     "life": 1767,
+     "lr": 0,
+     "mana": 738,
+     "mh": [
+      3376,
+      12057,
+      12057,
+      12057,
+      2765
+     ],
+     "miss": {
+      "Cold": 0,
+      "Fire": 0,
+      "Lightning": 0
+     },
+     "rd": 0,
+     "regen": 44.3,
+     "ri": 113,
+     "rs": 0,
+     "sp": 198,
+     "speed": 1.1764705882353,
+     "str": 82,
+     "walk": 0.999
+    },
+    {
+     "cost": 0,
+     "crit": 0,
+     "d": 8147.4508627157,
+     "dex": 7,
+     "ehp": 7731.2687090263,
+     "es": 2004,
+     "hit": 100,
+     "int": 120,
+     "lc": 0,
+     "life": 1796,
+     "lr": 0,
+     "mana": 747,
+     "mh": [
+      4367,
+      15597,
+      15597,
+      15597,
+      3365
+     ],
+     "miss": {
+      "Cold": 0,
+      "Fire": 0,
+      "Lightning": 0
+     },
+     "rd": 0,
+     "regen": 52,
+     "ri": 113,
+     "rs": 0,
+     "sp": 198,
+     "speed": 1.1764705882353,
+     "str": 97,
+     "walk": 0.97
+    }
+   ]
+  },
+  {
+   "name": "Searot Harpooner",
+   "bare": 998.03065504086,
+   "supports": [
+    "Feeding Frenzy I",
+    "Brutality II",
+    "Heavy Projectiles II",
+    "Chaos Attunement",
+    "Rapid Attacks I"
+   ],
+   "tree": "skeletal-brute",
+   "plans": [
+    {
+     "cost": 0,
+     "crit": 0,
+     "d": 23688.857105099,
+     "dex": 7,
+     "ehp": 5812.8875856062,
+     "es": 1221,
+     "hit": 100,
+     "int": 115,
+     "lc": 0,
+     "life": 1767,
+     "lr": 0,
+     "mana": 738,
+     "mh": [
+      3376,
+      12057,
+      12057,
+      12057,
+      2765
+     ],
+     "miss": {
+      "Cold": 0,
+      "Fire": 0,
+      "Lightning": 0
+     },
+     "rd": 10,
+     "regen": 44.3,
+     "ri": 113,
+     "rs": 5,
+     "sp": 224,
+     "speed": 1.1764705882353,
+     "str": 82,
+     "walk": 0.999
+    },
+    {
+     "cost": 0,
+     "crit": 0,
+     "d": 15573.931897507,
+     "dex": 7,
+     "ehp": 7731.2687090263,
+     "es": 2004,
+     "hit": 100,
+     "int": 120,
+     "lc": 0,
+     "life": 1796,
+     "lr": 0,
+     "mana": 747,
+     "mh": [
+      4367,
+      15597,
+      15597,
+      15597,
+      3365
+     ],
+     "miss": {
+      "Cold": 0,
+      "Fire": 0,
+      "Lightning": 0
+     },
+     "rd": 10,
+     "regen": 52,
+     "ri": 113,
+     "rs": 5,
+     "sp": 224,
+     "speed": 1.1764705882353,
+     "str": 97,
+     "walk": 0.97
+    }
+   ]
+  },
+  {
+   "name": "Searot Sniper",
+   "bare": 998.03065504086,
+   "supports": [
+    "Feeding Frenzy I",
+    "Brutality II",
+    "Heavy Projectiles II",
+    "Chaos Attunement",
+    "Rapid Attacks I"
+   ],
+   "tree": "skeletal-brute",
+   "plans": [
+    {
+     "cost": 0,
+     "crit": 0,
+     "d": 23688.857105099,
+     "dex": 7,
+     "ehp": 5812.8875856062,
+     "es": 1221,
+     "hit": 100,
+     "int": 115,
+     "lc": 0,
+     "life": 1767,
+     "lr": 0,
+     "mana": 738,
+     "mh": [
+      3376,
+      12057,
+      12057,
+      12057,
+      2765
+     ],
+     "miss": {
+      "Cold": 0,
+      "Fire": 0,
+      "Lightning": 0
+     },
+     "rd": 10,
+     "regen": 44.3,
+     "ri": 113,
+     "rs": 5,
+     "sp": 224,
+     "speed": 1.1764705882353,
+     "str": 82,
+     "walk": 0.999
+    },
+    {
+     "cost": 0,
+     "crit": 0,
+     "d": 15573.931897507,
+     "dex": 7,
+     "ehp": 7731.2687090263,
+     "es": 2004,
+     "hit": 100,
+     "int": 120,
+     "lc": 0,
+     "life": 1796,
+     "lr": 0,
+     "mana": 747,
+     "mh": [
+      4367,
+      15597,
+      15597,
+      15597,
+      3365
+     ],
+     "miss": {
+      "Cold": 0,
+      "Fire": 0,
+      "Lightning": 0
+     },
+     "rd": 10,
+     "regen": 52,
+     "ri": 113,
+     "rs": 5,
+     "sp": 224,
      "speed": 1.1764705882353,
      "str": 97,
      "walk": 0.97
@@ -174,10 +854,16 @@
       12057,
       2765
      ],
+     "miss": {
+      "Cold": 0,
+      "Fire": 0,
+      "Lightning": 0
+     },
      "rd": 5,
      "regen": 44.3,
      "ri": 113,
      "rs": 5,
+     "sp": 172,
      "speed": 1.1764705882353,
      "str": 82,
      "walk": 0.999
@@ -202,10 +888,16 @@
       15597,
       3365
      ],
+     "miss": {
+      "Cold": 0,
+      "Fire": 0,
+      "Lightning": 0
+     },
      "rd": 5,
      "regen": 52,
      "ri": 113,
      "rs": 5,
+     "sp": 172,
      "speed": 1.1764705882353,
      "str": 97,
      "walk": 0.97
@@ -213,71 +905,165 @@
    ]
   },
   {
-   "name": "Burdened Wretch",
-   "bare": 912.38914288551,
+   "name": "Chaos Zealot",
+   "bare": 916.1875,
    "supports": [
+    "Elemental Penetration",
     "Feeding Frenzy I",
-    "Brutality II",
     "Chaos Attunement",
-    "Rapid Attacks I",
-    "Cold Attunement"
+    "Controlled Destruction",
+    "Lightning Attunement"
    ],
-   "tree": "skeletal-brute",
+   "tree": "skeletal-storm-mage",
    "plans": [
     {
      "cost": 0,
      "crit": 0,
-     "d": 13962.088229933,
+     "d": 15702.213333333,
      "dex": 7,
-     "ehp": 5812.8875856062,
-     "es": 1221,
+     "ehp": 6285.7510791953,
+     "es": 1569,
      "hit": 100,
      "int": 115,
      "lc": 0,
-     "life": 1767,
+     "life": 1682,
      "lr": 0,
      "mana": 738,
      "mh": [
-      3376,
-      12057,
-      12057,
-      12057,
-      2765
+      3620,
+      12929,
+      12929,
+      12929,
+      2836
      ],
+     "miss": {
+      "Cold": 0,
+      "Fire": 0,
+      "Lightning": 0
+     },
      "rd": 5,
      "regen": 44.3,
      "ri": 113,
-     "rs": 5,
+     "rs": 0,
+     "sp": 221,
      "speed": 1.1764705882353,
-     "str": 82,
+     "str": 37,
      "walk": 0.999
     },
     {
      "cost": 0,
      "crit": 0,
-     "d": 9411.1033317934,
+     "d": 9900.52,
      "dex": 7,
-     "ehp": 7731.2687090263,
-     "es": 2004,
+     "ehp": 8388.5843453411,
+     "es": 2296,
      "hit": 100,
-     "int": 120,
+     "int": 113,
      "lc": 0,
-     "life": 1796,
+     "life": 1784,
      "lr": 0,
-     "mana": 747,
+     "mana": 734,
      "mh": [
-      4367,
-      15597,
-      15597,
-      15597,
-      3365
+      4707,
+      16810,
+      16810,
+      16810,
+      3559
      ],
+     "miss": {
+      "Cold": 0,
+      "Fire": 0,
+      "Lightning": 0
+     },
      "rd": 5,
-     "regen": 52,
+     "regen": 41.1,
      "ri": 113,
-     "rs": 5,
+     "rs": 0,
+     "sp": 221,
      "speed": 1.1764705882353,
-     "str": 97,
+     "str": 132,
+     "walk": 0.97
+    }
+   ]
+  },
+  {
+   "name": "Powered Zealot",
+   "bare": 916.1875,
+   "supports": [
+    "Elemental Penetration",
+    "Feeding Frenzy I",
+    "Chaos Attunement",
+    "Controlled Destruction",
+    "Lightning Attunement"
+   ],
+   "tree": "skeletal-storm-mage",
+   "plans": [
+    {
+     "cost": 0,
+     "crit": 0,
+     "d": 15702.213333333,
+     "dex": 7,
+     "ehp": 6285.7510791953,
+     "es": 1569,
+     "hit": 100,
+     "int": 115,
+     "lc": 0,
+     "life": 1682,
+     "lr": 0,
+     "mana": 738,
+     "mh": [
+      3620,
+      12929,
+      12929,
+      12929,
+      2836
+     ],
+     "miss": {
+      "Cold": 0,
+      "Fire": 0,
+      "Lightning": 0
+     },
+     "rd": 5,
+     "regen": 44.3,
+     "ri": 113,
+     "rs": 0,
+     "sp": 221,
+     "speed": 1.1764705882353,
+     "str": 37,
+     "walk": 0.999
+    },
+    {
+     "cost": 0,
+     "crit": 0,
+     "d": 9900.52,
+     "dex": 7,
+     "ehp": 8388.5843453411,
+     "es": 2296,
+     "hit": 100,
+     "int": 113,
+     "lc": 0,
+     "life": 1784,
+     "lr": 0,
+     "mana": 734,
+     "mh": [
+      4707,
+      16810,
+      16810,
+      16810,
+      3559
+     ],
+     "miss": {
+      "Cold": 0,
+      "Fire": 0,
+      "Lightning": 0
+     },
+     "rd": 5,
+     "regen": 41.1,
+     "ri": 113,
+     "rs": 0,
+     "sp": 221,
+     "speed": 1.1764705882353,
+     "str": 132,
      "walk": 0.97
     }
    ]
@@ -314,10 +1100,16 @@
       12057,
       2765
      ],
+     "miss": {
+      "Cold": 0,
+      "Fire": 0,
+      "Lightning": 0
+     },
      "rd": 5,
      "regen": 44.3,
      "ri": 113,
      "rs": 5,
+     "sp": 172,
      "speed": 1.1764705882353,
      "str": 82,
      "walk": 0.999
@@ -342,10 +1134,16 @@
       15597,
       3365
      ],
+     "miss": {
+      "Cold": 0,
+      "Fire": 0,
+      "Lightning": 0
+     },
      "rd": 5,
      "regen": 52,
      "ri": 113,
      "rs": 5,
+     "sp": 172,
      "speed": 1.1764705882353,
      "str": 97,
      "walk": 0.97
@@ -353,76 +1151,8 @@
    ]
   },
   {
-   "name": "Lost Men Zealot",
-   "bare": 848.70666666667,
-   "supports": [
-    "Elemental Penetration",
-    "Feeding Frenzy I",
-    "Chaos Attunement",
-    "Controlled Destruction",
-    "Lightning Attunement"
-   ],
-   "tree": "skeletal-brute",
-   "plans": [
-    {
-     "cost": 0,
-     "crit": 0,
-     "d": 12572.181333333,
-     "dex": 7,
-     "ehp": 5812.8875856062,
-     "es": 1221,
-     "hit": 100,
-     "int": 115,
-     "lc": 0,
-     "life": 1767,
-     "lr": 0,
-     "mana": 738,
-     "mh": [
-      3376,
-      12057,
-      12057,
-      12057,
-      2765
-     ],
-     "rd": 5,
-     "regen": 44.3,
-     "ri": 113,
-     "speed": 1.1764705882353,
-     "str": 82,
-     "walk": 0.999
-    },
-    {
-     "cost": 0,
-     "crit": 0,
-     "d": 9050.688,
-     "dex": 7,
-     "ehp": 7731.2687090263,
-     "es": 2004,
-     "hit": 100,
-     "int": 120,
-     "lc": 0,
-     "life": 1796,
-     "lr": 0,
-     "mana": 747,
-     "mh": [
-      4367,
-      15597,
-      15597,
-      15597,
-      3365
-     ],
-     "rd": 5,
-     "regen": 52,
-     "ri": 113,
-     "speed": 1.1764705882353,
-     "str": 97,
-     "walk": 0.97
-    }
-   ]
-  },
-  {
-   "name": "Gargoyle Demon",
-   "bare": 807.84501827811,
+   "name": "Swamp Golem",
+   "bare": 863.46492815424,
    "supports": [
     "Feeding Frenzy I",
     "Brutality II",
@@ -435,7 +1165,7 @@
     {
      "cost": 0,
      "crit": 0,
-     "d": 13895.867647104,
+     "d": 17516.972512447,
      "dex": 7,
      "ehp": 5812.8875856062,
      "es": 1221,
@@ -452,10 +1182,16 @@
       12057,
       2765
      ],
+     "miss": {
+      "Cold": 0,
+      "Fire": 0,
+      "Lightning": 0
+     },
      "rd": 5,
      "regen": 44.3,
      "ri": 113,
      "rs": 5,
+     "sp": 214,
      "speed": 1.1764705882353,
      "str": 82,
      "walk": 0.999
@@ -463,7 +1199,7 @@
     {
      "cost": 0,
      "crit": 0,
-     "d": 9279.6517371221,
+     "d": 11542.594528857,
      "dex": 7,
      "ehp": 7731.2687090263,
      "es": 2004,
@@ -480,10 +1216,16 @@
       15597,
       3365
      ],
+     "miss": {
+      "Cold": 0,
+      "Fire": 0,
+      "Lightning": 0
+     },
      "rd": 5,
      "regen": 52,
      "ri": 113,
      "rs": 5,
+     "sp": 214,
      "speed": 1.1764705882353,
      "str": 97,
      "walk": 0.97
@@ -491,208 +1233,8 @@
    ]
   },
   {
-   "name": "Druid of the Broken Circle",
-   "bare": 760.35821455364,
-   "supports": [
-    "Feeding Frenzy I",
-    "Chaos Attunement",
-    "Controlled Destruction",
-    "Elemental Penetration",
-    "Cold Attunement"
-   ],
-   "tree": "skeletal-storm-mage",
-   "plans": [
-    {
-     "cost": 0,
-     "crit": 0,
-     "d": 11317.353338335,
-     "dex": 7,
-     "ehp": 6285.7510791953,
-     "es": 1569,
-     "hit": 100,
-     "int": 115,
-     "lc": 0,
-     "life": 1682,
-     "lr": 0,
-     "mana": 738,
-     "mh": [
-      3620,
-      12929,
-      12929,
-      12929,
-      2836
-     ],
-     "regen": 44.3,
-     "ri": 113,
-     "speed": 1.1764705882353,
-     "str": 37,
-     "walk": 0.999
-    },
-    {
-     "cost": 0,
-     "crit": 0,
-     "d": 7137.2723180795,
-     "dex": 7,
-     "ehp": 8388.5843453411,
-     "es": 2296,
-     "hit": 100,
-     "int": 113,
-     "lc": 0,
-     "life": 1784,
-     "lr": 0,
-     "mana": 734,
-     "mh": [
-      4707,
-      16810,
-      16810,
-      16810,
-      3559
-     ],
-     "regen": 41.1,
-     "ri": 113,
-     "speed": 1.1764705882353,
-     "str": 132,
-     "walk": 0.97
-    }
-   ]
-  },
-  {
-   "name": "Sandflesh Mage",
-   "bare": 706.2,
-   "supports": [
-    "Elemental Penetration",
-    "Feeding Frenzy I",
-    "Chaos Attunement",
-    "Controlled Destruction",
-    "Cold Attunement"
-   ],
-   "tree": "skeletal-brute",
-   "plans": [
-    {
-     "cost": 0,
-     "crit": 0,
-     "d": 10350.48,
-     "dex": 7,
-     "ehp": 5812.8875856062,
-     "es": 1221,
-     "hit": 100,
-     "int": 115,
-     "lc": 0,
-     "life": 1767,
-     "lr": 0,
-     "mana": 738,
-     "mh": [
-      3376,
-      12057,
-      12057,
-      12057,
-      2765
-     ],
-     "regen": 44.3,
-     "ri": 113,
-     "speed": 1.1764705882353,
-     "str": 82,
-     "walk": 0.999
-    },
-    {
-     "cost": 0,
-     "crit": 0,
-     "d": 7454.84,
-     "dex": 7,
-     "ehp": 7731.2687090263,
-     "es": 2004,
-     "hit": 100,
-     "int": 120,
-     "lc": 0,
-     "life": 1796,
-     "lr": 0,
-     "mana": 747,
-     "mh": [
-      4367,
-      15597,
-      15597,
-      15597,
-      3365
-     ],
-     "regen": 52,
-     "ri": 113,
-     "speed": 1.1764705882353,
-     "str": 97,
-     "walk": 0.97
-    }
-   ]
-  },
-  {
-   "name": "Lost Men Necromancer",
-   "bare": 693.96099024756,
-   "supports": [
-    "Elemental Penetration",
-    "Feeding Frenzy I",
-    "Chaos Attunement",
-    "Controlled Destruction",
-    "Lightning Attunement"
-   ],
-   "tree": "skeletal-storm-mage",
-   "plans": [
-    {
-     "cost": 0,
-     "crit": 0,
-     "d": 12963.300825206,
-     "dex": 7,
-     "ehp": 6285.7510791953,
-     "es": 1569,
-     "hit": 100,
-     "int": 115,
-     "lc": 0,
-     "life": 1682,
-     "lr": 0,
-     "mana": 738,
-     "mh": [
-      3620,
-      12929,
-      12929,
-      12929,
-      2836
-     ],
-     "rd": 5,
-     "regen": 44.3,
-     "ri": 113,
-     "speed": 1.1764705882353,
-     "str": 37,
-     "walk": 0.999
-    },
-    {
-     "cost": 0,
-     "crit": 0,
-     "d": 8176.6991747937,
-     "dex": 7,
-     "ehp": 8388.5843453411,
-     "es": 2296,
-     "hit": 100,
-     "int": 113,
-     "lc": 0,
-     "life": 1784,
-     "lr": 0,
-     "mana": 734,
-     "mh": [
-      4707,
-      16810,
-      16810,
-      16810,
-      3559
-     ],
-     "rd": 5,
-     "regen": 41.1,
-     "ri": 113,
-     "speed": 1.1764705882353,
-     "str": 132,
-     "walk": 0.97
-    }
-   ]
-  },
-  {
-   "name": "Antlion Charger",
-   "bare": 657.92604220813,
+   "name": "The Punished",
+   "bare": 862.87880595467,
    "supports": [
     "Feeding Frenzy I",
     "Brutality II",
@@ -705,7 +1247,7 @@
     {
      "cost": 0,
      "crit": 0,
-     "d": 12733.197681675,
+     "d": 18974.058464713,
      "dex": 7,
      "ehp": 5812.8875856062,
      "es": 1221,
@@ -722,10 +1264,16 @@
       12057,
       2765
      ],
+     "miss": {
+      "Cold": 0,
+      "Fire": 0,
+      "Lightning": 0
+     },
      "rd": 5,
      "regen": 44.3,
      "ri": 113,
      "rs": 5,
+     "sp": 224,
      "speed": 1.1764705882353,
      "str": 82,
      "walk": 0.999
@@ -733,7 +1281,7 @@
     {
      "cost": 0,
      "crit": 0,
-     "d": 8424.8494568599,
+     "d": 12417.723510388,
      "dex": 7,
      "ehp": 7731.2687090263,
      "es": 2004,
@@ -750,358 +1298,16 @@
       15597,
       3365
      ],
+     "miss": {
+      "Cold": 0,
+      "Fire": 0,
+      "Lightning": 0
+     },
      "rd": 5,
      "regen": 52,
      "ri": 113,
      "rs": 5,
-     "speed": 1.1764705882353,
-     "str": 97,
-     "walk": 0.97
-    }
-   ]
-  },
-  {
-   "name": "Crag Leaper",
-   "bare": 653.33739868176,
-   "supports": [
-    "Feeding Frenzy I",
-    "Brutality II",
-    "Chaos Attunement",
-    "Rapid Attacks I",
-    "Cold Attunement"
-   ],
-   "tree": "skeletal-sniper",
-   "plans": [
-    {
-     "cost": 0,
-     "crit": 0,
-     "d": 17078.798563776,
-     "dex": 12,
-     "ehp": 5166.2727998935,
-     "es": 231,
-     "hit": 100,
-     "int": 115,
-     "lc": 0,
-     "life": 1890,
-     "lr": 0,
-     "mana": 820,
-     "mh": [
-      2785,
-      9947,
-      9947,
-      9947,
-      2670
-     ],
-     "rd": 5,
-     "regen": 45.9,
-     "ri": 113,
-     "rs": 5,
-     "speed": 1.1764705882353,
-     "str": 97,
-     "walk": 0.97
-    },
-    {
-     "cost": 0,
-     "crit": 0,
-     "d": 10953.709370416,
-     "dex": 12,
-     "ehp": 7624.8901444548,
-     "es": 1873,
-     "hit": 100,
-     "int": 113,
-     "lc": 0,
-     "life": 1805,
-     "lr": 0,
-     "mana": 734,
-     "mh": [
-      4312,
-      15401,
-      15401,
-      15401,
-      3376
-     ],
-     "rd": 5,
-     "regen": 41.1,
-     "ri": 113,
-     "rs": 5,
-     "speed": 1.1764705882353,
-     "str": 102,
-     "walk": 0.97
-    }
-   ]
-  },
-  {
-   "name": "Lightning Wraith",
-   "bare": 636.53,
-   "supports": [
-    "Elemental Penetration",
-    "Feeding Frenzy I",
-    "Chaos Attunement",
-    "Controlled Destruction",
-    "Lightning Attunement"
-   ],
-   "tree": "skeletal-storm-mage",
-   "plans": [
-    {
-     "cost": 0,
-     "crit": 0,
-     "d": 12572.181333333,
-     "dex": 7,
-     "ehp": 6285.7510791953,
-     "es": 1569,
-     "hit": 100,
-     "int": 115,
-     "lc": 0,
-     "life": 1682,
-     "lr": 0,
-     "mana": 738,
-     "mh": [
-      3620,
-      12929,
-      12929,
-      12929,
-      2836
-     ],
-     "rd": 5,
-     "regen": 44.3,
-     "ri": 113,
-     "speed": 1.1764705882353,
-     "str": 37,
-     "walk": 0.999
-    },
-    {
-     "cost": 0,
-     "crit": 0,
-     "d": 7927.408,
-     "dex": 7,
-     "ehp": 8388.5843453411,
-     "es": 2296,
-     "hit": 100,
-     "int": 113,
-     "lc": 0,
-     "life": 1784,
-     "lr": 0,
-     "mana": 734,
-     "mh": [
-      4707,
-      16810,
-      16810,
-      16810,
-      3559
-     ],
-     "rd": 5,
-     "regen": 41.1,
-     "ri": 113,
-     "speed": 1.1764705882353,
-     "str": 132,
-     "walk": 0.97
-    }
-   ]
-  },
-  {
-   "name": "Rattling Gibbet",
-   "bare": 633.69454482562,
-   "supports": [
-    "Feeding Frenzy I",
-    "Brutality II",
-    "Chaos Attunement",
-    "Rapid Attacks I",
-    "Cold Attunement"
-   ],
-   "tree": "skeletal-brute",
-   "plans": [
-    {
-     "cost": 0,
-     "crit": 0,
-     "d": 11603.290223914,
-     "dex": 7,
-     "ehp": 5812.8875856062,
-     "es": 1221,
-     "hit": 100,
-     "int": 115,
-     "lc": 0,
-     "life": 1767,
-     "lr": 0,
-     "mana": 738,
-     "mh": [
-      3376,
-      12057,
-      12057,
-      12057,
-      2765
-     ],
-     "rd": 5,
-     "regen": 44.3,
-     "ri": 113,
-     "rs": 5,
-     "speed": 1.1764705882353,
-     "str": 82,
-     "walk": 0.999
-    },
-    {
-     "cost": 0,
-     "crit": 0,
-     "d": 7711.2655188436,
-     "dex": 7,
-     "ehp": 7731.2687090263,
-     "es": 2004,
-     "hit": 100,
-     "int": 120,
-     "lc": 0,
-     "life": 1796,
-     "lr": 0,
-     "mana": 747,
-     "mh": [
-      4367,
-      15597,
-      15597,
-      15597,
-      3365
-     ],
-     "rd": 5,
-     "regen": 52,
-     "ri": 113,
-     "rs": 5,
-     "speed": 1.1764705882353,
-     "str": 97,
-     "walk": 0.97
-    }
-   ]
-  },
-  {
-   "name": "Blood Priestess",
-   "bare": 632.12598341526,
-   "supports": [
-    "Feeding Frenzy I",
-    "Brutality II",
-    "Chaos Attunement",
-    "Rapid Attacks I",
-    "Cold Attunement"
-   ],
-   "tree": "skeletal-brute",
-   "plans": [
-    {
-     "cost": 0,
-     "crit": 0,
-     "d": 10441.38852226,
-     "dex": 7,
-     "ehp": 5812.8875856062,
-     "es": 1221,
-     "hit": 100,
-     "int": 115,
-     "lc": 0,
-     "life": 1767,
-     "lr": 0,
-     "mana": 738,
-     "mh": [
-      3376,
-      12057,
-      12057,
-      12057,
-      2765
-     ],
-     "rd": 5,
-     "regen": 44.3,
-     "ri": 113,
-     "rs": 5,
-     "speed": 1.1764705882353,
-     "str": 82,
-     "walk": 0.999
-    },
-    {
-     "cost": 0,
-     "crit": 0,
-     "d": 6996.8675747803,
-     "dex": 7,
-     "ehp": 7731.2687090263,
-     "es": 2004,
-     "hit": 100,
-     "int": 120,
-     "lc": 0,
-     "life": 1796,
-     "lr": 0,
-     "mana": 747,
-     "mh": [
-      4367,
-      15597,
-      15597,
-      15597,
-      3365
-     ],
-     "rd": 5,
-     "regen": 52,
-     "ri": 113,
-     "rs": 5,
-     "speed": 1.1764705882353,
-     "str": 97,
-     "walk": 0.97
-    }
-   ]
-  },
-  {
-   "name": "Giant Maw",
-   "bare": 632.12598341526,
-   "supports": [
-    "Feeding Frenzy I",
-    "Brutality II",
-    "Chaos Attunement",
-    "Rapid Attacks I",
-    "Cold Attunement"
-   ],
-   "tree": "skeletal-brute",
-   "plans": [
-    {
-     "cost": 0,
-     "crit": 0,
-     "d": 10441.38852226,
-     "dex": 7,
-     "ehp": 5812.8875856062,
-     "es": 1221,
-     "hit": 100,
-     "int": 115,
-     "lc": 0,
-     "life": 1767,
-     "lr": 0,
-     "mana": 738,
-     "mh": [
-      3376,
-      12057,
-      12057,
-      12057,
-      2765
-     ],
-     "rd": 5,
-     "regen": 44.3,
-     "ri": 113,
-     "rs": 5,
-     "speed": 1.1764705882353,
-     "str": 82,
-     "walk": 0.999
-    },
-    {
-     "cost": 0,
-     "crit": 0,
-     "d": 6996.8675747803,
-     "dex": 7,
-     "ehp": 7731.2687090263,
-     "es": 2004,
-     "hit": 100,
-     "int": 120,
-     "lc": 0,
-     "life": 1796,
-     "lr": 0,
-     "mana": 747,
-     "mh": [
-      4367,
-      15597,
-      15597,
-      15597,
-      3365
-     ],
-     "rd": 5,
-     "regen": 52,
-     "ri": 113,
-     "rs": 5,
+     "sp": 224,
      "speed": 1.1764705882353,
      "str": 97,
      "walk": 0.97

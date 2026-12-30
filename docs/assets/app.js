@@ -154,6 +154,33 @@
     out.sort(function (x, y) { return x.rank - y.rank || (x.a._n < y.a._n ? -1 : x.a._n > y.a._n ? 1 : 0); });
     return out;
   }
+  // How many slips of the finger lie between two words: a letter too many, one missing, one wrong, or two swapped
+  function slips(a, b, most) {
+    if (Math.abs(a.length - b.length) > most) return most + 1;
+    var old = null, was = [], now, i, j;
+    for (j = 0; j <= b.length; j++) was.push(j);
+    for (i = 1; i <= a.length; i++) {
+      now = [i];
+      for (j = 1; j <= b.length; j++) {
+        now[j] = Math.min(was[j] + 1, now[j - 1] + 1, was[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) now[j] = Math.min(now[j], old[j - 2] + 1);
+      }
+      old = was; was = now;
+    }
+    return was[b.length];
+  }
+  // The name that was probably meant when nothing answers. It is offered, never opened by itself
+  function near(typed, list) {
+    var q = norm(lower(typed).replace(/^\s*the /, '')), most = q.length < 4 ? 0 : q.length < 8 ? 1 : 2, best = null, least = most + 1;
+    if (!most) return null;
+    list.forEach(function (n) {
+      var k = norm(lower(n.name || n).replace(/^the /, '')), d = Math.min(slips(q, k, most), q.length > 4 && k.length > q.length ? slips(q, k.slice(0, q.length), most) : most + 1);
+      if (d < least || (d === least && best && n.worked && !best.worked)) { least = d; best = n; }
+    });
+    return best;
+  }
+  window.WIW_NEAR = near;
+
   function whereOf(x) { return x.a.href ? '' : fill(fill(WORDS.stepOnPage, 'n', x.u.step), 'page', x.u.name); }
 
   function find(typed) { return ranked(NAMES, typed); }
@@ -177,6 +204,7 @@
     var list = $('#q-list');
     var rows = [];
     var on = -1;
+    var guessed = false;
     function close() {
       list.hidden = true;
       list.textContent = '';
@@ -200,9 +228,13 @@
       rows = [];
       on = -1;
       input.removeAttribute('aria-activedescendant');
+      guessed = false;
       if (!found.length && !extra.length) {
-        list.appendChild(el('li', 'search-none', fill(WORDS.empty, 'q', typed.trim())));
-      } else {
+        var meant = near(typed, NAMES);
+        list.appendChild(el('li', 'search-none', meant ? WORDS.meant : fill(WORDS.empty, 'q', typed.trim())));
+        if (meant) { found = [meant]; guessed = true; }
+      }
+      {
         found.slice(0, 8).forEach(function (n, i) {
           var li = el('li');
           li.id = 'q-opt-' + i;
@@ -279,7 +311,7 @@
       } else if (e.key === 'Enter') {
         e.preventDefault();
         if (list.hidden) render();
-        if (rows.length) go(rows[on === -1 ? 0 : on]);
+        if (rows.length && !(guessed && on === -1)) go(rows[on === -1 ? 0 : on]);
       } else if (e.key === 'Escape') {
         input.value = '';
         showClear();
@@ -409,7 +441,7 @@
         if (!q) { byTag(l); return; }
         // a search looks past the tags; the worked-out names already stand in the panel above
         var inList = 0;
-        l.rows.forEach(function (r) { if (r.worked) r.li.hidden = true; else if (keep(r.li)) inList++; });
+        l.rows.forEach(function (r) { if (r.worked && workedPanel) r.li.hidden = true; else if (keep(r.li)) inList++; });
         l.panel.hidden = inList === 0;
         l.box.hidden = true;
         l.say.hidden = true;
@@ -432,6 +464,14 @@
       } else {
         match.hidden = false;
         say.textContent = shown === 0 ? fill(WORDS.empty, 'q', input.value.trim()) : shown === 1 ? WORDS.matchOne : fill(WORDS.matchMany, 'n', shown);
+        var meant = shown === 0 ? near(input.value, NAMES) : null;
+        if (meant) {
+          say.textContent = WORDS.meant + ' ';
+          var fix = el('button', 'btn-text', meant.name);
+          fix.type = 'button';
+          fix.addEventListener('click', function () { input.value = meant.name; apply(); input.focus(); });
+          say.appendChild(fix);
+        }
         setAddress(window.location.pathname + '?q=' + encodeURIComponent(input.value.trim()));
       }
     }

@@ -1,5 +1,7 @@
 # Concept
 
+**The idea it opened with has moved on.** What the site is for now, who comes first and how it should work is in `proposed-changes.md` (the owner's decisions, 30 December 2026). Where the two differ, that one holds. This page is kept for how the numbers are made and what was left out.
+
 Owner: product lead. Signed off 27 December 2026, then updated to that day's decision log. The producer's choices for the owner are marked, and his to overturn.
 
 ## Idea

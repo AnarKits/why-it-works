@@ -44,12 +44,14 @@ const fold = (id, head, body, note) => body ? `<details class="panel fold" id="$
 const typeOf = (name, site) => { const n = site.byName.get(name); return n && n.type; };
 const price = r => B.price[r.scores.cost >= 8 ? 0 : r.scores.cost >= 6 ? 1 : r.scores.cost >= 4 ? 2 : 3];
 const byRank = (x, y) => TIERS.findIndex(t => t[0] === x.r.tier) - TIERS.findIndex(t => t[0] === y.r.tier) || y.r.avg - x.r.avg || (y.b.chars || 0) - (x.b.chars || 0);
+// a card can open on a class with no passives picked yet, or on a tree the engine finds no figures for: the card says so before it is pressed
+const treeless = to => !JSON.parse(require('zlib').inflateSync(Buffer.from(to.split('~')[1].replace(/-/g, '+').replace(/_/g, '/'), 'base64')).toString()).p.length;
 const loopText = l => l.join(', ');
 
 function card(b, site) {
-  const r = rated(b);
-  return `<li class="tcard"${AXES.map(k => ` data-${k}="${r.scores[k]}"`).join('')}><a class="tcard-main" href="${esc(openBuild(b, site))}">${star(b.name, r, { size: 104 })}` +
-    `<span class="tcard-t"><span class="tcard-name">${esc(b.name)}</span><span class="tcard-sub">${esc(loopText((b.play.loop.on || []).slice(0, 1).concat(b.play.loop.pack)))}</span><span class="tcard-sub tcard-good">${esc(b.play.best[0])}</span><span class="tcard-sub">${esc(`${b.cls}, ${b.asc}`)}</span></span><span class="tcard-s">${esc(r.tier)}</span></a><p class="tcard-more"><a href="${esc(hrefOf(b))}">${esc(B.about)}<span class="vh">: ${esc(b.name)}</span></a></p></li>`;
+  const r = rated(b), to = openBuild(b, site), own = /#own~/.test(to), short = own ? treeless(to) ? B.noTree : B.noFigures : '';
+  return `<li class="tcard"${AXES.map(k => ` data-${k}="${r.scores[k]}"`).join('')}><a class="tcard-main" href="${esc(to)}">${star(b.name, r, { size: 104 })}` +
+    `<span class="tcard-t"><span class="tcard-name">${esc(b.name)}</span><span class="tcard-sub">${esc(loopText((b.play.loop.on || []).slice(0, 1).concat(b.play.loop.pack)))}</span><span class="tcard-sub tcard-good">${esc(b.play.best[0])}</span><span class="tcard-sub">${esc(`${b.cls}, ${b.asc}`)}</span>${short ? `<span class="tcard-sub tcard-short">${esc(short)}</span>` : ''}</span><span class="tcard-s">${esc(r.tier)}</span></a><p class="tcard-more"><a href="${esc(hrefOf(b))}">${esc(B.about)}<span class="vh">: ${esc(b.name)}</span></a></p></li>`;
 }
 
 function buildsPage(data, site) {
