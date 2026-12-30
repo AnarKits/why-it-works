@@ -335,13 +335,6 @@
     var match = $('#match');
     var say = $('#match-say');
     var matchClear = $('#match-clear');
-    var workedPanel = $('#worked');
-    var workedCount = $('#worked-n');
-    var workedRows = $$('#worked .wrows li');
-    // the weapon tags over the worked-out list: one weapon at a time, and pressing it again lets go
-    var weaponBox = $('#worked-tags');
-    var weaponChips = $$('#worked-tags .tag');
-    var weapon = '';
     var lists = $$('.tl').map(function (panel) {
       return {
         panel: panel,
@@ -374,17 +367,17 @@
 
     // names that answer the search and have no row on this page: unique items on the skills page, skills on the page of items
     var here = {};
-    $$('.tl-rows li, #worked .wrows li').forEach(function (li) { here[li.getAttribute('data-slug')] = true; });
+    $$('.tl-rows li').forEach(function (li) { here[li.getAttribute('data-slug')] = true; });
     function elsewhere(typed) { return find(typed).filter(function (n) { return !here[n.slug]; }).map(function (n) { return { a: n, u: { href: pageOf(n) }, name: true }; }); }
 
     function has(row, tags) { return tags.every(function (t) { return row.tags.indexOf(t) !== -1; }); }
-    // The slots an item can go in are one or the other: pressing a second takes the first one's place.
+    // Some tags are one or the other (a slot, a class, a weapon): pressing a second takes the first one's place.
     function withTag(l, chip) {
       var t = chip.getAttribute('data-tag');
       if (l.on.indexOf(t) !== -1) return l.on;
       var keep = l.on;
       if (chip.hasAttribute('data-one')) {
-        var ones = l.chips.filter(function (c) { return c.hasAttribute('data-one'); }).map(function (c) { return c.getAttribute('data-tag'); });
+        var kin = chip.getAttribute('data-one'), ones = l.chips.filter(function (c) { return c.getAttribute('data-one') === kin; }).map(function (c) { return c.getAttribute('data-tag'); });
         keep = l.on.filter(function (o) { return ones.indexOf(o) === -1; });
       }
       return keep.concat(t);
@@ -399,6 +392,7 @@
         var n = l.rows.filter(function (r) { return has(r, would); }).length;
         c.setAttribute('aria-pressed', on ? 'true' : 'false');
         c.disabled = !on && n === 0;
+        c.hidden = c.disabled && c.getAttribute('data-one') === 'holds'; // a weapon your class has no skill for is no choice
         $('.tag-n', c).textContent = String(n);
       });
       l.panel.hidden = false;
@@ -410,7 +404,6 @@
     }
     function address() {
       var parts = lists.filter(function (l) { return l.on.length; }).map(function (l) { return l.key + '=' + l.on.map(encodeURIComponent).join(','); });
-      if (weapon) parts.unshift('weapon=' + encodeURIComponent(weapon));
       return window.location.pathname + (parts.length ? '?' + parts.join('&') : '') + window.location.hash;
     }
 
@@ -424,22 +417,11 @@
         li.hidden = !yes;
         return yes;
       }
-      var w = 0, any = 0;
-      // a search looks past the weapon, as it does past the other tags
-      workedRows.forEach(function (li) {
-        if (keep(li) && !q && weapon && li.getAttribute('data-weapon') !== weapon) li.hidden = true;
-        if (!li.hidden) { any++; if (!li.closest('#worked-minions')) w++; } // the minion pages stand beside the names, and are not one of them
-      });
-      if (weaponBox) weaponBox.hidden = !!q;
-      weaponChips.forEach(function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-weapon') === weapon ? 'true' : 'false'); });
-      if (workedPanel) workedPanel.hidden = !!q && !any;
-      if (workedCount) workedCount.textContent = String(w);
-      shown += any;
       lists.forEach(function (l) {
         if (!q) { byTag(l); return; }
-        // a search looks past the tags; the worked-out names already stand in the panel above
+        // a search looks past the tags
         var inList = 0;
-        l.rows.forEach(function (r) { if (r.worked && workedPanel) r.li.hidden = true; else if (keep(r.li)) inList++; });
+        l.rows.forEach(function (r) { if (keep(r.li)) inList++; });
         l.panel.hidden = inList === 0;
         l.box.hidden = true;
         l.say.hidden = true;
@@ -509,12 +491,6 @@
         if (more) more.open = true;
       });
     });
-
-    weaponChips.forEach(function (c) {
-      c.addEventListener('click', function () { var t = c.getAttribute('data-weapon'); weapon = weapon === t ? '' : t; apply(); });
-    });
-    var held = /[?&]weapon=([^&#]*)/.exec(window.location.search);
-    if (held) weaponChips.forEach(function (c) { if (encodeURIComponent(c.getAttribute('data-weapon')) === held[1]) weapon = c.getAttribute('data-weapon'); });
 
     var asked = /[?&]q=([^&#]*)/.exec(window.location.search);
     if (asked) { try { input.value = decodeURIComponent(asked[1].replace(/\+/g, ' ')).slice(0, 60); } catch (e) { input.value = ''; } }
@@ -628,7 +604,7 @@
       function p(cls, text) { tried.appendChild(el('p', cls, text)); }
       if (t.why) {
         p('np-tried-say', fill(T.why[t.why], 'level', t.level));
-        if (t.why === 'jewelsPage') { var to = el('a', 'btn np-tried-go', T.toJewels); to.href = 'jewels.html'; tried.appendChild(to); }
+        if (t.why === 'jewelsPage') { var to = el('a', 'btn np-tried-go', T.toCalc); to.href = 'index.html'; tried.appendChild(to); }
       }
       else {
         var unread = t.unread || [];

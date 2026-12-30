@@ -2,8 +2,7 @@
   home.js: makes the list of skills (skills.html), the list of unique items (items.html) and the one page that serves every name that is
   not worked out yet (name.html). The page the site opens on is the calculator (calc.js).
 
-  The skills page lists the worked-out pages first, then every skill, browsed by tag (tags.js).
-  Every count on it is read from the names list when the site is made; none is typed.
+  "Look up" is the two lists, with a switch between them. A skill is found by class and by what you hold first (tags.js).
   name.html is a shell: script reads the name after the # in the address and fills the page
   from assets/names.js and assets/names-words.js.
 */
@@ -25,13 +24,14 @@ function nameList(id, head, names) {
   const times = new Map();
   names.forEach(n => { if (n.kind === W.kindItem) times.set(n.name, (times.get(n.name) || 0) + 1); });
   const baseOf = n => (n.kind === W.kindItem && times.get(n.name) > 1 && n.sub ? `<span class="nm-base">, ${esc(n.sub)}</span>` : '');
-  const chip = (t, one) => `<button type="button" class="tag" data-tag="${esc(t.key)}"${one ? ' data-one' : ''} aria-pressed="false">${esc(t.label)} <span class="tag-n">${t.n}</span></button>`;
-  const rows = T.rowsFor(names, items).map((r, k) => {
-    const chips = `<div class="tag-set" role="group" aria-label="${esc(r.label)}">${r.tags.map(t => chip(t, r.one)).join('')}</div>`;
-    return r.more ? `<details class="tag-more"><summary>${esc(r.label)} <span class="tag-n">${r.tags.length}</span></summary>${chips}</details>`
-      : `<div class="tag-row"><span class="tag-label">${esc(r.label)}</span>${chips}</div>`;
-  }).join('\n');
+  const chip = (t, one) => `<button type="button" class="tag" data-tag="${esc(t.key)}"${one ? ` data-one="${esc(one)}"` : ''} aria-pressed="false">${esc(t.label)} <span class="tag-n">${t.n}</span></button>`;
+  const line = r => `<div class="tag-row"><span class="tag-label">${esc(r.label)}</span><div class="tag-set" role="group" aria-label="${esc(r.label)}">${r.tags.map(t => chip(t, r.one)).join('')}</div></div>`;
+  const all = T.rowsFor(names, items), more = all.filter(r => r.more);
+  const rows = all.filter(r => !r.more).map(line).join('\n') + (more.length ? `\n<details class="tag-more"><summary>${esc(W.moreTags)}</summary>${more.map(line).join('')}</details>` : '');
+  // a skill's row: what it does in a sentence, or the game's own tags where we have none; what you hold; and what it is good at
+  const skillRow = n => `<li data-slug="${esc(n.slug)}"${n.worked ? ' data-worked' : ''} data-tags="${esc(n.tags.join('|'))}"><a class="wrow" href="${esc(n.worked ? `${n.slug}.html` : `name.html#${n.slug}`)}"><span class="wrow-mark">${P.mark('gem', { type: n.type })}</span><span class="wrow-name">${esc(n.name)}${n.good.map(g => ` <span class="wrow-good">${esc(W.RATE.good[g])}</span>`).join('')}</span><span class="wrow-kind">${esc(n.lead || n.sub || '')}</span><span class="wrow-status">${esc(n.worked && n.status !== 'paper' ? P.statusLabel(n.status) : n.holds || '')}</span></a></li>`;
   const list = sorted.map(n => {
+    if (!items) return skillRow(n);
     const item = n.kind === W.kindItem;
     const href = n.worked ? `${n.slug}.html` : `name.html#${n.slug}`;
     return `<li data-slug="${esc(n.slug)}"${n.worked ? ' data-worked' : ''} data-tags="${esc(n.tags.join('|'))}"><a href="${esc(href)}">${item ? P.mark('item', { unique: true }) : P.mark('gem', { type: n.type })}<span>${esc(n.name)}${baseOf(n)}</span>${n.worked ? `<span class="tl-worked">${esc(W.worked)}</span>` : n.best ? `<span class="tl-worked">${esc(W.TRIED.best(n.best))}</span>` : ''}</a></li>`;
@@ -39,11 +39,10 @@ function nameList(id, head, names) {
   return `<section class="panel tl" id="${id}" aria-labelledby="${id}-h">
 <header class="panel-head"><h2 id="${id}-h">${esc(head)}</h2><span class="panel-note tl-count">${names.length}</span></header>
 <div class="tags" hidden>
-<p class="tag-hint">${esc(items ? W.tagHintItems : W.tagHintSkills)}</p>
 ${rows}
 </div>
 <p class="tl-say" hidden><span class="tl-n" aria-live="polite"></span> <button type="button" class="btn-text tl-clear">${esc(W.tagClear)}</button></p>
-<ul class="tl-rows">${list}</ul>
+<ul class="tl-rows${items ? '' : ' wrows wgroup'}">${list}</ul>
 </section>`;
 }
 
@@ -51,18 +50,16 @@ ${rows}
 function listPage(site, which) {
   const items = which === 'items', head = items ? W.navItems : W.navSkills;
   const main = `<div class="home">
-<div class="page-head"><h1><span>${esc(head)}</span></h1>
-<p class="lead home-line">${esc(items ? W.itemsLine : W.homeLine)}</p>
-${items ? '' : `<p class="home-so-far">${esc(W.soFarOf(P.num(site.worked.length), P.num(site.names.length), P.num(Object.values(site.tried).filter(t => t.on && !t.skill).length)))}</p>`}</div>
+<div class="page-head"><h1><span>${esc(W.navLook)}</span></h1>
+<p class="look">${[['skills', W.navSkills], ['items', W.navItems]].map(([f, t]) => `<a href="${f}.html"${f === which ? ' aria-current="page"' : ''}>${esc(t)}</a>`).join('')}</p></div>
 <p class="match" id="match" hidden><span id="match-say" aria-live="polite"></span> <button type="button" class="btn-text" id="match-clear" aria-label="${esc(W.clearSearch)}">${esc(W.clear)}</button></p>
-${items ? '' : P.workedPanel(site.worked, '', true)}
 ${items ? nameList('all-items', W.allItems, site.names.filter(n => n.kind === W.kindItem)) : nameList('all-skills', W.allSkills, site.names.filter(n => n.kind === W.kindSkill))}
 <section class="panel" id="also" aria-labelledby="also-h" hidden>
 <header class="panel-head"><h2 id="also-h">${esc(W.alsoHead)}</h2><span class="panel-note" id="also-n"></span></header>
 <div class="wlist"><ul class="wrows" id="also-rows"></ul></div>
 </section>
 </div>`;
-  return P.frame({ title: W.title(head), bodyClass: 'page-home', comment: items ? 'Every unique item, browsed by tag.' : 'The skills that are worked out, and every other skill, browsed by tag.', main, home: true, [which]: true });
+  return P.frame({ title: W.title(head), bodyClass: 'page-home', comment: items ? 'Every unique item, browsed by tag.' : 'Every skill, by class, by what you hold and by tag.', main, home: true, [which]: true });
 }
 
 function countWords(site) {
@@ -86,7 +83,7 @@ function namePage(site) {
 <div class="np-words" id="np-words" hidden><p class="np-have" id="np-have">${esc(W.whatWeHave)}</p><div id="np-card"></div><p class="np-checked" id="np-checked"></p></div>
 <div class="np-ask" id="np-ask" data-issues="${esc(P.ISSUES_URL)}" hidden><a class="btn" id="np-ask-go" href="${esc(P.ISSUES_URL)}?template=ask.yml" target="_blank" rel="noopener noreferrer">${esc(W.ASK.button)}<span class="vh"> (${esc(W.newTab)})</span></a><p class="played-state" id="np-ask-state" role="status"></p><p class="np-checked">${esc(W.ASK.line)}</p></div>
 </div>
-<div id="np-all">${P.workedPanel(site.worked)}</div>
+<p id="np-all"><a class="btn" href="skills.html">${esc(W.navLook)}</a></p>
 <p class="np-out">${P.outLink(P.NINJA_URL, W.poeNinja)}</p>
 </div>`;
   return P.frame({

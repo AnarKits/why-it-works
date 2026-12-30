@@ -81,7 +81,7 @@ ${tiers}
 </div>
 ${rest.length ? `<section class="tl-tier tl-still" id="tl-still" aria-labelledby="tl-still-h"><h2 id="tl-still-h">${esc(B.still2)}</h2>
 <ul class="tcards">${rest.map(x => card(x.b, site)).join('')}</ul></section>` : ''}
-<p class="build-src"><a href="how.html#how-tiers">${esc(W.RATE.how)}</a> <a href="tiers.html">${esc(W.RATE.title)}</a> <a href="jewels.html">${esc(B.jewelsLink)}</a> <a href="patch.html">${esc(W.PATCH.title)}</a> ${P.outLink(P.NINJA_URL, W.poeNinja)}</p>
+<p class="build-src"><a href="how.html#how-tiers">${esc(W.RATE.how)}</a> ${['squire', 'magus', 'spectres'].map(k => `<a href="${esc(W.MINIONS[k].file)}">${esc(W.MINIONS[k].short)}</a>`).join(' ')} ${P.outLink(P.NINJA_URL, W.poeNinja)}</p>
 <p class="build-src">${esc(B.source(data.source.date, P.num(data.source.chars)))} ${P.outLink(data.source.url, data.source.name)}</p>
 </div>`;
   return P.frame({ title: W.title(B.title), bodyClass: 'page-builds page-tiers', comment: 'The builds people play, by tier.', main, builds: true });

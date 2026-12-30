@@ -24,8 +24,7 @@ const { skillPage } = require('./templates/skill');
 const { listPage, namePage } = require('./templates/home');
 const { itemPage } = require('./templates/item');
 const { howPage, notFoundPage } = require('./templates/pages');
-const { jewelsPage } = require('./templates/jewels');
-const { tiersPage } = require('./templates/star');
+const { rate } = require('./static/rate');
 const { minionPage, PAGES: MINION_PAGES } = require('./templates/minions');
 const { patchPage, patchTerms } = require('./templates/patch');
 const { calcPage, openBuild } = require('./templates/calc');
@@ -35,7 +34,7 @@ const W = require('./templates/words');
 
 const ROOT = path.join(__dirname, '..');
 const FILE_LIMIT = 900; // a guard against a runaway build; the private preview takes 256 files at a time, so a big change goes up in parts
-const RESERVED = new Set(['index', 'name', '404', 'assets', 'how', 'builds', 'tiers', 'jewels', 'squire', 'demon-magus', 'spectres', 'calculator', 'skills', 'items', 'patch', 'own']);
+const RESERVED = new Set(['index', 'name', '404', 'assets', 'how', 'builds', 'squire', 'demon-magus', 'spectres', 'calculator', 'skills', 'items', 'patch', 'own']);
 // Where the site lives on GitHub Pages. Only 404.html uses it: every other page's links are relative.
 const SITE_BASE = '/why-it-works/';
 const MAKERS = { skill: skillPage, item: itemPage };
@@ -156,11 +155,13 @@ function build(opts) {
 
   const others = readJson(path.join(dataDir, 'others.json')); // skills with no page, that the calculator can still start from
   // the names: a name counts as worked out here only if its page was really made
+  // the class our tree for a skill starts from, and what our build of it holds: only the list of skills shows these
+  const calcOf = readJson(path.join(dataDir, 'calc.json')), startOf = slug => { const x = calcOf[slug] || others[slug]; return x ? { cls: x.job.class, holds: x.weapon ? x.weapon[0].toUpperCase() + x.weapon.slice(1) : '' } : {}; };
   const names = namesFile.names.map(n => {
     const made = statusOf.has(n.slug);
     if (n.worked && !made && !pages.some(p => p.slug === n.slug)) warnings.push(`data/names.json calls "${n.name}" worked, but data/pages/ holds no ${n.slug}.json.`);
     const out = { name: n.name, kind: n.kind, slug: n.slug, worked: made, type: n.type || null, sub: n.sub || null };
-    out.tags = tagsOf(n, words[n.slug], bestOf(n.slug));
+    out.tags = tagsOf(n.kind === 'Skill' ? Object.assign({}, n, startOf(n.slug)) : n, words[n.slug], bestOf(n.slug));
     if (bestOf(n.slug)) out.best = bestOf(n.slug);
     else if (!made && tried.items[n.slug] && tried.items[n.slug].on) out.tried = true;
     if (made) out.status = statusOf.get(n.slug);
@@ -203,13 +204,11 @@ function build(opts) {
 
   // the builds people play, and a page for each
   const builds = readJson(path.join(dataDir, 'builds.json'));
-  const jewelRows = readJson(path.join(dataDir, 'jewels.json'));
   Object.assign(site, { builds, others, plans: readJson(path.join(dataDir, 'planner-ids.json')) });
   // what each build wears where its own page counts it, so that its card opens the Calculator in the same gear
   const jobs = path.join(__dirname, '..', 'tools', 'sums', 'builds'); site.wears = Object.fromEntries(fs.readdirSync(jobs).filter(f => f.endsWith('.json')).map(f => [f.slice(0, -5), readJson(path.join(jobs, f)).levels['65'].items]));
   write(path.join(outDir, 'builds.html'), buildsPage(builds, site));
   for (const b of builds.builds) write(path.join(outDir, hrefOf(b)), buildPage(b, builds, site, pages));
-  write(path.join(outDir, 'tiers.html'), tiersPage(ratings, pages, builds, setups));
   for (const m of MINION_PAGES) write(path.join(outDir, m.file), minionPage(m.who, setups, builds, site));
   // the calculator: its page, the engine, and what each skill starts from
   const calcDir = path.join(outDir, 'assets', 'calc'); fs.mkdirSync(calcDir);
@@ -234,9 +233,9 @@ function build(opts) {
   fs.copyFileSync(path.join(staticDir, 'patch.js'), path.join(outDir, 'assets', 'patch.js'));
   write(path.join(outDir, 'assets', 'patch-names.js'), '/* The names patch.html looks for, and the builds each is in. Made by site/build.js. */\nwindow.WIW_PATCH = ' +
     JSON.stringify({ say: W.PATCH.say, builds: Object.fromEntries(builds.builds.map(b => [b.slug, b.name])), terms: patchTerms({ names, also, builds }) }) + ';\n');
-  write(path.join(outDir, 'jewels.html'), jewelsPage(jewelRows, pages));
 
-  write(path.join(outDir, 'skills.html'), listPage(site, 'skills'));
+  const goodAt = slug => (ratings.skills[slug] && !ratings.skills[slug].skip ? rate(ratings.skills[slug]).good : []);
+  write(path.join(outDir, 'skills.html'), listPage(Object.assign({}, site, { names: names.map(n => { const w = worked.find(x => x.slug === n.slug); return Object.assign({ good: goodAt(n.slug) }, n, startOf(n.slug), w ? { lead: w.lead } : {}); }) }), 'skills'));
   write(path.join(outDir, 'items.html'), listPage(site, 'items'));
   write(path.join(outDir, 'name.html'), namePage(site));
   // "How we work it out" names how many names there are and how old the data is: all read from the data

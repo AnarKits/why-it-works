@@ -83,26 +83,15 @@ for (const page of pages) {
 
 const SETUP_PAGES = JSON.parse(fs.readFileSync(path.join(DATA, 'setup-pages.json'), 'utf8')); // the Minions you set up yourself
 
-test('build: one page for each skill file and each item file, all listed as worked out on the home page', () => {
+test('build: one page for each skill file and each item file, all listed under Look up', () => {
   const all = pages.map(p => p.slug).sort();
   assert.strictEqual(all.length, 106, 'a-hundred-six page files');
   assert.deepStrictEqual(made.built.slice().sort(), all);
   assert.deepStrictEqual(made.skipped, []);
   assert.deepStrictEqual(made.warnings, []);
-  const rows = html['skills.html'].match(/<a class="wrow" href="[^"]+"/g) || [];
-  assert.strictEqual(rows.length, pages.length + 3, 'one row in "Worked out" for each page, and the three Minions you set up yourself');
-  for (const x of ['squire', 'demon-magus', 'spectres']) assert.ok(html['skills.html'].includes(`<a class="wrow" href="${x}.html"`), x);
-  for (const p of pages) {
-    assert.ok(html[p.slug + '.html'], `${p.slug}.html was made`);
-    assert.ok(html['skills.html'].includes(`<a class="wrow" href="${p.slug}.html"`), `${p.slug} is listed as worked out on the home page`);
-    assert.ok(!html['skills.html'].includes(`href="name.html#${p.slug}"`), `${p.slug} is not also listed as not worked out`);
-  }
-  // the home page groups them by what they hit with, and sets the unique items apart
-  const groups = [...html['skills.html'].matchAll(/<h3 class="wgroup-head">([^<]*)<\/h3><ul class="wrows">(.*?)<\/ul>/gs)].map(m => [m[1], [...m[2].matchAll(/data-slug="([^"]+)"/g)].map(x => x[1])]);
-  for (const p of pages) {
-    const want = p.kind === 'item' ? 'Unique items' : `${p.mark.type[0].toUpperCase() + p.mark.type.slice(1)} skills`;
-    assert.deepStrictEqual(groups.filter(g => g[1].includes(p.slug)).map(g => g[0]), [want], p.slug);
-  }
+  for (const p of pages) { assert.ok(html[p.slug + '.html'], `${p.slug}.html was made`); const list = html[p.kind === 'item' ? 'items.html' : 'skills.html'];
+    assert.ok(list.includes(`href="${p.slug}.html"`), `${p.slug} is listed`); assert.ok(!list.includes(`href="name.html#${p.slug}"`), `${p.slug} is listed once`); }
+  assert.ok(!html['tiers.html'] && !html['jewels.html'], 'the two pages that were dropped stay dropped');
   assert.ok(html['index.html'] && html['skills.html'] && html['items.html'] && html['name.html'] && html['how.html'] && html['404.html']);
   assert.strictEqual(fs.readFileSync(path.join(OUT, '.nojekyll'), 'utf8'), '');
 });
@@ -474,20 +463,17 @@ test('names that help a skill: all of data/names.json "also" reach the site, eac
   assert.ok(!data.also.some(a => data.names.some(n => n.slug === a.slug)), 'no slug is both a name and a step');
 });
 
-test('how.html#how-sure is there, and the list of skills and every status line lead to it', () => {
+test('how.html#how-sure is there, and every status line leads to it', () => {
   assert.ok(html['how.html'].includes('<section class="how-part" id="how-sure"'), 'the part "How sure we are" carries the id');
-  assert.ok(html['skills.html'].includes('<a href="how.html#how-sure">What each status means</a>'), 'the home page links to it by name');
-  const all = JSON.parse(fs.readFileSync(path.join(DATA, 'names.json'), 'utf8')).names.length;
-  assert.ok(html['skills.html'].includes(`So far we have worked out ${pages.length} of ${all} names, and tried `), 'the home page says how many names are worked out, in figures read from the data');
   for (const p of pages.filter(q => q.kind !== 'skill')) assert.ok(html[p.slug + '.html'].includes('<a href="how.html#how-sure">'), `${p.slug}: its status leads there`);
   assert.ok(!/\blabels?\b/i.test(html['how.html'].replace(/<[^>]+>/g, ' ').replace(/aria-label/g, '')), 'how.html says "status", never "label"');
 });
 
 // ---- after the review ----
 
-test('the worked-out list: each row says what the skill does, in its page\u2019s own sentence, and what you hold', () => {
+test('the list of skills: each row says what the skill does, in its page\u2019s own sentence, and what you hold', () => {
   const rows = new Map([...html['skills.html'].matchAll(/<li data-slug="([^"]+)"[^>]*><a class="wrow".*?<\/li>/gs)].map(m => [m[1], m[0]]));
-  for (const p of pages) {
+  for (const p of pages.filter(q => q.kind === 'skill')) {
     const row = rows.get(p.slug);
     assert.ok(row.includes(`<span class="wrow-kind">${P.esc(p.lead)}</span>`), `${p.slug}: its sentence`);
     if (p.weaponWord && p.status.label === 'paper') assert.ok(row.toLowerCase().includes(`<span class="wrow-status">${p.weaponWord}</span>`), `${p.slug}: its weapon`);
@@ -532,7 +518,7 @@ test('every page links the tab icon with a relative link, the file is in the fol
   const icon = fs.readFileSync(path.join(OUT, 'assets/icon.svg'), 'utf8');
   assert.ok(icon.includes('#ffb020') && icon.includes('#a98bff') && !/<text|href|<image|<script/.test(icon), 'our own mark in its two colours, drawn and not typed, nothing fetched');
   const planner = files.filter(f => f.startsWith('planner/') && f.endsWith('.build')).length; // the trees' own files are counted by their own test
-  assert.strictEqual(files.length - planner - files.filter(f => f.startsWith('assets/calc/')).length, 24 + 3 /* patch.html, its reader and its names */ + pages.length + BUILDS.builds.length + 1, files.length + ' files');
+  assert.strictEqual(files.length - planner - files.filter(f => f.startsWith('assets/calc/')).length, 22 + 3 /* patch.html, its reader and its names */ + pages.length + BUILDS.builds.length + 1, files.length + ' files');
 });
 
 test('unique items that share a name show their base after it on the home page; every other row stays as it is', () => {
@@ -708,36 +694,18 @@ test('damage over time: its sums have no critical hits, chance to hit or cast ti
     assert.ok(!sum.links.some(l => ['crit', 'hitChance', 'time', 'hit'].includes(l.key)), page.slug);
 });
 
-test('jewels: each worked skill is there once, on the skill\u2019s own figures, and no verdict is better than its sums', () => {
-  const J = JSON.parse(fs.readFileSync(path.join(DATA, 'jewels.json'), 'utf8'));
-  const text = html['jewels.html'];
-  assert.deepStrictEqual(J.rows.map(r => r.slug).sort(), pages.filter(p => p.kind === 'skill').map(p => p.slug).sort());
-  for (const r of J.rows) {
-    assert.strictEqual(r.owned.gain, Math.round((r.owned.jewel / r.owned.plain - 1) * 100) + 0, r.slug);
-    assert.strictEqual(r.ring.gain, Math.round((r.ring.jewel / r.ring.plain - 1) * 100) + 0, r.slug);
-    if (r.ring.fresh > 0) assert.ok(new RegExp('it wins only for [^.]*' + r.name).test(text), `${r.slug}: Controlled Metamorphosis wins with the walk counted, and the page must say so`);
-    if (r.fresh.gain > 0) assert.ok(new RegExp('every skill but [^.]*' + r.name).test(text), `${r.slug}: walking to a socket wins, and the page must say so`);
-    assert.ok(text.includes(`costs ${Math.min(...J.rows.map(x => x.toSocket))} to ${Math.max(...J.rows.map(x => x.toSocket))} points`));
-    assert.ok(text.includes(`href="${r.slug}.html"`));
-  }
-  assert.ok(text.includes(`for ${J.rows.filter(r => r.owned.gain > 0).length} of the ${J.rows.length} skills`));
-});
-
 test('Snipe: what its page says of Frozen enemies is what the sums say', () => {
   const last = id => { const r = JSON.parse(fs.readFileSync(path.join(DATA, 'sums', id + '.json'), 'utf8')).levels['65'].rows; return r[r.length - 1].dps; };
   assert.ok(pages.find(p => p.slug === 'snipe').plays.note.includes('weaker, not stronger')); assert.ok(last('snipe-frozen') < last('snipe'));
 });
 
-test('the worked-out list can be narrowed by the weapon you hold, and the counts are true', () => {
-  const text = html['skills.html'];
-  const part = text.slice(text.indexOf('id="worked-tags"'), text.indexOf('<div class="wlist">'));
-  const chips = [...part.matchAll(/data-weapon="([^"]+)"[^>]*>[^<]*<span class="tag-n">(\d+)</g)].map(m => [m[1], Number(m[2])]);
-  const rows = [...text.matchAll(/<li data-slug="[^"]+" data-weapon="([^"]+)"/g)].map(m => m[1]);
-  assert.ok(chips.length > 5);
-  chips.forEach(([k, n]) => assert.strictEqual(rows.filter(r => r === k).length, n, k));
-  assert.strictEqual(chips.reduce((a, c) => a + c[1], 0), rows.length, 'a weapon with no tag');
+test('the list of skills asks your class first, then what you hold, and the rest stands folded', () => {
+  const text = html['skills.html'], O = JSON.parse(fs.readFileSync(path.join(DATA, 'others.json'), 'utf8')), all = Object.assign({}, O, CALC);
+  const heads = [...text.matchAll(/<div class="tag-row"><span class="tag-label">([^<]+)</g)].map(m => m[1]); assert.deepStrictEqual(heads.slice(0, 2), ['Class', 'What you hold']);
+  assert.ok(text.indexOf('<details class="tag-more">') < text.indexOf('>Damage</span>'), 'the other tags are folded away');
+  const chips = [...text.matchAll(/data-tag="class ([^"]+)" data-one="class"[^>]*>[^<]*<span class="tag-n">(\d+)</g)].map(m => [m[1], +m[2]]); assert.strictEqual(chips.length, 10);
+  chips.forEach(([c, n]) => assert.strictEqual(Object.values(all).filter(x => x.job.class === c).length, n, c)); assert.strictEqual(chips.reduce((a, c) => a + c[1], 0), Object.keys(all).length);
 });
-
 test('attributes: every skill page says what the weapon and gems ask for, and what is left for gear adds up', () => {
   for (const f of fs.readdirSync(path.join(ROOT, 'data', 'pages'))) {
     const page = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'pages', f), 'utf8'));
@@ -980,7 +948,6 @@ test('skills: five scores from 0 to 10, no tier, and one that is only easy and s
     assert.ok(!('tier' in r) && !html[slug + '.html'].includes('tier-link') && !/class="tier"/.test(html[slug + '.html']), `${slug}: a skill has no tier`);
     assert.ok(Math.abs(r.fight - (three.reduce((a, b) => a + b, 0) + Math.min(...three)) / 4) < 0.006, slug);
   }
-  assert.ok(!/class="tier"/.test(html['tiers.html']) && !html['tiers.html'].includes('tl-letter'));
 });
 test('builds: the scores are counted from the signs, and only mapping, bossing and survival make a tier', () => {
   const S = JSON.parse(JSON.stringify(PLAY.builds['greatsword-master-at-arms']));
@@ -1016,8 +983,7 @@ test('skills: every score rests on the skill\u2019s own full tree, and one with 
   for (const [slug, e] of Object.entries(RATINGS.skills)) {
     const tree = JSON.parse(fs.readFileSync(path.join(DATA, 'sums', 'tree', slug + '.json'), 'utf8'));
     e.plans.forEach((p, i) => { assert.ok(Math.abs(p.d - tree.plans[i].figures.d) < 0.06, slug); assert.strictEqual(p.alive, Math.round(tree.plans[i].alive), slug); });
-    const page = html[slug + '.html'], list = html['tiers.html'];
-    assert.ok(list.includes(`href="${slug}.html`), `${slug} is not on the tier list`);
+    const page = html[slug + '.html'];
     if (e.skip) { assert.ok(page.includes(P.esc(e.skip)), slug); continue; }
     const r = RATE.rate(e);
     assert.ok(page.includes(`Mapping ${r.scores.map}, Bossing ${r.scores.boss}, Survival ${r.scores.alive}, Moving ${r.scores.move}, Ease ${r.scores.ease}.`), `${slug}: the star`);
@@ -1048,11 +1014,11 @@ test('tiers: Mana for damage over time is paid when it runs out, not on every ca
   assert.ok(n >= 3);
 });
 
-test('tiers: a skill below A that is strong at one thing says so on its card and its page', () => {
+test('tiers: a skill below A that is strong at one thing says so in the list and on its page', () => {
   const say = { boss: 'Good for bosses', map: 'Good for maps' };
   let n = 0;
-  for (const [slug, , r] of rated) for (const g of r.good) { n++; assert.ok(html[slug + '.html'].includes(say[g]), slug); }
-  assert.ok(n > 0 && html['tiers.html'].includes(say.boss));
+  for (const [slug, , r] of rated) for (const g of r.good) { n++; assert.ok(html[slug + '.html'].includes(say[g]), slug); assert.ok(new RegExp(`<li data-slug="${slug}"(?:(?!</li>).)*${say[g]}`).test(html['skills.html']), slug); }
+  assert.ok(n > 0 && html['skills.html'].includes(say.boss) && html['skills.html'].includes(say.map));
   for (const [slug, , r] of rated) if (['S+', 'S', 'A'].includes(r.tier)) assert.strictEqual(r.good.length, 0, slug);
 });
 
@@ -1142,12 +1108,6 @@ test('Minions you set up: a Spectre is listed only with a place to find it and a
   for (const f of ['squire.html', 'demon-magus.html']) assert.ok(html[f].includes('An estimate, not a sum') && html[f].includes(P.esc(W.MINIONS.sureHead)), f);
 });
 
-test('popularity: a skill that people\u2019s builds use says so on its card, and comes before the ones none use', () => {
-  const list = html['tiers.html'], cards = [...list.slice(list.indexOf('id="tl-tiers"')).matchAll(/<li class="tcard"[\s\S]*?<\/li>/g)].map(m => m[0]);
-  const used = c => /class="tcard-sub tcard-played"/.test(c), first = cards.findIndex(c => !used(c));
-  assert.ok(first > 5 && cards.slice(first).every(c => !used(c)));
-});
-
 test('search: the squire, the Demon Magus and Spectres are found, and lead to their place', () => {
   for (const p of P.PLACES) assert.ok(html[p.href], p.name);
 });
@@ -1155,8 +1115,8 @@ test('search: the squire, the Demon Magus and Spectres are found, and lead to th
 test('a page speaks of the skill you opened: none of the three Minions is named on another\u2019s page, and no page points at another one\u2019s making', () => {
   const words = { 'squire.html': /squire/i, 'demon-magus.html': /demon magus/i, 'spectres.html': /spectre/i }, text = f => (/<main[\s\S]*<\/main>/.exec(html[f]) || [html[f]])[0].replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ');
   for (const f of Object.keys(words)) for (const g of Object.keys(words)) assert.strictEqual(words[g].test(text(f)), f === g, `${g} on ${f}`);
-  // the list of every worked page belongs to a wrong address, not to a name we know
-  assert.ok(/<div id="np-all">/.test(html['name.html']) && fs.readFileSync(path.join(OUT, 'assets/app.js'), 'utf8').includes("$('#np-all').hidden = !!n;"));
+  // the way back to the lists belongs to a wrong address, not to a name we know
+  assert.ok(/<p id="np-all">/.test(html['name.html']) && fs.readFileSync(path.join(OUT, 'assets/app.js'), 'utf8').includes("$('#np-all').hidden = !!n;"));
   for (const f of Object.keys(html)) { const name = f.replace('.html', ''); if (!RATINGS.skills[name]) continue; assert.ok(!/page was gone over|squire|demon magus|spectre/i.test(text(f)), f); }
 });
 
@@ -1901,7 +1861,8 @@ const TREE = JSON.parse(fs.readFileSync(path.join(DATA, 'tree-map.json'), 'utf8'
 
 test('the site opens on the tree with the logo and the pages, and no search box', () => {
   const page = html['index.html']; assert.ok(!/id="q"/.test(page)); assert.ok(page.includes('id="c-logo"') && page.includes('id="c-who"') && page.includes('class="calc is-bare"'));
-  for (const f of ['builds', 'skills', 'items', 'patch', 'how']) assert.match(page, new RegExp(`<nav class="bar-nav"[^>]*>.*href="${f}\\.html"`), f);
+  for (const [f, text] of Object.entries(html)) { const to = part => [...part.matchAll(/href="([^"]+)"/g)].map(m => m[1].split('/').pop().replace('why-it-works', 'source'));
+    assert.deepStrictEqual(to(text.match(/<nav class="bar-nav".*?<\/nav>/)[0]), ['index.html', 'builds.html', 'skills.html'], f); assert.deepStrictEqual(to(text.match(/<p class="foot-links">.*?<\/p>/)[0]), ['patch.html', 'how.html', 'source'], f); }
   for (const [f, text] of Object.entries(html)) assert.ok((text.match(/<nav class="bar-nav".*?<\/nav>/)[0].match(/aria-current/g) || []).length <= 1, f);
 });
 

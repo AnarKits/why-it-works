@@ -173,6 +173,13 @@ it('an item you already wear is not offered again', async () => {
   await v.p.waitForSelector('#c-weigh button.btn', { state: 'attached' }); await v.p.evaluate(() => document.querySelector('#c-weigh button.btn').click()); await v.p.waitForFunction(() => /You wear this/.test(document.getElementById('c-weigh').textContent), null, { timeout: 20000 }); assert.deepStrictEqual(v.wrong, []); await v.end();
 });
 
+it('a Witch presses her class and sees her 21 skills, with only the weapons she has skills for', async () => {
+  const v = await visit('skills.html'), rows = () => v.p.evaluate(() => Array.from(document.querySelectorAll('.tl-rows li')).filter(l => l.offsetParent).length); assert.strictEqual(await rows(), 0, 'nothing is poured out before you choose');
+  await v.p.click('[data-tag="class Witch"]'); assert.strictEqual(await rows(), 21); assert.deepStrictEqual(await v.p.evaluate(() => Array.from(document.querySelectorAll('[data-one="holds"]')).filter(c => c.offsetParent).map(c => c.dataset.tag)), ['holds Sceptre', 'holds Staff']);
+  await v.p.click('[data-tag="class Monk"]'); assert.strictEqual(await rows(), 19, 'another class takes its place'); await v.p.reload(); assert.strictEqual(await rows(), 19, 'and the address keeps it');
+  await v.p.click('.look a[href="items.html"]'); await v.p.waitForURL(/items\.html/); assert.match(await v.p.textContent('.bar-nav [aria-current]'), /Look up/); assert.deepStrictEqual(v.wrong, []); await v.end();
+});
+
 it('the menu never runs under the search box', async () => {
   const v = await visit('spectres.html'); for (const w of [390, 720, 900, 960, 1024, 1100, 1240, 1280, 1440]) { await v.p.setViewportSize({ width: w, height: 800 }); const [a, b, wide] = await v.p.evaluate(() => { const l = Array.from(document.querySelectorAll('.bar-nav a')).pop().getBoundingClientRect(), s = document.querySelector('.bar .search').getBoundingClientRect(); return [l, s, document.documentElement.scrollWidth].map(x => (x.right ? { l: x.left, r: x.right, t: x.top, b: x.bottom } : x)); }); assert.ok(a.r <= b.l || a.t >= b.b || a.b <= b.t, `${w}: ${JSON.stringify([a, b])}`); assert.ok(wide <= w, w + ' wide: ' + wide); } await v.end();
 });

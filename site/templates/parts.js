@@ -358,12 +358,12 @@ const SCRIPT_WORDS = {
   askTitle: W.ASK.title('{name}'), askOpened: W.ASK.opened, titleNoName: W.titleNoName,
   kindSupport: W.kindSupport, kindPassive: W.kindPassive, stepOnPage: W.stepOnPage,
   usedOnePre: W.usedOnePre, usedOneLink: W.usedOneLink, usedManyPre: W.usedManyPre, usedEach: W.usedEach, usedAnd: W.usedAnd,
-  tried: { toJewels: W.TRIED.toJewels, rest: W.TRIED.rest, best: W.TRIED.best('{n}'), small: W.TRIED.small, up: W.TRIED.up, upAll: W.TRIED.upAll, calc: W.TRIED.calc, upOne: W.TRIED.upOne, no: W.TRIED.no, noUnread: W.TRIED.noUnread, basis: W.TRIED.basis, basisSkill: W.TRIED.basisSkill, basisWeapon: W.TRIED.basisWeapon, early: W.TRIED.early, low: W.TRIED.low, lowOne: W.TRIED.lowOne, noLow: W.TRIED.noLow, grants: W.TRIED.grants, grantsMore: W.TRIED.grantsMore, unread: W.TRIED.unread, why: W.TRIED.why },
+  tried: { toCalc: W.CALC.est.open, rest: W.TRIED.rest, best: W.TRIED.best('{n}'), small: W.TRIED.small, up: W.TRIED.up, upAll: W.TRIED.upAll, calc: W.TRIED.calc, upOne: W.TRIED.upOne, no: W.TRIED.no, noUnread: W.TRIED.noUnread, basis: W.TRIED.basis, basisSkill: W.TRIED.basisSkill, basisWeapon: W.TRIED.basisWeapon, early: W.TRIED.early, low: W.TRIED.low, lowOne: W.TRIED.lowOne, noLow: W.TRIED.noLow, grants: W.TRIED.grants, grantsMore: W.TRIED.grantsMore, unread: W.TRIED.unread, why: W.TRIED.why },
   usedWearPre: W.usedWearPre, usedWearLink: W.usedWearLink,
 };
 
 // the pages one step in: which part of the site they belong to, lit in the bar
-const IN = { 'page-skill': 'skills', 'page-item': 'items', 'page-build': 'builds', 'page-builds page-minions': 'builds', 'page-builds page-tiers': 'builds' };
+const IN = { 'page-skill': 'skills', 'page-item': 'skills', 'page-name': 'skills', 'page-build': 'builds', 'page-builds page-minions': 'builds' };
 // o: {title, bodyClass, main, comment, scripts: [paths], home: true on the home page, how: true on
 // "How we work it out", base: what every in-site address starts with ('' everywhere but 404.html)}
 function frame(o) {
@@ -392,7 +392,7 @@ ${scripts}
 <header class="bar">
 <div class="wrap bar-in">
 <a class="site-name" href="${esc(base)}index.html"${o.calc ? ' aria-current="page"' : ''}>${logo('site-mark', 34)}<span class="site-word"><small><i>A</i>nar<b>K</b>it’s</small> Respe<b>K</b>it</span></a>
-<nav class="bar-nav" aria-label="${esc(W.navName)}">${[['index', W.CALC.title, o.calc], ['builds', W.BUILDS.title, o.builds], ['skills', W.navSkills, o.skills], ['items', W.navItems, o.items], ['patch', W.PATCH.title, o.patch], ['how', W.HOW.title, o.how]].map(([f, t, on]) => `<a href="${esc(base)}${f}.html"${on ? ' aria-current="page"' : IN[o.bodyClass] === f ? ' aria-current="true"' : ''}>${esc(t)}</a>`).join('')}</nav>
+<nav class="bar-nav" aria-label="${esc(W.navName)}">${[['index', W.CALC.title, o.calc], ['builds', W.BUILDS.title, o.builds], ['skills', W.navLook, o.skills || o.items]].map(([f, t, on]) => `<a href="${esc(base)}${f}.html"${on ? ' aria-current="page"' : IN[o.bodyClass] === f ? ' aria-current="true"' : ''}>${esc(t)}</a>`).join('')}</nav>
 ${o.calc ? '' : `<form class="search" role="search" action="${esc(base)}skills.html" method="get"${o.home ? ' data-home="1"' : ''}>
 <label class="vh" for="q">${esc(W.searchName)}</label>
 <div class="search-box">
@@ -410,53 +410,11 @@ ${o.main}
 <footer class="wrap foot">
 <p class="foot-notice">${esc(W.footer)}</p>
 <p>${esc(W.credit)}</p>
-<p class="foot-links"><a href="${esc(base)}tiers.html">${esc(W.RATE.title)}</a> <a href="${esc(base)}builds.html">${esc(W.BUILDS.link)}</a> <a href="${esc(base)}index.html">${esc(W.CALC.title)}</a> <a href="${esc(base)}patch.html">${esc(W.PATCH.title)}</a> <a href="${esc(base)}how.html">${esc(W.HOW.title)}</a> ${outLink(SOURCE_URL, W.source)}</p>
+<p class="foot-links">${[['patch', W.PATCH.title, o.patch], ['how', W.HOW.title, o.how]].map(([f, t, on]) => `<a href="${esc(base)}${f}.html"${on ? ' aria-current="page"' : ''}>${esc(t)}</a>`).join(' ')} ${outLink(SOURCE_URL, W.source)}</p>
 </footer>
 </body>
 </html>
 `;
-}
-
-// The rows of the "Worked out" list, as on the home page: each whole row is a link to the page.
-const weaponOf = w => (w.weapon || '').replace(/^./, c => c.toUpperCase());
-
-function workedRows(worked, base) {
-  return worked.map(w => {
-    const item = w.kind === W.kindItem;
-    return `<li data-slug="${esc(w.slug)}"${w.weapon ? ` data-weapon="${esc(weaponOf(w))}"` : ''}><a class="wrow" href="${esc((base || '') + w.slug)}.html">` +
-      `<span class="wrow-mark">${item ? mark('item', { unique: true }) : mark('gem', { type: w.type })}</span>` +
-      `<span class="wrow-name${item ? ' is-unique' : ''}">${esc(w.name)}</span>` +
-      `<span class="wrow-kind">${esc(w.lead)}</span>` +
-      // what you hold; or the status, on the few rows where it differs (the line above the list says the rest)
-      `<span class="wrow-status">${esc(w.status === 'paper' ? weaponOf(w) : statusLabel(w.status))}</span></a></li>`;
-  }).join('');
-}
-
-// Skills by what they hit with, then the items. A group with no rows left after a search hides itself (app.css).
-function workedGroups(worked, base) {
-  const skills = worked.filter(w => w.kind === W.kindSkill);
-  const groups = W.damageOrder.map(t => [W.damageHead(t), skills.filter(w => w.type === t.toLowerCase())]);
-  groups.push([W.itemsHead, worked.filter(w => w.kind === W.kindItem)]);
-  const missed = worked.length - groups.reduce((n, g) => n + g[1].length, 0);
-  if (missed) throw new Error(`${missed} worked-out names have no damage type to be listed under`);
-  const minions = `<div class="wgroup" id="worked-minions"><h3 class="wgroup-head">${esc(W.MINIONS.title)}</h3><p class="panel-line">${esc(W.MINIONS.homeLine)}</p><ul class="wrows">${PLACES.map(p => `<li data-slug="${esc(p.slug)}"><a class="wrow" href="${esc((base || '') + p.href)}"><span class="wrow-mark">${mark('gem', { type: null })}</span><span class="wrow-name">${esc(p.name)}</span><span class="wrow-kind">${esc(W.MINIONS[p.slug].lead)}</span></a></li>`).join('')}</ul></div>`;
-  return groups.filter(g => g[1].length).map(([head, list]) => `<div class="wgroup"><h3 class="wgroup-head">${esc(head)}</h3><ul class="wrows">${workedRows(list, base)}</ul></div>`).join('\n') + (base === '' ? '\n' + minions : '');
-}
-
-// The weapons the worked skills are held with, as tags: one at a time. Shown by script, as the other tags are.
-function weaponTags(worked) {
-  const count = new Map();
-  worked.forEach(w => { if (w.weapon) count.set(weaponOf(w), (count.get(weaponOf(w)) || 0) + 1); });
-  const chips = [...count.keys()].sort().map(k => `<button type="button" class="tag" data-weapon="${esc(k)}" aria-pressed="false">${esc(k)} <span class="tag-n">${count.get(k)}</span></button>`).join('');
-  return `<div class="tags" id="worked-tags" hidden><div class="tag-row"><span class="tag-label">${esc(W.weaponTags)}</span><div class="tag-set" role="group" aria-label="${esc(W.weaponTags)}">${chips}</div></div></div>`;
-}
-
-function workedPanel(worked, base, tags) {
-  return `<section class="panel" id="worked" aria-labelledby="worked-h">
-<header class="panel-head"><h2 id="worked-h">${esc(W.worked)}</h2><span class="panel-note" id="worked-n">${worked.length}</span></header>
-<p class="panel-line">${esc(W.workedLine)} <a href="${esc(base || '')}how.html#how-sure">${esc(W.whatStatusMeans)}</a></p>
-${tags ? weaponTags(worked) + '\n' : ''}<div class="wlist">${workedGroups(worked, base)}</div>
-</section>`;
 }
 
 // names a player may search for that have a place on a page of their own kind, not a page each
@@ -467,6 +425,6 @@ const cards = ctx => ctx.used.size ? `<div class="cards" hidden>\n${[...ctx.used
 
 module.exports = {
   cards, PLACES, esc, num, dmg, dec, lasts, date, spent, slug, statusLabel, statusLine, mark, markForStep, shapeForCard, markedName, rich, plain,
-  wordingCard, bandFor, tape, sumNote, notWorkedPanel, outLink, frame, workedRows, workedPanel, SOURCE_URL, NINJA_URL,
+  wordingCard, bandFor, tape, sumNote, notWorkedPanel, outLink, frame, SOURCE_URL, NINJA_URL,
   ISSUES_URL, statusNote, playedLink, playedTemplate,
 };
