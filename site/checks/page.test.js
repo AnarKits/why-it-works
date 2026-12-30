@@ -1,0 +1,74 @@
+/*
+  page.test.js: opens the finished calculator in a real browser and uses it, so that a redesign can't break it while every other test passes.
+  It checks what the page does and the figures it shows, never how it looks. Run it after a build:  node --test site/checks/page.test.js
+  It needs Playwright and Chromium. Without them it says it was skipped, which is not a pass.
+*/
+'use strict';
+
+const test = require('node:test'), assert = require('node:assert'), fs = require('fs'), path = require('path'), http = require('http'), os = require('os');
+const ROOT = path.join(__dirname, '..', '..'), DOCS = path.join(ROOT, 'docs');
+let play = null; try { play = require('playwright'); } catch (e) { /* said below */ }
+const TYPE = { html: 'text/html', js: 'text/javascript', mjs: 'text/javascript', css: 'text/css', svg: 'image/svg+xml', json: 'application/json', wasm: 'application/wasm', woff2: 'font/woff2' };
+
+let server, browser, base;
+test.before(async () => {
+  if (!play) return;
+  server = http.createServer((q, r) => fs.readFile(path.join(DOCS, decodeURIComponent(q.url.split(/[?#]/)[0]).replace(/\/$/, '/index.html')), (e, d) => { if (e) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': TYPE[q.url.split(/[?#]/)[0].split('.').pop()] || 'text/html', 'cache-control': 'no-store' }); r.end(d); }));
+  await new Promise(y => server.listen(0, '127.0.0.1', y)); base = `http://127.0.0.1:${server.address().port}/`; browser = await play.chromium.launch();
+});
+test.after(async () => { if (browser) await browser.close(); if (server) server.close(); });
+
+// one visitor, with a page of their own. Anything the page throws fails the test
+const LONG = 90000;
+async function visit(at, size) {
+  const c = await browser.newContext({ viewport: size || { width: 1280, height: 900 }, acceptDownloads: true }), p = await c.newPage(), wrong = []; p.on('pageerror', e => wrong.push(e.message)); p.setDefaultTimeout(LONG); await p.goto(base + (at || 'index.html'));
+  const V = {
+    p, wrong, end: () => c.close(),
+    // the build is on the page and nothing you asked for is still being worked out
+    ready: name => p.waitForFunction(n => { const b = document.getElementById('calc'); return b.classList.contains('is-open') && !b.classList.contains('is-busy') && (!n || document.getElementById('c-name').textContent === n) && document.querySelector('#c-figs').textContent.trim(); }, name, { timeout: LONG }),
+    says: () => p.evaluate(() => ({ name: document.getElementById('c-name').textContent, who: document.getElementById('c-who').value, level: document.getElementById('c-level').value, damage: ((document.getElementById('c-bar').textContent.match(/[\d,]{3,}/) || [])[0] || ''), points: document.getElementById('c-pass-n').textContent, hash: location.hash })),
+    open: async (hash, name) => { await p.evaluate(h => { location.hash = h; }, hash); await V.ready(name); },
+    undo: async name => { assert.ok(await p.isVisible('#c-undo'), 'there is an Undo to press'); await p.click('#c-undo'); await V.ready(name); }
+  };
+  return V;
+}
+const it = (name, f) => test(name, { skip: play ? false : 'Playwright is not installed here', timeout: 170000, concurrency: false }, f);
+const CODE = () => fs.readFileSync(path.join(ROOT, 'site', 'test', 'own-character.xml'), 'utf8');
+
+it('the calculator still gives the figures it gave, and a link brings the same build back', async () => {
+  const v = await visit('index.html#lightning-arrow~41.'); await v.ready('Lightning Arrow'); const a = await v.says();
+  assert.strictEqual(a.damage, '911', 'Lightning Arrow at level 41'); assert.strictEqual(a.level, '41');
+  await v.p.click('#c-pass-on .own-act'); await v.ready(); const b = await v.says(); assert.notStrictEqual(b.damage, a.damage, 'a passive given back changes the damage'); assert.notStrictEqual(b.hash, a.hash);
+  await v.p.reload(); await v.ready(); assert.deepStrictEqual(await v.says(), b, 'the link holds the change');
+  assert.deepStrictEqual(v.wrong, []); await v.end();
+});
+
+it('another class, and Undo brings the first one back with every point', async () => {
+  const v = await visit('index.html#lightning-arrow'); await v.ready('Lightning Arrow'); const a = await v.says(), to = await v.p.evaluate(() => Array.from(document.querySelectorAll('#c-who option')).find(o => /^Witch\|/.test(o.value)).value);
+  await v.p.selectOption('#c-who', to); await v.p.waitForFunction(t => document.getElementById('c-who').value === t && !document.getElementById('calc').classList.contains('is-busy'), to); const b = await v.says(); assert.notStrictEqual(b.damage, a.damage);
+  await v.undo('Lightning Arrow'); assert.deepStrictEqual(await v.says(), a); assert.deepStrictEqual(v.wrong, []); await v.end();
+});
+
+it('a pasted character takes the place of a build, and Undo brings the build back', async () => {
+  const v = await visit('index.html#lightning-arrow~41.'); await v.ready('Lightning Arrow'); await v.p.click('#c-pass-on .own-act'); await v.ready(); const a = await v.says();
+  await v.p.evaluate(t => { document.getElementById('c-code').value = t; document.getElementById('c-load').click(); }, CODE()); await v.p.waitForFunction(() => !document.getElementById('c-own').hidden); await v.ready(); const b = await v.says(); assert.notStrictEqual(b.name + b.damage, a.name + a.damage);
+  await v.undo(a.name); assert.deepStrictEqual(await v.says(), a);
+  await v.undo(a.name); assert.strictEqual((await v.says()).damage, '911', 'and the steps before it are still there'); assert.deepStrictEqual(v.wrong, []); await v.end();
+});
+
+it('a skill chosen beside a pasted character, and Undo brings the character back', async () => {
+  const v = await visit(); await v.p.waitForFunction(() => document.querySelector('#c-who option[value^="Witch"]')); await v.p.evaluate(t => { document.getElementById('c-code').value = t; document.getElementById('c-load').click(); }, CODE()); await v.ready(); const a = await v.says();
+  await v.p.evaluate(() => { document.querySelector('#c-doors a[href$="#ice-shot"]').click(); }); await v.ready('Ice Shot');
+  await v.undo(a.name); assert.deepStrictEqual(await v.says(), a); assert.ok(!(await v.p.evaluate(() => document.getElementById('c-own').hidden)), 'its own skills are there to choose from'); assert.deepStrictEqual(v.wrong, []); await v.end();
+});
+
+it('the link to the page you are on leaves the build alone', async () => {
+  const v = await visit('index.html#lightning-arrow~41.'); await v.ready('Lightning Arrow'); const a = await v.says();
+  await v.p.click('.bar-nav a[href="index.html"]'); await v.p.waitForTimeout(600); await v.ready('Lightning Arrow'); assert.deepStrictEqual(await v.says(), a);
+  await v.p.click('.bar-nav a[href="builds.html"]'); await v.p.waitForURL(/builds\.html/); await v.p.click('.bar-nav a[href^="index.html"]'); await v.ready('Lightning Arrow'); assert.deepStrictEqual(await v.says(), a, 'and from another page it comes back to it'); assert.deepStrictEqual(v.wrong, []); await v.end();
+});
+
+it('the file we make for the game opens here again, at its own level', async () => {
+  const v = await visit('index.html#lightning-arrow~41.'); await v.ready('Lightning Arrow'); const [d] = await Promise.all([v.p.waitForEvent('download'), v.p.evaluate(() => document.getElementById('c-game').click())]), f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'respekit-')), 'one.build'); await d.saveAs(f); await v.ready();
+  await v.p.setInputFiles('#c-file-in', f); await v.p.waitForFunction(() => !document.getElementById('c-own').hidden, null, { timeout: 60000 }); await v.ready(); const s = await v.p.evaluate(() => ({ says: document.getElementById('c-state').textContent, who: document.getElementById('c-who').value })); assert.match(s.says, /41/); assert.match(s.who, /^Ranger/); fs.rmSync(path.dirname(f), { recursive: true }); assert.deepStrictEqual(v.wrong, []); await v.end();
+});

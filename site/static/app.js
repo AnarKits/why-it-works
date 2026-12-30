@@ -29,6 +29,14 @@
   var phone = window.matchMedia('(max-width: 719px)');
   var wide = window.matchMedia('(min-width: 1080px)');
 
+  // the way back to the build you had open in this tab
+  function backToBuild() {
+    var at = '';
+    try { at = window.sessionStorage.getItem('wiw-at') || ''; } catch (e) { at = ''; }
+    if (!/^#[a-z0-9-]+(~[A-Za-z0-9_.-]*)?$/.test(at)) return;
+    $$('.bar-nav a[href$="index.html"]:not([aria-current="page"])').forEach(function (a) { a.href = a.getAttribute('href') + at; });
+  }
+
   function $(sel, from) { return (from || doc).querySelector(sel); }
   function $$(sel, from) { return Array.prototype.slice.call((from || doc).querySelectorAll(sel)); }
   function el(tag, cls, text) {
@@ -1136,6 +1144,7 @@
     setUpCards();
     setUpNamePage();
     setUpBar();
+    backToBuild();
   }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', start); else start();
 })();

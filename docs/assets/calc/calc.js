@@ -77,8 +77,10 @@
     } catch (e) { return null; }
   }
   const where = () => { const m = /^#?([a-z0-9-]*)(?:~(.*))?$/.exec(location.hash) || []; return { slug: m[1] || '', code: m[2] || (m[1] ? '65.' : '') }; }; // a link that names no level means 65
+  // the other pages' link to the calculator comes back to it, for as long as this tab is open
+  const hold = () => { try { sessionStorage.setItem('wiw-at', shown); } catch (e) { /* then it opens empty */ } };
   let shown = '', going = '', goal = 0; // going: the skill being worked out, until it stands. goal: the level it is worked out for
-  async function address(b) { const c = await code(b); shown = b.mine ? '' : '#' + b.slug + (c ? '~' + c : ''); if (location.hash !== shown) history.replaceState(null, '', shown || location.pathname + location.search); }
+  async function address(b) { const c = await code(b); shown = b.mine ? '' : '#' + b.slug + (c ? '~' + c : ''); if (location.hash !== shown) history.replaceState(null, '', shown || location.pathname + location.search); hold(); }
 
   // ---------- one build ----------
   const family = n => n.replace(/ (I|II|III|IV|V)$/, '');
@@ -120,7 +122,11 @@
     }
   }
   const later = (slug, code2, carry) => { if (!skills || !skills[slug]) return; if (busy) { waitingFor = { slug, code: code2, carry }; halt = true; } else choose(slug, code2, '', carry); };
-  function open(b) { at = b; draft = null; mode(); $('c-other').hidden = false; $('c-start').hidden = true; $('c-other').setAttribute('aria-expanded', 'false'); clear(); }
+  const steps = b => b.past.length || b.before; // what Undo has to go back to
+  // one build opened over another remembers it, whole, so that Undo can bring it back. A few of them are kept
+  function open(b, back) {
+    const was = cur(); if (!back && was && was !== b && !was.preview && (was.touched || was.mine || !was.draft || setOf(was).length || was.ascs.length)) { b.before = was; let k = b; for (let n = 0; k && n < 6; n++) k = k.before; if (k) k.before = null; }
+    at = b; draft = null; mode(); $('c-other').hidden = false; $('c-start').hidden = true; $('c-other').setAttribute('aria-expanded', 'false'); clear(); }
 
   let home = null; // the full tree you had at level 65, while you look at a lower level. Starting again or changing skill lets go of it
   function choose(slug, packed, note, carry) {
@@ -162,7 +168,8 @@
   // a build file of the game's own Build Planner: a plan, not a character. The engine makes one of it, with the ordinary gear of our own skill it matches, since the file holds none
   async function fromPlan(text) {
     let p = null; try { p = text.length <= 2e6 ? JSON.parse(text) : null; } catch (e) { /* said below */ } const slim = (x, deep) => (typeof x === 'string' ? x : x && typeof x === 'object' && typeof x.id === 'string' ? { id: x.id, weapon_set: x.weapon_set === 1 || x.weapon_set === 2 ? x.weapon_set : undefined, additional_text: typeof x.additional_text === 'string' ? x.additional_text.slice(0, 2000) : undefined, level_interval: Array.isArray(x.level_interval) ? x.level_interval.slice(0, 2).map(Number) : typeof x.level_interval === 'number' ? x.level_interval : undefined, support_skills: deep && Array.isArray(x.support_skills) ? x.support_skills.slice(0, 12).map(y => slim(y)).filter(Boolean) : undefined } : null), rows = k => (p && Array.isArray(p[k]) ? p[k].slice(0, 3000).map(x => slim(x, true)).filter(Boolean) : []) /* only what the format has, one level deep */, plan = p && typeof p === 'object' && { ascendancy: typeof p.ascendancy === 'string' ? p.ascendancy : undefined, passives: rows('passives'), skills: rows('skills').slice(0, 60) }; if (!plan || !plan.passives.length && !plan.skills.length) return { bad: C.planBad };
-    boot(); state(C.mineReading); if (!at) await send({ job: skills['ice-shot'].job, level: 65 }); const l = await ask({ cmd: 'planlook', plan }), named = p.author === C.gameBy && typeof p.name === 'string' && /level (\d{1,3})$/.exec(p.name), ours = named && whole(+named[1], 1, 100); // our own file says its level in its name: below 65 not every point is spent, and a jewel can hold up more than a level has if (ours) l.level = +named[1]; const all = list(l.skills), may = list(l.classes); if (!all.length) return { bad: C.planNone };
+    boot(); state(C.mineReading); if (!at) await send({ job: skills['ice-shot'].job, level: 65 }); const l = await ask({ cmd: 'planlook', plan }), named = p.author === C.gameBy && typeof p.name === 'string' && /level (\d{1,3})$/.exec(p.name), ours = named && whole(+named[1], 1, 100); // our own file says its level in its name: below 65 not every point is spent, and a jewel can hold up more than a level has
+    if (ours) l.level = +named[1]; const all = list(l.skills), may = list(l.classes); if (!all.length) return { bad: C.planNone };
     const known2 = all.map((s, i) => ({ i, n: s.n, x: Object.values(skills).find(x => x.name === s.name) })), like = known2.filter(k => k.x).sort((a, b) => b.n - a.n || a.i - b.i)[0], main = like ? like.i : 0, cls = like && (may.indexOf(like.x.job.class) >= 0 || !may.length) ? like.x.job.class : may[0]; if (!cls) return { bad: C.planBad };
     const r = await ask({ cmd: 'planread', plan, level: l.level, like: like ? like.x.job : null, main: main + 1, class: cls }); if (!r.xml) return { bad: C.planBad }; const name = typeof p.name === 'string' ? p.name.replace(/[<>{}\u0000-\u001f\u200b-\u200f\u2028-\u202e]/g, '').slice(0, 80).trim() : '';
     return { xml: r.xml, like: like && like.x.job, points: l.points, near: ours && l.level < 65, plan: marked(list(r.mods).filter(t => !STAND.resist.test(t)).concat(RESIST)), far: !!(like && like.x.far), note: [say(ours ? C.planOurs : name ? C.planNote : C.planNoteBare, { name, lv: l.level, n: l.points }), like ? '' : say(C.planNoGear, { name: all[0].name }), l.unknown ? say(l.unknown === 1 ? C.planLeft1 : C.planLeft, { n: l.unknown }) : ''].filter(Boolean).join(' ') };
@@ -192,6 +199,7 @@
     const s = mainOf(o) || o.skills[0]; b.x.name = s.name; b.x.main = $('c-own-skill').value = pick(s);
   }
   const pick = s => [s.g, s.k, s.p].filter(Boolean).join('.'), mainOf = o => o.skills.find(k => k.g === o.main && k.k === (o.part || 1) && (!k.p || k.p === o.hit)); // one skill can hold several hits, and each is counted on its own
+  const options = b => { const u = $('c-own-skill'); u.textContent = ''; b.o.skills.forEach(s => u.appendChild(new Option(s.name + (s.label && s.label !== s.name ? ': ' + s.label : ''), pick(s)))); if (b.x) u.value = b.x.main; };
   const mind = o => Object.assign(o, { skills: list(o.skills), gems: list(o.gems), ids: list(o.ids), items: Array.isArray(o.items) ? {} : o.items || {} });
   function load(text, lines, turned) {
     if (busy) return; if (!text.trim()) return state(C.mineEmpty);
@@ -204,7 +212,7 @@
         const was = at; worker.terminate(); worker = null; waiting.clear(); if (!was) return state(C.mineBad); state(C.mineReading); try { boot(); await again(was); } catch (e2) { gone(); } return state(C.mineBad);
       }
       const o = mind(hello.own); if (!o.skills.length) { if (at) await again(at).catch(gone); return state(C.mineNone); }
-      web = null; sent = ''; touched.clear(); const u = $('c-own-skill'); u.textContent = ''; o.skills.forEach(s => u.appendChild(new Option(s.name + (s.label && s.label !== s.name ? ': ' + s.label : ''), pick(s))));
+      web = null; sent = ''; touched.clear(); options({ o });
       const b = { job: { job: { xml: r.xml }, level: '00' }, load: ++loads, mine: true, slug: '', tree: 'own', level: o.level, x: { name: '', sets: {}, rate: { kind: 'hit' }, time: 1, speed: 1 } };
       const its = await ask({ cmd: 'mineasc' }); b.ascs0 = list(its.on); b.fixed = !!its.fixed; // its own ascendancy passives, each free to change if they could be told apart
       begin(b, o, (await ask({ cmd: 'eval', sets: [o.ids] }))[0]);
@@ -274,8 +282,15 @@
   const past = (b, kept) => { b.past.push(kept); if (b.past.length > 60) b.past.shift(); };
   async function goBack(b, kept) { const moved = b.asc !== kept.asc || b.ascs !== kept.ascs, had = Object.keys(b.items); Object.assign(b, kept); if (moved) await ascend(b, b.asc, b.ascs); await stand(b); await tune(b); return ask({ cmd: 'change', supports: b.gems.filter(Boolean), extra: b.extra, turned: b.turned, mods: mods(b), items: pieces(b, had), set: setOf(b) }); }
   function undo() {
-    if (!at && draft) { if (draft.past.length) { Object.assign(draft, draft.past.pop()); fresh(); } return; } return at && work(async () => { const b = at, was = b.now; if (!b.past.length) return; shut(); const r = await goBack(b, b.past.pop()); b.now = r.now; b.off = list(r.gems); b.last = was; b.did = C.undone; draw(); await address(b); state(''); }, true);
+    if (!at && draft) { if (draft.past.length) { Object.assign(draft, draft.past.pop()); fresh(); } return; } if (at && !at.past.length && at.before && !busy) return reopen(at.before); return at && work(async () => { const b = at, was = b.now; if (!b.past.length) return; shut(); const r = await goBack(b, b.past.pop()); b.now = r.now; b.off = list(r.gems); b.last = was; b.did = C.undone; draw(); await address(b); state(''); }, true);
   }
+  // back to the build this one was opened over, as it stood
+  const reopen = p => work(async () => {
+    const b = at; shut(); home = null; if (p.draft) { gone(); setDraft(p); return; }
+    boot(); state(say(C.working, { name: p.x.name })); web = null; touched.clear(); level = p.mine ? level : p.level;
+    try { await again(p); } catch (e) { if (!worker) throw e; web = null; await again(b); draw(); await withTree(); state(C.broke); return; }
+    if (p.mine) options(p); p.last = null; open(p, true); draw(); await address(p); state(''); await withTree();
+  });
   // a change that can't be worked out is taken back
   const change = (make, extra) => (at || !draft ? changed(make, extra) : Promise.resolve().then(() => { if (busy) return; const kept = copy(draft); draft.preview = false; make(draft); past(draft, kept); fresh(); })), changed = (make, extra) => work(async () => {
     const b = at, kept = copy(b);
@@ -289,12 +304,13 @@
   function setDraft(d) { draft = d; at = null; mode(); web = d ? own.webOf(d.cls, d.asc) : null; if (d) { d.for = d.cls + '|' + d.asc; picture.fresh(web); } fresh(); }
   function fresh() {
     if (!draft) return; const b = draft; if (b.for !== b.cls + '|' + b.asc) return setDraft(b); b.key = JSON.stringify([b.cls, b.asc, b.ascs, setOf(b)]); picture.draw(); own.sync(); const c = own.packed(b), bare = !b.taken.length && !b.ascs.length && b.asc === 'None';
-    folded(JSON.stringify(c)).then(t => { if (draft !== b || at || busy) return; shown = '#own~' + t.replace(/=+$/, ''); if (location.hash !== shown) history.replaceState(null, '', shown); }); if (!busy) state(''); $('c-bar').hidden = true;
+    folded(JSON.stringify(c)).then(t => { if (draft !== b || at || busy) return; shown = '#own~' + t.replace(/=+$/, ''); if (location.hash !== shown) history.replaceState(null, '', shown); hold(); }); if (!busy) state(''); $('c-bar').hidden = true;
   }
   // back to the opening screen, or another skill or class for the build as it stands
-  function leave() { if (busy) return; draft = at = null; home = null; picture.fresh(own.webOf('', '')); gone(); shown = ''; if (location.hash) history.replaceState(null, '', location.pathname + location.search); state(''); window.scrollTo(0, 0); }
+  function leave() { if (busy) return; draft = at = null; home = null; picture.fresh(own.webOf('', '')); gone(); shown = ''; hold(); if (location.hash) history.replaceState(null, '', location.pathname + location.search); state(''); window.scrollTo(0, 0); }
   function count2(slug) {
-    const b = cur(), x = skills && skills[slug]; if (!x) return; home = null; const lv = at && !at.mine ? at.level : 65; if (b && b.preview) return later(slug, '65.'); const open2 = !b || b.auto && b.asc === 'None' && !b.ascs.length && !setOf(b).length; if (open2 && (!b || b.cls !== x.job.class)) { if (at) at = null; own.start(x.job.class, 'None'); } const c = cur(); if (open2) c.auto = true; // the class came with the skill, so it goes with it too if (c.mine) return later(slug, lv + '.');
+    const b = cur(), x = skills && skills[slug]; if (!x) return; home = null; const lv = at && !at.mine ? at.level : 65; if (b && b.preview) return later(slug, '65.'); const open2 = !b || b.auto && b.asc === 'None' && !b.ascs.length && !setOf(b).length; if (open2 && (!b || b.cls !== x.job.class)) { if (at) at = null; own.start(x.job.class, 'None'); } const c = cur(); if (open2) c.auto = true; // the class came with the skill, so it goes with it too
+    if (c.mine) return later(slug, lv + '.');
     const keep = { auto: c.auto, cls: c.cls, free: true, turn: true, fromDraft: true, title: c.draft ? c.title : undefined, asc: c.asc, ascs: c.ascs, tree: 'none', cut: [], taken: c.draft || c.free ? c.taken : [], gems: [], items: c.draft ? {} : c.items, conf: {}, extra: NOEXTRA, lines: [], first: [], say: C.own.opened };
     later(slug, lv + '.', keep); window.scrollTo(0, 0);
   }
@@ -351,10 +367,10 @@
       pic.appendChild(doc.importNode(new DOMParser().parseFromString(star(b.x.name, now, { size: 280, names: true, white: b.touched ? first : null }), 'text/html').body.firstChild, true)); if (b.touched) pic.appendChild(el('p', 'panel-line', C.dashed));
     }
     $('c-hit').hidden = !b.x.est || b.x.est.hits.length < 2; $('c-est').hidden = !b.x.est && (!!b.mine || b.touched); if (!b.x.est) { $('c-est').textContent = ''; $('c-est').appendChild(el('p', 'panel-line', say(C.example, { n: b.level }) + (b.level < 41 ? ' ' + C.twoGems : ''))); }
-    const l = $('c-last'); l.hidden = !b.last && !b.past.length; $('c-last-say').textContent = b.last ? '' : C.did.from; if (b.last) { const s = $('c-last-say'); s.textContent = ''; if (b.did) s.appendChild(el('b', null, b.did)); s.appendChild(el('span', null, say(C.last, { d: percent(b.last.d, b.now.d), a: percent(alive(b.last), alive(b.now)) }) + (foe < 0 ? '' : say(C.lastFoe, { a: percent(tough(b.last), tough(b.now)), against: against() })))); }
+    const l = $('c-last'); l.hidden = !b.last && !steps(b); $('c-last-say').textContent = b.last ? '' : b.past.length || !b.before ? C.did.from : say(C.did.before, { a: b.before.draft ? b.before.cls : b.before.x.name }); if (b.last) { const s = $('c-last-say'); s.textContent = ''; if (b.did) s.appendChild(el('b', null, b.did)); s.appendChild(el('span', null, say(C.last, { d: percent(b.last.d, b.now.d), a: percent(alive(b.last), alive(b.now)) }) + (foe < 0 ? '' : say(C.lastFoe, { a: percent(tough(b.last), tough(b.now)), against: against() })))); }
     const need = [['str', 'rs'], ['dex', 'rd'], ['int', 'ri']].filter(k => b.now[k[1]] > b.now[k[0]]).map(k => `${num(b.now[k[1]] - b.now[k[0]])} ${C.attributes[k[0]]}`);
     $('c-lack').hidden = !need.length || !!b.squire; const worse = [['str', 'rs'], ['dex', 'rd'], ['int', 'ri']].some(k => Math.max(0, b.now[k[1]] - b.now[k[0]]) > Math.max(0, b.start[k[1]] - b.start[k[0]]) + 0.5); $('c-lack').textContent = need.length ? say(worse ? C.lack : C.lackFirst, { list: need.join(', ') }) : ''; $('c-lack').classList.toggle('is-cost', worse);
-    $('c-reset').hidden = $('c-from').hidden = !b.touched; $('c-undo').hidden = !b.past.length; $('c-link').hidden = !!b.mine;
+    $('c-reset').hidden = $('c-from').hidden = !b.touched; $('c-undo').hidden = !steps(b); $('c-link').hidden = !!b.mine;
     $('c-basis').textContent = b.mine ? [b.now.minion ? C.mineMinion : pageOf(b) && pageOf(b).pob === 'other' ? say(C.mineOther, { a: b.x.name }) : '', b.now.boost && say(C.mineBoost, { n: percent(1, b.now.boost) })].filter(Boolean).join(' ') : b.squire ? C.squire : ''; $('c-basis').hidden = !$('c-basis').textContent;
     const bar = $('c-bar'); bar.hidden = false; bar.textContent = '';
     bar.appendChild(el('span', null, `${damageName(b)} ${num(b.now.d)}`)); if (b.touched) bar.appendChild(el('span', way(b.start.d, b.now.d), percent(b.start.d, b.now.d))); if (b.touched && percent(q.alive, p.alive) !== C.same) { bar.appendChild(el('span', null, C.barAlive)); bar.appendChild(el('span', way(q.alive, p.alive), percent(q.alive, p.alive))); }
@@ -477,9 +493,10 @@
   $('c-foe').addEventListener('change', () => look2('a', +$('c-foe').value));
   $('c-most').querySelectorAll('[data-lens]').forEach(t => t.addEventListener('click', () => look2(t.dataset.lens, -1)));
   $('c-undo').addEventListener('click', undo);
+  doc.querySelectorAll('.bar-nav a[aria-current="page"]').forEach(a => a.addEventListener('click', e => { if (!cur() || e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); window.scrollTo(0, 0); })); // you are already here
   doc.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'z' && !/^(INPUT|TEXTAREA)$/.test((doc.activeElement || {}).tagName || '')) { if (cur()) { e.preventDefault(); undo(); } } });
-  $('c-reset').addEventListener('click', () => { if (busy || !at) return; home = null; const b = at, kept = copy(b), steps = b.past.slice(), was = b.now;
-    Promise.resolve(b.mine ? count($('c-own-skill').value, true) : choose(b.slug, `${b.level}h${b.hit}.`, '', b.free ? { cls: b.cls, free: true, asc: b.asc, ascs: [], tree: 'none', cut: [], taken: [], gems: [], items: {}, conf: {}, extra: NOEXTRA, lines: [], first: [], say: '' } : undefined)).then(() => { if (at && at.slug === b.slug && (!at.touched || at.free) && !waitingFor) { at.past = steps.concat(kept); at.last = was; at.did = C.did.reset; draw(); } }); }); // one step back brings it all again
+  $('c-reset').addEventListener('click', () => { if (busy || !at) return; home = null; const b = at, kept = copy(b), had = b.past.slice(), was = b.now;
+    Promise.resolve(b.mine ? count($('c-own-skill').value, true) : choose(b.slug, `${b.level}h${b.hit}.`, '', b.free ? { cls: b.cls, free: true, asc: b.asc, ascs: [], tree: 'none', cut: [], taken: [], gems: [], items: {}, conf: {}, extra: NOEXTRA, lines: [], first: [], say: '' } : undefined)).then(() => { if (at && at.slug === b.slug && (!at.touched || at.free) && !waitingFor) { at.past = had.concat(kept); at.before = b.before; at.last = was; at.did = C.did.reset; draw(); } }); }); // one step back brings it all again
   $('c-from').addEventListener('click', () => { if (busy || !at) return; at.start = at.now; at.last = null; draw(); state(C.fromDone); });
   $('c-from-tree').addEventListener('click', () => { const g = $('c-trees'); g.hidden = !g.hidden; $('c-from-tree').setAttribute('aria-expanded', g.hidden ? 'false' : 'true'); });
   $('c-starline').addEventListener('click', () => { const on = $('c-rate').classList.toggle('is-on'); $('c-starline').setAttribute('aria-expanded', on ? 'true' : 'false'); });

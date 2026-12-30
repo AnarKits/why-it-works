@@ -314,7 +314,9 @@ test('404.html writes every address in full from the site\'s folder, and says so
 
 test('no page says "I have this": it is cut from version one', () => {
   for (const [file, text] of Object.entries(html)) assert.ok(!/I have this/i.test(text), file);
-  assert.ok(!/I have this|localStorage|sessionStorage|window\.open|\balert\(|\bconfirm\(|\bprompt\(|pushState/.test(fs.readFileSync(path.join(OUT, 'assets/app.js'), 'utf8')), 'the script keeps nothing on the device and opens no window itself');
+  const app = fs.readFileSync(path.join(OUT, 'assets/app.js'), 'utf8');
+  assert.ok(!/I have this|localStorage|window\.open|\balert\(|\bconfirm\(|\bprompt\(|pushState/.test(app), 'the script opens no window itself and keeps nothing on the device');
+  assert.deepStrictEqual(app.match(/sessionStorage[^;]*/g), ["sessionStorage.getItem('wiw-at') || ''"], 'it only reads which build the calculator had open in this tab');
 });
 
 test('"I played this": every step and every item page has the plain link to the form, and the panel is printed once', () => {
