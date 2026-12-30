@@ -1057,6 +1057,14 @@ h1.hatch-say { font: 500 15px/22px var(--sans); }
 .cx-ascs li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: var(--s4); padding: var(--s3) 0; border-top: 1px solid var(--line); font: 400 13px/18px var(--sans); } .cx-ascs li:first-child { border-top: 0; padding-top: 0; } .cx-ascs b { font: 500 15px/22px var(--sans); } .cx-ascs .calc-say { margin-top: 2px; }
 .cx-open { display: none; }
 /* gems */
+/* the build's skill slots: a gem in its own colour, an empty socket, and one that something still has to open */
+.gslots { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 var(--s3); } .gslots-n { margin-left: var(--s3); color: var(--text-3); font-weight: 400; }
+.gslot { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 1.5px solid color-mix(in srgb, var(--text-3) 65%, transparent); border-radius: 50%; background: var(--bg); color: var(--text-3); cursor: pointer; } span.gslot { cursor: default; border-color: var(--amber); }
+.gslot.is-free:hover, .gslot[aria-expanded="true"] { border-color: var(--text); } .gslot.is-shut { border-style: dashed; opacity: .55; } .gslot.is-over { border-color: var(--amber); border-style: dashed; }
+.gem { display: inline-block; width: 13px; height: 13px; border-radius: 3px; transform: rotate(45deg); background: var(--text-3); } .g-1 { background: #e0705f; } .g-2 { background: #6fbf73; } .g-3 { background: #6f9bf0; } .cx-as .gem { width: 7px; height: 7px; border-radius: 2px; margin: 0 9px 2px 2px; }
+.slot-in { width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: .6; } .is-shut .slot-in { display: none; } .cx-also .cx-sub { margin-bottom: var(--s3); }
+.slot-pick { margin: 0 0 var(--s4); } .slot-pick select { width: 100%; margin-top: var(--s3); font-size: 13px; } .slot-pick > .calc-say { display: block; margin: var(--s2) 0 0; } .gslots-more { margin: 0; padding: 0; list-style: none; font: 400 13px/22px var(--sans); color: var(--text-2); } .gslots-more b { color: var(--text); font-weight: 600; } .gslots-say { margin: 0 0 var(--s3); font: 400 13px/18px var(--sans); color: var(--amber); }
+@media (pointer: coarse) { .gslot { width: 40px; height: 40px; } }
 .cx-sock { padding: var(--s2) var(--s4) var(--s3); } .cx-sock ul li.cx-gem { display: block; } .cx-gemrow { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto 40px; align-items: center; column-gap: 6px; min-height: 44px; font: 400 15px/22px var(--sans); } .cx-gemrow .cx-act { text-align: right; } .cx-gemrow .cx-worth { padding-right: var(--s4); } .cx-none { color: var(--text-3); } .cx-gemrow > svg { grid-area: auto; }
 .cx-pick { color: var(--text); }
 .cx-gem > .cx-words { padding: 0 0 var(--s3) 20px; }

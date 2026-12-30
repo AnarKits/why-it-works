@@ -1589,6 +1589,13 @@ test('calculator: a jewel that changes the passives around it is weighed at what
   for (const t of l.slice(0, 2)) { assert.ok(t.f.d > was.d * 1.03, `${t.slot}: ${t.f.d}`); calcSame(e.ask({ cmd: 'change', set, items: { [t.slot]: RAW } }).now, t.f, t.slot); e.ask({ cmd: 'change', set, items: { [t.slot]: '' } }); calcSame(now(), was, 'taken out'); }
 });
 
+test('calculator: nine skill slots, more from two rings and an anoint, and only what runs all the time counts', async () => {
+  const e = await calcEngine(), x = CALC['ice-shot'], set = x.sets.hard, put = q => e.ask(Object.assign({ cmd: 'change', set, extra: {} }, q)); e.job(x.job, 65); const was = put({}).now, all = e.ask({ cmd: 'runs', list: true, set }).all; assert.strictEqual(was.sk, 9);
+  assert.ok(all.length > 300 && all.every(g => /^[A-Za-z' -]{2,40}$/.test(g.n) && [1, 2, 3].includes(g.c)), 'every gem has a colour and a name a link can hold'); assert.strictEqual(new Set(all.map(g => g.n)).size, all.length); for (const n of ['Barrage', 'Frost Bomb', 'Herald of Ice', 'Despair']) assert.ok(all.some(g => g.n === n), n); assert.ok(!all.some(g => g.n === 'Abyssal Apparition'), 'what only a passive grants is no gem');
+  calcSame(put({ extra: { add: ['Barrage', 'Voltaic Mark', 'Frost Bomb'] } }).now, was, 'a skill pressed now and then is not counted as always on'); assert.notStrictEqual(put({ extra: { add: ['Archmage'] } }).now.sp, was.sp, 'a Spirit gem takes its Spirit');
+  const ring = 'Rarity: RARE\nX\nUnset Ring\nImplicits: 1\nGrants 1 additional Skill Slot'; assert.strictEqual(put({ items: { 'Ring 1': ring } }).now.sk, 10); assert.strictEqual(put({ items: { 'Ring 1': ring, 'Ring 2': ring, Amulet: 'Rarity: RARE\nX\nSolar Amulet\nImplicits: 1\n{enchant}Allocates Augmented Flesh' } }).now.sk, 13);
+});
+
 test('calculator: without Giant\u2019s Blood the off hand comes off beside a two-handed weapon, in every quick look too', async () => {
   const xml = fs.readFileSync(path.join(__dirname, 'own-character.xml'), 'utf8'), e = await calcEngine(), o = e.job({ xml }, '00').own, G = e.ask({ cmd: 'tree' }).nodes.find(n => n.n === 'Giant\u2019s Blood' || n.n === "Giant's Blood"); assert.ok(G);
   const has = o.ids.map(i => +String(i).split(':')[0]).includes(G.id), set = has ? o.ids : o.ids.concat(G.id), bare = set.filter(i => +String(i).split(':')[0] !== G.id), now = s => e.ask({ cmd: 'eval', sets: [s] })[0], SHIELD = 'Rarity: RARE\nDoom Wall\nBlacksteel Tower Shield\nImplicits: 0\n+100 to maximum Life';

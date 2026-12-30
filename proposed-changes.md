@@ -58,6 +58,11 @@ Pick a build and its route glows gold up to your level. You take the points.
 - **Risk:** the build orders we hold were made for level 65. Each is compared with "Improve my tree" at levels 14, 20 and 40, and Comet's file is corrected first. What a respec costs in the game must be sourced.
 - **Size:** large.
 
+**Skill slots (the owner, 30 Dec 2026): built.** A build has nine skill slots for skills and Spirit gems. The count comes from Path of Building's 1.0 data: 9 for everyone, 1 more for each Unset Ring, 2 more for the anoint Augmented Flesh, which makes 13.
+
+- **To settle:** the owner says 13 and 16 with Gemling Legionnaire. Early access gave Gemling 3 more slots, which would make the 16, but the 1.0 passive tree in Path of Building shows no such line. The calculator follows the owner: 3 more when Gemling Legionnaire is chosen (`GEMLING` in `also.js`).
+- A Spirit gem or a curse counts in the sums. Any other skill holds its slot and is marked "not counted": Path of Building would treat it as always on, and Barrage alone would then double the damage.
+
 ### 3. Assume ordinary gear, and say so once
 
 Empty slots hold plain gear for the level, not good and not bad. A real item replaces it, so the item's worth shows. Resistances start from what plain gear would give, not from 75%.

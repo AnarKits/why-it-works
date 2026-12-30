@@ -57,9 +57,9 @@
   }
   const JEWEL = /^Jewel \d{1,6}$/, FIGHTS = ['None', 'Boss', 'Pinnacle', 'Uber'];
   // settings out of a link: only a yes, a no or a count, and which enemy
-  // the gem's own level and quality, the skills kept running beside it, and which of a character's own are switched over
+  // the gem's own level and quality, the gems in the other skill slots (sixteen at most, with the skill itself), and which of a character's own are switched over
   const NOEXTRA = { gem: null, add: [], off: [] }, some = x => !!(x.gem || x.add.length || x.off.length), whole = (n, a, z) => Number.isInteger(n) && n >= a && n <= z;
-  const extraOk = x => x && typeof x === 'object' && Array.isArray(x.add) && x.add.length <= 12 && x.add.every(n => typeof n === 'string' && /^[A-Za-z' ]{2,40}$/.test(n)) && new Set(x.add).size === x.add.length && Array.isArray(x.off) && x.off.length <= 6 && x.off.every(n => typeof n === 'string' && /^[A-Za-z' ]{2,40}$/.test(n)) && (x.gem === null || x.gem && whole(x.gem.level, 1, 40) && whole(x.gem.quality, 0, 60));
+  const extraOk = x => x && typeof x === 'object' && Array.isArray(x.add) && x.add.length <= 15 && x.add.every(n => typeof n === 'string' && /^[A-Za-z' -]{2,40}$/.test(n)) && new Set(x.add).size === x.add.length && Array.isArray(x.off) && x.off.length <= 6 && x.off.every(n => typeof n === 'string' && /^[A-Za-z' ]{2,40}$/.test(n)) && (x.gem === null || x.gem && whole(x.gem.level, 1, 40) && whole(x.gem.quality, 0, 60));
   const confOk = f => f && typeof f === 'object' && !Array.isArray(f) && Object.keys(f).length <= 60 && Object.keys(f).every(k => /^[A-Za-z][A-Za-z0-9]{1,69}$/.test(k) && k !== 'customMods' && (k === 'enemyIsBoss' ? FIGHTS.indexOf(f[k]) >= 0 : typeof f[k] === 'boolean' || Number.isInteger(f[k]) && f[k] >= 0 && f[k] <= 1e5));
   async function decode(text) {
     if (!text || text.length > 20000) return null;

@@ -112,7 +112,7 @@ local function figures(set,wear,drop) if not wear and handless(set,drop) then we
   local boost=o.AncestralEmpowermentDamageEffect or 1 local d=(o[KEY] or 0)*boost local ofMinion if J.once then d=(o.AverageDamage or 0)*boost elseif OWN or J.any and J.measure~="dot" then local m=o.Minion or {} m=(m.TotalDPS or 0)+(m.TotalDotDPS or 0) d=d+(o.TotalDotDPS or 0) if m>d then d,ofMinion=m,true end end
   -- as on the build pages: Path of Building works this one out but leaves it out of the damage
   local r={d=d,minion=ofMinion,boost=boost~=1 and boost or nil,life=o.Life or 0,es=o.EnergyShield or 0,mana=o.Mana or 0,regen=o.ManaRegenRecovery or 0,cost=(o.ManaCost or 0)>0 and o.ManaCost or (o.Speed or 0)>0 and (o.ManaPerSecondCost or 0)/o.Speed or 0,lc=o.LifeCost or 0,lr=o.LifeRegenRecovery or 0,speed=o.Speed or 0,hit=o.MainHand and o.MainHand.AccuracyHitChance or o.HitChance,crit=o.CritChance,
-    ehp=o.TotalEHP or 0,sp=o.SpiritUnreserved,str=o.Str,dex=o.Dex,int=o.Int,rs=o.ReqStr or 0,rd=o.ReqDex or 0,ri=o.ReqInt or 0,walk=o.MovementSpeedMod,miss={Fire=short(o,"Fire"),Cold=short(o,"Cold"),Lightning=short(o,"Lightning")},mh={}}
+    ehp=o.TotalEHP or 0,sp=o.SpiritUnreserved,sk=build.calcsTab.mainEnv.modDB:Sum("BASE",nil,"SkillSlots"),str=o.Str,dex=o.Dex,int=o.Int,rs=o.ReqStr or 0,rd=o.ReqDex or 0,ri=o.ReqInt or 0,walk=o.MovementSpeedMod,miss={Fire=short(o,"Fire"),Cold=short(o,"Cold"),Lightning=short(o,"Lightning")},mh={}}
   for i,t in ipairs(T) do r.mh[i]=o[t.."MaximumHitTaken"] or 0 end return r end
 -- the pieces a line is tried on: what is worn, or a plain one where the character has none on
 -- genesis_tree tags: Path of Building puts them on every ring and belt, but those lines only come on ones grown on the Genesis Tree
@@ -137,11 +137,13 @@ local function isSupport(g) return g.gemData and g.gemData.grantedEffect and g.g
 local kept={}
 local function ownGroup(names) local g=mainGroup() local l,was={}, {} for _,x in ipairs(g.gemList) do if isSupport(x) then local n=x.gemData.name if not (was[n] and was[n].enabled) then was[n]=x end kept[n]=was[n] else l[#l+1]=x end end
   for _,n in ipairs(names) do local g=was[n] or kept[n] if g then g.enabled=true end l[#l+1]=g or {nameSpec=n,level=1,quality=0,enabled=true,enableGlobal1=true,enableGlobal2=true,count=1} end g.gemList=l build.skillsTab:ProcessSocketGroup(g) end
--- skills kept running beside the one counted: a Spirit gem, or a curse. Each stands in a group of its own, and a copied build carries it
+-- the other skills in the build's skill slots. Each stands in a group of its own, and a copied build carries it. A Spirit gem or a curse runs all the time and counts; anything else is pressed now and then, so it only holds its slot: Path of Building would count it as always on
 local RUN={} local RUNNING="Why it works"
 local function runLevel(e) local best=1 for i,l in pairs(e.levels or {}) do if i<=20 and i>best and (l.levelRequirement or 0)<=build.characterLevel then best=i end end return OWN and best or math.min(best,GL0) end
 local function gemNamed(nm) for _,g in pairs(build.data.gems) do if g.name==nm and g.grantedEffect and not g.grantedEffect.support then return g end end end
-local function runGroup(nm) local d=gemNamed(nm) if not d then return nil end local g={label=RUNNING,enabled=true,why=nm,gemList={{nameSpec=nm,level=runLevel(d.grantedEffect),quality=0,enabled=true,enableGlobal1=true,enableGlobal2=true,count=1}}} build.skillsTab:ProcessSocketGroup(g) return g end
+local function curses(g) local t=g.grantedEffect.skillTypes or {} return t[SkillType.AppliesCurse] and not t[SkillType.HasReservation] and not (g.tagString or ""):find("Trigger") end
+local function lasts(g) return (((g.grantedEffect.levels or {})[runLevel(g.grantedEffect)] or {}).spiritReservationFlat or 0)>0 or curses(g) and true or false end
+local function runGroup(nm) local d=gemNamed(nm) if not d then return nil end local g={label=RUNNING,enabled=lasts(d),why=nm,gemList={{nameSpec=nm,level=runLevel(d.grantedEffect),quality=0,enabled=true,enableGlobal1=true,enableGlobal2=true,count=1}}} build.skillsTab:ProcessSocketGroup(g) return g end
 local function putRun() local l=build.skillsTab.socketGroupList for i=#l,1,-1 do if l[i].why then table.remove(l,i) end end for _,nm in ipairs(RUN) do l[#l+1]=runGroup(nm) end end
 -- a second skill our own sums count, such as a curse: listed like any other that runs beside it, and it can be turned off
 local HUSH={} local function besideName(x) return (x:gsub("%s+%d+/%d+.*$","")) end
@@ -209,13 +211,16 @@ local function gems(q) local g=OWN and mainGroup() or build.skillsTab.socketGrou
   for i,nm in ipairs(q.names) do if nm=="" then table.remove(l,place) else l[place]=kept[nm] or {nameSpec=nm,level=1,quality=0,enabled=true,enableGlobal1=true,enableGlobal2=true,count=1} end build.skillsTab:ProcessSocketGroup(g) out[i]=figures(s)
     for k=#l,1,-1 do l[k]=nil end for k,x in ipairs(was) do l[k]=x end end
   build.skillsTab:ProcessSocketGroup(g) return {f=out} end
+-- every skill gem and Spirit gem there is at this level, for the skill slots: its colour (1 Strength, 2 Dexterity, 3 Intelligence), and whether it takes Spirit
+local function skillGems() local out={} for _,g in pairs(build.data.gems) do local e=g.grantedEffect if e and not e.support and not e.hidden and (g.reqStr or 0)+(g.reqDex or 0)+(g.reqInt or 0)>0 and ((e.levels[1] or {}).levelRequirement or 0)<=build.characterLevel and not g.name:find("{",1,true) and gemNamed(g.name)==g then out[#out+1]={n=g.name,c=e.color,s=lasts(g) and 1 or nil} end end
+  table.sort(out,function(a,b) return a.n<b.n end) return out end
 -- what a skill kept running is worth: each one tried beside the build, or one of those running taken out. Quick: nothing is loaded again
 local function runPool() local out={} local have={} for _,g in ipairs(build.skillsTab.socketGroupList) do if g.enabled then for _,x in ipairs(g.gemList) do if x.gemData and not isSupport(x) and x.enabled then have[x.gemData.name]=true end end end end
   for _,g in pairs(build.data.gems) do local e=g.grantedEffect local t=e and e.skillTypes or {} local l=e and e.levels and e.levels[runLevel(e)] or {} if e and not e.support and not e.hidden and not have[g.name] and ((e.levels[1] or {}).levelRequirement or 0)<=build.characterLevel and not t[SkillType.Meta] and not t[SkillType.CreatesMinion]
-    and (t[SkillType.HasReservation] and (l.spiritReservationFlat or 0)>0 or t[SkillType.AppliesCurse] and not t[SkillType.HasReservation] and not (g.tagString or ""):find("Trigger")) and gemNamed(g.name)==g then out[#out+1]={n=g.name,curse=t[SkillType.AppliesCurse] and true or nil,w=e.description,lv=runLevel(e)} end end
+    and (t[SkillType.HasReservation] and (l.spiritReservationFlat or 0)>0 or curses(g)) and gemNamed(g.name)==g then out[#out+1]={n=g.name,curse=t[SkillType.AppliesCurse] and true or nil,w=e.description,lv=runLevel(e)} end end
   table.sort(out,function(a,b) return a.n<b.n end) return out end
 local function others() local out={} local ks=keys() for i,g in ipairs(build.skillsTab.socketGroupList) do if not g.why and i~=build.mainSocketGroup then local n={} for _,x in ipairs(g.gemList) do if not isSupport(x) then local e=x.grantedEffect or x.gemData and x.gemData.grantedEffect n[#n+1]=e and e.name or x.nameSpec end end if n[1] then out[#out+1]={g=numOf[ks[i]],n=table.concat(n,", "),on=g.enabled and true or false,item=g.source and true or nil} end end end return out end
-local function runs(q) local s,l=setOf(q.set or {}),build.skillsTab.socketGroupList if q.list then return {pool=runPool(),own=OWN and others() or beside()} end local out={f={}}
+local function runs(q) local s,l=setOf(q.set or {}),build.skillsTab.socketGroupList if q.list then return {pool=runPool(),own=OWN and others() or beside(),all=skillGems()} end local out={f={}}
   for i,nm in ipairs(q.names or {}) do local g=runGroup(nm) l[#l+1]=g out.f[i]=g and figures(s) or {err="none"} l[#l]=nil end
   local ks=q.drop and keys() for i,k in ipairs(q.drop or {}) do local hit for j,g in ipairs(l) do if type(k)=="string" and (g.why==k or g.beside==k) or type(k)=="number" and not g.why and numOf[ks[j]]==k then hit=g end end if hit then local was=hit.enabled hit.enabled=not was out.f[i]=figures(s) hit.enabled=was else out.f[i]={err="none"} end end return out end
 -- what the sums take as true: each setting that asks about something in this build, and what it would change. "set" switches them for good
