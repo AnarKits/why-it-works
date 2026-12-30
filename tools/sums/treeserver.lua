@@ -47,12 +47,12 @@ build.itemsTab.CopyAnointsAndAugments=function() end -- a piece put on keeps its
 -- lines typed here go in a block of their own beside the character's
 local BLOCK={title="Why it works",enabled=true,text=""}
 local function lines(text) local l=build.configTab.configSets[build.configTab.activeConfigSetId].customModsList for i=#l,1,-1 do if l[i]==BLOCK then table.remove(l,i) end end BLOCK.text=text if text~="" then l[#l+1]=BLOCK end end
-local PAIR=""
+local PAIR,BIG="","\nYou can wield Two-Handed Axes, Maces and Swords in one hand"
 if not OWN then
 for id,cl in pairs(build.spec.tree.classes) do if cl.name==J.class then build.spec:SelectClass(id) end end
 build.characterLevel=tonumber(os.getenv("WIW_LEVEL") or lv) build.characterLevelAutoMode=false
 -- two big swords in a job of our own: Path of Building drops the second as it loads unless something allows it. Trees without the passive have it taken off again below ("GIANT")
-PAIR=L.items and L.items["Weapon 2"] and (L.items["Weapon 2"]:match("sword") or L.items["Weapon 2"]:match("Longsword")) and "\nYou can wield Two-Handed Axes, Maces and Swords in one hand" or ""
+PAIR=L.items and L.items["Weapon 2"] and (L.items["Weapon 2"]:match("sword") or L.items["Weapon 2"]:match("Longsword")) and BIG or ""
 build.configTab.input.customMods=table.concat(L.mods or {},"\n").."\n+135% to all Elemental Resistances"..PAIR build.configTab.input.enemyLevel=build.characterLevel
 for k,v in pairs(J.config or {}) do build.configTab.input[k]=v end build.configTab:BuildModList()
 end
@@ -100,9 +100,11 @@ local function over(set,drop) local add,off={}, {} for n in pairs(set or {}) do 
   for _,n in pairs(build.spec.allocNodes) do if not n.ascendancyName and n.type~="ClassStart" and n.type~="AscendClassStart" and not (set and set[n]) then off[n]=true end end
   for n in pairs(drop or {}) do off[n]=true end return add,off end
 -- a two-hander and something in the off hand need Giant's Blood: without it the off hand comes off. Path of Building's own quick look counts both on
--- one of our own jobs with two big swords: the second counts only in a tree that has the passive
-local GIANT if PAIR~="" then for id,n in pairs(build.spec.nodes) do if n.dn=="Giant's Blood" then GIANT=n end end end
-local function handless(set,drop) if not OWN then return GIANT~=nil and twoHands(worn("Weapon 1")) and not (set and set[GIANT]) end local a,b=worn("Weapon 1"),worn("Weapon 2") if not (a and b and twoHands(a)) or b.type=="Quiver" then return false end
+-- one of our own jobs with two big weapons: the second counts only in a tree that has the passive, unless a piece or a line typed in allows it
+local GIANT if not OWN then for id,n in pairs(build.spec.nodes) do if n.dn=="Giant's Blood" then GIANT=n end end end
+local function big(it) return it and it.type:match("^Two Hand") and (it.base.tags.sword or it.base.tags.axe or it.base.tags.mace) and true or false end
+local function handless(set,drop) local a,b=worn("Weapon 1"),worn("Weapon 2") if not OWN then if not (a and b and (big(a) or big(b))) or GIANT and set and set[GIANT] and not (drop and drop[GIANT]) then return false end
+    local n=0 for _,t in ipairs(build.calcsTab.mainEnv.modDB:Tabulate("FLAG",nil,"GiantsBlood")) do if not tostring(t.mod.source):match("^Tree:") then n=n+1 end end return n<=(PAIR~="" and 1 or 0) end if not (a and b and twoHands(a)) or b.type=="Quiver" then return false end
   local any=false for _,t in ipairs(build.calcsTab.mainEnv.modDB:Tabulate("FLAG",nil,"GiantsBlood")) do any=true local id=tonumber(tostring(t.mod.source):match("^Tree:(%d+)")) if not id then return false end for n in pairs(set or {}) do if n.id==id and not (drop and drop[n]) then return false end end end return any end
 local function figures(set,wear,drop) if not wear and handless(set,drop) then wear={slot="Weapon 2"} end local add,off=over(set,drop) local ok,o=pcall(calc,{addNodes=add,removeNodes=off,repSlotName=wear and real(wear.slot),repItem=wear and wear.item}) if not ok then return {err=tostring(o)} end
   -- "once" in a job: one hit of it, for a skill whose uses a second nobody can say. "any": a skill whose page we have not made, counted as a whole character's is
@@ -181,10 +183,12 @@ local function leaps(it) local j=it.jewelData or {} return it.type=="Jewel" and 
 local LEGION={now={},by={},kinds={}} if OWN then for _,l in ipairs(build.spec.tree.legion and build.spec.tree.legion.nodes or {}) do local kind=(l.id or ""):match("^(%a+)_notable_?%d+$") if kind then LEGION.by[l.id]=l LEGION.kinds[kind]=LEGION.kinds[kind] or {} table.insert(LEGION.kinds[kind],l) end end
   local sp=build.spec local real=sp.BuildAllDependsAndPaths sp.BuildAllDependsAndPaths=function(self,...) local r=real(self,...) for id,k in pairs(LEGION.now) do local n=self.nodes[tonumber(id)] if n and n.conqueredBy and n.type=="Notable" then self:ReplaceNode(n,LEGION.by[k]) end end return r end end
 local function unreadOf(n) local u for i,l in ipairs(n.sd or {}) do local m=n.mods and n.mods[i] if m and (m.extra or not m.list) and not l:match("^Grants Skill") then u=u or {} u[#u+1]=i end end return u end
-local function change(q) local out={gems={},items={}}
+-- our own jobs hold only the tree's start, so Path of Building can't see that a passive picked here allows two big weapons: it is told, for as long as the passive is in
+local function grip(on) if OWN or on==(PAIR~="") then return end local i=build.configTab.input local t=(i.customMods or ""):sub(1,-#PAIR-1) PAIR=on and BIG or "" i.customMods=t..PAIR build.configTab:BuildModList() refresh() end
+local function change(q) local out={gems={},items={}} local giant=q.set and GIANT and setOf(q.set)[GIANT] if giant then grip(true) end
   if q.turned and OWN then for _,k in pairs(q.turned) do assert(LEGION.by[k],"no such passive") end LEGION.now=q.turned build.spec:BuildAllDependsAndPaths() refresh() end if q.extra then out.needs=extras(q) end if q.supports and not OWN then group(q.supports) end
   if q.mods then local keep={} out.lines={} for _,x in ipairs(q.mods) do local l,rest=modLib.parseMod(x) local ok=l and #l>0 and not (rest and rest:match("%S")) out.lines[#out.lines+1]=ok and true or false if ok then keep[#keep+1]=x end end
-    if OWN then lines(table.concat(keep,"\n")) else build.configTab.input.customMods=table.concat(keep,"\n") end build.configTab:BuildModList() end
+    if OWN then lines(table.concat(keep,"\n")) else build.configTab.input.customMods=table.concat(keep,"\n")..PAIR end build.configTab:BuildModList() end
   local put={} for slot,raw in pairs(q.items or {}) do put[#put+1]={slot,raw} end table.sort(put,function(a,b) return a[1]<b[1] end) out.cleared={}
   for _,x in ipairs(put) do local slot,raw=x[1],x[2] if raw=="" then bare1(slot) else
     local ok,it=pcall(function() return new("Item"):Item(raw) end) if not ok or not it or not it.base then out.bad="unread" else
@@ -193,7 +197,7 @@ local function change(q) local out={gems={},items={}}
       if it.type=="Flask" or it.type=="Charm" or it.type=="Jewel" and slot=="any" then out.bad=it.type=="Jewel" and "jewel" or "kind" elseif bends(it) and raw~=HOME[PLACE[real(slot)] or 0] then out.bad="bends" elseif not slot or not build.itemsTab.slots[slot] then out.bad="slot" elseif not build.itemsTab:IsItemValidForSlot(it,real(slot)) then out.bad=slot=="Weapon 2" and twoHands(worn("Weapon 1")) and "hands" or "slot" else
         equip(slot,raw) if slot=="Weapon 1" and worn("Weapon 2") and not build.itemsTab:IsItemValidForSlot(worn("Weapon 2"),real("Weapon 2")) then bare1("Weapon 2") out.cleared[1]="Weapon 2" end -- Path of Building knows who may hold what beside it
         out.items[slot]=it.name local u=unread(it) if u[1] then out.unread=out.unread or {} out.unread[slot]=u end end end end end
-  if q.set and handless(setOf(q.set)) then bare1("Weapon 2") out.cleared[#out.cleared+1]="Weapon 2" q.items=q.items or {} end
+  if q.set and handless(setOf(q.set)) then bare1("Weapon 2") out.cleared[#out.cleared+1]="Weapon 2" q.items=q.items or {} end if q.set and not giant then grip(false) end
   for g,x in pairs(TICKS) do g.set1,g.set2,g.set3=x[1],x[2],x[3] end -- Path of Building unticks a weapon set a skill can't use, and would not tick it again
   refresh() if q.items or q.mods or q.extra then refresh() end
   if OWN then out.gone=not choose() or nil if q.supports and not out.gone then group(q.supports) cur.sup=q.supports refresh() refresh() end end calc=build.calcsTab:GetMiscCalculator()
@@ -239,8 +243,8 @@ local function assume(q) local set=setOf(q.set or {}) local tab,bt=build.calcsTa
   local d0=input().enemyDistance out.at={} for _,n in ipairs({20,60}) do input().enemyDistance=n bt:BuildModList() out.at[tostring(n)]=figures(set) end input().enemyDistance=d0 bt:BuildModList()
   return out end
 -- the figures with these lines in place of the ones typed in, one list after another. Nothing is kept
-local function trylines(q) local s=setOf(q.set or {}) local out={} local cs=build.configTab.configSets[build.configTab.activeConfigSetId] local was=OWN and BLOCK.text or input().customMods
-  local function put(t) if OWN then lines(t) else input().customMods=t end build.configTab:BuildModList() end
+local function trylines(q) local s=setOf(q.set or {}) local out={} local cs=build.configTab.configSets[build.configTab.activeConfigSetId] local was=OWN and BLOCK.text or input().customMods:sub(1,-#PAIR-1)
+  local function put(t) if OWN then lines(t) else input().customMods=t..PAIR end build.configTab:BuildModList() end
   for i,l in ipairs(q.tries) do put(table.concat(l,"\n")) out[i]=figures(s) end put(was) return out end
 -- where the damage figure comes from: factors that multiply out to it, each with the lines behind it
 local function why(q) local add,off=over(setOf(q.set or {})) local env=calcs.initEnv(build,"CALCULATOR",{addNodes=add,removeNodes=off}) calcs.perform(env) local r=chain.all(env,J.once) local o=env.player.output r.key=KEY r.d=J.once and o.AverageDamage or o[KEY] r.count=o.ArmyCount r.poison=KEY=="HitAndPoison" and o.PoisonDPS or nil r.boost=o.AncestralEmpowermentDamageEffect r.bad=nil return r end

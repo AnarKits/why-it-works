@@ -1873,12 +1873,20 @@ test('every build card opens the calculator on its class and ascendancy, with a 
 
 test('calculator: a build card opens at the figure the build\u2019s own page gives', async () => {
   const e = await calcEngine(), cards = new Map([...html['builds.html'].matchAll(/class="tcard-main" href="index\.html#([a-z0-9-]+)~65\.([\w-]+)".*?class="tcard-name">([^<]+)</g)].map(m => [m[3].replace(/&#39;/g, "'"), [m[1], unzip(m[2])]])); let n = 0;
-  for (const b of BUILDS.builds.filter(x => x.own && cards.has(x.name) && !x.own.pair)) {
-    const [slug, s] = cards.get(b.name), x = CALC[slug], y = b.onTree.find(o => o.own && o.slug === slug), want = y ? y.with : b.own.full.plans[0].d; if (n++ % 3) continue; // every third: each takes a second or two
+  for (const b of BUILDS.builds.filter(x => x.own && cards.has(x.name))) {
+    const [slug, s] = cards.get(b.name), x = CALC[slug], y = b.onTree.find(o => o.own && o.slug === slug), want = y ? y.with : b.own.full.plans[0].d; if (n++ % 3 && !b.own.pair) continue; // every third, and any with two big swords: each takes a second or two
     const set = s.p.flatMap(p => p[1]); e.job(Object.assign({}, x.job, { class: s.k }), 65); if (s.a) e.ask({ cmd: 'ascend', name: s.a[0], take: s.a.slice(1), set });
     const r = e.ask({ cmd: 'change', supports: s.g, mods: s.l, items: s.i, set }); assert.ok(!r.bad, b.name); assert.ok(Math.abs(r.now.d / want - 1) < 1e-6, `${b.name}: ${r.now.d} for ${want}`);
   }
   assert.ok(n >= 10, String(n));
+});
+
+test('calculator: a second two-handed sword counts for as long as Giant\u2019s Blood is in the tree', async () => {
+  const e = await calcEngine(), m = html['builds.html'].match(/href="index\.html#eviscerate~65\.([\w-]+)"[^]*?class="tcard-name">Two-sword Master at Arms</), s = unzip(m[1]), GIANT = '32349', set = s.p.flatMap(p => p[1]), no = set.filter(i => i !== GIANT), sword = s.i['Weapon 2']; assert.ok(sword && set.includes(GIANT));
+  e.job(CALC.eviscerate.job, 65); e.ask({ cmd: 'ascend', name: s.a[0], take: s.a.slice(1), set }); const go = (l, items) => e.ask({ cmd: 'change', supports: s.g, mods: s.l, set: l, items }), d = l => e.ask({ cmd: 'eval', sets: [l] })[0].d;
+  const one = go(set).now.d, both = go(set, { 'Weapon 2': sword }).now.d; assert.ok(both > 1.5 * one, `${one} to ${both}`); assert.strictEqual(d(set), both); assert.ok(Math.abs(d(no) / one - 1) < 1e-9, 'a quick look without the passive counts one');
+  e.ask({ cmd: 'trylines', set, tries: [[], ['50% increased Damage']] }); assert.strictEqual(d(set), both, 'after lines are tried');
+  const off = go(no); assert.deepStrictEqual([].concat(off.cleared), ['Weapon 2']); assert.strictEqual(off.now.d, go(no).now.d); assert.strictEqual(go(no, { 'Weapon 2': sword }).bad, 'hands'); assert.strictEqual(go(set, { 'Weapon 2': sword }).now.d, both);
 });
 
 test('calculator: a skill on another class starts where that class starts, and its own points count', async () => {

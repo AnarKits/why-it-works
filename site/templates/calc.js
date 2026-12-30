@@ -97,13 +97,12 @@ function openAt(calc, slug, tree, asc, ids, name) {
 
 // a link that opens the calculator on a whole build: its class, its ascendancy, its tree and its gems. Without a full tree of ours for it, on its class and ascendancy
 const packed = s => zlib.deflateSync(JSON.stringify(s)).toString('base64url');
-const GIANT = '32349'; // Giant's Blood: a second two-handed weapon. The Calculator can't put one on beside a page's own, and says so (C.own.oneSword)
 function openBuild(b, site) {
   const by = name => { for (const l of [site.calc, site.others]) for (const k of Object.keys(l)) if (l[k].name === name) return [k, l[k]]; return null; };
   const on = b.onTree || [], best = on.find(x => x.name === b.play.main) || on[0], plan = site.plans[b.slug] || site.plans[{ 'squire-knight': 'squire-tree', 'demon-magus-infernalist': 'magus-tree' }[b.slug]], asc = site.treeMap.asc.findIndex(a => a.n === b.asc), twin = site.treeMap.nodes.some(n => n.a === asc) ? asc : site.treeMap.asc.findIndex(a => a.x === site.treeMap.asc[asc].x);
   const ids = best && !(best.name !== b.play.main && plan) ? best.ids.map(String) : b.nodes.map(x => site.treeMap.nodes.find(n => n.a === twin && !n.o && (n.n === x.name || n.v && n.v[b.asc] && n.v[b.asc][0] === x.name))).filter(Boolean).map(n => String(n.id));
   const main = by(b.play.main), a = [b.asc, ...ids];
-  if (main && plan) { const L = main[1].job.levels['65'], mine = site.wears[b.slug] || {}, i = Object.fromEntries(Object.entries(mine).filter(([k, raw]) => (L.items || {})[k] !== raw && !(k === 'Weapon 2' && raw === mine['Weapon 1'] && plan.map(String).includes(GIANT)))), own = main[1].job.steps ? main[1].job.steps.filter(y => y.kind === 'support').map(y => y.name) : []; return `index.html#${main[0]}~65.${packed({ k: b.cls, n: b.name, t: 'none', p: [[b.name, plan.map(String)]], a, g: (b.play.gems.length ? b.play.gems : own).slice(0, 5), i, l: [...(L.mods || []), '+135% to all Elemental Resistances'] })}`; }
+  if (main && plan) { const L = main[1].job.levels['65'], mine = site.wears[b.slug] || {}, i = Object.fromEntries(Object.entries(mine).filter(([k, raw]) => (L.items || {})[k] !== raw)), own = main[1].job.steps ? main[1].job.steps.filter(y => y.kind === 'support').map(y => y.name) : []; return `index.html#${main[0]}~65.${packed({ k: b.cls, n: b.name, t: 'none', p: [[b.name, plan.map(String)]], a, g: (b.play.gems.length ? b.play.gems : own).slice(0, 5), i, l: [...(L.mods || []), '+135% to all Elemental Resistances'] })}`; }
   const slug = best && site.calc[best.slug] && site.calc[best.slug].job.class === b.cls ? best.slug : ''; if (slug) return openAt(site.calc, slug, 'hard', b.asc, best.ids, b.name);
   return `index.html#own~${packed({ k: b.cls, a, p: (plan || []).map(String), n: b.name, m: [b.play.main, main ? 1 : 0] })}`;
 }
