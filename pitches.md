@@ -1,0 +1,71 @@
+# Pitches to consider at the next change
+
+From the practice round of 30 December 2026. **None of this is approved or built.** At the next change the producer picks from here first, and the chosen idea goes through the relay in `team.md`.
+
+Every role answered one question on the site as it stood at commit `ca75aaa`: "I'm a level 14 Ranger with a bow and I keep dying. What do I change?" Numbers are Path of Building sums from that version, for a level 14 Deadeye with Lightning Arrow, unless a row says otherwise. How a player would feel is the team's guess.
+
+## The fault behind the round
+
+The calculator assumes 75% Fire, Cold and Lightning Resistance and says "your gear and passives bring" it, although the player never said so. The box sits far down the page. Four roles hit this separately, and the producer repeated it:
+
+| Resistances | First advice under "For staying alive" |
+|---|---|
+| 75%, as assumed | Enfeeble, which asks for 21 Intelligence more than the character has |
+| 0%, typed in | "Fill your Fire, Cold, Lightning Resistance to 75%", +141% |
+
+**Careful with +141%.** It fills all three at once, which is probably out of reach at level 14. From 0%, single changes give:
+
+| One change | Staying alive |
+|---|---|
+| +15% Fire Resistance | +4% |
+| +25% Fire Resistance | +7% |
+| +20 Life | +7% |
+| +15% to all three | +12% |
+
+What Resistances players usually have at level 14 is not known, and nothing in this repository says.
+
+## Leading idea: "Stay alive"
+
+Press "Stay alive" beside the tree. One path lights up from where the character starts. Press a point, and see how much harder the character is to kill. It joins pitches 1, 2 and 3.
+
+- **Gives up:** damage takes a back seat until the player switches.
+- **Backed by the sums:** seven points along the Evasion path take "Staying alive" from 902 to 1,065. The site's own seven-point road to Catlike Agility reaches 1,002.
+- **Sketch:** [`concept/sketch-stay-alive.png`](concept/sketch-stay-alive.png), a rough placeholder. It lights far too much; only the path that touches the start should light.
+- **Smallest first step:** move the switch up to the tree, mark the assumed Resistance "our guess", and offer one line a level 14 could find in place of "fill all three".
+
+## The pitches
+
+| # | From | Idea | Why they say to heed it | Reviewer |
+|---|---|---|---|---|
+| 1 | Product lead, writer, UI designer, first-time player | Put "For damage" and "For staying alive" by the tree, and ask for the real Resistances | Wrong advice that looks sure is worse than none. The switch sits about 1,900 pixels below the tree it recolours | **Keep, smaller.** Don't hold back advice until the player types. No gauges, picture and sentence all at once |
+| 2 | Artist | Light the path that keeps this class alive; take the glow out of the corners | The colour is on decoration while the tree is grey | **Keep, smaller.** Light one path only, after "Stay alive" is pressed. The word "Evasion" may mean nothing to a newcomer |
+| 3 | Architect | Take the suggested tree one point at a time, seeing what each point does | A finished tree gets copied; a walk shows why. The order and the drawing already exist in the code | **Keep, changed.** No "Next" button: the next point stands out and the player presses it. Skip points that don't serve the goal |
+| 4 | Tester | The character is still there tomorrow | Levelling is many short visits, and today nothing is kept unless the link was saved | **Split.** Fix the bow (below) first. Remembering is the owner's call: `concept.md` left it out, and the opening is meant to be bare |
+| 5 | Game designer | Light two roads for the same points, one for damage and one for staying alive, and swap between them | A fair trade teaches what points buy. Such pairs exist for all ten classes (one skill each, level 14) | **Not yet.** Someone who is dying has already chosen |
+| 6 | Researcher | Draw "increased" as blocks on a bar and "more" as stretching the whole bar | The player can take that into the game without us | **Not yet.** It won't stop the dying, and one bar misleads where damage has several parts |
+
+## Plain faults found on the way
+
+Seen by one role in Chromium unless marked. Not fixed.
+
+- The assumed bow changes with level: going from 14 to 17 with no points spent takes damage from 19 to 41, which credits the player with a gain they did not make (seen by two roles).
+- "Start over" clears everything without asking, and neither undo nor Back returns it (seen by the producer too).
+- A skill opens at level 65, and there is no level box until a skill is picked.
+- Back from an opened skill leaves the calculator, because opening a skill adds no step to the browser's history.
+- After a level change, the percentages compare with an untouched build at the new level, not with the player's last figures.
+- Suggestions a level 14 may not be able to use: Soul Core of Citaqualotl (unchecked), curses that need 21 more Intelligence, and at 17 Elemental Conflux for 60 Spirit without saying whether the character has it.
+- Typing level 0, 101 or letters puts the old level back with no message.
+- A class name on the wheel, such as "Ranger", does nothing when pressed; only ascendancy names work (producer).
+- A wrong Path of Building code puts its message far above the visible screen (producer).
+
+## What the round missed
+
+What could this player get tonight? No pitch named one thing a level 14 could find in the next hour and showed what it is worth.
+
+## Before any of these is built
+
+The researcher has not yet judged which are established, adapted or new, and none has a risk table. Both come first.
+
+## Parked
+
+Ideas that turn up during a change go here, one line each, with the role and the date.

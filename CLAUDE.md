@@ -1,6 +1,6 @@
 # AnarKit's RespeKit (the repository is still called why-it-works): notes for Claude Code
 
-A free public website for Path of Exile 2: start from a skill or a found item, get ordered steps with the sum behind each number. Run as a dev-team project (the `dev-team` skill). `concept.md` is the one brief. `status.md` says the stage and where the earlier decision log is.
+A free public website for Path of Exile 2: start from a skill or a found item, get ordered steps with the sum behind each number. Run as a dev-team project (the `dev-team` skill). `concept.md` is the one brief. `status.md` says the stage and where the earlier decision log is. `team.md` says how the team works on a change and wins over the skill where they differ; `pitches.md` holds the ideas waiting for the next one.
 
 ## The owner
 
@@ -10,6 +10,8 @@ Strong sense of product and of the game's economy, little coding experience. Exp
 
 - **No running notes.** Don't add to `status.md` as you go. He wants one summary, when he says he has finished.
 - **Nothing is built that he has not signed off.** The Concept sign-off is never skipped. Results are reported as passed, failed or not tested.
+- **We are in development: no testing with real people, and no suggesting it** (the owner, 30 Dec 2026). No player tests, surveys or "ask five players", from any role or in any reply. That step comes after development. Until then: ideas that already work elsewhere, a risk assessment, and checks on the product itself. `playtest-checklist.md` waits for that later step.
+- **One change at a time, inside the limits in `team.md`.** Each role answers only its own question. An idea that turns up after the owner's yes is parked in `pitches.md`.
 - **No false numbers.** Every number is a Path of Building sum with the sum shown, dated by game version. Labels: theory, adds up on paper, seen working in game. Nobody on the team can play the game; only the owner or a visitor can.
 - **Check it is Path of Exile 2, and current.** Game data ages fast (see `concept/README.md`, "A mistake worth remembering"). Never state a game fact from memory.
 - **Sources:** Path of Building's open data (MIT) and our own sums. Nothing copied from guide sites. A site that refuses automated readers is not read through a go-between; a page the owner opens himself may be read, and facts are restated in our words with a link. poe.ninja: economy lists only, only through the hourly job in the Rook repository, never from a visitor's device. No automated visit to the trade site: links are pressed by a person.

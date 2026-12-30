@@ -2,7 +2,7 @@
 
 No running notes are kept here, at the owner's request (28 December 2026). He gets one summary when he says he has finished. Don't add to this file as you go.
 
-**Stage:** polish and release, waiting for the owner. The site isn't public: GitHub Pages stays off until he releases it (`release-guide.md`).
+**Stage:** development (the owner, 30 December 2026). The site isn't public: GitHub Pages stays off until he releases it (`release-guide.md`).
 
 **What it covers** is on the site itself: the worked skills and items, the builds, and what each page leaves out. How the numbers are made is in `tools/README.md`.
 
