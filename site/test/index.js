@@ -1570,11 +1570,11 @@ test('calculator: a look at someone else\u2019s things on your build gives what 
 });
 
 test('calculator: every word and every place its scripts ask for is on the page', () => {
-  const C = require('../templates/words').CALC, ids = new Set([...html['index.html'].matchAll(/ id="([\w-]+)"/g)].map(m => m[1])), names = ['calc', 'sum', 'setup', 'also', 'path', 'every', 'versus', 'todo', 'gear', 'uniques', 'anoint', 'nothing', 'best', 'runes', 'ahead', 'passives', 'map', 'own', 'look'];
+  const C = require('../templates/words').CALC, ids = new Set([...html['index.html'].matchAll(/ id="([\w-]+)"/g)].map(m => m[1])), names = ['calc', 'sum', 'setup', 'also', 'path', 'every', 'versus', 'todo', 'gear', 'uniques', 'anoint', 'nothing', 'jewels', 'best', 'runes', 'ahead', 'passives', 'map', 'own', 'look'];
   for (const n of names) {
     const t = fs.readFileSync(path.join(__dirname, '..', 'static', 'calc', n + '.js'), 'utf8');
     for (const m of t.matchAll(/\bC\.(\w+)(?:\.(\w+))?/g)) { assert.ok(m[1] in C, `${n}.js: C.${m[1]}`); if (m[2] && typeof C[m[1]] === 'object' && !Array.isArray(C[m[1]])) assert.ok(m[2] in C[m[1]], `${n}.js: C.${m[1]}.${m[2]}`); }
-    const own = { uniques: C.uq, anoint: C.anoint, runes: C.runes, also: C.also, path: C.path, every: C.every, versus: C.vs, todo: C.todo, nothing: C.nothing2, best: C.best2, own: C.own, look: C.warn }[n]; if (own) for (const m of t.matchAll(/\bT\.(\w+)/g)) assert.ok(m[1] in own, `${n}.js: T.${m[1]}`);
+    const own = { uniques: C.uq, anoint: C.anoint, runes: C.runes, also: C.also, path: C.path, every: C.every, versus: C.vs, todo: C.todo, nothing: C.nothing2, jewels: C.jewels, best: C.best2, own: C.own, look: C.warn }[n]; if (own) for (const m of t.matchAll(/\bT\.(\w+)/g)) assert.ok(m[1] in own, `${n}.js: T.${m[1]}`);
     for (const m of t.matchAll(/\$\('(c-[\w-]+)'\)/g)) assert.ok(ids.has(m[1]), `${n}.js: ${m[1]}`);
     assert.ok(html['index.html'].includes(`assets/calc/${n}.js`), n + '.js is on the page');
   }

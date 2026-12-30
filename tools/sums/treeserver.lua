@@ -121,12 +121,12 @@ local function figures(set,wear,drop) if not wear and handless(set,drop) then we
 -- genesis_tree tags: Path of Building puts them on every ring and belt, but those lines only come on ones grown on the Genesis Tree
 local function fits(mod,tags) for i,k in ipairs(mod.weightKey or {}) do if (tags[k] and not k:match("^genesis_tree")) or k=="default" then return (mod.weightVal[i] or 0)>0 end end return false end
 local function pieces() local out={} local bow=false
-  for nm,s in pairs(build.itemsTab.slots) do local it=build.itemsTab.items[s.selItemId] local slot=shown(nm) if it and it.base and slot then local raw=it.raw if raw:match("Rarity: NORMAL") then raw="Rarity: RARE\nPlain Piece\n"..raw:gsub("^[^\n]*\n","").."\nImplicits: 0" end out[slot]={name=it.base.name,raw=raw,tags=it.base.tags} if it.base.type=="Bow" then bow=true end end end
+  for nm,s in pairs(build.itemsTab.slots) do local it=build.itemsTab.items[s.selItemId] local slot=shown(nm) if it and it.base and slot then local raw=it.raw if raw:match("Rarity: NORMAL") then raw="Rarity: RARE\nPlain Piece\n"..raw:gsub("^[^\n]*\n","").."\nImplicits: 0" end out[slot]={name=it.base.name,raw=raw,tags=it.base.tags,jewel=it.type=="Jewel"} if it.type=="Jewel" and (it.jewelRadiusIndex or it.jewelRadiusLabel) then out[slot]=nil end if it.base.type=="Bow" then bow=true end end end
   for slot,kind in pairs({Belt="Belt",Amulet="Amulet",["Ring 1"]="Ring",["Weapon 2"]=bow and "Quiver" or nil}) do if not out[slot] then local b,bn for key,x in pairs(data.itemBases) do local r,nm=x.req and x.req.level or 0,x.name
     if nm and x.type==kind and r<=build.characterLevel and not x.hidden and not key:match("Unique") and not nm:match("^Runeforged") and (not b or r>b.r or r==b.r and nm<bn) then b,bn={r=r,t=x.tags},nm end end
     out[slot]={name=bn,raw="Rarity: RARE\nPlain Piece\n"..bn.."\nImplicits: 0",tags=b.t} end end
   return out end
-local function rolls() local out={} for slot,p in pairs(pieces()) do local by={} for id,m in pairs(data.itemMods.Item) do if m.group and (m.type=="Prefix" or m.type=="Suffix") and (m.level or 0)<=build.characterLevel and fits(m,p.tags or {}) then
+local function rolls() local out={} for slot,p in pairs(pieces()) do local by={} for id,m in pairs(p.jewel and data.itemMods.Jewel or data.itemMods.Item) do if m.group and (m.type=="Prefix" or m.type=="Suffix") and (m.level or 0)<=build.characterLevel and fits(m,p.tags or {}) then
       -- one group can hold several different lines (which element, which skills): each is a line of its own
       local shape=(m[1] or ""):gsub("%([%d%.%-]+%)","#"):gsub("[%d%.]+","#") if m[2] then shape=shape.."|"..m[2]:gsub("%([%d%.%-]+%)","#"):gsub("[%d%.]+","#") end
       by[shape]=by[shape] or {} table.insert(by[shape],{m=m,id=id}) end end
@@ -286,6 +286,19 @@ local function held(s,slot) local w=worn(slot) return not w or not wide(w) and a
 local function inSlot(s,slot,its) local out={} if held(s,slot) then for i,it in ipairs(its) do out[i]=figures(s,{slot=slot,item=it}) end return out end
   local was={} for _,k in ipairs({"Weapon 1","Weapon 2",slot}) do local w=worn(k) was[k]=w and w:BuildRaw() or "" end
   for i,it in ipairs(its) do local c=change({items={[slot]=it:BuildRaw()}}) out[i]=(c.bad or c.gone) and {err="gone"} or figures(s) end change({items=was}) return out end
+-- every line a jewel can roll, at the lowest it rolls, tried in one socket of this set. "kinds" names the jewels it comes on.
+-- "lost": the lines of a Time-Lost jewel, which each big (or small) passive you have in its ring grants again. Those are tried as one line that many times as big, so a jewel picked from them is weighed again as itself
+local JEWELS={{"Ruby","strjewel","str_radius_jewel"},{"Emerald","dexjewel","dex_radius_jewel"},{"Sapphire","intjewel","int_radius_jewel"}}
+local function lowest(t) return (t:gsub("%((%-?[%d%.]+)%-(%-?[%d%.]+)%)","%1")) end
+local function jewels(q) local s=setOf(q.set) local sock=build.spec.nodes[q.at] local out={base=figures(s),lines={}} local its={} local inside={0,0}
+  if q.lost then for id in pairs(sock.nodesInRadius and sock.nodesInRadius[1] or {}) do local n=build.spec.nodes[id] if n and s[n] and not n.ascendancyName then if n.type=="Notable" then inside[2]=inside[2]+1 elseif n.type=="Normal" then inside[1]=inside[1]+1 end end end out.inside=inside end
+  local ids={} for id in pairs(data.itemMods.Jewel) do ids[#ids+1]=id end table.sort(ids)
+  for _,id in ipairs(ids) do local m=data.itemMods.Jewel[id] local kinds={} local ring=m.nodeType
+    if (m.type=="Prefix" or m.type=="Suffix") and (m.level or 0)<=build.characterLevel and not m[2] and (ring~=nil)==(q.lost or false) and not (q.lost and (inside[ring] or 0)==0) then for _,k in ipairs(JEWELS) do if fits(m,{[k[q.lost and 3 or 2]]=true}) then kinds[#kinds+1]=k[1] end end end
+    if kinds[1] then local t=lowest(m[1]) local as=t if ring then as=t:gsub("^%a+ Passive Skills in Radius also grant ","") as=as:gsub("%d[%d%.]*",function(n) return tostring(tonumber(n)*inside[ring]) end,1) end
+      local ok,it=pcall(function() return new("Item"):Item("Rarity: MAGIC\nRuby\nImplicits: 0\n"..as) end) local l=ok and it.explicitModLines[1]
+      if l and l.modList and #l.modList>0 and not l.extra then out.lines[#out.lines+1]={t=t,kind=m.type,on=kinds,group=m.group} its[#its+1]=it end end end
+  for i,it in ipairs(its) do out.lines[i].f=figures(s,{slot="Jewel "..q.at,item=it}) end return out end
 -- what each line on the pieces worn is worth: the figures without it. Only Magic and Rare pieces, whose lines could be others
 local function mine(s,only) local out={} for key,sl in pairsSortByKey(build.itemsTab.slots) do local it,nm=build.itemsTab.items[sl.selItemId],shown(key)
   if it and it.base and nm and (not only or only==nm) and not nm:match("Flask") and not nm:match("Charm") and (only or it.type~="Jewel") and (it.rarity=="RARE" or it.rarity=="MAGIC") then local raw=it:BuildRaw() local its,from={},#out
@@ -444,6 +457,7 @@ for line in io.stdin:lines() do local q=json.decode(line)
   elseif q.cmd=="runes" then say(runes(q))
   elseif q.cmd=="mineasc" then local ok,r=pcall(mineAsc) say(ok and r or {error=tostring(r)})
   elseif q.cmd=="ascendancy" then say(ascendancy())
+  elseif q.cmd=="jewels" then local ok,r=pcall(jewels,q) say(ok and r or {error=tostring(r)})
   elseif q.cmd=="idle" then say(idle(q))
   elseif q.cmd=="mine" then say(mine(setOf(q.set or {}),q.slot))
   elseif q.cmd=="loose" then local out={} for i,x in ipairs(q.l) do local ids={} out[i]=ids local ok,it=pcall(function() return new("Item"):Item(x.raw) end) local d=ok and it and it.jewelData local r=d and it.jewelRadiusIndex -- the passives a jewel lets you take with no way to them

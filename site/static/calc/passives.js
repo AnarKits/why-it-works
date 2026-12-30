@@ -77,8 +77,8 @@
       if (pinned) show(); else wait = setTimeout(show, 70);
     }
     // every point is spent: the ends of the tree that do least for you, one for each point this would be too many. The way to what you want is left alone
-    function spare(b, ids) {
-      const D = Q.known().drop2, all = setOf(b).concat(ids), n = all.length - (b.mine ? setOf(b).length : pointsAt(b.level)), out = []; if (!D || n < 1 || n > 4) return out; const need = new Set(ids.map(plain)), left = new Set(all.map(plain)), cost = Array.from(D).filter(([i, f]) => left.has(i) && !need.has(i) && !f.err).map(([i, f]) => [i, Q.care(share(f))]).sort((x, y) => y[1] - x[1]);
+    function spare(b, ids, keep) { // keep: passives never to give back
+      const D = Q.known().drop2, all = setOf(b).concat(ids), n = all.length - (b.mine ? setOf(b).length : pointsAt(b.level)), out = []; if (!D || n < 1 || n > 4) return out; const need = new Set(ids.map(plain)), left = new Set(all.map(plain)), cost = Array.from(D).filter(([i, f]) => left.has(i) && !need.has(i) && !f.err && !(keep && keep(web.get(i)))).map(([i, f]) => [i, Q.care(share(f))]).sort((x, y) => y[1] - x[1]);
       while (out.length < n) { const c = cost.find(([i]) => left.has(i) && !lost(all.filter(k => left.has(plain(k))), all.filter(k => left.has(plain(k)) && plain(k) !== i)).length); if (!c || c[1] < -0.05) return []; left.delete(c[0]); out.push(web.get(c[0])); }
       return out;
     }
@@ -267,7 +267,7 @@ acts.appendChild(button(T.doIt, () => useTree(x), 'btn')); t.appendChild(acts); 
         if (b.draft) { if (map.pin !== null) look(map.pin); else walk(null); return; } [[T.damage, b.start.d, b.now.d], [T.alive, Q.truly(b.start), Q.truly(b.now)]].forEach(([name, x, y]) => { const o = el('span', null, name + ' ' + num(y) + ' '); if (b.touched && Math.abs(y / x - 1) > 0.0005) o.appendChild(el('span', y > x ? 'is-gain' : 'is-cost', percent(x, y))); p.appendChild(o); });
         if (map.pin !== null) look(map.pin); else walk(null); map.draw();
       },
-      idle() { if (map.pin !== null) look(map.pin); }, asc: () => Q.paint('c-asc', asc), tones, quiet: () => mode === 'off', mark: mark2, nearby, road, all, price, whole: () => mode === 'all', best, find, parts, names, useTree, better, map, turnOf, wide, act, hangs: withOut, ways: () => w, unsure, fixed: t => FIXED.test(t), sure: n => !unsure(n) && !(n.sd || []).some(l => FIXED.test(l) || Q.RECOVERS.test(l) || ASKS.test(l)),
+      idle() { if (map.pin !== null) look(map.pin); }, asc: () => Q.paint('c-asc', asc), tones, quiet: () => mode === 'off', mark: mark2, nearby, road, spare, all, price, whole: () => mode === 'all', best, find, parts, names, useTree, better, map, turnOf, wide, act, hangs: withOut, ways: () => w, unsure, fixed: t => FIXED.test(t), sure: n => !unsure(n) && !(n.sd || []).some(l => FIXED.test(l) || Q.RECOVERS.test(l) || ASKS.test(l)),
       show(id) { $('c-tree').scrollIntoView({ block: 'start' }); if (Q.phone()) wide(true); map.show(id); press(id); }
     };
   };
