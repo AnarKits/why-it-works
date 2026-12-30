@@ -21,6 +21,7 @@
         ['assumed', async () => { R.assume = await ask({ cmd: 'assume', set }); if (on() && b.lines.length) R.lines2 = list(await ask({ cmd: 'trylines', set, tries: b.lines.map((_, i) => mods(b).filter((__, k) => k !== i)) })); }],
         ['gems', async () => { for (let i = 0; i < SLOTS && on(); i++) if (b.gems[i] && !R.drop.has(i)) { const r = await ask({ cmd: 'gems', at: S.place(b, i), names: [''], set }); R.drop.set(i, r.f[0]); } }],
         ['every', async () => { await Q.every.find(b, R, set, on); }],
+        ['order', async () => { if (!Q.web() || !Q.todo.wanted()) return false; const r = await Q.todo.find(b, on); if (on()) { R.order = r; Q.todo.draw(); } }],
         ['runs', async () => { await Q.also.find(b, R, set, on); if (on()) Q.also.draw(); }],
         ['wanted', async () => { const i = S.open(); if (i >= 0 && !R.done['swap' + i]) await swaps(i); }],
         ['weakest', async () => {
@@ -54,7 +55,7 @@
       ];
     }
     function weakest(b, R) { let at = -1, least = Infinity; for (let i = 0; i < SLOTS; i++) { if (!b.gems[i]) return i; const f = R.drop.get(i); if (!f || f.err) continue; const v = b.now.d / f.d; if (v < least) { least = v; at = i; } } return at; }
-    const KIND = { gems: 'gems', runs: 'gems', wanted: 'gems', weakest: 'gems', kinds: 'gear', gear: 'gear', runes: 'runes', mine: 'near', near: 'near', path: 'near', jewel: 'near', all: 'near', asc: 'asc', res: 'gear' };
+    const KIND = { gems: 'gems', runs: 'gems', order: 'near', wanted: 'gems', weakest: 'gems', kinds: 'gear', gear: 'gear', runes: 'runes', mine: 'near', near: 'near', path: 'near', jewel: 'near', all: 'near', asc: 'asc', res: 'gear' };
     async function run() {
       const me = ++turn, b = Q.at(); if (held) { running = false; still = ''; return; } if (!b || Q.busy()) return; const key = b.key, R = Q.known(), lens = Q.aim(), on = () => me === turn && !Q.busy() && Q.at() === b && b.key === key && lens === Q.aim() && !document.hidden; running = true;
       const l = steps(b, R, on); if (R.done.wanted) delete R.done.wanted;
@@ -78,11 +79,16 @@
       const seen = new Set(); Object.keys(R.lines).map(s => ({ s, x: Q.gear.best(R, s)[0] })).filter(y => y.x).sort((x, y) => y.x.v - x.x.v).forEach(({ s, x }) => { if (seen.size >= 3 || seen.has(x.text)) return; seen.add(x.text); add([x.d, x.a], { kind: 'item', name: x.text, game: true, where: say(C.onYour, { slot: slotName(s) }), act: C.goGear, go: () => Q.gear.show(s), free: true }); });
       // the best rune of the ordinary kind, for each of two pieces. Those you can wear only one of are in the piece's own list
       Object.keys(R.runes || {}).map(s => ({ s, o: Q.runes.best(s).filter(o => !o.t.limit && !o.t.bound).sort((x, y) => y.s[k] - x.s[k])[0] })).filter(y => y.o).sort((x, y) => y.o.s[k] - x.o.s[k]).slice(0, 2).forEach(({ s, o }) => add(o.t.f, { kind: 'item', name: o.t.n, words: o.t.l, where: say(R.runes[s].instead ? C.runes.inPlace : C.runes.inYour, { slot: slotName(s), name: R.runes[s].instead }), more: R.runes[s].bare ? C.runes.ifOpen : '', act: C.runes.put, go: () => Q.runes.put(s, o.t.n), f: o.t.f }));
+      // someone who is easy to kill hears of the best line and the best rune for staying alive too, even where they add no damage
+      if (!k && Q.frail() > 0) {
+        const l = Object.keys(R.lines).map(s => ({ s, x: Q.gear.best(R, s, 1)[0] })).filter(y => y.x).sort((x, y) => y.x.a - x.x.a)[0]; if (l && !seen.has(l.x.text)) add([l.x.d, l.x.a], { kind: 'item', name: l.x.text, game: true, where: say(C.onYour, { slot: slotName(l.s) }), act: C.goGear, go: () => Q.gear.show(l.s), free: true });
+        const r = Object.keys(R.runes || {}).map(s => ({ s, o: Q.runes.best(s, 1).filter(o => !o.t.limit && !o.t.bound)[0] })).filter(y => y.o).sort((x, y) => y.o.s[1] - x.o.s[1])[0]; if (r && !(r.o.s[0] > 1.004)) add(r.o.t.f, { kind: 'item', name: r.o.t.n, words: r.o.t.l, where: say(R.runes[r.s].instead ? C.runes.inPlace : C.runes.inYour, { slot: slotName(r.s), name: R.runes[r.s].instead }), more: R.runes[r.s].bare ? C.runes.ifOpen : '', act: C.runes.put, go: () => Q.runes.put(r.s, r.o.t.n), f: r.o.t.f });
+      }
       const full = !b.mine && setOf(b).length >= pointsAt(b.level); if (!full && R.done.near && Q.web()) { Q.picture.best(2).forEach(({ id, f, ids }) => { const n = ids.length, x = { f, ids }; const w = Q.web().get(id); add(x.f, { kind: 'passive', name: w.n, words: w.sd, where: n === 1 ? C.treePt : say(C.treePts, { n }), act: C.goTake, go: () => change(z => { takeOn(z, w.n, x.ids); }), f: x.f }); }); }
       list(R.asc).filter(g => Q.picture.itself(g)[k] > 1.001).map(g => ({ g, s: share(g.f) })).sort((x, y) => y.s[k] - x.s[k]).slice(0, 2).forEach(({ g }) => { const o = Q.ascOf(b, g.t); add(g.f, { kind: 'passive', name: o.name, words: o.sd, where: say(g.n === 1 ? C.ascPt : C.ascPts, { n: g.n, asc: b.asc }), more: Q.picture.byWay(b, g, 1) || C.ascKept[o.of] || C.ascKept[o.name] || (list(o.sd).some(l => ASKS.test(l)) ? C.map.asks : ''), act: C.goTake, go: Q.ascTake(g.t), f: g.f }); });
       const jewel = Q.jewels.row(R); if (jewel) add(jewel.f, jewel);
       const t = R.tree[Q.aim()], o = t && t.offers[0]; if (o) { const p = Q.picture.parts(o, t.set0), n = p.gone.length, shown = out.filter(x => x.kind === 'passive').map(x => x.name); if (n > 1 || p.come.length > 3 || !p.come.some(x => shown.includes(x.n))) add(o.f, { kind: 'passive', name: n ? n === 1 ? C.move1 : say(C.movePts, { n }) : say(C.spendPts, { n: p.come.length }), where: n ? say(C.fromTo, { give: big(p.gone), take: big(p.come) }) : big(p.come), act: C.goTree, go: () => { Q.picture.better(); $('c-better-found').scrollIntoView({ block: 'center' }); }, f: o.f, free: true }); }
-      const l = out.sort((x, y) => (y.first ? 1 : 0) - (x.first ? 1 : 0) || y.c - x.c); const can = l.filter(x => !x.later), top = can.slice(0, 8), safe = can.find(x => x.safer); if (safe && !top.includes(safe)) top[7] = safe; /* what keeps you alive is never crowded out */ return top.concat(l.filter(x => x.later).slice(0, 5)); // what you can use now, then what you can't yet
+      const l = out.sort((x, y) => (y.first ? 1 : 0) - (x.first ? 1 : 0) || y.c - x.c); const can = l.filter(x => !x.later), top = can.slice(0, 8), safe = can.find(x => x.safer); if (safe && !top.includes(safe)) top[Math.min(top.length, 7)] = safe; /* what keeps you alive is never crowded out, and for one who dies in a few hits it is among the first three */ if (safe && Q.frail() >= 0.5 && top.indexOf(safe) > 2) { top.splice(top.indexOf(safe), 1); top.splice(2, 0, safe); } return top.concat(l.filter(x => x.later).slice(0, 5)); // what you can use now, then what you can't yet
     }
     const big = l => { const n = l.filter(x => x.t !== 'Normal'), s = l.length - n.length, t = n.slice(0, 2).map(x => x.n); if (n.length > 2) return say(C.map.more, { list: t.join(', '), n: l.length - 2 }); return t.concat(s ? [say(s === 1 ? C.map.small1 : C.map.smalls, { n: s })] : []).join(', '); };
     let opened = '', ahead2 = false, old = { load: 0, key: '', l: [] }, used = ''; // what the list said before your last change stays, faint, until the same has been counted again
@@ -100,6 +106,6 @@
       const p = $('c-still'); p.textContent = running && still ? say(C.still, { what: C.stillOf[still] || C.stillOf.gems }) + '.' + (faint.length ? ' ' + C.again : '') : done ? [l.length ? C.mostDone : C.mostNone, b.asc === 'None' ? C.mostNoAsc : ''].filter(Boolean).join(' ') : ''; if (held) p.textContent = ''; p.hidden = !p.textContent;
     }
     const draw = () => Q.paint('c-helps', make);
-    return { run, draw, hold(v) { if (held === v) return; held = v; if (v) { turn++; running = false; still = ''; draw(); } else if (Q.at() && !Q.busy()) run(); }, want(i) { const R = Q.known(); if (!R.done['swap' + i] && !Q.busy()) run(); }, state: () => ({ running, still }) };
+    return { run, draw, hold(v) { if (held === v) return; held = v; if (v) { turn++; running = false; still = ''; draw(); } else if (Q.at() && !Q.busy()) run(); }, want(i) { const R = Q.known(); if (!R.done['swap' + i] && !Q.busy()) run(); }, now(what) { if (!Q.known().done[what] && !Q.busy()) run(); }, state: () => ({ running, still }) };
   };
 })(window);

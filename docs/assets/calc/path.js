@@ -10,6 +10,8 @@
     const ours = b => (b.mine ? Object.values(Q.skills() || {}).find(x => x.name === b.x.name && x.job.class === b.o.class) : b.cls === b.x.job.class ? b.x : null);
     // the finished tree: the build you picked, or our full tree for the skill. lv: from when it can be worn and taken
     const goal = b => { if (b.mine) return null; if (b.goal) return b.goal; const x = ours(b), l = x && list(x.sets.hard); return l && l.length ? { ids: l.map(String), items: {}, lv: 65 } : null; };
+    // the finished trees we have for this skill on this class, whoever's character it is
+    const finished = b => { const x = ours(b); return x ? [x.sets.hard, x.sets.tough].map(l => list(l).map(String)).filter(l => l.length) : []; };
     // everything but the passives: while only points of the path are taken, the rest of it stays where it was
     const same = b => JSON.stringify([b.load, b.level, b.x.name, b.gems, Object.keys(b.items).sort().map(k => b.items[k].raw), b.bare, Q.mods(b), b.asc, b.ascs, b.conf, b.extra, Q.lens()]);
     async function find(b, R, set, on) {
@@ -48,6 +50,6 @@
       if (R.turn) { if (R.wear.length) p.appendChild(el('span', '', say(T.wear, { list: R.wear.join(', ') }))); const x = button(T.go, () => turn(b), 'btn'); x.dataset.k = 'path-go'; p.appendChild(x); }
     }
     const doc = document;
-    return { find, goal, draw: () => Q.paint('c-path', draw), forget() { last = null; } };
+    return { find, goal, finished, draw: () => Q.paint('c-path', draw), forget() { last = null; } };
   };
 })(window);

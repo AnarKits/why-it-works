@@ -52,7 +52,7 @@
     // an ordinary piece of armour we put on the build, and nobody chose
     const common = (b, s) => { const m = (!b.mine || b.plan) && !b.items[s] && /^Rarity: NORMAL\n(.+)/.exec(rawOf(b, s).trim()); return m ? m[1] : ''; };
     // the lines found for one slot, the best for what is looked for first
-    const best = (R, s) => list((R.lines[s] || {}).got).map(x => { const d = x.f.d / x.b.d, a = Q.alive(x.f) / Q.alive(x.b); return { text: x.text, v: worth([d, a]), d, a }; }).filter(x => x.v > 1.003).sort((x, y) => y.v - x.v);
+    const best = (R, s, k) => list((R.lines[s] || {}).got).map(x => { const d = x.f.d / x.b.d, a = Q.alive(x.f) / Q.alive(x.b); return { text: x.text, v: k === undefined ? worth([d, a]) : [d, a][k], d, a }; }).filter(x => x.v > 1.003).sort((x, y) => y.v - x.v);
     function make() {
       const u = $('c-gears'), b = Q.at(), R = Q.known(); u.textContent = ''; const some = R.lines;
       slots(b).forEach(s => {

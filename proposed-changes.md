@@ -98,6 +98,8 @@ The living tree becomes the one plan. The page keeps what the calculator lacks: 
 - **Risk:** this is the largest job here. The ordered steps must work in the calculator before anything is taken off the pages.
 - **Where it already works:** ExileSmith shows levelling steps inside its planner.
 - **Size:** large.
+- **Built so far, 30 December 2026:** the ordered steps in the calculator ("What to do in the game"): gems by what each adds, then every passive in order of what its road gives for the points, with the damage after it and the level it fits. The file for the game uses the same order. **Not yet:** nothing is off the pages, the menu is as it was, the browser does not remember the character.
+- **Advice tried on made-up characters** (`tools/coach.mjs`: other classes, stray points, poor supports). Every row gave what it said. Two faults found and mended: staying alive never came up, and a tree that went astray was never offered our finished one. Not tried: pasted gear, bad gear, a level below 65 with a finished tree in mind.
 
 ## Repairs that need no decision
 

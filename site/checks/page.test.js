@@ -116,8 +116,14 @@ it('a passive for Minions on a bow is called what it is', async () => {
   const v = await visit('index.html#lightning-arrow~65.'); await v.ready('Lightning Arrow'); await v.p.fill('#c-pass-find', 'Grip of Evil'); await v.p.click('#c-pass-hits .own-act'); await v.ready(); await v.p.waitForFunction(() => /Minions/.test(document.getElementById('c-look-list').textContent), null, { timeout: LONG }); assert.deepStrictEqual(v.wrong, []); await v.end();
 });
 
+it('someone whose points went astray is offered our own finished tree, and it does what it said', async () => {
+  // every point of this Huntress was taken on a walk to nowhere (tools/coach.mjs)
+  const v = await visit('index.html#cull-the-weak~65.eJwtUrtuG0EM_BWB9RXk8rHkdQFSxIWB9IIKAVYMIcYpkOU0hv894FwqgnezM8MhP-k3rfTjY3vcL-_vtNCDVtpu24UW-kPr8UjP126O5BEutJBojqSFrKK61xTT7nVa0EIhwl1VjIsWcjad3XtlV3etrqM8R_cVjvdpDH537v8ixl1K2ECr0vAhI_u7MlvDTFzbjmSCbsRMyHOOxoWpD9B7ABeWBfuzupaAVrjgdqR7wFVmu7Hh3DRuJi1XZf3ZtQoqmbmrG8KxCm9YqI-AaqgjjAyEYZXdeyR4BufAFFpD91AcfBYM1xza8mYO3MiqsU8RsMWKZajyHqIFQ8-HGvA6kaIVQp8B-LAcDQueCE9DALP6H27OCbuaO22M0XQ6jff3bA76KMVNKMYJHQ7eObEL32mDHa6kEs_Fw2zfmSJN94KNCkyvHAW8OXjUA9MKD-xcdCZk0w18wrqfVOIUZQZuwFO46HQ6LfRK65Gez6_b9df18nL4dr-cD0-00M_77e22vV5eDt8_7ufH9bYdnui00JXWz6-F3mg9nhb6S-v4-gfwt6Hq'); await v.ready('Cull The Weak'); const before = +(await v.says()).damage.replace(/,/g, ''); await v.p.click('#c-better'); const li = v.p.locator('#c-better-found li', { hasText: 'our own finished tree' }); await li.waitFor({ timeout: 120000 });
+  const said = /\+([\d,]+)%/.exec(await li.innerText())[1].replace(/,/g, ''); assert.ok(+said > 300, said); await li.locator('.calc-node-a button').last().click(); await v.p.waitForFunction(d => { const m = document.getElementById('c-bar').textContent.match(/[\d,]{3,}/); return m && +m[0].replace(/,/g, '') > d * 3; }, before, { timeout: 60000 });
+  const now = +(await v.says()).damage.replace(/,/g, ''); assert.ok(Math.abs(now / before - 1 - said / 100) < 0.03, `${before} to ${now}, said ${said}`); assert.deepStrictEqual(v.wrong, []); await v.end();
+});
 it('what to do in the game lists the whole tree of a build that is not your own character', async () => {
-  const v = await visit('index.html#comet'); await v.ready('Comet'); await v.p.click('[data-k="todo"]'); const t = await v.p.innerText('#c-todo'); assert.match(t, /Take \d\d passives/); assert.ok(t.split('\n').length > 6); assert.deepStrictEqual(v.wrong, []); await v.end();
+  const v = await visit('index.html#comet'); await v.ready('Comet'); await v.p.click('[data-k="todo"]'); const t = await v.p.innerText('#c-todo'); assert.match(t, /Take \d\d passives/); assert.ok(t.split('\n').length > 6); await v.p.waitForSelector('#c-todo .cx-step i', { timeout: 60000 }); const l = await v.p.$$eval('#c-todo li:nth-child(2) .cx-step > b', b => b.map(x => +x.textContent.replace(/,/g, ''))); assert.ok(l.length > 8 && l[l.length - 1] > l[0] * 2, l.join()); assert.deepStrictEqual(v.wrong, []); await v.end();
 });
 
 // ---------- finding things ----------

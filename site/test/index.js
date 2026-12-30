@@ -1751,6 +1751,16 @@ test('calculator: the list for the game takes passives in an order the tree allo
   const far = D.order(web, [2], [8, 7, 3]); assert.strictEqual(far.flat().sort().join(), '3,7,8', 'what a jewel lets you take without a way there is still named'); assert.strictEqual(far.loose.slice().sort().join(), '7,8', 'and kept apart, to come after the jewel'); assert.strictEqual(far[far.length - 1], far.loose); assert.ok(!D.order(web, [2], [3]).loose);
 });
 
+test('calculator: the steps of a build come best first, each with the damage after it, on a tree that holds together', async () => {
+  const e = await calcEngine(), C = require('../templates/words').CALC, x = CALC.comet, list = v => (Array.isArray(v) ? v : []), plain = i => +String(i).split(':')[0], ctx = { window: {} }; e.job(x.job, 65);
+  require('vm').runInNewContext(fs.readFileSync(path.join(OUT, 'assets/calc/todo.js'), 'utf8'), ctx); const web = new Map(e.ask({ cmd: 'tree' }).nodes.map(n => [n.id, n]));
+  const D = ctx.window.WIW_TODO({ C, list, plain, say: t => t, setOf: b => (b.tree === 'none' ? [] : x.sets.hard), web: () => web, ask: async q => e.ask(q), truly: f => f.ehp, care: s => s[0] - 1 });
+  const r = await D.find({ zero: {}, tree: 'hard' }, () => true), ids = r.ways.flatMap(w => w.ids); assert.strictEqual(ids.slice().sort().join(), x.sets.hard.map(plain).sort().join(), 'all of them, once each');
+  const last = r.ways[r.ways.length - 1].f.d, whole = e.ask({ cmd: 'eval', sets: [x.sets.hard] })[0].d; assert.ok(Math.abs(last / whole - 1) < 1e-6, 'and the last one stands at the whole build');
+  const near = D.order(web, [], x.sets.hard.map(plain)).flat(), at = (l, n) => e.ask({ cmd: 'eval', sets: [l.slice(0, n).map(i => x.sets.hard.find(k => plain(k) === i))] })[0].d; assert.ok(at(ids, 30) > at(near, 30), 'thirty points in, it is ahead of the nearest-first order');
+  const have = new Set(Array.from(web.values()).filter(n => n.start).map(n => n.id)), link = (a, b) => list(web.get(a).e).some(k => k[0] === b) || list(web.get(b).e).some(k => k[0] === a); ids.forEach(i => { assert.ok([...have].some(k => link(k, i)), `${i} hangs on nothing yet`); have.add(i); });
+});
+
 require('../checks/kit.test.js');
 require('../checks/kitview.test.js');
 

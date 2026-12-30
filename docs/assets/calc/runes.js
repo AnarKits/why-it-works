@@ -14,8 +14,8 @@
       return x;
     }
     // the best first. Of a rune's sizes the best one speaks for all, and the plainer one is named beside it
-    function best(s) {
-      const R = Q.known(), x = R.runes && R.runes[s]; if (!x || x.none || !x.base) return []; const l = x.tries.filter(t => t.f && !t.f.err).map(t => ({ t, s: [t.f.d / x.base.d, Q.alive(t.f) / Q.alive(x.base)] })).map(o => Object.assign(o, { v: worth(o.s) })).filter(o => o.v > 1.002).sort((a, b) => b.v - a.v), seen = new Map(), out = [];
+    function best(s, k) { // k: 0 for damage, 1 for staying alive; left out, what the page is looked at for
+      const R = Q.known(), x = R.runes && R.runes[s]; if (!x || x.none || !x.base) return []; const l = x.tries.filter(t => t.f && !t.f.err).map(t => ({ t, s: [t.f.d / x.base.d, Q.alive(t.f) / Q.alive(x.base)] })).map(o => Object.assign(o, { v: k === undefined ? worth(o.s) : o.s[k] })).filter(o => o.v > 1.002).sort((a, b) => b.v - a.v), seen = new Map(), out = [];
       l.forEach(o => { const k = o.t.n.replace(TIER, ''), top = seen.get(k); if (top) { if (o.t.n === k) top.plain = o; } else { seen.set(k, o); out.push(o); } }); return out;
     }
     function put(s, name) { // pressed while something else is being worked out, it waits its turn

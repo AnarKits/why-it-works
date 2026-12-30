@@ -528,7 +528,7 @@
   }); });
   // the build as a file for the game's own Build Planner, its passives in an order you can take them in
   $('c-game').addEventListener('click', () => { if (busy || !at) return; work(async () => {
-    const b = at, turn = b.now.ri > b.now.rs && b.now.ri > b.now.rd ? 3 : b.now.rd > b.now.rs ? 2 : 1; await needWeb(); const order = todo.order(web, [], setOf(b).map(plain)).flat(), title = say(C.gameName, { a: b.x.name, n: b.level });
+    const b = at, turn = b.now.ri > b.now.rs && b.now.ri > b.now.rd ? 3 : b.now.rd > b.now.rs ? 2 : 1; await needWeb(); const best2 = b.mine ? null : known().order || await todo.find(b, () => true), order = best2 && best2.ways.length ? best2.ways.flatMap(w => w.ids).concat(best2.loose || []) : todo.order(web, [], setOf(b).map(plain)).flat(), title = say(C.gameName, { a: b.x.name, n: b.level });
     const r = await ask({ cmd: 'planfile', set: setOf(b), turn, name: title, order, spread: !b.mine, slots: b.mine ? undefined : ['Weapon 1', 'Weapon 2'].concat(Object.keys(b.items)), description: say(C.gameSays, { cls: b.mine ? (b.o.asc && b.asc !== 'None' ? b.asc : b.o.class) : b.asc !== 'None' ? b.asc : b.cls, d: num(b.now.d), a: num(tough(b.now)), dn: damageName(b) }) });
     const a = el('a'), u = URL.createObjectURL(new Blob([r.text], { type: 'application/json' })); a.href = u; a.download = `${b.x.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}-${b.level}.build`; doc.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 1e4); $('c-link-say').textContent = C.gameDone;
   }); });
