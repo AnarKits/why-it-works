@@ -12,11 +12,11 @@
       const r = pool.length ? await ask({ cmd: 'runs', names: pool.map(x => x.n), set }) : { f: [] }; if (!on()) return; const d = mine.length ? await ask({ cmd: 'runs', drop: mine, set }) : { f: [] }; if (!on()) return;
       R.runs = { l: pool.map((x, i) => ({ x, f: list(r.f)[i] })).filter(o => o.f && !o.f.err), own: own.filter(o => !o.item).map(o => Object.assign({}, o, { was: !!o.on !== (b.extra.off.indexOf(o.g) >= 0) })), flip: new Map(mine.map((k, i) => [k, list(d.f)[i]])) }; names = R.runs.own;
     }
-    const spirit = (b, f) => Math.round((b.now.sp || 0) - (f.sp || 0)), short = (b, f) => b.mine && f.sp < -0.5 && f.sp < (b.now.sp || 0) - 0.5;
+    const spirit = (b, f) => Math.round((b.now.sp || 0) - (f.sp || 0)), short = (b, f) => f.sp < -0.5 && f.sp < (b.now.sp || 0) - 0.5;
     const cost = (b, o) => (o.x.curse ? T.curse : spirit(b, o.f) > 0 ? say(T.takes, { n: num(spirit(b, o.f)) }) : ''), add = n => change(z => { if (z.extra.add.indexOf(n) < 0) z.extra = Object.assign({}, z.extra, { add: z.extra.add.concat(n) }); });
     const ranked = R => (R.runs ? R.runs.l.map(o => ({ o, s: share(o.f) })).filter(y => worth(y.s) > 1.0005).sort((x, y) => worth(y.s) - worth(x.s)) : []);
     // for the list of what to change next: the best that simply works and that you have the Spirit for
-    const top = (b, R, k, n) => ranked(R).filter(y => !ASKS.test(y.o.x.w || '') && !short(b, y.o.f) && y.s[k] > 1.004).slice(0, n || 2).map(({ o }) => ({ kind: 'skill', name: o.x.n, words: [o.x.w], where: o.x.curse ? T.beside : say(T.besideFor, { n: num(spirit(b, o.f)) }), more: o.x.curse ? T.curse : '', act: C.goUse, go: () => add(o.x.n), f: o.f }));
+    const top = (b, R, k, n) => ranked(R).filter(y => !ASKS.test(y.o.x.w || '') && y.s[k] > 1.004).slice(0, n || 2).map(({ o }) => ({ kind: 'skill', name: o.x.n, words: [o.x.w], where: o.x.curse ? T.beside : say(T.besideFor, { n: num(spirit(b, o.f)) }), more: o.x.curse ? T.curse : '', later: short(b, o.f) ? say(C.lacks, { list: say(T.spirit, { n: num(-o.f.sp) }) }) : '', act: C.goUse, go: () => add(o.x.n), f: o.f }));
     function gem(into, b) {
       const g0 = Q.gem0(b); if (!g0) return; const g = b.extra.gem || g0, p = el('p', 'cx-lvq');
       const set = part => n => change(z => { const w = Object.assign({}, z.extra.gem || g0, part(Math.round(n))), same = w.level === g0.level && w.quality === g0.quality; z.extra = Object.assign({}, z.extra, { gem: same ? null : w }); });
@@ -41,6 +41,6 @@
       });
       if (some.length) u.appendChild(ul); u.appendChild(el('p', 'calc-say', [some.length ? T.note : T.nothing, rest(R, l), b.mine ? '' : T.check].filter(Boolean).join(' ')));
     }
-    return { find, top, draw: () => Q.paint('c-also', make), own: g => names.find(o => o.g === g), forget() { shown = false; names = []; } };
+    return { find, top, short, draw: () => Q.paint('c-also', make), own: g => names.find(o => o.g === g), forget() { shown = false; names = []; } };
   };
 })(window);

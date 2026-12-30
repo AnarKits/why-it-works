@@ -98,3 +98,24 @@ it('the link you copy holds the build even when you changed nothing', async () =
   const v = await visit('index.html#lightning-arrow~41.'); await v.ready('Lightning Arrow'); await v.p.evaluate(() => { window.__c = ''; Object.defineProperty(navigator, 'clipboard', { value: { writeText: t => { window.__c = t; return Promise.resolve(); } } }); }); await v.p.click('#c-link'); await v.p.waitForFunction(() => window.__c); const u = await v.p.evaluate(() => window.__c); assert.ok(unpack(u.split('.').pop()).w.length > 10); const a = await v.says(); await v.end();
   const w = await visit(u.slice(base.length)); await w.ready('Lightning Arrow'); const b = await w.says(); assert.strictEqual(b.damage, a.damage); assert.strictEqual(b.points, a.points); assert.ok(!(await w.p.isVisible('#c-reset')), 'it opens as unchanged'); await w.end();
 });
+
+// ---------- advice ----------
+const helps = v => v.p.evaluate(() => Array.from(document.querySelectorAll('#c-helps > li')).map(l => l.innerText.replace(/\s*\n+\s*/g, ' | ')));
+const settled = v => v.p.waitForFunction(() => { const s = document.getElementById('c-still').textContent; return !document.getElementById('calc').classList.contains('is-busy') && s && !/^Still/.test(s); }, null, { timeout: LONG });
+
+it('the advice puts what you can use first, and folds the rest with what is missing', async () => {
+  const v = await visit('index.html#comet~14.'); await v.ready('Comet'); await settled(v); const l = await helps(v), cut = l.findIndex(x => /later/i.test(x)); assert.ok(cut > 0, 'some are for later: ' + l.join(' // ')); assert.ok(!l.slice(0, cut).some(x => /more than you have/.test(x)), 'none of the first ones asks for more than you have');
+  await v.p.click('[data-k="help-later"]'); await v.p.waitForFunction(() => (document.querySelector('[data-k="help-later"]') || { getAttribute: () => '' }).getAttribute('aria-expanded') === 'true'); const all = await helps(v); assert.ok(all.slice(cut + 1).length && all.slice(cut + 1).every(x => /more than you have/.test(x)), all.slice(cut + 1).join(' // ')); assert.ok(all.some(x => /\d+ Spirit more than you have/.test(x)), 'Spirit is named'); assert.deepStrictEqual(v.wrong, []); await v.end();
+});
+
+it('Resistances far too low are the first advice, also while you look at damage', async () => {
+  const v = await visit(); await v.p.waitForFunction(() => document.querySelector('#c-who option[value^="Witch"]')); await v.p.evaluate(t => { document.getElementById('c-code').value = t; document.getElementById('c-load').click(); }, CODE()); await v.ready(); await v.p.waitForFunction(() => /Resistance/.test((document.querySelector('#c-helps > li') || {}).textContent || ''), null, { timeout: LONG }); const l = await helps(v); assert.match(l[0], /staying alive/i); assert.deepStrictEqual(v.wrong, []); await v.end();
+});
+
+it('a passive for Minions on a bow is called what it is', async () => {
+  const v = await visit('index.html#lightning-arrow~65.'); await v.ready('Lightning Arrow'); await v.p.fill('#c-pass-find', 'Grip of Evil'); await v.p.click('#c-pass-hits .own-act'); await v.ready(); await v.p.waitForFunction(() => /Minions/.test(document.getElementById('c-look-list').textContent), null, { timeout: LONG }); assert.deepStrictEqual(v.wrong, []); await v.end();
+});
+
+it('what to do in the game lists the whole tree of a build that is not your own character', async () => {
+  const v = await visit('index.html#comet'); await v.ready('Comet'); await v.p.click('[data-k="todo"]'); const t = await v.p.innerText('#c-todo'); assert.match(t, /Take \d\d passives/); assert.ok(t.split('\n').length > 6); assert.deepStrictEqual(v.wrong, []); await v.end();
+});

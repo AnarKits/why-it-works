@@ -1908,6 +1908,7 @@ test('a build of your own: its address brings it back, and a broken or impossibl
   const { own } = ownBench(), cards = [...html['builds.html'].matchAll(/href="index\.html#own~([\w-]+)"/g)].map(m => unzip(m[1])); assert.ok(cards.length >= 5);
   for (const s of cards) { const b = own.unpack(s); assert.ok(b, s.n); assert.deepStrictEqual(JSON.parse(JSON.stringify(own.packed(b))), JSON.parse(JSON.stringify(Object.assign({}, s, { a: s.a.map(String), p: s.p }))), s.n); assert.ok(own.spentOf(b) <= 8, s.n); }
   const good = cards.find(s => s.p.length); for (const bad of [null, {}, { k: 'Nobody', p: [] }, { k: good.k, p: 'x' }, { k: good.k, p: [good.p[good.p.length - 1]].concat([999999]) }, { k: good.k, a: ['Titan'], p: [] }, { k: good.k, p: good.p.concat(good.p[0]) }, { k: good.k, p: [good.p[Math.floor(good.p.length / 2)]] }]) assert.strictEqual(own.unpack(bad), null, JSON.stringify(bad));
+  assert.strictEqual(own.unpack({ k: good.k, p: good.p.concat(999999) }).taken[0].ids.length, good.p.length, 'one passive the tree no longer has: the rest stands');
   const i = TREE.asc.findIndex(a => a.n === 'Deadeye'), all = TREE.nodes.filter(n => n.a === i && n.t === 'Notable').map(n => String(n.id)); assert.strictEqual(own.unpack({ k: 'Ranger', a: ['Deadeye', ...all.slice(0, 8)], p: [] }), null, 'more than 8 ascendancy points');
 });
 test('a build of your own: no more than 8 ascendancy points, another class can be undone, and nothing is picked while something loads', () => {

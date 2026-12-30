@@ -222,7 +222,10 @@ function build(opts) {
   // what the site says about each skill's scores is the same here as on its own page
   const calc = site.calc;
   for (const k of Object.keys(ratings.skills)) if (!calc[k]) throw new Error(`data/calc.json has no ${k}: run tools/calc/skills.py`);
-  write(path.join(calcDir, 'skills.json'), JSON.stringify(Object.assign({}, others, calc)));
+  // the gem's own tags go with each, so that the page can tell which passives speak of it
+  const all = Object.assign({}, others, calc), gemTags = new Map(names.filter(n => n.sub).map(n => [n.slug, n.sub.split(', ')]));
+  for (const k of Object.keys(all)) if (gemTags.has(k)) all[k] = Object.assign({}, all[k], { tags: gemTags.get(k) });
+  write(path.join(calcDir, 'skills.json'), JSON.stringify(all));
   write(path.join(calcDir, 'uniques.json'), JSON.stringify(readJson(path.join(dataDir, 'unique-items.json'))));
   fs.copyFileSync(path.join(dataDir, 'tree-map.json'), path.join(calcDir, 'tree.json'));
   write(path.join(outDir, 'index.html'), calcPage(calc, others, ratings));

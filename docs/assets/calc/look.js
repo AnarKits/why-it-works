@@ -13,22 +13,31 @@
       DIRECT = /(more|increased|extra)\b.*damage|damage.*\bextra\b|(attack|cast|skill) speed|critical|penetrat|accuracy|maximum life|energy shield|armour|evasion|resistance/i, WORN = /armour|evasion|energy shield/i, // our stand-in gear has little or none of it, so no change says nothing about yours
       STAT = /^\+\d+ to (any Attribute|Strength|Dexterity|Intelligence)\b/, can = l => l.length > 0 && l.every(x => DIRECT.test(x) && (Q.at().mine || !WORN.test(x)) && !MAYBE.test(held(x)) && !ASKS.test(x) && !Q.RECOVERS.test(x) && !Q.picture.fixed(x)), rank = t => ['S+', 'S', 'A', 'B', 'C', 'D'].indexOf(t);
 
+    // lines about what this skill isn't: it summons nothing, throws nothing or stands no totem. Only said of an example character, for yours may have other skills
+    const KINDS = [['minion', 'Minion', /\bminions?\b/i], ['totem', 'Totem', /\btotems?\b/i], ['projectile', 'Projectile', /\bprojectiles?\b/i]];
+    const foreign = x => { const b = Q.at(), tags = b && !b.mine && b.x.tags; if (!tags || b.extra.add.length) return ''; const k = KINDS.find(k => k[2].test(x) && tags.indexOf(k[1]) < 0); return k ? k[0] : ''; };
+    const judged = x => { const l = x.sd || []; let some = false; const ok = l.every((t, i) => { if (STAT.test(t)) return true; some = true; return !!foreign(t) || !list(x.u).includes(i + 1) && can([t]); }); return ok && some; }, about = x => { const l = (x.sd || []).filter(t => !STAT.test(t)).map(foreign); return l.length && l.every(k => k && k === l[0]) ? l[0] : ''; };
+    const spare = f => { const s = share(f); return s[0] > 0.9995 && s[1] > 0.9995; }; // without it nothing is worse, and something may be better
+
     // ---------- the passives ----------
     // ends of a way that change nothing, each with all that hangs from it, and with the switch on also those that a nearby one beats
     function ends(b, R) {
-      const web = Q.web(), out = []; cant = []; if (!web || !R.drop2 || !R.done.mine) return out; const zero = new Set(); R.drop2.forEach((f, id) => { const n = web.get(id); if (n && !f.err && still(f) && !Q.short(f)) zero.add(id); }); const groups = [];
+      const web = Q.web(), out = []; cant = []; if (!web || !R.drop2 || !R.done.mine) return out; const zero = new Set(); R.drop2.forEach((f, id) => { const n = web.get(id); if (n && !f.err && spare(f) && !Q.short(f)) zero.add(id); }); const groups = [];
       R.drop2.forEach((f, id) => {
         const n = web.get(id); if (!n || f.err || !Q.picture.map.taken.has(id)) return; const all = Q.picture.hangs(id), nodes = all.map(i => web.get(i)).filter(Boolean); if (nodes.some(x => x.t === 'Socket')) return;
-        if (all.every(i => zero.has(i))) { if (nodes.some(x => x.attr) && nodes.every(x => x.attr)) return; if (nodes.every(x => x.attr || Q.picture.sure(x) && can((x.sd || []).filter(t => !STAT.test(t))))) groups.push({ id, ids: all, wasted: true }); else if (all.length === 1 || n.t === 'Notable') cant.push(n.n); }
+        if (all.every(i => zero.has(i))) { if (nodes.some(x => x.attr) && nodes.every(x => x.attr)) return; if (nodes.every(x => x.attr || judged(x))) groups.push({ id, ids: all, wasted: true }); else if (all.length === 1 || n.t === 'Notable') cant.push(n.n); }
         else if (strict && all.length === 1 && !n.attr && Q.picture.sure(n) && worth(share(f)) < 0.9995 && worth(share(f)) > 0.97) groups.push({ id, ids: all, wasted: false, less: worth(share(f)) });
       });
-      return groups.filter(g => !groups.some(o => o !== g && o.wasted === g.wasted && o.ids.length > g.ids.length && o.ids.includes(g.id)));
+      const no = o => o.wasted && R.lots && R.lots.get(key(o)) === false; // a branch that is needed as a whole doesn't speak for the ends that hang from it
+      return groups.filter(g => !no(g) && !groups.some(o => o !== g && !no(o) && o.wasted === g.wasted && o.ids.length > g.ids.length && o.ids.includes(g.id)));
     }
     // for each of them, the best near passive its points would reach, and what the build comes to with the one in place of the other: asked of the engine
     async function measure(b, R, set, on) {
       if (!Q.web() || !R.done.mine) return; R.look = R.look || new Map(); R.lots = R.lots || new Map(); const near = Array.from(R.near).filter(([, x]) => !x.f.err).map(([id, x]) => ({ id, ids: x.ids, v: worth(share(x.f)), web: Q.web().get(id) })).filter(x => x.v > 1.002 && x.web && !(x.web.sd || []).some(l => ASKS.test(l))).sort((x, y) => y.v - x.v);
       // a branch is only wasted when all of it can go at once: each piece may be spare where the lot is not
-      const lots = ends(b, R).filter(g => g.wasted && g.ids.length > 1 && !R.lots.has(key(g))).slice(0, 24); if (lots.length) { const r = await ask({ cmd: 'eval', sets: lots.map(g => set.filter(i => !g.ids.includes(plain(i)))) }); if (!on()) return; lots.forEach((g, i) => R.lots.set(key(g), !r[i].err && still(r[i]) && !Q.short(r[i]))); }
+      for (let n = 0; n < 4; n++) {
+        const lots = ends(b, R).filter(g => g.wasted && g.ids.length > 1 && !R.lots.has(key(g))).slice(0, 24); if (!lots.length) break; const r = await ask({ cmd: 'eval', sets: lots.map(g => set.filter(i => !g.ids.includes(plain(i)))) }); if (!on()) return; lots.forEach((g, i) => R.lots.set(key(g), !r[i].err && spare(r[i]) && !Q.short(r[i])));
+      }
       const some = ends(b, R).sort((x, y) => (y.wasted ? 1 : 0) - (x.wasted ? 1 : 0) || (y.less || 0) - (x.less || 0)).slice(0, 16).filter(g => !R.look.has(key(g))).map(g => { const gone = new Set(g.ids), left = set.filter(i => !gone.has(plain(i))), to = near.find(x => x.ids.length <= g.ids.length && !x.ids.some(i => gone.has(plain(i))) && !Q.lost(left, left.concat(x.ids)).length && x.ids.every(i => (Q.web().get(plain(i)).l || []).some(k => !gone.has(k)))); return { g, left, to }; });
       const ready = some.filter(o => o.to), r = ready.length ? await ask({ cmd: 'eval', sets: ready.map(o => o.left.concat(o.to.ids)) }) : []; if (!on()) return; some.forEach(o => R.look.set(key(o.g), null)); ready.forEach((o, i) => { if (!r[i].err && !Q.short(r[i]) && worth(share(r[i])) > (o.g.wasted ? 1.002 : 1.005)) R.look.set(key(o.g), { to: o.to, f: r[i] }); });
     }
@@ -52,7 +61,7 @@
       const aimed = new Set(); ends(b, R).sort((x, y) => (y.less || 0) - (x.less || 0)).forEach(g => { // one better passive is offered once, in place of the point worth least
         const n = web.get(g.id), o = R.look && R.look.get(key(g)); if (g.wasted && g.ids.length > 1 && !(R.lots && R.lots.get(key(g)))) return; if (!g.wasted && (!o || aimed.has(o.to.id))) return; if (o && !g.wasted) aimed.add(o.to.id); const nodes = g.ids.map(i => web.get(i)), acts = [];
         if (o) { const to = web.get(o.to.id); acts.push([say(T.swap, { a: to.n, v: percent(1, worth(share(o.f))) }), () => change(z => { takeOff(z, g.ids); takeOn(z, to.n, o.to.ids); })]); } if (g.wasted) acts.push([g.ids.length > 1 ? say(C.map.offMany, { n: g.ids.length }) : C.map.off, () => change(z => Q.hung(takeOff(z, [g.id])))]);
-        l.push({ kind: 'point', id: g.id, ids: g.ids, name: (nodes.find(x => x.t !== 'Normal') || n).n, tag: say(g.ids.length === 1 ? C.point : C.cost, { n: g.ids.length }), bad: g.wasted, why: g.wasted ? g.ids.length > 1 ? T.branch : T.nothing : T.pointWeak, words: nodes.length === 1 ? n.sd : null, acts });
+        l.push({ kind: 'point', id: g.id, ids: g.ids, name: (nodes.find(x => x.t !== 'Normal') || n).n, tag: say(g.ids.length === 1 ? C.point : C.cost, { n: g.ids.length }), bad: g.wasted, why: g.wasted ? about(nodes.find(x => x.t !== 'Normal') || n) ? say(T.foreign[about(nodes.find(x => x.t !== 'Normal') || n)], { a: b.x.name }) + (g.ids.length > 1 ? ' ' + T.wayToo : '') : g.ids.length > 1 ? T.branch : still((R.drop2 || new Map()).get(g.id) || b.now) ? T.nothing : T.hurts : T.pointWeak, words: nodes.length === 1 ? n.sd : null, acts });
       });
       l.sort((x, y) => (y.bad ? 1 : 0) - (x.bad ? 1 : 0)); mark();
     }
