@@ -84,6 +84,13 @@ function tabsList(page) {
   return `<div class="parts"><p class="parts-note">${esc(W.tabs.note(T.rows.length, T.gemLevel))}</p>\n${rows}</div>`;
 }
 
+// a long note shows its first sentence, and the rest when that is pressed
+function note(text, ctx) {
+  if (!text) return '';
+  const first = /^[\s\S]*?[.!?](?=\s)/.exec(text);
+  if (!first || first[0].includes('{') || text.split(/\s+/).length < 50) return `<p class="plays-note">${P.rich(text, ctx)}</p>`;
+  return `<details class="q plays-more"><summary><span>${esc(first[0])}</span></summary><p>${P.rich(text.slice(first[0].length).trim(), ctx)}</p></details>`;
+}
 function playsPanel(page, ctx) {
   const pl = page.plays;
   if (!pl || !pl.steps || !pl.steps.length) return '';
@@ -91,7 +98,7 @@ function playsPanel(page, ctx) {
     const m = s.mark ? P.mark(s.mark.shape === 'gem' ? 'gem' : s.mark.shape === 'support' ? 'support' : s.mark.shape === 'item' ? 'item' : 'passive', { type: s.mark.type }) : undefined;
     return `<li class="play"><span class="play-n">${i + 1}</span><span class="play-name">${P.markedName(s.card || s.name, s.name, ctx, { mark: m })}</span><span class="play-text">${P.rich(s.text, ctx)}</span></li>`;
   }).join('');
-  const body = `<ol class="plays">${cells}</ol>${pl.note ? `<p class="plays-note">${P.rich(pl.note, ctx)}</p>` : ''}`;
+  const body = `<ol class="plays">${cells}</ol>${note(pl.note, ctx)}`;
   return panel('plays', W.plays, body, { h: 'h2' });
 }
 

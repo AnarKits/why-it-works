@@ -23,7 +23,7 @@ const path = require('path');
 const { skillPage } = require('./templates/skill');
 const { listPage, namePage } = require('./templates/home');
 const { itemPage } = require('./templates/item');
-const { howPage, notFoundPage } = require('./templates/pages');
+const { howPage, creditsPage, notFoundPage } = require('./templates/pages');
 const { rate } = require('./static/rate');
 const { minionPage, PAGES: MINION_PAGES } = require('./templates/minions');
 const { patchPage, patchTerms } = require('./templates/patch');
@@ -34,7 +34,7 @@ const W = require('./templates/words');
 
 const ROOT = path.join(__dirname, '..');
 const FILE_LIMIT = 900; // a guard against a runaway build; the private preview takes 256 files at a time, so a big change goes up in parts
-const RESERVED = new Set(['index', 'name', '404', 'assets', 'how', 'builds', 'squire', 'demon-magus', 'spectres', 'calculator', 'skills', 'items', 'patch', 'own']);
+const RESERVED = new Set(['index', 'name', '404', 'assets', 'how', 'builds', 'squire', 'demon-magus', 'spectres', 'calculator', 'skills', 'items', 'patch', 'credits', 'own']);
 // Where the site lives on GitHub Pages. Only 404.html uses it: every other page's links are relative.
 const SITE_BASE = '/why-it-works/';
 const MAKERS = { skill: skillPage, item: itemPage };
@@ -179,6 +179,9 @@ function build(opts) {
   const setups = readJson(path.join(dataDir, 'setups.json'));
   const site = { treeMap: readJson(path.join(dataDir, 'tree-map.json')), treeJewels: fs.existsSync(path.join(dataDir, 'tree-jewels.json')) ? readJson(path.join(dataDir, 'tree-jewels.json')) : null, setups, setupPages: readJson(path.join(dataDir, 'setup-pages.json')), calc: readJson(path.join(dataDir, 'calc.json')), wear: readJson(path.join(dataDir, 'wear.json')), ratings, classOf: Object.fromEntries(pages.map(p => [p.slug, p.class])), names, worked, tried: tried.items, byName: new Map(names.map(n => [n.name, n])) };
 
+  // the foot of every page says how old the data is
+  const fresh = pages.find(p => p.pob && p.pob.date && p.status.gameVersion); Object.assign(P.DATED, fresh ? { v: fresh.status.gameVersion, date: P.date(fresh.pob.date) } : {});
+
   // the pages
   for (const page of pages) {
     if (!MAKERS[page.kind]) continue;
@@ -247,6 +250,9 @@ function build(opts) {
     pricesDate: priced.prices ? P.date(priced.prices.date) : '',
     league: (priced.prices && priced.prices.league) || namesFile.league || '',
   }));
+  const text = f => fs.readFileSync(f, 'utf8'), font = n => text(path.join(staticDir, 'fonts', `LICENSE-${n}.txt`)), hanken = font('hanken-grotesk'), bricolage = font('bricolage-grotesque'), homeOf = t => (/^Copyright.*?\((https:[^)]+)\)/m.exec(t) || [])[1];
+  write(path.join(outDir, 'credits.html'), creditsPage({ builds, played: readJson(path.join(dataDir, 'squire-played.json')), fontUrl: { hanken: homeOf(hanken), bricolage: homeOf(bricolage) },
+    texts: { engine: text(path.join(calcDir, 'LICENCES.txt')), saira: font('saira'), hanken, bricolage, own: text(path.join(__dirname, '..', 'LICENSE')) } }));
   write(path.join(outDir, '404.html'), notFoundPage(site, SITE_BASE));
 
   // the trees a page offers as a file for the game's own Build Planner, and no other

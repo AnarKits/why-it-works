@@ -52,11 +52,10 @@ const GLOSSARY = {
   alive: 'Staying alive',
   sure: 'How sure are we?',
   tradeNote: 'Opens the official trade site in a new tab, with the search filled in.',
-  poeNinja: 'See what people are playing on poe.ninja',
   emptySearch: typed => `No skill or unique item is called \u201c${typed}\u201d. Search by the name the game gives it, such as Comet.`,
   // Grinding Gear Games' own sentence (writing.md 7.1 and 9.1): printed character for character, never edited.
   footer: "This product isn't affiliated with or endorsed by Grinding Gear Games in any way.",
-  credit: 'The sums are done with Path of Building. Its data is used under the MIT licence.',
+  dated: (v, date) => `For game version ${v}. Data from ${date}.`,
   status: { theory: 'Theory', paper: 'Adds up on paper', seen: 'Seen working in game' },
   statusLine: (label, date, version) => `${label}. Worked out on ${date} for game version ${version}.`,
   kindSkill: 'Skill',
@@ -88,7 +87,6 @@ const WORKING = {
   notChecked: name => `We have not checked these lines against a build, and nothing here says whether ${name} is worth using.`,
   nothing: 'nothing',
   neverRunsOut: 'never runs out',
-  source: 'Our files, free to reuse, on GitHub',
   step: n => `Step ${n}`,
   // Polish, after the first read (writing.md 1.11 to 1.14, 2.21, 3.28 to 3.30)
   classStart: c => `${c} start`,
@@ -183,7 +181,7 @@ const HOW = {
   dated: "**Every status has a date.** A number is worked out for one game version on one day, and the page says which. When the game changes, the sums have to be done again.",
   fromHead: 'Where the numbers come from',
   from: [
-    "**The names and the game\u2019s words come from Path of Building\u2019s open data.** Path of Building is the free calculator these sums are done with. Its data is open under the MIT licence. Every skill you can pick as a gem and every unique item in it can be searched here: [n] names. Each one\u2019s wording is shown as the game writes it, never reworded. We used Path of Building as it stood on [date].",
+    "**The names and the game\u2019s words come from Path of Building\u2019s open data.** Path of Building is the free calculator these sums are done with. Every skill you can pick as a gem and every unique item in it can be searched here: [n] names. Each one\u2019s wording is shown as the game writes it, never reworded. We used Path of Building as it stood on [date].",
     "**The calculator ranks.** For each skill, Path of Building ranks what helps it most: support gems by what each adds, then passives by what they give for the points they cost. Our tree for a skill is in that order, so the first points do the most.",
     "**Every number is shown as its sum.** Path of Building works the number out. We rebuild it from its parts: the hit, your increases, your multipliers, what the boss lets through, any other damage on top, critical hits, your chance to hit, and how long one cast or attack takes. Press a figure in the calculator to open its sum. Where something is left over, it is shown as a line of its own, \u201cNot explained\u201d, and never hidden.",
     "**The full trees are searched for, not built by hand.** Our own program proposes ways to place all 88 points, Path of Building measures each one, and the best is kept. A second check then takes that tree one passive at a time and must land on the same figure. Those figures are Path of Building\u2019s, given without a sum beside them: there are too many parts to key through.",
@@ -210,9 +208,6 @@ const HOW = {
   ],
   tellHead: 'Tell us whether it worked',
   tell: "Go to the foot of a skill or item page and press \u201cI played this\u201d. Say whether it worked, then send the report on GitHub, which needs a free account, or copy it. A person reads each report before a status changes.",
-  freeHead: 'Free and open',
-  free: "AnarKit\u2019s RespeKit is free. It takes no money and carries no adverts, and uses none of the game\u2019s art or logos. The game\u2019s names and wording belong to Grinding Gear Games.",
-  open: "There is no sign-in. Our own files are open under the MIT licence, for anyone to reuse.",
 };
 
 // "I played this": writing.md section 5.
@@ -314,7 +309,7 @@ const BUILDS = {
   sumsHead: 'The sums',
   shapeOnly: 'We haven’t run the sums for this one yet. The loop, the gems and the passives are read from what players of it run.',
   sureHead: 'Where this comes from',
-  guide: 'The guide, on MetaRoad',
+  who: 'Who worked it out first',
   fromGuide: 'The loop and the gems are from a guide, in our words. We gave the scores ourselves.',
   fromUs: 'The skills are what people use. The order to press them in, and the scores, are our reading.',
   playedPct: (pct, plural, date) => `About ${pct}% of the characters counted were ${plural} on ${date}.`,
@@ -508,7 +503,7 @@ const MINIONS = {
     parts: { you: 'You hold', use: 'You use', wears: 'Your squire wears', holds: 'Your squire holds', uses: 'Your squire uses', tree: 'Passives', asc: 'Ascendancy', keys: 'Keystones' },
     whyHead: 'Why Strength, in the game’s own words',
     plain: 'Put together: your Strength becomes theirs, Iron Will turns every 2 of it into 1% increased Spell damage, and the Crown makes that count for attacks.',
-    ours: (n, site, date) => `The shares are of the ${n} Knights ${site} listed on ${date}, read off its page by hand. The skills are from guides. We have not played it. The sums below are ours.`,
+    ours: (n, site, date) => `The shares are of ${n} Knights, read by hand on ${date}. The skills are from guides. We have not played it. The sums below are ours.`,
     tblHead: 'What Strength is worth to your squire', tblNote: lv => `our sums, counted at level ${lv}`,
     tblLine: 'How hard your squire hits with what most of them wear. 100% is the same skill with an ordinary rare weapon and neither piece. Like that, Strength adds no damage, so 100% is the same on every row.',
     self: 'Each figure compares a skill with itself. It does not say which skill hits hardest: for that, see “What to give your squire” below.',
@@ -533,7 +528,7 @@ const MINIONS = {
     olderWear: 'Worked out before the Strength reading above: here Strength on your gear only counts for staying alive. With Sturdy Ally, and Irongrasp and Crown of Eyes on your squire, it is their damage too.',
     pickWas: 'Use any of them for each.', pickStr: 'Use any of them for each. Once your squire wears Irongrasp and Crown of Eyes, any pick you can spare is better as Strength.',
     levelHead: 'As you level', levelNote: 'from the guides, not played by us',
-    otherHead: 'Other ways people set the squire up', srcHead: 'Where this comes from', shares: (site, n) => `${site}: its Knight page, ${n} characters`,
+    otherHead: 'Other ways people set the squire up', srcHead: 'Who worked it out first', shares: (site, n) => `${site}: its Knight page, ${n} characters`,
     more: 'What Strength is worth to your squire',
   },
   squire: {
@@ -718,8 +713,8 @@ better: 'Improve my tree', spare: 'The {n} ringed red do least for you now.', sp
   gives: 'Your other gear gives', words: { spirit: 'Spirit', str: 'Strength' }, theirStr: 'Their Strength', theirStrOwn: '{n} of it is the stand-in\u2019s own', yes: 'Yes', no: 'No', without2: '{a} without', if: '{a} if so', ifNot: '{a} if not', each: '{a} for the first', by: 'for {list}', remove: 'Remove', aliveToo: '{a} staying alive',
   claims: 'Other things that could be true', claimsLine: 'Answer yes only if something in your build does it. We don’t check.',
   line: 'A line to add', lineGrey: 'Add a line, as 20% increased Attack Speed', add: 'Add', lineBad: 'The calculator can’t read that line. Word it as the game does.', forDamage: 'For damage', forAlive: 'For staying alive',
-  sure: 'Path of Building’s own engine does these sums. They cover one skill at a time. The scores are ours. Nobody has played your changes to check them.',
-  privacy: 'It all runs in your browser. What you paste is not sent anywhere. Your last 8 characters are remembered in this browser, until you press Forget.', licences: 'Licences',
+  sure: 'These sums cover one skill at a time. The scores are ours. Nobody has played your changes to check them.',
+  privacy: 'It all runs in your browser. What you paste is not sent anywhere. Your last 8 characters are remembered in this browser, until you press Forget.',
 };
 
 // The patch-note page
@@ -733,4 +728,20 @@ const PATCH = {
   },
 };
 
-module.exports = Object.assign({}, GLOSSARY, WORKING, STAND_IN, { list, PATCH, BUILDS, RATE, MINIONS, CALC, WEAR, FULL, HELPS, TRIED, GLOSSARY, WORKING, STAND_IN, HOW, PLAYED, ASK, NOT_FOUND });
+// whose work this site stands on. The one page that says so
+const CREDITS = {
+  title: 'Credits and licences',
+  lead: 'RespeKit stands on other people’s work. Thank you to all of them.',
+  runs: 'What the calculator runs on', builds: 'Builds and guides', fonts: 'Fonts', game: 'The game', ours: 'This site', full: 'Licences in full',
+  pob: ['Path of Building', 'The Path of Building Community’s free planner. Its engine does every sum here, and the names, the game’s wording and the passive tree come from its data.', 'MIT licence'],
+  lua: ['Lua', 'The language that engine is written in, made to run in a browser.', 'MIT licence'], utf8: ['lua-utf8', 'By Xavier Wang. Reads the game’s text for the engine.', 'MIT licence'],
+  repoe: ['RePoE', 'An export of the game’s own files. We check our charts against it, and copy nothing from it.'],
+  ninja: ['poe.ninja', 'Orb prices, and what players run.'], road: (n, date) => ['MetaRoad', `How many play each build: ${n} trade characters on ${date}. It also wrote most of the guides below.`],
+  guides: 'The loop and the gems of these builds come from a guide. The words and the scores are ours.', squire: 'Squire',
+  font: 'SIL Open Font License 1.1',
+  gameSays: 'Path of Exile 2, its names and its wording belong to Grinding Gear Games. None of its art or logos is used here.',
+  free: 'RespeKit is free, with no adverts and no sign-in. Our own files are open under the MIT licence, for anyone to reuse.', source: 'Our files on GitHub',
+  texts: { engine: 'Path of Building, Lua and lua-utf8', saira: 'Saira', hanken: 'Hanken Grotesk', bricolage: 'Bricolage Grotesque', own: 'RespeKit' },
+};
+
+module.exports = Object.assign({}, GLOSSARY, WORKING, STAND_IN, { list, PATCH, BUILDS, RATE, MINIONS, CALC, WEAR, FULL, HELPS, CREDITS, TRIED, GLOSSARY, WORKING, STAND_IN, HOW, PLAYED, ASK, NOT_FOUND });

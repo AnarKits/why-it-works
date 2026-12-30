@@ -291,6 +291,19 @@ test('every file the site is made of opens by saying what it is', () => {
   }
 });
 
+test('credits and licences have one page of their own: everyone is named there with the licence in full, and no other page speaks of licences', () => {
+  const c = html['credits.html'], C = W.CREDITS, flat = s => s.replace(/\s+/g, ' ');
+  for (const [n] of [C.pob, C.lua, C.utf8, C.repoe, C.ninja, C.road('', '')]) assert.ok(c.includes(`>${P.esc(n)}`), n);
+  for (const f of ['assets/calc/LICENCES.txt', ...['saira', 'hanken-grotesk', 'bricolage-grotesque'].map(n => `assets/fonts/LICENSE-${n}.txt`)]) assert.ok(flat(c).includes(flat(P.esc(fs.readFileSync(path.join(OUT, f), 'utf8').trim()))), f);
+  assert.ok(flat(c).includes(flat(P.esc(fs.readFileSync(path.join(__dirname, '..', '..', 'LICENSE'), 'utf8').trim()))), 'our own');
+  for (const [f, text] of Object.entries(html)) if (f !== 'credits.html') assert.ok(!/MIT licen|Open Font|LICENCES\.txt|metaroad\.gg|github\.com\/PathOfBuilding/i.test(text), f);
+});
+
+test('the foot of every page says the game version and the date of the data, once', () => {
+  assert.ok(P.DATED.v && P.DATED.date);
+  for (const [f, text] of Object.entries(html)) assert.strictEqual(text.split(P.esc(W.dated(P.DATED.v, P.DATED.date))).length, 2, f);
+});
+
 test('every page carries Grinding Gear Games\' sentence word for word, as a line of its own in its foot, with the way to "How we work it out"', () => {
   assert.ok(htmlFiles.length >= 11, `${htmlFiles.length} pages`);
   for (const [file, text] of Object.entries(html)) {
@@ -464,7 +477,7 @@ test('names that help a skill: all of data/names.json "also" reach the site, eac
 });
 
 test('how.html#how-sure is there, and every status line leads to it', () => {
-  assert.ok(html['how.html'].includes('<section class="how-part" id="how-sure"'), 'the part "How sure we are" carries the id');
+  assert.ok(html['how.html'].includes('<section class="panel" id="how-sure"'), 'the part "How sure we are" carries the id');
   for (const p of pages.filter(q => q.kind !== 'skill')) assert.ok(html[p.slug + '.html'].includes('<a href="how.html#how-sure">'), `${p.slug}: its status leads there`);
   assert.ok(!/\blabels?\b/i.test(html['how.html'].replace(/<[^>]+>/g, ' ').replace(/aria-label/g, '')), 'how.html says "status", never "label"');
 });
@@ -518,7 +531,7 @@ test('every page links the tab icon with a relative link, the file is in the fol
   const icon = fs.readFileSync(path.join(OUT, 'assets/icon.svg'), 'utf8');
   assert.ok(icon.includes('#ffb020') && icon.includes('#a98bff') && !/<text|href|<image|<script/.test(icon), 'our own mark in its two colours, drawn and not typed, nothing fetched');
   const planner = files.filter(f => f.startsWith('planner/') && f.endsWith('.build')).length; // the trees' own files are counted by their own test
-  assert.strictEqual(files.length - planner - files.filter(f => f.startsWith('assets/calc/')).length, 22 + 3 /* patch.html, its reader and its names */ + pages.length + BUILDS.builds.length + 1, files.length + ' files');
+  assert.strictEqual(files.length - planner - files.filter(f => f.startsWith('assets/calc/')).length, 22 + 3 /* patch.html, its reader and its names */ + pages.length + BUILDS.builds.length + 2 /* how.html and credits.html */, files.length + ' files');
 });
 
 test('unique items that share a name show their base after it on the home page; every other row stays as it is', () => {
@@ -559,7 +572,7 @@ test('the list of builds holds every build once, best tier first, with its dated
   assert.deepStrictEqual(order.concat(still).sort(), BUILDS.builds.map(b => b.slug).sort()); assert.ok(order.length >= 10 && still.length);
   const at = order.map(s => BS.TIERS.findIndex(t => t[0] === buildR(BUILDS.builds.find(b => b.slug === s)).tier));
   assert.deepStrictEqual(at, [...at].sort((a, b) => a - b));
-  assert.ok(text.includes(BUILDS.source.url) && text.includes(BUILDS.source.date));
+  assert.ok(html['credits.html'].includes(BUILDS.source.url) && text.includes(BUILDS.source.date));
   assert.ok(html['skills.html'].includes('href="builds.html"'), 'the home page leads to it');
 });
 
@@ -611,7 +624,7 @@ test('each build page opens with the star, the loop, and what it is good and bad
 test('a build whose loop and gems came from a guide links it, and one without says the reading is ours', () => {
   for (const b of BUILDS.builds) {
     const text = html[`build-${b.slug}.html`];
-    for (const u of b.play.guide) assert.ok(text.includes(`href="${P.esc(u)}"`), `${b.slug}: ${u}`);
+    for (const u of b.play.guide) assert.ok(html['credits.html'].includes(`href="${P.esc(u)}"`), `${b.slug}: ${u}`); assert.ok(text.includes('href="credits.html#builds"'), b.slug);
     assert.ok(text.includes(P.esc(b.play.guide.length ? W.BUILDS.fromGuide : W.BUILDS.fromUs)), b.slug);
     assert.ok(!('check' in b.play), `${b.slug}: a guide's own ratings stay out of what the site ships`);
   }
@@ -1124,7 +1137,7 @@ test('the squire page says what squire players run: where each share comes from,
   const data = f => JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'data', f), 'utf8')), PLAYED = data('squire-played.json'), KITS = data('sums/squire-kits.json'), MORE = data('others.json'), U = data('unique-items.json'), K = W.MINIONS.kit, h = html['squire.html'];
   for (const p of PLAYED.parts) assert.ok(h.includes(`<dt>${P.esc(K.parts[p.k])}</dt>`), p.k);
   for (const w of PLAYED.why) for (const l of w.lines) assert.ok(h.includes(`<q>${P.esc(l)}</q>`), l);
-  for (const s of PLAYED.sources.concat(PLAYED.shares)) assert.ok(h.includes(`href="${P.esc(s.url)}"`), s.url);
+  assert.ok(h.includes('href="credits.html#squire"')); for (const s of PLAYED.sources.concat(PLAYED.shares)) assert.ok(html['credits.html'].includes(`href="${P.esc(s.url)}"`), s.url);
   for (const t of [K.how, K.left, K.one, K.twice, K.pillar, K.armour, K.self, K.blank, K.calcNote, K.older, K.olderWear, K.pickStr, K.own(14, 84, 250), K.ours(P.num(PLAYED.shares.count), PLAYED.shares.site, PLAYED.shares.read)]) assert.ok(h.includes(P.esc(t)), t);
   // the wording we quote is the item's own, as Path of Building's data has it
   for (const [n, l] of [['Crown of Eyes', 'Increases and Reductions to Spell damage also apply to Attacks'], ['Pillar of the Caged God', '10% increased Weapon Damage per 10 Strength'], ["Brutus' Lead Sprinkler", '5 to 10 Added Attack Fire Damage per 25 Strength'], ['Irongrasp', 'Iron Will']]) {
@@ -1862,7 +1875,7 @@ const TREE = JSON.parse(fs.readFileSync(path.join(DATA, 'tree-map.json'), 'utf8'
 test('the site opens on the tree with the logo and the pages, and no search box', () => {
   const page = html['index.html']; assert.ok(!/id="q"/.test(page)); assert.ok(page.includes('id="c-logo"') && page.includes('id="c-who"') && page.includes('class="calc is-bare"'));
   for (const [f, text] of Object.entries(html)) { const to = part => [...part.matchAll(/href="([^"]+)"/g)].map(m => m[1].split('/').pop().replace('why-it-works', 'source'));
-    assert.deepStrictEqual(to(text.match(/<nav class="bar-nav".*?<\/nav>/)[0]), ['index.html', 'builds.html', 'skills.html'], f); assert.deepStrictEqual(to(text.match(/<p class="foot-links">.*?<\/p>/)[0]), ['patch.html', 'how.html', 'source'], f); }
+    assert.deepStrictEqual(to(text.match(/<nav class="bar-nav".*?<\/nav>/)[0]), ['index.html', 'builds.html', 'skills.html'], f); assert.deepStrictEqual(to(text.match(/<p class="foot-links">.*?<\/p>/)[0]), ['patch.html', 'how.html', 'credits.html'], f); }
   for (const [f, text] of Object.entries(html)) assert.ok((text.match(/<nav class="bar-nav".*?<\/nav>/)[0].match(/aria-current/g) || []).length <= 1, f);
 });
 

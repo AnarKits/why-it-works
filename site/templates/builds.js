@@ -49,7 +49,7 @@ const lacks = (b, site) => {
 };
 // strength first, then round the tree, as the class pick has them
 const CLASSES = ['Warrior', 'Duelist', 'Mercenary', 'Ranger', 'Huntress', 'Monk', 'Shadow', 'Sorceress', 'Witch', 'Druid'];
-const fold = (id, head, body, note) => body ? `<details class="panel fold" id="${id}"><summary><h2>${esc(head)}</h2>${note ? `<span class="panel-note">${esc(note)}</span>` : ''}</summary>\n${body}\n</details>` : '';
+const fold = P.fold;
 const typeOf = (name, site) => { const n = site.byName.get(name); return n && n.type; };
 const price = r => B.price[r.scores.cost >= 8 ? 0 : r.scores.cost >= 6 ? 1 : r.scores.cost >= 4 ? 2 : 3];
 const byRank = (x, y) => TIERS.findIndex(t => t[0] === x.r.tier) - TIERS.findIndex(t => t[0] === y.r.tier) || y.r.avg - x.r.avg || (y.b.chars || 0) - (x.b.chars || 0);
@@ -81,8 +81,8 @@ ${tiers}
 </div>
 ${rest.length ? `<section class="tl-tier tl-still" id="tl-still" aria-labelledby="tl-still-h"><h2 id="tl-still-h">${esc(B.still2)}</h2>
 <ul class="tcards">${rest.map(x => card(x.b, site)).join('')}</ul></section>` : ''}
-<p class="build-src"><a href="how.html#how-tiers">${esc(W.RATE.how)}</a> ${['squire', 'magus', 'spectres'].map(k => `<a href="${esc(W.MINIONS[k].file)}">${esc(W.MINIONS[k].short)}</a>`).join(' ')} ${P.outLink(P.NINJA_URL, W.poeNinja)}</p>
-<p class="build-src">${esc(B.source(data.source.date, P.num(data.source.chars)))} ${P.outLink(data.source.url, data.source.name)}</p>
+<p class="build-src"><a href="how.html#how-tiers">${esc(W.RATE.how)}</a> ${['squire', 'magus', 'spectres'].map(k => `<a href="${esc(W.MINIONS[k].file)}">${esc(W.MINIONS[k].short)}</a>`).join(' ')}</p>
+<p class="build-src">${esc(B.source(data.source.date, P.num(data.source.chars)))}</p>
 </div>`;
   return P.frame({ title: W.title(B.title), bodyClass: 'page-builds page-tiers', comment: 'The builds people play, by tier.', main, builds: true });
 }
@@ -148,7 +148,6 @@ ${own ? '' : `<p>${esc(B.otherClass(p.class, b.cls))}</p>`}
   const says = x => [x.text, x.adds ? (b.nodes.includes(x) ? B.adds : B.partAdds)(x.adds) : '', x.say || ''].filter(Boolean).join(' ');
   const notes = b.nodes.concat(b.parts.filter(x => x.adds || x.say)).filter(x => says(x)).map(x => `<li><b>${esc(x.name)}</b> ${esc(b.nodes.includes(x) ? says(x) : [B.partAdds(x.adds || []), x.say || ''].filter(Boolean).join(' '))}</li>`).join('');
   const onTree = (b.onTree || []).length ? `<p>${esc(B.onTree(b.onTree.map(x => [x.name, P.dmg(x.d), P.dmg(x.with)]), b.onTree[0].points, b.onTree[0].over, b.nodes.length, b.onTree[0].choice, b.onTree[0].uncounted, b.onTree.every(x => x.with < x.d), mixedTree(b.onTree)))}</p>${b.onTree.filter(x => !x.own).map(x => `<p><a href="${esc(openAt(site.calc, x.slug, 'hard', b.asc, x.ids))}">${esc(B.open(x.name))}</a></p>`).join('')}` : '';
-  const guides = Y.guide.map(u => `<p>${P.outLink(u, B.guide)}</p>`).join('');
 
   const main = `<div class="build">
 <div class="page-head">
@@ -164,11 +163,11 @@ ${own ? '' : `<p>${esc(B.otherClass(p.class, b.cls))}</p>`}
 </section>
 ${panel('build-skills', B.skillsHead, `<ul class="suits">${b.parts.map(skill).join('\n')}</ul>`, b.parts.some(x => x.share) ? B.shareNote(b.plural) : '')}
 ${keys.length || picks.length || items.length || extra.length || Y.wornBy ? panel('build-nodes', B.takeHead, `<dl class="lv take">${keys.length ? line(B.keystone, chips(keys.map(n => nameOf(n, P.mark('passive'))))) : ''}${picks.length ? line(b.asc, chips(picks.map(n => nameOf(n, P.mark('passive'))))) : ''}${Y.wornBy ? Y.wornBy.map(([who, list]) => line(who, chips(list.map(n => nameOf(n))))).join('') : items.length ? line(B.items, chips(items.map(n => nameOf(n)))) : ''}${extra.length ? line(B.good, chips(extra.map(o => `${nameOf(o.item)} <span class="why">${esc(o.why)}</span>`))) : ''}</dl>${(K.later || []).length ? `<p class="panel-line">${esc(B.later(W.list(K.later)))}</p>` : ''}`) : ''}
-${full}
-${wear}
+${P.folded(full)}
+${P.folded(wear)}
 ${who ? fold('give-fold', W.MINIONS[who].giveHead, (who === 'squire' ? MIN.kitPanels(site, { short: true }) : '') + MIN.givePanel(site.setups, who, site, 'give', 5) + `\n<p class="np-out"><a href="${esc(W.MINIONS[who].file)}${who === 'squire' ? '#strength' : ''}">${esc(W.MINIONS.toBuild)}</a></p>`) : ''}
 ${fold('build-sums', B.sumsHead, `<div class="sure">${sums ? `<p>${esc(W.RATE.basis)}</p>${own ? `<p>${esc(`${b.own.skill}: ${B.tree(P.dmg(own.full.plans[0].d), own.full.points, own.burst, own.given)}`)}</p>${b.own.still.length ? `<p>${esc(B.still(b.own.still))}</p>` : ''}` : ''}` : `<p>${esc(B.shapeOnly)}</p>`}${b.mind ? `<p>${esc(b.mind)}</p>` : ''}${onTree}${notes ? `<ul class="build-notes">${notes}</ul>` : ''}${b.second ? `<h3>${esc(b.second.head)}</h3>${b.second.lines.map(t => `<p>${P.rich(t, ctx)}</p>`).join('')}` : ''}${b.stepsNote ? `<p>${esc(b.stepsNote)}</p>` : ''}</div>${steps}${near.length ? `<div class="sure"><h3>${esc(b.near.head)}</h3><p>${esc(b.near.text)}</p>${near.map(p => `<p><a href="${esc(p.slug)}.html">${esc(p.name)}</a></p>`).join('')}</div>` : ''}`)}
-${fold('build-sure', B.sureHead, `<div class="sure"><p>${esc(Y.guide.length ? B.fromGuide : B.fromUs)}</p>${guides}${b.pct ? `<p>${esc(b.chars ? B.played(b.pct, P.num(b.chars), b.plural, data.source.date) : B.playedPct(b.pct, b.plural, data.source.date))}</p><p>${P.outLink(data.source.url, data.source.name)}</p>` : `<p>${esc(B.noShare)}</p>`}${b.parts.some(x => x.early) ? `<p>${esc(B.early(data.early.date))} ${P.outLink(data.early.url, data.source.name)}</p>` : ''}${Y.ladder ? `<p>${esc(B.ladder)} ${P.outLink(P.NINJA_URL, W.poeNinja)}</p>` : ''}${b.caution ? `<p>${esc(b.caution)}</p>` : ''}<p>${esc(B.missing)}</p><ul class="build-miss">${b.missing.map(m => `<li>${esc(m)}</li>`).join('')}</ul></div>`)}
+${fold('build-sure', B.sureHead, `<div class="sure"><p>${esc(Y.guide.length ? B.fromGuide : B.fromUs)}</p>${b.pct ? `<p>${esc(b.chars ? B.played(b.pct, P.num(b.chars), b.plural, data.source.date) : B.playedPct(b.pct, b.plural, data.source.date))}</p>` : `<p>${esc(B.noShare)}</p>`}${b.parts.some(x => x.early) ? `<p>${esc(B.early(data.early.date))}</p>` : ''}${Y.ladder ? `<p>${esc(B.ladder)}</p>` : ''}${b.caution ? `<p>${esc(b.caution)}</p>` : ''}<p>${esc(B.missing)}</p><ul class="build-miss">${b.missing.map(m => `<li>${esc(m)}</li>`).join('')}</ul><p><a href="credits.html#builds">${esc(B.who)}</a></p></div>`)}
 </div>
 ${P.cards(ctx)}`;
   return P.frame({ title: W.title(b.name), bodyClass: 'page-build', comment: `${b.name}: how it plays, what goes in it, and the sums behind it.`, main });

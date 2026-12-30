@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<!-- Whose work the site stands on, and every licence in full. Made by site/build.js from the files in data/. Do not edit it by hand: change the data or the page maker, then run "node site/build.js". -->
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Credits and licences: AnarKit’s RespeKit</title>
+<meta name="description" content="Plan a Path of Exile 2 build on the passive tree: pick a class, spend your points and gems, see what each one adds, and get told which picks do nothing.">
+<meta property="og:title" content="Credits and licences: AnarKit’s RespeKit">
+<meta property="og:description" content="Plan a Path of Exile 2 build on the passive tree: pick a class, spend your points and gems, see what each one adds, and get told which picks do nothing.">
+<meta name="theme-color" content="#0e0f14">
+<script>document.documentElement.className = 'js' + (window.matchMedia && window.matchMedia('(max-width: 719px)').matches ? ' narrow' : '');</script>
+<link rel="stylesheet" href="assets/app.css">
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+<script type="application/json" id="site-words">{"base":"","site":"AnarKit’s RespeKit","worked":"Worked out","notWorked":"Not worked out yet","allOnHome":"All {n}, under Look up","empty":"No skill or unique item is called “{q}”. Search by the name the game gives it, such as Comet.","close":"Close","gamesWords":"The game's own words","partsHead":["What the skill itself says","The parts inside the skill"],"partsNote":["In the game’s own words, at gem level 14 with no supports.","The same tabs you see on the skill in game, in the game’s own words, at gem level 14 with no supports."],"noWording":"The data we use holds no lines for it.","meant":"Did you mean","matchOne":"1 name matches.","matchMany":"{n} names match.","isNotWorked":"{name} is not worked out yet.","notChecked":"We have not checked these lines against a build, and nothing here says whether {name} is worth using.","noAddress":"There is no page at this address.","usedRest":"The other {n}","allSkills":"All skills","allItems":"All unique items","title":"{name}: AnarKit’s RespeKit","kindItem":"Unique item","clear":"Clear","askTitle":"Asked for: {name}","askOpened":"Opened","titleNoName":"Not worked out yet. AnarKit’s RespeKit","kindSupport":"Support gem","kindPassive":"Passive","stepOnPage":"Helps {page}","usedOnePre":"{name} helps ","usedOneLink":"{page}","usedManyPre":"{name} helps {n} skills: ","usedEach":"{page}","usedAnd":" and ","tried":{"toCalc":"Open it in the calculator","rest":"The other {n}","best":"up to +{n}%","small":"Tried, little gain","up":"At level 65 it raises {n} of the {all} skills we tried it on.","upAll":"At level 65 it raises all {all} skills we tried it on.","calc":"Try it on {skill} in the calculator","upOne":"At level 65 it raises one of the {all} skills we tried it on.","no":"We tried it on {all} skills. None hits a tenth harder with it. It may still be worth wearing for something other than damage.","noUnread":"We tried it on {all} skills. None hits a tenth harder with the lines we could count.","basis":"Damage only, tried on each skill with our gems, a plain weapon and a small tree and with nothing else in that slot.","basisSkill":"Damage only, tried on each skill with our gems, a plain weapon and a small tree, and counted as working the whole time.","basisWeapon":"Damage only, tried on each skill with our gems and a small tree, instead of the plain weapon.","early":"We tried it at level 41 and up. You can use this weapon from level {level}, and we haven’t tried it that early.","low":"At level {level} it raises {n} of them, {skill} the most: +{gain}%.","lowOne":"At level {level} it raises {skill}: +{gain}%.","noLow":"We tried it on {all} skills. At level 65 none hits a tenth harder with it, but earlier it does more.","grants":"It also gives you a skill of its own, {skill}. We haven’t worked that out, so no figure here covers it.","grantsMore":"It also gives you skills of its own: {skill}. We haven’t worked those out, so no figure here covers them.","unread":"Not counted:","why":{"level":"We haven’t tried it: it needs level {level}, and we try items on a level 65 character.","kind":"We haven’t tried it: none of the skills we’ve worked out uses this kind of item.","jewel":"We haven’t tried it: what a jewel does depends on where it sits on your tree.","jewelsPage":"What it gives depends on your tree. The calculator tries it on yours.","flask":"We haven’t tried it: a flask or charm works only for a few seconds at a time.","many":"We haven’t tried it: it comes in too many versions to give one figure."}},"usedWearPre":"{name} is worn with ","usedWearLink":"{page}"}</script>
+<script src="assets/names.js" defer></script>
+<script src="assets/app.js" defer></script>
+</head>
+<body class="page-how">
+<header class="bar">
+<div class="wrap bar-in">
+<a class="site-name" href="index.html"><svg class="site-mark" viewBox="-4 -5 108 100" width="34" height="31" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M50 2 95.7 35.2 78.2 88.8H21.8L4.3 35.2z" stroke="#5b6274" stroke-width="4"/><path d="M50 50 95.7 35.2M56 49 78.2 88.8" stroke="#a98bff" stroke-width="10"/><path d="M50 2 21.8 88.8M32 58H50" stroke="#ffb020" stroke-width="10"/><path d="M50 4V88.8" stroke="#a98bff" stroke-width="10"/><circle cx="50" cy="3" r="5.1" fill="#ffb020" stroke="none"/></svg><span class="site-word"><small><i>A</i>nar<b>K</b>it’s</small> Respe<b>K</b>it</span></a>
+<nav class="bar-nav" aria-label="Pages"><a href="index.html">Calculator</a><a href="builds.html">Builds</a><a href="skills.html">Look up</a></nav>
+<form class="search" role="search" action="skills.html" method="get">
+<label class="vh" for="q">Find a skill or an item</label>
+<div class="search-box">
+<input id="q" name="q" type="text" maxlength="60" placeholder="A skill, or an item you found" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="q-list" aria-autocomplete="list">
+<button type="button" class="search-clear" aria-label="Clear the search" hidden>Clear</button>
+</div>
+<ul class="search-list" id="q-list" role="listbox" aria-label="Find a skill or an item" hidden></ul>
+</form>
+<a class="search-off" href="skills.html">Look up a skill or an item</a>
+</div>
+</header>
+<main class="wrap">
+<div class="how credits">
+<div class="page-head"><h1><span>Credits and licences</span></h1><p class="lead">RespeKit stands on other people’s work. Thank you to all of them.</p></div>
+<section class="panel" id="runs" aria-labelledby="runs-h"><header class="panel-head"><h2 id="runs-h">What the calculator runs on</h2></header><div class="how-in"><dl class="how-rows"><div><dt><a class="out" href="https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2" target="_blank" rel="noopener noreferrer">Path of Building<span class="vh"> (opens in a new tab)</span></a></dt><dd>The Path of Building Community’s free planner. Its engine does every sum here, and the names, the game’s wording and the passive tree come from its data. <span class="cr-lic">MIT licence</span></dd></div><div><dt><a class="out" href="https://www.lua.org/" target="_blank" rel="noopener noreferrer">Lua<span class="vh"> (opens in a new tab)</span></a></dt><dd>The language that engine is written in, made to run in a browser. <span class="cr-lic">MIT licence</span></dd></div><div><dt><a class="out" href="https://github.com/starwing/luautf8" target="_blank" rel="noopener noreferrer">lua-utf8<span class="vh"> (opens in a new tab)</span></a></dt><dd>By Xavier Wang. Reads the game’s text for the engine. <span class="cr-lic">MIT licence</span></dd></div><div><dt><a class="out" href="https://repoe-fork.github.io/poe2/" target="_blank" rel="noopener noreferrer">RePoE<span class="vh"> (opens in a new tab)</span></a></dt><dd>An export of the game’s own files. We check our charts against it, and copy nothing from it.</dd></div></dl></div></section>
+<section class="panel" id="builds" aria-labelledby="builds-h"><header class="panel-head"><h2 id="builds-h">Builds and guides</h2></header><div class="how-in"><dl class="how-rows"><div><dt><a class="out" href="https://metaroad.gg/poe2/meta/poe2-1-0-league-starter-tier-list" target="_blank" rel="noopener noreferrer">MetaRoad<span class="vh"> (opens in a new tab)</span></a></dt><dd>How many play each build: 124,054 trade characters on 26 December 2026. It also wrote most of the guides below.</dd></div><div><dt><a class="out" href="https://poe.ninja/poe2/builds/conquerorsofwraeclast" target="_blank" rel="noopener noreferrer">poe.ninja<span class="vh"> (opens in a new tab)</span></a></dt><dd>Orb prices, and what players run.</dd></div></dl><p>The loop and the gems of these builds come from a guide. The words and the scores are ours.</p><ul class="cr-list"><li><a class="out" href="https://metaroad.gg/poe2/build-guides/ice-shot-deadeye-build-guide" target="_blank" rel="noopener noreferrer">Ice Shot Deadeye<span class="vh"> (opens in a new tab)</span></a></li><li><a class="out" href="https://metaroad.gg/poe2/build-guides/essence-drain-contagion-lich-build-guide" target="_blank" rel="noopener noreferrer">Essence Drain Lich<span class="vh"> (opens in a new tab)</span></a></li><li><a class="out" href="https://metaroad.gg/poe2/build-guides/eviscerate-master-at-arms-build-guide" target="_blank" rel="noopener noreferrer">Two-sword Master at Arms<span class="vh"> (opens in a new tab)</span></a></li><li><a class="out" href="https://metaroad.gg/poe2/build-guides/grenades-gemling-legionnaire-build-guide" target="_blank" rel="noopener noreferrer">Oil Grenade Gemling<span class="vh"> (opens in a new tab)</span></a></li><li><a class="out" href="https://metaroad.gg/poe2/build-guides/minion-army-infernalist-build-guide" target="_blank" rel="noopener noreferrer">Demon Magus Infernalist<span class="vh"> (opens in a new tab)</span></a></li><li><a class="out" href="https://metaroad.gg/poe2/build-guides/whirling-assault-martial-artist-build-guide" target="_blank" rel="noopener noreferrer">Whirling Assault Martial Artist<span class="vh"> (opens in a new tab)</span></a></li><li><a class="out" href="https://metaroad.gg/poe2/build-guides/charged-slash-master-at-arms-endgame-guide-poe2-10" target="_blank" rel="noopener noreferrer">Charged Slash Master at Arms<span class="vh"> (opens in a new tab)</span></a></li><li><a class="out" href="https://metaroad.gg/poe2/build-guides/glacial-lance-tactician-build-guide" target="_blank" rel="noopener noreferrer">Glacial Lance Tactician<span class="vh"> (opens in a new tab)</span></a></li><li><a class="out" href="https://metaroad.gg/poe2/build-guides/shield-wall-warbringer-build-guide" target="_blank" rel="noopener noreferrer">Shield Wall Warbringer<span class="vh"> (opens in a new tab)</span></a></li><li><a class="out" href="https://metaroad.gg/poe2/build-guides/minion-army-spirit-walker-build-guide" target="_blank" rel="noopener noreferrer">Companion Spirit Walker<span class="vh"> (opens in a new tab)</span></a></li><li><a class="out" href="https://metaroad.gg/poe2/build-guides/plants-cast-on-critical-oracle-build-guide" target="_blank" rel="noopener noreferrer">Plants Oracle<span class="vh"> (opens in a new tab)</span></a></li><li><a class="out" href="https://metaroad.gg/poe2/build-guides/kelari-disciple-of-varashta-build-guide" target="_blank" rel="noopener noreferrer">Kelari Disciple of Varashta<span class="vh"> (opens in a new tab)</span></a></li><li><a class="out" href="https://metaroad.gg/poe2/build-guides/shrapnel-trap-infiltrator-build-guide" target="_blank" rel="noopener noreferrer">Shrapnel Trap Infiltrator<span class="vh"> (opens in a new tab)</span></a></li><li><a class="out" href="https://metaroad.gg/poe2/build-guides/poisonburst-arrow-acolyte-of-chayula-build-guide" target="_blank" rel="noopener noreferrer">Poisonburst Acolyte of Chayula<span class="vh"> (opens in a new tab)</span></a></li><li><a class="out" href="https://metaroad.gg/poe2/build-guides/duelist-master-at-arms-leveling-guide-poe2-10" target="_blank" rel="noopener noreferrer">Cyclone Master at Arms<span class="vh"> (opens in a new tab)</span></a></li></ul><h3 id="squire">Squire</h3><ul class="cr-list"><li><a class="out" href="https://poe.ninja/poe2/builds" target="_blank" rel="noopener noreferrer">poe.ninja: its Knight page, 20,823 characters<span class="vh"> (opens in a new tab)</span></a></li><li><a class="out" href="https://mobalytics.gg/poe-2" target="_blank" rel="noopener noreferrer">Mobalytics: the most-followed Summon Squire guide, read by hand<span class="vh"> (opens in a new tab)</span></a></li><li><a class="out" href="https://games.gg/path-of-exile-2/guides/path-of-exile-2-squire-build/" target="_blank" rel="noopener noreferrer">games.gg: Squire guide<span class="vh"> (opens in a new tab)</span></a></li><li><a class="out" href="https://www.poebuilds.cc/poe2/build/qKyh2W4DeB0" target="_blank" rel="noopener noreferrer">poebuilds.cc: Summon Squire Knight, from Jorgen&#39;s video<span class="vh"> (opens in a new tab)</span></a></li><li><a class="out" href="https://www.poebuilds.cc/poe2/build/OncPoT3msAI" target="_blank" rel="noopener noreferrer">poebuilds.cc: Summon Squire Knight, from Mattjestic Life&#39;s video<span class="vh"> (opens in a new tab)</span></a></li><li><a class="out" href="https://www.poebuilds.cc/poe2/build/sE7OxmMOqdY" target="_blank" rel="noopener noreferrer">poebuilds.cc: Summon Squire Knight, from Mattjestic Life&#39;s earlier video<span class="vh"> (opens in a new tab)</span></a></li><li><a class="out" href="https://www.poebuilds.cc/poe2/build/rtYVbs0mWto" target="_blank" rel="noopener noreferrer">poebuilds.cc: Summon Squire Knight, from SlayerD&#39;s video<span class="vh"> (opens in a new tab)</span></a></li><li><a class="out" href="https://rankedboost.com/path-of-exile-2/builds/charged-slash-knight/" target="_blank" rel="noopener noreferrer">RankedBoost: Charged Slash Knight<span class="vh"> (opens in a new tab)</span></a></li><li><a class="out" href="https://skycoach.gg/blog/path-of-exile-2/articles/knight-guide" target="_blank" rel="noopener noreferrer">Skycoach: Knight guide<span class="vh"> (opens in a new tab)</span></a></li></ul></div></section>
+<section class="panel" id="fonts" aria-labelledby="fonts-h"><header class="panel-head"><h2 id="fonts-h">Fonts</h2></header><div class="how-in"><dl class="how-rows"><div><dt><a class="out" href="https://github.com/Omnibus-Type/Saira" target="_blank" rel="noopener noreferrer">Saira<span class="vh"> (opens in a new tab)</span></a></dt><dd><span class="cr-lic">SIL Open Font License 1.1</span></dd></div><div><dt><a class="out" href="https://github.com/marcologous/hanken-grotesk" target="_blank" rel="noopener noreferrer">Hanken Grotesk<span class="vh"> (opens in a new tab)</span></a></dt><dd><span class="cr-lic">SIL Open Font License 1.1</span></dd></div><div><dt><a class="out" href="https://github.com/ateliertriay/bricolage" target="_blank" rel="noopener noreferrer">Bricolage Grotesque<span class="vh"> (opens in a new tab)</span></a></dt><dd><span class="cr-lic">SIL Open Font License 1.1</span></dd></div></dl></div></section>
+<section class="panel" id="game" aria-labelledby="game-h"><header class="panel-head"><h2 id="game-h">The game</h2></header><div class="how-in"><p>Path of Exile 2, its names and its wording belong to Grinding Gear Games. None of its art or logos is used here.</p></div></section>
+<section class="panel" id="ours" aria-labelledby="ours-h"><header class="panel-head"><h2 id="ours-h">This site</h2></header><div class="how-in"><p>RespeKit is free, with no adverts and no sign-in. Our own files are open under the MIT licence, for anyone to reuse.</p><p><a class="out" href="https://github.com/AnarKits/why-it-works" target="_blank" rel="noopener noreferrer">Our files on GitHub<span class="vh"> (opens in a new tab)</span></a></p></div></section>
+<details class="panel fold" id="licences"><summary><h2>Licences in full</h2></summary>
+<details class="q"><summary><span>Path of Building, Lua and lua-utf8</span></summary><pre class="cr-text">The calculator is made of other people&#39;s free software. Thank you to all of them.
+
+
+1. Path of Building (Path of Exile 2), github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2
+engine.bin holds the files its engine reads. Three of them are changed in that copy: tools/calc/engine/pack.py in our repository shows how.
+
+Path of Building Community:
+
+*******************************************************************************
+
+Copyright (c) 2016 David Gowor
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+2. Lua 5.1.5, lua.org
+lua.wasm is Lua, changed to read the newer syntax Path of Building uses.
+
+Copyright (C) 1994-2012 Lua.org, PUC-Rio.  All rights reserved.
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+&quot;Software&quot;), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+3. lua-utf8
+
+MIT License
+
+Copyright (c) 2018 Xavier Wang
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre></details><details class="q"><summary><span>Saira</span></summary><pre class="cr-text">Copyright 2020 The Saira Project Authors (https://github.com/Omnibus-Type/Saira)
+
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+&quot;Font Software&quot; refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+&quot;Reserved Font Name&quot; refers to any names specified as such after the
+copyright statement(s).
+
+&quot;Original Version&quot; refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+&quot;Modified Version&quot; refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+&quot;Author&quot; refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION &amp; CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.</pre></details><details class="q"><summary><span>Hanken Grotesk</span></summary><pre class="cr-text">Copyright 2021 The Hanken Grotesk Project Authors (https://github.com/marcologous/hanken-grotesk)
+
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+&quot;Font Software&quot; refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+&quot;Reserved Font Name&quot; refers to any names specified as such after the
+copyright statement(s).
+
+&quot;Original Version&quot; refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+&quot;Modified Version&quot; refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+&quot;Author&quot; refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION &amp; CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.</pre></details><details class="q"><summary><span>Bricolage Grotesque</span></summary><pre class="cr-text">Copyright 2022 The Bricolage Grotesque Project Authors (https://github.com/ateliertriay/bricolage)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+&quot;Font Software&quot; refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+&quot;Reserved Font Name&quot; refers to any names specified as such after the
+copyright statement(s).
+
+&quot;Original Version&quot; refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+&quot;Modified Version&quot; refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+&quot;Author&quot; refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION &amp; CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.</pre></details><details class="q"><summary><span>RespeKit</span></summary><pre class="cr-text">MIT License
+
+Copyright (c) 2026 AnarKits and the Why it works contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Game text, names and data from Path of Exile 2 belong to Grinding Gear Games
+and are not covered by this licence. Data exported from Path of Building is
+used under its MIT licence.</pre></details>
+</details>
+</div>
+</main>
+<footer class="wrap foot">
+<p class="foot-notice">This product isn&#39;t affiliated with or endorsed by Grinding Gear Games in any way.</p>
+<p>For game version 1.0.1. Data from 24 December 2026.</p>
+<p class="foot-links"><a href="patch.html">What a patch changed</a> <a href="how.html">How we work it out</a> <a href="credits.html" aria-current="page">Credits and licences</a></p>
+</footer>
+</body>
+</html>

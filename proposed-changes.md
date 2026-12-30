@@ -189,7 +189,11 @@ Plain faults, fixed in small groups, worst first.
    - **Finished trees hold a jewel now:** 14 of the 18 builds with figures, and named on 90-odd skill pages with the damage before and after. It is the very jewel the calculator names there, kept in `data/tree-jewels.json`. Skill scores are still measured without it.
    - Not in the skill chart yet: what ascendancies and passives give, supports in other slots, and how often a state really comes round.
 5. **One plan for each skill** (change 5), the smaller menu, and remembering the character.
-6. **The look carried through** to every page.
+6. **The look carried through** to every page. *Built 30 December 2026.*
+   - The star chart shows on laptops and phones too, faint, in the top corner. "How we work it out", the Minion pages and the build pages fold their long parts, and a link to a folded part opens it.
+   - The game version and the date of the data are in one line at the foot of every page.
+   - The original ten wordiest places had mostly gone with the pages dropped in step 5, so the count was taken again: the ten longest notes under "How it plays" show 127 words where they showed 749, the rest one press away.
+   - **Credits and licences have one page** (the owner, 30 December 2026), linked from every foot, with each licence in full. The other pages no longer carry them. Grinding Gear Games' sentence stays at every foot: it is a notice, not a credit.
 
 One at a time. Each is shown to the owner before the next starts.
 

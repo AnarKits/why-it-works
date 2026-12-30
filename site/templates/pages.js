@@ -32,21 +32,19 @@ function howPage(site, meta) {
   const H = W.HOW;
   const para = (t, m, id) => `<p${id ? ` id="${id}"` : ''}>${strong(slots(t, m || {}))}</p>`;
   const rows = list => `<dl class="how-rows">${list.map(r => `<div><dt>${esc(r[0])}</dt><dd>${strong(r[1])}</dd></div>`).join('')}</dl>`;
-  const part = (id, head, body) => `<section class="how-part" id="${id}" aria-labelledby="${id}-h"><h2 id="${id}-h">${esc(head)}</h2>${body}</section>`;
+  const inside = body => `<div class="how-in">${body}</div>`, part = (id, head, body) => P.fold(id, head, inside(body));
   const from = H.from.map((t, i) => para(t, { names: meta.names, date: /price|poe\.ninja/i.test(t) ? meta.pricesDate : meta.pobDate, league: meta.league }, null)).join('\n');
   const main = `<div class="how">
-<div class="page-head"><p class="back"><a href="index.html">${esc(W.site)}</a></p><h1><span>${esc(H.title)}</span></h1></div>
+<div class="page-head"><h1><span>${esc(H.title)}</span></h1></div>
 ${para(H.opening)}
 ${para(H.who)}
-${part('how-sure', H.sureHead, rows(H.labels) + para(H.moves) + para(H.light, null, 'lightly-reviewed') + para(H.dated))}
+<section class="panel" id="how-sure" aria-labelledby="how-sure-h"><header class="panel-head"><h2 id="how-sure-h">${esc(H.sureHead)}</h2></header>${inside(rows(H.labels) + para(H.moves) + para(H.light, null, 'lightly-reviewed') + para(H.dated))}</section>
 ${part('how-from', H.fromHead, from)}
 ${part('how-rests', H.restsHead, rows(H.rests))}
 ${part('how-tiers', W.RATE.howHead, W.RATE.howText(require('./buildscore')).map(t => para(t)).join('\n'))}
 ${part('how-skills', W.RATE.howSkillsHead, W.RATE.howSkillsText(require('../static/rate')).map(t => para(t)).join('\n'))}
 ${part('how-leaves-out', H.leftOutHead, H.leftOut.map(t => para(t)).join('\n'))}
 ${part('how-tell', H.tellHead, para(H.tell))}
-${part('how-free', H.freeHead, para(H.free) + para(H.open) +
-    `<p class="how-links">${P.outLink(P.SOURCE_URL, W.source)}</p><p class="how-links">${P.outLink(P.NINJA_URL, W.poeNinja)}</p>`)}
 </div>`;
   return P.frame({
     title: W.titleHow,
@@ -55,6 +53,24 @@ ${part('how-free', H.freeHead, para(H.free) + para(H.open) +
     main,
     how: true,
   });
+}
+
+// whose work the site stands on, and every licence in full. o: {builds, played: the squire's sources, texts: {name: licence}}
+function creditsPage(o) {
+  const C = W.CREDITS, S = o.builds.source, A = o.played, link = (url, t) => (url ? P.outLink(url, t) : esc(t));
+  const row = ([name, says, licence], url) => `<div><dt>${link(url, name)}</dt><dd>${esc(says)}${licence ? ` <span class="cr-lic">${esc(licence)}</span>` : ''}</dd></div>`, rows = l => `<dl class="how-rows">${l.join('')}</dl>`;
+  const panel = (id, head, body) => `<section class="panel" id="${id}" aria-labelledby="${id}-h"><header class="panel-head"><h2 id="${id}-h">${esc(head)}</h2></header><div class="how-in">${body}</div></section>`;
+  const guides = o.builds.builds.filter(b => b.play.guide.length).map(b => `<li>${b.play.guide.map(u => P.outLink(u, b.name)).join(' ')}</li>`).join('');
+  const main = `<div class="how credits">
+<div class="page-head"><h1><span>${esc(C.title)}</span></h1><p class="lead">${esc(C.lead)}</p></div>
+${panel('runs', C.runs, rows([row(C.pob, 'https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2'), row(C.lua, 'https://www.lua.org/'), row(C.utf8, 'https://github.com/starwing/luautf8'), row(C.repoe, 'https://repoe-fork.github.io/poe2/')]))}
+${panel('builds', C.builds, rows([row(C.road(P.num(S.chars), S.date), S.url), row(C.ninja, P.NINJA_URL)]) + `<p>${esc(C.guides)}</p><ul class="cr-list">${guides}</ul><h3 id="squire">${esc(C.squire)}</h3><ul class="cr-list"><li>${P.outLink(A.shares.url, W.MINIONS.kit.shares(A.shares.site, P.num(A.shares.count)))}</li>${A.sources.map(s => `<li>${P.outLink(s.url, `${s.site}: ${s.title}`)}</li>`).join('')}</ul>`)}
+${panel('fonts', C.fonts, rows([['saira', 'https://github.com/Omnibus-Type/Saira'], ['hanken', o.fontUrl.hanken], ['bricolage', o.fontUrl.bricolage]].map(([k, u]) => `<div><dt>${link(u, C.texts[k])}</dt><dd><span class="cr-lic">${esc(C.font)}</span></dd></div>`)))}
+${panel('game', C.game, `<p>${esc(C.gameSays)}</p>`)}
+${panel('ours', C.ours, `<p>${esc(C.free)}</p><p>${P.outLink(P.SOURCE_URL, C.source)}</p>`)}
+${P.fold('licences', C.full, Object.keys(o.texts).map(k => `<details class="q"><summary><span>${esc(C.texts[k])}</span></summary><pre class="cr-text">${esc(o.texts[k].trim())}</pre></details>`).join(''))}
+</div>`;
+  return P.frame({ title: W.title(C.title), bodyClass: 'page-how', comment: 'Whose work the site stands on, and every licence in full.', main, credits: true });
 }
 
 // base: what every address on this page starts with, written in full.
@@ -72,4 +88,4 @@ function notFoundPage(site, base) {
   });
 }
 
-module.exports = { howPage, notFoundPage };
+module.exports = { creditsPage, howPage, notFoundPage };

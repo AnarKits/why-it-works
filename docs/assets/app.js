@@ -28,6 +28,11 @@
   var phone = window.matchMedia('(max-width: 719px)');
 
   // the way back to the build you had open in this tab
+  function openTarget() { // a link to a folded part opens it, and a part inside a folded one opens that
+    var id = ''; try { id = decodeURIComponent(window.location.hash.slice(1)); } catch (e) { return; }
+    var at = id && doc.getElementById(id), box = at && at.closest('details'); if (!box) return;
+    while (box) { box.open = true; box = box.parentNode.closest('details'); } at.scrollIntoView();
+  }
   function backToBuild() {
     var at = '';
     try { at = window.sessionStorage.getItem('wiw-at') || ''; } catch (e) { at = ''; }
@@ -947,6 +952,7 @@
     setUpCards();
     setUpNamePage();
     backToBuild();
+    openTarget(); window.addEventListener('hashchange', openTarget);
   }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', start); else start();
 })();

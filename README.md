@@ -36,6 +36,8 @@ The team that makes this uses AI, directed by the project's owner. Code, text an
 
 ## Credits and sources
 
+On the site these are on one page, `credits.html`, with every licence in full.
+
 - Sums are made with [Path of Building for Path of Exile 2](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2) (MIT licence), and the list of game pieces comes from its open data.
 - Fonts: Saira, Hanken Grotesk and Bricolage Grotesque, each under the SIL Open Font License; their licence files sit beside them in `docs/assets/fonts/`.
 - Orb prices come from poe.ninja's economy lists. One job on GitHub reads them hourly and publishes a price file; the pages take their prices from that file when they are made (today's are from 27 December 2026) and nothing refreshes them yet. A visitor's device never asks poe.ninja for anything.

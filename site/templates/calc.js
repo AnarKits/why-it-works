@@ -75,7 +75,7 @@ ${panel('c-count', C.assume, `<ul class="cx-as" id="c-as"></ul><details class="c
 ${panel('c-gear', C.gear, `<div class="cx-paste"><label class="vh" for="c-item">${esc(C.item)}</label><textarea id="c-item" rows="2" placeholder="${esc(C.itemGrey)}" spellcheck="false"></textarea><p class="calc-say" id="c-item-say" role="status" hidden></p></div><ul class="cx-weigh" id="c-weigh" hidden></ul><div class="cx-uq"><label class="vh" for="c-uq">${esc(C.uq.type)}</label><input id="c-uq" type="text" autocomplete="off" placeholder="${esc(C.uq.type)}"><button type="button" class="btn calc-free" id="c-uq-all">${esc(C.uq.all)}</button><p class="calc-say" id="c-uq-say" role="status" hidden></p></div><ul class="cx-uqs" id="c-uqs" hidden></ul><ul class="cx-gears" id="c-gears"></ul>`, `<span class="panel-note">${esc(C.look)}</span>`, 'cx-fold')}
 </div>
 </div></div>
-<div class="calc-sure"><p>${esc(C.sure)}</p><p>${esc(C.privacy)} <a href="assets/calc/LICENCES.txt">${esc(C.licences)}</a></p></div>
+<div class="calc-sure"><p>${esc(C.sure)}</p><p>${esc(C.privacy)}</p></div>
 <div class="calc-bar" id="c-bar" hidden aria-hidden="true"></div>
 <script type="application/json" id="calc-words">${JSON.stringify({ C, tiers, RATE: { axes: W.RATE.axes }, at: '.' }).replace(/</g, '\\u003c')}</script>
 </div>`;

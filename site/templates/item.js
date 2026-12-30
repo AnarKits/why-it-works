@@ -100,7 +100,7 @@ function itemPage(page, site) {
   const build = (page.build || []).length
     ? panel('around', W.itemAround, `<div class="sure">${page.build.map(t => `<p>${P.rich(t, ctx)}</p>`).join('')}</div>`) : '';
   const sure = panel('sure', W.sure, `<div class="sure">${P.statusLine(page.status.label, page.status, page.status.except)}${P.statusNote(page.status)}` +
-    (page.sure || []).map(s => `<p>${P.rich(s, ctx)}</p>`).join('') + `<p>${P.outLink(P.NINJA_URL, W.poeNinja)}</p></div>`);
+    (page.sure || []).map(s => `<p>${P.rich(s, ctx)}</p>`).join('') + '</div>');
   const played = `<div class="item-played"><div class="btns">${P.playedLink({ played: page.name, version: page.status.gameVersion })}</div><div class="played-slot"></div></div>`;
 
   const head = `<div class="page-head">

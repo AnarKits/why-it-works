@@ -120,8 +120,7 @@ ${shown.map(link).join('\n')}
 <ol class="kit-steps">${PLAYED.steps.map(s => `<li>${named(site, s.text.replace('{cross}', cross52), s.names)}</li>`).join('')}</ol>
 <h3 class="kit-h">${esc(K.otherHead)}</h3>
 <dl class="rated-why kit-parts">${PLAYED.others.map(q => `<div><dt>${esc(q.name)}</dt><dd>${named(site, q.text, q.names)}</dd></div>`).join('')}</dl>
-<h3 class="kit-h">${esc(K.srcHead)}</h3>
-<ul class="kit-src"><li>${P.outLink(S.url, K.shares(S.site, P.num(S.count)))}, ${esc(S.read)}</li>${PLAYED.sources.map(s => `<li>${P.outLink(s.url, `${s.site}: ${s.title}`)}, ${esc(s.date)}</li>`).join('')}</ul>
+<p class="panel-line"><a href="credits.html#squire">${esc(K.srcHead)}</a></p>
 </section>`;
   return played + '\n' + sums + '\n' + level;
 }
@@ -139,13 +138,13 @@ function minionPage(who, setups, builds, site) {
   }
   const x = M[who], b = builds.builds.find(y => y.slug === BUILD[who]), played = b && `<a href="build-${esc(b.slug)}.html">${esc(M.played(b.pct, b.asc))}</a>`;
   const main = `<div class="builds minions">
-<div class="page-head"><h1><span>${esc(x.title)}</span></h1>
+<div class="page-head"><p class="back"><a href="builds.html">${esc(W.BUILDS.title)}</a></p><h1><span>${esc(x.title)}</span></h1>
 <p class="lead">${esc(x.lead)}</p>${played ? `\n<p class="build-src">${played}</p>` : ''}</div>
-${who === 'spectres' ? spectrePanel(setups.spectres) : `${who === 'squire' ? kitPanels(site) + '\n' : ''}${setupPanel(setups, who, site, { id: 'best', head: x.head })}
+${who === 'spectres' ? spectrePanel(setups.spectres) : `${setupPanel(setups, who, site, { id: 'best', head: x.head })}
 ${givePanel(setups, who, site, 'give', 8)}
-${plan}
+${P.folded(`${who === 'squire' ? kitPanels(site) + '\n' : ''}${plan}
 <section class="panel" id="sure" aria-labelledby="sure-h"><header class="panel-head"><h2 id="sure-h">${esc(M.sureHead)}</h2></header>
-<div class="sure">${M.sure(setups, who).map(t => `<p>${esc(t)}</p>`).join('')}</div></section>`}
+<div class="sure">${M.sure(setups, who).map(t => `<p>${esc(t)}</p>`).join('')}</div></section>`)}`}
 </div>
 ${P.cards(ctx)}`;
   return P.frame({ title: W.title(x.title), bodyClass: 'page-builds page-minions', comment: `${x.title}, and what goes with it.`, main, tiers: true });

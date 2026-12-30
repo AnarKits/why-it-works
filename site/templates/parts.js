@@ -366,6 +366,12 @@ const SCRIPT_WORDS = {
 const IN = { 'page-skill': 'skills', 'page-item': 'skills', 'page-name': 'skills', 'page-build': 'builds', 'page-builds page-minions': 'builds' };
 // o: {title, bodyClass, main, comment, scripts: [paths], home: true on the home page, how: true on
 // "How we work it out", base: what every in-site address starts with ('' everywhere but 404.html)}
+// the game version and the date of the data, at the foot of every page. site/build.js fills it in before the first page is made
+const DATED = {};
+// a panel that opens when you press its heading
+const fold = (id, head, body, note) => body ? `<details class="panel fold" id="${id}"><summary><h2>${esc(head)}</h2>${note ? `<span class="panel-note">${esc(note)}</span>` : ''}</summary>\n${body}\n</details>` : '';
+// panels made elsewhere, folded the same way: the heading stays, the rest waits for a press
+const folded = text => String(text).replace(/<section class="panel( [^"]*)?" id="([^"]+)"[^>]*>\s*<header class="panel-head">([\s\S]*?)<\/header>([\s\S]*?)<\/section>/g, (m, cls, id, head, body) => `<details class="panel fold${cls || ''}" id="${id}"><summary>${head}</summary>${body}</details>`);
 function frame(o) {
   const base = o.base || '';
   const scripts = ['assets/names.js'].concat(o.scripts || [], ['assets/app.js'], o.extraScripts || [])
@@ -409,8 +415,7 @@ ${o.main}
 </main>
 <footer class="wrap foot">
 <p class="foot-notice">${esc(W.footer)}</p>
-<p>${esc(W.credit)}</p>
-<p class="foot-links">${[['patch', W.PATCH.title, o.patch], ['how', W.HOW.title, o.how]].map(([f, t, on]) => `<a href="${esc(base)}${f}.html"${on ? ' aria-current="page"' : ''}>${esc(t)}</a>`).join(' ')} ${outLink(SOURCE_URL, W.source)}</p>
+${DATED.v ? `<p>${esc(W.dated(DATED.v, DATED.date))}</p>\n` : ''}<p class="foot-links">${[['patch', W.PATCH.title, o.patch], ['how', W.HOW.title, o.how], ['credits', W.CREDITS.title, o.credits]].map(([f, t, on]) => `<a href="${esc(base)}${f}.html"${on ? ' aria-current="page"' : ''}>${esc(t)}</a>`).join(' ')}</p>
 </footer>
 </body>
 </html>
@@ -424,6 +429,7 @@ const PLACES = [['Summon Squire', 'squire'], ['Demon Magus', 'magus'], ['Spectre
 const cards = ctx => ctx.used.size ? `<div class="cards" hidden>\n${[...ctx.used].sort().map(name => wordingCard(ctx.words[name], { id: 'card-' + slug(name) })).join('\n')}\n</div>` : '';
 
 module.exports = {
+  DATED, fold, folded,
   cards, PLACES, esc, num, dmg, dec, lasts, date, spent, slug, statusLabel, statusLine, mark, markForStep, shapeForCard, markedName, rich, plain,
   wordingCard, bandFor, tape, sumNote, notWorkedPanel, outLink, frame, SOURCE_URL, NINJA_URL,
   ISSUES_URL, statusNote, playedLink, playedTemplate,
