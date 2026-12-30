@@ -48,7 +48,7 @@
     function makeAssume() {
       const b = Q.at(), R = Q.known(), u = $('c-as'), more = $('c-claim-list'), a = R.about, s = R.assume; u.textContent = more.textContent = ''; const sure = a && !a.err;
       if (sure) {
-        const sel = el('select', 'cx-val'); sel.setAttribute('aria-label', C.fight); sel.dataset.k = 'fight'; Q.FIGHTS.forEach(k => { const f = s && s.boss && s.boss[k], p = f && k !== a.boss ? both(f) : ''; sel.appendChild(new Option(C.enemies[k] + (p ? ` (${p})` : ''), k)); }); sel.value = a.boss; sel.addEventListener('change', () => conf('enemyIsBoss', sel.value));
+        const sel = el('select', 'cx-val'); sel.setAttribute('aria-label', C.fight); sel.dataset.k = 'fight'; Q.FIGHTS.forEach(k => { const f = s && s.boss && s.boss[k], p = f && k !== a.boss ? both(f) : ''; sel.appendChild(new Option((k === 'Boss' && a.boss === k && a.level ? say(C.enemies.At, { n: a.level }) : C.enemies[k]) + (p ? ` (${p})` : ''), k)); }); sel.value = a.boss; sel.addEventListener('change', () => conf('enemyIsBoss', sel.value));
         line(u, [C.fight + ' ', sel], ''); if (a.guessed && !b.conf.enemyIsBoss) u.lastChild.appendChild(el('p', 'calc-say cx-under', C.guessed));
         const far = b.conf.enemyDistance || Q.metres(b) || a.distance, near = s && s.at; if (far !== undefined && near && (size(near['20']) > 0.0005 || size(near['60']) > 0.0005)) { const other = far > 40 ? '20' : '60', p = both(near[other]); line(u, [C.stands + ' ', field(far / 10, C.stands, n => conf('enemyDistance', Math.max(1, Math.min(200, Math.round(n * 10))))), ' ' + C.metresAway], p && say(C.atMetres, { a: p, n: other / 10 })); }
       }
@@ -64,11 +64,10 @@
       if (sure && b.mine) { const sel = el('select', 'cx-val'); sel.setAttribute('aria-label', C.penalty); sel.dataset.k = 'penalty'; [0, 10, 20, 30, 40, 50, 60].forEach(n => sel.appendChild(new Option(n + '%', n))); sel.value = Math.abs(a.penalty); sel.addEventListener('change', () => conf('resistancePenalty', sel.value === '0' ? 0 : -sel.value)); const li = line(u, [C.penalty + ' ', sel, ' ' + C.penaltyAfter], ''); if (b.level < 65 && !('resistancePenalty' in b.conf) && a.penalty === -60) li.appendChild(el('p', 'calc-say cx-under', C.penaltyLow)); }
       // the lines that stand for the rest of the gear, as figures to change, and any you typed
       b.lines.forEach((l, i) => {
-        const v = R.lines2 && R.lines2[i], p = v && !v.err ? both(v) : '', price = p && say(C.without2, { a: p }); const set = make => n => change(z => { const text = make(Math.round(n)); z.lines = z.lines.map((x, k) => (x === l || k === i && x.kind === l.kind && l.kind ? { text, kind: l.kind, n: l.kind === 'resist' ? parseInt(text, 10) : Math.round(n) } : x)); });
-        if (l.kind === 'resist') { const off = sure ? Math.abs(a.penalty) : 60; line(u, [C.givesRes + ' ', field(l.n - off, C.givesRes, n => set(m => { const w = Math.max(-60, Math.min(200, m)) + off; return `${w < 0 ? '-' : '+'}${Math.abs(w)}% to all Elemental Resistances`; })(n)), C.givesResAfter], price); }
-        else if (l.kind) { const make = { life: m => `+${m} to maximum Life`, mana: m => `+${m} to maximum Mana`, regen: m => `${m}% increased Mana Regeneration Rate`, spirit: m => `+${m} to Spirit`, str: m => `+${m} to Strength` }[l.kind], own = l.kind === 'str' && b.squire && b.now && b.now.str >= l.n ? b.now.str - l.n : -1;
+        const v = R.lines2 && R.lines2[i], p = v && !v.err ? both(v) : '', price = p && say(C.without2, { a: p }); const set = make => n => change(z => { const text = make(Math.round(n)); z.lines = z.lines.map((x, k) => (x === l || k === i && x.kind === l.kind && l.kind ? { text, kind: l.kind, n: Math.round(n) } : x)); });
+        if (l.kind) { const make = { spirit: m => `+${m} to Spirit`, str: m => `+${m} to Strength` }[l.kind], own = l.kind === 'str' && b.squire && b.now && b.now.str >= l.n ? b.now.str - l.n : -1;
           if (own >= 0) line(u, [C.theirStr + ' ', field(b.now.str, C.theirStr, n => set(make)(Math.max(0, Math.min(100000, n) - own)))], price).appendChild(el('p', 'calc-say cx-under', say(C.theirStrOwn, { n: own })));
-          else line(u, [C.gives + ' ', field(l.n, C.words[l.kind], n => set(make)(Math.max(0, Math.min(100000, n)))), (l.kind === 'regen' ? '' : ' ') + C.words[l.kind]], price); }
+          else line(u, [C.gives + ' ', field(l.n, C.words[l.kind], n => set(make)(Math.max(0, Math.min(100000, n)))), ' ' + C.words[l.kind]], price); }
         else { const x = button(C.remove, () => change(z => { z.lines = z.lines.filter(x => x !== l); }), 'btn-text'); x.setAttribute('aria-label', `${C.remove}: ${l.text}`); line(u, [el('span', 'cx-gl', l.text), ' ', x], price); }
       });
     }

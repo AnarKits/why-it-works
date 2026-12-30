@@ -1247,7 +1247,7 @@ test('calculator: every worked skill is on it, and starts with the scores its ow
 });
 
 test('calculator: nothing pasted into it is read as page code, and nothing leaves the browser', () => {
-  for (const f of files.filter(x => /^assets\/calc\/(calc|sum|setup|also|every|todo|gear|uniques|anoint|nothing|best|runes|ahead|map|passives|search|star-draw|rate)\.js$|^assets\/calc\/(worker|engine)\.mjs$/.test(x))) {
+  for (const f of files.filter(x => /^assets\/calc\/(calc|ordinary|sum|setup|also|every|todo|gear|uniques|anoint|nothing|best|runes|ahead|map|passives|search|star-draw|rate)\.js$|^assets\/calc\/(worker|engine)\.mjs$/.test(x))) {
     const t = fs.readFileSync(path.join(OUT, f), 'utf8').replace("'http://www.w3.org/2000/svg'", ''); // the name of a kind of drawing, not a place
     assert.ok(!/https?:\/\/|XMLHttpRequest|sendBeacon|WebSocket|document\.write|insertAdjacentHTML/.test(t), f);
     assert.ok(!/innerHTML/.test(t), f);
@@ -1503,10 +1503,12 @@ test('calculator: a build saved for the game is a file its Build Planner describ
   e.job(CALC['ice-shot'].job, 65); const odd = e.ask({ cmd: 'planlook', plan: { ascendancy: 'Nobody9', passives: ['no-such', { id: 7 }, { id: 'projectiles32' }, { id: 'projectiles32' }], skills: [{ id: 'Metadata/Items/Gems/Nothing' }, 5, { id: 'Metadata/Items/Gem/SkillGemIceShot', support_skills: ['x', 3] }] } }); assert.strictEqual(odd.points, 1); assert.ok(odd.unknown >= 3); assert.deepStrictEqual(odd.skills.map(k => k.name), ['Ice Shot']);
 });
 
-test('calculator: the Resistances we assume are counted once on every skill', () => {
-  const js = n => fs.readFileSync(path.join(__dirname, '..', 'static', 'calc', n + '.js'), 'utf8'), all = Object.values(JSON.parse(fs.readFileSync(path.join(OUT, 'assets/calc/skills.json'), 'utf8')));
-  const line = js('calc').match(/lines: (marked\(list\(L\.mods\)[^}]*?RESIST\)\))/)[1], stand = js('calc').match(/const RESIST = .*?;/)[0], marked = js('calc').match(/const marked = [^\n]*/)[0], make = new Function('L', `const list = x => x || []; ${stand} ${marked}; return ${line};`);
-  assert.ok(all.length > 150); for (const x of all) for (const L of Object.values(x.job.levels)) assert.strictEqual(make(L).filter(t => /to all Elemental Resistances$/.test(t.text)).length, 1, x.name);
+test('calculator: on every skill the plain pieces hold the Life, Mana and Resistances we assume, once, and no line does', () => {
+  require(path.join(__dirname, '..', 'static', 'calc', 'ordinary.js')); const O = globalThis.WIW_ORDINARY, all = Object.values(JSON.parse(fs.readFileSync(path.join(OUT, 'assets/calc/skills.json'), 'utf8'))), sum = (l, re) => l.reduce((n, r) => n + [...String(r).matchAll(re)].reduce((m, x) => m + +x[1], 0), 0);
+  assert.ok(all.length > 150); for (const x of all) for (const [lv, L] of Object.entries(x.job.levels)) {
+    const was = Object.assign({}, L.start, L.items), mods = [].concat(L.mods || []), on = O.dress(was, mods, +lv), more = re => sum(Object.values(on.own), re) - sum(Object.values(was), re);
+    assert.strictEqual(more(/\+(\d+)% to all Elemental Resistances/g), O.resists(+lv), x.name); assert.strictEqual(more(/\+(\d+) to maximum Life/g) + sum(on.lines, /\+(\d+) to maximum Life/g), sum(mods, /\+(\d+) to maximum Life/g), x.name); assert.ok(!on.lines.some(O.stands), `${x.name} at ${lv}: ${on.lines}`);
+  }
 });
 
 test('calculator: a loaded character below level 65 that never chose a fight meets a boss of its own level, and the page is told so', async () => {

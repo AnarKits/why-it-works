@@ -85,7 +85,7 @@ ${panel('c-gear', C.gear, `<div class="cx-paste"><label class="vh" for="c-item">
 <div class="calc-bar" id="c-bar" hidden aria-hidden="true"></div>
 <script type="application/json" id="calc-words">${JSON.stringify({ C, tiers, RATE: { axes: W.RATE.axes }, at: '.' }).replace(/</g, '\\u003c')}</script>
 </div>`;
-  return P.frame({ title: W.site, bodyClass: 'page-builds page-calc', comment: 'The calculator.', main, calc: true, extraScripts: ['rate', 'star-draw', 'map', 'search', 'passives', 'sum', 'setup', 'also', 'every', 'versus', 'todo', 'gear', 'uniques', 'anoint', 'nothing', 'best', 'runes', 'ahead', 'own', 'look', 'calc'].map(n => `assets/calc/${n}.js`) });
+  return P.frame({ title: W.site, bodyClass: 'page-builds page-calc', comment: 'The calculator.', main, calc: true, extraScripts: ['ordinary', 'rate', 'star-draw', 'map', 'search', 'passives', 'sum', 'setup', 'also', 'every', 'versus', 'todo', 'gear', 'uniques', 'anoint', 'nothing', 'best', 'runes', 'ahead', 'own', 'look', 'calc'].map(n => `assets/calc/${n}.js`) });
 }
 
 // a link that opens one of a worked skill's full trees, with these ascendancy passives taken if any, in the form the page itself uses for a changed build

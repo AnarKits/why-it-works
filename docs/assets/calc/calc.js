@@ -53,7 +53,7 @@
   const folded = async t => { const z = await turnOver(new TextEncoder().encode(t), new CompressionStream('deflate')); return btoa(Array.from(z, c => String.fromCharCode(c)).join('')).replace(/\+/g, '-').replace(/\//g, '_'); };
   // the passives are in it by number, not only the name of our tree they came from: our tree gets better, and a link must go on showing what was shared. pin: a link to share, which holds the build even when nothing was changed
   async function code(b, pin) {
-    if (b.mine) return ''; const head = b.level + (b.hit ? 'h' + b.hit : '') + '.'; if (!b.touched && !b.free && !pin) return head === '65.' ? '' : head; const w = b.cut.length ? baseOf(b).filter(i => b.cut.indexOf(plain(i)) < 0) : baseOf(b), s = { w: w.length ? w.map(String) : undefined, u: b.touched ? undefined : 1, k: b.free || b.cls !== b.x.job.class ? b.cls : undefined, n: b.title, t: b.tree, p: b.taken.map(t => [t.name, t.ids]), c: b.cut.length ? b.cut : undefined, a: b.asc !== 'None' ? [b.asc].concat(b.ascs) : undefined, g: b.gems, i: {}, l: mods(b), x: some(b.extra) ? b.extra : undefined, f: Object.keys(b.conf).length ? b.conf : undefined, q: b.squire ? 1 : undefined }; Object.keys(b.items).forEach(k => { s.i[k] = b.items[k].raw; });
+    if (b.mine) return ''; const head = b.level + (b.hit ? 'h' + b.hit : '') + '.'; if (!b.touched && !b.free && !pin) return head === '65.' ? '' : head; const w = b.cut.length ? baseOf(b).filter(i => b.cut.indexOf(plain(i)) < 0) : baseOf(b), s = { w: w.length ? w.map(String) : undefined, u: b.touched ? undefined : 1, k: b.free || b.cls !== b.x.job.class ? b.cls : undefined, n: b.title, t: b.tree, p: b.taken.map(t => [t.name, t.ids]), c: b.cut.length ? b.cut : undefined, a: b.asc !== 'None' ? [b.asc].concat(b.ascs) : undefined, g: b.gems, i: {}, l: mods(b), x: some(b.extra) ? b.extra : undefined, f: Object.keys(b.conf).length ? b.conf : undefined, q: b.squire ? 1 : undefined, v: 2 }; Object.keys(b.items).forEach(k => { s.i[k] = b.items[k].raw; });
     return head + (await folded(JSON.stringify(s))).replace(/=+$/, '');
   }
   const JEWEL = /^Jewel \d{1,6}$/, FIGHTS = ['None', 'Boss', 'Pinnacle', 'Uber'];
@@ -88,8 +88,8 @@
   const family = n => n.replace(/ (I|II|III|IV|V)$/, '');
   const baseOf = b => b.x.sets[b.tree], setOf = b => (b.cut.length ? baseOf(b).filter(i => b.cut.indexOf(plain(i)) < 0) : baseOf(b)).concat(...b.taken.map(t => t.ids)); // cut: passives of the tree you started from that you took off
   const mods = b => b.lines.map(l => l.text);
-  // the lines that stand for the gear of a worked skill: the first of each kind. The page shows them as figures you can change. The campaign takes 60% off each Resistance, so 135 is what fills it
-  const RESIST = '+135% to all Elemental Resistances', STAND = { life: /^\+(\d+) to maximum Life$/, mana: /^\+(\d+) to maximum Mana$/, regen: /^(\d+)% increased Mana Regeneration Rate$/, spirit: /^\+(\d+) to Spirit$/, str: /^\+(\d+) to Strength$/, resist: /^([+-]\d+)% to all Elemental Resistances$/ };
+  // the lines that stand for the gear of a worked skill: the first of each kind. The page shows them as figures you can change. Life, Mana and Resistances are on the plain pieces themselves (ordinary.js)
+  const PLAIN = window.WIW_ORDINARY, STAND = { spirit: /^\+(\d+) to Spirit$/, str: /^\+(\d+) to Strength$/ };
   const marked = texts => { const had = {}; return texts.map(text => { const k = Object.keys(STAND).find(q => !had[q] && STAND[q].test(text)); if (k) had[k] = true; return k ? { text, kind: k, n: +STAND[k].exec(text)[1] } : { text }; }); };
   const rateOf = (b, f) => b.squire ? { skip: C.squireTier, bare: true } : b.mine || b.x.est ? { skip: C.mineTier } : b.free ? { skip: b.title ? C.own.scores : C.own.noTier, bare: true } : b.asc !== 'None' ? { skip: C.tierAsc, bare: true } : RATE.rate(Object.assign({ kept: null, plans: [RATE.plan(b.x, f)] }, b.x.rate));
 
@@ -139,10 +139,11 @@
       if (worker) state(say(C.working, { name: x.name }));
       if (!at && (!draft || draft.preview)) { const d = own.unpack({ k: cls, a: pre && pre.a, p: pre ? pre.p.flatMap(p => p[1]).concat(pre.w || (free ? [] : x.sets[pre.t] || []).filter(i => !(pre.c || []).includes(plain(i)))) : x.sets[top ? 'hard' : 'none'] || [], n: pre && pre.n }); if (d) { d.preview = true; setDraft(d); } } // the tree at once, while the engine is on its way
       web = null; sent = ''; touched.clear(); const job0 = H && hit ? Object.assign({}, x.job, { k: H.k, part: H.p, once: H.how === 'once', measure: H.how === 'dot' ? 'dot' : undefined }) : x.job, job = cls === x.job.class ? job0 : Object.assign({}, job0, { class: cls }), start = free ? [] : page.slice(0, lvl < 41 ? 2 : SLOTS), first = Object.assign({}, job, top ? {} : { config: Object.assign({ enemyIsBoss: 'Boss' }, job.config), steps: job.steps.filter(q => q.kind !== 'support' || start.indexOf(q.name) >= 0) }), hello = await send({ job: first, level: lvl }), L = x.job.levels[lvl] || hello.made; // below level 65 the fight is with a boss of that level, as it is for a character you paste
-      const b = { job: { job: first, level: lvl }, L, load: ++loads, slug, x, cls, free, level: lvl, hit: H ? hit : 0, tree: free ? 'none' : top ? 'hard' : list(x.sets.steps).length > pointsAt(lvl) ? 'none' : 'steps', taken: [], cut: [], past: [], off: [], gems: start.slice(), items: {}, conf: {}, extra: NOEXTRA, lines: marked(list(L.mods).filter(l => !STAND.resist.test(l)).concat(RESIST)) };
+      const b = { job: { job: first, level: lvl }, L, load: ++loads, slug, x, cls, free, level: lvl, hit: H ? hit : 0, tree: free ? 'none' : top ? 'hard' : list(x.sets.steps).length > pointsAt(lvl) ? 'none' : 'steps', taken: [], cut: [], past: [], off: [], gems: start.slice(), items: {}, conf: {}, extra: NOEXTRA, lines: [], stage: PLAIN.stage(lvl) };
       b.bare = {}; b.own = Object.assign({}, L.start, L.items); Object.keys(hello.worn || {}).forEach(k => { b.own[k] = 'Rarity: NORMAL\n' + hello.worn[k]; });
-      await stand(b); b.fits = list(await ask({ cmd: 'supports' }));
-      b.first = mods(b); b.now = (await ask({ cmd: 'eval', sets: [setOf(b)] }))[0]; if (carry && carry.turn) { const k = b.now.ri > b.now.rs && b.now.ri > b.now.rd ? 3 : b.now.rd > b.now.rs ? 2 : 1; carry.taken = carry.taken.map(t => ({ name: t.name, ids: t.ids.map(i => (own.attr(i) && !/:/.test(String(i)) ? i + ':' + k : i)) })); } b.zero = copy(b); b.zero.ascs = []; b.zero.asc = 'None'; b.zeroNow = b.now; b.start = b.now; b.last = null; b.touched = false;
+      const on = PLAIN.dress(b.own, list(L.mods), lvl), was = b.own; b.own = on.own; b.lines = marked(on.lines); const put0 = {}; Object.keys(on.own).forEach(k => { if (on.own[k] !== was[k]) put0[k] = on.own[k]; });
+      await stand(b); await tune(b); const r0 = await ask({ cmd: 'change', supports: b.gems.filter(Boolean), extra: NOEXTRA, mods: mods(b), items: put0, set: setOf(b) }); if (r0.now.err) throw Error(r0.now.err); b.fits = list(await ask({ cmd: 'supports' }));
+      b.first = mods(b); b.now = r0.now; if (carry && carry.turn) { const k = b.now.ri > b.now.rs && b.now.ri > b.now.rd ? 3 : b.now.rd > b.now.rs ? 2 : 1; carry.taken = carry.taken.map(t => ({ name: t.name, ids: t.ids.map(i => (own.attr(i) && !/:/.test(String(i)) ? i + ':' + k : i)) })); } b.zero = copy(b); b.zero.ascs = []; b.zero.asc = 'None'; b.zeroNow = b.now; b.start = b.now; b.last = null; b.touched = false;
       b.web = await askAsc(); b.asc = 'None'; b.ascs = []; let bad = false;
       if (carry) {
         const steps = !carry.fresh && (carry.home || carry.hit || carry.full || carry.tree === 'steps' || carry.tree === 'none') && (carry.hit || carry.tree !== 'steps' || list(x.sets.steps).length <= pointsAt(lvl)), first = mods(b), had = carry.first;
@@ -160,7 +161,7 @@
             await needWeb(); const still = l => { const k = l.filter(i => web.has(plain(i))); miss += l.length - k.length; return k; }; s.p = s.p.map(p => [p[0], still(p[1])]).filter(p => p[1].length);
             if (s.w) { const had = new Set(still(s.w).map(String)), ours = new Set(list(x.sets[s.t]).map(String)), more = Array.from(had).filter(i => !ours.has(i)); s.c = Array.from(ours).filter(i => !had.has(i)).map(plain); if (more.length) s.p.unshift([C.linkTree, more]); }
           }
-          Object.assign(b, { tree: s.t, taken: s.p.map(p => ({ name: p[0], ids: p[1] })), cut: s.c || [], gems: s.g.slice(), conf: s.f || {}, extra: s.x ? { gem: s.x.gem ? { level: s.x.gem.level, quality: s.x.gem.quality } : null, add: s.x.add.slice(), off: s.x.off.slice() } : NOEXTRA, lines: marked(s.l), squire: s.q === 1, title: own.text(s.n) || undefined }); if (b.title) note = Object.keys(s.i).length ? C.own.geared : C.own.plain; if (s.a) { const r = await ascend(b, s.a[0], s.a.slice(1)); if (r.spent > ASC || b.ascs.length < s.a.length - 1) throw Error('points'); }
+          Object.assign(b, { tree: s.t, taken: s.p.map(p => ({ name: p[0], ids: p[1] })), cut: s.c || [], gems: s.g.slice(), conf: s.f || {}, extra: s.x ? { gem: s.x.gem ? { level: s.x.gem.level, quality: s.x.gem.quality } : null, add: s.x.add.slice(), off: s.x.off.slice() } : NOEXTRA, lines: marked(s.v === 2 ? s.l : s.l.filter((t, i, l) => !PLAIN.stands(t) || l.findIndex(o => o.replace(/\d+/, '') === t.replace(/\d+/, '')) !== i)), squire: s.q === 1, title: own.text(s.n) || undefined }); if (b.title) note = Object.keys(s.i).length ? C.own.geared : C.own.plain; if (s.a) { const r = await ascend(b, s.a[0], s.a.slice(1)); if (r.spent > ASC || b.ascs.length < s.a.length - 1) throw Error('points'); }
           const r = await settle(b, Object.keys(s.i).length ? { items: s.i } : null, true); Object.keys(r.items || {}).forEach(k => { b.items[k] = { name: whichOne(plainName(r.items[k]), s.i[k]), raw: s.i[k], unread: list((r.unread || {})[k]) }; });
           if (b.taken.length || b.cut.length) { await needWeb(); await needLoose(b); if (miss) { const off = lost(baseOf(b), setOf(b), b); if (off.length) { miss += off.length; takeOff(b, off); await settle(b, null, true); } note = say(miss === 1 ? C.linkGone1 : C.linkGone, { n: miss }); } const all = setOf(b).map(plain), base = baseOf(b).map(plain); bad = new Set(all).size !== all.length || all.length > 220 || b.cut.some(i => base.indexOf(i) < 0) || all.some(i => !web.has(i)) || lost(baseOf(b), setOf(b), b).length > 0; }
           bad = bad || !!r.bad; b.last = null; if (s.u && !b.taken.length && !b.cut.length) b.touched = false; if ((b.squire || b.free) && !bad) b.start = b.now; if (r.req > lvl) note = say(C.tooHigh, { n: r.req, lv: lvl });
@@ -178,7 +179,7 @@
     if (ours) l.level = +named[1]; const all = list(l.skills), may = list(l.classes); if (!all.length) return { bad: C.planNone };
     const known2 = all.map((s, i) => ({ i, n: s.n, x: Object.values(skills).find(x => x.name === s.name) })), like = known2.filter(k => k.x).sort((a, b) => b.n - a.n || a.i - b.i)[0], main = like ? like.i : 0, cls = like && (may.indexOf(like.x.job.class) >= 0 || !may.length) ? like.x.job.class : may[0]; if (!cls) return { bad: C.planBad };
     const r = await ask({ cmd: 'planread', plan, level: l.level, like: like ? like.x.job : null, main: main + 1, class: cls }); if (!r.xml) return { bad: C.planBad }; const name = typeof p.name === 'string' ? p.name.replace(/[<>{}\u0000-\u001f\u200b-\u200f\u2028-\u202e]/g, '').slice(0, 80).trim() : '';
-    return { xml: r.xml, like: like && like.x.job, points: l.points, near: ours && l.level < 65, plan: marked(list(r.mods).filter(t => !STAND.resist.test(t)).concat(RESIST)), far: !!(like && like.x.far), note: [say(ours ? C.planOurs : name ? C.planNote : C.planNoteBare, { name, lv: l.level, n: l.points }), like ? '' : say(C.planNoGear, { name: all[0].name }), l.unknown ? say(l.unknown === 1 ? C.planLeft1 : C.planLeft, { n: l.unknown }) : ''].filter(Boolean).join(' ') };
+    return { xml: r.xml, like: like && like.x.job, points: l.points, near: ours && l.level < 65, plan: list(r.mods), far: !!(like && like.x.far), note: [say(ours ? C.planOurs : name ? C.planNote : C.planNoteBare, { name, lv: l.level, n: l.points }), like ? '' : say(C.planNoGear, { name: all[0].name }), l.unknown ? say(l.unknown === 1 ? C.planLeft1 : C.planLeft, { n: l.unknown }) : ''].filter(Boolean).join(' ') };
   }
   async function unfold(text) {
     if (/^\ufeff?\s*\{/.test(text)) return fromPlan(text.replace(/^\ufeff/, ''));
@@ -228,7 +229,7 @@
         let best = null; for (const s of o.skills.slice(0, 30)) { const m = await ask({ cmd: 'main', g: s.g, k: s.k, p: s.p }).catch(() => null); if (m && m.now.d > (best ? best.d : 0)) best = { d: m.now.d, s }; }
         const top = best ? best.s : o.skills[0], m = await ask({ cmd: 'main', g: top.g, k: top.k, p: top.p }), now = m.now; begin(b, mind(m), now);
       }
-      b.fits = list(await ask({ cmd: 'supports' })); b.web = await askAsc(); b.plan = !!r.plan; if (b.plan) { b.x.far = r.far; b.x.near = r.near; } b.given = r.plan || (lines && lines.length ? lines.map(text => ({ text })) : null); b.turned = turnedOf(turned); if (Object.keys(b.turned).length) b.given = b.given || []; if (b.given) await assumed(b);
+      b.fits = list(await ask({ cmd: 'supports' })); b.web = await askAsc(); b.plan = !!r.plan; if (b.plan) { b.x.far = r.far; b.x.near = r.near; } if (r.plan) { const on = PLAIN.dress(b.own, r.plan, b.level); b.own = on.own; b.stage = PLAIN.stage(b.level); r.plan = marked(on.lines); } b.given = r.plan || (lines && lines.length ? lines.map(text => ({ text })) : null); b.turned = turnedOf(turned); if (Object.keys(b.turned).length) b.given = b.given || []; if (b.given) await assumed(b);
       open(b); $('c-code').value = ''; window.scrollTo(0, 0); draw(); await address(b); const short2 = r.plan ? r.points - list(o.ids).length : 0; state([r.note, short2 > 0 ? say(short2 === 1 ? C.planLoose1 : C.planLoose, { n: short2 }) : '', b.now.d > 0 ? '' : C.mineZero].filter(Boolean).join(' ')); await withTree();
     }).then(() => { if (at && at.mine && doc.activeElement === doc.body) $('c-own-skill').focus({ preventScroll: true }); });
   }
@@ -244,7 +245,7 @@
     return out;
   }
   // the lines a character is opened with, those that stand for a plan's gear or those you kept beside it, are where it starts from and not a change
-  async function assumed(b) { b.lines = b.given.slice(); await settle(b, null, true); Object.assign(b, { start: b.now, last: null, touched: false }); b.zero = copy(b); b.zeroNow = b.now; }
+  async function assumed(b) { b.lines = b.given.slice(); await settle(b, b.plan ? { items: pieces(b) } : null, true); Object.assign(b, { start: b.now, last: null, touched: false }); b.zero = copy(b); b.zeroNow = b.now; }
   // another skill of the same character. What you changed comes along, except the gems, which are each skill's own
   const count = (v, clean0) => work(async () => {
     const b = at, kept = copy(b), [g, k, p] = v.split('.').map(Number), clean = Object.assign({}, b, { items: {}, bare: {}, conf: {} }), was0 = b.o.asc || 'None'; if (b.asc !== was0 || b.ascs.join() !== b.ascs0.join()) await ascend(b, was0, b.ascs0); await tune(clean); await ask({ cmd: 'change', supports: b.o.gems, extra: NOEXTRA, mods: [], items: pieces(clean, Object.keys(b.items)), set: b.o.ids }); // its own passives are named, for one of them may be what holds a shield beside a two-handed weapon
@@ -268,7 +269,7 @@
   // the settings you changed. One let go of goes back to what the build came with
   const touched = new Set(); let sent = '';
   async function tune(b) {
-    const mine = Object.assign({}, b.conf); if (metres(b)) delete mine.enemyDistance; const key = JSON.stringify(mine); if (key === sent || !sent && key === '{}') return;
+    const mine = Object.assign({}, b.stage, b.conf); if (metres(b)) delete mine.enemyDistance; const key = JSON.stringify(mine); if (key === sent || !sent && key === '{}') return;
     const input = {}; touched.forEach(k => { input[k] = ''; }); Object.keys(mine).forEach(k => { input[k] = mine[k]; touched.add(k); }); const r = await ask({ cmd: 'config', input }); if (r.error) throw Error(r.error); sent = key;
   }
 
@@ -342,7 +343,7 @@
     const on = b.extra.add.find(k => a.extra.add.indexOf(k) < 0), out = a.extra.add.find(k => b.extra.add.indexOf(k) < 0); if (on) return say(D.on, { a: on }); if (out) return say(D.off, { a: out });
     const flip = b.extra.off.concat(a.extra.off).find(k => b.extra.off.indexOf(k) < 0 || a.extra.off.indexOf(k) < 0); if (flip !== undefined) { const o = also.own(flip); return say((o ? o.was : true) === (b.extra.off.indexOf(flip) < 0) ? D.on : D.off, { a: o ? o.n : typeof flip === 'string' ? flip : '' }); }
     if (JSON.stringify(a.extra.gem) !== JSON.stringify(b.extra.gem)) return say(D.gem, { a: b.x.name, n: (b.extra.gem || gem0(b)).level, q: (b.extra.gem || gem0(b)).quality });
-    const l = b.lines.find((x, i) => x.kind && a.lines[i] && a.lines[i].kind === x.kind && a.lines[i].text !== x.text); if (l) { const k = known().about, off = k && k.penalty !== undefined ? Math.abs(k.penalty) : 60; return say(D.line, { a: l.kind === 'resist' ? D.resist : C.words[l.kind].replace('% ', ''), n: l.kind === 'resist' ? parseInt(l.text, 10) - off + '%' : num(l.n) + (l.kind === 'regen' ? '%' : '') }); }
+    const l = b.lines.find((x, i) => x.kind && a.lines[i] && a.lines[i].kind === x.kind && a.lines[i].text !== x.text); if (l) return say(D.line, { a: C.words[l.kind], n: num(l.n) });
     if (a.conf.enemyIsBoss !== b.conf.enemyIsBoss && b.conf.enemyIsBoss) return say(D.fight, { a: C.enemies[b.conf.enemyIsBoss] }); return D.assume;
   }
 

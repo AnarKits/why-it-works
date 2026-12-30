@@ -113,7 +113,7 @@ Plain faults, fixed in small groups, worst first.
 | Full screen has no Undo and doesn't show points left | High |
 | The same build shows two damage figures (Sunder: 29,158 and 55,586) | Medium |
 | Search finds nothing for "coment" | High |
-| All 8 ascendancy points can be spent at any level | Medium |
+| Ascendancy points say nothing of where they come from. *Settled by the owner, 30 December 2026: no level unlocks them. They come from the Trial of the Sekhemas and the Trials of Chaos, first in Act 2 (early to mid 20s), next in Act 3 (around the mid 30s). So nothing is blocked, and below level 35 the page says it in one line* | Medium |
 | "Start over" and "Start again" sit together and do different things | High |
 | The team's brief still describes the site as it was before the calculator | High for us |
 | Orb prices are from 27 December and never refresh | Low, growing |
@@ -147,8 +147,8 @@ Plain faults, fixed in small groups, worst first.
 
 ## Order of work
 
-1. **A browser check** that guards the figures, then **links that can't change build**, then the other repairs. *Built 30 December 2026.* Left for later steps: ascendancy points by level (no current source; the owner is asked), a Path of Building copy that carries our guesses (step 2), and two damage figures for one build (steps 4 and 5).
-2. **Ordinary gear and the right enemy** (change 3). The suggestions are only as good as these.
+1. **A browser check** that guards the figures, then **links that can't change build**, then the other repairs. *Built 30 December 2026.* Left for later steps: a Path of Building copy that carries our guesses (step 2, done), and two damage figures for one build (steps 4 and 5).
+2. **Ordinary gear and the right enemy** (change 3). The suggestions are only as good as these. *Built 30 December 2026.* Our judgement in it: how much Resistance plain gear holds at each level, and the enemy put at the middle of the experience window (2 levels under you early, 4 by level 64). At 65 and above no damage, Life or score changed. Spirit from gear is still a figure you can change, and still travels to Path of Building as a line.
 3. **The living tree** (change 1).
 4. **The path that grows with you** (change 2), then **Builds** (change 4).
 5. **One plan for each skill** (change 5), the smaller menu, and remembering the character.

@@ -21,7 +21,7 @@ test.after(async () => { if (browser) await browser.close(); if (server) server.
 // one visitor, with a page of their own. Anything the page throws fails the test
 const LONG = 90000;
 async function visit(at, size) {
-  const c = await browser.newContext({ viewport: size || { width: 1280, height: 900 }, acceptDownloads: true }), p = await c.newPage(), wrong = []; p.on('pageerror', e => wrong.push(e.message)); p.setDefaultTimeout(LONG); await p.goto(base + (at || 'index.html'));
+  const c = await browser.newContext({ viewport: size || { width: 1280, height: 900 }, acceptDownloads: true }), p = await c.newPage(), wrong = []; p.on('pageerror', e => { if (!/^Transition was (aborted|skipped)/.test(e.message)) wrong.push(e.message); }); /* a busy browser may leave out the slide from page to page: nothing is lost by it */ p.setDefaultTimeout(LONG); await p.goto(base + (at || 'index.html'));
   const V = {
     p, wrong, end: () => c.close(),
     // the build is on the page and nothing you asked for is still being worked out
@@ -37,7 +37,7 @@ const CODE = () => fs.readFileSync(path.join(ROOT, 'site', 'test', 'own-characte
 
 it('the calculator still gives the figures it gave, and a link brings the same build back', async () => {
   const v = await visit('index.html#lightning-arrow~41.'); await v.ready('Lightning Arrow'); const a = await v.says();
-  assert.strictEqual(a.damage, '911', 'Lightning Arrow at level 41'); assert.strictEqual(a.level, '41');
+  assert.strictEqual(a.damage, '916', 'Lightning Arrow at level 41, against a boss of level 38'); assert.strictEqual(a.level, '41');
   await v.p.click('#c-pass-on .own-act'); await v.ready(); const b = await v.says(); assert.notStrictEqual(b.damage, a.damage, 'a passive given back changes the damage'); assert.notStrictEqual(b.hash, a.hash);
   await v.p.reload(); await v.ready(); assert.deepStrictEqual(await v.says(), b, 'the link holds the change');
   assert.deepStrictEqual(v.wrong, []); await v.end();
@@ -53,7 +53,7 @@ it('a pasted character takes the place of a build, and Undo brings the build bac
   const v = await visit('index.html#lightning-arrow~41.'); await v.ready('Lightning Arrow'); await v.p.click('#c-pass-on .own-act'); await v.ready(); const a = await v.says();
   await v.p.evaluate(t => { document.getElementById('c-code').value = t; document.getElementById('c-load').click(); }, CODE()); await v.p.waitForFunction(() => !document.getElementById('c-own').hidden); await v.ready(); const b = await v.says(); assert.notStrictEqual(b.name + b.damage, a.name + a.damage);
   await v.undo(a.name); assert.deepStrictEqual(await v.says(), a);
-  await v.undo(a.name); assert.strictEqual((await v.says()).damage, '911', 'and the steps before it are still there'); assert.deepStrictEqual(v.wrong, []); await v.end();
+  await v.undo(a.name); assert.strictEqual((await v.says()).damage, '916', 'and the steps before it are still there'); assert.deepStrictEqual(v.wrong, []); await v.end();
 });
 
 it('a skill chosen beside a pasted character, and Undo brings the character back', async () => {
@@ -145,4 +145,34 @@ it('an item you already wear is not offered again', async () => {
 
 it('the menu never runs under the search box', async () => {
   const v = await visit('spectres.html'); for (const w of [390, 720, 900, 960, 1024, 1100, 1240, 1280, 1440]) { await v.p.setViewportSize({ width: w, height: 800 }); const [a, b, wide] = await v.p.evaluate(() => { const l = Array.from(document.querySelectorAll('.bar-nav a')).pop().getBoundingClientRect(), s = document.querySelector('.bar .search').getBoundingClientRect(); return [l, s, document.documentElement.scrollWidth].map(x => (x.right ? { l: x.left, r: x.right, t: x.top, b: x.bottom } : x)); }); assert.ok(a.r <= b.l || a.t >= b.b || a.b <= b.t, `${w}: ${JSON.stringify([a, b])}`); assert.ok(wide <= w, w + ' wide: ' + wide); } await v.end();
+});
+
+// ordinary gear: what we guess sits in the slots, so a real piece takes the place of one
+const RING = 'Item Class: Rings\nRarity: Rare\nDoom Loop\nIron Ring\n--------\nItem Level: 60\n--------\n+25% to Fire Resistance\n+20% to Cold Resistance\n+20% to Lightning Resistance\n';
+const paste = (v, t) => v.p.evaluate(x => { const i = document.getElementById('c-item'); i.value = x; i.dispatchEvent(new Event('input', { bubbles: true })); }, t);
+it('a ring with Resistances is worth something in the campaign, and the page says once what it guessed', async () => {
+  const v = await visit('index.html#lightning-arrow~41.'); await v.ready('Lightning Arrow'); assert.strictEqual((await v.says()).damage, '916');
+  const g = await v.p.evaluate(() => ({ guess: document.querySelectorAll('#c-gears .is-guess').length, said: (document.getElementById('calc').innerText.match(/our guess/g) || []).length, boxes: document.getElementById('c-as').textContent })); assert.ok(g.guess >= 8, `${g.guess} pieces are marked`); assert.strictEqual(g.said, 1); assert.doesNotMatch(g.boxes, /Your (other )?gear .*(Life|Fire)/);
+  await paste(v, RING); await v.p.waitForFunction(() => document.querySelector('#c-weigh .cx-tryline .is-gain'), null, { timeout: LONG }); assert.match(await v.p.textContent('#c-weigh .cx-tryline'), /\+/); assert.deepStrictEqual(v.wrong, []); await v.end();
+});
+
+it('a real piece takes the place of the guessed one, a link holds it, and taking it off brings the guess back', async () => {
+  const v = await visit('index.html#lightning-arrow'); await v.ready('Lightning Arrow'); const a = await v.p.textContent('#c-figs'), n = await v.p.locator('#c-gears .is-guess').count();
+  await paste(v, RING); await v.p.waitForSelector('#c-weigh .cx-try .btn'); await v.p.click('#c-weigh .cx-try .btn'); await v.ready(); const b = await v.p.textContent('#c-figs'); assert.notStrictEqual(b, a, 'its share of Life went with it'); assert.strictEqual(await v.p.locator('#c-gears .is-guess').count(), n - 1);
+  await v.p.reload(); await v.ready(); assert.strictEqual(await v.p.textContent('#c-figs'), b); assert.strictEqual(await v.p.locator('#c-gears .is-guess').count(), n - 1); assert.deepStrictEqual(v.wrong, []); await v.end();
+});
+
+it('a link from before the guesses sat on the pieces still opens, and counts them once', async () => {
+  const v = await visit('index.html#lightning-arrow'); await v.ready('Lightning Arrow'); const life = await v.p.textContent('#c-figs'); await v.p.click('#c-pass-on .own-act'); await v.ready(); const a = await v.p.textContent('#c-figs');
+  const old = await v.p.evaluate(async () => {
+    const [head, code] = [location.hash.slice(0, location.hash.indexOf('.') + 1), location.hash.slice(location.hash.indexOf('.') + 1)], turn = async (b, S) => new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(S)).arrayBuffer());
+    const s = JSON.parse(new TextDecoder().decode(await turn(Uint8Array.from(atob(code.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)), new DecompressionStream('deflate')))); delete s.v; s.l = ['+900 to maximum Life', '+300 to maximum Mana'].concat(s.l, '+135% to all Elemental Resistances');
+    return head + btoa(Array.from(await turn(new TextEncoder().encode(JSON.stringify(s)), new CompressionStream('deflate')), c => String.fromCharCode(c)).join('')).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  });
+  await v.p.goto('about:blank'); await v.p.goto(base + 'index.html' + old); await v.ready(); assert.strictEqual(await v.p.textContent('#c-figs'), a); assert.notStrictEqual(a, life); assert.deepStrictEqual(v.wrong, []); await v.end();
+});
+
+it('a copy for Path of Building carries our guesses as pieces marked as stand-ins, not as hidden lines', async () => {
+  const v = await visit('index.html#lightning-arrow~41.'); await v.ready('Lightning Arrow'); await v.p.evaluate(() => { navigator.clipboard.writeText = () => Promise.reject(Error('no')); document.getElementById('c-pob').click(); }); await v.p.waitForFunction(() => document.getElementById('c-pob-code').value, null, { timeout: LONG });
+  const xml = require('zlib').inflateSync(Buffer.from(await v.p.inputValue('#c-pob-code'), 'base64url')).toString(), rest = xml.replace(/<Item\b[\s\S]*?<\/Item>/g, ''); assert.ok((xml.match(/Stand-in/g) || []).length >= 8); assert.doesNotMatch(rest, /to maximum Life|to all Elemental Resistances/); assert.match(xml, /enemyLevel" number="38"/); assert.deepStrictEqual(v.wrong, []); await v.end();
 });
