@@ -666,7 +666,7 @@ const MINIONS = {
     fuse: 'Its grenades take a second and a half to go off, so some will miss.',
     line: (n, spirit, far) => `${n} of them, ${spirit} Spirit each. ${far ? 'Fights from range' : 'Fights up close'}.`,
     where: list => { const l = list.filter(x => x !== 'Found in Maps').slice(0, 2).map(x => x.replace(' (Map)', ' map')); return l.length ? `Found in ${and(l)}${list.length > l.length ? ', among others' : ''}` : 'Found in maps'; },
-    how: 'Two other monsters are called Vaal Guard and carry spears. The one ranked here throws grenades and takes 50 Spirit.',
+    how: 'Two other monsters are called Vaal Guard and carry spears. The one ranked here throws grenades and takes 32 Spirit.',
     kept: (all, kept, names) => `We measured all ${all} monsters Path of Building lists and kept the ${kept} whose place and pace of attack are known. The 16 strongest of those were worked out in full. ${and(names)} read higher, but how often they really attack isn’t known, so they are left out.`,
 basis: spirit => `Plain sums: a level 65 Witch with ${spirit} Spirit, five support gems and a full tree made for skeletons. We count each monster’s best attack alone, as if every hit lands. Nobody has played them to check.`,
   },

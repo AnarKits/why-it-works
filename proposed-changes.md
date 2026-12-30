@@ -147,7 +147,7 @@ Plain faults, fixed in small groups, worst first.
 
 ## Order of work
 
-1. **A browser check** that guards the figures, then **links that can't change build**, then the other repairs.
+1. **A browser check** that guards the figures, then **links that can't change build**, then the other repairs. *Built 30 December 2026.* Left for later steps: ascendancy points by level (no current source; the owner is asked), a Path of Building copy that carries our guesses (step 2), and two damage figures for one build (steps 4 and 5).
 2. **Ordinary gear and the right enemy** (change 3). The suggestions are only as good as these.
 3. **The living tree** (change 1).
 4. **The path that grows with you** (change 2), then **Builds** (change 4).

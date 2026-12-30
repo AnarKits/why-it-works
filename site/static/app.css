@@ -1252,7 +1252,8 @@ h1, h2, h3 { text-wrap: balance; }
 .bar-nav { display: flex; align-items: center; gap: var(--s6); flex: 1 1 auto; min-width: 0; }
 .bar-nav a { position: relative; padding: 19px 0; font: 500 14.5px/22px var(--sans); color: var(--text-2); text-decoration: none; white-space: nowrap; }
 .bar-nav a:hover { color: var(--text); } .bar-nav a[aria-current] { color: var(--text); } .bar-nav a[aria-current]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; border-radius: 3px 3px 0 0; background: var(--amber); }
-.search { flex: 0 1 300px; } .search-list { left: auto; right: 0; } html { scroll-padding-top: 72px; }
+.search { flex: 0 1 300px; } .search-list { left: auto; right: 0; }
+@media (min-width: 1100px) and (max-width: 1240px) { .bar-in, .page-calc .bar-in { gap: var(--s5); } .bar-nav { gap: var(--s4); } .bar-nav a { font-size: 13.5px; } .search { flex: 1 1 150px; min-width: 150px; } .bar-nav { flex: 0 0 auto; } } html { scroll-padding-top: 72px; }
 @media (max-width: 1099px) {
   .bar-in, .page-calc .bar-in { height: auto; flex-wrap: wrap; gap: 0 var(--s5); padding-top: 8px; } .site-name { padding: 4px 0; } .search { flex: 1 1 180px; }
   .bar-nav { order: 3; flex: 1 1 100%; overflow-x: auto; scrollbar-width: none; margin: 0 calc(-1 * var(--s4)); padding: 0 var(--s4); } .bar-nav::-webkit-scrollbar { display: none; } .bar-nav a { padding: 11px 0; }
