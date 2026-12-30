@@ -12,47 +12,68 @@ Three things hold the tool back:
 2. **It loses your work.** One stray press can empty a character, and in several cases Undo can't bring it back.
 3. **It guesses without saying so.** It assumes 75% Resistance, so a ring with +25% Fire, +20% Cold and +20% Lightning Resistance is told "no change".
 
+## What the owner decided
+
+30 December 2026, by question.
+
+| Question | Decision |
+|---|---|
+| Who comes first | A new player with nothing to paste |
+| The heart of the tool | **The tree and the options under it mirror each other.** Change a gem, gear or anything else, and the suggestions on the tree move, in their own colour |
+| Gems | The tree marks the passives that match the gem's tags, and which of them help most |
+| The balance | "A healthy mix of guidance and independence." Meaningful complexity, not complexity for its own sake |
+| How much is suggested | The best few, always on. One switch shows everything that helps, another hides all of it |
+| A build picked at level 20 | A gold path to follow, points taken by the player. It bends to fit the gear they have. Once they can equip the build's core items, it shows what to respec |
+| Unknown gear | Assume the player doesn't know their stats, and that the gear is neither good nor bad. Guide without being pedantic or condescending |
+| Danger of being one-shot | Not shown as an alarm. The suggestions quietly shift towards staying alive |
+| Advice that can't be used yet | Folded, saying what is missing |
+| The enemy | A boss of the player's level. In the campaign, areas are assumed to sit a few levels under the character, across the join between acts |
+| Tier letters | Only when earned. The rest sit below as "Still working on" |
+| Remembering | The browser remembers the character. Accounts, later, remember more |
+
+**Still open:** whether the advice sits beside the tree, as in the sketch.
+
 ## The five changes worth making
 
-### 1. Put the answer beside the tree
+### 1. The living tree
 
-![Today](concept/changes/before.png)
+Sketch: `concept/living-tree/index.html`. Its figures and gold marks come from the site's own engine, for a level 41 Ranger with ordinary gear.
 
-![Proposed](concept/changes/after.png)
+- **Violet** is what you have taken. A **gold star** helps you most now, a gold dot helps, and a hollow gold ring only matches your gem's tags.
+- The panel beside the tree holds the same answer in words: two figures and three things to change.
+- Gems, gear and the rest sit under the tree. Changing one moves the gold.
+- **Staying alive is mixed in quietly.** When the character is easy to kill, more stars point to survival. Pressing one says why in a few words, such as "Lets you survive a bigger hit", because a star that gives no damage would look like a mistake.
+- **Goes away:** the green colouring, the radar beside the figures, "Worth a look" as a box of its own, and "Compare from here". Four of the six figures fold.
+- **Where it already works:** Path of Building colours the tree by worth. Tag marks beside measured worth were not found elsewhere, so that part is new.
+- **Risk:** matching a tag is not the same as helping. The two marks must never look alike.
+- **Size:** large. It is built in steps: gold marks, then the panel, then tags, then the quiet shift.
 
-The two figures that matter stay on top. Under them: what to fix first, then three things this character can use now. Everything else waits in four tabs under the tree. On a phone, this panel sits straight under the tree. Your choice of how strict the warnings are moves here too.
+### 2. A path that grows with you
 
-- **Goes away:** the radar beside the figures, "Worth a look" as a box of its own (its warnings become "Fix first"), and "Compare from here". Four of the six figures fold.
-- **Where it already works:** PoE MVP opens on three changes to make first.
-- **Risk:** wrong advice in a better place looks surer. So the bad advice and the hidden guesses are repaired before this is built. Which support gems a level 14 can get still has to be looked up.
-- **Size:** medium.
+Pick a build and its route glows gold up to your level. You take the points.
 
-### 2. Let the tree follow the level
+- **While levelling,** the route bends to the gear you have entered.
+- **When you can equip the build's core items,** the tree shows the change: points to give back, points to take, and how many of each.
+- **Goes away:** the tree that empties below level 65.
+- **Risk:** the build orders we hold were made for level 65. Each is compared with "Improve my tree" at levels 14, 20 and 40, and Comet's file is corrected first. What a respec costs in the game must be sourced.
+- **Size:** large.
 
-Today the Comet build opens with 88 points lit. Type level 20 and they all go: "0 of about 23 points spent". New players spend their whole first run levelling.
+### 3. Assume ordinary gear, and say so once
 
-Instead, level 20 lights the first 23 points, in the order the build takes them. That order already exists for 19 of the 28 builds, inside their game files.
+Empty slots hold plain gear for the level, not good and not bad. A real item replaces it, so the item's worth shows. Resistances start from what plain gear would give, not from 75%.
 
-- **Goes away:** the empty tree, and the note explaining it.
-- **Risk:** the order was made to be good at level 65, so early figures may look poor. If they do, the page says so. Comet's file also holds a wrong skill, so each file is checked first.
-- **Where it already works:** the game's own build files give each passive a level.
-- **Size:** medium. A pasted character needs its level unlocked as well.
-
-### 3. Stop guessing in silence
-
-Our guess about your gear moves into the gear slots, marked as a guess. Paste a ring and it replaces the guessed one, so you see what it is really worth.
-
-- **Goes away:** the boxes under "What these sums assume" for Life and Resistances.
-- **Risk:** how much each slot should hold is our judgement. No other tool was found doing this, so it counts as new.
+- **Goes away:** the boxes for assumed Life and Resistances.
+- **Risk:** "ordinary at level 14" is our judgement, and gets one short label: "our guess".
+- **Enemy level:** the known formula puts the window at 3 levels early on, 5 from level 32 and 6 from level 48 (3 plus a sixteenth of your level). Guides say it holds in this game; no official source was found.
 - **Size:** medium.
 
 ### 4. Make Builds help you choose
 
 ![Proposed](concept/changes/builds.png)
 
-The radar's corners get names. Each card says what level it starts from, because only 5 of 28 are playable by level 22. A class filter goes on top. Builds with no tree or no figures yet say so.
+The radar's corners get names. Each card says what level it starts from, because only 5 of 28 are playable by level 22. A class filter goes on top. Builds with no tree or no figures yet sit below as "Still working on".
 
-The letters also need one honest rule. Plants Oracle is A although most of its damage isn't counted, while Kelari Disciple has the same average and is held at B.
+A letter has to be earned: a tree you can follow, and most of the damage counted or proof that players do well with it. Plants Oracle is A although most of its damage isn't counted, while Kelari Disciple has the same average and is held at B.
 
 - **Goes away:** 28 copies of the same link, and the empty boxes round each tier.
 - **Where it already works:** Maxroll filters by class and marks levelling builds.
@@ -62,7 +83,7 @@ The letters also need one honest rule. Plants Oracle is A although most of its d
 
 Comet's page builds to 3,093 damage with 27 points. Its button "Change this build in the calculator" opens a different build with 88 points and 7,406. The player can't tell which one to follow.
 
-The calculator becomes the one plan. The page keeps what the calculator lacks: "How it plays" and "If yours isn't working".
+The living tree becomes the one plan. The page keeps what the calculator lacks: "How it plays" and "If yours isn't working".
 
 - **Goes away:** the three level copies on 104 pages.
 - **Risk:** this is the largest job here. The ordered steps must work in the calculator before anything is taken off the pages.
@@ -102,7 +123,7 @@ Plain faults, fixed in small groups, worst first.
 | Portion | Verdict | Keep | Change |
 |---|---|---|---|
 | **Opening** | Works, with faults | The logo in the tree, and the ascendancy travelling to the middle | Class names on the ring can be pressed. Phones get ten class buttons, because the ring there has no names |
-| **Tree** | Works, with faults | Speed: a passive's worth shows in 0.3 seconds. The dotted way to a far passive | Names show near where you stand. The best picks become small stars, since green alone disappears in greyscale |
+| **Tree** | Works, with faults | Speed: a passive's worth shows in 0.3 seconds. The dotted way to a far passive | Names show near where you stand. The best picks become gold stars, since green alone disappears in greyscale |
 | **Figures and advice** | Right sums, wrong order | Opening a figure to see its sum | Change 1 |
 | **Gems, gear, sharing** | One part broken | Pasting several items at once | Change 3, and one button to wear everything pasted |
 | **Builds** | Fine at 65, drops levellers | Letter tiers. The top of each build page | Changes 2 and 4. Each build page gets one main button: open this tree |
@@ -127,13 +148,13 @@ Plain faults, fixed in small groups, worst first.
 ## Order of work
 
 1. **A browser check** that guards the figures, then **links that can't change build**, then the other repairs.
-2. **Honest guesses** (change 3).
-3. **The answer beside the tree** (change 1).
-4. **The tree follows the level** (change 2), then **Builds** (change 4).
-5. **One plan for each skill** (change 5) and the smaller menu.
+2. **Ordinary gear and the right enemy** (change 3). The suggestions are only as good as these.
+3. **The living tree** (change 1).
+4. **The path that grows with you** (change 2), then **Builds** (change 4).
+5. **One plan for each skill** (change 5), the smaller menu, and remembering the character.
 6. **The look carried through** to every page.
 
-One at a time. Each is shown to you before the next starts.
+One at a time. Each is shown to the owner before the next starts.
 
 ## The three main risks
 

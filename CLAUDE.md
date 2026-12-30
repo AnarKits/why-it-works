@@ -1,6 +1,6 @@
 # AnarKit's RespeKit (the repository is still called why-it-works): notes for Claude Code
 
-A free public website for Path of Exile 2: start from a skill or a found item, get ordered steps with the sum behind each number. Run as a dev-team project (the `dev-team` skill). `concept.md` is the one brief. `status.md` says the stage and where the earlier decision log is. `team.md` says how the team works on a change and wins over the skill where they differ; `pitches.md` holds the ideas waiting for the next one.
+A free public website for Path of Exile 2: start from a skill or a found item, get ordered steps with the sum behind each number. Run as a dev-team project (the `dev-team` skill). `proposed-changes.md` holds the owner's latest decisions and the order of work, and wins over `concept.md`, the older brief. `status.md` says the stage and where the earlier decision log is. `team.md` says how the team works on a change and wins over the skill where they differ; `pitches.md` holds the ideas waiting for the next one.
 
 ## The owner
 

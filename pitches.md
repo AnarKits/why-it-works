@@ -69,3 +69,5 @@ The researcher has not yet judged which are established, adapted or new, and non
 ## Parked
 
 Ideas that turn up during a change go here, one line each, with the role and the date.
+
+- **Accounts that remember more, with the player's say** (owner, 30 December 2026). Needs a server and a privacy page, and probably money. It waits with the AI helper.
