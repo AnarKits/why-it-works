@@ -84,3 +84,5 @@ Armour Broken,uses,Resonating Shield,skill,switch,conditionEnemyArmourBroken,,,H
 Curse half gone,uses,Hexblast,skill,more,hexblast_damage_+%_final_while_curse_is_50%_expired,,,Three times the damage,HexblastPlayer:hexblast_damage_+%_final_while_curse_is_50%_expired=200
 Hit by your Slam,uses,Shield Wall,skill,more,shield_wall_damage_+%_final_when_slammed,,,Twice the damage when your own skill breaks it,ShieldWallPlayer:shield_wall_damage_+%_final_when_slammed=100
 Detonated,uses,Stormblast Bolts,skill,note,,,,The bolts explode for 30% more,StormblastBoltsPlayer:active_skill_damage_+%_final_if_detonated_by_detonator=30
+Necrotic Poison,gives,Viper's Bite,skill,,,,after each stab,Turns your Poisons Necrotic so any number can add up,VipersBitePlayer:description~all regular Poison on the target is transformed into Necrotic Poison
+Necrotic Poison,uses,Viper Strike,skill,cycle,Viper's Bite,,,Your Poisons add up with no limit,ViperStrikePlayer:active_skill_poison_effect_+%_final=120

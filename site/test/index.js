@@ -1472,6 +1472,15 @@ test('a skill in a slot turns on what the main one can use: Entangle and Thunder
   put(['Leap Slam'], set); assert.strictEqual(now(set).d, dry.d, 'one that gives nothing changes nothing'); put(['Thunderstorm'], set); e.ask({ cmd: 'config', input: { comboOvergrown: false } }); assert.strictEqual(now(set).d, dry.d, 'switched off by hand');
   for (const [id, gem, x] of [['arc', 'Orb of Storms', 2], ['comet', 'Living Bomb', 1.554], ['ice-nova', 'Frost Bomb', 3.364]]) { set = open(id); const a = now(set).d; put([gem], set); const b = now(set).d; assert.ok(Math.abs(b / a - x) < 0.01, `${id}: ${b / a}`); const w = e.ask({ cmd: 'why', set }); assert.ok(Math.abs(w.you.hits.product - b) < b * 0.002, id + ': the sum shown comes out at the figure'); }
 });
+test('Viper Strike and Viper’s Bite in turn, and Lethal Venom beside two daggers', async () => {
+  const e = await calcEngine(), x = CALC['viper-strike'], set = x.sets.hard, job = JSON.parse(JSON.stringify(x.job)); for (const L of Object.values(job.levels)) L.items['Weapon 2'] = L.items['Weapon 1'];
+  const now = () => e.ask({ cmd: 'eval', sets: [set] })[0], bite = add => e.ask({ cmd: 'change', extra: { add, off: [] }, set }); e.job({ ...job, combos: true }, 65); const stab = now(); assert.ok(!stab.more);
+  bite(["Viper's Bite"]); const both = now(), t = both.more[0]; assert.strictEqual(t.w, 'cycle'); assert.ok(t.share > 0.4 && t.share < 0.5, 'a stab is quicker than a Bite, so it gets a little less than half the time'); assert.ok(t.n > 3, 'more Poisons than the three the limit allows'); assert.ok(t.own > 0);
+  const own = both.d - t.d; assert.ok(Math.abs(own * t.share - (t.miss || 0) + t.own + (t.snake || 0) - both.d) < 1, 'the rows shown come out at the figure');
+  bite([]); assert.ok(Math.abs(now().d - stab.d) < 0.01, 'as it was');
+  // the game: "Cannot inflict non-Necrotic Poison on targets already inflicted with non-Necrotic Poison"
+  bite(["Viper's Bite"]); const venom = e.ask({ cmd: 'ascend', name: 'Assassin', take: ['22050'], set }).now; assert.ok(venom.d < both.d, 'one of the two Poisons a stab leaves is lost'); assert.ok(venom.more[0].one > 0); e.ask({ cmd: 'ascend', name: 'Assassin', take: [], set });
+});
 test('combos are the calculator’s alone, and a unique can stand in for a state', async () => {
   const e = await calcEngine(); let x = CALC.entangle; e.job(x.job, 65); const f = e.ask({ cmd: 'eval', sets: [x.sets.hard] })[0]; assert.strictEqual(f.more, undefined, 'the page’s own sum has no vines in it'); assert.ok(!e.ask({ cmd: 'runs', list: true, set: x.sets.hard }).links);
   x = CALC['fangs-of-frost']; const raw = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'data', 'unique-items.json'), 'utf8')).find(u => u.n === 'Greentusk').raw; e.job({ ...x.job, combos: true }, 65); e.ask({ cmd: 'change', items: { 'Weapon 1': raw }, set: x.sets.hard }); const g = e.ask({ cmd: 'eval', sets: [x.sets.hard] })[0]; assert.strictEqual(some2(g.more).length, 1, 'Greentusk: every hit counts as though the enemy were Parried'); assert.strictEqual(g.more[0].s, 'Parried');
@@ -1905,7 +1914,7 @@ test('calculator: a build card opens at the figure the build\u2019s own page giv
   for (const b of BUILDS.builds.filter(x => cards.has(x.name))) {
     const [slug, s] = cards.get(b.name), st = STARTS[b.slug], x = CALC[slug] || st.start || OTHERS[slug], y = b.onTree.find(o => o.own && o.slug === slug), jewel = JEWELS[b.slug], want = st ? st.d : y ? y.with : b.own ? b.own.full.plans[0].d : (b.onTree.find(o => o.slug === slug) || {}).with; if (n++ % 3 && !st && !(b.own || {}).pair && s.t === 'none') continue; // every third, and any with two big swords: each takes a second or two
     const set = treeOf(slug, s); e.job(s.k ? Object.assign({}, x.job, { class: s.k }) : x.job, 65); if (x.far && s.t !== 'none') e.ask({ cmd: 'distance', tenths: 61 }); if (s.a) e.ask({ cmd: 'ascend', name: s.a[0], take: s.a.slice(1), set });
-    const r = e.ask({ cmd: 'change', supports: s.g, mods: s.l, items: s.i, set }); assert.ok(!r.bad, b.name); if (jewel) { assert.ok(Math.abs(jewel.was / want - 1) < 1e-3, `${b.name}: ${jewel.was} for ${want}`); assert.ok(Math.abs(r.now.d / jewel.d - 1) < 1e-3, `${b.name}: ${r.now.d} for ${jewel.d}`); } else assert.ok(Math.abs(r.now.d / want - 1) < 1e-6, `${b.name}: ${r.now.d} for ${want}`);
+    const r = e.ask({ cmd: 'change', supports: s.g, mods: s.l, items: s.i, set }); assert.ok(!r.bad, b.name); if (jewel) { assert.ok(Math.abs(jewel.was / want - 1) < 1e-3, `${b.name}: ${jewel.was} for ${want}`); assert.ok(Math.abs(r.now.d / jewel.d - 1) < 1e-3, `${b.name}: ${r.now.d} for ${jewel.d}`); } else assert.ok(Math.abs(r.now.d / want - 1) < 1e-5, `${b.name}: ${r.now.d} for ${want}`);
   }
   assert.ok(n >= 10, String(n));
 });

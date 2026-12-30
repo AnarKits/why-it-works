@@ -2311,6 +2311,322 @@
    ],
    "uniques": [],
    "caution": "The guide levels with Charged Slash and changes over only once Greentusk, Wake of Destruction and Ancestral Call are in hand."
+  },
+  {
+   "slug": "viper-strike-assassin",
+   "name": "Viper Strike Assassin",
+   "cls": "Shadow",
+   "asc": "Assassin",
+   "plural": "Assassins",
+   "pct": 5,
+   "chars": 5615,
+   "lead": "Stab, bite, stab, bite. The bite takes the limit off your Poisons.",
+   "parts": [
+    {
+     "name": "Viper Strike",
+     "share": null,
+     "text": "Your main attack from level 1. It always Poisons, and two daggers Poison twice.",
+     "early": false
+    },
+    {
+     "name": "Viper's Bite",
+     "share": null,
+     "text": "From level 31. Use it after every stab on anything that lasts. It keeps your Poisons on the enemy and lures a serpent.",
+     "early": false
+    },
+    {
+     "name": "Cobra Lash",
+     "share": null,
+     "text": "For packs. Poison one enemy, then throw this at it, and the Poison spreads to every enemy it chains to.",
+     "early": false
+    },
+    {
+     "name": "Shroud",
+     "share": null,
+     "text": "Dash into Stealth. Your next few attacks then burst with Poison as well.",
+     "early": false
+    }
+   ],
+   "nodes": [
+    {
+     "name": "Reaper's Touch",
+     "text": "15% more damage against Rare and Unique enemies.",
+     "share": null
+    }
+   ],
+   "older": {
+    "kept": false,
+    "text": "None to look for. The Shadow class was added in 1.0, so nobody could play this before.",
+    "links": []
+   },
+   "missing": [
+    "The wait: the figure is for a full stack of Poisons, and that takes about 11 seconds of stab and bite",
+    "The serpent’s second hit",
+    "Virulent Burst, the splash of Poison after a dash or out of Stealth",
+    "The Poison that Cobra Lash spreads"
+   ],
+   "uniques": [],
+   "caution": "Skip Lethal Venom here. It lets one normal Poison in at a time and each of your stabs leaves two, so the Bite has half as much to work with.",
+   "why": {
+    "text": "An enemy only takes so many of your normal Poisons at once. Viper’s Bite turns them Necrotic, and Necrotic Poisons have no such limit. So each stab adds to the last ones instead of replacing them.",
+    "breaks": [
+     {
+      "when": "You only stab.",
+      "then": "Your Poisons hit their limit and extra stabs add little. That’s fine for packs, which die first."
+     },
+     {
+      "when": "The bite misses.",
+      "then": "That stab’s Poisons stay normal and count against the limit. Look for Accuracy."
+     },
+     {
+      "when": "You leave a boss alone for too long.",
+      "then": "Each Poison lasts about 11 seconds with this tree. After that you start again from nothing."
+     }
+    ],
+    "rests": [
+     [
+      "Viper's Bite",
+      "all regular Poison on the target is transformed into Necrotic Poison and its duration is refreshed"
+     ]
+    ]
+   }
+  },
+  {
+   "slug": "cobra-lash-assassin",
+   "name": "Cobra Lash Assassin",
+   "cls": "Shadow",
+   "asc": "Assassin",
+   "plural": "Assassins",
+   "pct": 5,
+   "chars": 5615,
+   "lead": "Poison one enemy, then throw a blade that carries it to the rest.",
+   "parts": [
+    {
+     "name": "Viper Strike",
+     "share": null,
+     "text": "One stab to start the Poison. Cobra Lash only chains from a Poisoned enemy.",
+     "early": false
+    },
+    {
+     "name": "Cobra Lash",
+     "share": null,
+     "text": "Your main attack, from level 14. Thrown, so you can stay back.",
+     "early": false
+    },
+    {
+     "name": "Shroud",
+     "share": null,
+     "text": "Dash into Stealth when they get close.",
+     "early": false
+    }
+   ],
+   "nodes": [
+    {
+     "name": "Reaper's Touch",
+     "text": "15% more damage against Rare and Unique enemies.",
+     "share": null
+    }
+   ],
+   "older": {
+    "kept": false,
+    "text": "None to look for. The Shadow class was added in 1.0, so nobody could play this before.",
+    "links": []
+   },
+   "missing": [
+    "The Poison it spreads from enemy to enemy",
+    "The stab that starts it"
+   ],
+   "uniques": [],
+   "caution": null
+  },
+  {
+   "slug": "blade-of-night-assassin",
+   "name": "Blade of Night Assassin",
+   "cls": "Shadow",
+   "asc": "Assassin",
+   "plural": "Assassins",
+   "pct": 5,
+   "chars": 5615,
+   "lead": "Mark them with darkness, then spin through and let your Shades finish it.",
+   "parts": [
+    {
+     "name": "Blade of Night",
+     "share": null,
+     "text": "Your main attack, from level 6. Each hit leaves enemies Engulfed in Darkness, and they explode when they die.",
+     "early": false
+    },
+    {
+     "name": "Shadow Extraction",
+     "share": null,
+     "text": "From level 22. Spin through Engulfed enemies and a Shade stabs each one in the back.",
+     "early": false
+    },
+    {
+     "name": "Shroud",
+     "share": null,
+     "text": "Dash into Stealth. Blade of Night out of Stealth hits everything in a wide arc.",
+     "early": false
+    }
+   ],
+   "nodes": [
+    {
+     "name": "Reaper's Touch",
+     "text": "15% more damage against Rare and Unique enemies.",
+     "share": null
+    },
+    {
+     "name": "Dark Fortune",
+     "text": "Gives you Darkness all the time, for harder hits out of Stealth.",
+     "share": null
+    }
+   ],
+   "older": {
+    "kept": false,
+    "text": "None to look for. The Shadow class was added in 1.0, so nobody could play this before.",
+    "links": []
+   },
+   "missing": [
+    "The explosions",
+    "What the Shades do",
+    "Darkness spent out of Stealth"
+   ],
+   "uniques": [],
+   "caution": null
+  },
+  {
+   "slug": "explosive-concoction-pathfinder",
+   "name": "Explosive Concoction Pathfinder",
+   "cls": "Ranger",
+   "asc": "Pathfinder",
+   "plural": "Pathfinders",
+   "pct": 2,
+   "chars": 2197,
+   "lead": "Throw your Mana Flask at them. It explodes, and it works with no weapon at all.",
+   "parts": [
+    {
+     "name": "Explosive Concoction",
+     "share": null,
+     "text": "Your main attack. Each throw spends Mana Flask charges, and kills fill the flask again.",
+     "early": false
+    }
+   ],
+   "nodes": [
+    {
+     "name": "Brew Concoction",
+     "text": "Gives you the throw. Pick Explosive Concoction when it asks.",
+     "share": null
+    },
+    {
+     "name": "Running Assault",
+     "text": "You keep more of your speed while you throw.",
+     "share": null
+    }
+   ],
+   "older": null,
+   "missing": [
+    "The smaller flasks it throws at Ignited enemies",
+    "What running out of flask charges costs you on a long boss fight"
+   ],
+   "uniques": [],
+   "caution": "A full flask is about 15 throws. The boss we count against falls to about 11, and packs refill the flask. A tougher boss can leave you empty."
+  },
+  {
+   "slug": "ice-strike-invoker",
+   "name": "Ice Strike Invoker",
+   "cls": "Monk",
+   "asc": "Invoker",
+   "plural": "Invokers",
+   "pct": 0.4,
+   "chars": null,
+   "lead": "Three fast strikes that freeze, with a bell to ring for bosses.",
+   "parts": [
+    {
+     "name": "Ice Strike",
+     "share": null,
+     "text": "Your main attack, from level 14. Every third strike is slower and hits harder.",
+     "early": false
+    },
+    {
+     "name": "Tempest Bell",
+     "share": null,
+     "text": "For bosses. Hit things to earn it, drop it beside the boss, and strike them both.",
+     "early": false
+    },
+    {
+     "name": "Herald of Ice",
+     "share": null,
+     "text": "Stays on. Frozen enemies burst when you kill them.",
+     "early": false
+    }
+   ],
+   "nodes": [
+    {
+     "name": "I am the Blizzard...",
+     "text": "15% extra damage as Cold, so you Freeze more.",
+     "share": null
+    },
+    {
+     "name": "I am the Thunder...",
+     "text": "15% extra damage as Lightning, so you Shock as well.",
+     "share": null
+    }
+   ],
+   "older": null,
+   "missing": [
+    "The bell’s shockwaves",
+    "The bursts from Herald of Ice"
+   ],
+   "uniques": [],
+   "caution": null
+  },
+  {
+   "slug": "storm-mage-infernalist",
+   "name": "Storm Mage Infernalist",
+   "cls": "Witch",
+   "asc": "Infernalist",
+   "plural": "Infernalists",
+   "pct": 5,
+   "chars": 6769,
+   "lead": "A crowd of lightning skeletons kills for you while you keep back.",
+   "parts": [
+    {
+     "name": "Skeletal Storm Mage",
+     "share": null,
+     "text": "From level 41. Each one takes Spirit for as long as it’s with you, so more Spirit means more mages.",
+     "early": false
+    },
+    {
+     "name": "Pain Offering",
+     "share": null,
+     "text": "Skewer one skeleton and the rest speed up and hit harder.",
+     "early": false
+    },
+    {
+     "name": "Elemental Weakness",
+     "share": null,
+     "text": "A Curse for bosses. Your mages’ lightning hurts more.",
+     "early": false
+    }
+   ],
+   "nodes": [
+    {
+     "name": "Beidat's Will",
+     "text": "Turns a third of your Life into Spirit, enough for another mage or two. You have less Life for it.",
+     "share": null
+    },
+    {
+     "name": "Altered Flesh",
+     "text": "Turns some of the damage you take into Fire, which is easier to resist.",
+     "share": null
+    }
+   ],
+   "older": null,
+   "missing": [
+    "Pain Offering and Elemental Weakness, so the real figure is higher",
+    "Mages that die: we count all of them alive"
+   ],
+   "uniques": [],
+   "caution": null
   }
  ]
 }

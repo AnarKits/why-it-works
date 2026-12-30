@@ -1,0 +1,42 @@
+{
+ "level": 31,
+ "sets": [
+  {
+   "main": "Dagger",
+   "off": "Dagger"
+  }
+ ],
+ "wear": [],
+ "gems": {
+  "Viper Strike": [
+   "Concentrated Area",
+   "Heavy Swing",
+   "Brutality II",
+   "Deadly Poison II",
+   "Heft"
+  ],
+  "Viper's Bite": [
+   "Concentrated Area",
+   "Deadly Poison II",
+   "Brutality II",
+   "Heavy Swing",
+   "Rapid Attacks II"
+  ]
+ },
+ "needs": [],
+ "spirit": [],
+ "sources": [
+  "No guide: worked out from the game's own text and our sums, 30 Dec 2026. Viper Strike and Viper's Bite ask for a Dagger, and with two Viper Strike hits with both and lets one more Poison in (Path of Building, Data/Skills/act_dex.lua and act_int.lua). Level: Viper's Bite is Tier 9 (level 31).",
+  "Supports: picked by our own sums, each the one that added most to what was there (tools/calc/build-starts.py). Counted as one stab and one Bite in turn (data/combos.csv, Necrotic Poison)."
+ ],
+ "optional": [
+  {
+   "item": "Icefang Orbit",
+   "why": "from level 36: 30% stronger Poison and added Physical damage"
+  },
+  {
+   "item": "Maligaro's Virtuosity",
+   "why": "from level 45: more Critical Hits, and each one hits much harder"
+  }
+ ]
+}

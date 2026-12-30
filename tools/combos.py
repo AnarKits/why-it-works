@@ -7,12 +7,12 @@ usage: python3 tools/combos.py                        reads the chart, and write
 
 The columns. state: what is given or used. does: gives (every time), maybe (now and then: shown, never counted), uses, skips (a unique that counts as the state).
 how, for what uses it: more (a line of the skill's own, named in "value"), add (the hit in "part" lands as well), instead (the hit in "part" lands in its place),
-vines (Entangle: "value" is hits a second without the state and with it), switch (one of Path of Building's own settings, named in "value"), note (known, and not counted).
+vines (Entangle: "value" is hits a second without the state and with it), cycle (the two are used in turn: "value" is the other skill. Viper Strike and Viper's Bite, so no Poison meets the limit), switch (one of Path of Building's own settings, named in "value"), note (known, and not counted).
 when: what else has to happen. words: for the page. watch: where the game's data says so, "id:stat=value", "id:description~words" or "id:text~words".
 """
 import csv, glob, json, os, re, sys
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-DOES, HOW = {'gives', 'maybe', 'uses', 'skips'}, {'more', 'add', 'instead', 'vines', 'switch', 'note'}
+DOES, HOW = {'gives', 'maybe', 'uses', 'skips'}, {'more', 'add', 'instead', 'vines', 'cycle', 'switch', 'note'}
 
 def rows():
     out = list(csv.DictReader(open(ROOT + '/data/combos.csv', encoding='utf8')))
@@ -20,7 +20,7 @@ def rows():
         at = f'row {i + 2} ({r["name"]})'
         if None in r or None in r.values(): sys.exit(at + ': a comma too many or too few')
         if r['does'] not in DOES or (r['does'] == 'uses') != (r['how'] in HOW) or r['kind'] not in ('skill', 'support', 'unique') or not r['words'] or not r['watch']: sys.exit(at + ': does not read')
-        if r['how'] in ('more', 'switch', 'vines') and not r['value'] or r['how'] in ('add', 'instead', 'vines') and not r['part'].isdigit(): sys.exit(at + ': says how, and not what')
+        if r['how'] in ('more', 'switch', 'vines', 'cycle') and not r['value'] or r['how'] in ('add', 'instead', 'vines') and not r['part'].isdigit(): sys.exit(at + ': says how, and not what')
     return out
 
 def lua(l):

@@ -225,7 +225,7 @@ function check(kit, { build, play }, ctx) {
   if (sets.length > 2) bad('hands', 'the game has two weapon sets');
   const keystones = [...(build.keystones || []), ...(play.keystones || [])];
   for (const f of flags) if (!keystones.includes(f) && !(build.nodes || []).some(n => n.name === f)) bad('hands', `"${f}" changes what may be held, and the build does not take it`);
-  sets.forEach((s, i) => { for (const h of [s, ...(s.alt || [])]) { const why = thing(h.main, R) === undefined || thing(h.off, R) === undefined ? null : hands(h.main, h.off, flags, R); if (why) bad('hands', `Weapon Set ${i + 1}: ${why}`); } });
+  sets.forEach((s, i) => { for (const h of [s, ...(s.alt || [])]) { const why = !h.main && Object.keys(kit.gems || {}).length && (s.skills || Object.keys(kit.gems)).every(n => (skill(n, R) || {}).weapon === 'Unarmed') /* empty hands, because all of them ask for that */ || thing(h.main, R) === undefined || thing(h.off, R) === undefined ? null : hands(h.main, h.off, flags, R); if (why) bad('hands', `Weapon Set ${i + 1}: ${why}`); } });
 
   // slot
   for (const [who, wear] of [['', kit.wear || []], ...(kit.others || []).map(o => [o.who + ': ', o.wear || []])]) {

@@ -968,6 +968,7 @@ def kit_into(b, y, facts):
     b['slots'] = {n: unique(n)['slot'] for n in y['items'] + [o['item'] for o in k.get('optional', [])] + [w['item'] for o in k.get('others', []) for w in o['wear']]}
     b['kit'] = {x: k[x] for x in ('sets', 'wear', 'optional', 'others', 'arrive', 'later', 'spiritFrom') if k.get(x)}
     b['kit']['same'] = facts['same']
+    b['kit']['beside'] = {n: l for n, l in k['gems'].items() if n != main and l}  # the supports of what isn't the main skill
     if len(k['sets']) > 1:  # the weapon set the main skill is not used from
         at = next((i for i, q in enumerate(k['sets']) if main in q.get('skills', [])), 0)
         u = next((n for n in (k['sets'][1 - at].get('off'), k['sets'][1 - at]['main']) if unique(n)), None)
@@ -1179,7 +1180,7 @@ def make_builds():
             p = piece(n, ('skill',)) or piece(n, ('ascendancy',))
             assert p, ('in the loop and not in the game', b['slug'], n)
             w.setdefault(n, card_of(p) if p['kind'] == 'skill' else {'name': n, 'kind': 'Ascendancy passive', 'sub': b['asc'], 'lines': p['lines']})
-        for n, kind in [(n, 'support') for n in y['gems']] + [(n, 'unique') for n in y['items']]:
+        for n, kind in [(n, 'support') for n in dict.fromkeys(y['gems'] + [g for l in b['kit']['beside'].values() for g in l])] + [(n, 'unique') for n in y['items']]:
             p = piece(n, (kind,))
             assert p, ('no such ' + kind, b['slug'], n)
             w[n] = card_of(p) if kind == 'unique' else {'name': n, 'kind': 'Support gem', 'sub': None, 'lines': p['lines']}

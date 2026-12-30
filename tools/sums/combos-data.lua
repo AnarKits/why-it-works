@@ -84,4 +84,6 @@ return {
 {state="Armour Broken",does="uses",name="Resonating Shield",kind="skill",how="switch",value="conditionEnemyArmourBroken",words="Hits harder on Broken Armour"},
 {state="Curse half gone",does="uses",name="Hexblast",kind="skill",how="more",value="hexblast_damage_+%_final_while_curse_is_50%_expired",words="Three times the damage",id="HexblastPlayer"},
 {state="Hit by your Slam",does="uses",name="Shield Wall",kind="skill",how="more",value="shield_wall_damage_+%_final_when_slammed",words="Twice the damage when your own skill breaks it",id="ShieldWallPlayer"},
-{state="Detonated",does="uses",name="Stormblast Bolts",kind="skill",how="note",words="The bolts explode for 30% more"}}
+{state="Detonated",does="uses",name="Stormblast Bolts",kind="skill",how="note",words="The bolts explode for 30% more"},
+{state="Necrotic Poison",does="gives",name="Viper's Bite",kind="skill",when="after each stab",words="Turns your Poisons Necrotic so any number can add up"},
+{state="Necrotic Poison",does="uses",name="Viper Strike",kind="skill",how="cycle",value="Viper's Bite",words="Your Poisons add up with no limit"}}

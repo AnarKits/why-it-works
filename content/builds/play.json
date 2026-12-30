@@ -1521,6 +1521,290 @@
     3,
     3
    ]
+  },
+  "viper-strike-assassin": {
+   "loop": {
+    "pack": [
+     "Viper Strike",
+     "Cobra Lash"
+    ],
+    "boss": [
+     "Viper Strike",
+     "Viper's Bite"
+    ]
+   },
+   "best": [
+    "Long boss fights",
+    "Working from level 1"
+   ],
+   "worst": [
+    "Standing close to hit",
+    "Bosses that keep running off"
+   ],
+   "scales": [
+    "Physical damage on both daggers",
+    "Poison damage",
+    "Attack Speed"
+   ],
+   "lives": [
+    "Stealth",
+    "Evasion"
+   ],
+   "map": [
+    "pack",
+    "chain"
+   ],
+   "boss": [
+    "keeps",
+    "amp",
+    "ramp"
+   ],
+   "alive": [
+    "away"
+   ],
+   "cost": [
+    "plain"
+   ],
+   "ladder": {
+    "top": "weak",
+    "hard": "weak",
+    "solo": "weak"
+   },
+   "main": "Viper Strike",
+   "guide": [],
+   "check": null
+  },
+  "cobra-lash-assassin": {
+   "loop": {
+    "pack": [
+     "Viper Strike",
+     "Cobra Lash"
+    ],
+    "boss": [
+     "Cobra Lash"
+    ]
+   },
+   "best": [
+    "Dense packs",
+    "Staying out of reach"
+   ],
+   "worst": [
+    "Lone bosses"
+   ],
+   "scales": [
+    "Physical damage on the daggers",
+    "Attack Speed",
+    "Critical Hits"
+   ],
+   "lives": [
+    "Distance",
+    "Stealth",
+    "Evasion"
+   ],
+   "map": [
+    "pack",
+    "chain",
+    "away"
+   ],
+   "boss": [],
+   "alive": [
+    "away"
+   ],
+   "cost": [
+    "plain"
+   ],
+   "ladder": {
+    "top": "weak",
+    "hard": "weak",
+    "solo": "weak"
+   },
+   "main": "Cobra Lash",
+   "guide": [],
+   "check": null
+  },
+  "blade-of-night-assassin": {
+   "loop": {
+    "pack": [
+     "Blade of Night"
+    ],
+    "boss": [
+     "Shroud",
+     "Blade of Night",
+     "Shadow Extraction"
+    ]
+   },
+   "best": [
+    "Packs that explode",
+    "Bursts from Stealth"
+   ],
+   "worst": [
+    "Standing close to hit"
+   ],
+   "scales": [
+    "Physical damage on both daggers",
+    "Attack Speed",
+    "Darkness"
+   ],
+   "lives": [
+    "Stealth",
+    "Evasion"
+   ],
+   "map": [
+    "pack",
+    "chain"
+   ],
+   "boss": [
+    "burst"
+   ],
+   "alive": [
+    "away"
+   ],
+   "cost": [
+    "plain"
+   ],
+   "ladder": {
+    "top": "weak",
+    "hard": "weak",
+    "solo": "weak"
+   },
+   "main": "Blade of Night",
+   "guide": [],
+   "check": null
+  },
+  "explosive-concoction-pathfinder": {
+   "loop": {
+    "pack": [
+     "Explosive Concoction"
+    ],
+    "boss": [
+     "Explosive Concoction"
+    ]
+   },
+   "best": [
+    "Cheap gear",
+    "One button",
+    "Killing from range"
+   ],
+   "worst": [
+    "Long boss fights"
+   ],
+   "scales": [
+    "Fire damage",
+    "Attack Damage",
+    "Mana Flask charges"
+   ],
+   "lives": [
+    "Distance",
+    "Evasion"
+   ],
+   "map": [
+    "pack",
+    "away"
+   ],
+   "boss": [
+    "gaps"
+   ],
+   "alive": [
+    "away"
+   ],
+   "cost": [
+    "plain"
+   ],
+   "ladder": null,
+   "main": "Explosive Concoction",
+   "guide": [],
+   "check": null
+  },
+  "ice-strike-invoker": {
+   "loop": {
+    "pack": [
+     "Ice Strike"
+    ],
+    "boss": [
+     "Tempest Bell",
+     "Ice Strike"
+    ],
+    "on": [
+     "Herald of Ice"
+    ]
+   },
+   "best": [
+    "Freezing what you hit",
+    "Fast strikes"
+   ],
+   "worst": [
+    "Standing close to hit"
+   ],
+   "scales": [
+    "Physical damage on the quarterstaff",
+    "Attack Speed",
+    "Critical Hits"
+   ],
+   "lives": [
+    "Frozen enemies",
+    "Evasion",
+    "Energy Shield"
+   ],
+   "map": [
+    "pack"
+   ],
+   "boss": [
+    "amp"
+   ],
+   "alive": [],
+   "cost": [
+    "plain"
+   ],
+   "ladder": null,
+   "main": "Ice Strike",
+   "guide": [],
+   "check": null
+  },
+  "storm-mage-infernalist": {
+   "loop": {
+    "pack": [
+     "Skeletal Storm Mage"
+    ],
+    "boss": [
+     "Pain Offering",
+     "Elemental Weakness"
+    ]
+   },
+   "best": [
+    "Letting others fight",
+    "Keeping back"
+   ],
+   "worst": [
+    "A slow start, before level 41"
+   ],
+   "scales": [
+    "Level of Minion Skills",
+    "Minion Damage",
+    "Spirit"
+   ],
+   "lives": [
+    "Distance",
+    "Your minions"
+   ],
+   "map": [
+    "pack",
+    "away"
+   ],
+   "boss": [
+    "keeps",
+    "amp"
+   ],
+   "alive": [
+    "away",
+    "thin"
+   ],
+   "cost": [
+    "plain"
+   ],
+   "ladder": null,
+   "main": "Skeletal Storm Mage",
+   "guide": [],
+   "check": null
   }
  }
 }

@@ -15,6 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.pat
 J = lambda *p: json.load(open(os.path.join(ROOT, *p), encoding='utf8'))
 GEM = 'Metadata/Items/Gems/SkillGem'
 NEVER = {'Inexorable Critical', 'Avowed Inexorable Critical', 'Overextend'}
+NOT = {'ice-strike-invoker': {'Elemental Focus'}}  # would stop the build doing what it is for: Elemental Focus never Freezes
 # where the stand-in weapon comes from (a skill of ours that holds one), how the skill is counted, and what the calculator calls each hit
 COUNTS = {
     'whirling-blades-infiltrator': {'like': 'whirling-blades', 'hits': None},
@@ -22,6 +23,14 @@ COUNTS = {
     'shrapnel-trap-infiltrator': {'like': 'cluster-trap', 'skill': 'Shrapnel Trap', 'gem': 'ShrapnelTrap', 'trap': True, 'type': 'physical', 'far': True, 'hits': [{'k': 1, 'p': 1, 'label': 'Trap', 'how': 'second'}]},
     'doom-toads-blood-mage': {'like': 'volcano', 'skill': 'Elemental Weakness', 'type': 'chaos', 'also': ['Archmage 14/0 1'], 'mods': ['+100 to Spirit'], 'hits': [{'k': 2, 'p': 1, 'label': 'Toads', 'how': 'second'}, {'k': 3, 'p': 1, 'label': 'Doom Blast', 'how': 'second'}]},
     'radiant-grief-ritualist': {'like': 'volcano', 'skill': 'Radiance', 'gem': 'Radiance', 'type': 'fire', 'hits': [{'k': 1, 'p': 1, 'label': 'Burning', 'how': 'second'}]},
+    # a stab and then the Bite, in turn, each with supports of its own (tools/sums/combos.lua counts the turns)
+    'viper-strike-assassin': {'like': 'viper-strike', 'type': 'chaos', 'also': ["Viper's Bite 14/0 1\nConcentrated Area 1/0 1\nDeadly Poison II 1/0 1\nBrutality II 1/0 1\nHeavy Swing 1/0 1\nRapid Attacks II 1/0 1"], 'hits': [{'k': 1, 'p': 1, 'label': 'Stab and Bite', 'how': 'second'}]},
+    # their own pages count the hit alone; here the Bleeding is most of it
+    'cobra-lash-assassin': {'like': 'cobra-lash', 'type': 'physical', 'hits': [{'k': 1, 'p': 1, 'label': 'Lash', 'how': 'second'}]},
+    'blade-of-night-assassin': {'like': 'blade-of-night', 'type': 'physical', 'hits': [{'k': 1, 'p': 1, 'label': 'Cleave', 'how': 'second'}]},
+    'explosive-concoction-pathfinder': {'like': 'lightning-arrow', 'skill': 'Explosive Concoction', 'gem': 'AscendancyExplosiveConcoction', 'type': 'fire', 'far': True, 'empty': True, 'hits': [{'k': 1, 'p': 1, 'label': 'Flask', 'how': 'second'}]},
+    'ice-strike-invoker': {'like': 'ice-strike', 'hits': None},
+    'storm-mage-infernalist': {'like': 'skeletal-storm-mage', 'hits': None},
     'companion-spirit-walker': {'like': 'storm-lance', 'skill': 'Wild Protector', 'gem': 'WildProtector', 'type': 'physical', 'hits': [{'k': 1, 'p': 1, 'label': 'The bear', 'how': 'one'}]},
 }
 FAMILY = lambda n: re.sub(r' (I|II|III|IV|V)$', '', n)
@@ -34,14 +43,14 @@ def job_of(slug):
     src = (J('data', 'others.json').get(c['like']) or J('data', 'calc.json').get(c['like']))['job']; U = {u['n']: u for u in J('data', 'unique-items.json')}; levels = copy.deepcopy(src['levels'])
     skill = c.get('skill') or src['skill']; held = next((s for s in kit['sets'] if skill in s.get('skills', [])), kit['sets'][0])
     for lv, L in levels.items():
-        L.pop('search', None); L.pop('base', None); L['mods'] = L['mods'] + c.get('mods', [])
-        if held.get('off') == held['main']: L['items']['Weapon 2'] = L['items']['Weapon 1']
+        L.pop('search', None); L.pop('base', None); c.get('empty') and L['items'].pop('Weapon 1'); L['mods'] = L['mods'] + c.get('mods', [])
+        if held['main'] and held.get('off') == held['main']: L['items']['Weapon 2'] = L['items']['Weapon 1']
         elif held.get('off') and held['off'] in ('Sceptre',): L['items']['Weapon 2'] = 'Rarity: RARE\nPlain Sceptre\nRattling Sceptre\nImplicits: 0'
         for w in kit.get('wear', []):
             if w['slot'] != 'Jewel' and int(lv) >= max(U[w['item']]['r'], kit.get('arrive', {}).get(w['item'], 0)): L['items'][w['slot']] = re.sub(r'(Grants Skill: Level )\d+', lambda m: m[1] + str(L['gemLevel']), U[w['item']]['raw'])
     part = {'part': 1, **({'gem': GEM + c['gem']} if c.get('gem') else {}), **({'trap': True} if c.get('trap') else {})}
     # a skill that isn't a gem can't be asked for by name: the job starts from one that is, and "gem" says which it stands for (part.lua)
-    return {'id': slug, 'class': b['cls'], 'skill': src['skill'] if c.get('gem') else skill, 'any': True, 'k': (c['hits'] or [{'k': 1}])[0]['k'], 'part': part if c.get('gem') else 1, **({'also': c['also']} if c.get('also') else {}), **({'sockets': True} if c['hits'] and c['hits'][0]['k'] > 1 else {}),
+    return {'id': slug, 'class': b['cls'], **({'measure': src['measure']} if src.get('measure') else {}), **({'combos': True} if c.get('also') and src.get('measure') else {}), 'skill': src['skill'] if c.get('gem') else skill, **({} if src.get('measure') else {'any': True}), 'k': (c['hits'] or [{'k': 1}])[0]['k'], 'part': part if c.get('gem') else 1, **({'also': c['also']} if c.get('also') else {}), **({'sockets': True} if c['hits'] and c['hits'][0]['k'] > 1 else {}),
             'steps': [{'kind': 'support', 'name': n} for n in kit['gems'].get(skill, [])], 'levels': levels}, skill, b
 
 
@@ -62,7 +71,7 @@ def gems(slug):
     if COUNTS[slug].get('far'): P.ask(cmd='distance', tenths=61)
     sets = [asked(T['plans'][0])] if T else [x['sets']['hard'] for x in CALC.values() if x['cls'] == b['cls']]
     best = lambda: max(((0 if f.get('err') else f['d'], i) for i, f in enumerate(P.ask(cmd='eval', sets=sets))))
-    out = []; pool = [x[0] for x in P.ask(cmd='supports') if not x[2] and not ASKS.search(x[1] or '') and x[0] not in NEVER]
+    out = []; pool = [x[0] for x in P.ask(cmd='supports') if not x[2] and not ASKS.search(x[1] or '') and x[0] not in NEVER | NOT.get(slug, set())]
     d, i = best()
     while len(have) < 5:
         left = [n for n in pool if FAMILY(n) not in map(FAMILY, have)]; f = P.ask(cmd='gems', names=[''] + left, set=sets[i])['f']; l = sorted(((g['d'], n) for g, n in zip(f[1:], left) if not g.get('err')), reverse=True)
@@ -83,6 +92,9 @@ def tree(slug):
     return slug, r.returncode, [l for l in r.stdout.splitlines() if '=>' in l] + r.stderr.splitlines()[-3:]
 
 
+def pick(n, b): return f"{n['id']}:{next(i for i, o in enumerate(n['o'], 1) if any(o[0] == p['name'] for p in b['parts']))}" if n.get('o') else str(n['id'])  # a passive that asks: the choice the build is named for
+
+
 def join():
     others, M, out = J('data', 'others.json'), J('data', 'tree-map.json'), {}  # read only
     for slug, c in COUNTS.items():
@@ -91,16 +103,21 @@ def join():
         job, skill, b = job_of(slug); a, t = T['plans'][:2]; key = slug if c['hits'] else c['like']
         out[slug] = {'skill': skill, 'key': key, 'path': asked(a, True), 'items': job['levels']['65']['items'], 'mods': job['levels']['65']['mods'], 'gems': [s['name'] for s in job['steps']], 'd': round(a['figures']['d'], 1), 'alive': round(a['alive']), 'bare': round(T['page']['figures']['d'], 1)}
         # what the card opens at: the same tree, with the ascendancy passives the build takes
-        at = next(i for i, x in enumerate(M['asc']) if x['n'] == b['asc']); take = [str(next(n['id'] for n in M['nodes'] if not n.get('o') and n.get('a') == at and n['n'] == x['name'])) for x in b.get('nodes', [])]
+        at = next(i for i, x in enumerate(M['asc']) if x['n'] == b['asc']); take = [pick(next(n for n in M['nodes'] if n.get('a') == at and n['n'] == x['name']), b) for x in b.get('nodes', [])]
         if take:
             P = Pob(job); f = P.ask(cmd='ascend', name=b['asc'], take=take, set=out[slug]['path'])['now']; P.end(); out[slug].update(d=round(f['d'], 1), asc=take)
+        # thrown or shot: does it do less from further off? Some passives and gems want the distance
+        if not (c.get('far') or (others.get(c['like']) or J('data', 'calc.json')[c['like']]).get('far')): pass
+        else:
+            P = Pob(job); q = {'cmd': 'ascend', 'name': b['asc'], 'take': take, 'set': out[slug]['path']} if take else {'cmd': 'eval', 'sets': [out[slug]['path']]}; P.ask(cmd='distance', tenths=61); f = P.ask(**q); P.end()
+            if (f['now'] if take else f[0])['d'] < out[slug]['d'] * 0.995: out[slug]['near'] = True
         if not c['hits']: continue
         hits = []
         for h in c['hits']:
             P = Pob({**job, 'id': slug + '-hit', 'k': h['k']}); c.get('far') and P.ask(cmd='distance', tenths=61); hits.append({**h, 'd': P.ask(cmd='eval', sets=[asked(a)])[0]['d']}); P.end()
         out[slug]['start'] = {'name': skill, 'type': c['type'], 'cls': b['cls'], 'weapon': (others.get(c['like']) or J('data', 'calc.json')[c['like']])['weapon'], 'job': {**job, 'id': key}, 'far': bool(c.get('far')), 'time': 0, 'picks': 0, 'holds': 0, 'speed': 1,
                        'sets': {'none': [], 'steps': [], 'hard': asked(a), 'tough': asked(t)}, 'rate': {'kind': 'hit', 'reach': 0, 'moving': 0, 'cooldown': 0, 'lasts': 0, 'carries': None, 'also': [], 'needs': [], 'floor': False, 'skip': 'est'},
-                       'est': {'own': True, 'hits': hits, 'hard': b['name'], 'tough': b['name'], 'base': job['levels']['65']['items']['Weapon 1'].split('\n')[2]}}
+                       'est': {'own': True, 'hits': hits, 'hard': b['name'], 'tough': b['name'], 'base': job['levels']['65']['items'].get('Weapon 1', '\n\n').split('\n')[2]}}
     json.dump(out, open(ROOT + '/data/build-starts.json', 'w', encoding='utf8'), separators=(',', ':'), ensure_ascii=False)
     for s, x in out.items(): print(s, x['skill'], x['bare'], '->', x['d'], 'alive', x['alive'], x['gems'])
 

@@ -11,12 +11,12 @@
 const fs = require('fs'), path = require('path'), K = require('../site/checks/kit');
 const ROOT = path.join(__dirname, '..'), read = f => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8')), has = f => fs.existsSync(path.join(ROOT, f));
 const ctx = K.context(ROOT), slugOf = n => n.toLowerCase().replace(/'/g, '').replace(/[^a-z0-9]+/g, '-');
-const play = read('content/builds/play.json').builds, out = {};
+const play = read('content/builds/play.json').builds, starts = has('data/build-starts.json') ? read('data/build-starts.json') : {}, out = {};
 for (const b of read('content/builds/builds.json').builds) {
   const f = `content/builds/kits/${b.slug}.json`; if (!has(f)) continue;
   const kit = read(f), main = (play[b.slug] || {}).main || b.parts[0].name, jobOf = n => has(`content/${slugOf(n)}.json`) && has(`tools/sums/jobs/${slugOf(n)}.json`) ? read(`tools/sums/jobs/${slugOf(n)}.json`) : null;
-  const own = has(`tools/sums/builds/${b.slug}.json`) ? read(`tools/sums/builds/${b.slug}.json`) : null, page = jobOf(main);
-  const job = own || page, diff = job ? K.sameAsSums(kit, job, { build: b, main }, ctx) : [];
+  const own = has(`tools/sums/builds/${b.slug}.json`) ? read(`tools/sums/builds/${b.slug}.json`) : null, start = own ? null : starts[b.slug], page = start ? null : jobOf(main); // start: the build was counted by tools/calc/build-starts.py, on gear and gems of its own
+  const job = own || page, diff = job ? K.sameAsSums(kit, job, { build: b, main }, ctx) : start && String(start.gems) !== String((kit.gems || {})[start.skill] || []) ? ['the supports have changed: run tools/calc/build-starts.py again'] : [];
   out[b.slug] = { main, from: own ? 'own' : page && page.class === b.cls ? 'page' : null, diff, worked: !!page,
     same: b.parts.map(p => p.name).filter(n => n !== main && !(kit.apart || []).includes(n) && K.pageHolds(n, kit, jobOf(n), { build: b }, ctx)) };
 }

@@ -78,12 +78,12 @@ Waiting for the owner's pick. Figures are level 65, on our plain gear, with the 
 
 | Build | Then | Now |
 |---|---|---|
-| Explosive Concoction Pathfinder | Same passive as the poison one | 14,800 a throw. A full 75-charge Mana Flask is 15 throws, and our level 65 boss falls to 13. Kills refill the flask, a long boss fight may not |
+| Explosive Concoction Pathfinder | On the Builds page since 30 December 2026. Same passive as the poison one | 14,800 a throw. A full 75-charge Mana Flask is 15 throws, and our level 65 boss falls to 13. Kills refill the flask, a long boss fight may not |
 | Acidic Concoction Pathfinder (was Poisonous) | Never counted in any league | 7,100 a throw, plus a poison cloud. About half that boss in one flask before the cloud |
 | Lightning Arrow Deadeye | A third of top players were Deadeyes in 0.3, 70 to 80% of them on it | 54th of our 104 skills for damage. Ice Shot took its place |
 | Lightning Spear Amazon | Amazon was 24% of players in 0.2 | 49th of 104. Amazon is 0.4% |
-| Ice Strike Invoker | Invoker was 19% in 0.1 | 17th of 104. Invoker is 0.4% |
-| Skeletal Storm Mage Infernalist | Over 70% of Infernalists in 0.3 | 23rd of 104 |
+| Ice Strike Invoker | On the Builds page since 30 December 2026. Invoker was 19% in 0.1 | 17th of 104. Invoker is 0.4% |
+| Skeletal Storm Mage Infernalist | On the Builds page since 30 December 2026. Over 70% of Infernalists in 0.3 | 23rd of 104 |
 | Weapon and shapeshift skills | No counts found | Maul 20,400 and Shred 14,200 a second. Reap 14,700, Spear Throw 14,300, Firebolt 10,100. The others tried came to less |
 
 Pathfinder is 2% of all players and 11% of the top 1,000, so a rare build can still be a strong one. Leads: maxroll.gg/poe2/meta/the-build-meta (0.3), Grinding Gear Games' own counts for 0.2 (pathofexile.com/forum/view-thread/3777214), timesaver.gg/guides/poe-2/builds (top 1,000).

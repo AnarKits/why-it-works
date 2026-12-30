@@ -13,6 +13,7 @@ const cap = s => s[0].toUpperCase() + s.slice(1);
 // nameOf(name): a unique item as the page writes it. kindOf(name): the kind of weapon a unique is, or nothing for a plain kind
 function hold(set, nameOf, kindOf) {
   const one = ({ main, off }) => {
+    if (!main) return 'no weapon'; // a skill that asks for empty hands
     const u = kindOf(main);
     if (off && off === main) return u ? `two ${nameOf(main)}, ${many(u)}` : `two ${many(main)}`;
     const first = u ? `${nameOf(main)}, a ${word(u)}` : `a ${word(main)}`;

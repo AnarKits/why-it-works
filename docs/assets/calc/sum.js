@@ -41,8 +41,10 @@
     }
     function together(into, R) {
       usual(into, R); const own = Q.at().now, also = list(own.more).filter(x => x.w !== 'instead'); if (!also.length || !R.why || !R.why.you) return;
-      const ol = el('ol', 'cx-chain'); also.forEach(x => row(ol, x.w === 'vines' ? say(S.vines, { n: x.n }) : say(S.extraHit, { s: x.s }), '+' + num(x.d))); row(ol, S.together, num(own.d)); into.appendChild(ol); if (also.some(x => x.w === 'vines')) into.appendChild(el('p', 'calc-say', S.vinesNote));
+      const ol = el('ol', 'cx-chain'); also.forEach(x => (x.w === 'cycle' ? turns(ol, x) : row(ol, x.w === 'vines' ? say(S.vines, { n: x.n }) : x.w === 'back' ? S.back : say(S.extraHit, { s: x.s }), '+' + num(x.d)))); row(ol, S.together, num(own.d)); into.appendChild(ol); if (also.some(x => x.w === 'vines')) into.appendChild(el('p', 'calc-say', S.vinesNote)); if (also.some(x => x.w === 'cycle')) into.appendChild(el('p', 'calc-say', say(S.turnsNote, { n: Math.round(also.find(x => x.w === 'cycle').n) })));
     }
+    // two skills in turn: the share of the time the counted one gets, and what the other brings
+    function turns(ol, x) { row(ol, S.turns, '\u00d7' + x.share.toFixed(2)); [[x.one, S.turnOne, '\u2212'], [x.miss, S.turnMiss, '\u2212'], [x.own, S.turnOwn, '+'], [x.snake, S.turnSnake, '+']].forEach(r => r[0] && row(ol, r[1], r[2] + num(r[0]))); }
     function usual(into, R) {
       const w = R.why; if (!w || !w.you) return into.appendChild(el('p', 'calc-say', C.counting)); const own = Q.at().now, also = list(own.more).filter(x => x.w !== 'instead'), f = Object.assign({}, own, { d: own.d - also.reduce((n, x) => n + x.d, 0) }), you = w.you, m = w.minion;
       // each way of adding up that the engine uses, and the one that comes out at the figure is shown
