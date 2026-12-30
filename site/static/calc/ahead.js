@@ -32,6 +32,7 @@
         ['near', async () => { if (!Q.web()) return false; const l = Q.picture.nearby().filter(n => !R.near.has(n.id)); for (let i = 0; i < l.length && on(); i += 20) { const some = l.slice(i, i + 20), roads = some.map(n => Q.picture.road(n.id)), r = await ask({ cmd: 'eval', sets: roads.map(x => set.concat(x)) }); some.forEach((n, j) => R.near.set(n.id, { f: r[j], ids: roads[j] }));
           // where the way there does something, what the passive itself adds is the rest
           const by = R.roads = R.roads || new Map(); some.forEach((n, j) => by.set(roads[j].join(), r[j])); const far = some.map((n, j) => ({ x: R.near.get(n.id), k: roads[j].slice(0, -1) })).filter(o => o.k.length && !o.x.f.err && rel(o.x.f).some(v => v > 1.002)), ask2 = Array.from(new Set(far.map(o => o.k.join()).filter(k => !by.has(k)))), r2 = ask2.length ? await ask({ cmd: 'eval', sets: ask2.map(k => set.concat(far.find(o => o.k.join() === k).k)) }) : []; ask2.forEach((k, j) => by.set(k, r2[j])); far.forEach(o => { o.x.way = by.get(o.k.join()); }); if (on()) Q.picture.tones(); } }],
+        ['path', async () => { if (!Q.web()) return false; await Q.path.find(b, R, set, on); if (on()) { Q.picture.tones(); Q.path.draw(); } }],
         ['look', async () => { await Q.look.measure(b, R, set, on); }],
         ['weaker', async () => { if (!Q.look.strict()) return false; for (let i = 0; i < SLOTS && on(); i++) if (b.gems[i] && !R.done['swap' + i]) { await swaps(i); if (on()) Q.look.draw(); } }],
         ['all', async () => { if (!Q.web() || !Q.picture.whole()) return false; await Q.picture.all(R, set, on); }],
@@ -52,7 +53,7 @@
       ];
     }
     function weakest(b, R) { let at = -1, least = Infinity; for (let i = 0; i < SLOTS; i++) { if (!b.gems[i]) return i; const f = R.drop.get(i); if (!f || f.err) continue; const v = b.now.d / f.d; if (v < least) { least = v; at = i; } } return at; }
-    const KIND = { gems: 'gems', runs: 'gems', wanted: 'gems', weakest: 'gems', kinds: 'gear', gear: 'gear', runes: 'runes', mine: 'near', near: 'near', all: 'near', asc: 'asc', res: 'gear' };
+    const KIND = { gems: 'gems', runs: 'gems', wanted: 'gems', weakest: 'gems', kinds: 'gear', gear: 'gear', runes: 'runes', mine: 'near', near: 'near', path: 'near', all: 'near', asc: 'asc', res: 'gear' };
     async function run() {
       const me = ++turn, b = Q.at(); if (held) { running = false; still = ''; return; } if (!b || Q.busy()) return; const key = b.key, R = Q.known(), lens = Q.aim(), on = () => me === turn && !Q.busy() && Q.at() === b && b.key === key && lens === Q.aim() && !document.hidden; running = true;
       const l = steps(b, R, on); if (R.done.wanted) delete R.done.wanted;

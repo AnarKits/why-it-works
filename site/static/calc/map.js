@@ -14,7 +14,7 @@
   root.WIW_MAP = function (box, on) { // on: {point(id or null), press(id, how), shut(): is a finger only to open it, pick(ascendancy), left(): how much of the picture a panel covers}
     const doc = document, cv = box.querySelector('canvas'), pen = cv.getContext('2d'), css = getComputedStyle(doc.documentElement), ink = k => css.getPropertyValue('--' + k).trim();
     const INK = { faint: ink('tree-line'), small: ink('tree-small'), big: ink('tree-big'), key: ink('tree-key'), lit: ink('violet'), warn: ink('cost'), well: ink('well'), text: ink('text'), dim: ink('text-3'), mid: ink('text-2'), gain: ink('gain'), cost: ink('cost'), panel: ink('panel'), mine: ['tree-mine-1', 'tree-mine-1', 'tree-mine-2', 'tree-mine-3'].map(ink), gold: ink('amber'), helps: ink('tree-helps'), tag: ink('tree-tag') };
-    const m = { all: new Map(), taken: new Set(), cut: new Set(), fresh: new Set(), way: new Set(), found: new Set(), gone: new Set(), come: new Set(), tone: new Map(), warn: new Set(), marks: new Set(), lit: new Set(), star: new Map(), tag: new Set(), at: null, pin: null, wide: null, home: -1, cls: '' };
+    const m = { all: new Map(), taken: new Set(), cut: new Set(), fresh: new Set(), way: new Set(), found: new Set(), gone: new Set(), come: new Set(), tone: new Map(), warn: new Set(), marks: new Set(), lit: new Set(), star: new Map(), tag: new Set(), path: new Set(), back: new Set(), give: new Set(), at: null, pin: null, wide: null, home: -1, cls: '' };
     let edges = [], base = null, asc = [], inAsc = new Map(), boxes = [], hot = -1, mix = 0, flight = 0, auto = 'whole', grid = new Map(), v = { x: 0, y: 0, k: 0.05 }, w = 0, h = 0, due = false, ratio = 1, moved = 0;
     const CELL = 600, cell = (x, y) => Math.floor(x / CELL) + ',' + Math.floor(y / CELL);
 
@@ -88,10 +88,11 @@
       if (mix < 1 && asc.length) { const R = (small() ? 90 : 165) / v.k, g = pen.createRadialGradient(0, 0, R * 0.62, 0, 0, R * 1.12); g.addColorStop(0, `rgba(10,11,15,${1 - mix})`); g.addColorStop(1, 'rgba(10,11,15,0)'); pen.fillStyle = g; pen.fillRect(-R * 1.2, -R * 1.2, R * 2.4, R * 2.4); }
       ascendancies(thin); pen.setTransform(ratio, 0, 0, ratio, 0, 0); if (on.at) on.at(X(0), Y(0));
       const x0 = v.x - w / 2 / v.k - 1400, x1 = v.x + w / 2 / v.k + 1400, y0 = v.y - h / 2 / v.k - 1400, y1 = v.y + h / 2 / v.k + 1400, inside = (x, y) => x > x0 && x < x1 && y > y0 && y < y1;
-      const has = id => m.taken.has(id), way = id => has(id) || m.way.has(id), mine = [], walk = [], glow = [[], [], [], []];
-      edges.forEach(e => { if (!inside(e.x1, e.y1) && !inside(e.x2, e.y2)) return; (has(e.a) && has(e.b) ? mine : m.way.size && way(e.a) && way(e.b) && (m.way.has(e.a) || m.way.has(e.b)) ? walk : []).push(e); });
-      const shine = (n, make) => { pen.shadowColor = INK.lit; pen.shadowBlur = n * ratio; make(); make(); pen.shadowBlur = 0; };
+      const starts = id => (m.all.get(id) || {}).t === 'ClassStart', has = id => m.taken.has(id), way = id => has(id) || m.way.has(id), mine = [], walk = [], gold = [], onPath = id => m.path.has(id), glow = [[], [], [], []];
+      edges.forEach(e => { if (!inside(e.x1, e.y1) && !inside(e.x2, e.y2)) return; (has(e.a) && has(e.b) ? mine : (onPath(e.a) || onPath(e.b)) && (onPath(e.a) || has(e.a) || starts(e.a)) && (onPath(e.b) || has(e.b) || starts(e.b)) && !(m.gone.size + m.come.size) ? gold : m.way.size && way(e.a) && way(e.b) && (m.way.has(e.a) || m.way.has(e.b)) ? walk : []).push(e); });
+      const shine = (n, make, col) => { pen.shadowColor = col || INK.lit; pen.shadowBlur = n * ratio; make(); make(); pen.shadowBlur = 0; };
       pen.strokeStyle = INK.lit; pen.lineWidth = thin; shine(7, () => path(mine));
+      if (gold.length) { pen.strokeStyle = INK.gold; pen.lineWidth = thin; shine(6, () => path(gold), INK.gold); }
       if (walk.length) { pen.strokeStyle = INK.mid; pen.setLineDash([1, 5]); path(walk); pen.setLineDash([]); }
       const names = [], hunt = m.found.size > 0, planned = m.gone.size + m.come.size > 0; // while one change is shown, only that change is coloured
       grid.forEach((l, c) => { const [gx, gy] = c.split(',').map(Number); if ((gx + 1) * CELL < x0 || gx * CELL > x1 || (gy + 1) * CELL < y0 || gy * CELL > y1) return;
@@ -104,13 +105,14 @@
           else if (mineToo) glow[tone ? tone.n : 2].push(n);
           else if (m.way.has(n.id)) dot(n, r, INK.well, INK.text, 1.5);
           else if (m.star.has(n.id) && !planned) star(px, py, Math.max(7.5, Math.min(13, r + 5)));
+          else if (onPath(n.id) && !planned) dot(n, Math.max(r - 0.5, 2), INK.well, INK.gold, Math.max(1.4, r * 0.28));
           else if (green) dot(n, Math.max(r, 2.2), INK.helps);
           else if (m.tag.has(n.id) && !planned) dot(n, Math.max(r - 0.5, 1.8), INK.well, INK.tag, Math.max(1.2, r * 0.22));
           if (m.marks.has(n.id) && !mineToo) dot(n, r + 2.5, null, INK.mid, 1.25);
-          if (m.warn.has(n.id) && mineToo) dot(n, r + 3.5, null, INK.warn, 2);
+          if ((m.warn.has(n.id) || m.give.has(n.id) || m.back.has(n.id) && !planned) && mineToo) dot(n, r + 3.5, null, INK.warn, 2);
           if (hunt && m.found.has(n.id)) dot(n, r + 4, null, INK.text, 1.5);
           if (n.id === m.pin || n.id === m.at) dot(n, r + 5, null, INK.text, n.id === m.pin ? 2.5 : 1.25);
-          if (big && n.t !== 'Socket' && px > 2 && py > 2 && px < w - 2 && py < h - 2) { const p = n.id === m.pin || n.id === m.at ? 9 : hunt && m.found.has(n.id) ? 6 : m.come.has(n.id) || m.gone.has(n.id) ? 7 : m.star.has(n.id) && !mineToo && !planned ? 8 : mineToo ? 5 : m.way.has(n.id) ? 5 : v.k > 0.15 ? 1 : 0; if (p) names.push({ n, p, r, px, py, s: mineToo ? tone && tone.say || '' : planned ? '' : m.star.get(n.id) || '' }); }
+          if (big && n.t !== 'Socket' && px > 2 && py > 2 && px < w - 2 && py < h - 2) { const p = n.id === m.pin || n.id === m.at ? 9 : hunt && m.found.has(n.id) ? 6 : m.come.has(n.id) || m.gone.has(n.id) ? 7 : m.star.has(n.id) && !mineToo && !planned ? 8 : onPath(n.id) && !planned ? 6 : mineToo ? 5 : m.way.has(n.id) ? 5 : v.k > 0.15 ? 1 : 0; if (p) names.push({ n, p, r, px, py, s: mineToo ? tone && tone.say || '' : planned ? '' : m.star.get(n.id) || '' }); }
         });
       });
       glow.forEach((l, t) => { if (!l.length) return; pen.fillStyle = INK.mine[t]; shine(8, () => { pen.beginPath(); l.forEach(n => { const r = radius(n); pen.moveTo(X(n.x) + r, Y(n.y)); pen.arc(X(n.x), Y(n.y), r, 0, 7); }); pen.fill(); }); });

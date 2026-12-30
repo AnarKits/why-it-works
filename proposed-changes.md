@@ -55,6 +55,10 @@ Pick a build and its route glows gold up to your level. You take the points.
 - **While levelling,** the route bends to the gear you have entered.
 - **When you can equip the build's core items,** the tree shows the change: points to give back, points to take, and how many of each.
 - **Goes away:** the tree that empties below level 65.
+- **Built (30 Dec 2026).** Lower the level of a build or a skill and the tree is bare, with a gold line as far as your points go. The line is picked live from the skill's own three trees and strong passives close by, with the gear you have on, so other gear moves it. At level 65, or later where a build's own items ask for more, it turns into "Give back 14, Take 75", and one button makes the change.
+- **Measured** against "Improve my tree" on 16 skill and level pairs (nine skills, at levels 14, 20 and 40): in 7 the full search found nothing better, and in the rest it found 3% to 18% more damage. The line took 0.4 to 1.4 seconds, the full search 1.6 to 7.
+- **Judgement calls:** a passive you would have to give back later has to be worth 15% more before the line goes there. A picked build's own items are put aside until its finished tree is within reach. A skill page's link at level 41 still opens with that page's steps taken, because its figures are for them. With every point spent, a star's card rings in red the passives that do least. What a respec costs in the game is not sourced, so it isn't said.
+- **Not in it yet:** builds with no main skill we can count have no line, because there is nothing to measure. Comet's page still shows a different finished tree from the one its button opens; the line leads to the one that is open.
 - **Risk:** the build orders we hold were made for level 65. Each is compared with "Improve my tree" at levels 14, 20 and 40, and Comet's file is corrected first. What a respec costs in the game must be sourced.
 - **Size:** large.
 
