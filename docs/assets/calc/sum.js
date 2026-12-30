@@ -33,7 +33,13 @@
     const row = (ol, name, b, words) => { const li = el('li'); li.appendChild(el('span', 'cx-cn', name)); li.appendChild(el('b', null, b)); if (words) li.appendChild(el('span', 'cx-cw', words)); ol.appendChild(li); };
 
     // the other hit of the same skill, that something in the build lets land: added below the sum of the usual one
-    function damage(into, R) {
+    function damage(into, R) { together(into, R); resisted(into, R); }
+    // the same damage on an ordinary monster, from one that resists none of it to the most a monster can. Only for those who ask
+    function resisted(into, R) {
+      const by = R.foe && list(R.foe.by); if (!by || by.length !== Q.RESIST.length || !(by[0] > 0)) return; const on = open.has('resist'), b = button(C.resisted.go, () => { if (on) open.delete('resist'); else open.add('resist'); Q.paint('c-figs', make); }, 'btn-text calc-free'); b.dataset.k = 'fig-resist'; b.setAttribute('aria-expanded', on ? 'true' : 'false'); into.appendChild(b); if (!on) return;
+      const u = el('ul', 'cx-hits'); by.forEach((d, i) => { const li = el('li'); li.appendChild(el('span', 'cx-cn', i ? say(C.resisted.some, { n: Q.RESIST[i] }) : C.resisted.none)); li.appendChild(el('b', null, num(d))); const bar = el('i', 'cx-gauge'), full = el('i'); full.style.width = Math.min(100, d / by[0] * 100) + '%'; bar.setAttribute('aria-hidden', 'true'); bar.appendChild(full); li.appendChild(bar); u.appendChild(li); }); into.appendChild(u);
+    }
+    function together(into, R) {
       usual(into, R); const own = Q.at().now, also = list(own.more).filter(x => x.w !== 'instead'); if (!also.length || !R.why || !R.why.you) return;
       const ol = el('ol', 'cx-chain'); also.forEach(x => row(ol, x.w === 'vines' ? say(S.vines, { n: x.n }) : say(S.extraHit, { s: x.s }), '+' + num(x.d))); row(ol, S.together, num(own.d)); into.appendChild(ol); if (also.some(x => x.w === 'vines')) into.appendChild(el('p', 'calc-say', S.vinesNote));
     }

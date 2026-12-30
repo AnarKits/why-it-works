@@ -259,6 +259,12 @@ local function assume(q) local set=setOf(q.set or {}) local tab,bt=build.calcsTa
   -- and with the enemy close by, or out of reach of anything but what is thrown or shot
   local d0=input().enemyDistance out.at={} for _,n in ipairs({20,60}) do input().enemyDistance=n bt:BuildModList() out.at[tostring(n)]=figures(set) end input().enemyDistance=d0 bt:BuildModList()
   return out end
+-- against an ordinary monster that resists all of it by so much, from nothing to the most a monster has. Physical damage has no Resistance, so it is reduced by as much
+local RESIST={"enemyFireResist","enemyColdResist","enemyLightningResist","enemyChaosResist","enemyPhysicalReduction"}
+local function foe(q) local lv=math.min(build.calcsTab.mainEnv.enemyLevel or build.characterLevel,#data.monsterArmourTable) local out={armour=data.monsterArmourTable[lv],evasion=data.monsterEvasionTable[lv],by={}} if not q.resist then return out end
+  local set,was=setOf(q.set or {}),{} for _,k in ipairs(RESIST) do was[k]=input()[k] end local boss=input().enemyIsBoss
+  local ok,x=pcall(function() input().enemyIsBoss="None" for i,r in ipairs(q.resist) do for _,k in ipairs(RESIST) do input()[k]=r end build.configTab:BuildModList() out.by[i]=figures(set).d end end)
+  input().enemyIsBoss=boss or "Pinnacle" for _,k in ipairs(RESIST) do input()[k]=was[k] end build.configTab:BuildModList() input().enemyIsBoss=boss if not ok then error(x) end return out end
 -- the figures with these lines in place of the ones typed in, one list after another. Nothing is kept
 local function trylines(q) local s=setOf(q.set or {}) local out={} local cs=build.configTab.configSets[build.configTab.activeConfigSetId] local was=OWN and BLOCK.text or input().customMods:sub(1,-#PAIR-1)
   local function put(t) if OWN then lines(t) else input().customMods=t..PAIR end build.configTab:BuildModList() end
@@ -414,6 +420,7 @@ for line in io.stdin:lines() do local q=json.decode(line)
     cur=was build.mainSocketGroup=0 local back=choose() calc=build.calcsTab:GetMiscCalculator() say({f=out,lost=not back or nil})
   elseif q.cmd=="config" then local ok,x=pcall(config,q) say(ok and x or {error=tostring(x)})
   elseif q.cmd=="assume" then say(assume(q))
+  elseif q.cmd=="foe" then say(foe(q))
   elseif q.cmd=="why" then say(why(q))
   elseif q.cmd=="trylines" then say(trylines(q))
   elseif q.cmd=="about" then say(about(q))

@@ -1454,6 +1454,27 @@ test('calculator: the search for a better tree keeps to its points and to paths,
 
 const calcEngine = async () => { const at = f => path.join(OUT, 'assets', 'calc', f), { start, unpack } = await import(require('url').pathToFileURL(at('engine.mjs'))); return start({ pack: await unpack(fs.readFileSync(at('engine.bin'))), wasmBinary: fs.readFileSync(at('lua.wasm')) }); };
 
+// the practice packs: data/foes.csv, and what tools/foes.mjs makes of it
+test('packs: every skill is tried on 3 to 6 monsters at three stages, and the harder the stage the longer it takes', () => {
+  const rows = fs.readFileSync(path.join(__dirname, '..', '..', 'data', 'foes.csv'), 'utf8').trim().split('\n').slice(1).map(l => l.split(',')); rows.forEach(r => assert.strictEqual(r.length, 8, r.join()));
+  const stages = rows.filter(r => r[0] === 'stage'); assert.deepStrictEqual(RATE.STAGES.map(g => [String(g.level), g.sizes.join('-')]), stages.map(r => [r[2], r[5]]), 'run node tools/foes.mjs');
+  assert.ok(RATE.STAGES.every(g => g.sizes[0] >= 3 && g.sizes[1] <= 6 && g.magic + g.rare < 1));
+  const lines = rows.filter(r => /^(monster|map|size)$/.test(r[0])); assert.ok(lines.length > 20 && lines.every(r => r[7]), 'each names the line of the game it rests on');
+  for (const [slug, e] of Object.entries(RATINGS.skills)) {
+    assert.strictEqual(e.foes.length, stages.length, slug); assert.deepStrictEqual(CALC[slug].rate.foes, e.foes, slug); assert.strictEqual(!!CALC[slug].rate.share, !!e.share, slug);
+    e.foes.forEach(([plain, magic, rare], i) => { assert.ok(plain < magic && magic < rare, slug); if (i) assert.ok(plain > e.foes[i - 1][0], slug); });
+    if (!e.skip) for (const p of e.plans) { const r = RATE.one(e, p); assert.ok(r.packs[2] > r.packs[0] && r.perPack > Math.min(...r.packs) && r.perPack < Math.max(...r.packs), slug); }
+  }
+});
+test('packs: the engine tells what a skill does to an enemy that resists it, and puts the enemy back', async () => {
+  const at = f => path.join(OUT, 'assets', 'calc', f), { start, unpack } = await import(require('url').pathToFileURL(at('engine.mjs')));
+  const e = await start({ pack: await unpack(fs.readFileSync(at('engine.bin'))), wasmBinary: fs.readFileSync(at('lua.wasm')) });
+  for (const slug of ['arc', 'essence-drain', 'sunder']) {
+    const x = CALC[slug], set = x.sets.hard; e.job(x.job, 65); const d = () => e.ask({ cmd: 'eval', sets: [set] })[0].d, was = d(), by = e.ask({ cmd: 'foe', set, resist: [0, 25, 50, 75] }).by;
+    assert.ok(by.every((v, i) => v > 0 && (!i || v <= by[i - 1])) && by[3] < by[0], slug + ' ' + by); assert.strictEqual(d(), was, slug);
+  }
+});
+
 // skills that work together: data/combos.csv, and what the engine makes of it
 const some2 = v => (Array.isArray(v) ? v : []);
 test('the chart of combos reads, and the engine holds the same one', () => {

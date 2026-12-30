@@ -2,7 +2,7 @@
 """Gathers what the scores are made from into data/ratings.json: one entry for each worked skill, with both of its full trees.
 
 The scoring itself is site/static/rate.js, so a page can run it again with other numbers. Nothing is scored here.
-  python3 tools/rate-inputs.py       (after run-reach.sh, and after the full trees are made)
+  python3 tools/rate-inputs.py       (after run-reach.sh, and after the full trees are made; then node tools/foes.mjs --measure)
 """
 import json, os
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')

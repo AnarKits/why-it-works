@@ -149,7 +149,7 @@ it('scrolling past the tree on a phone does not open it, and a tap does', async 
 
 it('the gold stars are the few that help most, move with the goal, and can be hidden', async () => {
   const v = await visit('index.html#lightning-arrow~41.'); await v.ready('Lightning Arrow'); const alt = () => v.p.getAttribute('#c-map canvas', 'aria-label'), starred = () => v.p.waitForFunction(() => /Gold stars:/.test(document.querySelector('#c-map canvas').getAttribute('aria-label')), null, { timeout: LONG });
-  await starred(); await settled(v); const a = await alt(); assert.ok(a.match(/\+[\d.]+%/g).length <= 5, a); await v.p.click('[data-k="help-later"]'); assert.ok((await helps(v)).some(x => /Lets you survive a bigger hit/.test(x)), 'one that keeps you alive is among them, and says so'); await v.p.click('[data-lens="a"]'); await v.p.waitForFunction(t => document.querySelector('#c-map canvas').getAttribute('aria-label') !== t, a, { timeout: LONG });
+  await starred(); await settled(v); const a = await alt(); assert.ok(a.match(/\+[\d.]+%/g).length <= 5, a); await v.p.click('[data-k="help-later"]'); await v.p.waitForSelector('[data-k="help-later"][aria-expanded="true"]'); assert.ok((await helps(v)).some(x => /Lets you survive a bigger hit/.test(x)), 'one that keeps you alive is among them, and says so'); await v.p.click('[data-lens="a"]'); await v.p.waitForFunction(t => document.querySelector('#c-map canvas').getAttribute('aria-label') !== t, a, { timeout: LONG });
   await v.p.click('[data-k="gold-off"]'); assert.doesNotMatch(await alt(), /Gold stars/); await v.p.click('[data-k="gold-all"]'); await starred(); assert.strictEqual(await v.p.getAttribute('[data-k="gold-all"]', 'aria-pressed'), 'true'); assert.deepStrictEqual(v.wrong, []); await v.end();
 });
 
@@ -209,6 +209,11 @@ it('a gem in a slot that helps the main one is drawn to it and counted, and eith
   const v = await visit('index.html#entangle'); await v.ready('Entangle'); const a = await v.says(), put = async n => { await v.p.evaluate(() => { const s = document.querySelector('#c-also .gslot.is-free'); if (s.getAttribute('aria-expanded') !== 'true') s.click(); }); await v.p.waitForSelector('[data-k=slot-any]', { state: 'attached' }); await v.p.evaluate(x => { const s = document.querySelector('[data-k=slot-any]'); s.value = x; s.dispatchEvent(new Event('change')); }, n); await v.p.waitForFunction(x => document.querySelector(`[data-k="beside-${x}"]`) && !document.getElementById('calc').classList.contains('is-busy'), n); };
   await put('Thunderstorm'); await v.p.waitForSelector('#c-also .gwire path', { state: 'attached', timeout: LONG }); const b = await v.says(); assert.notStrictEqual(b.damage, a.damage); assert.match(await v.p.textContent('#c-also'), /Overgrown\. Twice as many vines hold each enemy/); assert.strictEqual(await v.p.$$eval('#c-also .gwire .is-off', l => l.length), 0);
   await v.p.evaluate(() => document.querySelector('[data-k="main-Thunderstorm"]').click()); await v.ready('Thunderstorm'); await v.p.waitForSelector('[data-k="main-Entangle"]', { state: 'attached', timeout: LONG }); assert.match(await v.p.textContent('#c-points'), /^88 of 88/, 'the tree stays'); assert.deepStrictEqual(v.wrong, []); await v.end();
+});
+
+it('the damage opens to what is left of it on an enemy that resists it, only for those who ask', async () => {
+  const v = await visit('index.html#essence-drain'); await v.ready(); await v.p.click('#fig-d'); await v.p.waitForSelector('[data-k=fig-resist]', { timeout: LONG }); assert.strictEqual(await v.p.$$eval('#c-figs .cx-hits li', l => l.length), 0, 'shut until asked'); await v.p.click('[data-k=fig-resist]'); await v.p.waitForSelector('#c-figs .cx-hits li');
+  const l = await v.p.$$eval('#c-figs .cx-hits li b', l => l.map(b => +b.textContent.replace(/\D/g, ''))); assert.strictEqual(l.length, 4); assert.ok(l[0] > l[1] && l[1] > l[2] && l[2] > l[3] && l[3] > 0, l.join()); assert.deepStrictEqual(v.wrong, []); await v.end();
 });
 
 // the path through the tree: what it says, and the level put in by hand

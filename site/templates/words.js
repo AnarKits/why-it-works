@@ -579,7 +579,7 @@ const RATE = {
   ],
   howSkillsHead: 'How skills are scored',
   howSkillsText: L => [
-    `A skill is scored as your only attack: level 65, all 88 passive points, no ascendancy. **Mapping** is the time for a pack of ${L.PACK}: ${L.ENDS.map[0]} seconds or less scores 10, ${L.ENDS.map[1]} scores 0.`,
+    `A skill is scored as your only attack: level 65, all 88 passive points, no ascendancy. **Mapping** is the time a pack of 3 to 6 takes, the walk to it included: ${L.ENDS.map[0]} seconds or less scores 10, ${L.ENDS.map[1]} scores 0. The packs run from the last acts to Tier 15 maps, with the Magic and Rare monsters and the modifiers you’d meet there.`,
     `**Bossing** is the time to kill a boss with ${(L.BOSS * L.LIFE).toLocaleString('en-US')} Life: ${L.ENDS.boss[0]} seconds scores 10, ${L.ENDS.boss[1]} scores 0. **Survival** is how much damage it takes to kill you: ${L.ENDS.alive[0].toLocaleString('en-US')} scores 10, ${L.ENDS.alive[1].toLocaleString('en-US')} scores 0.`,
     '**Moving** is how free your feet are. **Ease** loses points for extra buttons, waiting, and Mana that runs out.',
     'Skills that people’s builds use come first. After that the order is Mapping, Bossing and Survival, with the weakest of the three counted twice.',
@@ -758,6 +758,7 @@ const CALC = {
   poolOther: '{n} to get through: your {life} Life, and other things that take part of a hit', atMetres: '{a} at {n} metres', damageToo: 'damage', itemNoName: 'This one', ascHide: 'Hide them', ascTaken: 'yours', betterStopped: 'Stopped early, so there may be better ones.',
   chainNote: 'Multiplied down the list, this is the figure above.', chainAdd: 'The parts add up to the figure above.', chainMinion: 'For one Minion:',
   pool: 'You have {life}, and {n}% of such a hit gets through. {life2} ÷ {n}% is {hit}.', poolLife: '{n} Life', poolBoth: '{n} Life and {m} Energy Shield', elemWhich: 'The weakest of the three is {name}.',
+  resisted: { go: 'If they resist it', none: 'No Resistance', some: '{n}% Resistance' },
   hitsHead: 'What one big hit from this enemy takes', hitOf: '{p}% of you', hitDead: 'kills you', hitsNote: 'Path of Building’s guess at the size of a boss’s hit. Real attacks differ, so read it as which kind to fear most.', resist: '{n}% Resistance', resistShort: '{n}% Resistance, {m}% short', physBy: '{n}% stopped by Armour and the like',
   dryWhy: 'You spend {out} Mana a second and get {back} back. You hold {n}.', dryNever: 'You get back more Mana than you spend.', what: 'What', start: 'Start', now: 'Now', change: 'Change',
   rows: { d: 'Damage a second', hit: 'Attacks that land, from your Accuracy', alive: 'Staying alive', phys: 'Physical hit that kills you', elem: 'Fire, Cold or Lightning hit that kills you', life: 'Life', es: 'Energy Shield', dry: 'Mana lasts' },

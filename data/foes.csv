@@ -1,0 +1,39 @@
+what,name,where,chance,does,value,words,watch
+stage,The last acts,60,,pack,3-5,The end of the campaign,
+stage,First maps,65,,pack,3-6,Tier 1 maps with no modifiers,
+stage,Hard maps,79,,pack,4-6,Tier 15 maps with six modifiers,
+size,magic,,,life,148,A Magic monster has 148% more Life,MonsterMagic2:monster_life_+%_final_from_rarity=148
+size,rare,,,life,700,A Rare monster has 700% more Life,MonsterRare2:monster_life_+%_final_from_rarity=700
+packs,magic,The last acts,17,,,Ours: 17 packs in 100 are Magic,
+packs,rare,The last acts,8,,,Ours: 8 packs in 100 have a Rare monster,
+packs,magic,First maps,17,,,Ours: 17 packs in 100 are Magic,
+packs,rare,First maps,18,,,Ours: 18 packs in 100 have a Rare monster,
+packs,magic,Hard maps,25,,,Ours: raised by the map's own modifiers,
+packs,rare,Hard maps,27,,,Ours: raised by the map's own modifiers,
+picks,magic,,,,1,A Magic monster normally has one modifier,
+picks,rare,The last acts,,,2,Ours: the most is four,
+picks,rare,First maps,,,2,Ours: the most is four,
+picks,rare,Hard maps,,,4,The most a Rare monster has by default,
+pool,magic,,,,28,Modifiers a Magic monster can roll at level 65,pool
+pool,rare,,,,42,Modifiers a Rare monster can roll at level 65,pool
+monster,Fire Resistance,both,,Fire,50,+50% to Fire Resistance,MonsterFireResistance1:base_fire_damage_resistance_%=50
+monster,Cold Resistance,both,,Cold,50,+50% to Cold Resistance,MonsterColdResistance1:base_cold_damage_resistance_%=50
+monster,Lightning Resistance,both,,Lightning,50,+50% to Lightning Resistance,MonsterLightningResistance1:base_lightning_damage_resistance_%=50
+monster,Chaos Resistance,both,,Chaos,50,+50% to Chaos Resistance,MonsterChaosResistance1:base_chaos_damage_resistance_%=50
+monster,Armour,both,,armour,100,Twice the Armour,MonsterExtraArmour1:monster_additional_strength_ratio_%_for_armour=100
+monster,Evasion,both,,evasion,100,Twice the Evasion,MonsterExtraEvasion1:monster_additional_dexterity_ratio_%_for_evasion=100
+monster,Energy Shield,both,,life,25,A quarter of its Life again as Energy Shield,MonsterExtraEnergyShield1:base_maximum_life_%_to_gain_as_total_energy_shield=25
+monster,Energy Shield aura,rare,,life,30,30% of its Life again as Energy Shield,MonsterEnergyShieldAura1:base_maximum_life_%_to_gain_as_total_energy_shield=30
+monster,Resistance aura,rare,,elements,35,+35% to all Elemental Resistances,MonsterResistanceAura1:base_resist_all_elements_%=35
+monster,Ethereal,both,,note,,Only hurt from close by: not counted,MonsterProximalTangibility1:ignore_cannot_be_damaged_by_enemies=0
+monster,Regenerates,both,,note,,Regenerates 2% of its Life a second: not counted,MonsterLifeRegenerationRatePercentage1:life_regeneration_rate_per_minute_%=120
+monster,Less Critical damage,both,,note,,Critical Hits do far less extra to it: not counted,MonsterModReducedCritMulti1:base_self_critical_strike_multiplier_-%=80
+monster,Damage to its pack first,rare,,note,,Half the damage goes to its pack first: not counted,MonsterMinionsTakeLifeInstead1:damage_removed_from_pack_minions_before_life_or_es_%=50
+monster,Shields its allies,rare,,note,,Its pack can't be hurt for a moment at a time: not counted,MonsterImmuneAura1:monster_allies_cannot_take_damage_pulse_owner=1
+map,More Life,Hard maps,3/14,life,28,26 to 30% more Monster Life,MapMonsterLifeIncrease4:map_monsters_life_+%=26
+map,Elemental Resistances,Hard maps,3/16,elements,37.5,+35 to 40% Monster Elemental Resistances,MapMonsterElementalResistances4:map_monsters_additional_elemental_resistance=35
+map,Armoured,Hard maps,3/16,armour,45,35 to 55% more of the Armour,MapMonsterArmoured1:map_monsters_additional_strength_ratio_%_for_armour=35
+map,Evasive,Hard maps,3/16,evasion,45,35 to 55% more of the Evasion,MapMonsterEvasive1:map_monsters_additional_dexterity_ratio_%_for_evasion=35
+map,Energy Shield,Hard maps,3/16,life,18.5,12 to 25% of Life again as Energy Shield,MapMonsterEnergyShield1:map_monsters_maximum_life_%_to_add_to_maximum_energy_shield=12
+map,Less effect of Curses,Hard maps,3/16,note,,Curses do 40 to 50% less: not counted,MapMonstersCurseEffectOnSelf4:map_monsters_curse_effect_on_self_+%_final=-50
+map,Less Critical damage,Hard maps,3/16,note,,Critical Hits do 26 to 30% less extra: not counted,MapMonstersBaseSelfCriticalMultiplier4:map_monsters_base_self_critical_strike_multiplier_-%=26

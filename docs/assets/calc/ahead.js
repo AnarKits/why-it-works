@@ -17,7 +17,7 @@
         if (got.length >= all.length) R.done['swap' + i] = true;
       };
       return [
-        ['sum', async () => { R.about = await ask({ cmd: 'about', set }); if (on()) { R.why = await ask({ cmd: 'why', set }); } }],
+        ['sum', async () => { R.about = await ask({ cmd: 'about', set }); if (on()) { R.why = await ask({ cmd: 'why', set }); } if (on()) { R.foe = await ask({ cmd: 'foe', set, resist: Q.RESIST }); } }],
         ['assumed', async () => { R.assume = await ask({ cmd: 'assume', set }); if (on() && b.lines.length) R.lines2 = list(await ask({ cmd: 'trylines', set, tries: b.lines.map((_, i) => mods(b).filter((__, k) => k !== i)) })); }],
         ['gems', async () => { for (let i = 0; i < SLOTS && on(); i++) if (b.gems[i] && !R.drop.has(i)) { const r = await ask({ cmd: 'gems', at: S.place(b, i), names: [''], set }); R.drop.set(i, r.f[0]); } }],
         ['every', async () => { await Q.every.find(b, R, set, on); }],

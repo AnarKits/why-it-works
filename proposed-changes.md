@@ -172,7 +172,10 @@ Plain faults, fixed in small groups, worst first.
    - Where nobody can say how many of the extra hits land (Fireball's ring, Rain of Arrows), the slot says what happens and that it is not counted.
    - The first slot is the main skill, and any skill in a slot can be made the main one. A passive that keeps you alive only by way of a gem beside it (a curse, a shield) is never suggested.
    - Plant passives light up for Plant skills.
-   - Not in the chart yet: what ascendancies and passives give, supports in other slots, and how often a state really comes round.
+   - **Practice packs** (the owner, 30 Dec 2026). *Built 30 December 2026.* Mapping scores are tried on packs of 3 to 6 at three stages: the last acts (level 60), Tier 1 maps with no modifiers (65) and Tier 15 maps with six (79). Each pack can be ordinary, Magic or have a Rare monster. The chart is `data/foes.csv`.
+   - From the game's data: Life by level and rarity, what each modifier does, how many can be rolled. Our judgement: how many packs are Magic or Rare, and that a Rare monster has two modifiers before hard maps and four in them. Not counted: modifiers that heal, shield the pack, only let you hurt it from close by, or weaken Critical Hits and Curses.
+   - Packs take longer to kill than the old six, so the marks for 10 and 0 moved with them (3.3 and 18 seconds). It stays in the background. Under Damage, "If they resist it" shows what is left at 0, 25, 50 and 75% Resistance.
+   - Not in the skill chart yet: what ascendancies and passives give, supports in other slots, and how often a state really comes round.
 5. **One plan for each skill** (change 5), the smaller menu, and remembering the character.
 6. **The look carried through** to every page.
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """What the calculator page starts from: each worked skill's job, its passives, and what its score needs. Writes data/calc.json.
-  python3 tools/calc/skills.py      (needs $WIW_WORK, after rate-inputs.py)
+  python3 tools/calc/skills.py      (needs $WIW_WORK, after rate-inputs.py; then node tools/foes.mjs --measure)
 """
 import json, os, subprocess
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'); WORK = os.environ['WIW_WORK']; TOOLS = os.path.abspath(ROOT + '/tools/sums')

@@ -1029,7 +1029,7 @@ h1.hatch-say { font: 500 15px/22px var(--sans); }
 .cx-also { padding: 0 var(--s4) var(--s3); } .cx-lvq { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); margin: 0; padding: 0 0 var(--s3) 20px; font: 400 13px/18px var(--sans); color: var(--text-2); } .cx-also .cx-as { padding: 0; margin: 0; } .cx-also .cx-as li { padding-inline: 0; } .cx-also .cx-runes .calc-say { display: block; } .cx-also > .calc-say { margin: var(--s2) 0 0; } .cx-also .cx-foot { padding: 0; margin: 0; }
 .cx-foe { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s4); margin: 0; padding: var(--s3) var(--s4); font: 400 13px/18px var(--sans); color: var(--text-2); } .cx-foe[hidden] { display: none; } .cx-foe select { flex: 1 1 200px; max-width: 340px; }
 .cx-best2 { border-top: 0; border-bottom: 1px solid var(--line); padding-top: var(--s3); } .cx-made { gap: var(--s2); } .cx-made li > span, .cx-made li > b { display: inline; } .cx-made-a { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); }
-.cx-hits li .btn-text { justify-self: start; padding-left: 0; }
+.cx-hits li .btn-text { justify-self: start; padding-left: 0; } .cx-why > .btn-text { display: block; padding-left: 0; text-align: left; }
 .cx-lens { display: flex; gap: var(--s5); margin: -6px 0 -7px; }
 .cx-lens button { height: 44px; padding: 0; background: none; border: 0; border-bottom: 2px solid transparent; border-top: 2px solid transparent; font: 400 13px/18px var(--sans); color: var(--text-2); cursor: pointer; }
 .cx-lens button[aria-pressed="true"] { color: var(--text); font-weight: 600; border-bottom-color: var(--text); }

@@ -8,10 +8,12 @@
 */
 (function (root, make) { if (typeof module === 'object' && module.exports) module.exports = make(); else root.WIW_RATE = make(); })(this, function () {
   'use strict';
-  // Life of an ordinary monster at level 65 (Path of Building's table), and how much more the bigger ones have (the game's own rarity lines)
-  const LIFE = 6555, MAGIC = 2.48, RARE = 8, BOSS = 29;
-  const PACK = 6, WALK = 2, FETCH = 1, RARES = 8 / 45; // ours: monsters in a pack, seconds of walking between packs, seconds your Minions take to reach one, Rare monsters for each pack
-  const ENDS = { map: [2.6, 14], boss: [8, 180], alive: [9800, 1950], step: [0.25, 2.5] }; // [scores 10, scores 0]
+  // Life of an ordinary monster at level 65 (Path of Building's table), and how many times that a boss has (the game's own rarity line)
+  const LIFE = 6555, BOSS = 29;
+  const WALK = 2, FETCH = 1; // ours: seconds of walking between packs, seconds your Minions take to reach one
+  // the packs a skill is tried on: how many stand in one, and the share of them that are Magic or have a Rare monster. What each monster takes is worked out for each skill ("foes")
+  const STAGES = [{ level: 60, sizes: [3, 5], magic: 0.17, rare: 0.08 }, { level: 65, sizes: [3, 6], magic: 0.17, rare: 0.18 }, { level: 79, sizes: [4, 6], magic: 0.25, rare: 0.27 }]; // made by tools/foes.mjs from data/foes.csv
+  const ENDS = { map: [3.3, 18], boss: [8, 180], alive: [9800, 1950], step: [0.25, 2.5] }; // [scores 10, scores 0]
   const AXES = ['map', 'boss', 'alive', 'move', 'ease'], FIGHT = ['map', 'boss', 'alive'];
   const CARRY = { along: 6, to: 5, back: 5 }; // Moving starts here when the skill itself moves you
   const GOOD = [['boss', 8], ['map', 7.5]]; // a score this high earns a mention
@@ -28,16 +30,23 @@
   function one(e, p) {
     const over = e.kind === 'dot' || e.kind === 'army' || e.kind === 'own';
     const each = e.cooldown > 1 ? p.wait || e.cooldown : p.each;
-    // a pack: five ordinary monsters and one Magic. Damage beyond what kills a monster is wasted.
+    // Damage beyond what kills a monster is wasted
     const uses = life => over ? life / (p.d * each) : Math.max(1, life / (p.d * each));
-    const life = ((PACK - 1) * uses(LIFE) + uses(LIFE * MAGIC)) / PACK;
-    const pack = each * Math.max(e.kind === 'dot' ? life : over ? life : Math.max(1, life), 0) * PACK / Math.min(PACK, e.reach);
     // the share of the time your feet are stuck
     const busy = e.kind === 'army' ? 0 : e.kind === 'dot' || e.kind === 'own' ? Math.min(1, p.each / Math.max(e.lasts, p.each)) : e.cooldown > 1 ? Math.min(1, 1 / each) : 1;
     const stuck = busy * (1 - e.moving / 100);
     // a skill that runs past its target hits a lone enemy with only some of its blows (ratings.json: "lone")
     const alone = p.d * (e.lone || 1);
-    const perPack = WALK + (e.kind === 'army' ? FETCH : 0) + pack * (0.5 + 0.5 * stuck) + RARES * RARE * LIFE / alone;
+    // how many of a pack one use catches: a blast covers its share of the ground, and what hits so many hits no more than stand there
+    const caught = n => Math.max(1, e.share ? e.reach * n / 6 : Math.min(n, e.reach));
+    // each stage: every size of pack as often as the next. A Rare monster stands among ordinary ones and is fought last, alone
+    const packs = STAGES.map((g, i) => {
+      const [plain, magic, rare] = e.foes[i], clear = (n, life) => (n ? each * uses(life) * n / caught(n) : 0); let sum = 0;
+      for (let n = g.sizes[0]; n <= g.sizes[1]; n++) sum += (1 - g.magic - g.rare) * clear(n, plain) + g.magic * clear(n, magic) + g.rare * clear(n - 1, plain);
+      return WALK + (e.kind === 'army' ? FETCH : 0) + sum / (g.sizes[1] - g.sizes[0] + 1) * (0.5 + 0.5 * stuck) + g.rare * rare / alone;
+    });
+    // the stages count the same: a skill as good in one as it is bad in another comes out in the middle
+    const perPack = Math.exp(packs.reduce((a, v) => a + Math.log(v), 0) / packs.length);
     // a short stop between steps is not the same as standing still for three seconds
     const quick = between(e.kind === 'dot' || e.kind === 'own' || e.cooldown > 1 ? Math.min(1, p.each) : each, ENDS.step) / 10;
     const free = 3 + 7 * (1 - stuck + stuck * quick / 3);
@@ -51,7 +60,7 @@
     AXES.forEach(k => { s[k] = Math.round(s[k] * 10) / 10; });
     // the weakest of the three counts twice: a skill that clears slowly isn't saved by being hard to kill
     const three = FIGHT.map(k => s[k]), order = (three.reduce((a, v) => a + v, 0) + Math.min(...three)) / 4;
-    return { key: p.key, scores: s, fight: Math.round(order * 100) / 100, perPack, boss, each, phys: p.phys, elem: p.elem, stuck, dry: !!dry };
+    return { key: p.key, scores: s, fight: Math.round(order * 100) / 100, perPack, packs, boss, each, phys: p.phys, elem: p.elem, stuck, dry: !!dry };
   }
 
   // one plan for rate(), out of the calculator's figures. x: the skill's entry in calc.json. The same sums as tools/rate-inputs.py and treeplan.py
@@ -70,5 +79,5 @@
     const plan = e.plans.find(p => p.key === best.key), white = e.kept ? one(e, Object.assign({}, plan, { d: plan.d * e.kept })) : null;
     return Object.assign({ floor: e.floor, other: both[1] || null, good: GOOD.filter(g => best.scores[g[0]] >= g[1]).map(g => g[0]), kept: e.kept, white }, best);
   }
-  return { rate, one, plan, AXES, FIGHT, ENDS, LIFE, MAGIC, RARE, BOSS, CARRY, GOOD, PACK, WALK, FETCH };
+  return { rate, one, plan, AXES, FIGHT, ENDS, LIFE, STAGES, BOSS, CARRY, GOOD, WALK, FETCH };
 });
