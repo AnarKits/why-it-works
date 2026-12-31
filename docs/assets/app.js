@@ -615,7 +615,7 @@
       body.appendChild(el('p', 'gcard-none', WORDS.noWording));
     } else {
       if (card.req) {
-        body.appendChild(el('p', 'gl gl-prop', card.req));
+        [].concat(card.req).forEach(function (r) { body.appendChild(el('p', 'gl gl-prop', r)); }); // an item has one such line, a support gem up to three
         if (lines.length) body.appendChild(el('div', 'gcard-rule'));
       }
       lines.forEach(function (l, i) { body.appendChild(el('p', 'gl' + (isPropLine(card, l, i) ? ' gl-prop' : ''), l)); });

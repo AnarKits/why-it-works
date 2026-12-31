@@ -45,7 +45,9 @@ An idea that fits none of these goes to Parked in `pitches.md`.
 
 - **Support gems (31 December 2026).** A helper who had not seen the work made every gem's lines again from Path of Building and found no wrong figure in 657. What the data could not settle:
   - 85 gems are of tier 0 and not Lineage (Bleed I to IV, Poison I to III, Armour Break and others). Path of Building calls tier 0 "gems that never drop" and names nothing that grants these. Three of them are in builds players post, so they are kept, and nothing on the page says how a gem is got. Mana Burst is left out: its own text carries the game's mark for words not in use.
-  - A gem's card lacks what Path of Building keeps apart from the lines: the cost multiplier (233 gems), added Spirit reservation (33), reservation multiplier (9) and cooldown (9). The lines shown are the game's; the card is not the whole tooltip.
+  - What stands above a gem's lines (cost multiplier on 233 gems, added Spirit reservation on 33, reservation multiplier on 9, cooldown on 9) is on the card since 31 December 2026, from `tools/gem-heads.py`. The figures are Path of Building's; the labels ("Cost Multiplier") are the ones its own tooltip uses, and nobody here has held them against the game's screen. The level and attribute a gem asks for are not on the card.
+  - Eight gems carry Path of Building's mark "Legacy Gem" (Bloodlust, Infernal Legion III, Shock Conduction II, Murderous Intent, Lasting Ground, Commandment, Overextend, Undermine). The card does not say so yet.
+  - 30 gems trigger a skill that has a cooldown of its own, which the card does not show.
   - The game's tag "AoE" is shown as "Area", on skills as on support gems, and "Staged" as "Stages".
   - 76 gems trigger a skill of their own, and the card shows nothing of that skill.
   - Doubtful links left as they are: "Echoed" on Echoing Cry, "Verisium Infusion", "Magnitude of Ignite", "Trap Skills".

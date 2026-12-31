@@ -236,7 +236,7 @@ function wordingCard(card, opts) {
   if (!lines.length && !card.req) {
     body = `<p class="gcard-none">${esc(W.noWording)}</p>`;
   } else {
-    const req = card.req ? `<p class="gl gl-prop">${esc(card.req)}</p>${lines.length ? '<div class="gcard-rule"></div>' : ''}` : '';
+    const req = card.req ? `${[].concat(card.req).map(r => `<p class="gl gl-prop">${esc(r)}</p>`).join('')}${lines.length ? '<div class="gcard-rule"></div>' : ''}` : '';
     body = req + lines.map((l, i) => `<p class="gl${isPropLine(card, l, i) ? ' gl-prop' : ''}">${esc(l)}</p>`).join('');
   }
   // a skill's own tabs, as in the game: closed until one is pressed

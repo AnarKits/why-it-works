@@ -99,6 +99,7 @@ Moved here from `CLAUDE.md` on 31 December 2026. Each line says what a piece of 
 - **Skills that work together** are in `data/combos.csv`. Change the chart, run `python3 tools/combos.py`, then `python3 tools/calc/engine/pack.py --ours`. After a patch, `python3 tools/combos.py --check <data folder>` names the rows the patch changed.
 - **The practice packs** the Mapping score is tried on are in `data/foes.csv`. Change the chart, run `node tools/foes.mjs`. After new skills, trees or engine: `node tools/foes.mjs --measure` (four parts can run at once: `--measure 0/4 <file>`). After a patch, `--check <mods.json>` names the rows the patch changed.
 
+- **What stands above a support gem's lines** (cost multiplier, reservation, cooldown) is in `content/gem-heads.json`. After a patch: `WIW_WORK=<work folder> python3 -I tools/gem-heads.py`, then the pages.
 - **The game's terms** (what a tooltip underlines, and what each term means) are in `content/terms.json`. After a patch: `WIW_WORK=<work folder> python3 -I tools/terms.py --tell`, then the pages. `--tell` holds every link against the words the game underlines on its passive tree: read the words it counts under "another one". Everyday words that must never be a link are in `PLAIN` in that file.
 
 - **Looking a thing up**: `node tools/lookup.js <name or term>` prints a skill's or item's own lines, or a term's explanation, with the game version. `--find <letters>` lists what there is. What it does not hold it says it does not hold.

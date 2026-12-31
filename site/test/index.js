@@ -539,6 +539,12 @@ test('support gems: every one Path of Building has is in the library with its ow
   for (const p of P.filter(p => p.name !== 'Mana Burst')) { const n = N.find(x => x.name === p.name); assert.ok(n, p.name); assert.strictEqual(flat(C[n.slug].lines), flat(p.lines), p.name + ': letter for letter'); assert.ok(C[n.slug].lines.length && !C[n.slug].lines.some(l => /^ | $|DNT/.test(l)), p.name); }
   assert.deepStrictEqual(C['close-combat-i'].lines.filter(l => /enemies within/.test(l) && /^[a-z]/.test(l)), [], 'a sentence the file broke in two is one line');
   assert.strictEqual(new Set(N.map(n => n.slug)).size, N.length, 'no two share an address');
+  // what stands above the lines: Path of Building's figures, worded as its tooltip words them
+  const H = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'gem-heads.json'), 'utf8'));
+  assert.match(H.from, /Path of Building/); assert.ok(Object.keys(H.heads).length > 250);
+  for (const p of P.filter(p => p.name !== 'Mana Burst')) assert.deepStrictEqual(C[N.find(x => x.name === p.name).slug].req || null, H.heads[p.id] || null, p.name);
+  for (const h of Object.values(H.heads)) for (const l of h) assert.match(l, /^(Cost Multiplier: \d+%|Reservation Multiplier: \d+%|Cost & Reservation Multiplier: \d+%|Additional Reservation: \d+ Spirit|Cooldown Time: \d+\.\d\d sec( \(\d+ uses\))?)$/);
+  assert.deepStrictEqual(C['brutality-ii'].req, ['Cost Multiplier: 120%']); assert.ok(!C['searing-flame-ii'].req, 'a gem with none has no such line');
   const page = html['supports.html']; assert.strictEqual((page.match(/<li data-slug=/g) || []).length, N.length); assert.ok(page.includes('href="name.html#searing-flame-ii"'));
   for (const f of ['skills.html', 'items.html', 'supports.html']) assert.strictEqual((html[f].match(/<p class="look">.*?<\/p>/s)[0].match(/<a /g) || []).length, 3, f + ' has the three lists');
   const TT = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'terms.json'), 'utf8'));

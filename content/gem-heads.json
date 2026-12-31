@@ -1,0 +1,841 @@
+{
+"from": "Path of Building's Data/Skills/*.lua (first level) worded as its Classes/GemTooltip.lua words them",
+"heads": {
+"Metadata/Items/Gems/SkillGemAcrimonySupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemAddedChaosDamageSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemAdmixtureSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemAlignmentSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemAlignmentSupportThree": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemAlignmentSupportTwo": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemAmbushSupport": [
+"Cost & Reservation Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemAmplificationSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemAncestralCallSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemAncestralCallSupportTwo": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemAncestralInfernoSupport": [
+"Cost Multiplier: 150%"
+],
+"Metadata/Items/Gems/SkillGemArbitersReachSupport": [
+"Additional Reservation: 30 Spirit"
+],
+"Metadata/Items/Gems/SkillGemArmsLengthSupport": [
+"Cost Multiplier: 110%"
+],
+"Metadata/Items/Gems/SkillGemAtmosphericManaSupport": [
+"Additional Reservation: 30 Spirit"
+],
+"Metadata/Items/Gems/SkillGemBarbsSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemBarbsSupportThree": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemBarbsSupportTwo": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemBattershoutSupport": [
+"Cost Multiplier: 130%"
+],
+"Metadata/Items/Gems/SkillGemBeguilingShadesSupport": [
+"Cost Multiplier: 110%"
+],
+"Metadata/Items/Gems/SkillGemBhatairsVengeanceSupport": [
+"Cost Multiplier: 110%"
+],
+"Metadata/Items/Gems/SkillGemBiddingSupport": [
+"Cost Multiplier: 130%"
+],
+"Metadata/Items/Gems/SkillGemBitingFrostSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemBitingFrostSupportTwo": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemBleedSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemBlindSupport": [
+"Cost Multiplier: 110%"
+],
+"Metadata/Items/Gems/SkillGemBlindSupportTwo": [
+"Cost Multiplier: 110%"
+],
+"Metadata/Items/Gems/SkillGemBlindsideSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemBloodCoatingSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemBoundlessEnergySupport": [
+"Cost Multiplier: 115%"
+],
+"Metadata/Items/Gems/SkillGemBoundlessEnergySupportTwo": [
+"Cost Multiplier: 115%"
+],
+"Metadata/Items/Gems/SkillGemBranchingFissuresSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemBranchingFissuresSupportTwo": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemBreachlordsAmalgamSupport": [
+"Cooldown Time: 6.00 sec (3 uses)"
+],
+"Metadata/Items/Gems/SkillGemBreakingPinSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemBrutalitySupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemBrutalitySupportThree": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemBrutalitySupportTwo": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemBurgeonSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemBurgeonSupportTwo": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemBurningRunesSupport": [
+"Cost Multiplier: 110%"
+],
+"Metadata/Items/Gems/SkillGemCalculatedTrapsSupport": [
+"Cost Multiplier: 110%"
+],
+"Metadata/Items/Gems/SkillGemCaltropsSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemCannibalismSupport": [
+"Additional Reservation: 15 Spirit"
+],
+"Metadata/Items/Gems/SkillGemCannibalismSupportTwo": [
+"Additional Reservation: 30 Spirit"
+],
+"Metadata/Items/Gems/SkillGemCathasBrillianceSupport": [
+"Reservation Multiplier: 125%"
+],
+"Metadata/Items/Gems/SkillGemChainReactionSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemChargeProfusionSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemChargeProfusionSupportTwo": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemChargedShotsSupport": [
+"Cost Multiplier: 110%"
+],
+"Metadata/Items/Gems/SkillGemChargedShotsSupportTwo": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemChillingIceSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemCirelsCultivationSupport": [
+"Cost Multiplier: 115%"
+],
+"Metadata/Items/Gems/SkillGemClaritySupport": [
+"Additional Reservation: 10 Spirit"
+],
+"Metadata/Items/Gems/SkillGemClaritySupportTwo": [
+"Additional Reservation: 20 Spirit"
+],
+"Metadata/Items/Gems/SkillGemClashSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemCloseCombatSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemCloseCombatSupportTwo": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemCloudOfVipersSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemColdExposureSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemCombatReloadSupport": [
+"Cost Multiplier: 110%"
+],
+"Metadata/Items/Gems/SkillGemCombustionSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemConcealSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemConsideredCastingSupport": [
+"Cost Multiplier: 115%"
+],
+"Metadata/Items/Gems/SkillGemCoolHeadedSupport": [
+"Additional Reservation: 15 Spirit"
+],
+"Metadata/Items/Gems/SkillGemCooldownRecoverySupport": [
+"Cost Multiplier: 130%"
+],
+"Metadata/Items/Gems/SkillGemCooldownRecoverySupportTwo": [
+"Cost Multiplier: 130%"
+],
+"Metadata/Items/Gems/SkillGemCorrosion": [
+"Cost Multiplier: 110%"
+],
+"Metadata/Items/Gems/SkillGemCrescendoSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemCrescendoSupportThree": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemCrescendoSupportTwo": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemCrystallineShardsSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemCurseEffectSupport": [
+"Cost & Reservation Multiplier: 140%"
+],
+"Metadata/Items/Gems/SkillGemDauntlessSupport": [
+"Cost Multiplier: 110%"
+],
+"Metadata/Items/Gems/SkillGemDeadlyHeraldsSupport": [
+"Additional Reservation: 20 Spirit"
+],
+"Metadata/Items/Gems/SkillGemDeathsFurySupport": [
+"Cost Multiplier: 110%"
+],
+"Metadata/Items/Gems/SkillGemDecayingHexSupport": [
+"Cost Multiplier: 130%"
+],
+"Metadata/Items/Gems/SkillGemDefensiveStanceSupport": [
+"Cost Multiplier: 110%"
+],
+"Metadata/Items/Gems/SkillGemDiallasDesireSupport": [
+"Cost & Reservation Multiplier: 90%"
+],
+"Metadata/Items/Gems/SkillGemDirestrikeSupport": [
+"Additional Reservation: 20 Spirit"
+],
+"Metadata/Items/Gems/SkillGemDirestrikeSupportTwo": [
+"Additional Reservation: 40 Spirit"
+],
+"Metadata/Items/Gems/SkillGemDurabilitySupport": [
+"Reservation Multiplier: 110%"
+],
+"Metadata/Items/Gems/SkillGemDurabilityTwoSupport": [
+"Reservation Multiplier: 110%"
+],
+"Metadata/Items/Gems/SkillGemEchoingCrySupport": [
+"Cost Multiplier: 150%"
+],
+"Metadata/Items/Gems/SkillGemElementalArmamentSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemElementalArmamentSupportThree": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemElementalArmamentSupportTwo": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemElementalPenetrationSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemEmpoweredCullSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemEncroachingGroundSupport": [
+"Cost Multiplier: 110%"
+],
+"Metadata/Items/Gems/SkillGemEnergyCapacitorSupport": [
+"Cost Multiplier: 130%"
+],
+"Metadata/Items/Gems/SkillGemEnergyRetentionSupport": [
+"Cost Multiplier: 110%"
+],
+"Metadata/Items/Gems/SkillGemEnergyShieldOnShockKillSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemEshsRadianceSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemEssenceHarvestSupport": [
+"Reservation Multiplier: 110%"
+],
+"Metadata/Items/Gems/SkillGemEternalMarkSupport": [
+"Cost Multiplier: 110%"
+],
+"Metadata/Items/Gems/SkillGemExciseSupport": [
+"Cooldown Time: 8.00 sec"
+],
+"Metadata/Items/Gems/SkillGemExcisionSupport": [
+"Cost Multiplier: 110%"
+],
+"Metadata/Items/Gems/SkillGemExecrateSupport": [
+"Cooldown Time: 8.00 sec"
+],
+"Metadata/Items/Gems/SkillGemExecuteSupport": [
+"Cost Multiplier: 110%"
+],
+"Metadata/Items/Gems/SkillGemExecuteSupportThree": [
+"Cost Multiplier: 110%"
+],
+"Metadata/Items/Gems/SkillGemExecuteSupportTwo": [
+"Cost Multiplier: 110%"
+],
+"Metadata/Items/Gems/SkillGemExpandSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemExpanseSupport": [
+"Cooldown Time: 8.00 sec"
+],
+"Metadata/Items/Gems/SkillGemExploitWeaknessSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemExposingCrySupport": [
+"Cost Multiplier: 130%"
+],
+"Metadata/Items/Gems/SkillGemFarCombatSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemFarCombatSupportTwo": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemFieryDeathSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemFireExposureSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemFirePenetrationSupportTwo": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemFistOfWarSupport": [
+"Cost Multiplier: 150%"
+],
+"Metadata/Items/Gems/SkillGemFistOfWarSupportThree": [
+"Cost Multiplier: 200%"
+],
+"Metadata/Items/Gems/SkillGemFistOfWarSupportTwo": [
+"Cost Multiplier: 150%"
+],
+"Metadata/Items/Gems/SkillGemFlamePillarSupport": [
+"Cost Multiplier: 115%"
+],
+"Metadata/Items/Gems/SkillGemFlukeSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemFlukeSupportTwo": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemFocusedCurseSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemForkSupport": [
+"Cost Multiplier: 110%"
+],
+"Metadata/Items/Gems/SkillGemFreezeSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemGalvanisingBladesSupport": [
+"Cost Multiplier: 130%"
+],
+"Metadata/Items/Gems/SkillGemGalvanisingBladesSupportTwo": [
+"Cost Multiplier: 130%"
+],
+"Metadata/Items/Gems/SkillGemGambleshotSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemGrowingStormsSupport": [
+"Cost Multiplier: 110%"
+],
+"Metadata/Items/Gems/SkillGemHardyTotemsSupport": [
+"Cost Multiplier: 110%"
+],
+"Metadata/Items/Gems/SkillGemHardyTotemsSupportThree": [
+"Cost Multiplier: 110%"
+],
+"Metadata/Items/Gems/SkillGemHardyTotemsSupportTwo": [
+"Cost Multiplier: 110%"
+],
+"Metadata/Items/Gems/SkillGemHayoxisFulminationSupport": [
+"Cooldown Time: 2.00 sec"
+],
+"Metadata/Items/Gems/SkillGemHealingRunesSupport": [
+"Additional Reservation: 10 Spirit"
+],
+"Metadata/Items/Gems/SkillGemHeftSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemHeightenedAccuracySupport": [
+"Cost Multiplier: 110%"
+],
+"Metadata/Items/Gems/SkillGemHeightenedAccuracySupportTwo": [
+"Cost Multiplier: 110%"
+],
+"Metadata/Items/Gems/SkillGemHeightenedChargesSupport": [
+"Cost Multiplier: 115%"
+],
+"Metadata/Items/Gems/SkillGemHelbrymsHideSupport": [
+"Cost Multiplier: 130%"
+],
+"Metadata/Items/Gems/SkillGemHerDeclarationSupport": [
+"Additional Reservation: 30 Spirit"
+],
+"Metadata/Items/Gems/SkillGemHerbalismSupport": [
+"Additional Reservation: 15 Spirit"
+],
+"Metadata/Items/Gems/SkillGemHerbalismSupportTwo": [
+"Additional Reservation: 30 Spirit"
+],
+"Metadata/Items/Gems/SkillGemHexBloomSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemHourglassSupport": [
+"Cooldown Time: 10.00 sec"
+],
+"Metadata/Items/Gems/SkillGemHulkingMinionsSupport": [
+"Reservation Multiplier: 130%"
+],
+"Metadata/Items/Gems/SkillGemIgniteDurationSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemIgniteDurationSupportThree": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemIgniteDurationSupportTwo": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemIgniteSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemIgniteSupportThree": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemIgniteSupportTwo": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemImpaleSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemImpalingBladeSupport": [
+"Cost Multiplier: 110%"
+],
+"Metadata/Items/Gems/SkillGemImpalingBladeSupportThree": [
+"Cost Multiplier: 110%"
+],
+"Metadata/Items/Gems/SkillGemImpalingBladeSupportTwo": [
+"Cost Multiplier: 110%"
+],
+"Metadata/Items/Gems/SkillGemImpendingDoomSupport": [
+"Cost Multiplier: 130%"
+],
+"Metadata/Items/Gems/SkillGemIncisionSupport": [
+"Cost Multiplier: 115%"
+],
+"Metadata/Items/Gems/SkillGemInevitableCriticalsSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemInevitableCriticalsSupportTwo": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemJaggedGroundSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemJaggedGroundSupportTwo": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemKhatalsRejuvenationSupport": [
+"Cost & Reservation Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemKulemaksDominionSupport": [
+"Cost Multiplier: 130%"
+],
+"Metadata/Items/Gems/SkillGemKurgalsLeashSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemLastingFrostSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemLightningExposureSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemLundarasGaleSupport": [
+"Cost Multiplier: 140%"
+],
+"Metadata/Items/Gems/SkillGemMagneticRemnantsSupport": [
+"Cost Multiplier: 110%"
+],
+"Metadata/Items/Gems/SkillGemMagnifiedAreaSupport": [
+"Cost Multiplier: 130%"
+],
+"Metadata/Items/Gems/SkillGemMagnifiedAreaSupportTwo": [
+"Cost Multiplier: 130%"
+],
+"Metadata/Items/Gems/SkillGemMarkForDeathSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemMarkForDeathSupportTwo": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemMarkOfSiphoningSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemMarkOfSiphoningSupportTwo": [
+"Cost Multiplier: 140%"
+],
+"Metadata/Items/Gems/SkillGemMinionMeleeSplashSupport": [
+"Cost Multiplier: 110%"
+],
+"Metadata/Items/Gems/SkillGemMinionMeleeSplashSupportTwo": [
+"Cost Multiplier: 110%"
+],
+"Metadata/Items/Gems/SkillGemMomentumSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemMultiTrapSupport": [
+"Cost Multiplier: 150%"
+],
+"Metadata/Items/Gems/SkillGemMysticismSupport": [
+"Additional Reservation: 15 Spirit"
+],
+"Metadata/Items/Gems/SkillGemMysticismSupportTwo": [
+"Additional Reservation: 30 Spirit"
+],
+"Metadata/Items/Gems/SkillGemNovaProjectilesTwoSupport": [
+"Cooldown Time: 4.00 sec"
+],
+"Metadata/Items/Gems/SkillGemOpenWoundSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemOpenWoundSupportTwo": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemOverchannelSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemOverextendSupport": [
+"Cost Multiplier: 115%"
+],
+"Metadata/Items/Gems/SkillGemPerpetualCharge": [
+"Cost Multiplier: 130%"
+],
+"Metadata/Items/Gems/SkillGemPinSupportTwo": [
+"Cost Multiplier: 130%"
+],
+"Metadata/Items/Gems/SkillGemPinnedSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemPoisonSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemPoisonSupportThree": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemPoisonSupportTwo": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemPrecisionSupport": [
+"Additional Reservation: 10 Spirit"
+],
+"Metadata/Items/Gems/SkillGemPrecisionSupportTwo": [
+"Additional Reservation: 20 Spirit"
+],
+"Metadata/Items/Gems/SkillGemProjectileAccelerationSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemProjectileAccelerationSupportThree": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemProjectileAccelerationSupportTwo": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemProlongedDurationSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemProlongedDurationSupportTwo": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemProlongedElectrocutionSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemPunchThroughSupport": [
+"Cost Multiplier: 115%"
+],
+"Metadata/Items/Gems/SkillGemPuppetMasterSupport": [
+"Additional Reservation: 15 Spirit"
+],
+"Metadata/Items/Gems/SkillGemPuppetMasterTwoSupport": [
+"Additional Reservation: 30 Spirit"
+],
+"Metadata/Items/Gems/SkillGemPursuitSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemPursuitSupportThree": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemPursuitSupportTwo": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemRakiatasFlowSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemRearmSupport": [
+"Cost Multiplier: 110%"
+],
+"Metadata/Items/Gems/SkillGemRearmSupportTwo": [
+"Cost Multiplier: 110%"
+],
+"Metadata/Items/Gems/SkillGemRefractionSupport": [
+"Additional Reservation: 10 Spirit"
+],
+"Metadata/Items/Gems/SkillGemRefractionSupportThree": [
+"Additional Reservation: 10 Spirit"
+],
+"Metadata/Items/Gems/SkillGemRefractionSupportTwo": [
+"Additional Reservation: 10 Spirit"
+],
+"Metadata/Items/Gems/SkillGemRelentlessRageSupport": [
+"Cost Multiplier: 115%"
+],
+"Metadata/Items/Gems/SkillGemRetaliateSupport": [
+"Cost Multiplier: 115%"
+],
+"Metadata/Items/Gems/SkillGemRetaliateSupportTwo": [
+"Cost Multiplier: 115%"
+],
+"Metadata/Items/Gems/SkillGemRetreatSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemRetreatSupportThree": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemRetreatSupportTwo": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemReverberateSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemRipSupport": [
+"Cost Multiplier: 110%"
+],
+"Metadata/Items/Gems/SkillGemRustedSpikesSupport": [
+"Cost Multiplier: 110%"
+],
+"Metadata/Items/Gems/SkillGemSecondWindSupport": [
+"Cost Multiplier: 150%"
+],
+"Metadata/Items/Gems/SkillGemSecondWindSupportThree": [
+"Cost Multiplier: 150%"
+],
+"Metadata/Items/Gems/SkillGemSecondWindSupportTwo": [
+"Cost Multiplier: 150%"
+],
+"Metadata/Items/Gems/SkillGemSeraphsHeartSupport": [
+"Additional Reservation: 45 Spirit"
+],
+"Metadata/Items/Gems/SkillGemSevirasHungerSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemSevirasWrathSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemShockConductionSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemShockConductionSupportTwo": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemShockSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemShortFuseSupport": [
+"Cost Multiplier: 115%"
+],
+"Metadata/Items/Gems/SkillGemShortFuseSupportTwo": [
+"Cost Multiplier: 115%"
+],
+"Metadata/Items/Gems/SkillGemSittingDuckSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemSlamAftershocksSupport": [
+"Cost Multiplier: 130%"
+],
+"Metadata/Items/Gems/SkillGemSpectralStaggershotSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemSpectralTwinshotSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemSpectralVolleySupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemSpellEchoSupport": [
+"Cost Multiplier: 150%"
+],
+"Metadata/Items/Gems/SkillGemSplinteringIceSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemSplinteringTotemSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemSplinteringTotemSupportTwo": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemSteadfastSupport": [
+"Cost Multiplier: 110%"
+],
+"Metadata/Items/Gems/SkillGemSteadfastSupportTwo": [
+"Cost Multiplier: 110%"
+],
+"Metadata/Items/Gems/SkillGemStrongHeartedSupport": [
+"Additional Reservation: 15 Spirit"
+],
+"Metadata/Items/Gems/SkillGemStunSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemStunSupportThree": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemStunSupportTwo": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemSupportBurstingPlague": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemTangmazusThuribleSupport": [
+"Additional Reservation: 30 Spirit"
+],
+"Metadata/Items/Gems/SkillGemTearSupport": [
+"Cost Multiplier: 110%"
+],
+"Metadata/Items/Gems/SkillGemTempestuousTempoSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemTerrainChainSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemTerrainChainSupportTwo": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemThornskinSupport": [
+"Additional Reservation: 20 Spirit"
+],
+"Metadata/Items/Gems/SkillGemThornskinSupportTwo": [
+"Additional Reservation: 40 Spirit"
+],
+"Metadata/Items/Gems/SkillGemTirelessSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemTulsStillnessSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemUhtredsConstellationSupport": [
+"Cost Multiplier: 150%"
+],
+"Metadata/Items/Gems/SkillGemUnleashSupport": [
+"Cost Multiplier: 150%"
+],
+"Metadata/Items/Gems/SkillGemUntouchableSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemUpwellingSupport": [
+"Additional Reservation: 15 Spirit"
+],
+"Metadata/Items/Gems/SkillGemUpwellingSupportTwo": [
+"Additional Reservation: 30 Spirit"
+],
+"Metadata/Items/Gems/SkillGemUulNetolsEmbraceSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemVampirismSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemVanguardSupport": [
+"Cost Multiplier: 110%"
+],
+"Metadata/Items/Gems/SkillGemVanguardSupportTwo": [
+"Cost Multiplier: 110%"
+],
+"Metadata/Items/Gems/SkillGemVarashtasBlessingSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemVerglasSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemVitalitySupport": [
+"Additional Reservation: 20 Spirit"
+],
+"Metadata/Items/Gems/SkillGemVitalitySupportTwo": [
+"Additional Reservation: 40 Spirit"
+],
+"Metadata/Items/Gems/SkillGemVolatileShadesSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemVolcanicEruptionSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemVoltSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemWarmBloodedSupport": [
+"Additional Reservation: 15 Spirit"
+],
+"Metadata/Items/Gems/SkillGemWastingHexSupport": [
+"Cost Multiplier: 130%"
+],
+"Metadata/Items/Gems/SkillGemWideStanceSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemWildfireSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemWildshardsSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemWildshardsSupportTwo": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemWindBladesSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemXibaquasRendingSupport": [
+"Cost Multiplier: 115%"
+],
+"Metadata/Items/Gems/SkillGemXophsPyreSupport": [
+"Cost Multiplier: 120%"
+],
+"Metadata/Items/Gems/SkillGemZarokhsRefrainSupport": [
+"Cost Multiplier: 130%",
+"Cooldown Time: 5.00 sec"
+],
+"Metadata/Items/Gems/SkillGemZarokhsRevoltSupport": [
+"Cost Multiplier: 200%",
+"Cooldown Time: 10.00 sec"
+],
+"Metadata/Items/Gems/SkillGemZenithSupport": [
+"Cost Multiplier: 120%"
+]
+}
+}

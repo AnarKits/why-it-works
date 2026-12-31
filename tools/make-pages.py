@@ -120,6 +120,10 @@ def tabs_of(name):
              'lines': t['lines'], 'counted': own(t) and (t['n'] == x['part'] or name in BOTH_PARTS)} for t in x['tabs'] if t['lines']]}
 
 
+# what stands above a support gem's lines on its tooltip (tools/gem-heads.py), by the gem's id
+HEADS = J('content', 'gem-heads.json')['heads']
+
+
 def card_of(x):
     """The game's own words for one thing on our list, taken from its own record (two things can share a name)."""
     name = x['name']
@@ -143,7 +147,7 @@ def card_of(x):
                 lines[-1] = lines[-1].rstrip() + ' ' + l
             else:
                 lines.append(l)
-        return {'name': name, 'kind': 'Support gem', 'sub': tags or None, 'lines': [l.strip() for l in lines]}
+        return {'name': name, 'kind': 'Support gem', 'sub': tags or None, 'req': HEADS.get(x['id']), 'lines': [l.strip() for l in lines]}
     if x['kind'] == 'unique':
         return {'name': name, 'kind': 'Unique item', 'sub': x.get('base'), 'req': f"Requires Level {x['level']}" if x.get('level') else None, 'lines': x['lines']}
     return None
@@ -162,7 +166,7 @@ def card(name):
         return card_of(x)
     x = piece(name, ('support',))
     if x:
-        return {'name': name, 'kind': 'Support gem', 'sub': None, 'lines': x['lines']}
+        return {'name': name, 'kind': 'Support gem', 'sub': None, 'req': HEADS.get(x['id']), 'lines': x['lines']}
     x = piece(name, ('unique',))
     if x:
         return card_of(x)
@@ -1195,7 +1199,7 @@ def make_builds():
         for n, kind in [(n, 'support') for n in dict.fromkeys(y['gems'] + [g for l in b['kit']['beside'].values() for g in l])] + [(n, 'unique') for n in y['items']]:
             p = piece(n, (kind,))
             assert p, ('no such ' + kind, b['slug'], n)
-            w[n] = card_of(p) if kind == 'unique' else {'name': n, 'kind': 'Support gem', 'sub': None, 'lines': p['lines']}
+            w[n] = card_of(p) if kind == 'unique' else {'name': n, 'kind': 'Support gem', 'sub': None, 'req': HEADS.get(p['id']), 'lines': p['lines']}
             assert w[n]['lines'], ('no wording for', n)
         for n in y.get('keystones', []):
             w[n] = {'name': n, 'kind': 'Keystone passive', 'sub': None, 'lines': piece(n, ('passive_keystone',))['lines']}
@@ -1270,7 +1274,7 @@ def make_builds():
             assert [r['name'] for r in top['rows']] == [x['name'] for x in job['steps'] if not (x.get('late') and (x.get('key') or x['slot']) not in job['levels']['65']['items'])], ('run run-build-trees.sh again', b['slug'])
             b['own'] = {'skill': job['skill'], 'full': full_part({'slug': b['slug'], 'name': job['skill'], 'class': b['cls']}, w, top['startNode'], {x['id']: x for x in top.get('classNodes') or []}, ('builds',), 'builds'), 'words': w, 'gearTrade': {}, 'holds': {}}
             for n in b['play']['gems']:
-                w[n] = {'name': n, 'kind': 'Support gem', 'sub': None, 'lines': piece(n, ('support',))['lines']}
+                w[n] = {'name': n, 'kind': 'Support gem', 'sub': None, 'req': HEADS.get(piece(n, ('support',))['id']), 'lines': piece(n, ('support',))['lines']}
             # a gem that moves none of the damage we count is worth having for something else: the page says which those are
             was = {r['name']: r['dps'] / q['dps'] if q['dps'] else 1 for q, r in zip(top['rows'], top['rows'][1:]) if r['kind'] == 'support'}
             b['own']['still'] = [n for n in b['play']['gems'] if abs(was.get(n, 1) - 1) < 0.002]
@@ -1487,7 +1491,7 @@ def make_tried(names):
 def main():
     os.makedirs(os.path.join(ROOT, 'data', 'pages'), exist_ok=True)
     want = sys.argv[1:]
-    all_content = sorted(f[:-5] for f in os.listdir(os.path.join(ROOT, 'content')) if f.endswith('.json') and f not in ('terms.json', *NOT_PAGES))
+    all_content = sorted(f[:-5] for f in os.listdir(os.path.join(ROOT, 'content')) if f.endswith('.json') and f not in ('terms.json', 'gem-heads.json', *NOT_PAGES))
     worked = set()
     for sl in all_content:
         c = J('content', sl + '.json')

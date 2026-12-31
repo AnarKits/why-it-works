@@ -28,6 +28,7 @@ for (const n of all.filter(x => low(x.name) === low(q))) {
   const c = words[n.slug]; hit = true;
   console.log(`${n.name}\n${n.kind}${c && c.sub ? '. ' + c.sub : ''}`);
   if (!c) { console.log('The library has its name and no tooltip.'); continue; }
+  [].concat(c.req || []).forEach(l => console.log('  ' + l));
   (c.lines || []).forEach(l => console.log('  ' + l));
   (c.tabs || []).forEach(([name, lines]) => { console.log(`  [${name}]`); lines.forEach(l => console.log('    ' + l)); });
   const read = reader(T.words, T.skills), terms = new Set();

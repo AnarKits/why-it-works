@@ -165,6 +165,7 @@ it('a support gem is found on its list by tag, opens with the words of the game 
   assert.strictEqual(await P.textContent('#np-name'), 'Searing Flame II'); assert.strictEqual(await P.textContent('#np-kind'), 'Support gem. Fire'); assert.match(await P.textContent('#np-card'), /75% more Magnitude of Ignite inflicted with Supported Skills/);
   assert.ok((await P.evaluate(() => document.querySelector('#np-card .gcard').getBoundingClientRect().left)) < 200, 'with nothing beside it, the card stands at the left');
   for (const id of ['#np-ask', '#np-hatch', '#np-say', '#np-have']) assert.ok(!(await P.isVisible(id)), id + ' is not for a gem'); assert.strictEqual(await P.getAttribute('#np-back', 'href'), 'supports.html#all-supports');
+  await P.goto(base + 'supports.html'); await P.goto(base + 'name.html#brutality-ii'); await P.waitForSelector('#np-card .gcard'); assert.match(await P.textContent('#np-used'), /helps \d+ skills/, 'a gem a worked page uses says where'); assert.strictEqual(await P.textContent('#np-card .gl-prop'), 'Cost Multiplier: 120%', 'and what stands above its lines');
   await P.goto(base + 'items.html'); await P.goto(base + 'name.html#abyssus'); await P.waitForSelector('#np-card .gcard'); assert.ok(!(await P.evaluate(() => !!document.querySelector('script[src*="names-words-support"]'))), 'an item does not wait for the gems\' words');
   await P.fill('#q', 'searing fl'); await P.waitForSelector('#q-list li a'); assert.match(await P.textContent('#q-list'), /Searing Flame/);
   assert.deepStrictEqual(v.wrong, []); await v.end();
