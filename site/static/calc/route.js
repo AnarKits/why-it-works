@@ -14,7 +14,7 @@
 (function (root) {
   'use strict';
   const BOSSES = /against (Rare (and|or) )?Unique Enem|Rare or Unique Enemy is in your Presence/i, FULL = /while not on Low Mana|taken from Mana before Life/; // lines that hold for part of the play only: beside a boss, and while there is Mana left
-  const REACH = 16, AGAIN = 10, SAFE = 0.9, MORE = 0.35, NEED = 0.008, MOST = 0.35, IDLE = 0.015;
+  const REACH = 16, AGAIN = 10, SAFE = 0.9, MORE = 0.35, NEED = 0.008, MOST = 0.35, IDLE = 0.015, HITS = [12, 6], STEEP = 2;
   const STUN = /Stun Buildup|Stun Threshold of|Daze|Knockback|Immobilisation/, STUNS = /mace|quarterstaff|talisman|shield|sword/, BESIDE = /Curse|Aura|Buff|Presence|Herald|Barrier|Offering|Companion|(?<!Energy )Shield|Guard|Mark|Spirit|Warcr/; // big or slow weapons can live off a stun. For the rest those words do nothing, and between two equals the other goes first
   // web: the passives by number. ask: the engine. mark: a passive as the engine is told of it. truly: what can be survived. zero, frail: the same character with none taken, and how near one hit comes to killing it (0 to 1)
   root.WIW_ROUTE = function ({ web, ask, mark, truly, list, on, asks, kept, weapon, zero, frail, points, lens, known = new Map(), stray: given, steady = f => f.d, dries = () => false, mods = [], memo = {}, alone = false, lasts = 0, safe = null }) {
@@ -35,7 +35,7 @@
     const less = (ids, k) => ids.reduce((n, i) => n + (part.has(i) ? part.get(i)[k] : 0), 0), hits = f => 0.5 * ln(f.d / Math.max(1e-9, zero.d)) + 0.5 * ln(steady(f) / Math.max(1e-9, steady(zero)));
     function worth(f, ids) {
       if (!f || f.err) return -1e9; const a = ln(truly(f) / truly(zero)) - ids.reduce((n, i) => n + (beside.get(i) || 0), 0) - less(ids, 1), d = hits(f) - less(ids, 0); if (lens === 'a') return a + 0.1 * d;
-      if (safe && lasts > 0) { const risk = x => Math.log(1 + Math.pow(safe.x0 / x, safe.B)); return d + risk(lasts) - risk(lasts * Math.exp(a)) - IDLE * ids.filter(idle).length; } // the trial: one smooth discount for how near a hit comes to killing you
+      if (safe && lasts > 0) { const risk = x => Math.log(1 + Math.pow(safe.x0 / x, safe.B)); return d + risk(lasts) - risk(lasts * Math.exp(a)) - IDLE * ids.filter(idle).length; } // one smooth discount for how near a hit comes to killing you: nothing where you are safe, and as much as damage where you last about as many hits as count as safe
       return d + (a < enough ? SAFE * a : SAFE * enough + MORE * (a - enough)) - IDLE * ids.filter(idle).length;
     }
     const key = l => l.slice().sort((a, b) => a - b).join();
@@ -93,6 +93,9 @@
     const h = have.slice(), out = new Map(); ids.forEach(i => { let k = main - 1, most = 0; for (const want of [need, later]) if (want && !most) [0, 1, 2].forEach(j => { if (want[j] - h[j] > most + 0.5) { most = want[j] - h[j]; k = j; } }); h[k] += 5; out.set(i, k + 1); }); return out;
   };
   // as much of a list as hangs on to what is held, from the front, up to so many
+  // how many ordinary hits of a boss of your level count as safe, and how fast the worry grows below that. Both are our judgement, not the game's: at arm's length you are hit all the time,
+  // from a distance most of it should be dead before it arrives, and what gets through must only not kill outright. A build without tags of its own takes those of its skill
+  root.WIW_ROUTE.safe = function (x, all) { const t = x.tags || (Object.values(all || {}).find(o => o.tags && o.name === x.name) || {}).tags || []; return { x0: t.includes('Melee') && !t.includes('Totem') ? HITS[0] : HITS[1], B: STEEP }; };
   root.WIW_ROUTE.fit = function (web, list, have, ids, total) {
     const l = ids.filter(i => web.has(i)), got = new Set(have), out = have.slice(), by = new Map(l.map(i => [i, []])); web.forEach(n => { if (n.start) got.add(n.id); n.l.forEach(k => { if (by.has(k)) by.get(k).push(n.id); if (by.has(n.id)) by.get(n.id).push(k); }); });
     for (let more = true; more && out.length < total;) { more = false; for (const i of l) if (out.length < total && !got.has(i) && by.get(i).some(k => got.has(k))) { got.add(i); out.push(i); more = true; } } return out;

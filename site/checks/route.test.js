@@ -46,6 +46,13 @@ test('the nearer a hit comes to killing you, the more goes into staying alive', 
   assert.strictEqual(await first(0), 'A B'); assert.match(await first(1), /C/);
 });
 
+test('staying alive counts for more the fewer hits you last, and for more in a fight at arm\'s length', async () => {
+  const T = { start: [['A', 'C'], 0, 0], A: [['B'], 8, 0], B: [[], 8, 0], C: [['D'], 0, 10], D: [[], 0, 10] }, first = async (lasts, safe) => { const t = tree(T, { lasts, safe, points: 20 }); return t.names((await t.S.grow([], 2)).ids); };
+  const near = globalThis.WIW_ROUTE.safe({ tags: ['Attack', 'Melee', 'Strike'] }), far = globalThis.WIW_ROUTE.safe({ tags: ['Spell', 'Projectile'] }), totem = globalThis.WIW_ROUTE.safe({ tags: ['Melee', 'Totem'] }), build = globalThis.WIW_ROUTE.safe({ name: 'Rake' }, { rake: { name: 'Rake', tags: ['Melee'] } });
+  assert.ok(near.x0 > far.x0); assert.deepStrictEqual(totem, far); assert.deepStrictEqual(build, near);
+  assert.strictEqual(await first(30, near), 'A B'); assert.match(await first(5, near), /C/); assert.match(await first(9, near), /C/); assert.strictEqual(await first(9, far), 'A B'); assert.match(await first(3, far), /C/);
+});
+
 test('damage that empties your Mana counts for less than damage you can keep up', async () => {
   const T = { start: [['A', 'B'], 0, 0], A: [[], 30, 0], B: [[], 20, 0] }, first = async steady => { const t = tree(T, { steady }); return t.names((await t.S.grow([], 1)).ids); };
   assert.strictEqual(await first(f => f.d), 'A'); assert.strictEqual(await first(f => (f.d > 125 ? 80 : f.d)), 'B');
