@@ -98,6 +98,11 @@ def tree(slug):
 def pick(n, b): return f"{n['id']}:{next(i for i, o in enumerate(n['o'], 1) if any(o[0] == p['name'] for p in b['parts']))}" if n.get('o') else str(n['id'])  # a passive that asks: the choice the build is named for
 
 
+def ordered(slug, ids):  # the tree in the order to take it, once tools/gold-line.mjs --order has worked that out
+    f = ROOT + '/data/build-orders.json'; o = json.load(open(f)).get(slug) if os.path.exists(f) else None
+    return o if o and sorted(o) == sorted(ids) else ids
+
+
 def join():
     others, M, out = J('data', 'others.json'), J('data', 'tree-map.json'), {}  # read only
     for slug, c in COUNTS.items():
@@ -119,7 +124,7 @@ def join():
         for h in c['hits']:
             P = Pob({**job, 'id': slug + '-hit', 'k': h['k']}); c.get('far') and P.ask(cmd='distance', tenths=61); hits.append({**h, 'd': P.ask(cmd='eval', sets=[asked(a)])[0]['d']}); P.end()
         out[slug]['start'] = {'name': skill, 'type': c['type'], 'cls': b['cls'], 'weapon': (others.get(c['like']) or J('data', 'calc.json')[c['like']])['weapon'], 'job': {**job, 'id': key}, 'far': bool(c.get('far')), 'time': 0, 'picks': 0, 'holds': 0, 'speed': 1,
-                       'sets': {'none': [], 'steps': [], 'hard': asked(a), 'tough': asked(t)}, 'rate': {'kind': 'hit', 'reach': 0, 'moving': 0, 'cooldown': 0, 'lasts': 0, 'carries': None, 'also': [], 'needs': [], 'floor': False, 'skip': 'est'},
+                       'sets': {'none': [], 'steps': [], 'hard': ordered(slug, asked(a)), 'tough': asked(t)}, 'rate': {'kind': 'hit', 'reach': 0, 'moving': 0, 'cooldown': 0, 'lasts': 0, 'carries': None, 'also': [], 'needs': [], 'floor': False, 'skip': 'est'},
                        'est': {'own': True, 'hits': hits, 'hard': b['name'], 'tough': b['name'], 'base': job['levels']['65']['items'].get('Weapon 1', '\n\n').split('\n')[2]}}
     json.dump(out, open(ROOT + '/data/build-starts.json', 'w', encoding='utf8'), separators=(',', ':'), ensure_ascii=False)
     for s, x in out.items(): print(s, x['skill'], x['bare'], '->', x['d'], 'alive', x['alive'], x['gems'])

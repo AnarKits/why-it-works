@@ -3,7 +3,7 @@
   each stretch of it is judged at the level its points come at, with plain gear and a boss of that level, exactly as the calculator opens the skill (choose, in calc.js),
   and nothing taken earlier is given back. The page starts from it and bends it to what is really worn (route.js, path.js).
 
-  node site/build.js first. node tools/gold-line.mjs --part 0/4 <out.json> [slug,slug]  (carries on where it stopped)   |   node tools/gold-line.mjs --join <out.json> ...
+  node site/build.js first. node tools/gold-line.mjs --part 0/4 <out.json> [slug,slug]  (carries on where it stopped)   |   node tools/gold-line.mjs --join <out.json> ...   |   node tools/gold-line.mjs --order [slug,slug]
   Run it after a change of route.js, of the engine or of the finished trees.
 */
 import { createRequire } from 'module'; import { spawn } from 'child_process'; import { createInterface } from 'readline'; import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url'; import { start, unpack } from '../site/static/calc/engine.mjs';
@@ -26,10 +26,11 @@ async function open(x, lvl) {
   const web = new Map((await e.ask({ cmd: 'tree' })).nodes.map(n => [n.id, n])), taken = (await e.ask({ cmd: 'about', set: [] })).taken || {}, p = Math.max(0, ...KINDS.map(k => (taken[k] && taken[k].most ? taken[k].hit / taken[k].most : 0))), turn = zero.ri > zero.rs && zero.ri > zero.rd ? 3 : zero.rd > zero.rs ? 2 : 1;
   const mark = i => (web.get(i).attr ? i + ':' + turn : i), truly = f => RATE.plan(x, f).live, kept = new Set(x.sets.hard.concat(x.sets.tough).map(plain).filter(i => web.has(i))), known = new Map(), memo = {}, alone = !list((await e.ask({ cmd: 'runs', list: true, set: [] })).own).length;
   const route = stray => globalThis.WIW_ROUTE({ web, ask: e.ask, mark, truly, list, on: () => true, asks: ASKS, kept, weapon: x.weapon, zero, frail: Math.max(0, Math.min(1, (p - 0.05) * 10)), points: pointsAt(lvl), lens: 'd', known, stray, steady: f => (RATE.alone(x) ? f.d : RATE.held(RATE.plan(x, f), 20, lvl)), dries: f => !RATE.alone(x) && (RATE.plan(x, f).dry || 20) < 20, mods: on.lines, memo, alone });
-  return { zero, truly, mark, kept, turn, isAttr: i => web.get(i).attr, end: e.end, near: route(), free: route(0.97) };
+  return { web, ask: e.ask, zero, truly, mark, kept, turn, isAttr: i => web.get(i).attr, end: e.end, near: route(), free: route(0.97) };
 }
 if (how === '--part') {
   const [k, of] = rest[0].split('/').map(Number), out = rest[1], got = fs.existsSync(out) ? JSON.parse(fs.readFileSync(out, 'utf8')) : {}, all = JSON.parse(fs.readFileSync(path.join(OUT, 'skills.json'), 'utf8')), some = rest[2] ? rest[2].split(',') : Object.keys(all);
+  const before = fs.existsSync(FILE) ? JSON.parse(fs.readFileSync(FILE, 'utf8')) : {}; // the line there was, to set the new one beside
   for (const slug of some.filter((_, i) => i % of === k)) {
     if (got[slug]) continue; const x = all[slug], t = Date.now(), full = new Set(x.sets.hard.map(plain)); let lines = [{ ids: [], sum: 0, by: {}, att: {} }], last, ahead = null;
     // besides the two best, some lines are planned from their end: the best tree at a later level first, and then the order to take it in. to: that tree, by: the step it is full at
@@ -55,9 +56,44 @@ if (how === '--part') {
     // its travel passives, stretch by stretch: the sums had all of them on the skill's own attribute
     const given = new Map(), end = lines[0]; const bare = l => { const v = end.att[l].slice(); v[last.turn - 1] -= 5 * end.ids.slice(0, pointsAt(l)).filter(last.isAttr).length; return v; };
     for (const [z, l] of AT.entries()) { const v = end.att[l], so = end.ids.slice(0, pointsAt(l)).filter(last.isAttr), old = so.filter(i => given.has(i)), have = v.slice(0, 3); have[last.turn - 1] -= 5 * so.length; old.forEach(i => { have[given.get(i) - 1] += 5; }); globalThis.WIW_ROUTE.spread(so.filter(i => !given.has(i)), last.turn, have, v.slice(3), have.map((h, j) => Math.max(...AT.slice(z).map(m => { const u = bare(m); return h + u[j + 3] - u[j] - (h - bare(l)[j]); })))).forEach((k, i) => given.set(i, k)); }
-    got[slug] = { ids: end.ids.map(i => (given.has(i) ? i + ':' + given.get(i) : i)), by: end.by }; fs.writeFileSync(out, JSON.stringify(got)); const under = Object.entries(end.by).filter(([, v]) => v[4] < v[5] - 0.03).map(([l]) => l); if (under.length) console.log(slug, 'is below the finished tree\'s own order at', under.join()); console.log(slug, Math.round((Date.now() - t) / 1000) + ' s', Object.entries(lines[0].by).map(([l, v]) => `${l}: x${v[0].toFixed(2)}/${v[1].toFixed(2)}`).join('  '));
+    // the figures that go out are summed once more, on the very points and attributes that go out, and beside them the finished tree's own first points
+    const ids = end.ids.map(i => (given.has(i) ? i + ':' + given.get(i) : i)), by = {};
+    for (const l of AT) { const s = await open(x, l), n = pointsAt(l), mine = ids.slice(0, n), old = x.sets.hard.slice(0, n).map(String), was = (before[slug] || []).slice(0, n), [f, g, h] = await s.ask({ cmd: 'eval', sets: [mine, old, was] }); if (f.err) throw Error(slug + ' at ' + l + ': ' + f.err); await s.near.sums([[]]); by[l] = [f.d / s.zero.d, s.truly(f) / s.truly(s.zero), g.err ? 0 : g.d / s.zero.d, g.err ? 0 : s.truly(g) / s.truly(s.zero), s.near.worth(f, mine.map(plain)), s.near.worth(g, old.map(plain)), was.length && !h.err ? s.near.worth(h, was.map(plain)) : 0].map(v => Math.round(v * 1000) / 1000); s.end(); }
+    end.by = by; got[slug] = { ids, by }; fs.writeFileSync(out, JSON.stringify(got)); const under = Object.entries(end.by).filter(([, v]) => v[4] < v[5] - 0.03).map(([l]) => l); if (under.length) console.log(slug, 'is below the finished tree\'s own order at', under.join()); console.log(slug, Math.round((Date.now() - t) / 1000) + ' s', Object.entries(lines[0].by).map(([l, v]) => `${l}: x${v[0].toFixed(2)}/${v[1].toFixed(2)}`).join('  '));
   }
   process.exit(0);
+} else if (how === '--prove') {
+  // the proof: with so few points that every tree there is can be summed, how near does the search come to the best of them? node tools/gold-line.mjs --prove <out.json> [slug,slug] [most trees]
+  const out = rest[0], got = fs.existsSync(out) ? JSON.parse(fs.readFileSync(out, 'utf8')) : {}, all = JSON.parse(fs.readFileSync(path.join(OUT, 'skills.json'), 'utf8')), lines = JSON.parse(fs.readFileSync(FILE, 'utf8')), MOST = +rest[2] || 6000, key = l => l.slice().sort((a, b) => a - b).join();
+  for (const slug of rest[1] ? rest[1].split(',') : JSON.parse(fs.readFileSync(path.join(ROOT, 'tools', 'gold-test-set.json'), 'utf8'))) {
+    if (got[slug]) continue; const x = all[slug], t = Date.now(); let s = await open(x, 12), R = s.free, layers = [new Map([['', []]])];
+    // every tree of 1, 2, 3 ... points that hangs on to the start
+    for (let total = 1; ; ) { const next = new Map(); for (const ids of layers[layers.length - 1].values()) { const has = new Set(ids); for (const i of R.start.concat(ids)) for (const k of R.around(i)) if (!has.has(k)) { const l = ids.concat(k), q = key(l); if (!next.has(q)) next.set(q, l); } } total += next.size; if (total > MOST || layers.length > 11) break; layers.push(next); }
+    const k = layers.length - 1; s.end(); s = await open(x, Math.max(2, k + 1)); R = s.free; const sets = layers.flatMap(m => Array.from(m.values())), f = await R.sums(sets), w = new Map(sets.map((l, i) => [key(l), R.worth(f[i], l)])), W = l => w.get(key(l));
+    // the best tree of k points, and the best way there: most worth added up over every point on the way
+    const area = new Map([['', 0]]); for (let n = 1; n <= k; n++) for (const [q, l] of layers[n]) { let best = -1e9; for (const i of l) { const p = key(l.filter(j => j !== i)); if (area.has(p)) best = Math.max(best, area.get(p)); } area.set(q, best + w.get(q)); }
+    const ends = Array.from(layers[k].values()), bestEnd = Math.max(...ends.map(W)), bestWay = Math.max(...ends.map(l => area.get(key(l)))), way = l => l.reduce((a, _, i) => a + W(l.slice(0, i + 1)), 0);
+    const g = await R.grow([], k), mine = await R.sorted([], g.ids), m = await R.mend(g, [], k, 3, 3, 700), mended = await R.sorted([], m.ids), pub = lines[slug].slice(0, k).map(plain);
+    // the plainest rival: always the one next passive that adds most
+    const one = []; for (let n = 0; n < k; n++) { const has = new Set(one); let b = null; for (const i of R.start.concat(one)) for (const j of R.around(i)) if (!has.has(j) && (!b || W(one.concat(j)) > W(one.concat(b)))) b = j; one.push(b); }
+    if (process.env.WIW_SHOW) { const web = s.web, nm = l => l.map((i, j) => `${web.get(i).n}${web.get(i).attr ? '*' : ''}${s.kept.has(i) ? '' : '!'} ${W(l.slice(0, j + 1)).toFixed(3)}`).join(' > '), top = ends.slice().sort((a, b) => area.get(key(b)) - area.get(key(a)))[0], back = []; for (let l = top; l.length;) { const i = l.slice().sort((p, q) => (area.get(key(l.filter(j => j !== q))) ?? -1e9) - (area.get(key(l.filter(j => j !== p))) ?? -1e9))[0]; back.unshift(i); l = l.filter(j => j !== i); } console.log('BEST', nm(back)); console.log('GROW', nm(mine)); console.log('STEP', nm(one)); }
+    const r = v => Math.round(v * 1000) / 1000, inSet = l => w.has(key(l));
+    got[slug] = { points: k, trees: sets.length, bestEnd: r(bestEnd), bestWay: r(bestWay), grow: [r(W(mine)), r(way(mine))], mend: [r(W(mended)), r(way(mended))], line: inSet(pub) ? [r(W(pub)), r(way(pub))] : null, step: [r(W(one)), r(way(one))] };
+    fs.writeFileSync(out, JSON.stringify(got)); console.log(slug, JSON.stringify(got[slug]), Math.round((Date.now() - t) / 1000) + ' s'); s.end();
+  }
+  process.exit(0);
+} else if (how === '--beside') {
+  // two sets of lines beside each other, summed the same way: at the end of each stretch, and on average over every point of it. node tools/gold-line.mjs --beside <new.json,...> <out.json> [old.json,...]
+  const read = l => Object.assign({}, ...l.split(',').map(f => { const d = JSON.parse(fs.readFileSync(f, 'utf8')); return Object.fromEntries(Object.entries(d).map(([s, o]) => [s, o.ids || o])); })), A = read(rest[0]), B = rest[2] ? read(rest[2]) : JSON.parse(fs.readFileSync(FILE, 'utf8')), all = JSON.parse(fs.readFileSync(path.join(OUT, 'skills.json'), 'utf8')), out = rest[1], got = fs.existsSync(out) ? JSON.parse(fs.readFileSync(out, 'utf8')) : {};
+  for (const slug of Object.keys(A)) { if (got[slug] || !B[slug]) continue; const by = {}; let from = 0;
+    for (const l of AT) { const s = await open(x(slug), l), n = pointsAt(l); await s.near.sums([[]]); const row = []; for (const ids of [A[slug], B[slug]]) { const sets = []; for (let k = from + 1; k <= n; k++) sets.push(ids.slice(0, k).map(String)); const f = []; for (let i = 0; i < sets.length; i += 24) f.push(...await s.ask({ cmd: 'eval', sets: sets.slice(i, i + 24) })); const w = f.map((g, i) => s.near.worth(g, sets[i].map(plain))), e = f[f.length - 1]; row.push(w[w.length - 1], w.reduce((a, b) => a + b, 0) / w.length, e.d / s.zero.d, s.truly(e) / s.truly(s.zero)); } by[l] = row.map(v => Math.round(v * 1000) / 1000); from = n; s.end(); }
+    got[slug] = by; fs.writeFileSync(out, JSON.stringify(got)); console.log(slug, AT.map(l => `${l}: ${(by[l][0] - by[l][4] >= 0 ? '+' : '') + (by[l][0] - by[l][4]).toFixed(2)}/${(by[l][1] - by[l][5] >= 0 ? '+' : '') + (by[l][1] - by[l][5]).toFixed(2)}`).join('  ')); }
+  process.exit(0); function x(s) { return all[s]; }
+} else if (how === '--order') {
+  // a build counted on a tree of its own has that tree as a heap: here it is put in the order to take it, best road first, so that it can be walked and compared (tools/calc/build-starts.py --join reads the file)
+  const f = path.join(ROOT, 'data', 'build-orders.json'), got = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : {}, all = JSON.parse(fs.readFileSync(path.join(OUT, 'skills.json'), 'utf8'));
+  for (const slug of rest[0] ? rest[0].split(',') : Object.keys(all).filter(s => all[s].est && all[s].est.own)) { const x = all[slug], s = await open(x, 64), at = new Map(x.sets.hard.map(i => [plain(i), i])), ids = await s.near.sorted([], x.sets.hard.map(plain)); s.end(); if (ids.length !== at.size) throw Error(slug + ': not every point came along'); got[slug] = ids.map(i => at.get(i)); console.log(slug, ids.length); }
+  fs.writeFileSync(f, JSON.stringify(got) + '\n'); process.exit(0);
 } else if (how === '--join') {
   const got = Object.assign(fs.existsSync(FILE) ? JSON.parse(fs.readFileSync(FILE, 'utf8')) : {}, ...rest.map(f => Object.fromEntries(Object.entries(JSON.parse(fs.readFileSync(f, 'utf8'))).map(([s, o]) => [s, o.ids])))), all = Object.keys(JSON.parse(fs.readFileSync(path.join(OUT, 'skills.json'), 'utf8'))), none = all.filter(s => !got[s]); if (none.length) throw Error('no line for ' + none.join(', '));
   fs.writeFileSync(FILE, '{\n' + all.sort().map(s => JSON.stringify(s) + ':' + JSON.stringify(got[s])).join(',\n') + '\n}\n'); console.log(all.length, 'lines');

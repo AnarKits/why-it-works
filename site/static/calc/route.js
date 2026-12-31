@@ -3,7 +3,8 @@
   tools/gold-line.mjs uses the same file to work out each skill's line through the campaign beforehand, so the two can never disagree about what is good.
 
   Every step is a real sum of Path of Building's: nothing is added up from single passives. It
-    1. walks out from what you hold, up to 16 points away, and tries every named passive it can reach, and every small one next to you;
+    1. walks out from what you hold, up to 16 points away, and tries every named passive it can reach, and every small one next to you. Where two roads are as short as each other it
+       walks the one through passives that do something for you, and a longer road through such passives is tried beside the shortest one;
     2. takes the road that is worth most for each of its points, and looks again from there;
     3. pulls up the branches that earn least, grows them again, and keeps the change only where the whole is better.
   Worth is damage and staying alive together. Damage is half what the skill does at once, and half what it keeps up over 20 seconds with your Mana and half a plain Mana Flask. Staying
@@ -39,18 +40,31 @@
     const key = l => l.slice().sort((a, b) => a - b).join();
     async function sums(sets) { await look(); await halve(); const out = [], q = []; sets.forEach((s, i) => { const k = key(s); if (known.has(k)) out[i] = known.get(k); else q.push([i, k, s]); }); for (let i = 0; i < q.length && on(); i += 24) { const some = q.slice(i, i + 24), r = await ask({ cmd: 'eval', sets: some.map(o => o[2].map(mark)) }); asked += some.length; some.forEach((o, j) => { known.set(o[1], r[j]); out[o[0]] = r[j]; }); } return on() ? out : null; }
     // every road out of what is held, as far as the points go
+    // what each passive does all alone, asked once: it says which of two roads of the same length is the better one
+    const lone = memo.lone = memo.lone || new Map();
+    async function alone1(got, left) {
+      const far = new Map(Array.from(got).map(i => [i, 0])), line = Array.from(got), l = []; for (let q = 0; q < line.length; q++) { const i = line[q]; if (far.get(i) >= Math.min(left, REACH)) continue; for (const k of near.get(i) || []) if (!far.has(k) && pool.has(k)) { far.set(k, far.get(i) + 1); line.push(k); if (!lone.has(k)) l.push(k); } }
+      if (!l.length) return; const r = await sums(l.map(k => [k])); if (!r) return; const w0 = worth(zero, []); l.forEach((k, i) => lone.set(k, Math.max(0, worth(r[i], [k]) - w0)));
+    }
     function roads(got, left, only, reach) {
-      const back = new Map(), line = Array.from(got), far = new Map(line.map(i => [i, 0])), out = [];
-      for (let q = 0; q < line.length; q++) { const i = line[q]; if (far.get(i) >= Math.min(left, reach || REACH)) continue; for (const k of near.get(i) || []) { if (far.has(k) || !(only || pool).has(k)) continue; far.set(k, far.get(i) + 1); back.set(k, i); line.push(k); if (!web.get(k).attr && (named(k) || far.get(k) === 1)) { const way = []; for (let j = k; back.has(j); j = back.get(j)) way.unshift(j); out.push({ k, way }); } } } return out;
+      const back = new Map(), line = Array.from(got), far = new Map(line.map(i => [i, 0])), sum = new Map(line.map(i => [i, 0])), out = [];
+      for (let q = 0; q < line.length; q++) { const i = line[q]; if (far.get(i) >= Math.min(left, reach || REACH)) continue; for (const k of near.get(i) || []) { if (!(only || pool).has(k)) continue; const v = sum.get(i) + (lone.get(k) || 0); if (!far.has(k)) { far.set(k, far.get(i) + 1); sum.set(k, v); back.set(k, i); line.push(k); } else if (far.get(k) === far.get(i) + 1 && v > sum.get(k) + 1e-9) { sum.set(k, v); back.set(k, i); } } }
+      const ways = b => k => { const way = []; for (let j = k; b.has(j); j = b.get(j)) way.unshift(j); return way; }, short = ways(back);
+      for (const k of line) if (back.has(k) && !web.get(k).attr && (named(k) || far.get(k) === 1)) out.push({ k, id: k + '', way: short(k) });
+      // and the road that is not the shortest but runs through passives worth having: a step costs less the nearer it comes to the best step there is from here
+      let rate = 0; for (const i of got) for (const k of near.get(i) || []) if (!got.has(k) && (only || pool).has(k)) rate = Math.max(rate, lone.get(k) || 0); if (only || rate < 1e-3) return out;
+      const cost = new Map(Array.from(got).map(i => [i, 0])), hops = new Map(cost), b2 = new Map(), open = new Set(got), done = new Set(), most = Math.min(left, reach || REACH);
+      while (open.size) { let i = null; for (const j of open) if (i === null || cost.get(j) < cost.get(i)) i = j; open.delete(i); done.add(i); if (hops.get(i) >= most) continue; for (const k of near.get(i) || []) { if (done.has(k) || !pool.has(k)) continue; const c = cost.get(i) + Math.max(0.05, 1 - (lone.get(k) || 0) / rate); if (!cost.has(k) || c < cost.get(k) - 1e-9) { cost.set(k, c); hops.set(k, hops.get(i) + 1); b2.set(k, i); open.add(k); } } }
+      const long = ways(b2); for (const k of done) if (b2.has(k) && named(k) && !web.get(k).attr && far.has(k) && hops.get(k) > far.get(k)) out.push({ k, id: k + '+', way: long(k) }); return out;
     }
     // from have to so many points in all. only: nothing but these, to put them in order. not: places not to head for. stop: when to be content with what there is
     async function grow(have, total, only, seen, stop, not) {
       const ids = have.slice(), got = new Set(start.concat(have)), old = new Map(), one = await sums([ids]); if (!one) return null; let f = one[0], w = worth(f, ids);
       while (ids.length < total && !(asked >= stop)) {
-        let l = roads(got, total - ids.length, only).filter(o => !not || !not.has(o.k)); if (!l.length && only) l = roads(got, total - ids.length, only, total); if (!l.length) break; // a set tree may start with a long walk
-        const guess = o => old.get(o.k) / o.way.length, some = l.filter(o => !old.has(o.k)).concat(l.filter(o => old.has(o.k)).sort((p, q) => guess(q) - guess(p)).slice(0, AGAIN)); // an old answer is good enough to say which few are worth asking again
+        await alone1(got, total - ids.length); let l = roads(got, total - ids.length, only).filter(o => !not || !not.has(o.k)); if (!l.length && only) l = roads(got, total - ids.length, only, total); if (!l.length) break; // a set tree may start with a long walk
+        const guess = o => old.get(o.id) / o.way.length, some = l.filter(o => !old.has(o.id)).concat(l.filter(o => old.has(o.id)).sort((p, q) => guess(q) - guess(p)).slice(0, AGAIN)); // an old answer is good enough to say which few are worth asking again
         const r = await sums(some.map(o => ids.concat(o.way))); if (!r) return null; let best = null;
-        some.forEach((o, i) => { const v = (worth(r[i], ids.concat(o.way)) - w) * (o.way.every(k => kept.has(k)) ? 1 : stray); old.set(o.k, v); if ((only && !(only === kept) || v > 3e-4) && v > -1e6 && (!best || v / o.way.length > best.v / best.o.way.length)) best = { o, v, f: r[i] }; });
+        some.forEach((o, i) => { const v = (worth(r[i], ids.concat(o.way)) - w) * (o.way.every(k => kept.has(k)) ? 1 : stray); old.set(o.id, v); if ((only && !(only === kept) || v > 3e-4) && v > -1e6 && (!best || v / o.way.length > best.v / best.o.way.length)) best = { o, v, f: r[i] }; });
         if (!best) { const t = l.filter(o => kept.has(o.k) && named(o.k)).sort((p, q) => p.way.length - q.way.length)[0]; if (!t) break; best = { o: t, f: (await sums([ids.concat(t.way)]) || [])[0] }; if (!best.f) return null; } // nothing we can count: on towards the finished tree
         best.o.way.forEach(i => { got.add(i); ids.push(i); }); if (!best.f.err) f = best.f; w = worth(f, ids); if (seen) seen(ids);
       }
@@ -69,9 +83,9 @@
       return best;
     }
     // the same passives, best first, after those you have
-    async function sorted(have, ids) { const had = new Set(have), rest = ids.filter(i => !had.has(i)); if (!rest.length) return have.slice(); const g = await grow(have, have.length + rest.length, new Set(rest)); if (!g) return null; const got = new Set(g.ids); return g.ids.concat(rest.filter(i => !got.has(i))); }
+    async function sorted(have, ids) { const had = new Set(have), rest = ids.filter(i => !had.has(i)); if (!rest.length) return have.slice(); const g = await grow(have, have.length + rest.length, new Set(rest)); if (!g) return null; const all = root.WIW_ROUTE.fit(web, list, g.ids, rest, have.length + rest.length), got = new Set(all); return all.concat(rest.filter(i => !got.has(i))); } // what no road asked for (an attribute at the end of a branch) still goes where it hangs on
     const fit = (have, ids, total) => root.WIW_ROUTE.fit(web, list, have, ids.filter(i => pool.has(i)), total);
-    return { grow, mend, sorted, fit, sums, worth, named, plain, asked: () => asked };
+    return { grow, mend, sorted, fit, sums, worth, named, plain, asked: () => asked, around: i => (pool.has(i) || start.includes(i) ? Array.from(near.get(i) || []).filter(k => pool.has(k)) : []), start };
   };
   // which attribute each travel passive gives: the one you are shortest of for what you wear and use, and otherwise the skill's own. have, need: Strength, Dexterity and Intelligence. later: what will be asked further on, once today's is met
   root.WIW_ROUTE.spread = function (ids, main, have, need, later) {

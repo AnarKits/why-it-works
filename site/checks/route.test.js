@@ -17,6 +17,18 @@ test('it looks past a poor first step to the better road', async () => {
   assert.strictEqual(t.names((await t.S.grow([], 4)).ids), 'b c d B');
 });
 
+test('of two roads as short as each other, the one through passives worth having is walked', async () => {
+  // x and y do nothing, p and q add damage, and both pairs lead to Big in three points
+  const T = { start: [['x', 'p'], 0, 0], x: [['y'], 0, 0], y: [['Big'], 0, 0], p: [['q'], 5, 0], q: [['Big'], 5, 0], Big: [[], 30, 0] };
+  for (const turn of [0, 1]) { const U = turn ? Object.fromEntries(Object.entries(T).reverse()) : T, t = tree(U); assert.strictEqual(t.names((await t.S.grow([], 3)).ids), 'p q Big'); }
+});
+
+test('a road one point longer through passives worth having beats the shortest road through nothing', async () => {
+  // the short road gives 10 for each point, the long one 11, and a first step alone only 5
+  const T = { start: [['x', 'p'], 0, 0], x: [['y'], 0, 0], y: [['Big'], 0, 0], p: [['q'], 5, 0], q: [['r'], 5, 0], r: [['Big'], 5, 0], Big: [[], 30, 0] }, t = tree(T);
+  assert.strictEqual(t.names((await t.S.grow([], 4)).ids), 'p q r Big');
+});
+
 test('a branch that turns out poor is pulled up again, and what you have already taken never is', async () => {
   // the short road is better for each point, and leaves one too few for the long one
   const T = { start: [['a', 'b'], 0, 0], a: [['A'], 0, 0], A: [[], 14, 0], b: [['c'], 1, 0], c: [['d'], 1, 0], d: [['B'], 1, 0], B: [['C'], 22, 0], C: [[], 22, 0] }, t = tree(T);
