@@ -72,10 +72,10 @@ for nm in ['Snakepit',"Doedre's Tenure",'Crown of the Victor']:
     x=piece(nm,('unique',)); W[nm]=[f"Unique {x['base']}, level {x['level']}",x['lines']]+([None,1] if nm=='Snakepit' else [])
 for nm in ['Elemental Force','Breath of Ice','Potent Incantation','Practiced Signs','Efficient Casting','Raw Power']:
     x=piece(nm,('passive_notable',)); W[nm]=['Notable passive',x['lines']]
-K=json.load(open(f'{S}/sources/repoe-keywords.json'))
-def clean(s): return re.sub(r'\[([^\]|]*)\|([^\]]*)\]',r'\2',s).replace('[','').replace(']','').replace('\r','')
-for key,nm in [('ElementalInfusion','Infusion'),('Remnant','Remnant')]:
-    W[nm]=['What the game calls '+('an ' if nm[0] in 'AEIOU' else 'a ')+nm,[p for p in clean(K[key]['definition']).split('\n') if p.strip()]]
+# the game's own explanations: Path of Building's, as tools/terms.py writes them (until 31 Dec 2026 this read RePoE's export; the wording is the same)
+K=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','content','terms.json')))['terms']
+for key,nm in [('Elemental Infusions','Infusion'),('Remnants','Remnant')]:
+    W[nm]=['What the game calls '+('an ' if nm[0] in 'AEIOU' else 'a ')+nm,K[key]]
 for k,v in W.items(): print(k,'|',v[0],'|',json.dumps(v[1])[:150])
 open(f'{S}/concept5/data.js','w').write('const LV='+json.dumps(LV,separators=(',',':'))+';\nconst TREE='+json.dumps(TREE,separators=(',',':'),ensure_ascii=False)+';\nconst WORDS='+json.dumps(W,separators=(',',':'),ensure_ascii=False)+';\n')
 import os; print(os.path.getsize(f'{S}/concept5/data.js'))

@@ -2288,8 +2288,17 @@
 "Modifiers and Debuffs that affect the enemy's ability to mitigate damage (such as Shock) can affect the damage the enemy takes from Poison, but any such modifiers that specifically apply to Hit damage (such as Penetration) do not affect Poison damage."
 ],
 "Possessed": [
-"A Possessed monster is a Rare or Unique monster that has had an Azmeri Spirit enter and empower them. The possessed monster is empowered by the Spirit and gains bonuses depending on the type of Spirit that possessed them. Occasionally the possessed monster will summon spiritual animals depending on the type of Animal Spirit they represent.",
-"Possessed monsters are more rewarding depending on how many Spirit-Influenced monsters were defeated leading up to possession."
+"Players possessed by Spirits of the Azmeri gain powerful buffs depending on what Spirit Animal has possessed them. Spiritual beasts will occasionally be summoned to aid the player. Players can only be possessed by one Spirit at a time.",
+"Each Spirit Animal has a different special Buff:",
+"Spirit Of The Owl",
+"Spirit Of The Serpent",
+"Spirit Of The Primate",
+"Spirit Of The Bear",
+"Spirit Of The Boar",
+"Spirit Of The Ox",
+"Spirit Of The Wolf",
+"Spirit Of The Stag",
+"Spirit Of The Cat"
 ],
 "Power": [
 "Power is provided to connected Paths by Generator rooms. Powered Paths provide Power to adjacent rooms.",
@@ -3530,7 +3539,7 @@
 "Copper Citadels": "Copper Citadel",
 "Corpse": "Corpses",
 "Corpses": "Corpses",
-"Corrupted": "Corruption",
+"Corrupted": "Corrupted Items",
 "Corrupted Blood": "Corrupted Blood",
 "Corrupted Boss": "Corrupted Boss",
 "Corrupted Items": "Corrupted Items",
@@ -3678,6 +3687,7 @@
 "Fracturing Mirror": "Fracturing Mirrors",
 "Fracturing Mirror Shards": "Fracturing Mirror Shards",
 "Fragment": "Fragment",
+"Fragment of Divinity": "Fragment of Divinity",
 "Fragments": "Fragment",
 "Freeze": "Freeze",
 "Freeze Buildup": "Freeze",
@@ -3905,7 +3915,6 @@
 "Poisoned": "Poison",
 "Poisoning": "Poison",
 "Poisons": "Poison",
-"Possess": "Possessed",
 "Possessed": "Possessed",
 "Power Charge": "Charges",
 "Power Charges": "Charges",
@@ -3931,6 +3940,7 @@
 "Rare and Magic": "Rarity",
 "Rare and Unique": "Rarity",
 "Rare or Unique": "Rarity",
+"Rarity": "Rarity",
 "Rarity of Items": "Item Rarity",
 "Ravenous": "Ravenous",
 "Readied": "Ready Stance",
@@ -4527,6 +4537,7 @@
 "Overwhelming Presence",
 "Pain Offering",
 "Perfect Strike",
+"Plant a seed",
 "Poison Trap",
 "Primal Strikes",
 "Purity of Fire",
@@ -4546,6 +4557,7 @@
 "Shield Throw",
 "Shield Wall",
 "Shield Wave",
+"Shield is lost",
 "Shock and Awe",
 "Shockwave Totem",
 "Shrapnel Trap",
@@ -4560,10 +4572,14 @@
 "Spirit Vessel",
 "Spirit duration",
 "Spirit of Ngamahu",
+"Spirit of Solerai",
+"Spirits summoned",
 "Starborn Onslaught",
 "Storm Caster",
 "Storm Lance",
 "Storm Wave",
+"Storm length",
+"Storm width",
 "Sulphite Grenade",
 "Supercharged Slam",
 "Supporting Fire",
@@ -4576,6 +4592,8 @@
 "War Banner",
 "Wardbound Minions",
 "Weaver's Trap",
-"Withering Presence"
+"Withering Presence",
+"less Stun Threshold",
+"summon a Spirit"
 ]
 }

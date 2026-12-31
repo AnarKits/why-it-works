@@ -4,7 +4,7 @@ Written on 31 December 2026 at the owner's request, so that a new session starts
 
 ## What the project is now
 
-**AnarKit's RespeKit**: a build and levelling calculator for Path of Exile 2. The repository is still called `why-it-works` (the owner may rename it to `respekit` on GitHub). `main` is pushed to directly. GitHub Pages is off until the owner releases the site. A private preview is kept as a Claude artifact titled "AnarKit's RespeKit: preview"; it is updated after each push with `tools/dev/make-preview.py` and only the files that changed.
+**AnarKit's RespeKit**: a build and levelling calculator for Path of Exile 2. The repository is still called `why-it-works` (the owner may rename it to `respekit` on GitHub). A cloud session works on its own branch and its work goes to `main` on the owner's yes. GitHub Pages is off until the owner releases the site. A private preview is kept as a Claude artifact titled "AnarKit's RespeKit: preview"; it is updated after each push with `tools/dev/make-preview.py` and only the files that changed.
 
 The selling point, in the owner's words: the gold line. It must name every per-point upgrade for the skill gem you have equipped, and be right.
 
@@ -40,7 +40,7 @@ How to work with the owner: plain words, the answer first, short replies, critic
 ## State of the work at commit time
 
 - 42 builds on the Builds page, 106 skill pages, 202 gold lines (123 re-made under the survival rule and taken on 31 December).
-- Checks: `tools/check.sh`. At the last full run: 294 site, 49 other, 57 browser, all passed.
+- Checks: `tools/check.sh`. At the last full run: 298 site, 49 other, 59 browser, all passed.
 - Touch was only ever simulated. Nobody has tried the site on a real phone or in the game.
 
 ## Not finished, or known to be rough
@@ -50,12 +50,13 @@ How to work with the owner: plain words, the answer first, short replies, critic
 - The advice lists (`ahead.js`, `passives.js`) still weigh staying alive the old way, not by the new survival rule.
 - Lines stop at level 64. Nothing is measured against T15 maps.
 - The jewel in each finished tree (`data/tree-jewels.json`) was not re-run for the two newest builds (Lightning Arrow Deadeye, Tempest Flurry Invoker).
+- Links on item and skill tooltips rest on reading, not on a record of the game's: a reviewer found seven wrong after the builder had read them all (`project/library.md`, "Not checked"). More may be there.
 - Browser tests take 15 to 20 minutes; sharing one warmed-up page between tests could halve that.
 - Formula steps not yet built: reach equal to the points left, a pair test, a shortcut pre-sort, named walks, wording rules as named situations, confidence as counts.
 
 ## Asked for next (the owner, 31 December 2026)
 
-1. **A full library with in-game style tags.** Every tooltip for items, skills and passives carries the tags the game shows, and tags link to each other across the site. The library covers all skills, unique items, Kalguuran skills and the rest, so that neither a visitor nor Claude has to look outside it for core facts. Not started. It needs a short plan and the owner's yes first.
+1. **A full library with in-game style tags**, so that neither a visitor nor Claude has to look outside it for core facts. Its plan, limits and rules are in `project/library.md`. Step 1 of 3 is built (31 December 2026): terms and gem tags in the game's own words open the game's explanation, and each term has a page of everything that names it. The explanations are made from Path of Building by `tools/terms.py`; the copy from RePoE is gone. Steps 2 (every support, the missing skills, named passives, a look-up command for the team) and 3 (runes, Kalguuran things) each need the owner's yes. Not linked yet: the calculator and the strip by the tree.
 2. Housekeeping first, to work more cheaply: done in part (tools in `tools/dev/`, `tools/check.sh`, a shorter `CLAUDE.md`, this file, the team's documents moved to `project/`). Still open: renaming the repository; renaming the `WIW_` names inside the code (137 files, no gain a visitor sees: last, or not at all).
 
 ## Waiting on the owner
@@ -76,5 +77,7 @@ Looked at and not made: Furious Slam Shaman, Unearth Blood Mage. Suggested inste
 - The work folder (Path of Building and LuaJIT, about 1 GB) is rebuilt with `tools/setup-work.sh <folder>`; `WIW_WORK` must name it. The cloud environment "AnarKit projects" (made 31 December 2026) builds it at the start of a session as `respekit-work` beside the repository: `export WIW_WORK=$(cd .. && pwd)/respekit-work`. Not yet seen working in a fresh session.
 - `data/sums/comet.json` as committed differs from what `tools/sums/run.sh comet` writes today (same Path of Building commit); the cause was not looked into.
 - Re-making all gold lines takes more than two hours in three parts; each part picks up where it stopped.
+- A panel in the calculator that is under a press is drawn a moment after the finger lifts (`paint` in `calc.js`). A browser test that reads the panel straight after a click fails now and then on a busy machine: wait for what the press brings first.
+- A change is not done until the tester, the cold reader and the reviewer have each looked (`project/team.md`). On step 1 of the library that look found a wrong explanation on every press of one word, and a card that stayed over the list on a phone. Both had passed every check.
 - One browser run at a time: the machine has four cores, and it restarted once under a batch of browser scripts.
 - A site that refuses automated readers is not read through a go-between.

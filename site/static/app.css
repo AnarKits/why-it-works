@@ -629,7 +629,7 @@ h1.hatch-say { font: 500 15px/22px var(--sans); }
 .gt-all { display: inline-block; padding: 6px 0; }
 .tag-go { display: inline-flex; align-items: center; text-decoration: none; }
 .np-top.is-term .np-words { order: -1; } #np-mark[hidden] { display: none; }
-#np-on { display: grid; gap: var(--s4); } #np-on[hidden] { display: none; } .np-slot { color: var(--text-3); font-size: 13px; }
+#np-on { display: grid; gap: var(--s4); } #np-on[hidden] { display: none; } .np-why { margin: 0; color: var(--text-3); font-size: 13px; } .np-slot { color: var(--text-3); font-size: 13px; }
 /* a skill's name that stands in a list: tall enough to press on a phone */
 .suit-name a { display: inline-block; padding: 3px 0; }
 #tree-h:focus { outline-offset: 2px; }

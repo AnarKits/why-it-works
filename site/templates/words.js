@@ -26,7 +26,7 @@ const GLOSSARY = {
   moreTags: 'More tags',
   tagClear: 'Clear tags',
   // the game's own terms: the list of what carries one
-  TERMS: { mentions: 'Mentions', kind: 'A term of the game', back: 'Back', all: 'See all {n}', rest: 'The other {n}', none: 'The game has no explanation for this word.', title: name => `${name}. AnarKit\u2019s RespeKit`,
+  TERMS: { mentions: 'Mentions', kind: 'A term of the game', back: 'Back', all: 'All {n} that name it', more: 'The other {n} of the {all}', why: 'Each of these names it in its own words or tags.', none: 'The game has no explanation for this word.', title: name => `${name}. AnarKit\u2019s RespeKit`,
     groups: [['Skill', 'Skills'], ['Support gem', 'Support gems'], ['Unique item', 'Unique items'], ['', 'Passives']] },
   openInCalc: 'Open it in the calculator',
   fixes: "If yours isn't working",

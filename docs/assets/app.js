@@ -564,6 +564,7 @@
   // every name that carries a term, by kind. Items stand by slot, so that all the rings are together
   function termLists(term) {
     var box = doc.createDocumentFragment(), by = {}, T = WORDS.terms, seen = {};
+    if ((TERMS.on[term] || []).length) box.appendChild(el('p', 'np-why', T.why));
     NAMES.concat(ALSO).forEach(function (n) { by[n.slug] = n; });
     var all = (TERMS.on[term] || []).map(function (s) { return by[s]; }).filter(Boolean);
     T.groups.forEach(function (g) {
@@ -579,7 +580,7 @@
       list.forEach(function (n, i) {
         if (i === first) {
           var more = el('details', 'q np-more');
-          more.appendChild(el('summary', null, fill(T.rest, 'n', list.length - first)));
+          more.appendChild(el('summary', null, fill(fill(T.more, 'n', list.length - first), 'all', list.length)));
           ul = el('ul', 'tried-rows'); more.appendChild(ul); panel.appendChild(more);
         }
         var li = el('li'), a = el('a', null, n.name);
@@ -916,6 +917,7 @@
     window.scrollTo(x, y); // opening a card never moves the page
   }
   function setUpCards() {
+    window.addEventListener('hashchange', function () { closeFloat(false); }); // the page under an open card has become another
     if ($$('.gl').some(function (l) { return !l.closest('.cards'); })) $$('main > *').forEach(function (b) { if (!b.classList.contains('cards')) markTerms(b); });
     doc.addEventListener('click', function (e) {
       var term = e.target.closest ? e.target.closest('.gt[data-term]') : null;

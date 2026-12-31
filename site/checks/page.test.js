@@ -127,7 +127,7 @@ it('someone whose points went astray is offered our own finished tree, and it do
   const now = +(await v.says()).damage.replace(/,/g, ''); assert.ok(Math.abs(now / before - 1 - said / 100) < 0.03, `${before} to ${now}, said ${said}`); assert.deepStrictEqual(v.wrong, []); await v.end();
 });
 it('what to do in the game lists the whole tree of a build that is not your own character', async () => {
-  const v = await visit('index.html#comet'); await v.ready('Comet'); await v.p.click('[data-k="todo"]'); const t = await v.p.innerText('#c-todo'); assert.match(t, /Take \d\d passives/); assert.ok(t.split('\n').length > 6); await v.p.waitForSelector('#c-todo .cx-step i', { timeout: 60000 }); const l = await v.p.$$eval('#c-todo li:nth-child(2) .cx-step > b', b => b.map(x => +x.textContent.replace(/,/g, ''))); assert.ok(l.length > 8 && l[l.length - 1] > l[0] * 2, l.join()); assert.deepStrictEqual(v.wrong, []); await v.end();
+  const v = await visit('index.html#comet'); await v.ready('Comet'); await v.p.click('[data-k="todo"]'); await v.p.waitForSelector('#c-todo ol'); /* a panel under a press is drawn a moment after the finger lifts (paint, in calc.js): reading at once failed on a busy machine, 31 Dec 2026 */ const t = await v.p.innerText('#c-todo'); assert.match(t, /Take \d\d passives/); assert.ok(t.split('\n').length > 6); await v.p.waitForSelector('#c-todo .cx-step i', { timeout: 60000 }); const l = await v.p.$$eval('#c-todo li:nth-child(2) .cx-step > b', b => b.map(x => +x.textContent.replace(/,/g, ''))); assert.ok(l.length > 8 && l[l.length - 1] > l[0] * 2, l.join()); assert.deepStrictEqual(v.wrong, []); await v.end();
 });
 
 // ---------- finding things ----------
@@ -146,7 +146,7 @@ it('a term in a tooltip opens what the game says of it, one inside that opens to
   assert.strictEqual(await P.locator('.float .gt[data-term="Critical Hits"]').count(), 0, 'a term does not lead to itself');
   const next = P.locator('.float .gt').first(), to = await next.getAttribute('data-term'); await next.click(); assert.strictEqual(await name(), to); await P.click('.float-back'); assert.strictEqual(await name(), 'Critical Hits');
   await P.keyboard.press('Tab'); assert.ok(await P.evaluate(() => !!document.activeElement.closest('.float')), 'the keys stay in the card');
-  await P.click('.float .gt-all'); await P.waitForFunction(() => document.getElementById('np-name').textContent === 'Critical Hits' && !document.getElementById('np-on').hidden); assert.ok(await P.locator('#np-on a[href="name.html#abyssus"]').count(), 'and the item is on the list');
+  assert.match(await P.textContent('.float .gt-all'), /^All \d+ that name it$/); await P.click('.float .gt-all'); await P.waitForFunction(() => document.getElementById('np-name').textContent === 'Critical Hits' && !document.getElementById('np-on').hidden); assert.ok(!(await P.isVisible('.float')), 'the card does not stay over the list'); assert.ok(await P.locator('#np-on a[href="name.html#abyssus"]').count(), 'and the item is on the list');
   await P.goBack(); await P.waitForFunction(() => document.getElementById('np-name').textContent === 'Abyssus'); assert.ok(!(await P.isVisible('#np-on'))); assert.ok(await P.isVisible('#np-card'));
   assert.deepStrictEqual(v.wrong, []); await v.end();
 });

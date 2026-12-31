@@ -30,10 +30,12 @@ Necrotic|Recharges|slows|contributes|Slower|Splitting|Overflow|Heat|Exploration|
 FIXED = {'Leech': 'Leech', 'Leeched': 'Leech', 'Leeching': 'Leech', 'Leeches': 'Leech', 'Life Leeched': 'LifeLeech', 'Frozen': 'Freeze', 'Heavy Stun': 'HeavyStun', 'Heavy Stunned': 'HeavyStun',
          'Heavily Stunned': 'HeavyStun', 'Heavily Stun': 'HeavyStun', 'Heavily Stunning': 'HeavyStun', 'Ailment': 'Ailments', 'Unique': 'Rarity', 'Rare': 'Rarity', 'Minion': 'Minion', 'Minions': 'Minion',
          'Remnant': 'Remnant', 'Remnants': 'Remnant', 'Block': 'Block', 'Hits': 'Hit', 'Rage': 'Rage', 'Armour': 'Armour', 'Energy Shield': 'EnergyShield', 'Stun': 'Stun', 'Unarmed': 'Unarmed',
-         'Ailments': 'Ailments', 'Chaos Resistance': 'Resistances', 'Elemental Resistances': 'Resistances', 'Stun Threshold': 'StunThreshold', 'Parried': 'ParriedDebuff', 'Rarity of Items': 'ItemRarity',
+         'Ailments': 'Ailments', 'Chaos Resistance': 'Resistances', 'Elemental Resistances': 'Resistances', 'Stun Threshold': 'StunThreshold', 'Parried': 'ParriedDebuff', 'Rarity of Items': 'ItemRarity', 'Fragment of Divinity': 'DivineFragment', 'Possessed': 'PlayerPossessed',
          'Energy Shield Recharge': 'ESRecharge', 'Energy Shield Recharge Rate': 'ESRechargeRate'}
 # Names on a tooltip that no list of gems holds, and that would be cut up
-NAMES = ['Grasp of Darkness', 'Engulfed in Darkness', 'Earthen Shield', 'Skeletal Storm Mages', 'Shield Wave', 'Shield Charge', 'Shield Charges', 'Spirit duration']
+NAMES = ['Grasp of Darkness', 'Engulfed in Darkness', 'Earthen Shield', 'Skeletal Storm Mages', 'Shield Wave', 'Shield Charge', 'Shield Charges', 'Spirit duration',
+         # found by the reviewer, 31 December 2026: the word stands for something else here, and is left plain
+         'summon a Spirit', 'Spirits summoned', 'Spirit of Solerai', 'Spirit of Ngamahu', 'Shield is lost', 'Plant a seed', 'Storm length', 'Storm width', 'less Stun Threshold']
 # A gem's tag whose term goes by another name in the data
 TAGS = {'Wolf': 'Werewolf', 'Active Blocking': 'ActiveBlocking', 'Area': None, 'Stages': None, 'Bone': 'BoneSkill', 'Repeatable': 'Repeat', 'Chaining': 'Chain'}
 
@@ -79,6 +81,9 @@ def read():
             continue
         if w in FIXED:
             word[w] = FIXED[w]
+            continue
+        if w not in said and w in pops:       # no passive marks it and it is a pop-up's own id: that pop-up, whatever another pop-up does with the word ("Corrupted" is an item's state, though the pop-up of a map uses the word for its own)
+            word[w] = w
             continue
         c = said.get(w) or inside[w]          # what the game does on a passive goes before what it does inside a pop-up
         i, n = c.most_common(1)[0]

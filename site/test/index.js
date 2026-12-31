@@ -492,6 +492,14 @@ test('terms: a word opens the term the game means by it, an everyday word opens 
   for (const l of ['Gain 5 Life per Skill', 'Damage Converted', 'A physical shock to cold hands', 'Allocates A Debt to Darkness', 'Grants Skill: Level (1-20) Supporting Fire', 'Using Supporting Fire again', 'Non-Shocking', 'Shocker']) assert.deepStrictEqual(got(l), [], l);
   for (const l of ['Hits, Hits and Cold Damage.', 'no term at all', '']) assert.strictEqual(read(l).map(p => p[0]).join(''), l, 'every letter is kept');
 });
+test('terms: the wrong links a reviewer found on 31 December 2026 stay put right', () => {
+  const read = TERM.reader(TERMS.words, TERMS.skills), got = l => read(l).filter(p => p[1]).map(p => p.join(' > '));
+  assert.deepStrictEqual(got('Can be modified while Corrupted'), ['Corrupted > Corrupted Items']); assert.match(TERMS.terms['Corrupted Items'][0], /Vaal Orb/);
+  assert.deepStrictEqual(got('Create a Fragment of Divinity'), ['Fragment of Divinity > Fragment of Divinity']); assert.match(TERMS.terms.Possessed[0], /^Players possessed/);
+  for (const l of ['Fire Area Spells summon a Spirit on use', 'lingers for 3 seconds after Shield is lost', 'Plant a seed of Fire inside an enemy', 'Storm length is 9 metres', 'manifest a Spirit of Solerai for a short time']) assert.ok(!got(l).some(x => /^(Spirit|Shield|Plant|Storm) /.test(x)), l);
+  assert.ok(!got('Enemies in your Presence have 22% less Stun Threshold').some(x => /Stun/.test(x)));
+  const T = shippedTerms(); for (const [t, s] of [['Storm Skills', 'rain-of-steel'], ['Plant Skills and Overgrowth', 'living-bomb'], ['Shields', 'bone-offering'], ['Spirit', 'raging-spirits'], ['Spirit', 'spirits-of-solerai'], ['Corruption', 'atziris-rule']]) assert.ok(!(T.on[t] || []).includes(s), `${s} is not under ${t}`);
+});
 test('terms: the explanations are Path of Building\u2019s, and every word, tag and link leads somewhere', () => {
   assert.match(TERMS.from, /Path of Building/); assert.ok(!/RePoE/i.test(JSON.stringify(TERMS)));
   const T = shippedTerms(), slugs = new Set(JSON.parse(fs.readFileSync(path.join(DATA, 'names-words.json'), 'utf8')) && Object.keys(JSON.parse(fs.readFileSync(path.join(DATA, 'names-words.json'), 'utf8'))));

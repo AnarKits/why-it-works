@@ -1,6 +1,6 @@
 # AnarKit's RespeKit (the repository is still called why-it-works): notes for Claude Code
 
-A free public website for Path of Exile 2: start from a skill or a found item, get ordered steps with the sum behind each number. Run as a dev-team project (the `dev-team` skill). `project/proposed-changes.md` holds the owner's latest decisions and the order of work, and wins over `project/concept.md`, the older brief. `project/status.md` says the stage and where the earlier decision log is. `project/team.md` says how the team works on a change and wins over the skill where they differ; `project/pitches.md` holds the ideas waiting for the next one.
+A free public website for Path of Exile 2: start from a skill or a found item, get ordered steps with the sum behind each number. Run as a dev-team project (the `dev-team` skill). `project/proposed-changes.md` holds the owner's latest decisions and the order of work, and wins over `project/concept.md`, the older brief. `project/status.md` says the stage and where the earlier decision log is. `project/team.md` says how the team works on a change and wins over the skill where they differ: its last step, a look each by the tester, the cold reader and the reviewer, is not skipped (it was once, on 31 Dec 2026); `project/pitches.md` holds the ideas waiting for the next one.
 
 The team's documents are in `project/` (moved there on 31 Dec 2026; inside them, a bare file name means a file beside it, and a path such as `concept/…` starts at the repository's root). `HANDOVER.md` says where the work stands and what waits on the owner: read it at the start of a session.
 
@@ -20,6 +20,7 @@ Strong sense of product and of the game's economy, little coding experience. Exp
 - **Outside guides are leads, not sources** (the owner, 30 Dec 2026). A figure or claim from a guide, wiki or forum is used only once the game's own data or an official Grinding Gear Games post backs it up. Another guide repeating it does not count: many copy each other. Where nothing backs it up, it stays out. Where a guide is worth pointing to, link whoever worked it out first.
 - **A new gold line is only ever taken where it beats the old one**, and a change to the search that lowers `--prove` does not go in. How good the search is, is measured, not claimed. Staying alive is weighed by how you fight (the owner, 31 Dec 2026): melee must last through big hits, everything else needs a hit that gets through not to kill outright.
 - **The tree in the hand** (the owner, 31 Dec 2026): a press on a passive takes it with the way to it, a press on one of yours gives it back; there is no menu. What a passive does is said in the strip `#c-node`, which is always there and never changes size. Nothing at the tree or above it may move when the tree is pointed at, pressed or searched (`site/checks/page.test.js` measures it). One finger drags the tree, the page scrolls from the margin on its right; the wheel zooms once the pointer has moved onto the tree. Far out, where a finger cannot aim, a tap only shows the passive. Under the tree: gems, gear, then the late things folded, then Start a new build and one line of small print.
+- **The library** (the game's words for skills, items and passives, and its terms linked to each other) has its limits in `project/library.md`: read it before adding an entry or a link. A word is a link only where the game itself links it, and where the game explains nothing we say so and add no explanation of our own.
 - **A build's letter** is earned in `lacks()` in `site/templates/builds.js`: a tree with figures, and the damage counted or proof from players. No exceptions by hand.
 - **What to run again after a change** (gold lines, jewels, trees, builds, combos, practice packs, the coach) is in `tools/README.md`, "After a change". Read that section before touching any of them.
 - **Checks:** `tools/check.sh` runs all three kinds (site, other, browser) in small pieces and keeps each result on disk; `tools/check.sh again` re-runs only the browser tests that have not passed. Everything must pass before a push.
@@ -27,7 +28,7 @@ Strong sense of product and of the game's economy, little coding experience. Exp
 - **No Grinding Gear Games art or logos.** Our own marks.
 - **Private stays private:** never the owner's email or anything private in this repository. A contact address must be a mailbox of its own.
 - **No spending without the owner's say.**
-- **`main` is pushed to directly** (the owner's instruction, 27 Dec 2026). Do not open pull requests unless asked.
+- **`main` is pushed to directly, on the owner's yes** (27 Dec 2026; made plain 31 Dec 2026). A cloud session works on its own branch, passes every check there, and its work goes to `main` when the owner says so. Do not open pull requests unless asked.
 
 ## Working here
 
