@@ -14,8 +14,8 @@
     const nameOf = b => { const who = b.mine ? (b.o.asc && b.asc !== 'None' ? b.asc : b.o.class) : b.asc !== 'None' ? b.asc : b.cls; return b.draft ? who : say(C.keptName, { a: b.x.name, n: b.level, c: who }); };
     function open(x) { next = x.id; looking = ''; if (x.code) load(x.code, list(x.lines).filter(l => typeof l === 'string' && l.length <= 160).slice(0, 60), x.turned); else Q.goTo(x.at); }
     function drawList() {
-      const l = all(), u = $('c-kept-list'); u.textContent = ''; $('c-kept').hidden = !l.length;
-      l.forEach(x => { const li = el('li'), off = button(C.forget, () => { if (x.id === id) { id = ''; clearTimeout(due); due = null; } write(all().filter(y => y.id !== x.id)); }, 'btn-text calc-free'); off.setAttribute('aria-label', C.forget + ' ' + x.name); li.appendChild(button(x.name, () => open(x), 'btn-text')); li.appendChild(el('span', 'calc-where', String(x.day || ''))); li.appendChild(off); u.appendChild(li); });
+      const l = all(); $('c-kept').hidden = $('c-kept-foot').hidden = !l.length; // the list stands twice: where a build is started, and folded at the foot of the page, so that Forget is never far
+      [$('c-kept-list'), $('c-kept-foot-list')].forEach(u => { u.textContent = ''; l.forEach(x => { const li = el('li'), off = button(C.forget, () => { if (x.id === id) { id = ''; clearTimeout(due); due = null; } write(all().filter(y => y.id !== x.id)); }, 'btn-text calc-free'); off.setAttribute('aria-label', C.forget + ' ' + x.name); li.appendChild(button(x.name, () => open(x), 'btn-text')); li.appendChild(el('span', 'calc-where', String(x.day || ''))); li.appendChild(off); u.appendChild(li); }); });
     }
     // a pasted character has no address, so it is packed as Path of Building would save it. The lines you added are kept beside it, so that they can be taken off again.
     // All of it is asked for in one breath, so that nothing you press can come between

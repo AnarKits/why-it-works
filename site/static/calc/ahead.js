@@ -105,6 +105,7 @@
       });
       faint.forEach(x => { const li = el('li', 'cx-help is-old'); li.appendChild(mark(x.kind)); const n = el('span', 'cx-name'); n.appendChild(el('span', x.game ? 'cx-gl' : '', x.name)); li.appendChild(n); li.appendChild(el('span', 'cx-where', x.where)); li.appendChild(el('b', 'cx-v', '')); li.appendChild(el('span', 'cx-act')); u.appendChild(li); });
       const p = $('c-still'); p.textContent = running && still ? say(C.still, { what: C.stillOf[still] || C.stillOf.gems }) + '.' + (faint.length ? ' ' + C.again : '') : done ? [l.length ? C.mostDone : C.mostNone, b.asc === 'None' ? C.mostNoAsc : ''].filter(Boolean).join(' ') : ''; if (held) p.textContent = ''; p.hidden = !p.textContent;
+      if (p.textContent && !running && b.asc === 'None') { const x = button(C.mostAsc, () => { Q.unfold('c-late'); $('c-late').scrollIntoView({ block: 'start' }); const s = $('c-asc').querySelector('select'); if (s) s.focus({ preventScroll: true }); }, 'btn-text calc-free'); x.dataset.k = 'most-asc'; p.appendChild(document.createTextNode(' ')); p.appendChild(x); } // the chooser is folded away far below: the note takes you there
     }
     const draw = () => Q.paint('c-helps', make);
     return { run, draw, hold(v) { if (held === v) return; held = v; if (v) { turn++; running = false; still = ''; draw(); } else if (Q.at() && !Q.busy()) run(); }, want(i) { const R = Q.known(); if (!R.done['swap' + i] && !Q.busy()) run(); }, now(what) { if (!Q.known().done[what] && !Q.busy()) run(); }, state: () => ({ running, still }) };

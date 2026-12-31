@@ -46,7 +46,8 @@
   function fail() { gone(); if (worker) worker.terminate(); worker = null; waiting.forEach(w => w[1](Error('stopped'))); waiting.clear(); state(C.failed); }
   const send = m => new Promise((yes, no) => { if (!worker) return no(Error('stopped')); m.id = next++; if (m.job) m.job = Object.assign({ combos: true }, m.job); /* what one gem does for another is counted here, and not on the skill's own page */ waiting.set(m.id, [yes, no]); worker.postMessage(m); });
   const ask = q => send({ ask: q });
-  const state = t => { $('c-state').textContent = t; $('c-state').hidden = !t; };
+  // the line keeps its room once a build is open (the stylesheet), and as many lines as it has needed, so that a word said or taken back moves nothing
+  const state = t => { const s = $('c-state'), open = box.classList.contains('is-open'); s.textContent = t; s.hidden = !t && !open; if (!open) s.style.minHeight = ''; else if (t) s.style.minHeight = Math.max(parseFloat(s.style.minHeight) || 0, s.offsetHeight) + 'px'; };
 
   // ---------- a build in the address: what was changed, packed small. It never leaves the browser unless you share it ----------
   const turnOver = async (bytes, S) => new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(S)).arrayBuffer());
@@ -348,7 +349,7 @@
     if (s && b.items[s]) { const had = runesIn(a.items[s] || { raw: b.own[s] }), r = runesIn(b.items[s]).find((n, k, l) => l.filter(m => m === n).length > had.filter(m => m === n).length); if (r) return say(D.rune, { a: r, slot: slotName(s) }); }
     if (s) return b.items[s] ? say(D.on, { a: b.items[s].name }) : say(D.off, { a: a.items[s].name });
     if (a.asc !== b.asc) return b.asc === 'None' ? say(D.off, { a: a.asc }) : say(D.on, { a: b.asc });
-    if (a.ascs !== b.ascs) { const x = b.ascs.find(t => a.ascs.indexOf(t) < 0) || a.ascs.find(t => b.ascs.indexOf(t) < 0); return x ? say(b.ascs.indexOf(x) >= 0 ? D.on : D.off, { a: ascOf(b, x).name }) : ''; }
+    if (a.ascs !== b.ascs) { const x = b.ascs.find(t => a.ascs.indexOf(t) < 0) || a.ascs.find(t => b.ascs.indexOf(t) < 0); return x ? say(b.ascs.indexOf(x) >= 0 ? D.on : D.back, { a: ascOf(b, x).name }) : ''; }
     const t = b.taken.filter(x => a.taken.indexOf(x) < 0)[0]; if (t && n > 0 && t.name.length < 60) return say(D.on, { a: t.name }); if (n) return say(n > 0 ? n === 1 ? D.more1 : D.more : n === -1 ? D.fewer1 : D.fewer, { n: Math.abs(n) }); if (t) return D.tree; if (a.tree !== b.tree) return C.trees[b.tree];
     const w = Object.keys(Object.assign({}, a.bare, b.bare)).find(k => !!a.bare[k] !== !!b.bare[k]); if (w) return say(b.bare[w] ? D.off : D.on, { a: (b.o && b.o.items[w] || {}).name || slotName(w) });
     const on = b.extra.add.find(k => a.extra.add.indexOf(k) < 0), out = a.extra.add.find(k => b.extra.add.indexOf(k) < 0); if (on) return say(D.on, { a: on }); if (out) return say(D.off, { a: out });
@@ -411,7 +412,7 @@
     const g = $('c-trees'), n = setOf(at).length, all = at.mine ? 0 : pointsAt(at.level), over = n - all; g.textContent = '';
     if (!at.mine && at.cls === at.x.job.class) Object.keys(C.trees).filter(k => at.level >= 65 || k !== 'tough').forEach(k => { const x = button(k === 'hard' && at.level < 65 ? C.treeSoFar : C.trees[k], () => { if (at.tree !== k || at.taken.length || at.cut.length) change(b => { b.tree = k; b.taken = []; b.cut = []; }); }, 'btn'); x.setAttribute('aria-pressed', at.tree === k ? 'true' : 'false'); g.appendChild(x); });
     $('c-from-tree').hidden = !g.children.length; if (!g.children.length) g.hidden = true; $('c-from-tree').setAttribute('aria-expanded', g.hidden ? 'false' : 'true');
-    $('c-points').textContent = at.level < 2 && !n ? '' : at.mine ? say(C.minePoints, { n, a: at.o.ascs || 0 }) : say(at.level < 65 ? n < all ? C.pointsMore : over > 0 ? C.pointsQuests : C.pointsOnly : over > 0 ? C.pointsOver : C.points, { n, all, over, lv: at.level, have: all }) + (picksOf(at) ? ' ' + say(C.picks, { n: picksOf(at) }) : '');
+    $('c-points').classList.toggle('is-cost', !at.mine && over > 0); $('c-points').textContent = at.level < 2 && !n ? '' : at.mine ? say(C.minePoints, { n, a: at.o.ascs || 0 }) : say(over > 0 ? at.level < 65 ? C.pointsOverMore : C.pointsOver : at.level < 65 ? C.pointsMore : C.points, { n, all, over }) + (picksOf(at) ? ' ' + say(C.picks, { n: picksOf(at) }) : '');
   }
 
   // ---------- the passives ----------
@@ -513,10 +514,11 @@
   $('c-reset').addEventListener('click', () => { if (busy || !at) return; home = null; const b = at, kept = copy(b), had = b.past.slice(), was = b.now;
     Promise.resolve(b.mine ? count($('c-own-skill').value, true) : choose(b.slug, `${b.level}h${b.hit}.`, '', b.free ? { cls: b.cls, free: true, asc: b.asc, ascs: [], tree: 'none', cut: [], taken: [], gems: [], items: {}, conf: {}, extra: NOEXTRA, lines: [], first: [], say: '' } : undefined)).then(() => { if (at && at.slug === b.slug && (!at.touched || at.free) && !waitingFor) { at.past = had.concat(kept); at.before = b.before; at.last = was; at.did = C.did.reset; draw(); } }); }); // one step back brings it all again
   $('c-from-tree').addEventListener('click', () => { const g = $('c-trees'); g.hidden = !g.hidden; $('c-from-tree').setAttribute('aria-expanded', g.hidden ? 'false' : 'true'); });
-  // on a phone each panel folds, its heading holding the button, and gear comes before the small print in the page as it does on the screen
+  // what changes late in the game is folded until you open it. On a phone each panel folds, its heading holding the button: gems and gear start open, and what the sums assume comes last in the page as it does on the screen
   const fold = (p, on) => { p.classList.toggle('is-open', on); const t = p.querySelector('.cx-foldb'); if (t) t.setAttribute('aria-expanded', on ? 'true' : 'false'); }; Q.unfold = id => fold($(id), true);
-  if (Q.phone()) $('c-gear').after($('c-count'));
-  box.querySelectorAll('.cx-fold > .panel-head').forEach(h => { const t = h.querySelector('h2'), p = h.parentNode; h.addEventListener('click', () => { if (Q.phone()) fold(p, !p.classList.contains('is-open')); }); if (Q.phone()) { const x = el('button', 'cx-foldb calc-free', t.textContent); x.type = 'button'; x.setAttribute('aria-expanded', 'false'); t.textContent = ''; t.appendChild(x); } });
+  if (Q.phone()) $('c-late').after($('c-count'));
+  box.querySelectorAll('.cx-fold > .panel-head').forEach(h => { const t = h.querySelector('h2'), p = h.parentNode; if (!Q.phone() && !p.classList.contains('cx-late')) return; p.classList.add('can-fold'); h.addEventListener('click', () => fold(p, !p.classList.contains('is-open'))); const x = el('button', 'cx-foldb calc-free', t.textContent); x.type = 'button'; x.setAttribute('aria-expanded', 'false'); t.textContent = ''; t.appendChild(x); });
+  ['c-gems', 'c-gear'].forEach(Q.unfold);
   window.addEventListener('hashchange', () => { if (location.hash !== shown) { route(true); } });
   $('c-pob').addEventListener('click', () => { if (busy || !at) return; work(async () => {
     const b = at, turn = b.now.ri > b.now.rs && b.now.ri > b.now.rd ? 3 : b.now.rd > b.now.rs ? 2 : 1, other = b.now.boost ? ' ' + C.pobBoost : b.x.pob ? ' ' + (b.x.pob === 'one' ? C.pobOne : C.pobOther) : '', picks = picksOf(b) ? ' ' + say(C.pobPicks, { n: picksOf(b), a: C.attributes[['str', 'dex', 'int'][turn - 1]] }) : '', text = await folded((await ask({ cmd: 'save', set: setOf(b), turn })).xml), out = $('c-link-say'), t = $('c-pob-code');

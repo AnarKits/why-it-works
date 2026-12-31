@@ -37,8 +37,12 @@
     const spentOf = b => (b.draft ? taken(b.asc, b.ascs).cost : (b.web || {}).spent || 0), isOn = (b, id) => (b.draft ? b.ascs.map(plain).includes(id) : taken(b.asc, b.ascs).lit.has(id));
     function costOf(b, id) { const a = ascAt(b.asc), at = new Map(a.nodes.map(n => [n.id, n])); return road(at, a.nodes.find(n => n.t === 'AscendClassStart'), taken(b.asc, b.ascs).lit, id).filter(k => !at.get(k).free).length; }
     function rivals(id) { const a = ascAt(Q.cur().asc), at = new Map(a.nodes.map(n => [n.id, n])), gate = at.get(id).l.map(k => at.get(k)).find(n => n && n.one); return gate ? gate.l.filter(k => k !== id && at.get(k).free) : []; }
+    // is there a point left for it, once the ones it can't stand beside are given back
+    const fits = (b, id) => { if (b.ascs.some(x => plain(x) === id)) return true; const off = rivals(id); return taken(b.asc, b.ascs.filter(x => !off.includes(plain(x))).concat(String(id))).cost <= ASC; };
+    // a lit one you never picked: the names of the ones it is the way to
+    function leans(b, id) { const a = ascAt(b.asc), lit = l => taken(b.asc, l).lit.has(id), l = b.ascs.filter(t => plain(t) !== id && !lit(b.ascs.filter(x => x !== t))); return (l.length ? l : b.ascs.filter(t => plain(t) !== id && lit([t]))).map(t => (a.nodes.find(n => n.id === plain(t)) || {}).n).filter(Boolean); }
     function ascPress(id, choice) {
-      const b = Q.cur(), t = choice ? id + ':' + choice : String(id), had = b.ascs.find(x => plain(x) === id), off = had === undefined ? rivals(id) : []; full = had === undefined && taken(b.asc, b.ascs.filter(x => !off.includes(plain(x))).concat(t)).cost > ASC; if (full) { card(); return; } if (!b.draft) return had !== undefined && String(had) === t ? Q.ascDrop(had)() : Q.ascTake(t)();
+      const b = Q.cur(), t = choice ? id + ':' + choice : String(id), had = b.ascs.find(x => plain(x) === id), off = had === undefined ? rivals(id) : []; full = !fits(b, id); if (full) { card(); return; } if (!b.draft) return had !== undefined && String(had) === t ? Q.ascDrop(had)() : Q.ascTake(t)();
       return change(z => { if (had !== undefined && String(had) === t) z.ascs = z.ascs.filter(x => x !== had); else { z.ascs = z.ascs.filter(x => x !== had && !off.includes(plain(x))).concat(t); } });
     }
     const wants = n => (n.need && !n.need.every(k => isOn(Q.cur(), k)) ? n.need.map(k => byId.get(k).n).join(', ') : '');
@@ -71,14 +75,14 @@
     }
     function card() {
       const b = Q.cur(); $('c-who-say').hidden = !!b; info.hidden = !b; if (!b) return; const cls = b.mine ? b.o.class : b.cls; info.textContent = '';
-      if (b.title) info.appendChild(el('h3', null, b.title)); const n = setOf(b).length, most = Q.pointsAt(Q.level()); if (b.draft) { info.appendChild(el('p', 'own-n' + (n > most ? ' is-cost' : ''), say(n > most ? T.over : T.spent, { n, all: most, over: n - most }))); const c = spentOf(b); if (b.asc !== 'None') info.appendChild(el('p', 'own-n' + (c > ASC ? ' is-cost' : ''), say(c > ASC ? T.ascOver : T.ascSpent, { n: c, all: ASC, over: c - ASC }))); } if (b.asc !== 'None' && b.level < 35 && !b.mine) info.appendChild(el('p', 'own-n', T.ascFrom)); if (full) info.appendChild(el('p', 'own-n is-cost', say(T.ascFull, { all: ASC }))); full = false;
+      if (b.title) info.appendChild(el('h3', null, b.title)); const n = setOf(b).length, most = Q.pointsAt(Q.level()); if (b.draft) { info.appendChild(el('p', 'own-n own-pts' + (n > most ? ' is-cost' : ''), say(n > most ? T.over : T.spent, { n, all: most, over: n - most }))); const c = spentOf(b); if (b.asc !== 'None') info.appendChild(el('p', 'own-n' + (c > ASC ? ' is-cost' : ''), say(c > ASC ? T.ascOver : T.ascSpent, { n: c, all: ASC, over: c - ASC }))); } if (b.asc !== 'None' && b.level < 35 && !b.mine) info.appendChild(el('p', 'own-n', T.ascFrom)); if (full) info.appendChild(el('p', 'own-n is-cost', say(T.ascFull, { all: ASC }))); full = false;
       if (b.draft && !b.main) { const p = el('p', 'own-lv'), t = el('label', null, C.level), f = el('input', 'cx-val'); f.type = 'text'; f.id = 'c-who-level'; f.inputMode = 'numeric'; f.maxLength = 3; f.size = 3; f.autocomplete = 'off'; f.value = Q.level(); t.htmlFor = f.id; f.addEventListener('change', () => { const n = Math.round(+f.value); if (n >= 1 && n <= 100) { Q.level(n); b.level = n; Q.picture.draw(); card(); const again = $('c-who-level'); if (again && document.activeElement === document.body) again.focus({ preventScroll: true }); } else f.value = Q.level(); }); p.appendChild(t); p.appendChild(f); info.appendChild(p); }
-      if (b.draft) { if (!b.main) info.appendChild(el('p', 'calc-say own-next', n || b.ascs.length ? T.next : T.how)); info.appendChild(el('p', 'calc-say own-wait', T.wait)); } if (b.note) info.appendChild(el('p', 'calc-say', b.note));
+      if (b.draft) { if (!b.main) info.appendChild(el('p', 'calc-say own-next', T.next)); info.appendChild(el('p', 'calc-say own-wait', T.wait)); } if (b.note) info.appendChild(el('p', 'calc-say', b.note));
       const main = all.filter(o => o.a === undefined && o.v && o.v[cls]).map(o => [o, as(o, cls)]), home = ascAt(b.asc), its = home && home.twin !== undefined ? home.nodes.filter(o => o.was) : [];
       if (main.length) { const d = el('details', 'own-swaps'), u = el('ul'); d.open = opened; d.addEventListener('toggle', () => { opened = d.open; }); d.appendChild(el('summary', null, say(main.length === 1 ? T.swaps1 : T.swaps, { n: main.length, c: cls }))); main.sort((x, y) => (y[0].t === 'Notable') - (x[0].t === 'Notable')).forEach(([o, now]) => { const li = el('li'), x = button('', () => Q.picture.show(o.id), 'calc-free'); x.appendChild(el('b', null, now.n)); x.appendChild(el('span', null, now.n === o.n ? T.sameName : say(T.wasName, { a: o.n }))); li.appendChild(x); u.appendChild(li); }); d.appendChild(u); info.appendChild(d); }
       if (its.length) info.appendChild(el('p', 'calc-say', say(T.twin, { n: its.length, a: b.asc, b: asc[home.twin].n })));
-      const acts = el('p', 'own-acts'); if (b.draft && b.past.length) acts.appendChild(button(C.undo, () => Q.undo(), 'btn-text calc-free')); acts.appendChild(button(T.again, () => { Q.leave(); who.focus({ preventScroll: true }); }, 'btn-text calc-free')); info.appendChild(acts);
     }
+    $('c-again').addEventListener('click', () => { Q.leave(); who.focus({ preventScroll: true }); }); // at the foot of the page: it is pressed once in a long while
     who.addEventListener('change', () => { const [c, a] = who.value.split('|'); if (!c) { Q.leave(); return; } pick(c, a); if (Q.at() && Q.busy()) sync(); });
 
     // ---------- the passives as a list, below the tree ----------
@@ -88,7 +92,7 @@
     function hits() {
       const u = $('c-pass-hits'), out = $('c-pass-say'), b = Q.cur(), web = Q.web(), t = find.value.trim().toLowerCase(); u.textContent = ''; asked = t; out.textContent = ''; if (!b || !web || t.length < 2) return; const w = Q.picture.ways(), has = Q.picture.map.taken;
       const l = Array.from(web.values()).filter(n => !n.asc && !n.lock && n.t !== 'ClassStart' && !has.has(n.id) && w.far.get(n.id) > 0 && (n.n.toLowerCase().includes(t) || list(n.sd).some(x => x.toLowerCase().includes(t)))), rank = n => (n.t === 'Normal' ? 100 : 0) + (n.n.toLowerCase().includes(t) ? 0 : 30) + w.far.get(n.id); l.sort((x, y) => rank(x) - rank(y));
-      out.textContent = l.length ? l.length > 8 ? say(T.hitsMore, { n: num(l.length) }) : '' : T.hitsNone; l.slice(0, 8).forEach(n => { const far = Q.picture.road(n.id).length; u.appendChild(row(n, list(n.sd), say(far === 1 ? C.point : C.cost, { n: far }), act(far === 1 ? C.map.take : say(C.map.takeMany, { n: far }), n.n, () => Q.picture.act(n.id, true), 'pass-' + n.id))); });
+      out.textContent = l.length ? l.length > 8 ? say(T.hitsMore, { n: num(l.length) }) : '' : T.hitsNone; l.slice(0, 8).forEach(n => { const far = Q.picture.road(n.id).length; u.appendChild(row(n, list(n.sd), say(far === 1 ? C.point : C.cost, { n: far }), act(C.map.take, n.n, () => Q.picture.act(n.id, true), 'pass-' + n.id))); });
     }
     function pass() {
       Q.paint('c-pass-list', () => {
@@ -102,6 +106,6 @@
     }
     find.addEventListener('input', hits); find.addEventListener('keydown', e => { if (e.key === 'Escape') { find.value = ''; hits(); } else if (e.key === 'Enter') { e.preventDefault(); const x = $('c-pass-hits').querySelector('.own-act'); if (x) x.click(); } });
     $('c-mode').addEventListener('click', () => { const x = $('c-skill'); x.focus({ preventScroll: true }); $('c-doors').scrollIntoView({ block: 'start' }); });
-    return { ready, webOf, hidden, ascNode, isOn, costOf, spentOf, ascPress, wants, sync, pick, pickAt, start, packed, unpack, text, classes: () => classes, attr: id => !!(byId.get(plain(id)) || {}).attr, find: () => asked };
+    return { ready, webOf, hidden, ascNode, isOn, costOf, spentOf, ascPress, fits, leans, wants, sync, pick, pickAt, start, packed, unpack, text, classes: () => classes, attr: id => !!(byId.get(plain(id)) || {}).attr, find: () => asked };
   };
 })(window);
