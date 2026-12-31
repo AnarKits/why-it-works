@@ -11,12 +11,13 @@
 const W = require('./words');
 const P = require('./parts');
 const T = require('./tags');
+const { slug } = require('../static/terms');
 
 const esc = P.esc;
 
 // One list of names, browsed by tag. Without script every name is simply listed; with it, the tags
 // show, and the names wait until a tag is pressed.
-function nameList(id, head, names) {
+function nameList(id, head, names, terms) {
   const items = names.some(n => n.kind === W.kindItem);
   const sorted = names.slice().sort((a, b) => (b.worked ? 1 : 0) - (a.worked ? 1 : 0) || (b.best ? 1 : 0) - (a.best ? 1 : 0) || a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }));
   // Unique items that share a name (the three Grand Spectrums): the base follows the name, so the
@@ -27,7 +28,9 @@ function nameList(id, head, names) {
   const chip = (t, one) => `<button type="button" class="tag" data-tag="${esc(t.key)}"${one ? ` data-one="${esc(one)}"` : ''} aria-pressed="false">${esc(t.label)} <span class="tag-n">${t.n}</span></button>`;
   const line = r => `<div class="tag-row"><span class="tag-label">${esc(r.label)}</span><div class="tag-set" role="group" aria-label="${esc(r.label)}">${r.tags.map(t => chip(t, r.one)).join('')}</div></div>`;
   const all = T.rowsFor(names, items), more = all.filter(r => r.more);
-  const rows = all.filter(r => !r.more).map(line).join('\n') + (more.length ? `\n<details class="tag-more"><summary>${esc(W.moreTags)}</summary>${more.map(line).join('')}</details>` : '');
+  // what an item's lines speak of: each leads to the page of that term
+  const goes = !items ? '' : `\n<div class="tag-row"><span class="tag-label">${esc(W.TERMS.mentions)}</span><div class="tag-set">${T.MENTIONS.map(w => `<a class="tag-go" href="name.html#term-${slug(terms.tags[w] || terms.words[w] || w)}">${esc(w)}</a>`).join('')}</div></div>`;
+  const rows = all.filter(r => !r.more).map(line).join('\n') + goes + (more.length ? `\n<details class="tag-more"><summary>${esc(W.moreTags)}</summary>${more.map(line).join('')}</details>` : '');
   // a skill's row: what it does in a sentence, or the game's own tags where we have none; what you hold; and what it is good at
   const skillRow = n => `<li data-slug="${esc(n.slug)}"${n.worked ? ' data-worked' : ''} data-tags="${esc(n.tags.join('|'))}"><a class="wrow" href="${esc(n.worked ? `${n.slug}.html` : `name.html#${n.slug}`)}"><span class="wrow-mark">${P.mark('gem', { type: n.type })}</span><span class="wrow-name">${esc(n.name)}${n.good.map(g => ` <span class="wrow-good">${esc(W.RATE.good[g])}</span>`).join('')}</span><span class="wrow-kind">${esc(n.lead || n.sub || '')}</span><span class="wrow-status">${esc(n.worked && n.status !== 'paper' ? P.statusLabel(n.status) : n.holds || '')}</span></a></li>`;
   const list = sorted.map(n => {
@@ -53,7 +56,7 @@ function listPage(site, which) {
 <div class="page-head"><h1><span>${esc(W.navLook)}</span></h1>
 <p class="look">${[['skills', W.navSkills], ['items', W.navItems]].map(([f, t]) => `<a href="${f}.html"${f === which ? ' aria-current="page"' : ''}>${esc(t)}</a>`).join('')}</p></div>
 <p class="match" id="match" hidden><span id="match-say" aria-live="polite"></span> <button type="button" class="btn-text" id="match-clear" aria-label="${esc(W.clearSearch)}">${esc(W.clear)}</button></p>
-${items ? nameList('all-items', W.allItems, site.names.filter(n => n.kind === W.kindItem)) : nameList('all-skills', W.allSkills, site.names.filter(n => n.kind === W.kindSkill))}
+${items ? nameList('all-items', W.allItems, site.names.filter(n => n.kind === W.kindItem), site.terms) : nameList('all-skills', W.allSkills, site.names.filter(n => n.kind === W.kindSkill))}
 <section class="panel" id="also" aria-labelledby="also-h" hidden>
 <header class="panel-head"><h2 id="also-h">${esc(W.alsoHead)}</h2><span class="panel-note" id="also-n"></span></header>
 <div class="wlist"><ul class="wrows" id="also-rows"></ul></div>
@@ -79,7 +82,7 @@ function namePage(site) {
 </div>
 <div class="np-top" id="np-top" hidden>
 <div class="np-main"><div class="panel" id="np-hatch"><div class="hatch"><div class="hatch-in"><p class="hatch-say" id="np-say"></p><p class="np-used" id="np-used" hidden></p><p class="hatch-what" id="np-what">${esc(W.nothingForIt)}</p><p class="np-calc" id="np-calc" hidden><a class="btn" id="np-calc-go" href="index.html">${esc(W.CALC.est.open)}</a> ${esc(W.CALC.est.openLine)}</p></div></div></div>
-<div class="panel np-tried" id="np-tried" hidden></div></div>
+<div class="panel np-tried" id="np-tried" hidden></div><div id="np-on" hidden></div></div>
 <div class="np-words" id="np-words" hidden><p class="np-have" id="np-have">${esc(W.whatWeHave)}</p><div id="np-card"></div><p class="np-checked" id="np-checked"></p></div>
 <div class="np-ask" id="np-ask" data-issues="${esc(P.ISSUES_URL)}" hidden><a class="btn" id="np-ask-go" href="${esc(P.ISSUES_URL)}?template=ask.yml" target="_blank" rel="noopener noreferrer">${esc(W.ASK.button)}<span class="vh"> (${esc(W.newTab)})</span></a><p class="played-state" id="np-ask-state" role="status"></p><p class="np-checked">${esc(W.ASK.line)}</p></div>
 </div>

@@ -25,6 +25,9 @@ const GLOSSARY = {
   // browsing by tag on the home page (writing.md 1.16 to 1.19)
   moreTags: 'More tags',
   tagClear: 'Clear tags',
+  // the game's own terms: the list of what carries one
+  TERMS: { mentions: 'Mentions', kind: 'A term of the game', back: 'Back', all: 'See all {n}', rest: 'The other {n}', none: 'The game has no explanation for this word.', title: name => `${name}. AnarKit\u2019s RespeKit`,
+    groups: [['Skill', 'Skills'], ['Support gem', 'Support gems'], ['Unique item', 'Unique items'], ['', 'Passives']] },
   openInCalc: 'Open it in the calculator',
   fixes: "If yours isn't working",
   kind: { partner: 'Partner skill', weapon: 'Weapon', support: 'Support gem', passive: 'Passive', item: 'Gear' },

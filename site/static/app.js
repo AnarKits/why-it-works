@@ -5,8 +5,8 @@
   address on a page was printed there when the site was made. This script only shows and
   hides what is printed: the search, the floating wording card and the report "I played this".
 
-  It asks no other site for anything and fetches nothing after the page has loaded. The
-  names come from assets/names.js, a file loaded with the page. Without this script every
+  It asks no other site for anything. The names come from assets/names.js, a file loaded with the
+  page. The game's own terms (assets/terms.js) come the first time the game's words are shown. Without this script every
   page still reads from top to bottom with everything open.
 */
 (function () {
@@ -490,6 +490,8 @@
         var t = part;
         try { t = decodeURIComponent(part); } catch (e) { return; }
         var c = l.chips.filter(function (x) { return x.getAttribute('data-tag') === t; })[0];
+        // an older link to "Mentions": those words have a page of their own now
+        if (!c && /^says /.test(t)) { var go = $$('.tag-go', l.panel).filter(function (a) { return a.textContent === t.slice(5); })[0]; if (go) window.location.replace(go.href); }
         if (!c) return;
         l.on = withTag(l, c);
         var more = c.closest('details');
@@ -500,6 +502,95 @@
     var asked = /[?&]q=([^&#]*)/.exec(window.location.search);
     if (asked) { try { input.value = decodeURIComponent(asked[1].replace(/\+/g, ' ')).slice(0, 60); } catch (e) { input.value = ''; } }
     apply();
+  }
+
+  /* ---------- the game's own terms, underlined in its own words ---------- */
+
+  var TERMS = null, readLine = null, termsWait = null;
+  // runs once the terms are here. If they never come, the words simply stay as they are
+  function withTerms(go) {
+    if (TERMS) { go(); return; }
+    if (termsWait) { termsWait.push(go); return; }
+    termsWait = [go];
+    var s = doc.createElement('script');
+    s.src = BASE + 'assets/terms.js';
+    s.onload = function () {
+      TERMS = window.WIW_TERMS; readLine = window.WIW_TERM_READ.reader(TERMS.words, TERMS.skills);
+      termsWait.forEach(function (f) { f(); });
+    };
+    s.onerror = function () { termsWait = null; };
+    doc.head.appendChild(s);
+  }
+  function termButton(text, term) {
+    var b = el('button', 'gt', text);
+    b.type = 'button';
+    b.setAttribute('data-term', term);
+    b.setAttribute('aria-haspopup', 'dialog');
+    return b;
+  }
+  // own: the term a card explains, which it does not underline
+  function markTerms(box, own) {
+    withTerms(function () {
+      $$('.gl', box).forEach(function (line) {
+        if (line.children.length) return;
+        var parts = readLine(line.textContent);
+        if (!parts.some(function (p) { return p[1] && p[1] !== own; })) return;
+        line.textContent = '';
+        parts.forEach(function (p) { line.appendChild(p[1] && p[1] !== own ? termButton(p[0], p[1]) : doc.createTextNode(p[0])); });
+      });
+      // a gem's tags
+      $$('.gcard-gem .gcard-kind', box).forEach(function (line) {
+        var tags = line.textContent.split(', ');
+        if (line.children.length || !tags.every(function (t) { return TERMS.tags[t]; })) return;
+        line.textContent = '';
+        tags.forEach(function (t, i) { if (i) line.appendChild(doc.createTextNode(', ')); line.appendChild(termButton(t, TERMS.tags[t])); });
+      });
+    });
+  }
+  function termCard(term, linked) {
+    var card = cardFor({ name: term, kind: WORDS.terms.kind, lines: TERMS.terms[term] || [WORDS.terms.none], prose: true });
+    var foot = $('.gcard-foot', card), n = (TERMS.on[term] || []).length;
+    if (!TERMS.terms[term]) foot.textContent = '';
+    if (linked && n > 1) {
+      if (TERMS.terms[term]) foot.appendChild(el('br'));
+      var a = el('a', 'gt-all', fill(WORDS.terms.all, 'n', n));
+      a.href = BASE + 'name.html#term-' + window.WIW_TERM_READ.slug(term);
+      foot.appendChild(a);
+    }
+    if (!foot.firstChild) card.removeChild(foot);
+    markTerms(card, term);
+    return card;
+  }
+  // every name that carries a term, by kind. Items stand by slot, so that all the rings are together
+  function termLists(term) {
+    var box = doc.createDocumentFragment(), by = {}, T = WORDS.terms, seen = {};
+    NAMES.concat(ALSO).forEach(function (n) { by[n.slug] = n; });
+    var all = (TERMS.on[term] || []).map(function (s) { return by[s]; }).filter(Boolean);
+    T.groups.forEach(function (g) {
+      var list = all.filter(function (n) { return !seen[n.slug] && (!g[0] || n.kind === g[0]); });
+      if (!list.length) return;
+      var slot = function (n) { return TERMS.slots[n.slug] || ''; };
+      list.forEach(function (n) { seen[n.slug] = true; });
+      list.sort(function (a, b) { return slot(a).localeCompare(slot(b)) || a.name.localeCompare(b.name); });
+      var panel = el('section', 'panel'), head = el('header', 'panel-head'), first = list.length > 30 ? 24 : list.length, ul = el('ul', 'tried-rows');
+      head.appendChild(el('h2', null, g[1]));
+      head.appendChild(el('span', 'panel-note', String(list.length)));
+      panel.appendChild(head); panel.appendChild(ul);
+      list.forEach(function (n, i) {
+        if (i === first) {
+          var more = el('details', 'q np-more');
+          more.appendChild(el('summary', null, fill(T.rest, 'n', list.length - first)));
+          ul = el('ul', 'tried-rows'); more.appendChild(ul); panel.appendChild(more);
+        }
+        var li = el('li'), a = el('a', null, n.name);
+        a.href = pageOf(n);
+        li.appendChild(a);
+        if (slot(n)) li.appendChild(el('span', 'np-slot', slot(n)));
+        ul.appendChild(li);
+      });
+      box.appendChild(panel);
+    });
+    return box;
   }
 
   /* ---------- the one page for a name that is not worked out yet ---------- */
@@ -650,9 +741,35 @@
       return true;
     }
 
-    function show() {
+    // the page of one of the game's terms: what it means, and every name that carries it
+    var on = $('#np-on');
+    function showTerm(slug) {
+      withTerms(function () {
+        if (decodeURIComponent(window.location.hash) !== '#' + slug) return; // you have gone on since
+        var term = Object.keys(TERMS.terms).concat(Object.keys(TERMS.on)).filter(function (t) { return 'term-' + window.WIW_TERM_READ.slug(t) === slug; })[0];
+        if (!term) { show(true); return; }
+        mark.textContent = cardBox.textContent = on.textContent = '';
+        head.hidden = top.hidden = words.hidden = on.hidden = false; mark.hidden = true;
+        top.classList.add('is-term'); // on a phone what it means comes before the list
+        $('#np-hatch').hidden = $('#np-have').hidden = checked.hidden = $('#np-all').hidden = true;
+        if (ask) ask.hidden = true;
+        triedPanel(null);
+        back.textContent = $('.bar-nav [aria-current]').textContent; back.setAttribute('href', 'skills.html');
+        name.textContent = term; name.className = '';
+        kind.textContent = '';
+        cardBox.appendChild(termCard(term));
+        on.appendChild(termLists(term));
+        doc.title = fill(WORDS.terms.title, 'name', term);
+        window.scrollTo(0, 0);
+      });
+    }
+
+    function show(unknown) {
       var slug = '';
       try { slug = decodeURIComponent(window.location.hash.replace(/^#/, '')); } catch (e) { slug = ''; }
+      if (/^term-/.test(slug) && unknown !== true) { showTerm(slug); return; }
+      on.hidden = true; on.textContent = ''; mark.hidden = false; top.classList.remove('is-term');
+      $('#np-hatch').hidden = false;
       var n = null, step = false;
       NAMES.forEach(function (x) { if (x.slug === slug) n = x; });
       // a support gem or a named passive that is a step on a worked page: its card, its kind, where it is used
@@ -700,6 +817,7 @@
           cardBox.appendChild(cardFor(cards[n.slug]));
           if (cards[n.slug].tabs) cardBox.appendChild(partsFor(cards[n.slug]));
           checked.textContent = fill(WORDS.notChecked, 'name', n.name);
+          markTerms(cardBox);
         }
         // the request: a plain link to GitHub's form with the name filled in. Nothing is sent from here.
         if (ask && step) ask.hidden = true;
@@ -713,13 +831,13 @@
       }
       window.scrollTo(0, 0);
     }
-    window.addEventListener('hashchange', show);
+    window.addEventListener('hashchange', function () { show(); });
     show();
   }
 
   /* ---------- the floating wording card ---------- */
 
-  var float = null, floatBody = null, floatFrom = null, floatName = null;
+  var float = null, floatBody = null, floatFrom = null, floatName = null, floatBack = null, floatWas = [];
   function closeFloat(giveBack) {
     if (!float || !floatFrom) return;
     var from = floatFrom;
@@ -729,13 +847,32 @@
     float.classList.remove('is-sheet');
     if (giveBack) { try { from.focus(); } catch (e) { /* it may be gone */ } }
   }
-  function openFloat(btn) {
-    var card = doc.getElementById(btn.getAttribute('data-card'));
+  // what the open card shows. A term pressed inside it takes its place, and "Back" returns to what was there
+  function showIn(copy) {
+    var called = copy.getAttribute('data-name') || $('.gcard-name', copy).textContent || WORDS.gamesWords;
+    floatBody.textContent = '';
+    floatBody.appendChild(copy);
+    floatName.textContent = called;
+    float.setAttribute('aria-label', called + '. ' + WORDS.gamesWords);
+    floatBack.hidden = !floatWas.length;
+    float.scrollTop = floatBody.scrollTop = 0;
+  }
+  function focusIn() { try { floatBody.focus({ preventScroll: true }); } catch (e) { floatBody.focus(); } }
+  function openTerm(btn) {
+    var card = termCard(btn.getAttribute('data-term'), true);
+    if (floatFrom && float.contains(btn)) { floatWas.push(floatBody.firstChild); showIn(card); focusIn(); } else openFloat(btn, card);
+  }
+  function openFloat(btn, made) {
+    var card = made || doc.getElementById(btn.getAttribute('data-card'));
     if (!card) return;
     if (!float) {
       float = el('dialog', 'float');
       float.setAttribute('aria-label', WORDS.gamesWords);
       var bar = el('div', 'float-bar');
+      floatBack = el('button', 'float-back', WORDS.terms.back);
+      floatBack.type = 'button';
+      floatBack.addEventListener('click', function () { showIn(floatWas.pop()); focusIn(); });
+      bar.appendChild(floatBack);
       floatName = el('span');
       bar.appendChild(floatName);
       var x = el('button', 'float-close', WORDS.close);
@@ -752,15 +889,13 @@
       float.addEventListener('click', function (e) { if (e.target === float && float.classList.contains('is-sheet')) closeFloat(true); });
     }
     if (floatFrom) closeFloat(false);
-    var copy = card.cloneNode(true);
+    var copy = made || card.cloneNode(true);
     copy.removeAttribute('id');
-    floatBody.textContent = '';
-    floatBody.appendChild(copy);
+    floatWas = [];
+    showIn(copy);
+    if (!made) markTerms(copy);
     floatFrom = btn;
     btn.setAttribute('aria-expanded', 'true');
-    var called = card.getAttribute('data-name') || WORDS.gamesWords;
-    floatName.textContent = called;
-    float.setAttribute('aria-label', called + '. ' + WORDS.gamesWords);
     float.style.left = '';
     float.style.top = '';
     var x = window.pageXOffset, y = window.pageYOffset;
@@ -777,11 +912,14 @@
       var h = float.offsetHeight;
       if (r.bottom + 6 + h > window.innerHeight && r.top - 6 - h > 0) float.style.top = (r.top - 6 - h + y) + 'px';
     }
-    try { floatBody.focus({ preventScroll: true }); } catch (e) { floatBody.focus(); }
+    focusIn();
     window.scrollTo(x, y); // opening a card never moves the page
   }
   function setUpCards() {
+    if ($$('.gl').some(function (l) { return !l.closest('.cards'); })) $$('main > *').forEach(function (b) { if (!b.classList.contains('cards')) markTerms(b); });
     doc.addEventListener('click', function (e) {
+      var term = e.target.closest ? e.target.closest('.gt[data-term]') : null;
+      if (term) { e.preventDefault(); if (floatFrom === term) closeFloat(true); else openTerm(term); return; }
       var btn = e.target.closest ? e.target.closest('.wn[data-card]') : null;
       // a passive's name in the tree's picture is a second place to press for the button on its dot
       var lab = !btn && e.target.closest ? e.target.closest('.t-label[data-hit]') : null;
@@ -797,12 +935,13 @@
       if (!floatFrom || !float) return;
       if (e.key === 'Escape') { e.preventDefault(); closeFloat(true); return; }
       if (e.key !== 'Tab') return;
-      // Tab stays inside the open card: from its lines to "Close", and back with Shift
-      var close = $('.float-close', float);
-      if (!close) return;
+      // Tab stays inside the open card: from its lines through what can be pressed to the last, and round again
+      var stops = $$('button, a[href], summary', float).filter(function (x) { return x.offsetParent !== null; });
+      if (!stops.length) return;
+      var at = stops.indexOf(doc.activeElement), to = e.shiftKey ? at - 1 : at + 1;
       e.preventDefault();
-      if (e.shiftKey && doc.activeElement === close) { try { floatBody.focus({ preventScroll: true }); } catch (err) { floatBody.focus(); } }
-      else close.focus();
+      if (at === -1 && e.shiftKey) to = stops.length - 1;
+      if (to < 0 || to >= stops.length) focusIn(); else stops[to].focus();
     });
     onChange(phone, function () { closeFloat(false); });
   }

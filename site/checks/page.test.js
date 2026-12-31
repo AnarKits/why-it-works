@@ -140,6 +140,25 @@ it('the search on the items page finds the items we have worked out', async () =
   const v = await visit('items.html'); for (const n of ['doedre’s tenure', 'The Hallowed Monarch']) { await v.p.fill('#q', n); assert.ok(await v.p.isVisible('#all-items .tl-rows li:not([hidden])'), n); } await v.p.fill('#q', 'hallowed monrach'); assert.match(await v.p.textContent('#match-say'), /Did you mean The Hallowed Monarch/); assert.deepStrictEqual(v.wrong, []); await v.end();
 });
 
+it('a term in a tooltip opens what the game says of it, one inside that opens too, Back returns, and the list of what carries it opens', async () => {
+  const v = await visit('name.html#abyssus'), P = v.p, name = () => P.textContent('.float .gcard-name'); await P.waitForSelector('#np-card .gt'); const was = await P.evaluate(() => scrollY);
+  await P.click('#np-card .gt[data-term="Critical Hits"]'); assert.strictEqual(await name(), 'Critical Hits'); assert.ok(!(await P.isVisible('.float-back'))); assert.strictEqual(await P.evaluate(() => scrollY), was, 'the page stays where it is');
+  assert.strictEqual(await P.locator('.float .gt[data-term="Critical Hits"]').count(), 0, 'a term does not lead to itself');
+  const next = P.locator('.float .gt').first(), to = await next.getAttribute('data-term'); await next.click(); assert.strictEqual(await name(), to); await P.click('.float-back'); assert.strictEqual(await name(), 'Critical Hits');
+  await P.keyboard.press('Tab'); assert.ok(await P.evaluate(() => !!document.activeElement.closest('.float')), 'the keys stay in the card');
+  await P.click('.float .gt-all'); await P.waitForFunction(() => document.getElementById('np-name').textContent === 'Critical Hits' && !document.getElementById('np-on').hidden); assert.ok(await P.locator('#np-on a[href="name.html#abyssus"]').count(), 'and the item is on the list');
+  await P.goBack(); await P.waitForFunction(() => document.getElementById('np-name').textContent === 'Abyssus'); assert.ok(!(await P.isVisible('#np-on'))); assert.ok(await P.isVisible('#np-card'));
+  assert.deepStrictEqual(v.wrong, []); await v.end();
+});
+
+it('on a phone a term opens as a sheet, an unknown one says so, and an old link to "Mentions" finds the new page', async () => {
+  const v = await visit('name.html#term-shock', { width: 390, height: 844, touch: true }), P = v.p; await P.waitForSelector('#np-on li'); await P.locator('#np-card .gt').first().tap(); await P.waitForSelector('.float.is-sheet[open]'); await P.tap('.float-close'); assert.ok(!(await P.isVisible('.float')));
+  assert.ok(await P.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'nothing runs off the side');
+  assert.ok(await P.evaluate(() => document.getElementById('np-card').getBoundingClientRect().top < document.getElementById('np-on').getBoundingClientRect().top), 'what it means comes before the list');
+  await P.goto(base + 'name.html#term-nothing-of-the-kind'); await P.reload(); await P.waitForSelector('#np-say:not([hidden])'); assert.ok(await P.isVisible('#np-hatch')); assert.ok(!(await P.isVisible('#np-on')));
+  await P.goto(base + 'items.html?items=says%20Fire'); await P.waitForURL(/name\.html#term-fire-damage$/); assert.deepStrictEqual(v.wrong, []); await v.end();
+});
+
 it('the full tree on a phone says what is left to spend, and has an Undo', async () => {
   const v = await visit('index.html#lightning-arrow~41.', { width: 390, height: 844 }); await v.ready('Lightning Arrow'); await v.p.evaluate(() => document.querySelector('#c-pass-on .own-act').click()); await v.ready(); const n = await taken(v); await v.p.evaluate(() => document.getElementById('c-map-open').click()); assert.match(await v.p.innerText('#c-map-sum'), /\d+ of \d+/); await v.p.click('[data-k="map-undo"]'); await v.p.waitForFunction(t => document.getElementById('c-pass-n').textContent !== t, n); assert.deepStrictEqual(v.wrong, []); await v.end();
 });

@@ -19,6 +19,7 @@
 
 const fs = require('fs');
 const { tagsOf } = require('./templates/tags');
+const { termsOf } = require('./templates/terms');
 const path = require('path');
 const { skillPage } = require('./templates/skill');
 const { listPage, namePage } = require('./templates/home');
@@ -161,7 +162,7 @@ function build(opts) {
     const made = statusOf.has(n.slug);
     if (n.worked && !made && !pages.some(p => p.slug === n.slug)) warnings.push(`data/names.json calls "${n.name}" worked, but data/pages/ holds no ${n.slug}.json.`);
     const out = { name: n.name, kind: n.kind, slug: n.slug, worked: made, type: n.type || null, sub: n.sub || null };
-    out.tags = tagsOf(n.kind === 'Skill' ? Object.assign({}, n, startOf(n.slug)) : n, words[n.slug], bestOf(n.slug));
+    out.tags = tagsOf(n.kind === 'Skill' ? Object.assign({}, n, startOf(n.slug)) : n, bestOf(n.slug));
     if (bestOf(n.slug)) out.best = bestOf(n.slug);
     else if (!made && tried.items[n.slug] && tried.items[n.slug].on) out.tried = true;
     if (made) out.status = statusOf.get(n.slug);
@@ -199,6 +200,11 @@ function build(opts) {
     const c = words[n.slug];
     if (c) cards[n.slug] = { name: c.name, kind: c.kind, sub: c.sub || null, req: c.req || null, lines: c.lines || [], prose: !!c.prose, tabs: c.tabs };
   }
+  // the game's own terms: what each means, and every name that carries it. A page asks for this file the first time it shows the game's words
+  const terms = termsOf(readJson(path.join(__dirname, '..', 'content', 'terms.json')), cards, namesFile.names);
+  for (const n of names) if (/^term-/.test(n.slug)) throw new Error(`${n.slug}: an address that starts with "term-" belongs to the game's terms.`);
+  write(path.join(outDir, 'assets', 'terms.js'), fs.readFileSync(path.join(staticDir, 'terms.js'), 'utf8') +
+    '/* The game\'s own terms, from content/terms.json, and which names carry each. Made by site/build.js. */\nwindow.WIW_TERMS = ' + JSON.stringify(terms) + ';\n');
   write(path.join(outDir, 'assets', 'names-words.js'),
     '/* The game\'s own words for every name, letter for letter. Made by site/build.js from data/names-words.json. It sets one global, read only by name.html. */\n' +
     'window.WIW_WORDS = ' + JSON.stringify(cards) + ';\n' +
@@ -241,7 +247,7 @@ function build(opts) {
 
   const goodAt = slug => (ratings.skills[slug] && !ratings.skills[slug].skip ? rate(ratings.skills[slug]).good : []);
   write(path.join(outDir, 'skills.html'), listPage(Object.assign({}, site, { names: names.map(n => { const w = worked.find(x => x.slug === n.slug); return Object.assign({ good: goodAt(n.slug) }, n, startOf(n.slug), w ? { lead: w.lead } : {}); }) }), 'skills'));
-  write(path.join(outDir, 'items.html'), listPage(site, 'items'));
+  write(path.join(outDir, 'items.html'), listPage(Object.assign({}, site, { terms }), 'items'));
   write(path.join(outDir, 'name.html'), namePage(site));
   // "How we work it out" names how many names there are and how old the data is: all read from the data
   const dated = pages.find(p => p.pob && p.pob.date) || {};

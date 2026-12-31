@@ -482,6 +482,32 @@ test('how.html#how-sure is there, and every status line leads to it', () => {
   assert.ok(!/\blabels?\b/i.test(html['how.html'].replace(/<[^>]+>/g, ' ').replace(/aria-label/g, '')), 'how.html says "status", never "label"');
 });
 
+// ---- the game's own terms ----
+const TERM = require('../static/terms'), TERMS = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'terms.json'), 'utf8'));
+const shippedTerms = () => { const window = {}; vm.runInNewContext(fs.readFileSync(path.join(OUT, 'assets/terms.js'), 'utf8'), { window }); return JSON.parse(JSON.stringify(window.WIW_TERMS)); };
+test('terms: a word opens the term the game means by it, an everyday word opens none, and a name is not cut up', () => {
+  const read = TERM.reader(TERMS.words, TERMS.skills), got = l => read(l).filter(p => p[1]).map(p => p.join(' > '));
+  assert.deepStrictEqual(got('Hits with this Weapon Penetrate 50% Cold Resistance against Frozen Enemies'), ['Hits > Hit Damage', 'Cold Resistance > Resistances', 'Frozen > Freeze']);
+  assert.deepStrictEqual(got('30% chance for Energy Shield Recharge to start when you Kill an Enemy'), ['Energy Shield Recharge > Energy Shield Recharge']);
+  for (const l of ['Gain 5 Life per Skill', 'Damage Converted', 'A physical shock to cold hands', 'Allocates A Debt to Darkness', 'Grants Skill: Level (1-20) Supporting Fire', 'Using Supporting Fire again', 'Non-Shocking', 'Shocker']) assert.deepStrictEqual(got(l), [], l);
+  for (const l of ['Hits, Hits and Cold Damage.', 'no term at all', '']) assert.strictEqual(read(l).map(p => p[0]).join(''), l, 'every letter is kept');
+});
+test('terms: the explanations are Path of Building\u2019s, and every word, tag and link leads somewhere', () => {
+  assert.match(TERMS.from, /Path of Building/); assert.ok(!/RePoE/i.test(JSON.stringify(TERMS)));
+  const T = shippedTerms(), slugs = new Set(JSON.parse(fs.readFileSync(path.join(DATA, 'names-words.json'), 'utf8')) && Object.keys(JSON.parse(fs.readFileSync(path.join(DATA, 'names-words.json'), 'utf8'))));
+  for (const t of Object.values(T.words)) assert.ok(T.terms[t], t);
+  for (const t of Object.values(T.tags)) assert.ok(T.on[t], t);
+  for (const [t, ls] of Object.entries(T.terms)) { assert.ok(ls.length, t); for (const l of ls) assert.ok(!/[[\]{}<>|]/.test(l), `${t}: ${l}`); }
+  for (const [t, on] of Object.entries(T.on)) for (const s of on) assert.ok(slugs.has(s), `${t}: ${s}`);
+  assert.ok(T.on.Shock.includes('spark') || T.on['Lightning Damage'].includes('spark')); assert.ok(T.on['Cold Damage'].includes('comet'), 'a gem carries its tags');
+  const read = TERM.reader(T.words, T.skills), W2 = JSON.parse(fs.readFileSync(path.join(DATA, 'names-words.json'), 'utf8')); // the page reads with the short list, the maker with the long one: they must agree
+  const full = TERM.reader(TERMS.words, TERMS.skills); for (const c of Object.values(W2)) for (const l of c.lines) assert.deepStrictEqual(read(l), full(l), l);
+});
+test('terms: "Mentions" on the list of items leads to a page for each word, and none is a dead end', () => {
+  const T = shippedTerms(), at = new Set([...Object.keys(T.terms), ...Object.keys(T.on)].map(t => 'term-' + TERM.slug(t))), go = [...html['items.html'].matchAll(/class="tag-go" href="name\.html#([^"]+)"/g)].map(m => m[1]);
+  assert.strictEqual(go.length, 13); for (const g of go) assert.ok(at.has(g), g);
+});
+
 // ---- after the review ----
 
 test('the list of skills: each row says what the skill does, in its page\u2019s own sentence, and what you hold', () => {
@@ -531,7 +557,7 @@ test('every page links the tab icon with a relative link, the file is in the fol
   const icon = fs.readFileSync(path.join(OUT, 'assets/icon.svg'), 'utf8');
   assert.ok(icon.includes('#ffb020') && icon.includes('#a98bff') && !/<text|href|<image|<script/.test(icon), 'our own mark in its two colours, drawn and not typed, nothing fetched');
   const planner = files.filter(f => f.startsWith('planner/') && f.endsWith('.build')).length; // the trees' own files are counted by their own test
-  assert.strictEqual(files.length - planner - files.filter(f => f.startsWith('assets/calc/')).length, 22 + 3 /* patch.html, its reader and its names */ + pages.length + BUILDS.builds.length + 2 /* how.html and credits.html */, files.length + ' files');
+  assert.strictEqual(files.length - planner - files.filter(f => f.startsWith('assets/calc/')).length, 22 + 3 /* patch.html, its reader and its names */ + 1 /* the terms of the game */ + pages.length + BUILDS.builds.length + 2 /* how.html and credits.html */, files.length + ' files');
 });
 
 test('unique items that share a name show their base after it on the home page; every other row stays as it is', () => {
