@@ -87,3 +87,8 @@ Waiting for the owner's pick. Figures are level 65, on our plain gear, with the 
 | Weapon and shapeshift skills | No counts found | Maul 20,400 and Shred 14,200 a second. Reap 14,700, Spear Throw 14,300, Firebolt 10,100. The others tried came to less |
 
 Pathfinder is 2% of all players and 11% of the top 1,000, so a rare build can still be a strong one. Leads: maxroll.gg/poe2/meta/the-build-meta (0.3), Grinding Gear Games' own counts for 0.2 (pathofexile.com/forum/view-thread/3777214), timesaver.gg/guides/poe-2/builds (top 1,000).
+
+## Parked by the owner, 31 December 2026
+
+- **Jewels that change what the tree can reach.** Measure a special jewel the way everything else is measured: put it in, sum again, and set it beside the best use of the same points without it. First the ones that take passives without a road to them (Controlled Metamorphosis, From Nothing, Split Personality), since only a path-finder can answer that; a rolled Megalomaniac or Flesh Crucible only for the roll the visitor names; The Adorned, Grand Spectrum and Voices only as a set; Timeless jewels once it is known whether the engine carries their table. The owner: "keep it in mind for now".
+- **Builds looked at and not made.** Furious Slam Shaman: Shamans play Thunderstorm (31%) and Sunder (29%) on MetaRoad's count of 26 December, and our sums give the ascendancy 3% on Furious Slam because Rage is not counted. Unearth Blood Mage: Unearth's Critical Hit chance is already the 15% that Sunder the Flesh would give it. A Thunderstorm or Sunder Shaman would be the build to make instead.

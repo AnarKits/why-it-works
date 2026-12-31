@@ -2073,6 +2073,96 @@
    "main": "Explosive Shot",
    "guide": [],
    "check": null
+  },
+  "lightning-arrow-deadeye": {
+   "loop": {
+    "pack": [
+     "Lightning Arrow"
+    ],
+    "boss": [
+     "Lightning Rod",
+     "Lightning Arrow"
+    ],
+    "on": [
+     "Herald of Thunder"
+    ]
+   },
+   "best": [
+    "Packs",
+    "Killing from range",
+    "An early start"
+   ],
+   "worst": [
+    "Lone bosses"
+   ],
+   "scales": [
+    "Added Lightning and Physical damage",
+    "Level of Projectile Skills",
+    "Critical Hits"
+   ],
+   "lives": [
+    "Distance",
+    "Evasion"
+   ],
+   "map": [
+    "pack",
+    "away"
+   ],
+   "boss": [],
+   "alive": [
+    "away"
+   ],
+   "cost": [
+    "plain"
+   ],
+   "ladder": null,
+   "main": "Lightning Arrow",
+   "guide": [],
+   "check": null
+  },
+  "tempest-flurry-invoker": {
+   "loop": {
+    "pack": [
+     "Tempest Flurry"
+    ],
+    "boss": [
+     "Tempest Bell",
+     "Tempest Flurry"
+    ],
+    "on": [
+     "Herald of Thunder"
+    ]
+   },
+   "best": [
+    "Fast strikes",
+    "Shocking what you hit"
+   ],
+   "worst": [
+    "Standing close to hit"
+   ],
+   "scales": [
+    "Physical damage on the quarterstaff",
+    "Attack Speed",
+    "Critical Hits"
+   ],
+   "lives": [
+    "Evasion",
+    "Energy Shield"
+   ],
+   "map": [
+    "pack"
+   ],
+   "boss": [
+    "amp"
+   ],
+   "alive": [],
+   "cost": [
+    "plain"
+   ],
+   "ladder": null,
+   "main": "Tempest Flurry",
+   "guide": [],
+   "check": null
   }
  }
 }

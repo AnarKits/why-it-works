@@ -103,5 +103,20 @@
  },
  "explosive-shot": {
   "ascendancy": "Witchhunter"
+ },
+ "lightning-arrow": {
+  "ascendancy": "Deadeye",
+  "with": {
+   "Gathering Winds": {
+    "config": {
+     "multiplierTailwind": 10
+    },
+    "say": "That is with all 10 stacks of Tailwind. A Hit on you takes them all away."
+   }
+  },
+  "choice": "Far Shot"
+ },
+ "tempest-flurry": {
+  "ascendancy": "Invoker"
  }
 }

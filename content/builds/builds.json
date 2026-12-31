@@ -2929,6 +2929,119 @@
    ],
    "uniques": [],
    "caution": null
+  },
+  {
+   "slug": "lightning-arrow-deadeye",
+   "name": "Lightning Arrow Deadeye",
+   "cls": "Ranger",
+   "asc": "Deadeye",
+   "plural": "Deadeyes",
+   "pct": 5,
+   "chars": 6429,
+   "lead": "One arrow, and lightning jumps to everything standing near its target.",
+   "parts": [
+    {
+     "name": "Lightning Arrow",
+     "share": null,
+     "text": "Your main attack, from level 1. Safe from range, and it clears a pack with one shot.",
+     "early": false
+    },
+    {
+     "name": "Lightning Rod",
+     "share": null,
+     "text": "For bosses. Arrows that stay in the ground. Lightning that chains reaches them, and each one bursts again.",
+     "early": false
+    },
+    {
+     "name": "Herald of Thunder",
+     "share": null,
+     "text": "Stays on. Shocked enemies you kill charge your next hits with lightning.",
+     "early": false
+    }
+   ],
+   "nodes": [
+    {
+     "name": "Gathering Winds",
+     "text": "Gives Tailwind as you use skills.",
+     "share": null
+    },
+    {
+     "name": "Endless Munitions",
+     "text": "One more projectile on every skill.",
+     "share": null
+    }
+   ],
+   "older": {
+    "kept": false,
+    "text": "Less than it was. Five days into 1.0 it was on 13% of Deadeyes, and by 26 December it was no longer among their twelve most used skills. Ice Shot took its place.",
+    "links": [
+     [
+      "The counts, on MetaRoad",
+      "https://metaroad.gg/poe2/meta/poe2-1-0-league-starter-tier-list"
+     ]
+    ]
+   },
+   "missing": [
+    "The second arrow from Endless Munitions",
+    "The bursts from Lightning Rod",
+    "The bolts from Herald of Thunder"
+   ],
+   "uniques": [],
+   "caution": null
+  },
+  {
+   "slug": "tempest-flurry-invoker",
+   "name": "Tempest Flurry Invoker",
+   "cls": "Monk",
+   "asc": "Invoker",
+   "plural": "Invokers",
+   "pct": 0.4,
+   "chars": null,
+   "lead": "Four quick strikes, and the last one calls down lightning.",
+   "parts": [
+    {
+     "name": "Tempest Flurry",
+     "share": null,
+     "text": "Your main attack, from level 14. Keep striking: the third use hits three times and the fourth brings the bolt.",
+     "early": false
+    },
+    {
+     "name": "Tempest Bell",
+     "share": null,
+     "text": "For bosses. Hit things to earn it, drop it beside the boss, and strike them both.",
+     "early": false
+    },
+    {
+     "name": "Herald of Thunder",
+     "share": null,
+     "text": "Stays on. Shocked enemies you kill charge your next hits with lightning.",
+     "early": false
+    }
+   ],
+   "nodes": [
+    {
+     "name": "I am the Thunder...",
+     "text": "15% extra damage as Lightning, so you Shock more.",
+     "share": null
+    },
+    {
+     "name": "I am the Blizzard...",
+     "text": "15% extra damage as Cold, so you Freeze as well.",
+     "share": null
+    },
+    {
+     "name": "...and Scatter Them to the Winds",
+     "text": "A Critical Hit in melee sets off Elemental Expression: an explosion, a bolt or a wave of ice.",
+     "share": null
+    }
+   ],
+   "older": null,
+   "missing": [
+    "The bell’s shockwaves",
+    "The bolts from Herald of Thunder"
+   ],
+   "uniques": [],
+   "caution": null
   }
  ]
 }
