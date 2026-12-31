@@ -30,7 +30,7 @@ Press "Stay alive" beside the tree. One path lights up from where the character 
 
 - **Gives up:** damage takes a back seat until the player switches.
 - **Backed by the sums:** seven points along the Evasion path take "Staying alive" from 902 to 1,065. The site's own seven-point road to Catlike Agility reaches 1,002.
-- **Sketch:** [`concept/sketch-stay-alive.png`](concept/sketch-stay-alive.png), a rough placeholder. It lights far too much; only the path that touches the start should light.
+- **Sketch:** [`concept/sketch-stay-alive.png`](../concept/sketch-stay-alive.png), a rough placeholder. It lights far too much; only the path that touches the start should light.
 - **Smallest first step:** move the switch up to the tree, mark the assumed Resistance "our guess", and offer one line a level 14 could find in place of "fill all three".
 
 ## The pitches

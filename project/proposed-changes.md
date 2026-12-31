@@ -78,7 +78,7 @@ Empty slots hold plain gear for the level, not good and not bad. A real item rep
 
 ### 4. Make Builds help you choose
 
-![Proposed](concept/changes/builds.png)
+![Proposed](../concept/changes/builds.png)
 
 The radar's corners get names. Each card says what level it starts from, because only 5 of 28 are playable by level 22. A class filter goes on top. Builds with no tree or no figures yet sit below as "Still working on".
 
