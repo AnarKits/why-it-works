@@ -159,7 +159,7 @@ it('on a phone a term opens as a sheet, an unknown one says so, and an old link 
   await P.goto(base + 'items.html?items=says%20Fire'); await P.waitForURL(/name\.html#term-fire-damage$/); assert.deepStrictEqual(v.wrong, []); await v.end();
 });
 
-it('a support gem is found on its list by tag, opens with the game\'s words and no request to work it out, and the search finds it', async () => {
+it('a support gem is found on its list by tag, opens with the words of the game and no request to work it out, and the search finds it', async () => {
   const v = await visit('supports.html'), P = v.p; await P.click('.tag[data-tag="Fire"]'); await P.waitForFunction(() => document.querySelectorAll('#all-supports .tl-rows li:not([hidden])').length > 20 && document.querySelectorAll('#all-supports .tl-rows li:not([hidden])').length < 80);
   await P.click('#all-supports a[href="name.html#searing-flame-ii"]'); await P.waitForSelector('#np-card .gcard'); await P.waitForSelector('#np-card .gt');
   assert.strictEqual(await P.textContent('#np-name'), 'Searing Flame II'); assert.strictEqual(await P.textContent('#np-kind'), 'Support gem. Fire'); assert.match(await P.textContent('#np-card'), /75% more Magnitude of Ignite inflicted with Supported Skills/);
