@@ -17,7 +17,7 @@
   const REACH = 16, AGAIN = 10, SAFE = 0.9, MORE = 0.35, NEED = 0.008, MOST = 0.35, IDLE = 0.015;
   const STUN = /Stun Buildup|Stun Threshold of|Daze|Knockback|Immobilisation/, STUNS = /mace|quarterstaff|talisman|shield|sword/, BESIDE = /Curse|Aura|Buff|Presence|Herald|Barrier|Offering|Companion|(?<!Energy )Shield|Guard|Mark|Spirit|Warcr/; // big or slow weapons can live off a stun. For the rest those words do nothing, and between two equals the other goes first
   // web: the passives by number. ask: the engine. mark: a passive as the engine is told of it. truly: what can be survived. zero, frail: the same character with none taken, and how near one hit comes to killing it (0 to 1)
-  root.WIW_ROUTE = function ({ web, ask, mark, truly, list, on, asks, kept, weapon, zero, frail, points, lens, known = new Map(), stray: given, steady = f => f.d, dries = () => false, mods = [], memo = {}, alone = false }) {
+  root.WIW_ROUTE = function ({ web, ask, mark, truly, list, on, asks, kept, weapon, zero, frail, points, lens, known = new Map(), stray: given, steady = f => f.d, dries = () => false, mods = [], memo = {}, alone = false, lasts = 0, safe = null }) {
     const plain = i => +String(i).split(':')[0], dull = !!weapon && !STUNS.test(weapon), idle = i => dull && (web.get(i).sd || []).some(l => STUN.test(l)), named = i => web.get(i).t !== 'Normal' && !web.get(i).attr, ln = x => Math.log(Math.max(1e-6, x)), start = [], pool = new Set(kept), near = new Map(); let asked = 0;
     const link = (i, k) => { if (!near.has(i)) near.set(i, new Set()); near.get(i).add(k); }; web.forEach(n => { if (n.start) start.push(n.id); if (!n.asc && !n.lock && n.t !== 'ClassStart' && n.t !== 'Socket' && n.t !== 'Keystone' && !(n.sd || []).some(l => asks.test(l))) pool.add(n.id); });
     pool.forEach(i => { const n = web.get(i); if (!n || n.lock) pool.delete(i); }); pool.forEach(i => web.get(i).l.forEach(k => { link(i, k); link(k, i); }));
@@ -35,6 +35,7 @@
     const less = (ids, k) => ids.reduce((n, i) => n + (part.has(i) ? part.get(i)[k] : 0), 0), hits = f => 0.5 * ln(f.d / Math.max(1e-9, zero.d)) + 0.5 * ln(steady(f) / Math.max(1e-9, steady(zero)));
     function worth(f, ids) {
       if (!f || f.err) return -1e9; const a = ln(truly(f) / truly(zero)) - ids.reduce((n, i) => n + (beside.get(i) || 0), 0) - less(ids, 1), d = hits(f) - less(ids, 0); if (lens === 'a') return a + 0.1 * d;
+      if (safe && lasts > 0) { const risk = x => Math.log(1 + Math.pow(safe.x0 / x, safe.B)); return d + risk(lasts) - risk(lasts * Math.exp(a)) - IDLE * ids.filter(idle).length; } // the trial: one smooth discount for how near a hit comes to killing you
       return d + (a < enough ? SAFE * a : SAFE * enough + MORE * (a - enough)) - IDLE * ids.filter(idle).length;
     }
     const key = l => l.slice().sort((a, b) => a - b).join();
