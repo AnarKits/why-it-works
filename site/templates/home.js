@@ -18,7 +18,7 @@ const esc = P.esc;
 // One list of names, browsed by tag. Without script every name is simply listed; with it, the tags
 // show, and the names wait until a tag is pressed.
 function nameList(id, head, names, terms) {
-  const items = names.some(n => n.kind === W.kindItem);
+  const supports = names.some(n => n.kind === W.kindSupport), items = supports || names.some(n => n.kind === W.kindItem);
   const sorted = names.slice().sort((a, b) => (b.worked ? 1 : 0) - (a.worked ? 1 : 0) || (b.best ? 1 : 0) - (a.best ? 1 : 0) || a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }));
   // Unique items that share a name (the three Grand Spectrums): the base follows the name, so the
   // rows can be told apart before one is opened. Every other row stays as it is.
@@ -27,9 +27,9 @@ function nameList(id, head, names, terms) {
   const baseOf = n => (n.kind === W.kindItem && times.get(n.name) > 1 && n.sub ? `<span class="nm-base">, ${esc(n.sub)}</span>` : '');
   const chip = (t, one) => `<button type="button" class="tag" data-tag="${esc(t.key)}"${one ? ` data-one="${esc(one)}"` : ''} aria-pressed="false">${esc(t.label)} <span class="tag-n">${t.n}</span></button>`;
   const line = r => `<div class="tag-row"><span class="tag-label">${esc(r.label)}</span><div class="tag-set" role="group" aria-label="${esc(r.label)}">${r.tags.map(t => chip(t, r.one)).join('')}</div></div>`;
-  const all = T.rowsFor(names, items), more = all.filter(r => r.more);
+  const all = T.rowsFor(names, items, supports), more = all.filter(r => r.more);
   // what an item's lines speak of: each leads to the page of that term
-  const goes = !items ? '' : `\n<div class="tag-row"><span class="tag-label">${esc(W.TERMS.mentions)}</span><div class="tag-set">${T.MENTIONS.map(w => `<a class="tag-go" href="name.html#term-${slug(terms.tags[w] || terms.words[w] || w)}">${esc(w)}</a>`).join('')}</div></div>`;
+  const goes = !items || supports ? '' : `\n<div class="tag-row"><span class="tag-label">${esc(W.TERMS.mentions)}</span><div class="tag-set">${T.MENTIONS.map(w => `<a class="tag-go" href="name.html#term-${slug(terms.tags[w] || terms.words[w] || w)}">${esc(w)}</a>`).join('')}</div></div>`;
   const rows = all.filter(r => !r.more).map(line).join('\n') + goes + (more.length ? `\n<details class="tag-more"><summary>${esc(W.moreTags)}</summary>${more.map(line).join('')}</details>` : '');
   // a skill's row: what it does in a sentence, or the game's own tags where we have none; what you hold; and what it is good at
   const skillRow = n => `<li data-slug="${esc(n.slug)}"${n.worked ? ' data-worked' : ''} data-tags="${esc(n.tags.join('|'))}"><a class="wrow" href="${esc(n.worked ? `${n.slug}.html` : `name.html#${n.slug}`)}"><span class="wrow-mark">${P.mark('gem', { type: n.type })}</span><span class="wrow-name">${esc(n.name)}${n.good.map(g => ` <span class="wrow-good">${esc(W.RATE.good[g])}</span>`).join('')}</span><span class="wrow-kind">${esc(n.lead || n.sub || '')}</span><span class="wrow-status">${esc(n.worked && n.status !== 'paper' ? P.statusLabel(n.status) : n.holds || '')}</span></a></li>`;
@@ -51,18 +51,18 @@ ${rows}
 
 // the skills (skills.html) or the unique items (items.html). site: {names: every name, worked: the names whose page was built}
 function listPage(site, which) {
-  const items = which === 'items', head = items ? W.navItems : W.navSkills;
+  const items = which === 'items', supports = which === 'supports', head = items ? W.navItems : supports ? W.navSupports : W.navSkills;
   const main = `<div class="home">
 <div class="page-head"><h1><span>${esc(W.navLook)}</span></h1>
-<p class="look">${[['skills', W.navSkills], ['items', W.navItems]].map(([f, t]) => `<a href="${f}.html"${f === which ? ' aria-current="page"' : ''}>${esc(t)}</a>`).join('')}</p></div>
+<p class="look">${[['skills', W.navSkills], ['supports', W.navSupports], ['items', W.navItems]].map(([f, t]) => `<a href="${f}.html"${f === which ? ' aria-current="page"' : ''}>${esc(t)}</a>`).join('')}</p></div>
 <p class="match" id="match" hidden><span id="match-say" aria-live="polite"></span> <button type="button" class="btn-text" id="match-clear" aria-label="${esc(W.clearSearch)}">${esc(W.clear)}</button></p>
-${items ? nameList('all-items', W.allItems, site.names.filter(n => n.kind === W.kindItem), site.terms) : nameList('all-skills', W.allSkills, site.names.filter(n => n.kind === W.kindSkill))}
+${items ? nameList('all-items', W.allItems, site.names.filter(n => n.kind === W.kindItem), site.terms) : supports ? nameList('all-supports', W.allSupports, site.names.filter(n => n.kind === W.kindSupport)) : nameList('all-skills', W.allSkills, site.names.filter(n => n.kind === W.kindSkill))}
 <section class="panel" id="also" aria-labelledby="also-h" hidden>
 <header class="panel-head"><h2 id="also-h">${esc(W.alsoHead)}</h2><span class="panel-note" id="also-n"></span></header>
 <div class="wlist"><ul class="wrows" id="also-rows"></ul></div>
 </section>
 </div>`;
-  return P.frame({ title: W.title(head), bodyClass: 'page-home', comment: items ? 'Every unique item, browsed by tag.' : 'Every skill, by class, by what you hold and by tag.', main, home: true, [which]: true });
+  return P.frame({ title: W.title(head), bodyClass: 'page-home', comment: items ? 'Every unique item, browsed by tag.' : supports ? 'Every support gem, browsed by the game\'s own tags.' : 'Every skill, by class, by what you hold and by tag.', main, home: true, [which]: true });
 }
 
 function countWords(site) {

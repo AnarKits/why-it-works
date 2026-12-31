@@ -451,7 +451,7 @@ test('search: spaces, hyphens, apostrophes and capitals are ignored on both side
   assert.ok(hits(data.names, 'doedres').includes("Doedre's Tenure"), '"doedres" finds Doedre\'s Tenure');
   assert.ok(hits(data.names, "doedre's-tenure").includes("Doedre's Tenure"), 'a hyphen and an apostrophe typed');
   assert.ok(hits(data.names, 'lightningarrow').includes('Lightning Arrow'), 'no space typed');
-  assert.ok(hits(data.also, 'elemental pen').includes('Elemental Penetration'), 'a support gem that is a step is found');
+  assert.ok(hits(data.names, 'elemental pen').includes('Elemental Penetration'), 'a support gem that is a step is found');
   assert.deepStrictEqual(hits(data.names.concat(data.also), 'zzqx'), [], 'and what is in no name finds nothing');
 });
 
@@ -461,7 +461,7 @@ test('names that help a skill: all of data/names.json "also" reach the site, eac
   assert.strictEqual(data.also.length, source.also.length, 'every "also" entry is shipped');
   assert.ok(data.also.length >= 33, `${data.also.length} entries`);
   const sandbox = { window: {} };
-  vm.runInNewContext(fs.readFileSync(path.join(OUT, 'assets/names-words.js'), 'utf8'), sandbox);
+  vm.runInNewContext(fs.readFileSync(path.join(OUT, 'assets/names-words.js'), 'utf8') + fs.readFileSync(path.join(OUT, 'assets/names-words-support.js'), 'utf8'), sandbox);
   let links = 0;
   for (const n of data.also.concat(data.names.filter(x => x.usedOn))) {
     assert.ok(n.usedOn.length, `${n.name} is used somewhere`);
@@ -531,6 +531,24 @@ test('look-up: a name gives its own lines, a term its explanation, and what is n
   assert.match(run('--find', 'leech').stdout, /Life Leech \(term\)/);
 });
 
+test('support gems: every one Path of Building has is in the library with its own lines and tags, on a list of its own, and its words wait until one is opened', () => {
+  const N = JSON.parse(fs.readFileSync(path.join(DATA, 'names.json'), 'utf8')).names.filter(n => n.kind === 'Support gem'), C = JSON.parse(fs.readFileSync(path.join(DATA, 'names-words.json'), 'utf8'));
+  const P = JSON.parse(fs.readFileSync(path.join(ROOT, 'concept', 'lists', 'pieces.json'), 'utf8')).filter(p => p.kind === 'support');
+  assert.strictEqual(N.length, P.length - 1, 'all but the one the game marks as not in use'); assert.ok(N.length > 600); assert.ok(!N.some(n => n.name === 'Mana Burst'));
+  const flat = l => l.join(' ').replace(/\s+/g, ' ').trim();
+  for (const p of P.filter(p => p.name !== 'Mana Burst')) { const n = N.find(x => x.name === p.name); assert.ok(n, p.name); assert.strictEqual(flat(C[n.slug].lines), flat(p.lines), p.name + ': letter for letter'); assert.ok(C[n.slug].lines.length && !C[n.slug].lines.some(l => /^ | $|DNT/.test(l)), p.name); }
+  assert.deepStrictEqual(C['close-combat-i'].lines.filter(l => /enemies within/.test(l) && /^[a-z]/.test(l)), [], 'a sentence the file broke in two is one line');
+  assert.strictEqual(new Set(N.map(n => n.slug)).size, N.length, 'no two share an address');
+  const page = html['supports.html']; assert.strictEqual((page.match(/<li data-slug=/g) || []).length, N.length); assert.ok(page.includes('href="name.html#searing-flame-ii"'));
+  for (const f of ['skills.html', 'items.html', 'supports.html']) assert.strictEqual((html[f].match(/<p class="look">.*?<\/p>/s)[0].match(/<a /g) || []).length, 3, f + ' has the three lists');
+  const TT = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'terms.json'), 'utf8'));
+  const read = f => fs.readFileSync(path.join(OUT, 'assets', f), 'utf8');
+  const shippedTerms = {}; vm.runInNewContext(read('terms.js'), { window: shippedTerms, module: {} });
+  const fire = shippedTerms.WIW_TERMS.on[TT.tags.Fire] || []; for (const n of N.filter(n => (n.sub || '').split(', ').includes('Fire'))) assert.ok(fire.includes(n.slug), n.name + ' is tagged Fire, so it is under that term');
+  assert.ok(!read('names-words.js').includes('Supports any Skill that Hits, causing inflicted Ignites'), 'not with the words every name page waits for'); assert.ok(read('names-words-support.js').includes('Supports any Skill that Hits, causing inflicted Ignites'));
+  assert.ok(!html['skills.html'].includes('name.html#searing-flame-ii') && !html['items.html'].includes('name.html#searing-flame-ii'), 'and on no other list');
+});
+
 // ---- after the review ----
 
 test('the list of skills: each row says what the skill does, in its page\u2019s own sentence, and what you hold', () => {
@@ -580,7 +598,7 @@ test('every page links the tab icon with a relative link, the file is in the fol
   const icon = fs.readFileSync(path.join(OUT, 'assets/icon.svg'), 'utf8');
   assert.ok(icon.includes('#ffb020') && icon.includes('#a98bff') && !/<text|href|<image|<script/.test(icon), 'our own mark in its two colours, drawn and not typed, nothing fetched');
   const planner = files.filter(f => f.startsWith('planner/') && f.endsWith('.build')).length; // the trees' own files are counted by their own test
-  assert.strictEqual(files.length - planner - files.filter(f => f.startsWith('assets/calc/')).length, 22 + 3 /* patch.html, its reader and its names */ + 1 /* the terms of the game */ + pages.length + BUILDS.builds.length + 2 /* how.html and credits.html */, files.length + ' files');
+  assert.strictEqual(files.length - planner - files.filter(f => f.startsWith('assets/calc/')).length, 22 + 3 /* patch.html, its reader and its names */ + 1 /* the terms of the game */ + 2 /* supports.html and the support gems' words */ + pages.length + BUILDS.builds.length + 2 /* how.html and credits.html */, files.length + ' files');
 });
 
 test('unique items that share a name show their base after it on the home page; every other row stays as it is', () => {

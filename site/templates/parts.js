@@ -353,7 +353,7 @@ const NINJA_URL = 'https://poe.ninja/poe2/builds/conquerorsofwraeclast';
 const SCRIPT_WORDS = {
   site: W.site, worked: W.worked, notWorked: W.notWorked, allOnHome: W.allOnHome('{n}'), empty: W.emptySearch('{q}'),
   close: W.close, gamesWords: W.gamesWords, partsHead: [W.tabs.head(1), W.tabs.head(2)], partsNote: [W.tabs.note(1, 14), W.tabs.note(2, 14)], noWording: W.noWording, meant: W.CALC.meant, matchOne: W.namesMatch(1), matchMany: W.namesMatch(2).replace('2', '{n}'),
-  isNotWorked: W.isNotWorked('{name}'), notChecked: W.notChecked('{name}'), noAddress: W.noAddress, usedRest: W.usedRest, allSkills: W.allSkills, allItems: W.allItems,
+  isNotWorked: W.isNotWorked('{name}'), notChecked: W.notChecked('{name}'), noAddress: W.noAddress, usedRest: W.usedRest, allSkills: W.allSkills, allItems: W.allItems, allSupports: W.allSupports,
   title: W.title('{name}'), kindItem: W.kindItem, clear: W.clear,
   askTitle: W.ASK.title('{name}'), askOpened: W.ASK.opened, titleNoName: W.titleNoName,
   kindSupport: W.kindSupport, kindPassive: W.kindPassive, stepOnPage: W.stepOnPage,
@@ -399,7 +399,7 @@ ${scripts}
 <header class="bar">
 <div class="wrap bar-in">
 <a class="site-name" href="${esc(base)}index.html"${o.calc ? ' aria-current="page"' : ''}>${logo('site-mark', 34)}<span class="site-word"><small><i>A</i>nar<b>K</b>it’s</small> Respe<b>K</b>it</span></a>
-<nav class="bar-nav" aria-label="${esc(W.navName)}">${[['index', W.CALC.title, o.calc], ['builds', W.BUILDS.title, o.builds], ['skills', W.navLook, o.skills || o.items]].map(([f, t, on]) => `<a href="${esc(base)}${f}.html"${on ? ' aria-current="page"' : IN[o.bodyClass] === f ? ' aria-current="true"' : ''}>${esc(t)}</a>`).join('')}</nav>
+<nav class="bar-nav" aria-label="${esc(W.navName)}">${[['index', W.CALC.title, o.calc], ['builds', W.BUILDS.title, o.builds], ['skills', W.navLook, o.skills || o.items || o.supports]].map(([f, t, on]) => `<a href="${esc(base)}${f}.html"${on ? ' aria-current="page"' : IN[o.bodyClass] === f ? ' aria-current="true"' : ''}>${esc(t)}</a>`).join('')}</nav>
 ${o.calc ? '' : `<form class="search" role="search" action="${esc(base)}skills.html" method="get"${o.home ? ' data-home="1"' : ''}>
 <label class="vh" for="q">${esc(W.searchName)}</label>
 <div class="search-box">

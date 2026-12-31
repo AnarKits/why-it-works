@@ -17,7 +17,7 @@ function patchTerms(site) {
   });
   builds.builds.forEach(b => {
     const Y = b.play || {}, own = b.own && b.own.gems ? b.own.gems.map(g => g.name || g) : [];
-    const used = [...b.parts.map(x => x.name), ...b.nodes.map(x => x.name), ...(Y.items || []), ...(Y.gems || []), ...(Y.keystones || []), ...(own.length ? [] : also.filter(a => (a.usedOn || []).some(u => u.name === Y.main && !u.optional)).map(a => a.name)), ...(b.uniques || []).map(u => u.name || u), ...own];
+    const used = [...b.parts.map(x => x.name), ...b.nodes.map(x => x.name), ...(Y.items || []), ...(Y.gems || []), ...(Y.keystones || []), ...(own.length ? [] : names.filter(n => n.kind === 'Support gem').concat(also).filter(a => (a.usedOn || []).some(u => u.name === Y.main && !u.optional)).map(a => a.name)), ...(b.uniques || []).map(u => u.name || u), ...own];
     used.filter(x => typeof x === 'string').forEach(n => [n, n.replace(/ (I|II|III|IV|V)$/, '')].forEach(x => { const t = add(x); if (!t.b.includes(b.slug)) t.b.push(b.slug); }));
   });
   return [...by.values()].map(t => (t.b.length ? t : { n: t.n, h: t.h }));

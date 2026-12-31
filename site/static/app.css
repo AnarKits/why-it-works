@@ -477,6 +477,7 @@ h1 .is-unique { color: var(--unique-text); }
   .wrow { min-height: 36px; padding: 7px var(--s4); }
   .np-top { grid-template-columns: minmax(0, 1fr) 360px; grid-template-rows: auto 1fr; }
   .np-words { grid-column: 2; grid-row: 1 / span 2; }
+  .np-top.is-alone .np-words { grid-column: 1; max-width: 360px; }
   .np-main, .np-ask { grid-column: 1; }
   .np-out a, .foot a { padding: 9px 0; }
 }

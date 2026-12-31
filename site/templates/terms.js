@@ -15,7 +15,7 @@ function termsOf(all, cards, names) {
   const add = (term, s) => { if (!on.has(term)) on.set(term, new Set()); on.get(term).add(s); };
   const tags = {}, whole = UNEXPLAINED.map(w => [w, new RegExp(`(^|[^\\w'-])${w}(?![\\w-])`)]);
   for (const [s, c] of Object.entries(cards)) {
-    if (c.kind === 'Skill') for (const t of (c.sub || '').split(', ').filter(Boolean)) { tags[t] = all.tags[t] || all.words[t] || t; add(tags[t], s); }
+    if (c.kind === 'Skill' || c.kind === 'Support gem') for (const t of (c.sub || '').split(', ').filter(Boolean)) { tags[t] = all.tags[t] || all.words[t] || t; add(tags[t], s); }
     for (const l of lineOf(c)) {
       for (const p of read(l)) if (p[1]) add(p[1], s);
       for (const [w, rx] of whole) if (rx.test(l)) add(w, s);

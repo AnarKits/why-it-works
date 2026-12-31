@@ -159,6 +159,17 @@ it('on a phone a term opens as a sheet, an unknown one says so, and an old link 
   await P.goto(base + 'items.html?items=says%20Fire'); await P.waitForURL(/name\.html#term-fire-damage$/); assert.deepStrictEqual(v.wrong, []); await v.end();
 });
 
+it('a support gem is found on its list by tag, opens with the game\'s words and no request to work it out, and the search finds it', async () => {
+  const v = await visit('supports.html'), P = v.p; await P.click('.tag[data-tag="Fire"]'); await P.waitForFunction(() => document.querySelectorAll('#all-supports .tl-rows li:not([hidden])').length > 20 && document.querySelectorAll('#all-supports .tl-rows li:not([hidden])').length < 80);
+  await P.click('#all-supports a[href="name.html#searing-flame-ii"]'); await P.waitForSelector('#np-card .gcard'); await P.waitForSelector('#np-card .gt');
+  assert.strictEqual(await P.textContent('#np-name'), 'Searing Flame II'); assert.strictEqual(await P.textContent('#np-kind'), 'Support gem. Fire'); assert.match(await P.textContent('#np-card'), /75% more Magnitude of Ignite inflicted with Supported Skills/);
+  assert.ok((await P.evaluate(() => document.querySelector('#np-card .gcard').getBoundingClientRect().left)) < 200, 'with nothing beside it, the card stands at the left');
+  for (const id of ['#np-ask', '#np-hatch', '#np-say', '#np-have']) assert.ok(!(await P.isVisible(id)), id + ' is not for a gem'); assert.strictEqual(await P.getAttribute('#np-back', 'href'), 'supports.html#all-supports');
+  await P.goto(base + 'items.html'); await P.goto(base + 'name.html#abyssus'); await P.waitForSelector('#np-card .gcard'); assert.ok(!(await P.evaluate(() => !!document.querySelector('script[src*="names-words-support"]'))), 'an item does not wait for the gems\' words');
+  await P.fill('#q', 'searing fl'); await P.waitForSelector('#q-list li a'); assert.match(await P.textContent('#q-list'), /Searing Flame/);
+  assert.deepStrictEqual(v.wrong, []); await v.end();
+});
+
 it('the full tree on a phone says what is left to spend, and has an Undo', async () => {
   const v = await visit('index.html#lightning-arrow~41.', { width: 390, height: 844 }); await v.ready('Lightning Arrow'); await v.p.evaluate(() => document.querySelector('#c-pass-on .own-act').click()); await v.ready(); const n = await taken(v); await v.p.evaluate(() => document.getElementById('c-map-open').click()); assert.match(await v.p.innerText('#c-map-sum'), /\d+ of \d+/); await v.p.click('[data-k="map-undo"]'); await v.p.waitForFunction(t => document.getElementById('c-pass-n').textContent !== t, n); assert.deepStrictEqual(v.wrong, []); await v.end();
 });

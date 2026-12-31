@@ -205,9 +205,12 @@ function build(opts) {
   for (const n of names) if (/^term-/.test(n.slug)) throw new Error(`${n.slug}: an address that starts with "term-" belongs to the game's terms.`);
   write(path.join(outDir, 'assets', 'terms.js'), fs.readFileSync(path.join(staticDir, 'terms.js'), 'utf8') +
     '/* The game\'s own terms, from content/terms.json, and which names carry each. Made by site/build.js. */\nwindow.WIW_TERMS = ' + JSON.stringify(terms) + ';\n');
+  // a support gem's words come only when one is opened: 658 of them would double what every other name waits for
+  write(path.join(outDir, 'assets', 'names-words-support.js'), '/* The game\'s own words for every support gem. Made by site/build.js from data/names-words.json; name.html asks for it when a support gem is opened. */\n' +
+    'Object.assign(window.WIW_WORDS, ' + JSON.stringify(Object.fromEntries(Object.entries(cards).filter(([, c]) => c.kind === 'Support gem'))) + ');\n');
   write(path.join(outDir, 'assets', 'names-words.js'),
     '/* The game\'s own words for every name, letter for letter. Made by site/build.js from data/names-words.json. It sets one global, read only by name.html. */\n' +
-    'window.WIW_WORDS = ' + JSON.stringify(cards) + ';\n' +
+    'window.WIW_WORDS = ' + JSON.stringify(Object.fromEntries(Object.entries(cards).filter(([, c]) => c.kind !== 'Support gem'))) + ';\n' +
     '// what each unique item did for the worked skills, or why it was not tried\n' +
     'window.WIW_TRIED = ' + JSON.stringify(tried.items) + ';\n');
 
@@ -248,6 +251,7 @@ function build(opts) {
   const goodAt = slug => (ratings.skills[slug] && !ratings.skills[slug].skip ? rate(ratings.skills[slug]).good : []);
   write(path.join(outDir, 'skills.html'), listPage(Object.assign({}, site, { names: names.map(n => { const w = worked.find(x => x.slug === n.slug); return Object.assign({ good: goodAt(n.slug) }, n, startOf(n.slug), w ? { lead: w.lead } : {}); }) }), 'skills'));
   write(path.join(outDir, 'items.html'), listPage(Object.assign({}, site, { terms }), 'items'));
+  write(path.join(outDir, 'supports.html'), listPage(site, 'supports'));
   write(path.join(outDir, 'name.html'), namePage(site));
   // "How we work it out" names how many names there are and how old the data is: all read from the data
   const dated = pages.find(p => p.pob && p.pob.date) || {};

@@ -30,7 +30,7 @@ Necrotic|Recharges|slows|contributes|Slower|Splitting|Overflow|Heat|Exploration|
 FIXED = {'Leech': 'Leech', 'Leeched': 'Leech', 'Leeching': 'Leech', 'Leeches': 'Leech', 'Life Leeched': 'LifeLeech', 'Frozen': 'Freeze', 'Heavy Stun': 'HeavyStun', 'Heavy Stunned': 'HeavyStun',
          'Heavily Stunned': 'HeavyStun', 'Heavily Stun': 'HeavyStun', 'Heavily Stunning': 'HeavyStun', 'Ailment': 'Ailments', 'Unique': 'Rarity', 'Rare': 'Rarity', 'Minion': 'Minion', 'Minions': 'Minion',
          'Remnant': 'Remnant', 'Remnants': 'Remnant', 'Block': 'Block', 'Hits': 'Hit', 'Rage': 'Rage', 'Armour': 'Armour', 'Energy Shield': 'EnergyShield', 'Stun': 'Stun', 'Unarmed': 'Unarmed',
-         'Ailments': 'Ailments', 'Chaos Resistance': 'Resistances', 'Elemental Resistances': 'Resistances', 'Stun Threshold': 'StunThreshold', 'Parried': 'ParriedDebuff', 'Rarity of Items': 'ItemRarity', 'Fragment of Divinity': 'DivineFragment', 'Open Weakness': 'Weakness', 'Possessed': 'PlayerPossessed',
+         'Ailments': 'Ailments', 'Chaos Resistance': 'Resistances', 'Elemental Resistances': 'Resistances', 'Stun Threshold': 'StunThreshold', 'Parried': 'ParriedDebuff', 'Rarity of Items': 'ItemRarity', 'Fragment of Divinity': 'DivineFragment', 'Open Weakness': 'Weakness', 'Possessed': 'PlayerPossessed', 'Plant Skills': 'Plant', 'Elemental Ground Surfaces': 'ElementalGround',
          'Energy Shield Recharge': 'ESRecharge', 'Energy Shield Recharge Rate': 'ESRechargeRate'}
 # Names on a tooltip that no list of gems holds, and that would be cut up
 NAMES = ['Grasp of Darkness', 'Engulfed in Darkness', 'Earthen Shield', 'Skeletal Storm Mages', 'Shield Wave', 'Shield Charge', 'Shield Charges', 'Spirit duration',
@@ -39,7 +39,9 @@ NAMES = ['Grasp of Darkness', 'Engulfed in Darkness', 'Earthen Shield', 'Skeleta
          # found by the second reviewer, who read every linked word, 31 December 2026: a thing of the skill's own, or part of a longer name
          'are Empowered', 'Empowered Zombies', 'each Fragment', 'Fragment duration', 'enemies in Darkness', 'Mark a Corpse', 'Spears emerge', "Predator's Mark", 'Floating Sword', 'Seething Sword',
          'Riven Armour', 'Sundered Armour', 'Avatar of Fire', 'Chaos Incarnate', 'Everlasting Sacrifice', 'Divine Strikes', 'Guided Freezing Shrine', 'Cold Surges', 'Fire Surges', 'Spectral Fire',
-         'summon a Spirit', 'Spirits summoned', 'Spirit of Solerai', 'Spirit of Ngamahu', 'Shield is lost', 'Plant a seed', 'Storm length', 'Storm width', 'less Stun Threshold']
+         'summon a Spirit', 'Spirits summoned', 'Spirit of Solerai', 'Spirit of Ngamahu', 'Shield is lost', 'Plant a seed', 
+         # found by the third reviewer in the support gems, 31 December 2026
+         'Critically Striking', 'Inexorable Critical', 'Burning Inscription', 'Relentless Rage', 'Elemental Discharge', 'Storm length', 'Storm width', 'less Stun Threshold']
 # A gem's tag whose term goes by another name in the data
 TAGS = {'Pack': None, 'Wolf': 'Werewolf', 'Active Blocking': 'ActiveBlocking', 'Area': None, 'Stages': None, 'Bone': 'BoneSkill', 'Repeatable': 'Repeat', 'Chaining': 'Chain'}
 
@@ -102,6 +104,11 @@ def read():
             how[w] = 'hand'
     gems = re.findall(r'^\t\["Metadata/[^"]+"\] = \{\n(.*?)^\t\},', text('Data', 'Gems.lua'), re.S | re.M)
     skills = {re.search(r'name = "([^"]+)"', g)[1] for g in gems if 'gemType = "Support"' not in g}
+    # a skill that a support gem triggers is named in the gem's lines after "Trigger": its name is not cut up either
+    trig = re.compile(r"\bTrigger(?:s|ing|ed)? (?:the Matching )?((?:[A-Z][a-z']+)(?: (?:of|the|[A-Z][a-z']+))+)")
+    for x in json.load(open(os.path.join(ROOT, 'concept', 'lists', 'pieces.json'), encoding='utf-8')):
+        if x['kind'] == 'support':
+            skills |= {m.rstrip() for l in x['lines'] for m in trig.findall(l) if not m.endswith((' the', ' of'))}
     skills = {n for n in skills if ' ' in n and '{' not in n}
     rx = words_rx(word)
     skills = sorted({n for n in skills if n not in word and rx.search(n)} | set(NAMES))

@@ -343,7 +343,7 @@
     var lists = $$('.tl').map(function (panel) {
       return {
         panel: panel,
-        key: panel.id === 'all-items' ? 'items' : 'skills',
+        key: panel.id === 'all-items' ? 'items' : panel.id === 'all-supports' ? 'supports' : 'skills',
         count: $('.tl-count', panel),
         box: $('.tags', panel),
         chips: $$('.tag', panel),
@@ -645,7 +645,7 @@
   function setUpNamePage() {
     var page = $('#namepage');
     if (!page) return;
-    var cards = window.WIW_WORDS || {};
+    var cards = window.WIW_WORDS || {}, gemsAsked = false;
     var ask = $('#np-ask'), askGo = $('#np-ask-go'), askState = $('#np-ask-state');
     if (askGo) askGo.addEventListener('click', function () { askState.textContent = WORDS.askOpened; });
     var head = $('#np-head'), top = $('#np-top'), back = $('#np-back'), mark = $('#np-mark'), name = $('#np-name'),
@@ -769,12 +769,16 @@
       var slug = '';
       try { slug = decodeURIComponent(window.location.hash.replace(/^#/, '')); } catch (e) { slug = ''; }
       if (/^term-/.test(slug) && unknown !== true) { showTerm(slug); return; }
-      on.hidden = true; on.textContent = ''; mark.hidden = false; top.classList.remove('is-term');
+      on.hidden = true; on.textContent = ''; mark.hidden = false; top.classList.remove('is-term'); top.classList.remove('is-alone');
       $('#np-hatch').hidden = false;
       var n = null, step = false;
       NAMES.forEach(function (x) { if (x.slug === slug) n = x; });
       // a support gem or a named passive that is a step on a worked page: its card, its kind, where it is used
       if (!n) ALSO.forEach(function (x) { if (x.slug === slug) { n = x; step = true; } });
+      // a support gem is not something to be worked out: its card, and where it is used. Its words are fetched the first time one is opened
+      var gem = !!n && !step && n.kind === WORDS.kindSupport;
+      if (gem) step = true;
+      if (gem && !cards[n.slug] && !gemsAsked) { gemsAsked = true; var more = doc.createElement('script'); more.src = BASE + 'assets/names-words-support.js'; more.onload = function () { show(); }; doc.head.appendChild(more); }
       if (used) { used.textContent = ''; used.hidden = true; }
       say.hidden = false;
       if (n && n.worked) { window.location.replace(n.slug + '.html'); return; }
@@ -794,12 +798,12 @@
       } else {
         var item = n.kind === WORDS.kindItem;
         head.hidden = false;
-        back.textContent = step ? WORDS.site : item ? WORDS.allItems : WORDS.allSkills;
-        back.setAttribute('href', step ? 'index.html' : item ? 'items.html#all-items' : 'skills.html#all-skills');
+        back.textContent = gem ? WORDS.allSupports : step ? WORDS.site : item ? WORDS.allItems : WORDS.allSkills;
+        back.setAttribute('href', gem ? 'supports.html#all-supports' : step ? 'index.html' : item ? 'items.html#all-items' : 'skills.html#all-skills');
         mark.appendChild(markFor(n, 14));
         name.textContent = n.name;
         name.className = item ? 'is-unique' : '';
-        kind.textContent = step ? alsoKind(n) : n.kind + (n.sub ? '. ' + n.sub : '');
+        kind.textContent = gem ? n.kind + (n.sub ? '. ' + n.sub : '') : step ? alsoKind(n) : n.kind + (n.sub ? '. ' + n.sub : '');
         var sofar = page.getAttribute('data-sofar');
         say.textContent = fill(WORDS.isNotWorked, 'name', n.name) + (sofar ? ' ' + sofar : '');
         what.hidden = step;
@@ -809,7 +813,8 @@
         usedLine(n);
         // an item that was tried has its answer, so the notice that it has no page gives way to it
         var answered = triedPanel(step ? null : n) && (!window.WIW_TRIED[n.slug].why || window.WIW_TRIED[n.slug].why === 'jewelsPage');
-        $('#np-hatch').hidden = answered;
+        $('#np-hatch').hidden = answered || (gem && !(n.usedOn || []).length); // a gem no worked page uses has nothing to say there
+        top.classList.toggle('is-alone', gem && !(n.usedOn || []).length); // so its card stands where the eye starts
         if (answered) { say.hidden = true; what.hidden = true; }
         $('#np-have').hidden = checked.hidden = !!answered || step;
         // the game's wording, when we hold it; with none, the card and its two lines are left out

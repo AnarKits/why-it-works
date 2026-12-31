@@ -22,6 +22,7 @@ const GLOSSARY = {
   notWorked: 'Not worked out yet',
   allSkills: 'All skills',
   allItems: 'All unique items', navItems: 'Unique items',
+  allSupports: 'All support gems', navSupports: 'Support gems',
   // browsing by tag on the home page (writing.md 1.16 to 1.19)
   moreTags: 'More tags',
   tagClear: 'Clear tags',

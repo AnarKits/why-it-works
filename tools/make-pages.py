@@ -134,6 +134,16 @@ def card_of(x):
                 prose.append(l)
         tags = ', '.join(t.replace('_', ' ').title() for t in x.get('tags', []) if t not in ('grants_active_skill', 'strength', 'dexterity', 'intelligence'))
         return {'name': name, 'kind': 'Skill', 'sub': tags or None, 'lines': prose[:1], 'more': prose[1:] or None, 'tabs': ALL_TABS.get(name)}
+    if x['kind'] == 'support':
+        tags = ', '.join(t.replace('_', ' ').title() for t in x.get('tags', []) if t not in ('grants_active_skill', 'strength', 'dexterity', 'intelligence', 'support'))
+        # Path of Building's file breaks some sentences in two and leaves a space at the end of others: the words are kept, the break is not
+        lines = []
+        for l in x['lines']:
+            if lines and l[:1].islower():
+                lines[-1] = lines[-1].rstrip() + ' ' + l
+            else:
+                lines.append(l)
+        return {'name': name, 'kind': 'Support gem', 'sub': tags or None, 'lines': [l.strip() for l in lines]}
     if x['kind'] == 'unique':
         return {'name': name, 'kind': 'Unique item', 'sub': x.get('base'), 'req': f"Requires Level {x['level']}" if x.get('level') else None, 'lines': x['lines']}
     return None
@@ -996,7 +1006,7 @@ def add_urls(o):
 
 def make_names(worked):
     names, words, seen = [], {}, set()
-    KIND = {'skill': 'Skill', 'unique': 'Unique item'}
+    KIND = {'skill': 'Skill', 'unique': 'Unique item', 'support': 'Support gem'}
     dup = {}
     for x in PIECES:
         if x['kind'] == 'unique':
@@ -1006,6 +1016,8 @@ def make_names(worked):
             continue
         if x['kind'] == 'skill' and not (x.get('tier') or 0) >= 1:
             continue    # granted by an item or an ascendancy: not a gem a player picks
+        if x['kind'] == 'support' and any('DNT' in l for l in x['lines']):
+            continue    # the game's own mark for text that is not in use (Mana Burst, 1.0.1)
         sl = slug(x['name'])
         if x['kind'] == 'unique' and dup[x['name']] > 1:
             sl = slug(x['name'] + ' ' + (x.get('base') or ''))    # three Grand Spectrums: one name, three bases
