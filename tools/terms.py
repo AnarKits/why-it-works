@@ -25,19 +25,23 @@ TREE = '1_0'
 PLAIN = set('''Damage|Life|Mana|Skill|Effect|effect|Cast|Extra|extra|Maximum|Equipped|Equipment|Gain|Gains|Gained|Gaining|Charges|Charge|Power|Red|Blue|Purple|Type|Total|
 Item|Boss|Raised|Iron|Stone|Ice|Crystal|Shards|Pack|Limit|Lose|Normal|Magic|hits|allied|Return|Activated|Modifier|Modifiers|Monster|Broken|Boost|Spread|spread|Ignore|Inflicted|
 Connected|Reveal|Revealed|Retaliate|Category|Affinity|Ritual|Breach|City|Oil|Copper|Desecrated|Weapon|Weapons|Weapon's|Beasts|Element|same amount|Upgrades|Upgraded|Influenced|
-Necrotic|Recharges|slows|contributes|Slower|Splitting|Overflow|Heat|Exploration|Deadly|Convert|Converted|Converts|Detonate'''.replace('\n', '').split('|'))
+Necrotic|Recharges|slows|contributes|Slower|Splitting|Overflow|Heat|Exploration|Deadly|Convert|Converted|Converts|Detonate|Non-Fire|Consume|Consumed|Consuming|Consumable'''.replace('\n', '').split('|'))
 # One word, several terms: the general one, whose explanation is true of each.
 FIXED = {'Leech': 'Leech', 'Leeched': 'Leech', 'Leeching': 'Leech', 'Leeches': 'Leech', 'Life Leeched': 'LifeLeech', 'Frozen': 'Freeze', 'Heavy Stun': 'HeavyStun', 'Heavy Stunned': 'HeavyStun',
          'Heavily Stunned': 'HeavyStun', 'Heavily Stun': 'HeavyStun', 'Heavily Stunning': 'HeavyStun', 'Ailment': 'Ailments', 'Unique': 'Rarity', 'Rare': 'Rarity', 'Minion': 'Minion', 'Minions': 'Minion',
          'Remnant': 'Remnant', 'Remnants': 'Remnant', 'Block': 'Block', 'Hits': 'Hit', 'Rage': 'Rage', 'Armour': 'Armour', 'Energy Shield': 'EnergyShield', 'Stun': 'Stun', 'Unarmed': 'Unarmed',
-         'Ailments': 'Ailments', 'Chaos Resistance': 'Resistances', 'Elemental Resistances': 'Resistances', 'Stun Threshold': 'StunThreshold', 'Parried': 'ParriedDebuff', 'Rarity of Items': 'ItemRarity', 'Fragment of Divinity': 'DivineFragment', 'Possessed': 'PlayerPossessed',
+         'Ailments': 'Ailments', 'Chaos Resistance': 'Resistances', 'Elemental Resistances': 'Resistances', 'Stun Threshold': 'StunThreshold', 'Parried': 'ParriedDebuff', 'Rarity of Items': 'ItemRarity', 'Fragment of Divinity': 'DivineFragment', 'Open Weakness': 'Weakness', 'Possessed': 'PlayerPossessed',
          'Energy Shield Recharge': 'ESRecharge', 'Energy Shield Recharge Rate': 'ESRechargeRate'}
 # Names on a tooltip that no list of gems holds, and that would be cut up
 NAMES = ['Grasp of Darkness', 'Engulfed in Darkness', 'Earthen Shield', 'Skeletal Storm Mages', 'Shield Wave', 'Shield Charge', 'Shield Charges', 'Spirit duration',
          # found by the reviewer, 31 December 2026: the word stands for something else here, and is left plain
+         'Chaos Surges',
+         # found by the second reviewer, who read every linked word, 31 December 2026: a thing of the skill's own, or part of a longer name
+         'are Empowered', 'Empowered Zombies', 'each Fragment', 'Fragment duration', 'enemies in Darkness', 'Mark a Corpse', 'Spears emerge', "Predator's Mark", 'Floating Sword', 'Seething Sword',
+         'Riven Armour', 'Sundered Armour', 'Avatar of Fire', 'Chaos Incarnate', 'Everlasting Sacrifice', 'Divine Strikes', 'Guided Freezing Shrine', 'Cold Surges', 'Fire Surges', 'Spectral Fire',
          'summon a Spirit', 'Spirits summoned', 'Spirit of Solerai', 'Spirit of Ngamahu', 'Shield is lost', 'Plant a seed', 'Storm length', 'Storm width', 'less Stun Threshold']
 # A gem's tag whose term goes by another name in the data
-TAGS = {'Wolf': 'Werewolf', 'Active Blocking': 'ActiveBlocking', 'Area': None, 'Stages': None, 'Bone': 'BoneSkill', 'Repeatable': 'Repeat', 'Chaining': 'Chain'}
+TAGS = {'Pack': None, 'Wolf': 'Werewolf', 'Active Blocking': 'ActiveBlocking', 'Area': None, 'Stages': None, 'Bone': 'BoneSkill', 'Repeatable': 'Repeat', 'Chaining': 'Chain'}
 
 
 def text(*p):
@@ -75,27 +79,33 @@ def read():
     for name, d in pops.values():
         for i, w in re.findall(r'\[([A-Za-z0-9_-]+)(?:\|([^\]]+))?\]', d):
             inside[w or i][i] += 1
-    word = {}
+    word, how = {}, {}       # how: why each word is a link. all: every passive that marks it opens this term. most: nine in ten do. hand: FIXED. own: no passive marks it, it is a pop-up's own id. inside: only a pop-up links it
     for w in {*said, *inside}:
         if w in PLAIN or w[:1].islower():
             continue
         if w in FIXED:
             word[w] = FIXED[w]
+            how[w] = 'hand'
             continue
         if w not in said and w in pops:       # no passive marks it and it is a pop-up's own id: that pop-up, whatever another pop-up does with the word ("Corrupted" is an item's state, though the pop-up of a map uses the word for its own)
             word[w] = w
+            how[w] = 'own'
             continue
         c = said.get(w) or inside[w]          # what the game does on a passive goes before what it does inside a pop-up
         i, n = c.most_common(1)[0]
         if n >= 0.9 * sum(c.values()) and i in pops:
             word[w] = i
-    word.update({w: i for w, i in FIXED.items() if i in pops})
+            how[w] = 'inside' if w not in said else 'all' if n == sum(c.values()) else 'most'
+    for w, i in FIXED.items():
+        if i in pops:
+            word[w] = i
+            how[w] = 'hand'
     gems = re.findall(r'^\t\["Metadata/[^"]+"\] = \{\n(.*?)^\t\},', text('Data', 'Gems.lua'), re.S | re.M)
     skills = {re.search(r'name = "([^"]+)"', g)[1] for g in gems if 'gemType = "Support"' not in g}
     skills = {n for n in skills if ' ' in n and '{' not in n}
     rx = words_rx(word)
     skills = sorted({n for n in skills if n not in word and rx.search(n)} | set(NAMES))
-    return pops, nodes, word, skills
+    return pops, nodes, word, skills, how
 
 
 def tell(nodes, word, skills):
@@ -117,7 +127,7 @@ def tell(nodes, word, skills):
 
 
 def main():
-    pops, nodes, word, skills = read()
+    pops, nodes, word, skills, how = read()
     first = {}      # two pop-ups can share a name: the one the words lead to keeps it
     for i in sorted(pops, key=lambda i: (i not in word.values(), i)):
         first.setdefault(pops[i][0], i)
@@ -128,8 +138,9 @@ def main():
         'from': 'Path of Building (MIT), the game\'s own keyword pop-ups and the words its passive tree underlines. Made by tools/terms.py; not typed by hand',
         'terms': {n: lines(pops[i][1]) for n, i in sorted(first.items())},
         'words': {w: pops[i][0] for w, i in sorted(word.items()) if i in keeps},
-        'tags': {**{i: pops[i][0] for i in sorted(pops) if i in keeps and re.fullmatch(r'[A-Z][a-z]+', i)}, **{t: pops[i][0] for t, i in tags.items() if i in keeps}},
+        'tags': {**{i: pops[i][0] for i in sorted(pops) if i in keeps and re.fullmatch(r'[A-Z][a-z]+', i) and TAGS.get(i, i) is not None}, **{t: pops[i][0] for t, i in tags.items() if i in keeps}},
         'skills': skills,
+        'how': {w: how[w] for w, i in sorted(word.items()) if i in keeps},
     }
     with open(os.path.join(ROOT, 'content', 'terms.json'), 'w', encoding='utf-8') as f:
         json.dump(out, f, ensure_ascii=False, indent=0)

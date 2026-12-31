@@ -40,7 +40,7 @@ How to work with the owner: plain words, the answer first, short replies, critic
 ## State of the work at commit time
 
 - 42 builds on the Builds page, 106 skill pages, 202 gold lines (123 re-made under the survival rule and taken on 31 December).
-- Checks: `tools/check.sh`. At the last full run: 298 site, 49 other, 59 browser, all passed.
+- Checks: `tools/check.sh`. At the last full run: 300 site, 49 other, 59 browser, all passed.
 - Touch was only ever simulated. Nobody has tried the site on a real phone or in the game.
 
 ## Not finished, or known to be rough
@@ -50,13 +50,13 @@ How to work with the owner: plain words, the answer first, short replies, critic
 - The advice lists (`ahead.js`, `passives.js`) still weigh staying alive the old way, not by the new survival rule.
 - Lines stop at level 64. Nothing is measured against T15 maps.
 - The jewel in each finished tree (`data/tree-jewels.json`) was not re-run for the two newest builds (Lightning Arrow Deadeye, Tempest Flurry Invoker).
-- Links on item and skill tooltips rest on reading, not on a record of the game's: a reviewer found seven wrong after the builder had read them all (`project/library.md`, "Not checked"). More may be there.
+- Links on item and skill tooltips rest on reading, not on a record of the game's: two reviewers found seventeen kinds wrong after the builder had read them all (`project/library.md`, "Not checked", lists what is left open).
 - Browser tests take 15 to 20 minutes; sharing one warmed-up page between tests could halve that.
 - Formula steps not yet built: reach equal to the points left, a pair test, a shortcut pre-sort, named walks, wording rules as named situations, confidence as counts.
 
 ## Asked for next (the owner, 31 December 2026)
 
-1. **A full library with in-game style tags**, so that neither a visitor nor Claude has to look outside it for core facts. Its plan, limits and rules are in `project/library.md`. Step 1 of 3 is built (31 December 2026): terms and gem tags in the game's own words open the game's explanation, and each term has a page of everything that names it. The explanations are made from Path of Building by `tools/terms.py`; the copy from RePoE is gone. Steps 2 (every support, the missing skills, named passives, a look-up command for the team) and 3 (runes, Kalguuran things) each need the owner's yes. Not linked yet: the calculator and the strip by the tree.
+1. **A full library with in-game style tags**, so that neither a visitor nor Claude has to look outside it for core facts. Its plan, limits and rules are in `project/library.md`. Step 1 of 3 is built (31 December 2026): terms and gem tags in the game's own words open the game's explanation, and each term has a page of everything that names it. The explanations are made from Path of Building by `tools/terms.py`; the copy from RePoE is gone. Step 2 has the owner's yes and is begun: the look-up command is built (`node tools/lookup.js`), and a second review that read every linked word is put right. Its filling is not begun and is large, so each part is shown to the owner first: 658 support gems (30 are in), 282 skill names Path of Building has that the library lacks (not yet sorted into gems a player picks and skills that items or monsters grant), 1,319 notables, 38 keystones and 223 ascendancy passives. Step 3 (runes, Kalguuran things) needs the owner's yes. Not linked yet: the calculator and the strip by the tree.
 2. Housekeeping first, to work more cheaply: done in part (tools in `tools/dev/`, `tools/check.sh`, a shorter `CLAUDE.md`, this file, the team's documents moved to `project/`). Still open: renaming the repository; renaming the `WIW_` names inside the code (137 files, no gain a visitor sees: last, or not at all).
 
 ## Waiting on the owner

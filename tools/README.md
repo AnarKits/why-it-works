@@ -101,6 +101,8 @@ Moved here from `CLAUDE.md` on 31 December 2026. Each line says what a piece of 
 
 - **The game's terms** (what a tooltip underlines, and what each term means) are in `content/terms.json`. After a patch: `WIW_WORK=<work folder> python3 -I tools/terms.py --tell`, then the pages. `--tell` holds every link against the words the game underlines on its passive tree: read the words it counts under "another one". Everyday words that must never be a link are in `PLAIN` in that file.
 
+- **Looking a thing up**: `node tools/lookup.js <name or term>` prints a skill's or item's own lines, or a term's explanation, with the game version. `--find <letters>` lists what there is. What it does not hold it says it does not hold.
+
 ## Small tools for the work itself (`tools/dev/`)
 
 - `shard.js`: lets `check.sh` run every Nth site check in its own process.

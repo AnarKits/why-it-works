@@ -500,6 +500,13 @@ test('terms: the wrong links a reviewer found on 31 December 2026 stay put right
   assert.ok(!got('Enemies in your Presence have 22% less Stun Threshold').some(x => /Stun/.test(x)));
   const T = shippedTerms(); for (const [t, s] of [['Storm Skills', 'rain-of-steel'], ['Plant Skills and Overgrowth', 'living-bomb'], ['Shields', 'bone-offering'], ['Spirit', 'raging-spirits'], ['Spirit', 'spirits-of-solerai'], ['Corruption', 'atziris-rule']]) assert.ok(!(T.on[t] || []).includes(s), `${s} is not under ${t}`);
 });
+test('terms: what the second reviewer found, reading every linked word on 31 December 2026, stays put right', () => {
+  const read = TERM.reader(TERMS.words, TERMS.skills), got = l => read(l).filter(p => p[1]).map(p => p.join(' > '));
+  for (const l of ['Fire an arrow that Chains', 'Leap back. Fire 3 bolts', 'Fire a bouncing Grenade']) assert.ok(!got(l).some(x => /^Fire /.test(x)), l + ': the verb');
+  for (const l of ['Adds 3 to 5 Fire damage to Attacks', 'Fire Spells you cast', '+(20-30)% to Fire Resistance']) assert.ok(got(l).some(x => /^Fire/.test(x)), l + ': the element');
+  for (const [l, w] of [['Consume a Corpse in your Presence', 'Consume'], ['Empowered Zombies take 30% less damage', 'Empowered'], ['Fragment duration is 6 seconds', 'Fragment'], ['Mark a Corpse with a profane rune', 'Mark'], ['inflicts Riven Armour', 'Armour'], ['You have Avatar of Fire', 'Fire'], ['Spears emerge within a 6 metre length cone', 'Spears'], ['You have Divine Strikes', 'Strikes']]) assert.ok(!got(l).some(x => x.startsWith(w + ' >')), l);
+  assert.deepStrictEqual(got('an enemy with an Open Weakness'), ['Open Weakness > Weaknesses']); assert.ok(!TERMS.tags.Pack, 'Wolf Pack is no pack of monsters');
+});
 test('terms: the explanations are Path of Building\u2019s, and every word, tag and link leads somewhere', () => {
   assert.match(TERMS.from, /Path of Building/); assert.ok(!/RePoE/i.test(JSON.stringify(TERMS)));
   const T = shippedTerms(), slugs = new Set(JSON.parse(fs.readFileSync(path.join(DATA, 'names-words.json'), 'utf8')) && Object.keys(JSON.parse(fs.readFileSync(path.join(DATA, 'names-words.json'), 'utf8'))));
@@ -514,6 +521,14 @@ test('terms: the explanations are Path of Building\u2019s, and every word, tag a
 test('terms: "Mentions" on the list of items leads to a page for each word, and none is a dead end', () => {
   const T = shippedTerms(), at = new Set([...Object.keys(T.terms), ...Object.keys(T.on)].map(t => 'term-' + TERM.slug(t))), go = [...html['items.html'].matchAll(/class="tag-go" href="name\.html#([^"]+)"/g)].map(m => m[1]);
   assert.strictEqual(go.length, 13); for (const g of go) assert.ok(at.has(g), g);
+});
+
+test('look-up: a name gives its own lines, a term its explanation, and what is not there is said to be not there', () => {
+  const run = (...a) => require('child_process').spawnSync(process.execPath, [path.join(ROOT, 'tools', 'lookup.js'), ...a], { encoding: 'utf8' });
+  const a = run('abyssus'); assert.strictEqual(a.status, 0); assert.match(a.stdout, /^Abyssus\nUnique item/); assert.match(a.stdout, /Every Rage also grants 1% increased physical Damage Taken/); assert.match(a.stdout, /Game version \d/);
+  const t = run('Shock'); assert.match(t.stdout, /A term of the game\n  Shock is an Ailment/);
+  const no = run('Molten', 'Shield'); assert.strictEqual(no.status, 1); assert.match(no.stdout, /not in the library/); assert.ok(!/Shield Wall|Magma/.test(no.stdout), 'no near match is offered as the answer');
+  assert.match(run('--find', 'leech').stdout, /Life Leech \(term\)/);
 });
 
 // ---- after the review ----

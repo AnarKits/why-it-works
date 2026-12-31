@@ -11,7 +11,7 @@ A visitor meets a word on a tooltip and has to leave the site to learn what it m
 Things a player picks, wears or takes, each with the game's own words:
 
 1. **Links** (step 1, built 31 December 2026): a term or a gem's tag in a tooltip opens the game's explanation, and a page lists everything that carries it.
-2. **Fill it** (step 2, not started): every support gem, the skills still missing, the named passives. Two things come first in this step (the owner, 31 December 2026): a look-up command for the team, so that a game fact is quoted from the data and not recalled; and the links of step 1 made again under the stricter rule below.
+2. **Fill it** (step 2, not started): every support gem, the skills still missing, the named passives. The look-up command for the team came first (`tools/lookup.js`, built 31 December 2026), so that a game fact is quoted from the data and not recalled.
 3. **Runes and Kalguuran things** (step 3, not started). It waits on a way to tell a Kalguuran gem from the data: none was found on 31 December 2026, and nothing is tagged by guess.
 
 ## Out
@@ -26,11 +26,11 @@ An idea that fits none of these goes to Parked in `pitches.md`.
 ## Rules for every step
 
 - **A word is a link only where the game links it**: on a passive, or inside one of its own explanations. A word that is a term's own name opens that term. Where the game gives one word two meanings, it is a link only if one meaning is at least nine in ten, or it is settled by hand in `tools/terms.py` with the reason beside it.
-- **Stricter on items and skills** (the owner, 31 December 2026): only passives have a record of what the game underlines, so on an item or a skill a word is a link only if the game links it to the same term every time on passives. Fewer links, and fewer wrong ones. Step 1 was built before this rule and still links at nine in ten.
+- **Why each word is a link is kept beside it** (`how` in `content/terms.json`): every passive agrees, nine in ten do, settled by hand, a term's own name, or only inside an explanation. A rule to link only where every passive agrees was tried on 31 December 2026 and dropped: it would have taken out 1,400 links that are right (Armour, Energy Shield, Hits) and kept five of the seven the reviewer found wrong, since "Spirit" and "Shield" are words every passive agrees on. A word goes wrong when a skill uses it for a thing of its own, and only reading finds that.
 - **The words are the game's, from Path of Building's data**, made by a script, never typed. The checks fail if the file names another source.
 - **Every list is counted from the data.** A name is under a term because its own lines or tags say so.
-- **Measured, not claimed.** `tools/terms.py --tell` holds the links against the words the game underlines on its passive tree. At step 1: 7,993 open the term the game opens, 37 a close relative (Leech for Mana Leech), 343 are words the game leaves plain there.
-- **A wrong link found is a test written.** The reviewer of step 1 found one word wrong everywhere ("Corrupted") and six bare nouns wrong in places ("summon a Spirit"). Each is now a case in the site's checks and can't come back unseen.
+- **Measured, not claimed.** `tools/terms.py --tell` holds the links against the words the game underlines on its passive tree. After both reviews: 7,987 open the term the game opens, 38 a close relative (Leech for Mana Leech), 328 are words the game leaves plain there.
+- **A wrong link found is a test written.** The reviewer of step 1 found one word wrong everywhere ("Corrupted") and six bare nouns wrong in places ("summon a Spirit"). Each is now a case in the site's checks and can't come back unseen. A second reviewer then read every linked word, all 431 pairs, and found ten more kinds: "Fire" as the verb on 22 skills, "Consume" explained as something done to enemies where the player's own charges were meant (the word is no longer a link), and names cut up ("Riven Armour"). Those are cases in the checks too.
 - **A step adds a kind of entry, never a new kind of screen.** Entries use the tooltip and the list that are there.
 
 ## What could go wrong
@@ -43,6 +43,6 @@ An idea that fits none of these goes to Parked in `pitches.md`.
 
 ## Not checked
 
-- Tooltips of items and skills have no record of what the game underlines: only passives do. Links there were read by eye twice, by the builder and by a reviewer who had not seen the work; the second reading found what the first missed, so a third would likely find more.
+- Tooltips of items and skills have no record of what the game underlines: only passives do. Links there were read by eye twice, by the builder and by a reviewer who had not seen the work; a third reading, of every linked word, found more again. Left as they are, because the data cannot settle them: "while Blocking" opening Blocking Skills, a minion's "Warcry", "Pin Buildup" explained through Ailments, and "Ignited" or "Poisoned" said of oil, an anvil or a plant. Words with over a hundred uses (Attack, Physical, Projectile, Spell, Melee, Minion, Trigger) were read by example, not line by line.
 - How the game itself shows a term's pop-up. Nobody on the team can open the game.
 - Real phones.

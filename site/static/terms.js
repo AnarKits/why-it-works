@@ -16,6 +16,7 @@
         var at = m.index + m[1].length;
         rx.lastIndex = at + m[2].length;
         if (!Object.prototype.hasOwnProperty.call(words, m[2])) continue;
+        if (m[2] === 'Fire' && (at === 0 || /[.!] $/.test(line.slice(0, at))) && /^ (an? |\d)/.test(line.slice(rx.lastIndex))) continue; // "Fire an arrow": the verb, on skills of every element
         if (at > last) out.push([line.slice(last, at)]);
         out.push([m[2], words[m[2]]]); last = rx.lastIndex;
       }
