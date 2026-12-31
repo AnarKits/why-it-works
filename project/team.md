@@ -37,7 +37,7 @@ The team builds one idea together. It does not hold a contest of ideas, unless t
 3. **Parts.** The others add only their own part, in the order of the table, each reading what came before. A role with nothing to add says "nothing" or is left out.
 4. **Check.** The researcher gives a verdict: established, adapted or new. The reviewer names up to three risks and one cut.
 5. **Decision.** The producer brings the owner one idea, what it gives up, its risks and its size. Nothing is built before the owner's yes.
-6. **Build and check.** The builder makes it. The tester tries to break it. The cold reader and the reviewer look once each.
+6. **Build and check.** The builder makes it. The tester tries to break it. The cold reader and the reviewer look once each. Where the change shows game facts, the reviewer has not seen the work and samples the data itself: checks can tell that a link leads somewhere, not that it is the right place (the owner, 31 December 2026).
 
 ## Limits
 
