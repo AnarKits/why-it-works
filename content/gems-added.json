@@ -1,6 +1,6 @@
 {
  "what": "Support gems that are in the game and not yet in Path of Building's data, added on the owner's word (1 January 2027: \"Add it from what you can find online\"). Each was seen in the game's Gemcutting menu in the owner's screenshots that day, in the tier given. The words are the game's, read on the gem's page on poe2db.tw and held against RePoE's export of the game files (same description and tags). Lines poe2db.tw shows only as the game's internal names, with no wording, are left out. The calculator does not know these gems. When Path of Building holds one, take it out of this file: tools/make-pages.py stops if a name here is also in concept/lists/pieces.json.",
- "foot": "The game's own words, read on poe2db.tw on 1 January 2027. Not in Path of Building yet, so no sum counts it.",
+ "foot": "The game's words as the fan site poe2db.tw showed them on 1 January 2027; not checked in the game by us. Our calculator (Path of Building) does not have this gem yet, so none of our numbers include it.",
  "added": [
   {
    "id": "Metadata/Items/Gem/SupportGemBreakEndurance",

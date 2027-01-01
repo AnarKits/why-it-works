@@ -63,7 +63,7 @@ function creditsPage(o) {
   const guides = o.builds.builds.filter(b => b.play.guide.length).map(b => `<li>${b.play.guide.map(u => P.outLink(u, b.name)).join(' ')}</li>`).join('');
   const main = `<div class="how credits">
 <div class="page-head"><h1><span>${esc(C.title)}</span></h1><p class="lead">${esc(C.lead)}</p></div>
-${panel('runs', C.runs, rows([row(C.pob, 'https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2'), row(C.lua, 'https://www.lua.org/'), row(C.utf8, 'https://github.com/starwing/luautf8'), row(C.repoe, 'https://repoe-fork.github.io/poe2/')]))}
+${panel('runs', C.runs, rows([row(C.pob, 'https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2'), row(C.lua, 'https://www.lua.org/'), row(C.utf8, 'https://github.com/starwing/luautf8'), row(C.poe2db, 'https://poe2db.tw/us/'), row(C.repoe, 'https://repoe-fork.github.io/poe2/')]))}
 ${panel('builds', C.builds, rows([row(C.road(P.num(S.chars), S.date), S.url), row(C.ninja, P.NINJA_URL)]) + `<p>${esc(C.guides)}</p><ul class="cr-list">${guides}</ul><h3 id="squire">${esc(C.squire)}</h3><ul class="cr-list"><li>${P.outLink(A.shares.url, W.MINIONS.kit.shares(A.shares.site, P.num(A.shares.count)))}</li>${A.sources.map(s => `<li>${P.outLink(s.url, `${s.site}: ${s.title}`)}</li>`).join('')}</ul>`)}
 ${panel('fonts', C.fonts, rows([['saira', 'https://github.com/Omnibus-Type/Saira'], ['hanken', o.fontUrl.hanken], ['bricolage', o.fontUrl.bricolage]].map(([k, u]) => `<div><dt>${link(u, C.texts[k])}</dt><dd><span class="cr-lic">${esc(C.font)}</span></dd></div>`)))}
 ${panel('game', C.game, `<p>${esc(C.gameSays)}</p>`)}

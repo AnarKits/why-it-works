@@ -741,6 +741,7 @@ const CREDITS = {
   lead: 'RespeKit stands on other people’s work. Thank you to all of them.',
   runs: 'What the calculator runs on', builds: 'Builds and guides', fonts: 'Fonts', game: 'The game', ours: 'This site', full: 'Licences in full',
   pob: ['Path of Building', 'The Path of Building Community’s free planner. Its engine does every sum here, and the names, the game’s wording and the passive tree come from its data.', 'MIT licence'],
+  poe2db: ['poe2db.tw', 'A fan site that shows the game’s files. We check Path of Building’s data against it. Three support gems Path of Building does not hold yet (Break Endurance, Toxic Residue, Scattered Fragments) are worded as it showed them on 1 January 2027.'],
   lua: ['Lua', 'The language that engine is written in, made to run in a browser.', 'MIT licence'], utf8: ['lua-utf8', 'By Xavier Wang. Reads the game’s text for the engine.', 'MIT licence'],
   repoe: ['RePoE', 'An export of the game’s own files. We check our charts against it, and copy nothing from it.'],
   ninja: ['poe.ninja', 'Orb prices, and what players run.'], road: (n, date) => ['MetaRoad', `How many play each build: ${n} trade characters on ${date}. It also wrote most of the guides below.`],
