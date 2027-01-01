@@ -543,6 +543,17 @@ test('keystones: every one on the passive tree is in the library under its own n
   assert.match(app, /n\.kind === 'Keystone' \|\| n\.kind === WORDS\.kindSupport\) \? '' : WORDS\.notWorked/, 'a search row never calls a keystone "not worked out yet"'); assert.match(app, /'keystones'\.indexOf\(q\) === 0/, 'the word finds them');
 });
 
+test('a support gem\u2019s card reads the same on a worked page as on its own: no sentence is broken in two', () => {
+  const C = JSON.parse(fs.readFileSync(path.join(DATA, 'names-words.json'), 'utf8')), own = new Map(Object.values(C).filter(c => c.kind === 'Support gem').map(c => [c.name, c.lines]));
+  let seen = 0; const walk = (x, f) => { if (Array.isArray(x)) x.forEach(v => walk(v, f)); else if (x && typeof x === 'object') { if (x.kind === 'Support gem' && Array.isArray(x.lines) && own.has(x.name)) { seen++; assert.deepStrictEqual(x.lines, own.get(x.name), `${f}: ${x.name}`); } Object.values(x).forEach(v => walk(v, f)); } };
+  for (const f of fs.readdirSync(path.join(DATA, 'pages')).filter(f => f.endsWith('.json'))) walk(JSON.parse(fs.readFileSync(path.join(DATA, 'pages', f), 'utf8')), f);
+  walk(JSON.parse(fs.readFileSync(path.join(DATA, 'builds.json'), 'utf8')), 'builds.json');
+  assert.ok(seen > 300, 'the pages do carry such cards: ' + seen);
+  // nor a unique item's or a passive's: a line never starts in lower case unless it stands under a heading that ends in a colon
+  const broken = Object.values(C).filter(c => c.kind !== 'Skill' && !(c.lines || []).some(l => /:\s*$/.test(l))).flatMap(c => c.lines.slice(1).filter(l => /^[a-z]/.test(l)).map(l => c.name + ': ' + l)); assert.deepStrictEqual(broken, []);
+  assert.ok(C['radiant-grief'].lines.includes('Increases and Reductions to Light Radius also apply to Ignite Magnitude')); assert.ok(own.get('Deliberation').includes('30% more Movement Speed penalty while using Supported Skills'));
+});
+
 test('support gems: every one Path of Building has is in the library with its own lines and tags, on a list of its own, and its words wait until one is opened', () => {
   const N = JSON.parse(fs.readFileSync(path.join(DATA, 'names.json'), 'utf8')).names.filter(n => n.kind === 'Support gem'), C = JSON.parse(fs.readFileSync(path.join(DATA, 'names-words.json'), 'utf8'));
   const P = JSON.parse(fs.readFileSync(path.join(ROOT, 'concept', 'lists', 'pieces.json'), 'utf8')).filter(p => p.kind === 'support');

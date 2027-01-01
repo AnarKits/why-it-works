@@ -140,6 +140,17 @@ def tag_name(t):
     return TAG_NAME.get(t) or t.replace('_', ' ').title()
 
 
+def whole(lines):
+    """A passive's lines with a sentence the file broke in two put back together. A line under a heading that ends in a colon stays its own."""
+    out = []
+    for l in lines:
+        if out and l.lstrip()[:1].islower() and not out[-1].rstrip().endswith(':') and not (len(out) > 1 and out[-2].rstrip().endswith(':')) and not any(o.rstrip().endswith(':') for o in out):
+            out[-1] = out[-1].rstrip() + ' ' + l.lstrip()
+        else:
+            out.append(l)
+    return out
+
+
 def card_of(x):
     """The game's own words for one thing on our list, taken from its own record (two things can share a name)."""
     name = x['name']
@@ -159,8 +170,8 @@ def card_of(x):
         # Path of Building's file breaks some sentences in two and leaves a space at the end of others: the words are kept, the break is not
         lines = []
         for l in x['lines']:
-            if lines and l[:1].islower():
-                lines[-1] = lines[-1].rstrip() + ' ' + l
+            if lines and l.lstrip()[:1].islower():    # some of the file's second halves start with a space
+                lines[-1] = lines[-1].rstrip() + ' ' + l.lstrip()
             else:
                 lines.append(l)
         c = {'name': name, 'kind': 'Support gem', 'sub': tags or None, 'req': HEADS.get(x['id']), 'lines': [l.strip() for l in lines]}
@@ -170,14 +181,14 @@ def card_of(x):
     if x['kind'] == 'passive_keystone':
         return {'name': name, 'kind': 'Keystone', 'sub': None, 'lines': x['lines']}
     if x['kind'] == 'unique':
-        return {'name': name, 'kind': 'Unique item', 'sub': x.get('base'), 'req': f"Requires Level {x['level']}" if x.get('level') else None, 'lines': x['lines']}
+        return {'name': name, 'kind': 'Unique item', 'sub': x.get('base'), 'req': f"Requires Level {x['level']}" if x.get('level') else None, 'lines': whole(x['lines'])}
     return None
 
 
 def notable_card(name):
     """A passive on the tree. Some share their name with a skill gem or a support, so ask for the passive first."""
     x = piece(name, ('passive_notable', 'passive_keystone'))
-    return {'name': name, 'kind': 'Notable passive', 'sub': None, 'lines': x['lines']} if x and x['kind'] == 'passive_notable' else card(name)
+    return {'name': name, 'kind': 'Notable passive', 'sub': None, 'lines': whole(x['lines'])} if x and x['kind'] == 'passive_notable' else card(name)
 
 
 def card(name):
@@ -187,13 +198,13 @@ def card(name):
         return card_of(x)
     x = piece(name, ('support',))
     if x:
-        return {'name': name, 'kind': 'Support gem', 'sub': None, 'req': HEADS.get(x['id']), 'lines': x['lines']}
+        return dict(card_of(x), sub=None)    # the same joined lines as on the gem's own page
     x = piece(name, ('unique',))
     if x:
         return card_of(x)
     x = piece(name, ('passive_notable',))
     if x:
-        return {'name': name, 'kind': 'Notable passive', 'sub': None, 'lines': x['lines']}
+        return {'name': name, 'kind': 'Notable passive', 'sub': None, 'lines': whole(x['lines'])}
     x = piece(name, ('passive_keystone',))
     if x:
         return {'name': name, 'kind': 'Keystone', 'sub': None, 'lines': x['lines']}
@@ -202,7 +213,7 @@ def card(name):
             return {'name': name, 'kind': 'What the game calls ' + ('an ' if name[0] in 'AEIOU' else 'a ') + name, 'sub': None, 'lines': TERMS[key], 'prose': True}
     x = piece(name, ('passive_normal',))
     if x:
-        return {'name': name, 'kind': 'Passive', 'sub': None, 'lines': x['lines']}
+        return {'name': name, 'kind': 'Passive', 'sub': None, 'lines': whole(x['lines'])}
     # a passive our list missed: read it off the tree itself
     for m in TREE['nodes']:
         if m['n'] == name and m['t'] in ('Notable', 'Keystone') and m.get('sd'):
@@ -600,7 +611,7 @@ def full_part(c, words, start_id, over, at=(), jobs='jobs'):
             for k in ('named', 'free'):
                 r[k] = [f'{x} (passive)' if words.get(x, {}).get('kind') in ('Skill', 'Support gem') else x for x in r[k]]
             for x in r['named']:
-                words[x] = {'name': x, 'kind': 'Notable passive', 'sub': None, 'lines': nodes[x.replace(' (passive)', '')]['sd']}
+                words[x] = {'name': x, 'kind': 'Notable passive', 'sub': None, 'lines': whole(nodes[x.replace(' (passive)', '')]['sd'])}
         if by:
             words[by['name']] = card(by['name'])
         ATTR = ['Strength', 'Dexterity', 'Intelligence']
@@ -888,7 +899,7 @@ def make_skill(c):
         cd = card(w)
         if w in tsteps and tsteps[w].get('lines'):
             # the lines this class really gets, straight from the calculator's tree
-            cd = {'name': w, 'kind': 'Notable passive', 'sub': None, 'lines': tsteps[w]['lines']}
+            cd = {'name': w, 'kind': 'Notable passive', 'sub': None, 'lines': whole(tsteps[w]['lines'])}
         if cd:
             words[w] = cd
         else:
@@ -1207,11 +1218,11 @@ def make_builds():
             assert len(src) == 1, ('not a gem, and no one source of it found', b['slug'], x['name'], [q['name'] for q in src])
             q = src[0]
             x['from'] = {'name': q['name'], 'item': q['kind'] == 'unique'}
-            w[q['name']] = card_of(q) if q['kind'] == 'unique' else {'name': q['name'], 'kind': 'Ascendancy passive', 'sub': b['asc'], 'lines': q['lines']}
+            w[q['name']] = card_of(q) if q['kind'] == 'unique' else {'name': q['name'], 'kind': 'Ascendancy passive', 'sub': b['asc'], 'lines': whole(q['lines'])}
         for x in b['nodes']:
             p = next((q for q in BY.get(x['name'], []) if q['kind'] == 'ascendancy' and q['ascendancy'] == b['asc']), None)
             assert p, ('not a passive of this ascendancy', b['slug'], x['name'])
-            w[x['name']] = {'name': x['name'], 'kind': 'Ascendancy passive', 'sub': b['asc'], 'lines': p['lines']}
+            w[x['name']] = {'name': x['name'], 'kind': 'Ascendancy passive', 'sub': b['asc'], 'lines': whole(p['lines'])}
         # how it plays: every skill in the loop, every support gem and item must be in the game
         y = b['play'] = play[b['slug']]
         y.pop('check')
@@ -1219,11 +1230,11 @@ def make_builds():
         for n in y['loop'].get('on', []) + y['loop']['pack'] + y['loop']['boss'] + y.get('gives', []):
             p = piece(n, ('skill',)) or piece(n, ('ascendancy',))
             assert p, ('in the loop and not in the game', b['slug'], n)
-            w.setdefault(n, card_of(p) if p['kind'] == 'skill' else {'name': n, 'kind': 'Ascendancy passive', 'sub': b['asc'], 'lines': p['lines']})
+            w.setdefault(n, card_of(p) if p['kind'] == 'skill' else {'name': n, 'kind': 'Ascendancy passive', 'sub': b['asc'], 'lines': whole(p['lines'])})
         for n, kind in [(n, 'support') for n in dict.fromkeys(y['gems'] + [g for l in b['kit']['beside'].values() for g in l])] + [(n, 'unique') for n in y['items']]:
             p = piece(n, (kind,))
             assert p, ('no such ' + kind, b['slug'], n)
-            w[n] = card_of(p) if kind == 'unique' else {'name': n, 'kind': 'Support gem', 'sub': None, 'req': HEADS.get(p['id']), 'lines': p['lines']}
+            w[n] = card_of(p) if kind == 'unique' else dict(card_of(p), sub=None)
             assert w[n]['lines'], ('no wording for', n)
         for n in y.get('keystones', []):
             w[n] = {'name': n, 'kind': 'Keystone passive', 'sub': None, 'lines': piece(n, ('passive_keystone',))['lines']}
@@ -1298,7 +1309,7 @@ def make_builds():
             assert [r['name'] for r in top['rows']] == [x['name'] for x in job['steps'] if not (x.get('late') and (x.get('key') or x['slot']) not in job['levels']['65']['items'])], ('run run-build-trees.sh again', b['slug'])
             b['own'] = {'skill': job['skill'], 'full': full_part({'slug': b['slug'], 'name': job['skill'], 'class': b['cls']}, w, top['startNode'], {x['id']: x for x in top.get('classNodes') or []}, ('builds',), 'builds'), 'words': w, 'gearTrade': {}, 'holds': {}}
             for n in b['play']['gems']:
-                w[n] = {'name': n, 'kind': 'Support gem', 'sub': None, 'req': HEADS.get(piece(n, ('support',))['id']), 'lines': piece(n, ('support',))['lines']}
+                w[n] = dict(card_of(piece(n, ('support',))), sub=None)
             # a gem that moves none of the damage we count is worth having for something else: the page says which those are
             was = {r['name']: r['dps'] / q['dps'] if q['dps'] else 1 for q, r in zip(top['rows'], top['rows'][1:]) if r['kind'] == 'support'}
             b['own']['still'] = [n for n in b['play']['gems'] if abs(was.get(n, 1) - 1) < 0.002]
