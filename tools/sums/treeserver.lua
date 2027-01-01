@@ -443,9 +443,10 @@ for line in io.stdin:lines() do local q=json.decode(line)
   elseif q.cmd=="gems" then say(gems(q))
   elseif q.cmd=="runs" then say(runs(q))
   elseif q.cmd=="pick" then say(pick(q))
-  elseif q.cmd=="supports" then local ms=build.calcsTab.mainEnv.player.mainSkill local l={}
+  elseif q.cmd=="supports" then GONE=GONE or dofile(here.."gone.lua") local ms=build.calcsTab.mainEnv.player.mainSkill local l={}
+    -- gems a player can no longer get are not offered: Path of Building's Legacy gems, and those the patch notes name (gone.lua, made by tools/gem-heads.py from content/gems-gone.json)
     -- "sockets" in a job: what is counted comes out of a support gem, and the others have to fit the skill they are socketed in as well
-    local first=J.sockets and build.skillsTab.socketGroupList[1].displaySkillList[1]  for _,g in pairs(build.data.gems) do local e=g.grantedEffect if e and e.support and not e.hidden and calcLib.canGrantedEffectSupportActiveSkill(e,ms) and (not first or calcLib.canGrantedEffectSupportActiveSkill(e,first)) then l[#l+1]={g.name,e.description,e.isLineage and 1 or 0} end end table.sort(l,function(a,b) return a[1]<b[1] end) say(l)
+    local first=J.sockets and build.skillsTab.socketGroupList[1].displaySkillList[1]  for _,g in pairs(build.data.gems) do local e=g.grantedEffect if e and e.support and not e.hidden and not e.legacy and not GONE[g.name] and calcLib.canGrantedEffectSupportActiveSkill(e,ms) and (not first or calcLib.canGrantedEffectSupportActiveSkill(e,first)) then l[#l+1]={g.name,e.description,e.isLineage and 1 or 0} end end table.sort(l,function(a,b) return a[1]<b[1] end) say(l)
   elseif q.cmd=="lines" then say(rolls())
   elseif q.cmd=="save" then say({xml=save(q.set or {},q.turn)})
   -- the game's own Build Planner files: one of the build as it stands, or somebody's file as a character to load
