@@ -551,6 +551,9 @@ test('a support gem\u2019s card reads the same on a worked page as on its own: n
   assert.ok(seen > 300, 'the pages do carry such cards: ' + seen);
   // nor a unique item's or a passive's: a line never starts in lower case unless it stands under a heading that ends in a colon
   const broken = Object.values(C).filter(c => c.kind !== 'Skill' && !(c.lines || []).some(l => /:\s*$/.test(l))).flatMap(c => c.lines.slice(1).filter(l => /^[a-z]/.test(l)).map(l => c.name + ': ' + l)); assert.deepStrictEqual(broken, []);
+  // and the eight broken before a capital letter, settled by hand in tools/make-pages.py
+  const all = Object.values(C).flatMap(c => c.lines); for (const l of ['Poison applied by supported Skills also Breaks Armour equal to 30% of Poison damage', 'Supported Skills gain Glory equal to 5% of Life spent on other Skills', 'Remnants from Supported Skills have 25% increased effect', 'Remnants from Supported Skills have 40% increased effect', 'Gain a Power Charge when expending Combo with Supported Skills', 'Runically Boosted Skills Gain 20% of Damage as Extra Physical Damage', 'Inflict Sundered Armour on Knocking back enemies with Fully Broken Armour']) assert.ok(all.includes(l), l);
+  assert.ok(all.some(l => /inflict Corrupted Blood on Hit equal to/.test(l))); assert.ok(C['stone-of-lazhwar'].lines.some(l => /^Lose 10% of your maximum Mana when you Block$/.test(l)), 'two sentences stay two');
   assert.ok(C['radiant-grief'].lines.includes('Increases and Reductions to Light Radius also apply to Ignite Magnitude')); assert.ok(own.get('Deliberation').includes('30% more Movement Speed penalty while using Supported Skills'));
 });
 

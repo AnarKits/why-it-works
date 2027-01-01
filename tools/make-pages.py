@@ -151,6 +151,28 @@ def whole(lines):
     return out
 
 
+# A sentence the file broke before a capital letter, which no rule can tell from two sentences: settled by hand, by the
+# line that ends the first half (found 1 January 2027 by reading every line that ends in "of", "to", "with", "also", "have" or "on").
+BROKEN = {"Empire's Grasp": 'Knocking back enemies with', "Viper's Pledge": 'inflict Corrupted Blood on', 'Corrosion': 'supported Skills also',
+          'Fist Of Kalguur': 'Skills Gain 20% of', "Ailith's Chimes": 'expending Combo with', "Zerphi's Infamy": 'equal to 5% of',
+          'Remnant Potency': 'Supported Skills have', 'Remnant Resonance': 'Supported Skills have'}
+
+
+def mended(name, lines):
+    end = BROKEN.get(name)
+    if not end:
+        return lines
+    out, hit = [], False
+    for l in lines:
+        if out and out[-1].rstrip().endswith(end) and not hit:
+            out[-1] = out[-1].rstrip() + ' ' + l.lstrip()
+            hit = True
+        else:
+            out.append(l)
+    assert hit, ('the broken line is no longer there: take it out of BROKEN', name)
+    return out
+
+
 def card_of(x):
     """The game's own words for one thing on our list, taken from its own record (two things can share a name)."""
     name = x['name']
@@ -174,14 +196,14 @@ def card_of(x):
                 lines[-1] = lines[-1].rstrip() + ' ' + l.lstrip()
             else:
                 lines.append(l)
-        c = {'name': name, 'kind': 'Support gem', 'sub': tags or None, 'req': HEADS.get(x['id']), 'lines': [l.strip() for l in lines]}
+        c = {'name': name, 'kind': 'Support gem', 'sub': tags or None, 'req': HEADS.get(x['id']), 'lines': mended(name, [l.strip() for l in lines])}
         if x.get('added'):
             c['foot'] = ADDED['foot']    # not Path of Building's words: the card says where they were read
         return c
     if x['kind'] == 'passive_keystone':
         return {'name': name, 'kind': 'Keystone', 'sub': None, 'lines': x['lines']}
     if x['kind'] == 'unique':
-        return {'name': name, 'kind': 'Unique item', 'sub': x.get('base'), 'req': f"Requires Level {x['level']}" if x.get('level') else None, 'lines': whole(x['lines'])}
+        return {'name': name, 'kind': 'Unique item', 'sub': x.get('base'), 'req': f"Requires Level {x['level']}" if x.get('level') else None, 'lines': mended(name, whole(x['lines']))}
     return None
 
 
