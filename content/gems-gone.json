@@ -1,5 +1,5 @@
 {
- "what": "Support gems that Path of Building's data still holds and a player can no longer get. Each is in Path of Building's tier 0 (\"gems that never drop\"), names nothing that grants it, and is named in Grinding Gear Games' patch notes as below. The patch notes were read as poe2db.tw quotes them under each gem's version history, on 1 January 2027; the official thread was looked for and not found that day. A last group rests on the owner's word of 1 January 2027 (\"Assume Path of Building is correct about these gems being retired\"), held against poe2db.tw's table of support gems by tier, read that day: every gem in our library is in that table but these, the gems the notes say are crafted from remnants, four named after a person, and three the 1.0.0 notes changed.",
+ "what": "Support gems that Path of Building's data still holds and a player can no longer get. Each is in Path of Building's tier 0 (or is a Lineage gem) and is named in Grinding Gear Games' patch notes as below. The 1.0.0 notes are the post pathofexile2.com/community/post/683 (linked from forum thread 4023062), which shows nothing to a plain reader, so every 1.0.0 line here was read in poe2db.tw's copy (poe2db.tw/us/Version_1.0.0) on 1 January 2027 and none in Grinding Gear Games' own page; the 0.5.0 and 0.2.0 lines were read in the official forum threads. The last group has no patch note: it rests on the owner's word of 1 January 2027 (\"Assume Path of Building is correct about these gems being retired\"), held against poe2db.tw's table of support gems by tier and the currency exchange's prices.",
  "gone": [
   {
    "version": "1.0.0",
@@ -54,22 +54,84 @@
    ]
   },
   {
-   "version": "1.0",
-   "says": "In Path of Building's tier 0 and not in the table of support gems by tier (tiers 1 to 5 and Lineage) on poe2db.tw; no patch note found.",
+   "version": "1.0.0",
+   "says": "Armour Break I, II, III:Can no longer be obtained. Existing gems now grant the same benefit as Break Endurance, and now have the same family as Break Endurance.",
    "names": [
-    "Alignment III",
-    "Ancestral Aid",
+    "Armour Break",
     "Armour Break II",
-    "Armour Break III",
+    "Armour Break III"
+   ],
+   "note": "The gem named plain Armour Break is the note's I, by its id in the game files."
+  },
+  {
+   "version": "1.0.0",
+   "says": "Branching Fissures:Can no longer be obtained.",
+   "names": [
+    "Branching Fissures I",
+    "Branching Fissures II"
+   ],
+   "note": "The note gives no numeral; the game files make neither from an uncut gem."
+  },
+  {
+   "version": "1.0.0",
+   "says": "Alignment I, II, and III:Can no longer be obtained.",
+   "names": [
+    "Alignment III"
+   ],
+   "note": "Alignment I and II are kept: the game files and the table of gems by tier still give them tiers 3 and 4, against this line."
+  },
+  {
+   "version": "1.0.0",
+   "says": "Inexorable Critical II:Can no longer be obtained.",
+   "names": [
+    "Avowed Inexorable Critical"
+   ],
+   "note": "Matched by its id in the game files (SupportGemInevitableCriticalTwo); no source states the new name."
+  },
+  {
+   "version": "1.0.0",
+   "says": "Projectile Acceleration III:Can no longer be obtained.",
+   "names": [
+    "Ballistics"
+   ],
+   "note": "Matched by its id in the game files (SupportGemAccelerationThree); no source states the new name."
+  },
+  {
+   "version": "1.0.0",
+   "says": "Rapid Attacks III:Can no longer be obtained. Rapid Attacks III:Has been renamed to Frantic Rapid Attacks.",
+   "names": [
+    "Frantic Rapid Attacks"
+   ]
+  },
+  {
+   "version": "1.0.0",
+   "says": "Brutus' Brain:Can no longer be obtained. Catha's Brilliance:Can no longer be obtained.",
+   "names": [
+    "Brutus' Brain",
+    "Catha's Brilliance"
+   ],
+   "note": "Lineage gems. The table of gems by tier still lists both; neither is priced on the currency exchange in the current league."
+  },
+  {
+   "version": "0.3.0",
+   "says": "Blood in the Eyes, Discombobulate, Unsteady Tempo, Unbating, Unbending, Untouchable, and Unyielding can no longer be engraved in the Gemcutting menu, and existing Gems will be deleted upon logging in.",
+   "names": [
+    "Untouchable",
+    "Daze"
+   ],
+   "note": "Daze is the note's Discombobulate, by its id in the game files."
+  },
+  {
+   "version": "1.0",
+   "says": "In Path of Building's tier 0, not in the table of support gems by tier on poe2db.tw, not priced on the currency exchange in any league, and no patch note found. Left out on the owner's word that Path of Building is right about these; unproven.",
+   "names": [
+    "Ahuana's Aid",
+    "Ancestral Aid",
     "Arms Length",
     "Auto Reload",
-    "Avowed Inexorable Critical",
-    "Ballistics",
-    "Branching Fissures I",
-    "Branching Fissures II",
     "Charm Bounty",
     "Dauntless",
-    "Daze",
+    "Ferocity",
     "Flame Pillar",
     "Frenzied Slicing",
     "Life Bounty",
@@ -84,7 +146,6 @@
     "Spar",
     "Stormchain",
     "Unerring Power",
-    "Untouchable",
     "Wind Wave"
    ]
   }

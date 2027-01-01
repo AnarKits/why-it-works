@@ -535,9 +535,9 @@ test('support gems: every one Path of Building has is in the library with its ow
   const N = JSON.parse(fs.readFileSync(path.join(DATA, 'names.json'), 'utf8')).names.filter(n => n.kind === 'Support gem'), C = JSON.parse(fs.readFileSync(path.join(DATA, 'names-words.json'), 'utf8'));
   const P = JSON.parse(fs.readFileSync(path.join(ROOT, 'concept', 'lists', 'pieces.json'), 'utf8')).filter(p => p.kind === 'support');
   const H = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'gem-heads.json'), 'utf8')), GONE = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'gems-gone.json'), 'utf8')).gone.flatMap(g => g.names), out = p => p.name === 'Mana Burst' || p.id in H.legacy || GONE.includes(p.name);
-  assert.strictEqual(GONE.length, 63); for (const n of GONE) { const p = P.find(x => x.name === n); assert.ok(p && p.tier === 0, n + ' is a gem Path of Building holds and says never drops'); }
+  assert.strictEqual(GONE.length, 69); for (const n of GONE) { const p = P.find(x => x.name === n); assert.ok(p && p.tier === 0, n + ' is a gem Path of Building holds and says never drops'); }
   assert.strictEqual(Object.keys(H.legacy).length, 8); assert.ok(Object.values(H.legacy).includes('Bloodlust'));
-  assert.strictEqual(N.length, P.length - 9 - GONE.length, 'all but the one the game marks as not in use, the eight Legacy gems and those the patch notes say are gone'); assert.ok(N.length > 600); assert.ok(!N.some(n => n.name === 'Mana Burst' || n.name === 'Bloodlust' || n.name === 'Bleed I'));
+  assert.strictEqual(N.length, P.length - 9 - GONE.length, 'all but the one the game marks as not in use, the eight Legacy gems and those the patch notes say are gone'); assert.ok(N.length > 550); assert.ok(!N.some(n => n.name === 'Mana Burst' || n.name === 'Bloodlust' || n.name === 'Bleed I'));
   const flat = l => l.join(' ').replace(/\s+/g, ' ').trim();
   for (const p of P.filter(p => !out(p))) { const n = N.find(x => x.name === p.name); assert.ok(n, p.name); assert.strictEqual(flat(C[n.slug].lines), flat(p.lines), p.name + ': letter for letter'); assert.ok(C[n.slug].lines.length && !C[n.slug].lines.some(l => /^ | $|DNT/.test(l)), p.name); }
   assert.deepStrictEqual(C['close-combat-i'].lines.filter(l => /enemies within/.test(l) && /^[a-z]/.test(l)), [], 'a sentence the file broke in two is one line');
