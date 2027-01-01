@@ -127,18 +127,21 @@ ${shown.map(link).join('\n')}
 
 // the monsters guides name: who names each, and what Path of Building holds for it (content/spectres-named.json)
 function namedPanel(S) {
-  const N = M.spectres.named, L = S.named.list, num = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'];
-  const who = x => (x.for10.length ? `${esc(N.who10(x.for10.length))} ${x.for10.map(g => P.outLink(g.url, g.site)).join(', ')}.${x.older ? ' ' + esc(N.older(x.older, true)) : ''}` : esc(N.older(x.older, false))) + (x.pob ? ' ' + esc(N.pob) : '');
-  const state = x => x.state === 'top' ? N.state.top(x.place) : x.state === 'kept' ? N.state.kept(x.place, S.kept, [...new Set(x.skills)]) : N.state[x.state];
-  const li = x => `<li class="give give-plain" id="sp-${esc(x.slug)}"><span class="give-t"><span>${esc(x.name)}</span>` +
-    `<span class="give-sub">${esc(`${N.line(x.count, x.spirit)} ${x.where.length ? M.spectres.where(x.where) + '.' : N.noPlace}`)}</span>` +
+  const N = M.spectres.named, L = S.named.list, num = ['', 'one', 'two', 'three', 'four', 'five', 'six'];
+  const who = x => (x.for10.length ? `${esc(N.who10(x.for10.length))} ${x.for10.map(g => P.outLink(g.url, g.site)).join(' and ')}.${x.older ? ' ' + esc(N.older(x.older, true)) : ''}` : esc(N.older(x.older, false))) + (x.pob ? ' ' + esc(N.pob) : '');
+  // its number is its place in the list above, as that list is printed
+  const placeOf = x => { const at = S.top.findIndex(t => t.name === x.name && t.spirit === x.spirit) + 1; if (!at) throw new Error(`${x.name} is said to be in the sixteen and is not.`); return at; };
+  const state = x => x.state === 'top' ? N.state.top(placeOf(x)) : N.state[x.state];
+  const li = x => `<li class="give give-plain give-wide" id="sp-${esc(x.slug)}"><span class="give-t"><span>${esc(x.name)}</span>` +
+    `<span class="give-sub">${esc(`${N.line(x.count, x.spirit, S.spirit)} ${x.where.length ? M.spectres.where(x.where) + '.' : N.noPlace}`)}</span>` +
     `<span class="give-sub">${who(x)}</span><span class="give-sub">${esc(state(x))}${x.note ? ' ' + esc(x.note) : ''}</span></span></li>`;
   const n10 = L.filter(x => x.for10.length).length;
+  if (L.slice(0, n10).some(x => !x.for10.length)) throw new Error('The Spectres named for 1.0 must come first: the lead says so.');
   return `<section class="panel" id="named" aria-labelledby="named-h">
 <header class="panel-head"><h2 id="named-h">${esc(N.head)}</h2><span class="panel-note">${esc(N.note)}</span></header>
-<p class="panel-line">${esc(N.lead)}</p>
+<p class="panel-line">${esc(N.lead(num[n10] || String(n10), L.length - n10))}</p>
 <ol class="gives">${L.map(li).join('')}</ol>
-<div class="panel-foot"><p>${esc(N.foot(S.named.read, (num[n10] || String(n10)).toLowerCase(), L.length - n10, S.named.notHeld.map(x => x.name)))}</p></div>
+<div class="panel-foot"><p>${esc(N.foot(S.named.read, S.named.notHeld.map(x => x.name)))}</p></div>
 </section>`;
 }
 

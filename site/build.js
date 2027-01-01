@@ -259,7 +259,7 @@ function build(opts) {
   const dated = pages.find(p => p.pob && p.pob.date) || {};
   const priced = pages.find(p => p.prices && p.prices.date) || {};
   write(path.join(outDir, 'how.html'), howPage(site, {
-    names: P.num(names.length),
+    names: P.num(names.filter(n => n.kind !== 'Spectre').length),    // a monster guides name has no wording: it is found by name, and not counted here
     pobDate: dated.pob ? P.date(dated.pob.date) : '',
     pricesDate: priced.prices ? P.date(priced.prices.date) : '',
     league: (priced.prices && priced.prices.league) || namesFile.league || '',

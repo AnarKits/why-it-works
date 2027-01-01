@@ -1252,23 +1252,33 @@ test('Minions you set up: a Spectre is listed only with a place to find it and a
   for (const f of ['squire.html', 'demon-magus.html']) assert.ok(html[f].includes('An estimate, not a sum') && html[f].includes(P.esc(W.MINIONS.sureHead)), f);
 });
 
-test('Spectres guides name: twenty, each a monster Path of Building holds at that Spirit, found by name, with who names it and whether we count it', () => {
+test('Spectres guides name: twenty, each one monster of Path of Building\u2019s, found by name, with who names it; a number only where it is in the list above, and that list\u2019s own number', () => {
   const C = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'spectres-named.json'), 'utf8')), S = SETUPS.spectres, L = S.named.list, page = html['spectres.html'], raw = JSON.parse(fs.readFileSync(path.join(DATA, 'sums', 'spectres.json'), 'utf8'));
   assert.strictEqual(C.named.length, 20); assert.deepStrictEqual(L.map(x => x.name), C.named.map(x => x.name)); assert.strictEqual(new Set(L.map(x => x.slug)).size, 20);
-  const names = JSON.parse(fs.readFileSync(path.join(DATA, 'names.json'), 'utf8')).names;
+  const names = JSON.parse(fs.readFileSync(path.join(DATA, 'names.json'), 'utf8')).names, rowOf = x => (new RegExp(`<li[^>]*id="sp-${x.slug}"[\\s\\S]*?</li>`).exec(page) || [''])[0].replace(/<[^>]+>/g, ' ');
+  const shown = [...(/<section class="panel" id="spectres"[\s\S]*?<\/section>/.exec(page)[0]).matchAll(/<li class="give give-plain"><span class="give-t"><span>([^<]+)</g)].map(m => m[1].replace(/&#39;/g, "'"));
+  assert.strictEqual(shown.length, 16, 'the list above prints sixteen');
   for (const x of L) {
-    const c = C.named.find(n => n.name === x.name); assert.strictEqual(x.spirit, c.spirit); assert.ok(x.count >= 1 && x.count === Math.floor(S.spirit / x.spirit), x.name + ': as many as the Spirit pays for');
+    const c = C.named.find(n => n.name === x.name), row = rowOf(x); assert.ok(row, x.name + ' has its row');
+    assert.ok(x.count >= 1 && x.count === Math.floor(S.spirit / x.spirit), x.name + ': as many as the Spirit pays for'); assert.ok(row.includes(`${x.count} fit in ${S.spirit} Spirit, at ${x.spirit} each.`));
     assert.ok(c.for10.length + c.older.length >= 1, x.name + ' is named by someone'); for (const g of c.for10) { assert.match(g.url, /^https:\/\/(maxroll\.gg|www\.poe-vault\.com)\//, 'only a guide with an author is linked'); assert.ok(page.includes(`href="${g.url}"`)); }
-    assert.ok(page.includes(`id="sp-${x.slug}"`), x.name); const n = names.find(n => n.kind === 'Spectre' && n.name === x.name); assert.ok(n && n.to === `spectres.html#sp-${x.slug}` && !n.worked, x.name + ' is found by name');
-    // counted only where Path of Building holds more than a plain attack and the pace is known
-    const top = raw.top.findIndex(t => t.name === x.name) + 1;
-    if (x.state === 'top') assert.strictEqual(x.place, top); else assert.strictEqual(top, 0, x.name);
-    if (x.state === 'plain') assert.deepStrictEqual(x.skills, []); if (x.state === 'kept') assert.ok(x.skills.length && x.place > 16 && x.place <= raw.kept);
+    const n = names.find(n => n.kind === 'Spectre' && n.name === x.name); assert.ok(n && n.to === `spectres.html#sp-${x.slug}` && !n.worked, x.name + ' is found by name');
+    // a number only for one of the sixteen printed above, and the number is its place as printed there
+    const at = shown.indexOf(x.name) + 1, said = /In our list above: number (\d+) of 16\./.exec(row);
+    if (x.state === 'top') { assert.ok(at && said && +said[1] === at, `${x.name}: says ${said && said[1]}, stands ${at}`); assert.ok(S.top.some(t => t.name === x.name && t.spirit === x.spirit), x.name + ': the one in the list above is this monster, at this Spirit'); }
+    else { assert.ok(!said && !/number \d+/.test(row), x.name + ' is given no number'); assert.ok(!raw.top.some(t => t.name === x.name && t.spirit === x.spirit), x.name); }
+    if (x.state === 'plain') { assert.deepStrictEqual(x.skills, []); assert.ok(row.includes('holds only its plain attack')); } if (x.state === 'low') assert.ok(x.skills.length);
+    assert.strictEqual(row.includes('flags it as a recommended Spectre'), x.pob === true, x.name); assert.ok(!('pob' in c), 'the mark is read from Path of Building, never typed');
   }
-  assert.deepStrictEqual(L.filter(x => x.for10.length).map(x => x.name), ['Vaal Guard', 'Bladelash Transcendent', 'Plague Harvester', 'Chaos Zealot']);
-  assert.ok(!/aoeah|mmoexp|ssegold/.test(page + JSON.stringify(S.named)), 'a currency seller is never named or linked'); assert.strictEqual(names.filter(n => n.kind === 'Spectre').length, 20);
-  assert.ok(page.includes('The Spectres guides name')); for (const n of C.notHeld) { assert.ok(page.includes(n.name)); assert.ok(!raw.named.some(x => x.name === n.name)); }
+  assert.ok(L.find(x => x.name === 'Vaal Guard').pob && L.find(x => x.name === 'Bladelash Transcendent').pob && !L.find(x => x.name === 'Plague Harvester').pob);
+  assert.deepStrictEqual(L.filter(x => x.for10.length).map(x => x.name), ['Vaal Guard', 'Bladelash Transcendent', 'Plague Harvester', 'Chaos Zealot']); assert.deepStrictEqual(L.slice(0, 4).map(x => x.for10.length > 0), [true, true, true, true]);
+  assert.ok(!/aoeah|mmoexp|ssegold|u4gm|odealo|currency seller/i.test(page + JSON.stringify(S.named)), 'a currency seller is never named or linked'); assert.strictEqual(names.filter(n => n.kind === 'Spectre').length, 20);
+  assert.ok(page.includes('The Spectres guides name')); for (const n of C.notHeld) { assert.ok(page.includes(n.name)); assert.ok(!L.some(x => x.name === n.name)); }
   const app = fs.readFileSync(path.join(OUT, 'assets/app.js'), 'utf8'); assert.ok(app.includes("if (n && n.to) { window.location.replace(n.to); return; }")); assert.ok(app.includes("n.to ? n.to : 'name.html#'"));
+  // a gem with a page of ours about it (Bind Spectre) is not called unworked, and nobody is asked to request it
+  assert.ok(app.includes('what.hidden = step || !!n.see;') && app.includes('if (ask && (step || n.see)) ask.hidden = true;') && app.includes('say.hidden = step || !!n.see;'));
+  // "How we work it out" counts names that have wording: the twenty monsters are not among them
+  const how = html['how.html'].replace(/<[^>]+>/g, ' '), told = +(/can be searched here: ([\d,]+) names/.exec(how) || [])[1].replace(/,/g, ''); assert.strictEqual(told, names.length - 20); assert.ok(how.includes('Four gems the game has') && how.includes('Bind Spectre'));
 });
 
 test('search: the squire, the Demon Magus and Spectres are found, and lead to their place', () => {

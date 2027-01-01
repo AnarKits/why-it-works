@@ -47,16 +47,20 @@ def main():
     top = sorted(best.values(), key=lambda x: (-x['d'], x['name']))
     known = [{'name': k['name'], 'spirit': k['spirit'], 'count': k['count'], 'd': round(max(s.get('sustained') or 0 for s in k['skills']) * k['count'], 1), 'life': round(k['life'])} for k in d['known']]
     left = [x for x in sorted(unsure.values(), key=lambda x: -x['d']) if x['d'] > top[4]['d'] and x['d'] > best.get(x['name'], {'d': 0})['d']]
-    # the monsters guides name (content/spectres-named.json): what Path of Building holds for each, and whether that is enough to count it
-    named, plain = [], re.compile(r'^Basic (Attack|Spell)')
+    # the monsters guides name (content/spectres-named.json): what Path of Building holds for each. Exactly one monster must fit each entry.
+    lua, named, plain = open(f'{WORK}/pob/src/src/Data/Spectres.lua').read(), [], re.compile(r'^Basic (Attack|Spell)')
+    marked = {m.group(1) for m in re.finditer(r'minions\["([^"]+)"\] = \{(.*?)\n\}', lua, re.S) if 'recommendedSpectre = true' in m.group(2)}
     for n in json.load(open(os.path.join(HERE, '../../content/spectres-named.json'), encoding='utf-8'))['named']:
-        rows = [r for r in d['rows'] if r['name'] == n['name'] and r['spirit'] == n['spirit']]
-        assert rows, ('Path of Building has no such monster at that Spirit', n['name'], n['spirit'])
-        r = max(rows, key=lambda r: len(r['skills']))
+        rows = [r for r in d['rows'] if r['name'] == n['name'] and r['spirit'] == n['spirit'] and r['id'] == n.get('id', r['id'])]
+        alike = [r['id'] for r in rows]
+        if len(rows) > 1 and len({json.dumps([r['spirit'], r['count'], r['life'], r.get('where'), r['skills']], sort_keys=True) for r in rows}) == 1: rows = rows[:1]    # two records, alike in all we show
+        assert len(rows) == 1, ('not exactly one monster of Path of Building fits: give its "id"', n['name'], n['spirit'], [r['id'] for r in rows])
+        r = rows[0]
         own = [s['name'] for s in r['skills'] if not plain.match(s['name'])]
-        place = [t['name'] for t in top].index(r['name']) + 1 if r['name'] in best else 0
-        state = 'top' if 0 < place <= 16 else 'plain' if not own else 'kept' if place else 'pace'    # plain: only a plain attack is held, so what guides take it for is not counted
-        named.append({'name': r['name'], 'spirit': r['spirit'], 'count': r['count'], 'life': round(r['life']), 'where': r.get('where') or [], 'skills': own, 'state': state, 'place': place})
+        # in our sixteen only if the attack that put that name there is one this very monster has
+        t = next((t for t in top[:16] if t['name'] == r['name'] and t['spirit'] == r['spirit'] and t['attack'] in [s['name'] for s in r['skills']]), None)
+        named.append({'name': r['name'], 'spirit': r['spirit'], 'count': r['count'], 'life': round(r['life']), 'where': r.get('where') or [], 'skills': own, 'state': 'top' if t else 'plain' if not own else 'low',
+                      'pob': any(i in marked for i in alike)})
     out = {'level': 65, 'spiritHad': 256, 'measured': len(d['rows']), 'kept': len(top), 'top': top[:16], 'known': sorted(known, key=lambda x: -x['d']), 'unsure': left[:10], 'named': named}
     json.dump(out, open(os.path.join(HERE, '../../data/sums/spectres.json'), 'w'), indent=1)
     return out

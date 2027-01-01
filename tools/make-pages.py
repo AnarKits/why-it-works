@@ -35,7 +35,7 @@ ADDED = J('content', 'gems-added.json')
 for g in ADDED['added']:
     kind = g.get('kind', 'support')
     assert not any(x['name'] == g['name'] and x['kind'] == kind for x in PIECES), ('Path of Building holds it now: take it out of content/gems-added.json', g['name'])
-    PIECES.append({'id': g['id'], 'kind': kind, 'name': g['name'], 'tier': g['tier'], 'tags': g['tags'], 'lines': g['lines'], 'level': 0, 'type': 'Support' if kind == 'support' else 'Minion', 'added': True, 'see': g.get('see')})
+    PIECES.append({'id': g['id'], 'kind': kind, 'name': g['name'], 'tier': g['tier'], 'tags': g['tags'], 'lines': g['lines'], 'level': 0, 'type': 'Support' if kind == 'support' else g['type'], 'added': True, 'see': g.get('see')})
 for x in PIECES:
     # a game tag whose opening bracket was lost on the way (“Projectile|Projectiles]”): the word shown in game is the second one
     x['lines'] = [re.sub(r'\w+\|(\w+)\]', r'\1', l) for l in x['lines']]

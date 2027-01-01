@@ -7008,7 +7008,7 @@
       "Oil Grenade"
      ],
      "state": "top",
-     "place": 1,
+     "pob": true,
      "slug": "vaal-guard",
      "for10": [
       {
@@ -7023,8 +7023,7 @@
       }
      ],
      "older": 4,
-     "pob": false,
-     "note": "Three monsters share the name. Both guides mean the one that throws grenades and takes 32 Spirit."
+     "note": "Three monsters share the name. Both guides say to bind the one that throws grenades and takes 32 Spirit."
     },
     {
      "name": "Bladelash Transcendent",
@@ -7040,7 +7039,7 @@
      ],
      "skills": [],
      "state": "plain",
-     "place": 221,
+     "pob": true,
      "slug": "bladelash-transcendent",
      "for10": [
       {
@@ -7055,8 +7054,7 @@
       }
      ],
      "older": 0,
-     "pob": false,
-     "note": "Both guides take it for clearing packs: PoE Vault says it leaps."
+     "note": "Both guides bind it for clearing packs; PoE Vault says it leaps."
     },
     {
      "name": "Plague Harvester",
@@ -7071,7 +7069,7 @@
      ],
      "skills": [],
      "state": "plain",
-     "place": 176,
+     "pob": false,
      "slug": "plague-harvester",
      "for10": [
       {
@@ -7086,8 +7084,7 @@
       }
      ],
      "older": 1,
-     "pob": false,
-     "note": "Both guides keep it for last, on a finished character."
+     "note": "Both guides keep it for a finished character."
     },
     {
      "name": "Chaos Zealot",
@@ -7103,7 +7100,7 @@
       "Lightning Blast"
      ],
      "state": "top",
-     "place": 12,
+     "pob": false,
      "slug": "chaos-zealot",
      "for10": [
       {
@@ -7113,8 +7110,7 @@
       }
      ],
      "older": 2,
-     "pob": false,
-     "note": "Eleven monsters share the name. Maxroll means the one that casts Spark and takes 39 Spirit, and says it is found in the Trial of Chaos; Path of Building gives another place."
+     "note": "Eleven monsters share the name; this is the one Path of Building holds Spark for. Maxroll says to bind the Spark caster at 39 Spirit, and that it is found in the Trial of Chaos. Path of Building gives another place."
     },
     {
      "name": "Powered Zealot",
@@ -7130,12 +7126,11 @@
       "Lightning Blast"
      ],
      "state": "top",
-     "place": 13,
+     "pob": true,
      "slug": "powered-zealot",
      "for10": [],
-     "older": 3,
-     "pob": false,
-     "note": "The same Spark caster under another name."
+     "older": 2,
+     "note": "Maxroll’s guides named it until 12 December 2026, then changed to Chaos Zealot. Path of Building holds the same skills and the same figures for both."
     },
     {
      "name": "Gargantuan Wasp",
@@ -7150,11 +7145,10 @@
      ],
      "skills": [],
      "state": "plain",
-     "place": 175,
+     "pob": false,
      "slug": "gargantuan-wasp",
      "for10": [],
      "older": 5,
-     "pob": false,
      "note": null
     },
     {
@@ -7169,11 +7163,10 @@
      ],
      "skills": [],
      "state": "plain",
-     "place": 0,
+     "pob": true,
      "slug": "priest-of-the-sun",
      "for10": [],
      "older": 3,
-     "pob": false,
      "note": null
     },
     {
@@ -7194,12 +7187,11 @@
      "skills": [
       "Spear Throw"
      ],
-     "state": "kept",
-     "place": 208,
+     "state": "low",
+     "pob": true,
      "slug": "faridun-impaler",
      "for10": [],
      "older": 4,
-     "pob": false,
      "note": "The lists give it 67 and 120 Spirit; Path of Building says 58."
     },
     {
@@ -7217,13 +7209,12 @@
       "Slam",
       "Overhead Slam"
      ],
-     "state": "kept",
-     "place": 328,
+     "state": "low",
+     "pob": false,
      "slug": "death-knight",
      "for10": [],
      "older": 3,
-     "pob": false,
-     "note": "The lists say Death Knight Elite: a Rare Death Knight, bound. Path of Building holds the plain monster."
+     "note": "The lists say Death Knight Elite. Path of Building holds two Death Knights at 84 Spirit; this is the one its data calls Elite."
     },
     {
      "name": "Frost Wraith",
@@ -7240,12 +7231,11 @@
       "Sword Barrage",
       "Dash"
      ],
-     "state": "kept",
-     "place": 147,
+     "state": "low",
+     "pob": false,
      "slug": "frost-wraith",
      "for10": [],
      "older": 2,
-     "pob": false,
      "note": null
     },
     {
@@ -7256,11 +7246,10 @@
      "where": [],
      "skills": [],
      "state": "plain",
-     "place": 0,
+     "pob": true,
      "slug": "ravenous-brute",
      "for10": [],
      "older": 1,
-     "pob": true,
      "note": null
     },
     {
@@ -7279,12 +7268,11 @@
      "skills": [
       "Toxic Rain"
      ],
-     "state": "kept",
-     "place": 217,
+     "state": "low",
+     "pob": true,
      "slug": "cultist-archer",
      "for10": [],
      "older": 1,
-     "pob": true,
      "note": null
     },
     {
@@ -7295,11 +7283,10 @@
      "where": [],
      "skills": [],
      "state": "plain",
-     "place": 0,
+     "pob": true,
      "slug": "fettered-snake",
      "for10": [],
      "older": 1,
-     "pob": true,
      "note": null
     },
     {
@@ -7316,27 +7303,11 @@
      ],
      "skills": [],
      "state": "plain",
-     "place": 368,
+     "pob": false,
      "slug": "vile-vulture",
      "for10": [],
      "older": 2,
-     "pob": false,
      "note": null
-    },
-    {
-     "name": "Nettle Ant",
-     "spirit": 24,
-     "count": 10,
-     "life": 1334,
-     "where": [],
-     "skills": [],
-     "state": "plain",
-     "place": 0,
-     "slug": "nettle-ant",
-     "for10": [],
-     "older": 2,
-     "pob": true,
-     "note": "The older lists call it Frozen Mandibles; one says it was renamed and changed in 0.3."
     },
     {
      "name": "Priest of the Chalice",
@@ -7350,11 +7321,10 @@
      ],
      "skills": [],
      "state": "plain",
-     "place": 18,
+     "pob": true,
      "slug": "priest-of-the-chalice",
      "for10": [],
      "older": 1,
-     "pob": true,
      "note": null
     },
     {
@@ -7365,11 +7335,10 @@
      "where": [],
      "skills": [],
      "state": "plain",
-     "place": 0,
+     "pob": false,
      "slug": "clawcrunch",
      "for10": [],
      "older": 1,
-     "pob": false,
      "note": null
     },
     {
@@ -7386,11 +7355,10 @@
      ],
      "skills": [],
      "state": "plain",
-     "place": 289,
+     "pob": false,
      "slug": "wardrum-kin",
      "for10": [],
      "older": 1,
-     "pob": false,
      "note": null
     },
     {
@@ -7407,11 +7375,10 @@
      ],
      "skills": [],
      "state": "plain",
-     "place": 306,
+     "pob": false,
      "slug": "ancestral-hornbearer",
      "for10": [],
      "older": 1,
-     "pob": false,
      "note": null
     },
     {
@@ -7430,19 +7397,40 @@
      ],
      "skills": [
       "Swipe",
-      "Spear Throw",
       "Spear Throw"
      ],
      "state": "top",
-     "place": 11,
+     "pob": false,
      "slug": "sun-clan-scavenger",
      "for10": [],
      "older": 1,
-     "pob": false,
      "note": "The list gives it about 100 Spirit; Path of Building says 84."
+    },
+    {
+     "name": "Rotting Soulcatcher",
+     "spirit": 84,
+     "count": 3,
+     "life": 2861,
+     "where": [
+      "Castaway (Map)",
+      "Flotsam (Map)",
+      "Journey's End (Act 4)",
+      "Found in Maps"
+     ],
+     "skills": [],
+     "state": "plain",
+     "pob": false,
+     "slug": "rotting-soulcatcher",
+     "for10": [],
+     "older": 1,
+     "note": null
     }
    ],
    "notHeld": [
+    {
+     "name": "Frozen Mandibles",
+     "why": "Two older pages name it, and one of them says it became Nettle Ant in 0.3. Path of Building has no monster called Frozen Mandibles, and a rename that only a list claims is not enough to put Nettle Ant here."
+    },
     {
      "name": "Weeping Monument",
      "why": "One player's build on the official forum (11 December 2026, for 1.0) uses fifteen of it at 150 Spirit each. Path of Building's list has no monster of that name."

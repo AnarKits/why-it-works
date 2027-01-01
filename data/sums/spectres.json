@@ -522,7 +522,7 @@
     "Oil Grenade"
    ],
    "state": "top",
-   "place": 1
+   "pob": true
   },
   {
    "name": "Bladelash Transcendent",
@@ -538,7 +538,7 @@
    ],
    "skills": [],
    "state": "plain",
-   "place": 221
+   "pob": true
   },
   {
    "name": "Plague Harvester",
@@ -553,7 +553,7 @@
    ],
    "skills": [],
    "state": "plain",
-   "place": 176
+   "pob": false
   },
   {
    "name": "Chaos Zealot",
@@ -569,7 +569,7 @@
     "Lightning Blast"
    ],
    "state": "top",
-   "place": 12
+   "pob": false
   },
   {
    "name": "Powered Zealot",
@@ -585,7 +585,7 @@
     "Lightning Blast"
    ],
    "state": "top",
-   "place": 13
+   "pob": true
   },
   {
    "name": "Gargantuan Wasp",
@@ -600,7 +600,7 @@
    ],
    "skills": [],
    "state": "plain",
-   "place": 175
+   "pob": false
   },
   {
    "name": "Priest of the Sun",
@@ -614,7 +614,7 @@
    ],
    "skills": [],
    "state": "plain",
-   "place": 0
+   "pob": true
   },
   {
    "name": "Faridun Impaler",
@@ -634,8 +634,8 @@
    "skills": [
     "Spear Throw"
    ],
-   "state": "kept",
-   "place": 208
+   "state": "low",
+   "pob": true
   },
   {
    "name": "Death Knight",
@@ -652,8 +652,8 @@
     "Slam",
     "Overhead Slam"
    ],
-   "state": "kept",
-   "place": 328
+   "state": "low",
+   "pob": false
   },
   {
    "name": "Frost Wraith",
@@ -670,8 +670,8 @@
     "Sword Barrage",
     "Dash"
    ],
-   "state": "kept",
-   "place": 147
+   "state": "low",
+   "pob": false
   },
   {
    "name": "Ravenous Brute",
@@ -681,7 +681,7 @@
    "where": [],
    "skills": [],
    "state": "plain",
-   "place": 0
+   "pob": true
   },
   {
    "name": "Cultist Archer",
@@ -699,8 +699,8 @@
    "skills": [
     "Toxic Rain"
    ],
-   "state": "kept",
-   "place": 217
+   "state": "low",
+   "pob": true
   },
   {
    "name": "Fettered Snake",
@@ -710,7 +710,7 @@
    "where": [],
    "skills": [],
    "state": "plain",
-   "place": 0
+   "pob": true
   },
   {
    "name": "Vile Vulture",
@@ -726,17 +726,7 @@
    ],
    "skills": [],
    "state": "plain",
-   "place": 368
-  },
-  {
-   "name": "Nettle Ant",
-   "spirit": 24,
-   "count": 10,
-   "life": 1334,
-   "where": [],
-   "skills": [],
-   "state": "plain",
-   "place": 0
+   "pob": false
   },
   {
    "name": "Priest of the Chalice",
@@ -750,7 +740,7 @@
    ],
    "skills": [],
    "state": "plain",
-   "place": 18
+   "pob": true
   },
   {
    "name": "Clawcrunch",
@@ -760,7 +750,7 @@
    "where": [],
    "skills": [],
    "state": "plain",
-   "place": 0
+   "pob": false
   },
   {
    "name": "Wardrum Kin",
@@ -776,7 +766,7 @@
    ],
    "skills": [],
    "state": "plain",
-   "place": 289
+   "pob": false
   },
   {
    "name": "Ancestral Hornbearer",
@@ -792,7 +782,7 @@
    ],
    "skills": [],
    "state": "plain",
-   "place": 306
+   "pob": false
   },
   {
    "name": "Sun Clan Scavenger",
@@ -810,11 +800,25 @@
    ],
    "skills": [
     "Swipe",
-    "Spear Throw",
     "Spear Throw"
    ],
    "state": "top",
-   "place": 11
+   "pob": false
+  },
+  {
+   "name": "Rotting Soulcatcher",
+   "spirit": 84,
+   "count": 3,
+   "life": 2861,
+   "where": [
+    "Castaway (Map)",
+    "Flotsam (Map)",
+    "Journey's End (Act 4)",
+    "Found in Maps"
+   ],
+   "skills": [],
+   "state": "plain",
+   "pob": false
   }
  ]
 }

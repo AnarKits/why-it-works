@@ -811,7 +811,7 @@
         kind.textContent = gem ? n.kind + (n.sub ? '. ' + n.sub : '') : stone ? n.kind : step ? alsoKind(n) : n.kind + (n.sub ? '. ' + n.sub : '');
         var sofar = page.getAttribute('data-sofar');
         say.textContent = fill(WORDS.isNotWorked, 'name', n.name) + (sofar ? ' ' + sofar : '');
-        what.hidden = step;
+        what.hidden = step || !!n.see;
         // no page, but the calculator can start from it
         var tryIt = $('#np-calc'); if (tryIt) { tryIt.hidden = !n.calc; $('#np-calc-go').setAttribute('href', 'index.html#' + n.slug); }
         var see = $('#np-see'); if (see) { see.hidden = !n.see; if (n.see) { $('#np-see-go').setAttribute('href', n.see.file); $('#np-see-go').textContent = n.see.text; } } // a page of ours about this gem
@@ -832,8 +832,8 @@
           markTerms(cardBox);
         }
         // the request: a plain link to GitHub's form with the name filled in. Nothing is sent from here.
-        if (ask && step) ask.hidden = true;
-        if (ask && !step) {
+        if (ask && (step || n.see)) ask.hidden = true;
+        if (ask && !step && !n.see) {
           ask.hidden = false;
           askState.textContent = '';
           askGo.setAttribute('href', ask.getAttribute('data-issues') + '?template=ask.yml&title=' + encodeURIComponent(fill(WORDS.askTitle, 'name', n.name)) +

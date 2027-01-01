@@ -50,7 +50,7 @@ def named():
     """The monsters guides name, with who names each (content/spectres-named.json) beside what Path of Building holds (data/sums/spectres.json)."""
     C = J('content', 'spectres-named.json'); by = {n['name']: n for n in C['named']}
     slug = lambda s: ''.join(c if c.isalnum() else '-' for c in s.lower()).strip('-')
-    return {'read': C['read'], 'list': [{**m, 'slug': slug(m['name']), 'for10': by[m['name']]['for10'], 'older': len(by[m['name']]['older']), 'pob': bool(by[m['name']].get('pob')), 'note': by[m['name']].get('note')} for m in SP['named']],
+    return {'read': C['read'], 'list': [{**m, 'slug': slug(m['name']), 'for10': by[m['name']]['for10'], 'older': len(by[m['name']]['older']), 'note': by[m['name']].get('note')} for m in SP['named']],
             'notHeld': C['notHeld']}
 
 

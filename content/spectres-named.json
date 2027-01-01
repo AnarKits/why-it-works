@@ -1,5 +1,5 @@
 {
- "what": "The twenty Spectres that guides name most, on the owner's word (1 January 2027: \"go through some online guides and find out like the top 20 spectres and add those, every other spectre can be safely ignored for now\"). Guides are leads, not sources: they decide only WHICH monsters are listed. Everything said about a monster (Spirit, how many fit, where it is found, what it does) is Path of Building's data. Read on 1 January 2027 by seven helpers; a second set of helpers opened every page again to overturn each finding. Only four monsters are named by a guide written for 1.0 (Maxroll and PoE Vault); the other sixteen come from lists written before 1.0, most of them on currency sellers' pages, which name no author and are not linked from the site. Order: named for 1.0 first, then by how many older pages name it; among those named once, the ones Path of Building itself marks as recommended come first, then the one ranked list's order. \"spirit\" picks the monster where several share a name.",
+ "what": "The twenty Spectres that guides name most, on the owner's word (1 January 2027: \"go through some online guides and find out like the top 20 spectres and add those, every other spectre can be safely ignored for now\"). Guides are leads, not sources: they decide only WHICH monsters are listed. Everything said about a monster (Spirit, how many fit, where it is found, what it does) is Path of Building's data. Read on 1 January 2027 by seven helpers; a second set of helpers opened every page again to overturn each finding. Only four monsters are named by a guide written for 1.0 (Maxroll and PoE Vault); the other sixteen come from lists written before 1.0, most of them on currency sellers' pages, which name no author and are not linked from the site. Order: named for 1.0 first, then by how many older pages name it; among those named once, the ones Path of Building itself marks as recommended come first, then the one ranked list's order. \"spirit\" picks the monster where several share a name, and \"id\" (Path of Building's own) where the Spirit does not settle it: tools/sums/spectres.py stops unless exactly one monster fits. Whether Path of Building marks a monster as recommended is read from its data, not typed here.",
  "read": "1 January 2027",
  "named": [
   {
@@ -35,7 +35,8 @@
      "when": "the official forum, December 2025"
     }
    ],
-   "note": "Three monsters share the name. Both guides mean the one that throws grenades and takes 32 Spirit."
+   "note": "Three monsters share the name. Both guides say to bind the one that throws grenades and takes 32 Spirit.",
+   "id": "Metadata/Monsters/VaalMonsters/Living/VaalGuardMortarLiving"
   },
   {
    "name": "Bladelash Transcendent",
@@ -53,7 +54,7 @@
     }
    ],
    "older": [],
-   "note": "Both guides take it for clearing packs: PoE Vault says it leaps."
+   "note": "Both guides bind it for clearing packs; PoE Vault says it leaps."
   },
   {
    "name": "Plague Harvester",
@@ -76,7 +77,7 @@
      "when": "a tier list written four days before 1.0"
     }
    ],
-   "note": "Both guides keep it for last, on a finished character."
+   "note": "Both guides keep it for a finished character."
   },
   {
    "name": "Chaos Zealot",
@@ -98,17 +99,14 @@
      "when": "a tier list written four days before 1.0"
     }
    ],
-   "note": "Eleven monsters share the name. Maxroll means the one that casts Spark and takes 39 Spirit, and says it is found in the Trial of Chaos; Path of Building gives another place."
+   "note": "Eleven monsters share the name; this is the one Path of Building holds Spark for. Maxroll says to bind the Spark caster at 39 Spirit, and that it is found in the Trial of Chaos. Path of Building gives another place.",
+   "id": "Metadata/Monsters/VaalMonsters/Zealots/VaalFlayedSpearLightningUltimatium_"
   },
   {
    "name": "Powered Zealot",
    "spirit": 39,
    "for10": [],
    "older": [
-    {
-     "site": "Maxroll",
-     "when": "its guides until 12 December 2026, when it took the name out in favour of Chaos Zealot"
-    },
     {
      "site": "a currency seller",
      "when": "a list of ten for 0.5 (May 2026)"
@@ -118,7 +116,8 @@
      "when": "a list for 0.3"
     }
    ],
-   "note": "The same Spark caster under another name."
+   "note": "Maxroll’s guides named it until 12 December 2026, then changed to Chaos Zealot. Path of Building holds the same skills and the same figures for both.",
+   "id": "Metadata/Monsters/VaalMonsters/Zealots/VaalZealotSpearLightning"
   },
   {
    "name": "Gargantuan Wasp",
@@ -208,7 +207,8 @@
      "when": "the official forum, December 2025"
     }
    ],
-   "note": "The lists say Death Knight Elite: a Rare Death Knight, bound. Path of Building holds the plain monster."
+   "note": "The lists say Death Knight Elite. Path of Building holds two Death Knights at 84 Spirit; this is the one its data calls Elite.",
+   "id": "Metadata/Monsters/Knight/DeathKnightNecropolisElite"
   },
   {
    "name": "Frost Wraith",
@@ -234,8 +234,7 @@
      "site": "a currency seller",
      "when": "a list of ten for 0.5 (May 2026)"
     }
-   ],
-   "pob": true
+   ]
   },
   {
    "name": "Cultist Archer",
@@ -246,8 +245,7 @@
      "site": "a currency seller",
      "when": "a list of ten for 0.5 (May 2026)"
     }
-   ],
-   "pob": true
+   ]
   },
   {
    "name": "Fettered Snake",
@@ -258,8 +256,7 @@
      "site": "a currency seller",
      "when": "a list of ten for 0.5 (May 2026)"
     }
-   ],
-   "pob": true
+   ]
   },
   {
    "name": "Vile Vulture",
@@ -277,23 +274,6 @@
    ]
   },
   {
-   "name": "Nettle Ant",
-   "spirit": 24,
-   "for10": [],
-   "older": [
-    {
-     "site": "a currency seller",
-     "when": "a list for 0.3"
-    },
-    {
-     "site": "forum",
-     "when": "the official forum, December 2025"
-    }
-   ],
-   "pob": true,
-   "note": "The older lists call it Frozen Mandibles; one says it was renamed and changed in 0.3."
-  },
-  {
    "name": "Priest of the Chalice",
    "spirit": 58,
    "for10": [],
@@ -302,8 +282,7 @@
      "site": "a currency seller",
      "when": "a list for 0.3"
     }
-   ],
-   "pob": true
+   ]
   },
   {
    "name": "Clawcrunch",
@@ -348,10 +327,26 @@
      "when": "a tier list written four days before 1.0"
     }
    ],
-   "note": "The list gives it about 100 Spirit; Path of Building says 84."
+   "note": "The list gives it about 100 Spirit; Path of Building says 84.",
+   "id": "Metadata/Monsters/HyenaMonster/HyenaCentaurSpear"
+  },
+  {
+   "name": "Rotting Soulcatcher",
+   "spirit": 84,
+   "for10": [],
+   "older": [
+    {
+     "site": "a currency seller",
+     "when": "a tier list written four days before 1.0"
+    }
+   ]
   }
  ],
  "notHeld": [
+  {
+   "name": "Frozen Mandibles",
+   "why": "Two older pages name it, and one of them says it became Nettle Ant in 0.3. Path of Building has no monster called Frozen Mandibles, and a rename that only a list claims is not enough to put Nettle Ant here."
+  },
   {
    "name": "Weeping Monument",
    "why": "One player's build on the official forum (11 December 2026, for 1.0) uses fifteen of it at 150 Spirit each. Path of Building's list has no monster of that name."

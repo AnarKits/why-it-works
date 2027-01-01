@@ -820,6 +820,7 @@ h1.hatch-say { font: 500 15px/22px var(--sans); }
 .give-bar span { display: block; height: 100%; background: var(--edge); }
 
 .give.give-plain { grid-template-columns: minmax(0, 1fr) 88px; }
+.give.give-plain.give-wide { grid-template-columns: minmax(0, 1fr); } /* a row with no figure: the words have the width */
 .give-known { background: var(--raise); }
 .give-known .give-bar { background: var(--line); }
 @media (min-width: 720px) { .give { grid-template-columns: 64px minmax(0, 1fr) 200px; } .give.give-plain { grid-template-columns: minmax(0, 1fr) 200px; } }
