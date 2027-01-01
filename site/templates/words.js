@@ -56,7 +56,7 @@ const GLOSSARY = {
   alive: 'Staying alive',
   sure: 'How sure are we?',
   tradeNote: 'Opens the official trade site in a new tab, with the search filled in.',
-  emptySearch: typed => `No skill or unique item is called \u201c${typed}\u201d. Search by the name the game gives it, such as Comet.`,
+  emptySearch: typed => `No skill, support gem, unique item or keystone is called \u201c${typed}\u201d. Search by the name the game gives it, such as Comet.`,
   // Grinding Gear Games' own sentence (writing.md 7.1 and 9.1): printed character for character, never edited.
   footer: "This product isn't affiliated with or endorsed by Grinding Gear Games in any way.",
   dated: (v, date) => `For game version ${v}. Data from ${date}.`,

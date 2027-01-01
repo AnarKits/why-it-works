@@ -193,7 +193,7 @@ function build(opts) {
   }
 
   write(path.join(outDir, 'assets', 'names.js'),
-    '/* The list of every name the site knows: the skills a player picks as a gem, and the unique items. Made by site/build.js from data/names.json. It sets one global for the search. */\n' +
+    '/* The list of every name the site knows: the skills a player picks as a gem, the support gems, the unique items and the keystones. Made by site/build.js from data/names.json. It sets one global for the search. */\n' +
     'window.WIW_NAMES = ' + JSON.stringify({ made: namesFile.made, gameVersion: namesFile.gameVersion, league: namesFile.league, names: names.map(({ tags, ...n }) => n), also, places: P.PLACES }) + ';\n');
   const cards = {};
   for (const n of names.concat(also)) {

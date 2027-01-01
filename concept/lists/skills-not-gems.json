@@ -1,0 +1,5700 @@
+{
+ "what": "The 298 skills Path of Building holds with tier 0 (none is cut from an uncut gem, so the library's list of skills leaves them out), each sorted by where a character gets it, with the file and line of Path of Building that shows it. Made on 1 January 2027 by a helper from Path of Building's data (paths are inside its src/ folder); a second helper re-read 200 rows and moved two. A sort to decide from, not yet used by any page. 'source' fields that name poe2db.tw are leads, not checked.",
+ "counts": {
+  "unique_item": 108,
+  "ascendancy": 78,
+  "base_implicit": 41,
+  "runic_ward_skill_source_not_in_pob": 23,
+  "default_attack": 16,
+  "bloodmarked_modifier": 10,
+  "unique_item_not_named_in_pob": 8,
+  "gem_like_no_source_in_pob": 5,
+  "item_granted_source_not_in_pob": 5,
+  "ascendancy_passive_absent_from_tree": 3,
+  "minion_own_skill": 1
+ },
+ "group_meaning": {
+  "unique_item": "granted by a unique item (named in PoB)",
+  "unique_item_not_named_in_pob": "PoB says granted by a unique/item mod, item not in PoB",
+  "item_granted_source_not_in_pob": "PoB flags fromItem, no item or mod in PoB names it",
+  "base_implicit": "implicit of a weapon/off-hand base type",
+  "default_attack": "default attack of a weapon type",
+  "ascendancy": "granted by an ascendancy passive",
+  "ascendancy_passive_absent_from_tree": "PoB says ascendancy-granted, passive id not in the 1_0 tree",
+  "bloodmarked_modifier": "granted/triggered by a Bloodmarked item modifier (ModBloodmarked.lua)",
+  "runic_ward_skill_source_not_in_pob": "Runic Ward (Expedition-icon) skill; PoB gives no source",
+  "gem_like_no_source_in_pob": "unflagged tier-0 gem; PoB treats as an ordinary gem",
+  "minion_own_skill": "a minion's own skill"
+ },
+ "entries": [
+  {
+   "name": "Soul Crystal: {0}",
+   "id": "Metadata/Items/Gems/SkillGemSoulCrystal",
+   "gemType": "Minion",
+   "tagString": "Companion, Persistent, Undead",
+   "skill_def": "Data/Skills/act_int.lua:31252",
+   "pob_flag": "none",
+   "also": [],
+   "group": "unique_item",
+   "evidence": [
+    "Data/Gems.lua:19765",
+    "Data/Skills/act_int.lua:31252"
+   ],
+   "grantedEffectId": "SoulCrystalPlayer",
+   "source": "The Unborn Lich (Gems.lua weaponRequirements = \"The Unborn Lich\")"
+  },
+  {
+   "name": "Abyssal Apparition",
+   "id": "Metadata/Items/Gems/SkillGemTriggeredAbyssalApparition",
+   "gemType": "Spell",
+   "tagString": "Trigger",
+   "skill_def": "Data/Skills/other.lua:9",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Lich / Price of Power",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:36251",
+    "Data/Gems.lua:19788"
+   ],
+   "grantedEffectId": "TriggeredAbyssalApparitionPlayer",
+   "triggered": true
+  },
+  {
+   "name": "The Stars Answer",
+   "id": "Metadata/Items/Gems/SkillGemTheStarsAnswer",
+   "gemType": "Spell",
+   "tagString": "Buff, Trigger, AoE, Physical, Cold, Duration",
+   "skill_def": "Data/Skills/other.lua:19069",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Runeseeker's Call",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/wand.lua:114",
+    "Data/Gems.lua:19930"
+   ],
+   "grantedEffectId": "TheStarsAnswerPlayer",
+   "triggered": true
+  },
+  {
+   "name": "Apocalypse",
+   "id": "Metadata/Items/Gems/SkillGemApocalypse",
+   "gemType": "Buff",
+   "tagString": "Spell, Trigger, AoE, Lightning, Cold, Fire, Duration, Conditional, Storm",
+   "skill_def": "Data/Skills/other.lua:988",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Shaman / Bringer of the Apocalypse",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:97531",
+    "Data/Gems.lua:19955"
+   ],
+   "grantedEffectId": "ApocalypsePlayer",
+   "triggered": true
+  },
+  {
+   "name": "Sulphite Grenade",
+   "id": "Metadata/Items/Gems/SkillGemSulphiteGrenade",
+   "gemType": "Attack",
+   "tagString": "Projectile, AoE, Grenade, Lightning, Duration",
+   "skill_def": "Data/Skills/act_str.lua:29043",
+   "pob_flag": "none",
+   "also": [],
+   "group": "gem_like_no_source_in_pob",
+   "evidence": [
+    "Data/Skills/act_str.lua:29043",
+    "Data/Gems.lua:6206"
+   ],
+   "grantedEffectId": "SulphiteGrenadePlayer",
+   "source": "not fromItem/fromTree/hidden: PoB lists it with ordinary gems (Data/Uniques/Special/Generated.lua:93-99); weaponRequirements=Crossbow"
+  },
+  {
+   "name": "Mirror of Refraction",
+   "id": "Metadata/Items/Gems/SkillGemMirrorOfRefraction",
+   "gemType": "Buff",
+   "tagString": "Persistent, Duration",
+   "skill_def": "Data/Skills/act_int.lua:16022",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Atziri's Rule",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/staff.lua:11",
+    "Data/Gems.lua:20223"
+   ],
+   "grantedEffectId": "MirrorOfRefractionPlayer"
+  },
+  {
+   "name": "Chaos Bolt",
+   "id": "Metadata/Items/Gems/SkillGemChaosbolt",
+   "gemType": "Spell",
+   "tagString": "Projectile, Chaos, Repeatable",
+   "skill_def": "Data/Skills/act_int.lua:2988",
+   "pob_flag": "fromItem",
+   "also": [
+    "on uniques: The Wicked Quill"
+   ],
+   "source": "Critical Wand, Torture Wand, Withered Wand (Wand)",
+   "bases": [
+    "Critical Wand",
+    "Torture Wand",
+    "Withered Wand"
+   ],
+   "group": "base_implicit",
+   "evidence": [
+    "Data/Bases/wand.lua:11",
+    "Data/Gems.lua:6422"
+   ],
+   "grantedEffectId": "WeaponGrantedChaosboltPlayer"
+  },
+  {
+   "name": "Coiling Bolts",
+   "id": "Metadata/Items/Gems/SkillGemCoilingBolts",
+   "gemType": "Spell",
+   "tagString": "Projectile, Physical, Chaos, Repeatable",
+   "skill_def": "Data/Skills/act_int.lua:3511",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Liminal Coil",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/wand.lua:98",
+    "Data/Gems.lua:6444"
+   ],
+   "grantedEffectId": "CoilingBoltsPlayer"
+  },
+  {
+   "name": "Firebolt",
+   "id": "Metadata/Items/Gems/SkillGemFirebolt",
+   "gemType": "Spell",
+   "tagString": "Projectile, AoE, Fire, Repeatable",
+   "skill_def": "Data/Skills/act_int.lua:8200",
+   "pob_flag": "fromItem",
+   "also": [
+    "on uniques: Dusk Vigil"
+   ],
+   "source": "Ashen Staff, Icicle Staff (Staff)",
+   "bases": [
+    "Ashen Staff",
+    "Icicle Staff"
+   ],
+   "group": "base_implicit",
+   "evidence": [
+    "Data/Bases/staff.lua:11",
+    "Data/Gems.lua:6695"
+   ],
+   "grantedEffectId": "FireboltPlayer"
+  },
+  {
+   "name": "Phantasmal Arrow",
+   "id": "Metadata/Items/Gems/SkillGemPhantasmalArrowPlayer",
+   "gemType": "Attack",
+   "tagString": "Projectile, AoE, Fire, Duration, Repeatable",
+   "skill_def": "Data/Skills/act_dex.lua:5285",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Fairgraves' Curse",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/bow.lua:44",
+    "Data/Gems.lua:6771"
+   ],
+   "grantedEffectId": "PhantasmalArrowPlayer"
+  },
+  {
+   "name": "Solar Orb",
+   "id": "Metadata/Items/Gems/SkillGemSolarOrb",
+   "gemType": "Spell",
+   "tagString": "AoE, Sustained, Fire, Duration, Orb, Repeatable",
+   "skill_def": "Data/Skills/act_int.lua:19891",
+   "pob_flag": "fromItem",
+   "also": [
+    "on uniques: The Searing Touch"
+   ],
+   "source": "Pyrophyte Staff (Staff)",
+   "bases": [
+    "Pyrophyte Staff"
+   ],
+   "group": "base_implicit",
+   "evidence": [
+    "Data/Bases/staff.lua:51",
+    "Data/Gems.lua:6878"
+   ],
+   "grantedEffectId": "SolarOrbPlayer"
+  },
+  {
+   "name": "Archon of Chayula",
+   "id": "Metadata/Items/Gems/SkillGemArchonOfChayula",
+   "gemType": "Buff",
+   "tagString": "Attack, Trigger, AoE, Sustained, Physical, Chaos, Duration, Conditional, Storm",
+   "skill_def": "Data/Skills/other.lua:1599",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Acolyte of Chayula / Archon of Chayula",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:112180",
+    "Data/Gems.lua:20789"
+   ],
+   "grantedEffectId": "ArchonOfChayulaPlayer",
+   "triggered": true
+  },
+  {
+   "name": "Storm Caster",
+   "id": "Metadata/Items/Gems/SkillGemByrnabasTornadoCold",
+   "gemType": "Buff",
+   "tagString": "Spell, Persistent, Trigger, AoE, Sustained, Cold, Duration, Storm",
+   "skill_def": "Data/Skills/other.lua:36377",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Byrnabas",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/belt.lua:56",
+    "Data/Gems.lua:20818"
+   ],
+   "grantedEffectId": "ByrnabasTornadoColdPlayer",
+   "triggered": true
+  },
+  {
+   "name": "Storm Caster",
+   "id": "Metadata/Items/Gems/SkillGemByrnabasTornadoLightning",
+   "gemType": "Buff",
+   "tagString": "Spell, Persistent, Trigger, AoE, Sustained, Lightning, Duration, Storm",
+   "skill_def": "Data/Skills/other.lua:36625",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Byrnabas",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/belt.lua:56",
+    "Data/Gems.lua:20845"
+   ],
+   "grantedEffectId": "ByrnabasTornadoLightningPlayer",
+   "triggered": true
+  },
+  {
+   "name": "Wildwood's Gifts",
+   "id": "Metadata/Items/Gems/SkillGemAncientGifts",
+   "gemType": "Buff",
+   "tagString": "Persistent, Remnant",
+   "skill_def": "Data/Skills/other.lua:21505",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "The Hollow Mask",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/helmet.lua:588",
+    "Data/Gems.lua:20872"
+   ],
+   "grantedEffectId": "AncientGiftsPlayer"
+  },
+  {
+   "name": "Stormhunt",
+   "id": "Metadata/Items/Gems/SkillGemStormhunt",
+   "gemType": "Attack",
+   "tagString": "Werewolf, Trigger, Melee, Strike, AoE, Sustained, Lightning, Duration, Channelling, Storm",
+   "skill_def": "Data/Skills/other.lua:36873",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "mod/item id UniqueStormhuntSkill1",
+   "group": "unique_item_not_named_in_pob",
+   "evidence": [
+    "Data/Skills/other.lua:36873",
+    "Data/Gems.lua:7032"
+   ],
+   "grantedEffectId": "StormhuntPlayer",
+   "triggered": true,
+   "poe2db_lead": {
+    "item": "Zalatl's Ire",
+    "url": "https://poe2db.tw/us/Stormhunt",
+    "note": "lead only; item not in PoB Uniques (HEAD or FETCH_HEAD)"
+   }
+  },
+  {
+   "name": "Raise Shield",
+   "id": "Metadata/Items/Gems/SkillGemShieldBlock",
+   "gemType": "Blocking",
+   "tagString": "Attack, Melee, AoE, Physical, Channelling",
+   "skill_def": "Data/Skills/other.lua:13813",
+   "pob_flag": "fromItem",
+   "also": [
+    "on uniques: Aegis Aurora, Alkem Eira, Arvil's Wheel, Chernobog's Pillar, Crest of Ardura, Dionadair, Doomgate, Eyes of the Runefather, Feathered Fortress, Lycosidae, Mahuxotl's Machination, Merit of Service, Nightfall, Oaksworn, Prism Guardian, Redblade Banner, Rise of the Phoenix, Saffell's Frame, Svalinn, The Surrender, The Wailing Wall, Window to Paradise, Wulfsbane"
+   ],
+   "source": "82 Crest Shield/Tower Shield bases",
+   "bases": [
+    "Aged Tower Shield",
+    "Ancestor Tower Shield",
+    "Barricade Tower Shield",
+    "Blacksteel Crest Shield",
+    "Blacksteel Tower Shield",
+    "Blazon Crest Shield",
+    "Braced Tower Shield",
+    "Bulwark Tower Shield",
+    "Crucible Tower Shield",
+    "Cultist Tower Shield",
+    "Defiant Tower Shield",
+    "Deified Crest Shield",
+    "Dekharan Crest Shield",
+    "Descry Crest Shield",
+    "Effigial Tower Shield",
+    "Emblem Crest Shield",
+    "Empyreal Crest Shield",
+    "Engraved Crest Shield",
+    "Fortress Tower Shield",
+    "Glowering Crest Shield",
+    "Goldworked Tower Shield",
+    "Heraldric Tower Shield",
+    "Intricate Crest Shield",
+    "Jingling Crest Shield",
+    "Metalworked Tower Shield",
+    "Noble Tower Shield",
+    "Omen Crest Shield",
+    "Painted Crest Shield",
+    "Painted Tower Shield",
+    "Phalanx Tower Shield",
+    "Quartered Crest Shield",
+    "Rampart Tower Shield",
+    "Royal Tower Shield",
+    "Runeforged Ancestor Tower Shield",
+    "Runeforged Barricade Tower Shield",
+    "Runeforged Blacksteel Crest Shield",
+    "Runeforged Blacksteel Tower Shield",
+    "Runeforged Blazon Crest Shield",
+    "Runeforged Braced Tower Shield",
+    "Runeforged Bulwark Tower Shield",
+    "Runeforged Crucible Tower Shield",
+    "Runeforged Defiant Tower Shield",
+    "Runeforged Deified Crest Shield",
+    "Runeforged Dekharan Crest Shield",
+    "Runeforged Effigial Tower Shield",
+    "Runeforged Emblem Crest Shield",
+    "Runeforged Empyreal Crest Shield",
+    "Runeforged Fortress Tower Shield",
+    "Runeforged Glowering Crest Shield",
+    "Runeforged Goldworked Tower Shield",
+    "Runeforged Heraldric Tower Shield",
+    "Runeforged Intricate Crest Shield",
+    "Runeforged Jingling Crest Shield",
+    "Runeforged Noble Tower Shield",
+    "Runeforged Omen Crest Shield",
+    "Runeforged Painted Tower Shield",
+    "Runeforged Phalanx Tower Shield",
+    "Runeforged Quartered Crest Shield",
+    "Runeforged Rampart Tower Shield",
+    "Runeforged Royal Tower Shield",
+    "Runeforged Sectarian Crest Shield",
+    "Runeforged Seer Crest Shield",
+    "Runeforged Sekheman Crest Shield",
+    "Runeforged Sigil Crest Shield",
+    "Runeforged Splintered Tower Shield",
+    "Runeforged Stoic Crest Shield",
+    "Runeforged Stone Tower Shield",
+    "Runeforged Tawhoan Tower Shield",
+    "Runeforged Vaal Crest Shield",
+    "Runeforged Vaal Tower Shield",
+    "Runeforged Wayward Crest Shield",
+    "Sectarian Crest Shield",
+    "Seer Crest Shield",
+    "Sekheman Crest Shield",
+    "Sigil Crest Shield",
+    "Splintered Tower Shield",
+    "Stoic Crest Shield",
+    "Stone Tower Shield",
+    "Tawhoan Tower Shield",
+    "Vaal Crest Shield",
+    "Vaal Tower Shield",
+    "Wayward Crest Shield"
+   ],
+   "group": "base_implicit",
+   "evidence": [
+    "Data/Bases/crestshield.lua:13",
+    "Data/Gems.lua:7062"
+   ],
+   "grantedEffectId": "ShieldBlockPlayer"
+  },
+  {
+   "name": "Arctic Cyclone",
+   "id": "Metadata/Items/Gems/SkillGemArcticCyclone",
+   "gemType": "Attack",
+   "tagString": "Sword, Melee, Strike, AoE, Sustained, Duration, Channelling, Wind",
+   "skill_def": "Data/Skills/act_str.lua:21841",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Shiversting",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/sword.lua:153",
+    "Data/Gems.lua:20923"
+   ],
+   "grantedEffectId": "ArcticCyclonePlayer"
+  },
+  {
+   "name": "Starborn Onslaught",
+   "id": "Metadata/Items/Gems/SkillGemStarbornOnslaught",
+   "gemType": "Attack",
+   "tagString": "Melee, Slam, AoE, Physical, Cold, Duration, Conditional",
+   "skill_def": "Data/Skills/other.lua:18099",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Twisted Empyrean",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/mace.lua:290",
+    "Data/Gems.lua:20954"
+   ],
+   "grantedEffectId": "StarbornOnslaughtPlayer"
+  },
+  {
+   "name": "Azmerian Swarms",
+   "id": "Metadata/Items/Gems/SkillGemAzmerianSwarm",
+   "gemType": "Buff",
+   "tagString": "Minion, Persistent, Physical, Lightning, Cold, Fire, Duration",
+   "skill_def": "Data/Skills/other.lua:1881",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Periphery",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/bow.lua:72",
+    "Data/Gems.lua:21008"
+   ],
+   "grantedEffectId": "AzmerianSwarmPlayer"
+  },
+  {
+   "name": "Harbinger of Madness",
+   "id": "Metadata/Items/Gems/SkillGemHarbingerOfMadness",
+   "gemType": "Buff",
+   "tagString": "Persistent, AoE, Physical",
+   "skill_def": "Data/Skills/other.lua:8403",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Sadist's Mercy",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/mace.lua:104",
+    "Data/Gems.lua:21033"
+   ],
+   "grantedEffectId": "HarbingerOfMadnessPlayer"
+  },
+  {
+   "name": "Soaring Midnight",
+   "id": "Metadata/Items/Gems/SkillGemNightfallShieldThrow",
+   "gemType": "Attack",
+   "tagString": "Melee, Slam, Projectile, AoE, Physical, Cold, Travel",
+   "skill_def": "Data/Skills/other.lua:17032",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Nightfall",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/towershield.lua:64",
+    "Data/Gems.lua:21081"
+   ],
+   "grantedEffectId": "NightfallSoaringMidnightPlayer"
+  },
+  {
+   "name": "Spirit Vessel",
+   "id": "Metadata/Items/Gems/SkillGemSpiritVessel",
+   "gemType": "Minion",
+   "tagString": "Companion, Persistent, Meta",
+   "skill_def": "Data/Skills/other.lua:17865",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Forgotten Warden",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/body.lua:933",
+    "Data/Gems.lua:21108"
+   ],
+   "grantedEffectId": "SpiritVesselPlayer"
+  },
+  {
+   "name": "Crushing Earth",
+   "id": "Metadata/Items/Gems/SkillGemCrushingEarth",
+   "gemType": "Spell",
+   "tagString": "Projectile, AoE, Physical, Duration, Channelling, Staged",
+   "skill_def": "Data/Skills/act_int.lua:26527",
+   "pob_flag": "fromItem",
+   "also": [
+    "on uniques: Ervig's Cane"
+   ],
+   "source": "Druidic Staff (Staff)",
+   "bases": [
+    "Druidic Staff"
+   ],
+   "group": "base_implicit",
+   "evidence": [
+    "Data/Bases/staff.lua:41",
+    "Data/Gems.lua:4837"
+   ],
+   "grantedEffectId": "CrushingEarthPlayer"
+  },
+  {
+   "name": "Consecrate",
+   "id": "Metadata/Items/Gems/SkillGemStaffConsecrate",
+   "gemType": "Spell",
+   "tagString": "AoE, Duration, Nova",
+   "skill_def": "Data/Skills/act_str.lua:3141",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Sanctified Staff (Staff)",
+   "bases": [
+    "Sanctified Staff"
+   ],
+   "group": "base_implicit",
+   "evidence": [
+    "Data/Bases/staff.lua:121",
+    "Data/Gems.lua:4914"
+   ],
+   "grantedEffectId": "StaffConsecratePlayer"
+  },
+  {
+   "name": "Chayula's Grasp",
+   "id": "Metadata/Items/Gems/SkillGemChayulasGrasp",
+   "gemType": "Spell",
+   "tagString": "AoE, Physical, Chaos, Duration, Hazard, Repeatable",
+   "skill_def": "Data/Skills/other.lua:24367",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Dreamer's Benediction",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/gloves.lua:427",
+    "Data/Gems.lua:24501"
+   ],
+   "grantedEffectId": "ChayulasGraspPlayer"
+  },
+  {
+   "name": "Mana Battery",
+   "id": "Metadata/Items/Gems/SkillGemEternalManaTempest",
+   "gemType": "Spell",
+   "tagString": "Buff, Trigger, Lightning, Storm",
+   "skill_def": "Data/Skills/act_int.lua:28914",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "mod/item id UniqueEternalManaTempestEffectOnManaFlaskUse1",
+   "group": "unique_item_not_named_in_pob",
+   "evidence": [
+    "Data/Skills/act_int.lua:28914",
+    "Data/Gems.lua:4986"
+   ],
+   "grantedEffectId": "EternalManaTempestPlayer",
+   "triggered": true
+  },
+  {
+   "name": "Crushing Fear",
+   "id": "Metadata/Items/Gems/SkillGemCrushingFear",
+   "gemType": "Attack",
+   "tagString": "Melee, Strike, AoE, Physical, Chaos",
+   "skill_def": "Data/Skills/other.lua:4267",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Horror's Flight",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/gloves.lua:130",
+    "Data/Gems.lua:5034"
+   ],
+   "grantedEffectId": "CrushingFearPlayer"
+  },
+  {
+   "name": "Vivid Stampede",
+   "id": "Metadata/Items/Gems/SkillGemVividStampede",
+   "gemType": "Attack",
+   "tagString": "Trigger, AoE, Lightning, Duration",
+   "skill_def": "Data/Skills/other.lua:20520",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Spirit Walker / Vivid Stampede",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:128102",
+    "Data/Gems.lua:10605"
+   ],
+   "grantedEffectId": "VividStampedePlayer",
+   "triggered": true
+  },
+  {
+   "name": "Mana Drain",
+   "id": "Metadata/Items/Gems/SkillGemManaDrain",
+   "gemType": "Spell",
+   "tagString": "",
+   "skill_def": "Data/Skills/act_int.lua:15520",
+   "pob_flag": "fromItem",
+   "also": [
+    "on uniques: Grasp of Undeath, Lifesprig"
+   ],
+   "source": "Attuned Wand (Wand)",
+   "bases": [
+    "Attuned Wand"
+   ],
+   "group": "base_implicit",
+   "evidence": [
+    "Data/Bases/wand.lua:31",
+    "Data/Gems.lua:8660"
+   ],
+   "grantedEffectId": "ManaDrainPlayer"
+  },
+  {
+   "name": "Wild Protector",
+   "id": "Metadata/Items/Gems/SkillGemWildProtector",
+   "gemType": "Minion",
+   "tagString": "Companion, Persistent, Physical",
+   "skill_def": "Data/Skills/other.lua:21385",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Spirit Walker / Wild Protector",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:180143",
+    "Data/Gems.lua:10628"
+   ],
+   "grantedEffectId": "WildProtectorPlayer"
+  },
+  {
+   "name": "Bone Blast",
+   "id": "Metadata/Items/Gems/SkillGemBoneBlast",
+   "gemType": "Spell",
+   "tagString": "AoE, Physical, Duration, Repeatable, Bone",
+   "skill_def": "Data/Skills/act_int.lua:1413",
+   "pob_flag": "fromItem",
+   "also": [
+    "on uniques: Sanguine Diviner"
+   ],
+   "source": "Bone Wand (Wand)",
+   "bases": [
+    "Bone Wand"
+   ],
+   "group": "base_implicit",
+   "evidence": [
+    "Data/Bases/wand.lua:21",
+    "Data/Gems.lua:8679"
+   ],
+   "grantedEffectId": "BoneBlastPlayer"
+  },
+  {
+   "name": "Hollow Form",
+   "id": "Metadata/Items/Gems/SkillGemHollowForm",
+   "gemType": "Attack",
+   "tagString": "Melee, Sustained, Channelling, Meta",
+   "skill_def": "Data/Skills/other.lua:8998",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Martial Artist / Hollow Form Technique",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:34639",
+    "Data/Gems.lua:10649"
+   ],
+   "grantedEffectId": "MetaHollowFormPlayer"
+  },
+  {
+   "name": "Honourbound Blade",
+   "id": "Metadata/Items/Gems/SkillGemHonourboundBlade",
+   "gemType": "Attack",
+   "tagString": "Trigger, Melee, AoE",
+   "skill_def": "Data/Skills/other.lua:28246",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Knight / Honourbound",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:123696",
+    "Data/Gems.lua:24740"
+   ],
+   "grantedEffectId": "HonourboundBladeEmpowermentPlayer",
+   "triggered": true
+  },
+  {
+   "name": "Hollow Focus",
+   "id": "Metadata/Items/Gems/SkillGemHollowFocus",
+   "gemType": "Attack",
+   "tagString": "Buff, Persistent, AoE, Duration",
+   "skill_def": "Data/Skills/other.lua:8786",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Martial Artist / Hollow Focus Technique",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:76621",
+    "Data/Gems.lua:10673"
+   ],
+   "grantedEffectId": "HollowFocusPlayer"
+  },
+  {
+   "name": "Maul",
+   "id": "Metadata/Items/Gems/SkillGemBearMaul",
+   "gemType": "Attack",
+   "tagString": "Shapeshift, Bear, Melee, Strike, AoE",
+   "skill_def": "Data/Skills/other.lua:11009",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Dreadroar",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/amulet.lua:23",
+    "Data/Gems.lua:5201"
+   ],
+   "grantedEffectId": "BearMaulPlayer"
+  },
+  {
+   "name": "Hollow Resonance",
+   "id": "Metadata/Items/Gems/SkillGemHollowResonance",
+   "gemType": "Attack",
+   "tagString": "Trigger, AoE",
+   "skill_def": "Data/Skills/other.lua:9263",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Martial Artist / Hollow Resonance Technique",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:71398",
+    "Data/Gems.lua:10697"
+   ],
+   "grantedEffectId": "HollowResonancePlayer",
+   "triggered": true
+  },
+  {
+   "name": "Rend",
+   "id": "Metadata/Items/Gems/SkillGemWyvernRend",
+   "gemType": "Attack",
+   "tagString": "Shapeshift, Wyvern, Melee, Strike, AoE, Duration",
+   "skill_def": "Data/Skills/other.lua:14203",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Fellflight",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/amulet.lua:38",
+    "Data/Gems.lua:5225"
+   ],
+   "grantedEffectId": "WyvernRendPlayer"
+  },
+  {
+   "name": "Blazing Glare",
+   "id": "Metadata/Items/Gems/SkillGemBlazingGlare",
+   "gemType": "Spell",
+   "tagString": "Trigger, AoE, Fire, Nova",
+   "skill_def": "Data/Skills/other.lua:22566",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Solerai's Radiance",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/belt.lua:146",
+    "Data/Gems.lua:24804"
+   ],
+   "grantedEffectId": "BlazingGlarePlayer",
+   "triggered": true
+  },
+  {
+   "name": "Mirage Deadeye",
+   "id": "Metadata/Items/Gems/SkillGemMirageDeadeye",
+   "gemType": "Buff",
+   "tagString": "Persistent, Trigger, Duration, Meta",
+   "skill_def": "Data/Skills/other.lua:11496",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Deadeye / Mirage Deadeye",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:44407",
+    "Data/Gems.lua:10718"
+   ],
+   "grantedEffectId": "MetaMirageDeadeyePlayer",
+   "triggered": true
+  },
+  {
+   "name": "Malice",
+   "id": "Metadata/Items/Gems/SkillGemMalice",
+   "gemType": "Buff",
+   "tagString": "Persistent, Aura, Duration",
+   "skill_def": "Data/Skills/act_int.lua:15397",
+   "pob_flag": "fromItem",
+   "also": [
+    "on uniques: Font of Power"
+   ],
+   "source": "Omen Sceptre (Sceptre)",
+   "bases": [
+    "Omen Sceptre"
+   ],
+   "group": "base_implicit",
+   "evidence": [
+    "Data/Bases/sceptre.lua:45",
+    "Data/Gems.lua:8776"
+   ],
+   "grantedEffectId": "MalicePlayer"
+  },
+  {
+   "name": "Inevitable Agony",
+   "id": "Metadata/Items/Gems/SkillGemInevitableAgony",
+   "gemType": "Spell",
+   "tagString": "AoE, Duration, Repeatable",
+   "skill_def": "Data/Skills/other.lua:9521",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Chronomancer / Inevitability",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:129550",
+    "Data/Gems.lua:10744"
+   ],
+   "grantedEffectId": "InevitableAgonyPlayer"
+  },
+  {
+   "name": "Guillotine",
+   "id": "Metadata/Items/Gems/SkillGemGuillotineDrop",
+   "gemType": "Attack",
+   "tagString": "Melee, Slam, AoE, Physical, Duration",
+   "skill_def": "Data/Skills/act_str.lua:25372",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Apron of Emiran",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/body.lua:881",
+    "Data/Gems.lua:8824"
+   ],
+   "grantedEffectId": "GuillotineDropPlayer"
+  },
+  {
+   "name": "Called Shots",
+   "id": "Metadata/Items/Gems/SkillGemMetaDeadeyeMarks",
+   "gemType": "Buff",
+   "tagString": "Persistent, AoE, Meta",
+   "skill_def": "Data/Skills/other.lua:3183",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Deadeye / Called Shots",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:173563",
+    "Data/Gems.lua:10765"
+   ],
+   "grantedEffectId": "MetaDeadeyeMarksPlayer"
+  },
+  {
+   "name": "Anchor Drop",
+   "id": "Metadata/Items/Gems/SkillGemAnchorDrop",
+   "gemType": "Attack",
+   "tagString": "Trigger, Melee, Slam, AoE, Duration",
+   "skill_def": "Data/Skills/act_str.lua:28916",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Tidebreaker",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/mace.lua:277",
+    "Data/Gems.lua:8849"
+   ],
+   "grantedEffectId": "AnchorDropPlayer",
+   "triggered": true
+  },
+  {
+   "name": "Fire Spell on Hit",
+   "id": "Metadata/Items/Gems/SkillGemCastFireSpellOnHit",
+   "gemType": "Buff",
+   "tagString": "Persistent, Trigger, Fire, Meta",
+   "skill_def": "Data/Skills/other.lua:6751",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Smith of Kitava / Heat of the Forge",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:83028",
+    "Data/Gems.lua:10787"
+   ],
+   "grantedEffectId": "MetaCastFireSpellOnHitPlayer",
+   "triggered": true
+  },
+  {
+   "name": "Shield Throw",
+   "id": "Metadata/Items/Gems/SkillGemShieldThrowParryDash",
+   "gemType": "Attack",
+   "tagString": "Projectile",
+   "skill_def": "Data/Skills/act_str.lua:27845",
+   "pob_flag": "none",
+   "also": [],
+   "group": "gem_like_no_source_in_pob",
+   "evidence": [
+    "Data/Skills/act_str.lua:27845",
+    "Data/Gems.lua:5314"
+   ],
+   "grantedEffectId": "ShieldThrowPlayer",
+   "source": "not fromItem/fromTree/hidden: PoB lists it with ordinary gems (Data/Uniques/Special/Generated.lua:93-99); weaponRequirements=Buckler, Targe"
+  },
+  {
+   "name": "Manifest Weapon",
+   "id": "Metadata/Items/Gems/SkillGemManifestWeapon",
+   "gemType": "Minion",
+   "tagString": "Companion, Persistent",
+   "skill_def": "Data/Skills/other.lua:10861",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Smith of Kitava / Living Weapon",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:142318",
+    "Data/Gems.lua:10810"
+   ],
+   "grantedEffectId": "ManifestWeaponPlayer"
+  },
+  {
+   "name": "Temper Weapon",
+   "id": "Metadata/Items/Gems/SkillGemTemperWeapon",
+   "gemType": "Attack",
+   "tagString": "Buff, Trigger, Melee, AoE, Fire, Channelling",
+   "skill_def": "Data/Skills/other.lua:18678",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Smith of Kitava / Against the Anvil",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:174478",
+    "Data/Gems.lua:10831"
+   ],
+   "grantedEffectId": "TemperWeaponPlayer",
+   "triggered": true
+  },
+  {
+   "name": "Supporting Fire",
+   "id": "Metadata/Items/Gems/SkillGemSupportingFire",
+   "gemType": "Minion",
+   "tagString": "Persistent",
+   "skill_def": "Data/Skills/other.lua:18505",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Tactician / Unleash Hell!",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:35230",
+    "Data/Gems.lua:10857"
+   ],
+   "grantedEffectId": "SupportingFirePlayer"
+  },
+  {
+   "name": "Void Illusion",
+   "id": "Metadata/Items/Gems/SkillGemVoidIllusion",
+   "gemType": "Attack",
+   "tagString": "Buff, Persistent, Trigger, AoE, Duration",
+   "skill_def": "Data/Skills/other.lua:20663",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Acolyte of Chayula / Grasp of the Void",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:103071",
+    "Data/Gems.lua:10877"
+   ],
+   "grantedEffectId": "VoidIllusionPlayer",
+   "triggered": true
+  },
+  {
+   "name": "Shadow Illusion",
+   "id": "Metadata/Items/Gems/SkillGemShadowIllusion",
+   "gemType": "Attack",
+   "tagString": "Buff, Persistent, Trigger, AoE, Duration",
+   "skill_def": "Data/Skills/other.lua:34339",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Gloomform",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/body.lua:947",
+    "Data/Gems.lua:10903"
+   ],
+   "grantedEffectId": "ShadowIllusionPlayer",
+   "triggered": true
+  },
+  {
+   "name": "Shred",
+   "id": "Metadata/Items/Gems/SkillGemWolfShred",
+   "gemType": "Attack",
+   "tagString": "Shapeshift, Werewolf, Trigger, Melee, Strike, Projectile, AoE, Cold, Payoff, Fragment",
+   "skill_def": "Data/Skills/other.lua:16270",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Nighthowl",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/amulet.lua:66",
+    "Data/Gems.lua:18086"
+   ],
+   "grantedEffectId": "WolfShredPlayer",
+   "triggered": true
+  },
+  {
+   "name": "Icestorm",
+   "id": "Metadata/Items/Gems/SkillGemIcestorm",
+   "gemType": "Spell",
+   "tagString": "AoE, Sustained, Cold, Duration, Payoff, Repeatable, Storm",
+   "skill_def": "Data/Skills/act_int.lua:13765",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "The Whispering Ice",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/staff.lua:191",
+    "Data/Gems.lua:18174"
+   ],
+   "grantedEffectId": "IcestormPlayer"
+  },
+  {
+   "name": "Pinnacle of Power",
+   "id": "Metadata/Items/Gems/SkillGemPinnacleOfPower",
+   "gemType": "Spell",
+   "tagString": "Buff, Lightning, Cold, Fire, Duration, Conditional",
+   "skill_def": "Data/Skills/other.lua:12986",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Adonia's Ego",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/wand.lua:12",
+    "Data/Gems.lua:18201"
+   ],
+   "grantedEffectId": "PinnacleOfPowerPlayer"
+  },
+  {
+   "name": "Requiem",
+   "id": "Metadata/Items/Gems/SkillGemCrossbowRequiem",
+   "gemType": "Attack",
+   "tagString": "Ammunition, Projectile, AoE, Cold, Conditional",
+   "skill_def": "Data/Skills/act_str.lua:2880",
+   "pob_flag": "fromItem",
+   "also": [],
+   "granted_under_name": "Compose Requiem",
+   "source": "The Last Lament",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/crossbow.lua:40",
+    "Data/Gems.lua:18225"
+   ],
+   "grantedEffectId": "CrossbowRequiemAmmoPlayer"
+  },
+  {
+   "name": "Heart of Ice",
+   "id": "Metadata/Items/Gems/SkillGemHeartOfIce",
+   "gemType": "Spell",
+   "tagString": "Buff, Persistent, Aura, Cold",
+   "skill_def": "Data/Skills/act_int.lua:12153",
+   "pob_flag": "fromItem",
+   "also": [
+    "on uniques: Death's Hand, The Pandemonius, The Whispering Ice",
+    "Bloodmarked modifier ConquerorsBodyArmourHeartOfIce1 (Data/ModBloodmarked.lua:44)"
+   ],
+   "source": "Clasped Sceptre (Sceptre)",
+   "bases": [
+    "Clasped Sceptre"
+   ],
+   "group": "base_implicit",
+   "evidence": [
+    "Data/Bases/sceptre.lua:111",
+    "Data/Gems.lua:18278"
+   ],
+   "grantedEffectId": "HeartOfIcePlayer"
+  },
+  {
+   "name": "Blessing of Lunaris",
+   "id": "Metadata/Items/Gems/SkillGemBlessingOfLunaris",
+   "gemType": "Spell",
+   "tagString": "Buff, Trigger, AoE, Cold, Duration",
+   "skill_def": "Data/Skills/act_str.lua:22924",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "The Everlasting Gaze",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/amulet.lua:176",
+    "Data/Gems.lua:18382"
+   ],
+   "grantedEffectId": "BlessingOfLunarisPlayer",
+   "triggered": true
+  },
+  {
+   "name": "Bleeding Concoction",
+   "id": "Metadata/Items/Gems/SkillGemAscendancyBleedingConcoction",
+   "gemType": "Attack",
+   "tagString": "Projectile, AoE, Physical",
+   "skill_def": "Data/Skills/other.lua:2596",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Pathfinder / Brew Concoction",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:167264",
+    "Data/Gems.lua:10040"
+   ],
+   "grantedEffectId": "BleedingConcoctionPlayer"
+  },
+  {
+   "name": "Meditate",
+   "id": "Metadata/Items/Gems/SkillGemAscendancyMeditate",
+   "gemType": "Spell",
+   "tagString": "Channelling",
+   "skill_def": "Data/Skills/other.lua:11133",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Invoker / Faith is a Choice",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:60523",
+    "Data/Gems.lua:10062"
+   ],
+   "grantedEffectId": "MeditatePlayer"
+  },
+  {
+   "name": "Elemental Storm",
+   "id": "Metadata/Items/Gems/SkillGemAscendancyElementalStorm",
+   "gemType": "Spell",
+   "tagString": "Trigger, AoE, Lightning, Cold, Fire, Duration, Orb",
+   "skill_def": "Data/Skills/other.lua:5123",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Stormweaver / Tempest Caller",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:60553",
+    "Data/Gems.lua:10081"
+   ],
+   "grantedEffectId": "ElementalStormPlayer",
+   "triggered": true
+  },
+  {
+   "name": "Unbound Avatar",
+   "id": "Metadata/Items/Gems/SkillGemAscendancyUnboundAvatar",
+   "gemType": "Buff",
+   "tagString": "Lightning, Cold, Fire, Duration, Conditional",
+   "skill_def": "Data/Skills/other.lua:19946",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Invoker / ...and I Shall Rage",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:182736",
+    "Data/Gems.lua:10109"
+   ],
+   "grantedEffectId": "UnboundAvatarPlayer"
+  },
+  {
+   "name": "Covenant of Beidat",
+   "id": "Metadata/Items/Gems/SkillGemAscendancyCovenantOfBeidat",
+   "gemType": "Spell",
+   "tagString": "AoE, Physical, Duration",
+   "skill_def": "Data/Skills/other.lua:24901",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Infernalist / Infernal Covenant",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:73552",
+    "Data/Gems.lua:10132"
+   ],
+   "grantedEffectId": "CovenantOfBeidatPlayer"
+  },
+  {
+   "name": "Covenant of Ghorr",
+   "id": "Metadata/Items/Gems/SkillGemAscendancyCovenantOfGhorr",
+   "gemType": "Spell",
+   "tagString": "Minion, AoE, Duration",
+   "skill_def": "Data/Skills/other.lua:25037",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Infernalist / Infernal Covenant",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:73560",
+    "Data/Gems.lua:10153"
+   ],
+   "grantedEffectId": "CovenantOfGhorrPlayer"
+  },
+  {
+   "name": "Summon Infernal Hound",
+   "id": "Metadata/Items/Gems/SkillGemAscendancySummonInfernalHound",
+   "gemType": "Minion",
+   "tagString": "Persistent, Command, Fire",
+   "skill_def": "Data/Skills/other.lua:18382",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Infernalist / Loyal Hellhound",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:72668",
+    "Data/Gems.lua:10194"
+   ],
+   "grantedEffectId": "SummonInfernalHoundPlayer"
+  },
+  {
+   "name": "Navira, the Last Mirage",
+   "id": "Metadata/Items/Gems/SkillGemAscendancySummonWaterDjinn",
+   "gemType": "Minion",
+   "tagString": "Persistent, Command, Cold",
+   "skill_def": "Data/Skills/other.lua:12510",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Disciple of Varashta / Barya of Navira",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:107148",
+    "Data/Gems.lua:10216"
+   ],
+   "grantedEffectId": "SummonWaterDjinnPlayer"
+  },
+  {
+   "name": "Kelari, the Tainted Sands",
+   "id": "Metadata/Items/Gems/SkillGemAscendancySummonSandDjinn",
+   "gemType": "Minion",
+   "tagString": "Persistent, Command, Physical",
+   "skill_def": "Data/Skills/other.lua:10012",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Disciple of Varashta / Barya of Kelari",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:61396",
+    "Data/Gems.lua:10260"
+   ],
+   "grantedEffectId": "SummonSandDjinnPlayer"
+  },
+  {
+   "name": "Beetle Swarm",
+   "id": "Metadata/Items/Gems/SkillGemBeetleSwarm",
+   "gemType": "Minion",
+   "tagString": "Persistent, Command, Duration",
+   "skill_def": "Data/Skills/other.lua:22442",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Beetlebite",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/boots.lua:317",
+    "Data/Gems.lua:10304"
+   ],
+   "grantedEffectId": "BeetleSwarmPlayer"
+  },
+  {
+   "name": "Align Fate",
+   "id": "Metadata/Items/Gems/SkillGemAscendancyAlignFate",
+   "gemType": "Buff",
+   "tagString": "Persistent",
+   "skill_def": "Data/Skills/other.lua:438",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Oracle / Fateful Vision",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:119778",
+    "Data/Gems.lua:10325"
+   ],
+   "grantedEffectId": "AlignFatePlayer"
+  },
+  {
+   "name": "Idle Hands",
+   "id": "Metadata/Items/Gems/SkillGemIdleHands",
+   "gemType": "Buff",
+   "tagString": "Persistent",
+   "skill_def": "Data/Skills/other.lua:28610",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Idle Hands",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/gloves.lua:143",
+    "Data/Gems.lua:10344"
+   ],
+   "grantedEffectId": "IdleHandsPlayer"
+  },
+  {
+   "name": "Raise Husk",
+   "id": "Metadata/Items/Gems/SkillGemRaiseHusk",
+   "gemType": "Minion",
+   "tagString": "Trigger, Physical, Duration, Undead",
+   "skill_def": "Data/Skills/act_int.lua:30112",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Grasp of Undeath",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/wand.lua:71",
+    "Data/Gems.lua:470"
+   ],
+   "grantedEffectId": "RaiseHuskPlayer",
+   "triggered": true
+  },
+  {
+   "name": "Temporal Rift",
+   "id": "Metadata/Items/Gems/SkillGemTemporalRift",
+   "gemType": "Spell",
+   "tagString": "Buff, Persistent",
+   "skill_def": "Data/Skills/other.lua:18950",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Chronomancer / Footprints in the Sand",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:92526",
+    "Data/Gems.lua:10383"
+   ],
+   "grantedEffectId": "TemporalRiftPlayer"
+  },
+  {
+   "name": "Dancing Mirages",
+   "id": "Metadata/Items/Gems/SkillGemDancingMirages",
+   "gemType": "Spell",
+   "tagString": "Buff, Persistent",
+   "skill_def": "Data/Skills/other.lua:25795",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Vow of Naoma",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/body.lua:919",
+    "Data/Gems.lua:10403"
+   ],
+   "grantedEffectId": "DancingMiragesPlayer"
+  },
+  {
+   "name": "Time Freeze",
+   "id": "Metadata/Items/Gems/SkillGemTimeFreeze",
+   "gemType": "Spell",
+   "tagString": "AoE, Duration",
+   "skill_def": "Data/Skills/other.lua:19408",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Chronomancer / Ultimate Command",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:170581",
+    "Data/Gems.lua:10423"
+   ],
+   "grantedEffectId": "TimeFreezePlayer"
+  },
+  {
+   "name": "Time Snap",
+   "id": "Metadata/Items/Gems/SkillGemTimeSnap",
+   "gemType": "Spell",
+   "tagString": "",
+   "skill_def": "Data/Skills/other.lua:19527",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Chronomancer / Unbound Encore",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:38964",
+    "Data/Gems.lua:10443"
+   ],
+   "grantedEffectId": "TimeSnapPlayer"
+  },
+  {
+   "name": "Encase in Jade",
+   "id": "Metadata/Items/Gems/SkillGemAscendancyEncasedInJade",
+   "gemType": "Spell",
+   "tagString": "Buff, Physical, Duration",
+   "skill_def": "Data/Skills/other.lua:5748",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Warbringer / Jade Heritage",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:44934",
+    "Data/Gems.lua:10461"
+   ],
+   "grantedEffectId": "EncaseInJadePlayer"
+  },
+  {
+   "name": "Demon Form",
+   "id": "Metadata/Items/Gems/SkillGemDemonForm",
+   "gemType": "Shapeshift",
+   "tagString": "Buff",
+   "skill_def": "Data/Skills/other.lua:4494",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Infernalist / Demonic Possession",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:89296",
+    "Data/Gems.lua:10482"
+   ],
+   "grantedEffectId": "DemonFormPlayer"
+  },
+  {
+   "name": "Sorcery Ward",
+   "id": "Metadata/Items/Gems/SkillGemSorceryWard",
+   "gemType": "Spell",
+   "tagString": "Buff, Persistent, Lightning, Cold, Fire",
+   "skill_def": "Data/Skills/other.lua:17303",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Witchhunter / Obsessive Rituals",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:121855",
+    "Data/Gems.lua:10501"
+   ],
+   "grantedEffectId": "SorceryWardPlayer"
+  },
+  {
+   "name": "Into the Breach",
+   "id": "Metadata/Items/Gems/SkillGemIntoTheBreach",
+   "gemType": "Buff",
+   "tagString": "Persistent, Remnant",
+   "skill_def": "Data/Skills/other.lua:9646",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Acolyte of Chayula / Waking Dream",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:149492",
+    "Data/Gems.lua:10524"
+   ],
+   "grantedEffectId": "IntoTheBreachPlayer"
+  },
+  {
+   "name": "Ancestral Spirits",
+   "id": "Metadata/Items/Gems/SkillGemAncestralSpriits",
+   "gemType": "Minion",
+   "tagString": "Trigger, Duration",
+   "skill_def": "Data/Skills/other.lua:561",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Warbringer / Answered Call",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:124085",
+    "Data/Gems.lua:10544"
+   ],
+   "grantedEffectId": "AncestralSpiritsPlayer",
+   "triggered": true
+  },
+  {
+   "name": "Ritual Sacrifice",
+   "id": "Metadata/Items/Gems/SkillGemRitualSacrifice",
+   "gemType": "Buff",
+   "tagString": "Duration",
+   "skill_def": "Data/Skills/other.lua:14967",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Ritualist / As the Whispers Demand",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:101061",
+    "Data/Gems.lua:10564"
+   ],
+   "grantedEffectId": "RitualSacrificePlayer"
+  },
+  {
+   "name": "Blood Boil",
+   "id": "Metadata/Items/Gems/SkillGemBloodBoil",
+   "gemType": "Buff",
+   "tagString": "Persistent, AoE, Physical, Duration",
+   "skill_def": "Data/Skills/other.lua:2736",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Ritualist / Corrupted Lifeforce",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:117984",
+    "Data/Gems.lua:10583"
+   ],
+   "grantedEffectId": "BloodBoilPlayer"
+  },
+  {
+   "name": "Summon Spectre",
+   "id": "Metadata/Items/Gems/SkillGemSummonSpectre",
+   "gemType": "Minion",
+   "tagString": "Persistent, Undead",
+   "skill_def": "Data/Skills/act_int.lua:20886",
+   "pob_flag": "none",
+   "also": [],
+   "group": "gem_like_no_source_in_pob",
+   "evidence": [
+    "Data/Skills/act_int.lua:20886",
+    "Data/Gems.lua:775"
+   ],
+   "grantedEffectId": "SummonSpectrePlayer",
+   "source": "not fromItem/fromTree/hidden: PoB lists it with ordinary gems (Data/Uniques/Special/Generated.lua:93-99); weaponRequirements=None"
+  },
+  {
+   "name": "Enervating Nova",
+   "id": "Metadata/Items/Gems/SkillGemEnervatingNova",
+   "gemType": "Spell",
+   "tagString": "AoE, Lightning, Duration, Nova, Repeatable",
+   "skill_def": "Data/Skills/sup_int.lua:4310",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Paralysing Staff (Staff)",
+   "bases": [
+    "Paralysing Staff"
+   ],
+   "group": "base_implicit",
+   "evidence": [
+    "Data/Bases/staff.lua:111",
+    "Data/Gems.lua:819"
+   ],
+   "grantedEffectId": "EnervatingNovaPlayer"
+  },
+  {
+   "name": "Shattering Spite",
+   "id": "Metadata/Items/Gems/SkillGemShatteringSpite",
+   "gemType": "Attack",
+   "tagString": "AoE, Physical, Lightning, Fire",
+   "skill_def": "Data/Skills/act_dex.lua:6905",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Atziri's Contempt",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/spear.lua:14",
+    "Data/Gems.lua:2199"
+   ],
+   "grantedEffectId": "ShatteringSpitePlayer"
+  },
+  {
+   "name": "Righteous Descent",
+   "id": "Metadata/Items/Gems/SkillGemRighteousDescent",
+   "gemType": "Attack",
+   "tagString": "Melee, Slam, AoE, Physical, Lightning, Travel",
+   "skill_def": "Data/Skills/other.lua:14647",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "The Ordained",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/spear.lua:67",
+    "Data/Gems.lua:2222"
+   ],
+   "grantedEffectId": "RighteousDescentPlayer"
+  },
+  {
+   "name": "Dominate",
+   "id": "Metadata/Items/Gems/SkillGemDominate",
+   "gemType": "Spell",
+   "tagString": "Minion, Trigger, AoE, Duration, Curse, Repeatable",
+   "skill_def": "Data/Skills/other.lua:26041",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Blood Mage / Dominion of Blood",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:186053",
+    "Data/Gems.lua:25014"
+   ],
+   "grantedEffectId": "DominatePlayer",
+   "triggered": true
+  },
+  {
+   "name": "Wither",
+   "id": "Metadata/Items/Gems/SkillGemWither",
+   "gemType": "Spell",
+   "tagString": "AoE, Chaos, Duration, Channelling",
+   "skill_def": "Data/Skills/act_int.lua:23908",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Primordial Wand (Wand)",
+   "bases": [
+    "Primordial Wand"
+   ],
+   "group": "base_implicit",
+   "evidence": [
+    "Data/Bases/wand.lua:131",
+    "Data/Gems.lua:2372"
+   ],
+   "grantedEffectId": "WitherPlayer"
+  },
+  {
+   "name": "Empower Medallion",
+   "id": "Metadata/Items/Gems/SkillGemEmpoweredMedallion",
+   "gemType": "Buff",
+   "tagString": "Spell, Duration, Channelling, Staged",
+   "skill_def": "Data/Skills/other.lua:41632",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Rondel of Fragility",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/amulet.lua:338",
+    "Data/Gems.lua:25110"
+   ],
+   "grantedEffectId": "EmpoweredMedallionPlayer"
+  },
+  {
+   "name": "Flamewalker",
+   "id": "Metadata/Items/Gems/SkillGemFlamewalker",
+   "gemType": "Buff",
+   "tagString": "Persistent, AoE, Fire",
+   "skill_def": "Data/Skills/other.lua:27130",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Birth of Fury",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/boots.lua:23",
+    "Data/Gems.lua:25132"
+   ],
+   "grantedEffectId": "FlamewalkerPlayer"
+  },
+  {
+   "name": "Abyssal Pact",
+   "id": "Metadata/Items/Gems/SkillGemAbyssalPact",
+   "gemType": "Spell",
+   "tagString": "Minion, AoE, Physical, Repeatable",
+   "skill_def": "Data/Skills/act_int.lua:32950",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "The Watcher in the Dark",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/staff.lua:164",
+    "Data/Gems.lua:2504"
+   ],
+   "grantedEffectId": "AbyssalPactPlayer"
+  },
+  {
+   "name": "Skeletal Warrior",
+   "id": "Metadata/Items/Gems/SkillGemSkeletalWarrior",
+   "gemType": "Minion",
+   "tagString": "Persistent, Physical, Undead",
+   "skill_def": "Data/Skills/act_int.lua:19463",
+   "pob_flag": "fromItem",
+   "also": [
+    "on uniques: Hand of Weeping Black, The Dark Defiler"
+   ],
+   "granted_under_name": "Skeletal Warrior Minion",
+   "source": "7 Sceptre bases",
+   "bases": [
+    "Aromatic Sceptre",
+    "Devotional Sceptre",
+    "Devouring Sceptre",
+    "Hallowed Sceptre",
+    "Lupine Sceptre",
+    "Ochre Sceptre",
+    "Rattling Sceptre"
+   ],
+   "group": "base_implicit",
+   "evidence": [
+    "Data/Bases/sceptre.lua:12",
+    "Data/Gems.lua:8230"
+   ],
+   "grantedEffectId": "SummonSkeletalWarriorsPlayer"
+  },
+  {
+   "name": "Bunkerbuster",
+   "id": "Metadata/Items/Gems/SkillGemBunkerbuster",
+   "gemType": "Spell",
+   "tagString": "AoE, Physical, Fire",
+   "skill_def": "Data/Skills/other.lua:23745",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Siegebreaker",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/belt.lua:132",
+    "Data/Gems.lua:25260"
+   ],
+   "grantedEffectId": "BunkerbusterPlayer"
+  },
+  {
+   "name": "Suspend in Time",
+   "id": "Metadata/Items/Gems/SkillGemSuspendInTime",
+   "gemType": "Trigger",
+   "tagString": "AoE, Duration",
+   "skill_def": "Data/Skills/other.lua:37724",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "The Sands of Time",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/sceptre.lua:172",
+    "Data/Gems.lua:25307"
+   ],
+   "grantedEffectId": "SuspendInTimePlayer"
+  },
+  {
+   "name": "Cast on Melee Kill",
+   "id": "Metadata/Items/Gems/SkillGemCastOnMeleeKill",
+   "gemType": "Buff",
+   "tagString": "Persistent, Trigger, Meta",
+   "skill_def": "Data/Skills/act_str.lua:2495",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "",
+   "group": "item_granted_source_not_in_pob",
+   "evidence": [
+    "Data/Skills/act_str.lua:2495",
+    "Data/Gems.lua:5804"
+   ],
+   "grantedEffectId": "MetaCastOnMeleeKillPlayer",
+   "triggered": true
+  },
+  {
+   "name": "Azmerian Wolf",
+   "id": "Metadata/Items/Gems/SkillGemAzmerianWolf",
+   "gemType": "Minion",
+   "tagString": "Companion, Persistent, Physical",
+   "skill_def": "Data/Skills/other.lua:2019",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Sylvan's Effigy",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/sceptre.lua:160",
+    "Data/Gems.lua:2716"
+   ],
+   "grantedEffectId": "SummonAzmerianWolfPlayer"
+  },
+  {
+   "name": "Mist Raven",
+   "id": "Metadata/Items/Gems/SkillGemMistRaven",
+   "gemType": "Minion",
+   "tagString": "Companion, Persistent, Physical, Chaos",
+   "skill_def": "Data/Skills/other.lua:11854",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "The Auspex",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/body.lua:221",
+    "Data/Gems.lua:2738"
+   ],
+   "grantedEffectId": "SummonMistRavenPlayer"
+  },
+  {
+   "name": "Spiralling Conspiracy",
+   "id": "Metadata/Items/Gems/SkillGemSpiralingConspiracy",
+   "gemType": "Minion",
+   "tagString": "Persistent, AoE, Physical, Chaos, Duration",
+   "skill_def": "Data/Skills/act_int.lua:21239",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "The Raven's Flock",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/staff.lua:94",
+    "Data/Gems.lua:2761"
+   ],
+   "grantedEffectId": "SummonSpiralingConspiracyPlayer"
+  },
+  {
+   "name": "Cast on Melee Stun",
+   "id": "Metadata/Items/Gems/SkillGemCastOnMeleeStun",
+   "gemType": "Buff",
+   "tagString": "Persistent, Trigger, Meta",
+   "skill_def": "Data/Skills/act_str.lua:2569",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "",
+   "group": "item_granted_source_not_in_pob",
+   "evidence": [
+    "Data/Skills/act_str.lua:2569",
+    "Data/Gems.lua:5918"
+   ],
+   "grantedEffectId": "MetaCastOnMeleeStunPlayer",
+   "triggered": true
+  },
+  {
+   "name": "Izaro's Prototype",
+   "id": "Metadata/Items/Gems/SkillGemIzarosPrototype",
+   "gemType": "Totem",
+   "tagString": "AoE, Duration, Nova",
+   "skill_def": "Data/Skills/other.lua:29133",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Infiltrator / The Grand Heist",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:130010",
+    "Data/Gems.lua:25659"
+   ],
+   "grantedEffectId": "IzarosPrototypePlayer"
+  },
+  {
+   "name": "Scapegoat",
+   "id": "Metadata/Items/Gems/SkillGemAscendancyScapegoat",
+   "gemType": "Buff",
+   "tagString": "Persistent, Trigger, Duration",
+   "skill_def": "Data/Skills/other.lua:33999",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Infiltrator / Perfect Crime",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:33674",
+    "Data/Gems.lua:25727"
+   ],
+   "grantedEffectId": "ScapegoatPlayer",
+   "triggered": true
+  },
+  {
+   "name": "Dart Traps",
+   "id": "Metadata/Items/Gems/SkillGemAscendancyReleaseDarts",
+   "gemType": "Attack",
+   "tagString": "Trigger, Projectile",
+   "skill_def": "Data/Skills/other.lua:25915",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Infiltrator / Target: The Lord's Labyrinth",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:120835",
+    "Data/Gems.lua:25749"
+   ],
+   "grantedEffectId": "ReleaseDartsPlayer",
+   "triggered": true
+  },
+  {
+   "name": "Animus Exchange",
+   "id": "Metadata/Items/Gems/SkillGemAnimusExchange",
+   "gemType": "Spell",
+   "tagString": "",
+   "skill_def": "Data/Skills/other.lua:696",
+   "pob_flag": "none",
+   "also": [],
+   "group": "runic_ward_skill_source_not_in_pob",
+   "evidence": [
+    "Data/Skills/other.lua:696",
+    "Data/Gems.lua:22176"
+   ],
+   "grantedEffectId": "AnimusExchangePlayer",
+   "source": "costs/uses Runic Ward; icon ExpeditionAnimusExhange.dds"
+  },
+  {
+   "name": "Bitter Dead",
+   "id": "Metadata/Items/Gems/SkillGemBitterDead",
+   "gemType": "Spell",
+   "tagString": "AoE, Cold, Duration, Repeatable",
+   "skill_def": "Data/Skills/other.lua:2258",
+   "pob_flag": "none",
+   "also": [],
+   "group": "runic_ward_skill_source_not_in_pob",
+   "evidence": [
+    "Data/Skills/other.lua:2258",
+    "Data/Gems.lua:22194"
+   ],
+   "grantedEffectId": "BitterDeadPlayer",
+   "source": "costs/uses Runic Ward; icon ExpeditionBitterDead.dds"
+  },
+  {
+   "name": "Eternal March",
+   "id": "Metadata/Items/Gems/SkillGemEternalMarch",
+   "gemType": "Spell",
+   "tagString": "Minion",
+   "skill_def": "Data/Skills/other.lua:5901",
+   "pob_flag": "none",
+   "also": [],
+   "group": "runic_ward_skill_source_not_in_pob",
+   "evidence": [
+    "Data/Skills/other.lua:5901",
+    "Data/Gems.lua:22219"
+   ],
+   "grantedEffectId": "EternalMarchPlayer",
+   "source": "costs/uses Runic Ward; icon ExpeditionWardforgedMinions.dds"
+  },
+  {
+   "name": "Grim Pillars",
+   "id": "Metadata/Items/Gems/SkillGemGrimPillars",
+   "gemType": "Spell",
+   "tagString": "AoE, Cold, Duration, Nova",
+   "skill_def": "Data/Skills/other.lua:8185",
+   "pob_flag": "none",
+   "also": [],
+   "group": "runic_ward_skill_source_not_in_pob",
+   "evidence": [
+    "Data/Skills/other.lua:8185",
+    "Data/Gems.lua:22238"
+   ],
+   "grantedEffectId": "GrimPillarsPlayer",
+   "source": "costs/uses Runic Ward; icon ExpeditionGrimPillars.dds"
+  },
+  {
+   "name": "Verisium Manifestations",
+   "id": "Metadata/Items/Gems/SkillGemVerisiumManifestation",
+   "gemType": "Buff",
+   "tagString": "Minion, Persistent, Duration",
+   "skill_def": "Data/Skills/other.lua:20287",
+   "pob_flag": "none",
+   "also": [],
+   "group": "runic_ward_skill_source_not_in_pob",
+   "evidence": [
+    "Data/Skills/other.lua:20287",
+    "Data/Gems.lua:22261"
+   ],
+   "grantedEffectId": "VerisiumManifestationPlayer",
+   "source": "costs/uses Runic Ward; icon ExpeditionRunewordManifest.dds"
+  },
+  {
+   "name": "Remnants of Kalguur",
+   "id": "Metadata/Items/Gems/SkillGemRemnantsOfKalguur",
+   "gemType": "Buff",
+   "tagString": "Persistent, Remnant",
+   "skill_def": "Data/Skills/other.lua:14083",
+   "pob_flag": "none",
+   "also": [
+    "ascendancy choice: Infiltrator / Target: Cadigan's Forge (TreeData/1_0/tree.lua:67002)"
+   ],
+   "source": "costs/uses Runic Ward; icon ExpeditionRemnantsofKalguur.dds",
+   "group": "runic_ward_skill_source_not_in_pob",
+   "evidence": [
+    "Data/Skills/other.lua:14083",
+    "Data/Gems.lua:22283"
+   ],
+   "grantedEffectId": "MetaRemnantsOfKalguurPlayer"
+  },
+  {
+   "name": "Soulrend",
+   "id": "Metadata/Items/Gems/SkillGemSoulrend",
+   "gemType": "Spell",
+   "tagString": "Projectile, Chaos, Duration, Repeatable",
+   "skill_def": "Data/Skills/act_int.lua:20224",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Rending Staff (Staff)",
+   "bases": [
+    "Rending Staff"
+   ],
+   "group": "base_implicit",
+   "evidence": [
+    "Data/Bases/staff.lua:71",
+    "Data/Gems.lua:3120"
+   ],
+   "grantedEffectId": "SoulrendPlayer"
+  },
+  {
+   "name": "Herald of the Royal Queen",
+   "id": "Metadata/Items/Gems/SkillGemUniqueAtziriHerald",
+   "gemType": "Buff",
+   "tagString": "Attack, Persistent, AoE, Physical, Herald, Payoff",
+   "skill_def": "Data/Skills/other.lua:8536",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Atziri's Acuity",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/gloves.lua:12",
+    "Data/Gems.lua:22392"
+   ],
+   "grantedEffectId": "UniqueAtziriHeraldPlayer"
+  },
+  {
+   "name": "Animus Splinters",
+   "id": "Metadata/Items/Gems/SkillGemAnimusSplinters",
+   "gemType": "Meta",
+   "tagString": "",
+   "skill_def": "Data/Skills/other.lua:816",
+   "pob_flag": "none",
+   "also": [],
+   "group": "runic_ward_skill_source_not_in_pob",
+   "evidence": [
+    "Data/Skills/other.lua:816",
+    "Data/Gems.lua:22417"
+   ],
+   "grantedEffectId": "MetaAnimusSplintersPlayer",
+   "source": "costs/uses Runic Ward; icon ExpeditionFalseLife.dds"
+  },
+  {
+   "name": "Engulf in Darkness",
+   "id": "Metadata/Items/Gems/SkillGemEngulfInDarknessFromHitWithChaosSkillsPlayer",
+   "gemType": "Attack",
+   "tagString": "Trigger, AoE, Duration, Remnant",
+   "skill_def": "Data/Skills/other.lua:42375",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "ConquerorsDaggerEngulfInDarknessChaosSkills1",
+   "group": "bloodmarked_modifier",
+   "evidence": [
+    "Data/ModBloodmarked.lua:27",
+    "Data/Skills/other.lua:42375",
+    "Data/Gems.lua:26073"
+   ],
+   "grantedEffectId": "EngulfedInDarknessFromHitWithChaosSkillsPlayer",
+   "triggered": true
+  },
+  {
+   "name": "Serpent Bearer",
+   "id": "Metadata/Items/Gems/SkillGemSerpentBearer",
+   "gemType": "Buff",
+   "tagString": "Persistent, Trigger, AoE, Physical, Chaos, Nova",
+   "skill_def": "Data/Skills/act_dex.lua:11735",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Quatl's Molt",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/body.lua:319",
+    "Data/Gems.lua:3317"
+   ],
+   "grantedEffectId": "SerpentBearerPlayer",
+   "triggered": true
+  },
+  {
+   "name": "Conduit of the Stormy Seas",
+   "id": "Metadata/Items/Gems/SkillGemBrinerotConduit",
+   "gemType": "Attack",
+   "tagString": "Trigger, Melee, Projectile, AoE, Lightning, Duration, Chaining",
+   "skill_def": "Data/Skills/other.lua:41038",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Master at Arms / Lessons in War",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:32177",
+    "Data/Gems.lua:26147"
+   ],
+   "grantedEffectId": "BrinerotConduitPlayer",
+   "triggered": true
+  },
+  {
+   "name": "Blood Reservoir",
+   "id": "Metadata/Items/Gems/SkillGemLeechBearer",
+   "gemType": "Buff",
+   "tagString": "Persistent, AoE, Physical, Duration",
+   "skill_def": "Data/Skills/other.lua:22848",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Blood Mage / Sanguine Tides",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:155986",
+    "Data/Gems.lua:3343"
+   ],
+   "grantedEffectId": "LeechBearerPlayer"
+  },
+  {
+   "name": "Queen's Procession",
+   "id": "Metadata/Items/Gems/SkillGemQueensProcessionReservation",
+   "gemType": "Buff",
+   "tagString": "Attack, Persistent, AoE, Physical",
+   "skill_def": "Data/Skills/other.lua:15092",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Ritualist / Devotion to the King",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:122549",
+    "Data/Gems.lua:22702"
+   ],
+   "grantedEffectId": "QueensProcessionReservationPlayer"
+  },
+  {
+   "name": "Molten Crash",
+   "id": "Metadata/Items/Gems/SkillGemMoltenCrash",
+   "gemType": "Attack",
+   "tagString": "Shapeshift, Bear, Melee, Slam, AoE, Fire, Duration, Travel",
+   "skill_def": "Data/Skills/act_str.lua:14009",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Fury of the King",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/talisman.lua:30",
+    "Data/Gems.lua:56"
+   ],
+   "grantedEffectId": "MoltenCrashPlayer"
+  },
+  {
+   "name": "Elemental Expression",
+   "id": "Metadata/Items/Gems/SkillGemAscendancyElementalExpression",
+   "gemType": "Attack",
+   "tagString": "Trigger, Projectile, AoE, Lightning, Cold, Fire, Chaining",
+   "skill_def": "Data/Skills/other.lua:4829",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Invoker / ...and Scatter Them to the Winds",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:155432",
+    "Data/Gems.lua:12325"
+   ],
+   "grantedEffectId": "ElementalExpressionTriggeredPlayer",
+   "triggered": true
+  },
+  {
+   "name": "Perfect Squall",
+   "id": "Metadata/Items/Gems/SkillGemPerfectSquall",
+   "gemType": "Attack",
+   "tagString": "Projectile, AoE, Sustained, Duration, Channelling, Repeatable, Wind",
+   "skill_def": "Data/Skills/other.lua:32743",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Windripper",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/bow.lua:156",
+    "Data/Gems.lua:22830"
+   ],
+   "grantedEffectId": "PerfectSquallPlayer"
+  },
+  {
+   "name": "Volatile Dead",
+   "id": "Metadata/Items/Gems/SkillGemVolatileDead",
+   "gemType": "Spell",
+   "tagString": "AoE, Fire, Duration, Repeatable",
+   "skill_def": "Data/Skills/act_int.lua:23102",
+   "pob_flag": "fromItem",
+   "also": [
+    "on uniques: Enezun's Charge"
+   ],
+   "source": "Volatile Wand (Wand)",
+   "bases": [
+    "Volatile Wand"
+   ],
+   "group": "base_implicit",
+   "evidence": [
+    "Data/Bases/wand.lua:51",
+    "Data/Gems.lua:135"
+   ],
+   "grantedEffectId": "VolatileDeadPlayer"
+  },
+  {
+   "name": "Perfect Draw",
+   "id": "Metadata/Items/Gems/SkillGemPerfectDraw",
+   "gemType": "Attack",
+   "tagString": "Sword, Melee, AoE, Chaos, Channelling, Travel",
+   "skill_def": "Data/Skills/other.lua:32546",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Makoto",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/sword.lua:114",
+    "Data/Gems.lua:22911"
+   ],
+   "grantedEffectId": "PerfectDrawPlayer"
+  },
+  {
+   "name": "Blood Pool",
+   "id": "Metadata/Items/Gems/SkillGemTriggeredSandDiskBloodGround",
+   "gemType": "Trigger",
+   "tagString": "AoE, Physical, Duration",
+   "skill_def": "Data/Skills/other.lua:40636",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "ConquerorsSwordVampiricSandDisks1",
+   "group": "bloodmarked_modifier",
+   "evidence": [
+    "Data/ModBloodmarked.lua:29",
+    "Data/Skills/other.lua:40636",
+    "Data/Gems.lua:26510"
+   ],
+   "grantedEffectId": "TriggeredSandDiskBloodGroundPlayer"
+  },
+  {
+   "name": "Blood of the Arena",
+   "id": "Metadata/Items/Gems/SkillGemWeaponmasterBloodLossReservation",
+   "gemType": "Buff",
+   "tagString": "Persistent, Physical",
+   "skill_def": "Data/Skills/other.lua:40757",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Master at Arms / Formative Years",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:102242",
+    "Data/Gems.lua:26531"
+   ],
+   "grantedEffectId": "WeaponmasterBloodLossReservationPlayer"
+  },
+  {
+   "name": "Rapid Reposition",
+   "id": "Metadata/Items/Gems/SkillGemCommandSquireLeapSlam",
+   "gemType": "Command",
+   "tagString": "AoE, Travel",
+   "skill_def": "Data/Skills/other.lua:40873",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "AscendancyDuelist2Notable2_",
+   "group": "ascendancy_passive_absent_from_tree",
+   "evidence": [
+    "Data/Skills/other.lua:40873",
+    "Data/Gems.lua:23009"
+   ],
+   "grantedEffectId": "CommandSquireLeapSlamPlayer"
+  },
+  {
+   "name": "Into The Shadows",
+   "id": "Metadata/Items/Gems/SkillGemIntoTheShadows",
+   "gemType": "Spell",
+   "tagString": "Trigger, AoE, Duration",
+   "skill_def": "Data/Skills/other.lua:29011",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Assassin / Into the Shadows",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:56920",
+    "TreeData/1_0/tree.lua:56929",
+    "Data/Gems.lua:26551"
+   ],
+   "grantedEffectId": "IntoTheShadowsPlayer",
+   "triggered": true
+  },
+  {
+   "name": "Sand of the Dunes",
+   "id": "Metadata/Items/Gems/SkillGemWeaponmasterEncrust",
+   "gemType": "Attack",
+   "tagString": "Trigger, AoE, Sustained, Duration",
+   "skill_def": "Data/Skills/other.lua:43023",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Master at Arms / Formative Years",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:102250",
+    "Data/Gems.lua:26572"
+   ],
+   "grantedEffectId": "SandDiskPlayer",
+   "triggered": true
+  },
+  {
+   "name": "Fervent Cry",
+   "id": "Metadata/Items/Gems/SkillGemCommandSquireWarcry",
+   "gemType": "Warcry",
+   "tagString": "Command, AoE",
+   "skill_def": "Data/Skills/other.lua:40983",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "AscendancyDuelist2Notable4_",
+   "group": "ascendancy_passive_absent_from_tree",
+   "evidence": [
+    "Data/Skills/other.lua:40983",
+    "Data/Gems.lua:23048"
+   ],
+   "grantedEffectId": "CommandSquireWarcryPlayer"
+  },
+  {
+   "name": "Siege of Sands",
+   "id": "Metadata/Items/Gems/SkillGemSiegeOfSands",
+   "gemType": "Attack",
+   "tagString": "Sword, Melee, AoE, Channelling, Staged",
+   "skill_def": "Data/Skills/other.lua:35056",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Elysium",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/sword.lua:34",
+    "Data/Gems.lua:23088"
+   ],
+   "grantedEffectId": "SiegeOfSandsPlayer"
+  },
+  {
+   "name": "Siege of Time",
+   "id": "Metadata/Items/Gems/SkillGemSiegeOfTime",
+   "gemType": "Spell",
+   "tagString": "Attack, Sword, Trigger, Melee, AoE, Duration, Channelling, Staged",
+   "skill_def": "Data/Skills/other.lua:35302",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "mod/item id UniqueGrantsSiegeOfTime1",
+   "group": "unique_item_not_named_in_pob",
+   "evidence": [
+    "Data/Skills/other.lua:35302",
+    "Data/Gems.lua:23113"
+   ],
+   "grantedEffectId": "SiegeOfTimePlayer",
+   "triggered": true
+  },
+  {
+   "name": "Siren's Scales",
+   "id": "Metadata/Items/Gems/SkillGemSirensScales",
+   "gemType": "Buff",
+   "tagString": "Persistent, Physical, Cold",
+   "skill_def": "Data/Skills/other.lua:35669",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Nightscale",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/gloves.lua:257",
+    "Data/Gems.lua:23143"
+   ],
+   "grantedEffectId": "SirensScalesPlayer"
+  },
+  {
+   "name": "Arctic Tomb",
+   "id": "Metadata/Items/Gems/SkillGemArcticTomb",
+   "gemType": "Buff",
+   "tagString": "Spell, Persistent, Trigger, AoE, Cold, Staged",
+   "skill_def": "Data/Skills/other.lua:21948",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Icetomb",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/body.lua:788",
+    "Data/Gems.lua:23164"
+   ],
+   "grantedEffectId": "ArcticTombPlayer",
+   "triggered": true
+  },
+  {
+   "name": "Blazing Vortex",
+   "id": "Metadata/Items/Gems/SkillGemBlazingVortex",
+   "gemType": "Attack",
+   "tagString": "Projectile, AoE, Physical, Duration, Repeatable, Wind",
+   "skill_def": "Data/Skills/act_dex.lua:11974",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "The Flame of Hope",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/bow.lua:127",
+    "Data/Gems.lua:12797"
+   ],
+   "grantedEffectId": "BlazingVortexPlayer"
+  },
+  {
+   "name": "Sand Blink",
+   "id": "Metadata/Items/Gems/SkillGemBlinkSandPlayer",
+   "gemType": "Buff",
+   "tagString": "Spell, Travel",
+   "skill_def": "Data/Skills/other.lua:33879",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Sands of Silk",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/body.lua:356",
+    "Data/Gems.lua:12824"
+   ],
+   "grantedEffectId": "BlinkSandPlayer"
+  },
+  {
+   "name": "His Vile Intrusion",
+   "id": "Metadata/Items/Gems/SkillGemVileDisruption",
+   "gemType": "Spell",
+   "tagString": "AoE, Physical, Duration, Repeatable, Bone",
+   "skill_def": "Data/Skills/act_int.lua:12965",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "The Unborn Lich",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/quarterstaff.lua:150",
+    "Data/Gems.lua:1031"
+   ],
+   "grantedEffectId": "VileDisruptionPlayer"
+  },
+  {
+   "name": "Power Siphon",
+   "id": "Metadata/Items/Gems/SkillGemPowerSiphon",
+   "gemType": "Spell",
+   "tagString": "Physical",
+   "skill_def": "Data/Skills/act_int.lua:16426",
+   "pob_flag": "fromItem",
+   "also": [
+    "on uniques: Adonia's Ego"
+   ],
+   "source": "Siphoning Wand (Wand)",
+   "bases": [
+    "Siphoning Wand"
+   ],
+   "group": "base_implicit",
+   "evidence": [
+    "Data/Bases/wand.lua:41",
+    "Data/Gems.lua:1194"
+   ],
+   "grantedEffectId": "PowerSiphonPlayer"
+  },
+  {
+   "name": "Discipline",
+   "id": "Metadata/Items/Gems/SkillGemDiscipline",
+   "gemType": "Buff",
+   "tagString": "Persistent, Aura",
+   "skill_def": "Data/Skills/act_int.lua:5688",
+   "pob_flag": "fromItem",
+   "also": [
+    "on uniques: Sylvan's Effigy"
+   ],
+   "source": "Stoic Sceptre (Sceptre)",
+   "bases": [
+    "Stoic Sceptre"
+   ],
+   "group": "base_implicit",
+   "evidence": [
+    "Data/Bases/sceptre.lua:23",
+    "Data/Gems.lua:1240"
+   ],
+   "grantedEffectId": "DisciplinePlayer"
+  },
+  {
+   "name": "Valako's Charge",
+   "id": "Metadata/Items/Gems/SkillGemValakosCharge",
+   "gemType": "Spell",
+   "tagString": "Trigger, AoE, Lightning, Chaining",
+   "skill_def": "Data/Skills/act_str.lua:19982",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Lightning Coil",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/body.lua:650",
+    "Data/Gems.lua:1323"
+   ],
+   "grantedEffectId": "ValakosChargePlayer",
+   "triggered": true
+  },
+  {
+   "name": "Candlemaker's Incinerate",
+   "id": "Metadata/Items/Gems/SkillGemCandlemakersIncinerate",
+   "gemType": "Spell",
+   "tagString": "AoE, Sustained, Fire, Duration, Channelling",
+   "skill_def": "Data/Skills/act_int.lua:25326",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Candlemaker",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/gloves.lua:197",
+    "Data/Gems.lua:1597"
+   ],
+   "grantedEffectId": "CandlemakersIncineratePlayer"
+  },
+  {
+   "name": "Purity of Fire",
+   "id": "Metadata/Items/Gems/SkillGemPurityOfFire",
+   "gemType": "Buff",
+   "tagString": "Persistent, Aura, Fire",
+   "skill_def": "Data/Skills/act_int.lua:16684",
+   "pob_flag": "fromItem",
+   "also": [
+    "on uniques: Guiding Palm, Guiding Palm of the Heart, Sacred Flame",
+    "Bloodmarked modifier ConquerorsBeltPurityOfFire1 (Data/ModBloodmarked.lua:59)"
+   ],
+   "source": "Shrine Sceptre (Sceptre)",
+   "bases": [
+    "Shrine Sceptre"
+   ],
+   "group": "base_implicit",
+   "evidence": [
+    "Data/Bases/sceptre.lua:67",
+    "Data/Gems.lua:1738"
+   ],
+   "grantedEffectId": "PurityOfFirePlayer"
+  },
+  {
+   "name": "Purity of Ice",
+   "id": "Metadata/Items/Gems/SkillGemPurityOfIce",
+   "gemType": "Buff",
+   "tagString": "Persistent, Aura, Cold",
+   "skill_def": "Data/Skills/act_int.lua:16805",
+   "pob_flag": "fromItem",
+   "also": [
+    "on uniques: Guiding Palm, Guiding Palm of the Eye",
+    "Bloodmarked modifier ConquerorsBeltPurityOfIce1 (Data/ModBloodmarked.lua:60)"
+   ],
+   "source": "Shrine Sceptre (Sceptre)",
+   "bases": [
+    "Shrine Sceptre"
+   ],
+   "group": "base_implicit",
+   "evidence": [
+    "Data/Bases/sceptre.lua:78",
+    "Data/Gems.lua:1761"
+   ],
+   "grantedEffectId": "PurityOfIcePlayer"
+  },
+  {
+   "name": "Keeper of the Flame",
+   "id": "Metadata/Items/Gems/SkillGemChayulaClone",
+   "gemType": "Minion",
+   "tagString": "Companion, Persistent, Meta",
+   "skill_def": "Data/Skills/other.lua:29923",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Acolyte of Chayula / Order of the Keepers",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:75092",
+    "Data/Gems.lua:24030"
+   ],
+   "grantedEffectId": "ChayulaClonePlayer"
+  },
+  {
+   "name": "Purity of Lightning",
+   "id": "Metadata/Items/Gems/SkillGemPurityOfLightning",
+   "gemType": "Buff",
+   "tagString": "Persistent, Aura, Lightning",
+   "skill_def": "Data/Skills/act_int.lua:16926",
+   "pob_flag": "fromItem",
+   "also": [
+    "on uniques: Guiding Palm, Guiding Palm of the Mind",
+    "Bloodmarked modifier ConquerorsBeltPurityOfLightning1 (Data/ModBloodmarked.lua:61)"
+   ],
+   "source": "Shrine Sceptre (Sceptre)",
+   "bases": [
+    "Shrine Sceptre"
+   ],
+   "group": "base_implicit",
+   "evidence": [
+    "Data/Bases/sceptre.lua:89",
+    "Data/Gems.lua:1784"
+   ],
+   "grantedEffectId": "PurityOfLightningPlayer"
+  },
+  {
+   "name": "Impurity",
+   "id": "Metadata/Items/Gems/SkillGemImpurity",
+   "gemType": "Buff",
+   "tagString": "Persistent, Aura, Chaos",
+   "skill_def": "Data/Skills/act_int.lua:13999",
+   "pob_flag": "fromItem",
+   "also": [
+    "Bloodmarked modifier ConquerorsAmuletImpurty1 (Data/ModBloodmarked.lua:12)"
+   ],
+   "source": "Duskblight, Palm of the Dreamer",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/boots.lua:238",
+    "Data/Gems.lua:1807"
+   ],
+   "grantedEffectId": "ImpurityPlayer"
+  },
+  {
+   "name": "Transience",
+   "id": "Metadata/Items/Gems/SkillGemTransience",
+   "gemType": "Buff",
+   "tagString": "Persistent, Aura",
+   "skill_def": "Data/Skills/act_int.lua:31515",
+   "pob_flag": "fromItem",
+   "also": [
+    "on uniques: The Sands of Time"
+   ],
+   "source": "Chronal Sceptre (Sceptre)",
+   "bases": [
+    "Chronal Sceptre"
+   ],
+   "group": "base_implicit",
+   "evidence": [
+    "Data/Bases/sceptre.lua:155",
+    "Data/Gems.lua:1830"
+   ],
+   "grantedEffectId": "TransiencePlayer"
+  },
+  {
+   "name": "Warmth",
+   "id": "Metadata/Items/Gems/SkillGemWarmth",
+   "gemType": "Buff",
+   "tagString": "Persistent, Aura",
+   "skill_def": "Data/Skills/other.lua:39926",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Igniferis",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/amulet.lua:269",
+    "Data/Gems.lua:1852"
+   ],
+   "grantedEffectId": "WarmthPlayer"
+  },
+  {
+   "name": "Fulmination",
+   "id": "Metadata/Items/Gems/SkillGemFulmination",
+   "gemType": "Buff",
+   "tagString": "Persistent, Aura, Lightning",
+   "skill_def": "Data/Skills/act_int.lua:10655",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Wrath Sceptre (Sceptre)",
+   "bases": [
+    "Wrath Sceptre"
+   ],
+   "group": "base_implicit",
+   "evidence": [
+    "Data/Bases/sceptre.lua:133",
+    "Data/Gems.lua:19358"
+   ],
+   "grantedEffectId": "FulminationPlayer"
+  },
+  {
+   "name": "Holyflame Link",
+   "id": "Metadata/Items/Gems/SkillGemHolyflameLink",
+   "gemType": "Link",
+   "tagString": "Spell, Buff, Fire, Duration",
+   "skill_def": "Data/Skills/other.lua:42512",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "The Hallowed Monarch",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/helmet.lua:523",
+    "Data/Gems.lua:19438"
+   ],
+   "grantedEffectId": "HolyflameLinkPlayer"
+  },
+  {
+   "name": "Karui Standard",
+   "id": "Metadata/Items/Gems/SkillGemCulturalBannerKarui",
+   "gemType": "Attack",
+   "tagString": "Buff, Persistent, Trigger, Melee, Slam, AoE, Duration",
+   "skill_def": "Data/Skills/other.lua:29683",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Knight / Bannerlord",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:115986",
+    "Data/Gems.lua:24400"
+   ],
+   "grantedEffectId": "CulturalBannerKaruiPlayer",
+   "triggered": true
+  },
+  {
+   "name": "Primal Bounty",
+   "id": "Metadata/Items/Gems/SkillGemPrimalBounty",
+   "gemType": "Buff",
+   "tagString": "Trigger",
+   "skill_def": "Data/Skills/other.lua:13155",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Spirit Walker / Primal Bounty",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:139815",
+    "Data/Gems.lua:19460"
+   ],
+   "grantedEffectId": "PrimalBountyPlayer",
+   "triggered": true
+  },
+  {
+   "name": "Feast of Flesh",
+   "id": "Metadata/Items/Gems/SkillGemFeastOfFlesh",
+   "gemType": "Spell",
+   "tagString": "Buff, AoE, Nova, Repeatable",
+   "skill_def": "Data/Skills/act_int.lua:7786",
+   "pob_flag": "fromItem",
+   "also": [
+    "on uniques: The Unborn Lich"
+   ],
+   "source": "Ravenous Staff (Staff)",
+   "bases": [
+    "Ravenous Staff"
+   ],
+   "group": "base_implicit",
+   "evidence": [
+    "Data/Bases/staff.lua:141",
+    "Data/Gems.lua:19479"
+   ],
+   "grantedEffectId": "FeastOfFleshPlayer"
+  },
+  {
+   "name": "Lightless Stalker",
+   "id": "Metadata/Items/Gems/SkillGemLightlessStalker",
+   "gemType": "Spell",
+   "tagString": "Minion, Persistent, Trigger, Duration",
+   "skill_def": "Data/Skills/other.lua:30709",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "The Watcher in the Dark",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/staff.lua:165",
+    "Data/Gems.lua:19502"
+   ],
+   "grantedEffectId": "LightlessStalkerPlayer",
+   "triggered": true
+  },
+  {
+   "name": "Spellslinger",
+   "id": "Metadata/Items/Gems/SkillGemSpellslinger",
+   "gemType": "Buff",
+   "tagString": "Persistent, Trigger, Invocation, Meta",
+   "skill_def": "Data/Skills/act_int.lua:21007",
+   "pob_flag": "fromItem",
+   "also": [
+    "Bloodmarked modifier ConquerorsAmuletSpellslinger1 (Data/ModBloodmarked.lua:13)"
+   ],
+   "source": "Dueling Wand (Wand)",
+   "bases": [
+    "Dueling Wand"
+   ],
+   "group": "base_implicit",
+   "evidence": [
+    "Data/Bases/wand.lua:141",
+    "Data/Gems.lua:19552"
+   ],
+   "grantedEffectId": "MetaSpellslingerPlayer",
+   "triggered": true
+  },
+  {
+   "name": "Crackling Palm",
+   "id": "Metadata/Items/Gems/SkillGemCracklingPalm",
+   "gemType": "Buff",
+   "tagString": "Attack, Persistent, AoE, Lightning",
+   "skill_def": "Data/Skills/act_int.lua:4311",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Thunderfist",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/gloves.lua:478",
+    "Data/Gems.lua:19605"
+   ],
+   "grantedEffectId": "CracklingPalmPlayer"
+  },
+  {
+   "name": "Future-Past",
+   "id": "Metadata/Items/Gems/SkillGemFuturePast",
+   "gemType": "Buff",
+   "tagString": "Persistent, Duration",
+   "skill_def": "Data/Skills/other.lua:7741",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Hinekora's Sight, Hinekora's Will",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/amulet.lua:53",
+    "Data/Gems.lua:19629"
+   ],
+   "grantedEffectId": "FuturePastPlayer"
+  },
+  {
+   "name": "Runic Tempering",
+   "id": "Metadata/Items/Gems/SkillGemRunicTempering",
+   "gemType": "Channelling",
+   "tagString": "",
+   "skill_def": "Data/Skills/other.lua:15575",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Serle's Grit",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/mace.lua:263",
+    "Data/Gems.lua:19649"
+   ],
+   "grantedEffectId": "RunicTemperingPlayer"
+  },
+  {
+   "name": "His Winnowing Flame",
+   "id": "Metadata/Items/Gems/SkillGemHisWinnowingFlame",
+   "gemType": "Spell",
+   "tagString": "Trigger, AoE, Fire, Payoff",
+   "skill_def": "Data/Skills/act_int.lua:13105",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "The Unborn Lich",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/quarterstaff.lua:151",
+    "Data/Gems.lua:19667"
+   ],
+   "grantedEffectId": "HisWinnowingFlamePlayer",
+   "triggered": true
+  },
+  {
+   "name": "His Foul Emergence",
+   "id": "Metadata/Items/Gems/SkillGemHisFoulEmergence",
+   "gemType": "Spell",
+   "tagString": "AoE, Physical, Chaos, Duration, Repeatable",
+   "skill_def": "Data/Skills/act_int.lua:12613",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "The Unborn Lich",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/quarterstaff.lua:147",
+    "Data/Gems.lua:19691"
+   ],
+   "grantedEffectId": "HisFoulEmergencePlayer"
+  },
+  {
+   "name": "Parry",
+   "id": "Metadata/Items/Gems/SkillGemParry",
+   "gemType": "Blocking",
+   "tagString": "Attack, Melee, AoE, Physical, Duration, Channelling",
+   "skill_def": "Data/Skills/other.lua:12831",
+   "pob_flag": "fromTree",
+   "also": [
+    "on uniques: Arvil's Wheel, Benevolence, Bloodbarrier, Bluetongue, Calgyra's Arc, Dunkelhalt, Elysium, Eyes of the Runefather, Feathered Fortress, Greentusk, Kaltenhalt, Merit of Service, Nocturne, Redbeak, Rondel de Ezo, Silverthorne, Stalwart Ode, Sunsplinter"
+   ],
+   "source": "108 Buckler/Dagger/One Hand Sword/Targe/Two Hand Sword bases",
+   "bases": [
+    "Aegis Buckler",
+    "Ancient Buckler",
+    "Array Buckler",
+    "Aureate Targe",
+    "Avian Targe",
+    "Balanced Longsword",
+    "Baroque Targe",
+    "Bladeguard Buckler",
+    "Broadsword",
+    "Carved Targe",
+    "Charred Shortsword",
+    "Chiseled Targe",
+    "Coiled Buckler",
+    "Commander Sword",
+    "Crescent Targe",
+    "Cutlass",
+    "Dark Blade",
+    "Desert Buckler",
+    "Edged Buckler",
+    "Falchion",
+    "Feathered Targe",
+    "Flourished Longsword",
+    "Fur-lined Targe",
+    "Golden Targe",
+    "Gothic Sword",
+    "Grand Targe",
+    "Gutspike Buckler",
+    "Hardwood Targe",
+    "Imperial Sword",
+    "Iron Buckler",
+    "Ironwood Targe",
+    "Jingling Buckler",
+    "Kalguuran Shortsword",
+    "Kopis",
+    "Laminate Buckler",
+    "Leather Buckler",
+    "Machete",
+    "Mammoth Targe",
+    "Mercenary Targe",
+    "Messer",
+    "Molten Shortsword",
+    "Mortuary Sword",
+    "Mosaic Targe",
+    "Oak Buckler",
+    "Ornate Buckler",
+    "Painted Buckler",
+    "Parrying Dagger",
+    "Pearl Buckler",
+    "Pelage Targe",
+    "Plated Buckler",
+    "Polished Targe",
+    "Ridged Buckler",
+    "Ringed Buckler",
+    "Runeforged Aegis Buckler",
+    "Runeforged Ancient Buckler",
+    "Runeforged Array Buckler",
+    "Runeforged Aureate Targe",
+    "Runeforged Avian Targe",
+    "Runeforged Baroque Targe",
+    "Runeforged Bladeguard Buckler",
+    "Runeforged Carved Targe",
+    "Runeforged Chiseled Targe",
+    "Runeforged Crescent Targe",
+    "Runeforged Desert Buckler",
+    "Runeforged Edged Buckler",
+    "Runeforged Feathered Targe",
+    "Runeforged Golden Targe",
+    "Runeforged Grand Targe",
+    "Runeforged Gutspike Buckler",
+    "Runeforged Hardwood Targe",
+    "Runeforged Iron Buckler",
+    "Runeforged Jingling Buckler",
+    "Runeforged Laminate Buckler",
+    "Runeforged Leather Buckler",
+    "Runeforged Mammoth Targe",
+    "Runeforged Mosaic Targe",
+    "Runeforged Ornate Buckler",
+    "Runeforged Pearl Buckler",
+    "Runeforged Pelage Targe",
+    "Runeforged Plated Buckler",
+    "Runeforged Polished Targe",
+    "Runeforged Ridged Buckler",
+    "Runeforged Ringed Buckler",
+    "Runeforged Sanctuary Sword",
+    "Runeforged Shortsword",
+    "Runeforged Soaring Targe",
+    "Runeforged Spiked Buckler",
+    "Runeforged Spikeward Buckler",
+    "Runeforged Stone Targe",
+    "Runeforged Stratified Targe",
+    "Runeforged Studded Targe",
+    "Runeforged Wooden Buckler",
+    "Runic Shortsword",
+    "Sabre",
+    "Sanctuary Sword",
+    "Scimitar",
+    "Shortsword",
+    "Sickle Sword",
+    "Slaughter Blade",
+    "Soaring Targe",
+    "Spiked Buckler",
+    "Spikeward Buckler",
+    "Stone Targe",
+    "Stratified Targe",
+    "Studded Targe",
+    "Treasured Blade",
+    "Vampiric Sword",
+    "Wooden Buckler"
+   ],
+   "group": "base_implicit",
+   "evidence": [
+    "Data/Bases/buckler.lua:13",
+    "Data/Gems.lua:17557"
+   ],
+   "grantedEffectId": "ParryPlayer"
+  },
+  {
+   "name": "Parry",
+   "id": "Metadata/Items/Gems/SkillGemParrySword",
+   "gemType": "Blocking",
+   "tagString": "Attack, Sword, Melee, AoE, Physical, Duration, Channelling",
+   "skill_def": "Data/Skills/other.lua:32270",
+   "pob_flag": "fromItem",
+   "also": [
+    "on uniques: Arvil's Wheel, Benevolence, Bloodbarrier, Bluetongue, Calgyra's Arc, Dunkelhalt, Elysium, Eyes of the Runefather, Feathered Fortress, Greentusk, Kaltenhalt, Merit of Service, Nocturne, Redbeak, Rondel de Ezo, Silverthorne, Stalwart Ode, Sunsplinter"
+   ],
+   "source": "weapon-implicit Parry variant (SwordImplicitDisplayOffHandParry1); bases: 108 Buckler/Dagger/One Hand Sword/Targe/Two Hand Sword bases",
+   "bases": [
+    "Aegis Buckler",
+    "Ancient Buckler",
+    "Array Buckler",
+    "Aureate Targe",
+    "Avian Targe",
+    "Balanced Longsword",
+    "Baroque Targe",
+    "Bladeguard Buckler",
+    "Broadsword",
+    "Carved Targe",
+    "Charred Shortsword",
+    "Chiseled Targe",
+    "Coiled Buckler",
+    "Commander Sword",
+    "Crescent Targe",
+    "Cutlass",
+    "Dark Blade",
+    "Desert Buckler",
+    "Edged Buckler",
+    "Falchion",
+    "Feathered Targe",
+    "Flourished Longsword",
+    "Fur-lined Targe",
+    "Golden Targe",
+    "Gothic Sword",
+    "Grand Targe",
+    "Gutspike Buckler",
+    "Hardwood Targe",
+    "Imperial Sword",
+    "Iron Buckler",
+    "Ironwood Targe",
+    "Jingling Buckler",
+    "Kalguuran Shortsword",
+    "Kopis",
+    "Laminate Buckler",
+    "Leather Buckler",
+    "Machete",
+    "Mammoth Targe",
+    "Mercenary Targe",
+    "Messer",
+    "Molten Shortsword",
+    "Mortuary Sword",
+    "Mosaic Targe",
+    "Oak Buckler",
+    "Ornate Buckler",
+    "Painted Buckler",
+    "Parrying Dagger",
+    "Pearl Buckler",
+    "Pelage Targe",
+    "Plated Buckler",
+    "Polished Targe",
+    "Ridged Buckler",
+    "Ringed Buckler",
+    "Runeforged Aegis Buckler",
+    "Runeforged Ancient Buckler",
+    "Runeforged Array Buckler",
+    "Runeforged Aureate Targe",
+    "Runeforged Avian Targe",
+    "Runeforged Baroque Targe",
+    "Runeforged Bladeguard Buckler",
+    "Runeforged Carved Targe",
+    "Runeforged Chiseled Targe",
+    "Runeforged Crescent Targe",
+    "Runeforged Desert Buckler",
+    "Runeforged Edged Buckler",
+    "Runeforged Feathered Targe",
+    "Runeforged Golden Targe",
+    "Runeforged Grand Targe",
+    "Runeforged Gutspike Buckler",
+    "Runeforged Hardwood Targe",
+    "Runeforged Iron Buckler",
+    "Runeforged Jingling Buckler",
+    "Runeforged Laminate Buckler",
+    "Runeforged Leather Buckler",
+    "Runeforged Mammoth Targe",
+    "Runeforged Mosaic Targe",
+    "Runeforged Ornate Buckler",
+    "Runeforged Pearl Buckler",
+    "Runeforged Pelage Targe",
+    "Runeforged Plated Buckler",
+    "Runeforged Polished Targe",
+    "Runeforged Ridged Buckler",
+    "Runeforged Ringed Buckler",
+    "Runeforged Sanctuary Sword",
+    "Runeforged Shortsword",
+    "Runeforged Soaring Targe",
+    "Runeforged Spiked Buckler",
+    "Runeforged Spikeward Buckler",
+    "Runeforged Stone Targe",
+    "Runeforged Stratified Targe",
+    "Runeforged Studded Targe",
+    "Runeforged Wooden Buckler",
+    "Runic Shortsword",
+    "Sabre",
+    "Sanctuary Sword",
+    "Scimitar",
+    "Shortsword",
+    "Sickle Sword",
+    "Slaughter Blade",
+    "Soaring Targe",
+    "Spiked Buckler",
+    "Spikeward Buckler",
+    "Stone Targe",
+    "Stratified Targe",
+    "Studded Targe",
+    "Treasured Blade",
+    "Vampiric Sword",
+    "Wooden Buckler"
+   ],
+   "group": "base_implicit",
+   "evidence": [
+    "Data/Bases/buckler.lua:13",
+    "Data/Gems.lua:17584"
+   ],
+   "grantedEffectId": "ParrySwordPlayer"
+  },
+  {
+   "name": "Tamed Companion",
+   "id": "Metadata/Items/Gems/SkillGemSummonBeast",
+   "gemType": "Minion",
+   "tagString": "Companion, Persistent",
+   "skill_def": "Data/Skills/act_dex.lua:866",
+   "pob_flag": "none",
+   "also": [],
+   "group": "gem_like_no_source_in_pob",
+   "evidence": [
+    "Data/Skills/act_dex.lua:866",
+    "Data/Gems.lua:17691"
+   ],
+   "grantedEffectId": "SummonBeastPlayer",
+   "source": "not fromItem/fromTree/hidden: PoB lists it with ordinary gems (Data/Uniques/Special/Generated.lua:93-99); weaponRequirements=None"
+  },
+  {
+   "name": "Cast on Charm Use",
+   "id": "Metadata/Items/Gems/SkillGemCastOnCharmUse",
+   "gemType": "Buff",
+   "tagString": "Persistent, Trigger, Meta",
+   "skill_def": "Data/Skills/other.lua:3412",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Bijouborne",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/belt.lua:24",
+    "Data/Gems.lua:17712"
+   ],
+   "grantedEffectId": "MetaCastOnCharmUsePlayer",
+   "triggered": true
+  },
+  {
+   "name": "Elemental Surge",
+   "id": "Metadata/Items/Gems/SkillGemAscendancyTriggerElementalSurge",
+   "gemType": "Attack",
+   "tagString": "Trigger, AoE, Lightning, Cold, Fire, Duration",
+   "skill_def": "Data/Skills/other.lua:5500",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Amazon / Elemental Surge",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:48732",
+    "Data/Gems.lua:17786"
+   ],
+   "grantedEffectId": "AmazonTriggerElementalSurgePlayer",
+   "triggered": true
+  },
+  {
+   "name": "Chaotic Surge",
+   "id": "Metadata/Items/Gems/SkillGemChaosSpearTriggerChaosSurge",
+   "gemType": "Attack",
+   "tagString": "Trigger, AoE, Chaos, Duration",
+   "skill_def": "Data/Skills/other.lua:3678",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Spire of Ire",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/spear.lua:121",
+    "Data/Gems.lua:17812"
+   ],
+   "grantedEffectId": "ChaosSpearTriggerChaosSurgePlayer",
+   "triggered": true
+  },
+  {
+   "name": "Thundergod's Wrath",
+   "id": "Metadata/Items/Gems/SkillGemCastLightningSpellOnHit",
+   "gemType": "Buff",
+   "tagString": "Persistent, Trigger, Lightning, Meta",
+   "skill_def": "Data/Skills/act_str.lua:19341",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Mjölner",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/mace.lua:64",
+    "Data/Gems.lua:17834"
+   ],
+   "grantedEffectId": "MetaCastLightningSpellOnHitPlayer",
+   "triggered": true
+  },
+  {
+   "name": "Gemini Surge",
+   "id": "Metadata/Items/Gems/SkillGemGeminiSurge",
+   "gemType": "Attack",
+   "tagString": "Trigger, AoE, Cold, Fire, Duration",
+   "skill_def": "Data/Skills/act_str.lua:6997",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Double Vision",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/crossbow.lua:25",
+    "Data/Gems.lua:17880"
+   ],
+   "grantedEffectId": "GeminiSurgePlayer",
+   "triggered": true
+  },
+  {
+   "name": "Bursting Fen Toad",
+   "id": "Metadata/Items/Gems/SkillGemExplodingPoisonToad",
+   "gemType": "Attack",
+   "tagString": "Trigger, AoE, Physical, Chaos",
+   "skill_def": "Data/Skills/other.lua:3058",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Murkshaft",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/quiver.lua:91",
+    "Data/Gems.lua:17931"
+   ],
+   "grantedEffectId": "ExplodingPoisonToadPlayer",
+   "triggered": true
+  },
+  {
+   "name": "Sigil of Power",
+   "id": "Metadata/Items/Gems/SkillGemSigilOfPower",
+   "gemType": "Spell",
+   "tagString": "AoE, Duration, Staged",
+   "skill_def": "Data/Skills/act_int.lua:18157",
+   "pob_flag": "fromItem",
+   "also": [
+    "on uniques: Sire of Shards, The Burden of Shadows",
+    "Bloodmarked modifier ConquerorsAmuletSigilOfPower1 (Data/ModBloodmarked.lua:14)"
+   ],
+   "source": "Chiming Staff (Staff)",
+   "bases": [
+    "Chiming Staff"
+   ],
+   "group": "base_implicit",
+   "evidence": [
+    "Data/Bases/staff.lua:61",
+    "Data/Gems.lua:3644"
+   ],
+   "grantedEffectId": "SigilOfPowerPlayer"
+  },
+  {
+   "name": "Rite of Restoration",
+   "id": "Metadata/Items/Gems/SkillGemSigilOfLife",
+   "gemType": "Spell",
+   "tagString": "AoE, Duration, Staged",
+   "skill_def": "Data/Skills/other.lua:14835",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Reverie",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/body.lua:768",
+    "Data/Gems.lua:3666"
+   ],
+   "grantedEffectId": "SacredGroundPlayer"
+  },
+  {
+   "name": "Exsanguinate",
+   "id": "Metadata/Items/Gems/SkillGemExsanguinate",
+   "gemType": "Spell",
+   "tagString": "Physical, Chaining, Repeatable",
+   "skill_def": "Data/Skills/act_int.lua:7253",
+   "pob_flag": "fromItem",
+   "also": [
+    "ascendancy: Blood Mage / Blood Barbs (TreeData/1_0/tree.lua:91543)"
+   ],
+   "source": "Offering Wand (Wand)",
+   "bases": [
+    "Offering Wand"
+   ],
+   "group": "base_implicit",
+   "evidence": [
+    "Data/Bases/wand.lua:81",
+    "Data/Gems.lua:3758"
+   ],
+   "grantedEffectId": "ExsanguinatePlayer"
+  },
+  {
+   "name": "Reap",
+   "id": "Metadata/Items/Gems/SkillGemReap",
+   "gemType": "Spell",
+   "tagString": "AoE, Physical, Duration",
+   "skill_def": "Data/Skills/act_int.lua:17426",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Reaping Staff (Staff)",
+   "bases": [
+    "Reaping Staff"
+   ],
+   "group": "base_implicit",
+   "evidence": [
+    "Data/Bases/staff.lua:81",
+    "Data/Gems.lua:3779"
+   ],
+   "grantedEffectId": "ReapPlayer"
+  },
+  {
+   "name": "Decompose",
+   "id": "Metadata/Items/Gems/SkillGemCorpsewadeCorpseCloud",
+   "gemType": "Spell",
+   "tagString": "Trigger, AoE, Fire, Chaos, Duration",
+   "skill_def": "Data/Skills/act_int.lua:5203",
+   "pob_flag": "fromItem",
+   "also": [
+    "on uniques: Corpsewade, Cursecarver",
+    "Bloodmarked modifier ConquerorsBootsDecompose1 (Data/ModBloodmarked.lua:54)"
+   ],
+   "source": "Corpsewade (Data/Uniques: the triggered version, not the wand's own)",
+   "bases": [
+    "Acrid Wand"
+   ],
+   "group": "unique_item",
+   "evidence": [
+    "Data/Bases/wand.lua:71",
+    "Data/Gems.lua:11883"
+   ],
+   "grantedEffectId": "CorpsewadeCorpseCloudPlayer",
+   "triggered": true
+  },
+  {
+   "name": "Cast on Block",
+   "id": "Metadata/Items/Gems/SkillGemCastOnBlock",
+   "gemType": "Buff",
+   "tagString": "Persistent, Trigger, Meta",
+   "skill_def": "Data/Skills/act_str.lua:2262",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Svalinn",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/towershield.lua:113",
+    "Data/Gems.lua:13567"
+   ],
+   "grantedEffectId": "MetaCastOnBlockPlayer",
+   "triggered": true
+  },
+  {
+   "name": "Reflection",
+   "id": "Metadata/Items/Gems/SkillGemReflection",
+   "gemType": "Spell",
+   "tagString": "Sword",
+   "skill_def": "Data/Skills/other.lua:42770",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "mod/item id UniqueReflectionSkill1",
+   "group": "unique_item_not_named_in_pob",
+   "evidence": [
+    "Data/Skills/other.lua:42770",
+    "Data/Gems.lua:26938"
+   ],
+   "grantedEffectId": "ReflectionPlayer",
+   "poe2db_lead": {
+    "item": "Echo of Kalandra",
+    "url": "https://poe2db.tw/us/Reflection",
+    "note": "lead only; item not in PoB Uniques (HEAD or FETCH_HEAD)"
+   }
+  },
+  {
+   "name": "Voltaic Barrier",
+   "id": "Metadata/Items/Gems/SkillGemVoltaicBarrier",
+   "gemType": "Attack",
+   "tagString": "Trigger, AoE, Lightning, Duration, Chaining",
+   "skill_def": "Data/Skills/other.lua:20908",
+   "pob_flag": "none",
+   "also": [],
+   "group": "runic_ward_skill_source_not_in_pob",
+   "evidence": [
+    "Data/Skills/other.lua:20908",
+    "Data/Gems.lua:22500"
+   ],
+   "grantedEffectId": "VoltaicBarrierPlayer",
+   "triggered": true,
+   "source": "costs/uses Runic Ward; icon ExpeditionCracklingBarrier.dds"
+  },
+  {
+   "name": "Galvanic Field",
+   "id": "Metadata/Items/Gems/SkillGemGalvanicField",
+   "gemType": "Buff",
+   "tagString": "Spell, AoE, Sustained, Lightning, Duration, Chaining, Orb",
+   "skill_def": "Data/Skills/act_int.lua:10773",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Galvanic Wand (Wand)",
+   "bases": [
+    "Galvanic Wand"
+   ],
+   "group": "base_implicit",
+   "evidence": [
+    "Data/Bases/wand.lua:61",
+    "Data/Gems.lua:4062"
+   ],
+   "grantedEffectId": "GalvanicFieldBuffPlayer"
+  },
+  {
+   "name": "Sanguine Revelry",
+   "id": "Metadata/Items/Gems/SkillGemSanguineRevelry",
+   "gemType": "Buff",
+   "tagString": "Persistent, Remnant",
+   "skill_def": "Data/Skills/other.lua:15940",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Spiteful Floret",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/talisman.lua:57",
+    "Data/Gems.lua:7133"
+   ],
+   "grantedEffectId": "SanguineRevelryPlayer"
+  },
+  {
+   "name": "Moonbeams",
+   "id": "Metadata/Items/Gems/SkillGemTriggeredMoonbeamFromPowerCharge",
+   "gemType": "Attack",
+   "tagString": "Trigger, AoE, Cold",
+   "skill_def": "Data/Skills/other.lua:31761",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "ConquerorsGrantsSpendPowerChargeToTriggerMoonbeamOnHit1",
+   "group": "bloodmarked_modifier",
+   "evidence": [
+    "Data/ModBloodmarked.lua:74",
+    "Data/Skills/other.lua:31761",
+    "Data/Gems.lua:26856"
+   ],
+   "grantedEffectId": "TriggeredMoonbeamFromPowerChargePlayer",
+   "triggered": true
+  },
+  {
+   "name": "Explosive Transmutation",
+   "id": "Metadata/Items/Gems/SkillGemExplosiveTransmutation",
+   "gemType": "Buff",
+   "tagString": "Spell, Persistent, Trigger, AoE, Physical, Lightning, Cold, Fire, Chaos",
+   "skill_def": "Data/Skills/other.lua:6226",
+   "pob_flag": "none",
+   "also": [],
+   "group": "runic_ward_skill_source_not_in_pob",
+   "evidence": [
+    "Data/Skills/other.lua:6226",
+    "Data/Gems.lua:22562"
+   ],
+   "grantedEffectId": "ExplosiveTransmutationPlayer",
+   "triggered": true,
+   "source": "costs/uses Runic Ward; icon ExpeditionExplosiveTransmutation.dds"
+  },
+  {
+   "name": "Freezing Shards",
+   "id": "Metadata/Items/Gems/SkillGemFreezingShards",
+   "gemType": "Spell",
+   "tagString": "Projectile, Cold, Repeatable",
+   "skill_def": "Data/Skills/act_int.lua:9438",
+   "pob_flag": "fromItem",
+   "also": [
+    "on uniques: Taryn's Shiver"
+   ],
+   "source": "Gelid Staff (Staff)",
+   "bases": [
+    "Gelid Staff"
+   ],
+   "group": "base_implicit",
+   "evidence": [
+    "Data/Bases/staff.lua:21",
+    "Data/Gems.lua:7208"
+   ],
+   "grantedEffectId": "FreezingShardsPlayer"
+  },
+  {
+   "name": "Smash to Smithereens",
+   "id": "Metadata/Items/Gems/SkillGemSmashToSmithereens",
+   "gemType": "Attack",
+   "tagString": "Trigger, AoE, Fire",
+   "skill_def": "Data/Skills/other.lua:16894",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "",
+   "group": "item_granted_source_not_in_pob",
+   "evidence": [
+    "Data/Skills/other.lua:16894",
+    "Data/Gems.lua:22632"
+   ],
+   "grantedEffectId": "SmashToSmithereensPlayer",
+   "triggered": true,
+   "poe2db_lead": {
+    "item": "Facebreaker",
+    "url": "https://poe2db.tw/us/Smash_to_Smithereens",
+    "note": "lead only; PoB holds the unique but not this grant"
+   }
+  },
+  {
+   "name": "Shard of Winter",
+   "id": "Metadata/Items/Gems/SkillGemShardOfWinter",
+   "gemType": "Spell",
+   "tagString": "Trigger, Projectile, AoE, Cold, Duration, Repeatable, Fragment",
+   "skill_def": "Data/Skills/act_int.lua:30843",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Frigid Wand (Wand)",
+   "bases": [
+    "Frigid Wand"
+   ],
+   "group": "base_implicit",
+   "evidence": [
+    "Data/Bases/wand.lua:91",
+    "Data/Gems.lua:7230"
+   ],
+   "grantedEffectId": "ShardOfWinterPlayer",
+   "triggered": true
+  },
+  {
+   "name": "Mountain's Wake",
+   "id": "Metadata/Items/Gems/SkillGemMountainsWake",
+   "gemType": "Attack",
+   "tagString": "Trigger, Melee, Slam, AoE, Physical",
+   "skill_def": "Data/Skills/other.lua:31885",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Kaom's Roots",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/boots.lua:47",
+    "Data/Gems.lua:22724"
+   ],
+   "grantedEffectId": "TriggeredMountainsWakePlayer",
+   "triggered": true
+  },
+  {
+   "name": "Arohongui's Bloodmoon",
+   "id": "Metadata/Items/Gems/SkillGemArohonguiBloodMoon",
+   "gemType": "Spell",
+   "tagString": "Trigger, Projectile, AoE, Physical, Cold, Duration, Repeatable, Fragment",
+   "skill_def": "Data/Skills/act_int.lua:24156",
+   "pob_flag": "none",
+   "also": [],
+   "source": "Shattered Moon",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/wand.lua:135",
+    "Data/Gems.lua:7257"
+   ],
+   "grantedEffectId": "ArohonguiBloodMoonPlayer",
+   "triggered": true
+  },
+  {
+   "name": "Thunderous Impact",
+   "id": "Metadata/Items/Gems/SkillGemThunderousImpact",
+   "gemType": "Attack",
+   "tagString": "Trigger, Melee, Slam, AoE, Lightning, Duration",
+   "skill_def": "Data/Skills/other.lua:43509",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Thunderstep",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/boots.lua:150",
+    "Data/Gems.lua:22858"
+   ],
+   "grantedEffectId": "TriggeredThunderousImpactPlayer",
+   "triggered": true
+  },
+  {
+   "name": "Tear Through Reality",
+   "id": "Metadata/Items/Gems/SkillGemTearThroughReality",
+   "gemType": "Attack",
+   "tagString": "Sword, Melee, AoE, Fire, Chaos, Duration",
+   "skill_def": "Data/Skills/other.lua:39380",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Benevolence",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/sword.lua:11",
+    "Data/Gems.lua:22961"
+   ],
+   "grantedEffectId": "TearThroughRealityPlayer"
+  },
+  {
+   "name": "Bolstered Bulwark",
+   "id": "Metadata/Items/Gems/SkillGemCommandSquireShieldWall",
+   "gemType": "Command",
+   "tagString": "AoE",
+   "skill_def": "Data/Skills/other.lua:40928",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "AscendancyDuelist2Notable3",
+   "group": "ascendancy_passive_absent_from_tree",
+   "evidence": [
+    "Data/Skills/other.lua:40928",
+    "Data/Gems.lua:23029"
+   ],
+   "grantedEffectId": "CommandSquireShieldWallPlayer"
+  },
+  {
+   "name": "Radiance",
+   "id": "Metadata/Items/Gems/SkillGemRadiance",
+   "gemType": "Buff",
+   "tagString": "Persistent, AoE, Fire",
+   "skill_def": "Data/Skills/other.lua:33432",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Radiant Grief",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/helmet.lua:200",
+    "Data/Gems.lua:23207"
+   ],
+   "grantedEffectId": "RadiancePlayer"
+  },
+  {
+   "name": "Assassin's Mark",
+   "id": "Metadata/Items/Gems/SkillGemAssassinsMark",
+   "gemType": "Mark",
+   "tagString": "Duration",
+   "skill_def": "Data/Skills/other.lua:22187",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Assassin / Marked for Death",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:77847",
+    "Data/Gems.lua:26631"
+   ],
+   "grantedEffectId": "AssassinsMarkPlayer"
+  },
+  {
+   "name": "Decompose",
+   "id": "Metadata/Items/Gems/SkillGemCorpseCloud",
+   "gemType": "Spell",
+   "tagString": "AoE, Fire, Chaos, Duration",
+   "skill_def": "Data/Skills/act_int.lua:4988",
+   "pob_flag": "fromItem",
+   "also": [
+    "on uniques: Corpsewade, Cursecarver",
+    "Bloodmarked modifier ConquerorsBootsDecompose1 (Data/ModBloodmarked.lua:54)"
+   ],
+   "source": "Acrid Wand (Wand)",
+   "bases": [
+    "Acrid Wand"
+   ],
+   "group": "base_implicit",
+   "evidence": [
+    "Data/Bases/wand.lua:71",
+    "Data/Gems.lua:7358"
+   ],
+   "grantedEffectId": "CorpseCloudPlayer"
+  },
+  {
+   "name": "Tempest of the Snowy Peaks",
+   "id": "Metadata/Items/Gems/SkillGemMutewindTempest",
+   "gemType": "Attack",
+   "tagString": "Trigger, Melee, AoE, Cold, Duration",
+   "skill_def": "Data/Skills/other.lua:43149",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Master at Arms / Lessons in War",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:32169",
+    "Data/Gems.lua:26367"
+   ],
+   "grantedEffectId": "MutewindTempestPlayer",
+   "triggered": true
+  },
+  {
+   "name": "Cadigan's Masterwork",
+   "id": "Metadata/Items/Gems/SkillGemCadigansMasterwork",
+   "gemType": "Buff",
+   "tagString": "Persistent",
+   "skill_def": "Data/Skills/other.lua:24013",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Infiltrator / The Grand Heist",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:130018",
+    "Data/Gems.lua:26348"
+   ],
+   "grantedEffectId": "CadigansMasterworkPlayer"
+  },
+  {
+   "name": "Curtain Call",
+   "id": "Metadata/Items/Gems/SkillGemCurtainCall",
+   "gemType": "Spell",
+   "tagString": "Trigger, AoE, Duration",
+   "skill_def": "Data/Skills/other.lua:25432",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Fidelio",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/helmet.lua:563",
+    "Data/Gems.lua:26306"
+   ],
+   "grantedEffectId": "CurtainCallPlayer",
+   "triggered": true
+  },
+  {
+   "name": "Maligaro's Extraction",
+   "id": "Metadata/Items/Gems/SkillGemMaligarosPerfection",
+   "gemType": "Attack",
+   "tagString": "Projectile, AoE, Physical, Channelling",
+   "skill_def": "Data/Skills/other.lua:31281",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "mod/item id Metadata/Items/MaligarosPerfectionArm",
+   "group": "unique_item_not_named_in_pob",
+   "evidence": [
+    "Data/Skills/other.lua:31281",
+    "Data/Gems.lua:26282"
+   ],
+   "grantedEffectId": "MaligarosPerfectionPlayer"
+  },
+  {
+   "name": "Dead Ringer",
+   "id": "Metadata/Items/Gems/SkillGemDeadRinger",
+   "gemType": "Minion",
+   "tagString": "Companion, Persistent, Undead, Meta",
+   "skill_def": "Data/Skills/act_int.lua:26690",
+   "pob_flag": "none",
+   "also": [],
+   "group": "gem_like_no_source_in_pob",
+   "evidence": [
+    "Data/Skills/act_int.lua:26690",
+    "Data/Gems.lua:26258"
+   ],
+   "grantedEffectId": "DeadRingerPlayer",
+   "source": "not fromItem/fromTree/hidden: PoB lists it with ordinary gems (Data/Uniques/Special/Generated.lua:93-99); weaponRequirements=None",
+   "poe2db_lead": {
+    "item": "Graveturn Bell (version history line: \"New Unique item: Graveturn Bell. (previously Dead Ringer)\")",
+    "url": "https://poe2db.tw/us/Dead_Ringer",
+    "note": "lead only; item not in PoB Uniques (HEAD or FETCH_HEAD)"
+   }
+  },
+  {
+   "name": "Forge of the Molten One",
+   "id": "Metadata/Items/Gems/SkillGemRedbladeForge",
+   "gemType": "Attack",
+   "tagString": "Trigger, Melee, AoE, Fire, Duration",
+   "skill_def": "Data/Skills/other.lua:41879",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Master at Arms / Lessons in War",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:32161",
+    "Data/Gems.lua:26120"
+   ],
+   "grantedEffectId": "RedbladeForgePlayer",
+   "triggered": true
+  },
+  {
+   "name": "Redirection",
+   "id": "Metadata/Items/Gems/SkillGemRedirection",
+   "gemType": "Blocking",
+   "tagString": "Attack, Melee, AoE, Physical, Duration, Channelling",
+   "skill_def": "Data/Skills/other.lua:42631",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "mod/item id UniqueGrantsRedirection1",
+   "group": "unique_item_not_named_in_pob",
+   "evidence": [
+    "Data/Skills/other.lua:42631",
+    "Data/Gems.lua:25969"
+   ],
+   "grantedEffectId": "RedirectionPlayer"
+  },
+  {
+   "name": "Blood Sacrifice",
+   "id": "Metadata/Items/Gems/SkillGemBloodSacrifice",
+   "gemType": "Buff",
+   "tagString": "Duration",
+   "skill_def": "Data/Skills/other.lua:23089",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Viper's Pledge",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/dagger.lua:31",
+    "Data/Gems.lua:25950"
+   ],
+   "grantedEffectId": "BloodSacrificePlayer"
+  },
+  {
+   "name": "Graven Stakes",
+   "id": "Metadata/Items/Gems/SkillGemGravenStakes",
+   "gemType": "Attack",
+   "tagString": "Ammunition, Projectile, AoE, Physical",
+   "skill_def": "Data/Skills/other.lua:30945",
+   "pob_flag": "fromItem",
+   "also": [],
+   "granted_under_name": "Load Graven Stakes",
+   "source": "Penance",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/crossbow.lua:65",
+    "Data/Gems.lua:25925"
+   ],
+   "grantedEffectId": "GravenStakesAmmoPlayer"
+  },
+  {
+   "name": "Detonate Minion",
+   "id": "Metadata/Items/Gems/SkillGemDetonateMinion",
+   "gemType": "Attack",
+   "tagString": "AoE, Fire, Detonator",
+   "skill_def": "Data/Skills/minion.lua:822",
+   "pob_flag": "none",
+   "also": [],
+   "group": "minion_own_skill",
+   "evidence": [
+    "Data/Skills/minion.lua:822",
+    "Data/Gems.lua:7742"
+   ],
+   "grantedEffectId": "DestructiveLinkSkeletonBombadierMinion"
+  },
+  {
+   "name": "Bastion of Light",
+   "id": "Metadata/Items/Gems/SkillGemBastionOfLight",
+   "gemType": "Buff",
+   "tagString": "Persistent, AoE, Duration",
+   "skill_def": "Data/Skills/other.lua:40305",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Obern's Bastion",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/boots.lua:267",
+    "Data/Gems.lua:25574"
+   ],
+   "grantedEffectId": "BastionOfLightPlayer"
+  },
+  {
+   "name": "Chargedflame",
+   "id": "Metadata/Items/Gems/SkillGemBlueflameBracersChargedflame",
+   "gemType": "Attack",
+   "tagString": "Buff, Persistent, Trigger, AoE, Lightning, Fire",
+   "skill_def": "Data/Skills/other.lua:24130",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "mod/item id HandWrapsUniqueGrantsChargedflame1",
+   "group": "unique_item_not_named_in_pob",
+   "evidence": [
+    "Data/Skills/other.lua:24130",
+    "Data/Gems.lua:25454"
+   ],
+   "grantedEffectId": "ChargedflameReservationPlayer",
+   "triggered": true
+  },
+  {
+   "name": "Shadowstep",
+   "id": "Metadata/Items/Gems/SkillGemShadowstepReservation",
+   "gemType": "Buff",
+   "tagString": "Spell, Duration, Travel",
+   "skill_def": "Data/Skills/other.lua:34702",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Nightwalker",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/boots.lua:340",
+    "Data/Gems.lua:25212"
+   ],
+   "grantedEffectId": "ShadowstepPlayer"
+  },
+  {
+   "name": "Batwing Brume",
+   "id": "Metadata/Items/Gems/SkillGemBatwingBrume",
+   "gemType": "Attack",
+   "tagString": "Melee, AoE, Sustained, Physical, Duration, Storm",
+   "skill_def": "Data/Skills/other.lua:22315",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Belmund's Bane",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/dagger.lua:10",
+    "Data/Gems.lua:25085"
+   ],
+   "grantedEffectId": "BatwingBrumePlayer"
+  },
+  {
+   "name": "Feasting Blade",
+   "id": "Metadata/Items/Gems/SkillGemBloodHarvestReservation",
+   "gemType": "Buff",
+   "tagString": "Persistent, Physical, Duration",
+   "skill_def": "Data/Skills/other.lua:27013",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Sable Edge",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/sword.lua:140",
+    "Data/Gems.lua:25039"
+   ],
+   "grantedEffectId": "BloodHarvestReservationPlayer"
+  },
+  {
+   "name": "Werewolf Pack",
+   "id": "Metadata/Items/Gems/SkillGemWerewolfPack",
+   "gemType": "Minion",
+   "tagString": "Companion, Persistent, Physical, Pack",
+   "skill_def": "Data/Skills/other.lua:43641",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Alpha's Howl",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/helmet.lua:112",
+    "Data/Gems.lua:24992"
+   ],
+   "grantedEffectId": "WerewolfPackPlayer"
+  },
+  {
+   "name": "Spirit of Ngamahu",
+   "id": "Metadata/Items/Gems/SkillGemSummonSpiritOfNgamahu",
+   "gemType": "Spell",
+   "tagString": "Buff, Persistent, AoE, Fire, Duration",
+   "skill_def": "Data/Skills/other.lua:35902",
+   "pob_flag": "fromItem",
+   "also": [],
+   "granted_under_name": "Spirits of Ngamahu",
+   "source": "Ashcaller",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/wand.lua:24",
+    "Data/Gems.lua:24875"
+   ],
+   "grantedEffectId": "SummonSpiritOfNgamahuPlayer"
+  },
+  {
+   "name": "Eternal Screams",
+   "id": "Metadata/Items/Gems/SkillGemEternalScreams",
+   "gemType": "Spell",
+   "tagString": "Trigger, Physical, Duration",
+   "skill_def": "Data/Skills/other.lua:41751",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Screamcatcher",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/staff.lua:38",
+    "Data/Gems.lua:24783"
+   ],
+   "grantedEffectId": "EternalScreamsPlayer",
+   "triggered": true
+  },
+  {
+   "name": "Conduit",
+   "id": "Metadata/Items/Gems/SkillGemTrapConduit",
+   "gemType": "Attack",
+   "tagString": "Trigger, AoE, Lightning, Chaining",
+   "skill_def": "Data/Skills/other.lua:24780",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Conduit Trap, Voltaic Trap (Trap)",
+   "bases": [
+    "Conduit Trap",
+    "Voltaic Trap"
+   ],
+   "group": "base_implicit",
+   "evidence": [
+    "Data/Bases/traptool.lua:88",
+    "Data/Gems.lua:24603"
+   ],
+   "grantedEffectId": "TrapConduitBeamPlayer",
+   "triggered": true
+  },
+  {
+   "name": "Release Toxins",
+   "id": "Metadata/Items/Gems/SkillGemReleaseToxins",
+   "gemType": "Attack",
+   "tagString": "Trigger, AoE, Fire, Chaos, Duration",
+   "skill_def": "Data/Skills/other.lua:33568",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Amphora Trap, Urn Trap (Trap)",
+   "bases": [
+    "Amphora Trap",
+    "Urn Trap"
+   ],
+   "group": "base_implicit",
+   "evidence": [
+    "Data/Bases/traptool.lua:44",
+    "Data/Gems.lua:24579"
+   ],
+   "grantedEffectId": "ReleaseToxinsPlayer",
+   "triggered": true
+  },
+  {
+   "name": "Shrapnel Trap",
+   "id": "Metadata/Items/Gems/SkillGemShrapnelTrap",
+   "gemType": "Attack",
+   "tagString": "Trigger, Trap, AoE, Hazard",
+   "skill_def": "Data/Skills/other.lua:34822",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "22 Trap bases",
+   "bases": [
+    "Amphora Trap",
+    "Arsonist's Trap",
+    "Basket Trap",
+    "Bladed Trap",
+    "Brazier Trap",
+    "Clamping Trap",
+    "Clay Trap",
+    "Clockwork Trap",
+    "Conduit Trap",
+    "Heavy Trap",
+    "Hook Trap",
+    "Jaw Trap",
+    "Lead Trap",
+    "Lethal Trap",
+    "Masterwork Trap",
+    "Mechanised Trap",
+    "Medallion Trap",
+    "Refined Trap",
+    "Snare Trap",
+    "Spike Trap",
+    "Urn Trap",
+    "Voltaic Trap"
+   ],
+   "group": "base_implicit",
+   "evidence": [
+    "Data/Bases/traptool.lua:11",
+    "Data/Gems.lua:24526"
+   ],
+   "grantedEffectId": "ShrapnelTrapThrowPlayer",
+   "triggered": true
+  },
+  {
+   "name": "Kalguuran Standard",
+   "id": "Metadata/Items/Gems/SkillGemCulturalBannerKalguur",
+   "gemType": "Attack",
+   "tagString": "Buff, Persistent, Trigger, AoE, Lightning, Duration, Hazard",
+   "skill_def": "Data/Skills/other.lua:29373",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Knight / Bannerlord",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:116010",
+    "Data/Gems.lua:24475"
+   ],
+   "grantedEffectId": "CulturalBannerKalguurPlayer",
+   "triggered": true
+  },
+  {
+   "name": "Ezomyte Standard",
+   "id": "Metadata/Items/Gems/SkillGemCulturalBannerEzomyte",
+   "gemType": "Buff",
+   "tagString": "Persistent, AoE, Aura, Meta",
+   "skill_def": "Data/Skills/other.lua:26784",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Knight / Bannerlord",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:116002",
+    "Data/Gems.lua:24451"
+   ],
+   "grantedEffectId": "CulturalBannerEzomytePlayer"
+  },
+  {
+   "name": "Vaal Standard",
+   "id": "Metadata/Items/Gems/SkillGemCulturalBannerVaal",
+   "gemType": "Spell",
+   "tagString": "Buff, Persistent, Trigger, AoE, Physical, Duration",
+   "skill_def": "Data/Skills/other.lua:39569",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Knight / Bannerlord",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:115994",
+    "Data/Gems.lua:24426"
+   ],
+   "grantedEffectId": "CulturalBannerVaalPlayer",
+   "triggered": true
+  },
+  {
+   "name": "Maraketh Standard",
+   "id": "Metadata/Items/Gems/SkillGemCulturalBannerMaraketh",
+   "gemType": "Attack",
+   "tagString": "Buff, Persistent, Trigger, AoE, Duration",
+   "skill_def": "Data/Skills/other.lua:31508",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Knight / Bannerlord",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:115978",
+    "Data/Gems.lua:24376"
+   ],
+   "grantedEffectId": "CulturalBannerMarakethPlayer",
+   "triggered": true
+  },
+  {
+   "name": "Bloodstalker",
+   "id": "Metadata/Items/Gems/SkillGemAscendancyBloodstalker",
+   "gemType": "Spell",
+   "tagString": "Attack, Trigger, Projectile, AoE, Duration",
+   "skill_def": "Data/Skills/other.lua:23337",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Assassin / First Blood",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:76819",
+    "Data/Gems.lua:24351"
+   ],
+   "grantedEffectId": "BloodstalkerPlayer",
+   "triggered": true
+  },
+  {
+   "name": "Bloodmoon Crystals",
+   "id": "Metadata/Items/Gems/SkillGemTriggeredBloodMoonCrystal",
+   "gemType": "Spell",
+   "tagString": "Trigger, Projectile, AoE, Physical, Fragment",
+   "skill_def": "Data/Skills/other.lua:23208",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Shattered Moon",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/wand.lua:136",
+    "Data/Gems.lua:24226"
+   ],
+   "grantedEffectId": "TriggeredBloodMoonCrystalPlayer",
+   "triggered": true
+  },
+  {
+   "name": "Dreamer's Path",
+   "id": "Metadata/Items/Gems/SkillGemChayulaCloneBodySwap",
+   "gemType": "Spell",
+   "tagString": "AoE, Chaos, Travel",
+   "skill_def": "Data/Skills/other.lua:26290",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Acolyte of Chayula / Shared Teachings",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:127565",
+    "Data/Gems.lua:24133"
+   ],
+   "grantedEffectId": "ChayulaCloneBodySwapPlayer"
+  },
+  {
+   "name": "Liberator's Chariot",
+   "id": "Metadata/Items/Gems/SkillGemMountedCharge",
+   "gemType": "Banner",
+   "tagString": "Attack, Melee, AoE, Physical, Duration, Channelling, Travel, Conditional",
+   "skill_def": "Data/Skills/other.lua:30423",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Knight / Glorious Entrance",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:46632",
+    "Data/Gems.lua:23738"
+   ],
+   "grantedEffectId": "MountedChargePlayer"
+  },
+  {
+   "name": "Blades of the Blackguard",
+   "id": "Metadata/Items/Gems/SkillGemWeaponmasterTriggeredBladePillar",
+   "gemType": "Attack",
+   "tagString": "Trigger, Melee, AoE, Sustained, Duration",
+   "skill_def": "Data/Skills/other.lua:40425",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Master at Arms / Formative Years",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:102234",
+    "Data/Gems.lua:26669"
+   ],
+   "grantedEffectId": "WeaponmasterTriggeredBladePillarPlayer",
+   "triggered": true
+  },
+  {
+   "name": "Self Sacrifice",
+   "id": "Metadata/Items/Gems/SkillGemLiguriumSelfSacrifice",
+   "gemType": "Buff",
+   "tagString": "",
+   "skill_def": "Data/Skills/other.lua:34222",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Ligurium Talisman",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/amulet.lua:298",
+    "Data/Gems.lua:23189"
+   ],
+   "grantedEffectId": "SelfSacrificePlayer"
+  },
+  {
+   "name": "Stone Ward",
+   "id": "Metadata/Items/Gems/SkillGemStoneWard",
+   "gemType": "Buff",
+   "tagString": "Persistent",
+   "skill_def": "Data/Skills/other.lua:36148",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Titanrot Cataphract",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/body.lua:179",
+    "Data/Gems.lua:23068"
+   ],
+   "grantedEffectId": "StoneWardPlayer"
+  },
+  {
+   "name": "Summon Squire",
+   "id": "Metadata/Items/Gems/SkillGemSquireCompanion",
+   "gemType": "Minion",
+   "tagString": "Companion, Persistent, Meta",
+   "skill_def": "Data/Skills/other.lua:37484",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Knight / Esteemed Mentor",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:154143",
+    "Data/Gems.lua:22987"
+   ],
+   "grantedEffectId": "SquireCompanionPlayer"
+  },
+  {
+   "name": "Infernal Step",
+   "id": "Metadata/Items/Gems/SkillGemInfernalStep",
+   "gemType": "Attack",
+   "tagString": "Sword, Melee, Strike, AoE, Fire",
+   "skill_def": "Data/Skills/other.lua:28853",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Oro's Sacrifice",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/sword.lua:127",
+    "Data/Gems.lua:22937"
+   ],
+   "grantedEffectId": "InfernalStepPlayer"
+  },
+  {
+   "name": "Tasalio's Charge",
+   "id": "Metadata/Items/Gems/SkillGemTasaliosCharge",
+   "gemType": "Attack",
+   "tagString": "Melee, Strike, AoE, Physical, Cold, Payoff",
+   "skill_def": "Data/Skills/other.lua:39123",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Riptide",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/spear.lua:52",
+    "Data/Gems.lua:22747"
+   ],
+   "grantedEffectId": "TasaliosChargePlayer"
+  },
+  {
+   "name": "Blood Nova",
+   "id": "Metadata/Items/Gems/SkillGemTriggeredBloodNovaFromLifeFlask",
+   "gemType": "Attack",
+   "tagString": "Trigger, AoE, Physical, Duration",
+   "skill_def": "Data/Skills/other.lua:22694",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "ConquerorsBeltGrantsTriggerBloodNovaOnUsingLifeFlask1",
+   "group": "bloodmarked_modifier",
+   "evidence": [
+    "Data/ModBloodmarked.lua:65",
+    "Data/Skills/other.lua:22694",
+    "Data/Gems.lua:26764"
+   ],
+   "grantedEffectId": "TriggeredBloodNovaFromLifeFlaskPlayer",
+   "triggered": true
+  },
+  {
+   "name": "Enduring Legacy",
+   "id": "Metadata/Items/Gems/SkillGemEnduringLegacyReservation",
+   "gemType": "Buff",
+   "tagString": "Persistent, Meta",
+   "skill_def": "Data/Skills/other.lua:26546",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "The Fallen Formation",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/body.lua:613",
+    "Data/Gems.lua:22681"
+   ],
+   "grantedEffectId": "EnduringLegacyReservationPlayer"
+  },
+  {
+   "name": "Toxic Pustules",
+   "id": "Metadata/Items/Gems/SkillGemTriggeredToxicPustuleOnPoison",
+   "gemType": "Attack",
+   "tagString": "Buff, Trigger, AoE, Physical, Chaos, Duration, Plant",
+   "skill_def": "Data/Skills/other.lua:33054",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "ConquerorsGrantsTriggerToxicPustuleOnPoison1",
+   "group": "bloodmarked_modifier",
+   "evidence": [
+    "Data/ModBloodmarked.lua:67",
+    "Data/Skills/other.lua:33054",
+    "Data/Gems.lua:26787"
+   ],
+   "grantedEffectId": "TriggeredToxicPustuleOnPoisonPlayer",
+   "triggered": true
+  },
+  {
+   "name": "Rain of Blades",
+   "id": "Metadata/Items/Gems/SkillGemRainOfBlades",
+   "gemType": "Attack",
+   "tagString": "Buff, Trigger, AoE, Duration",
+   "skill_def": "Data/Skills/other.lua:13544",
+   "pob_flag": "none",
+   "also": [],
+   "group": "runic_ward_skill_source_not_in_pob",
+   "evidence": [
+    "Data/Skills/other.lua:13544",
+    "Data/Gems.lua:22590"
+   ],
+   "grantedEffectId": "RainOfBladesPlayer",
+   "triggered": true,
+   "source": "costs/uses Runic Ward; icon ExpeditionRainofBlades.dds"
+  },
+  {
+   "name": "Flesh Chunks",
+   "id": "Metadata/Items/Gems/SkillGemTriggeredFleshChunksOnKill",
+   "gemType": "Attack",
+   "tagString": "Trigger, Projectile, AoE, Physical, Fragment",
+   "skill_def": "Data/Skills/other.lua:27256",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "ConquerorsGrantsTriggerFleshChunksOnKill1",
+   "group": "bloodmarked_modifier",
+   "evidence": [
+    "Data/ModBloodmarked.lua:68",
+    "Data/Skills/other.lua:27256",
+    "Data/Gems.lua:26812"
+   ],
+   "grantedEffectId": "TriggeredFleshChunksOnKillPlayer",
+   "triggered": true
+  },
+  {
+   "name": "Impaling Blade",
+   "id": "Metadata/Items/Gems/SkillGemTriggeredImpalingBladeOnStun",
+   "gemType": "Attack",
+   "tagString": "Trigger, Melee, AoE",
+   "skill_def": "Data/Skills/other.lua:28733",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "ConquerorsGrantsTriggerImpalingBladeOnHeavyStun1",
+   "group": "bloodmarked_modifier",
+   "evidence": [
+    "Data/ModBloodmarked.lua:69",
+    "Data/Skills/other.lua:28733",
+    "Data/Gems.lua:26835"
+   ],
+   "grantedEffectId": "TriggeredImpalingBladeOnStunPlayer",
+   "triggered": true
+  },
+  {
+   "name": "Buried Blade",
+   "id": "Metadata/Items/Gems/SkillGemTriggeredBuriedBladeFromFrenzyCharge",
+   "gemType": "Attack",
+   "tagString": "Trigger, Melee, Sustained, Duration",
+   "skill_def": "Data/Skills/other.lua:23875",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "ConquerorsGrantsSpendFrenzyChargeToTriggerBuriedBladeOnHit1",
+   "group": "bloodmarked_modifier",
+   "evidence": [
+    "Data/ModBloodmarked.lua:76",
+    "Data/Skills/other.lua:23875",
+    "Data/Gems.lua:26877"
+   ],
+   "grantedEffectId": "TriggeredBuriedBladeFromFrenzyChargePlayer",
+   "triggered": true
+  },
+  {
+   "name": "Runic Reprieve",
+   "id": "Metadata/Items/Gems/SkillGemRunicReprieve",
+   "gemType": "Blocking",
+   "tagString": "Spell, Channelling",
+   "skill_def": "Data/Skills/other.lua:15444",
+   "pob_flag": "none",
+   "also": [],
+   "group": "runic_ward_skill_source_not_in_pob",
+   "evidence": [
+    "Data/Skills/other.lua:15444",
+    "Data/Gems.lua:22454"
+   ],
+   "grantedEffectId": "RunicReprievePlayer",
+   "source": "costs/uses Runic Ward; icon ExpeditionKalguuranWard.dds"
+  },
+  {
+   "name": "Skittering Stone",
+   "id": "Metadata/Items/Gems/SkillGemTriggeredSkitteringStoneOnSlam",
+   "gemType": "Minion",
+   "tagString": "Trigger, Duration",
+   "skill_def": "Data/Skills/other.lua:35784",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "ConquerorsGrantsTriggerSkitteringStoneOnSlam1",
+   "group": "bloodmarked_modifier",
+   "evidence": [
+    "Data/ModBloodmarked.lua:77",
+    "Data/Skills/other.lua:35784",
+    "Data/Gems.lua:26900"
+   ],
+   "grantedEffectId": "TriggeredSkitteringStoneOnSlamPlayer",
+   "triggered": true
+  },
+  {
+   "name": "Conductive Runes",
+   "id": "Metadata/Items/Gems/SkillGemConductiveRunes",
+   "gemType": "Attack",
+   "tagString": "AoE, Lightning, Duration, Hazard",
+   "skill_def": "Data/Skills/other.lua:3799",
+   "pob_flag": "none",
+   "also": [
+    "ascendancy choice: Infiltrator / Target: Cadigan's Forge (TreeData/1_0/tree.lua:67013)"
+   ],
+   "source": "costs/uses Runic Ward; icon ExpeditionRunewordHazard.dds",
+   "group": "runic_ward_skill_source_not_in_pob",
+   "evidence": [
+    "Data/Skills/other.lua:3799",
+    "Data/Gems.lua:22369"
+   ],
+   "grantedEffectId": "ConductiveRunesPlayer"
+  },
+  {
+   "name": "Fragments Of The Past",
+   "id": "Metadata/Items/Gems/SkillGemFragmentsOfThePast",
+   "gemType": "Attack",
+   "tagString": "Trigger, Projectile, AoE, Sustained, Cold, Duration, Fragment",
+   "skill_def": "Data/Skills/other.lua:7147",
+   "pob_flag": "none",
+   "also": [
+    "ascendancy choice: Infiltrator / Target: Cadigan's Forge (TreeData/1_0/tree.lua:67024)"
+   ],
+   "source": "costs/uses Runic Ward; icon ExpeditionFragmentsofthePast.dds",
+   "group": "runic_ward_skill_source_not_in_pob",
+   "evidence": [
+    "Data/Skills/other.lua:7147",
+    "Data/Gems.lua:22342"
+   ],
+   "grantedEffectId": "FragmentsOfThePastPlayer",
+   "triggered": true
+  },
+  {
+   "name": "Wardbound Minions",
+   "id": "Metadata/Items/Gems/SkillGemWardboundMinions",
+   "gemType": "Spell",
+   "tagString": "Minion, Cold, Duration",
+   "skill_def": "Data/Skills/other.lua:21258",
+   "pob_flag": "none",
+   "also": [],
+   "group": "runic_ward_skill_source_not_in_pob",
+   "evidence": [
+    "Data/Skills/other.lua:21258",
+    "Data/Gems.lua:22303"
+   ],
+   "grantedEffectId": "WardboundMinionsPlayer",
+   "source": "costs/uses Runic Ward; icon ExpeditionWardboundMinions.dds"
+  },
+  {
+   "name": "Detonate Living",
+   "id": "Metadata/Items/Gems/SkillGemDetonateLiving",
+   "gemType": "Spell",
+   "tagString": "AoE, Physical, Repeatable",
+   "skill_def": "Data/Skills/other.lua:4626",
+   "pob_flag": "none",
+   "also": [],
+   "group": "runic_ward_skill_source_not_in_pob",
+   "evidence": [
+    "Data/Skills/other.lua:4626",
+    "Data/Gems.lua:22154"
+   ],
+   "grantedEffectId": "DetonateLivingPlayer",
+   "source": "costs/uses Runic Ward; icon ExpeditionDetonateLiving.dds"
+  },
+  {
+   "name": "Skyfall",
+   "id": "Metadata/Items/Gems/SkillGemSkyfall",
+   "gemType": "Spell",
+   "tagString": "Minion, AoE, Physical, Cold, Duration, Conditional, Repeatable",
+   "skill_def": "Data/Skills/other.lua:16667",
+   "pob_flag": "none",
+   "also": [],
+   "group": "runic_ward_skill_source_not_in_pob",
+   "evidence": [
+    "Data/Skills/other.lua:16667",
+    "Data/Gems.lua:22128"
+   ],
+   "grantedEffectId": "SkyfallPlayer",
+   "source": "costs/uses Runic Ward; icon ExpeditionVerisiumComet.dds"
+  },
+  {
+   "name": "Refutation",
+   "id": "Metadata/Items/Gems/SkillGemRefutation",
+   "gemType": "Buff",
+   "tagString": "Spell, Duration, Repeatable",
+   "skill_def": "Data/Skills/other.lua:13954",
+   "pob_flag": "none",
+   "also": [],
+   "group": "runic_ward_skill_source_not_in_pob",
+   "evidence": [
+    "Data/Skills/other.lua:13954",
+    "Data/Gems.lua:22038"
+   ],
+   "grantedEffectId": "RefutationPlayer",
+   "source": "costs/uses Runic Ward; icon ExpeditionRunicFortress.dds"
+  },
+  {
+   "name": "Quarterstaff Strike",
+   "id": "Metadata/Items/Gems/SkillGemPlayerDefaultQuarterstaff",
+   "gemType": "Attack",
+   "tagString": "Melee, Strike, AoE",
+   "skill_def": "Data/Skills/other.lua:13424",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Quarterstaff",
+   "group": "default_attack",
+   "evidence": [
+    "Data/Skills/other.lua:13424",
+    "Data/Gems.lua:9549"
+   ],
+   "grantedEffectId": "MeleeQuarterstaffPlayer"
+  },
+  {
+   "name": "Kelari's Malediction",
+   "id": "Metadata/Items/Gems/SkillGemAscendancyCorpseBeetles",
+   "gemType": "Minion",
+   "tagString": "Persistent, Command, Duration",
+   "skill_def": "Data/Skills/other.lua:9767",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Disciple of Varashta / Kelari's Malediction",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:115839",
+    "Data/Gems.lua:10282"
+   ],
+   "grantedEffectId": "CorpseBeetlesPlayer"
+  },
+  {
+   "name": "Sword Slash",
+   "id": "Metadata/Items/Gems/SkillGemPlayerDefaultSwordShield",
+   "gemType": "Attack",
+   "tagString": "Sword, Melee, Strike, AoE, Sustained, Duration",
+   "skill_def": "Data/Skills/other.lua:38482",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "One Hand Sword",
+   "group": "default_attack",
+   "evidence": [
+    "Data/Skills/other.lua:38482",
+    "Data/Gems.lua:9599"
+   ],
+   "grantedEffectId": "MeleeSwordShieldPlayer"
+  },
+  {
+   "name": "Sword Slash",
+   "id": "Metadata/Items/Gems/SkillGemPlayerDefaultSwordSword",
+   "gemType": "Attack",
+   "tagString": "Sword, Melee, Strike, AoE, Sustained, Duration",
+   "skill_def": "Data/Skills/other.lua:38802",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "One Hand Sword, Two Hand Sword",
+   "group": "default_attack",
+   "evidence": [
+    "Data/Skills/other.lua:38802",
+    "Data/Gems.lua:9627"
+   ],
+   "grantedEffectId": "MeleeSwordSwordPlayer"
+  },
+  {
+   "name": "Sword Slash",
+   "id": "Metadata/Items/Gems/SkillGemPlayerDefault2HSword",
+   "gemType": "Attack",
+   "tagString": "Sword, Melee, Strike, AoE, Sustained, Duration",
+   "skill_def": "Data/Skills/other.lua:38162",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Two Hand Sword",
+   "group": "default_attack",
+   "evidence": [
+    "Data/Skills/other.lua:38162",
+    "Data/Gems.lua:9655"
+   ],
+   "grantedEffectId": "Melee2HSwordPlayer"
+  },
+  {
+   "name": "Mace Strike",
+   "id": "Metadata/Items/Gems/SkillGemPlayerDefault1HMace",
+   "gemType": "Attack",
+   "tagString": "Melee, Strike, AoE",
+   "skill_def": "Data/Skills/other.lua:10500",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "One Hand Mace",
+   "group": "default_attack",
+   "evidence": [
+    "Data/Skills/other.lua:10500",
+    "Data/Gems.lua:9683"
+   ],
+   "grantedEffectId": "Melee1HMacePlayer"
+  },
+  {
+   "name": "Mace Strike",
+   "id": "Metadata/Items/Gems/SkillGemPlayerDefaultMaceMace",
+   "gemType": "Attack",
+   "tagString": "Melee, Strike, AoE",
+   "skill_def": "Data/Skills/other.lua:10740",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "One Hand Mace, Two Hand Mace",
+   "group": "default_attack",
+   "evidence": [
+    "Data/Skills/other.lua:10740",
+    "Data/Gems.lua:9705"
+   ],
+   "grantedEffectId": "MeleeMaceMacePlayer"
+  },
+  {
+   "name": "Mace Strike",
+   "id": "Metadata/Items/Gems/SkillGemPlayerDefault2HMace",
+   "gemType": "Attack",
+   "tagString": "Melee, Strike, AoE",
+   "skill_def": "Data/Skills/other.lua:10620",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Two Hand Mace",
+   "group": "default_attack",
+   "evidence": [
+    "Data/Skills/other.lua:10620",
+    "Data/Gems.lua:9727"
+   ],
+   "grantedEffectId": "Melee2HMacePlayer"
+  },
+  {
+   "name": "Dagger Stab",
+   "id": "Metadata/Items/Gems/SkillGemPlayerDefaultDagger",
+   "gemType": "Attack",
+   "tagString": "Melee, Strike, AoE",
+   "skill_def": "Data/Skills/other.lua:25673",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Dagger",
+   "group": "default_attack",
+   "evidence": [
+    "Data/Skills/other.lua:25673",
+    "Data/Gems.lua:9749"
+   ],
+   "grantedEffectId": "MeleeDaggerPlayer"
+  },
+  {
+   "name": "Dagger Stab",
+   "id": "Metadata/Items/Gems/SkillGemPlayerDefaultDaggerDagger",
+   "gemType": "Attack",
+   "tagString": "Melee, Strike, AoE",
+   "skill_def": "Data/Skills/other.lua:25550",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Dagger",
+   "group": "default_attack",
+   "evidence": [
+    "Data/Skills/other.lua:25550",
+    "Data/Gems.lua:9771"
+   ],
+   "grantedEffectId": "MeleeDaggerDaggerPlayer"
+  },
+  {
+   "name": "Bow Shot",
+   "id": "Metadata/Items/Gems/SkillGemPlayerDefaultBow",
+   "gemType": "Attack",
+   "tagString": "Projectile, Repeatable",
+   "skill_def": "Data/Skills/other.lua:2856",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Bow",
+   "group": "default_attack",
+   "evidence": [
+    "Data/Skills/other.lua:2856",
+    "Data/Gems.lua:9860"
+   ],
+   "grantedEffectId": "MeleeBowPlayer"
+  },
+  {
+   "name": "Black Powder Blitz",
+   "id": "Metadata/Items/Gems/SkillGemBlackPowderBlitzReservation",
+   "gemType": "Buff",
+   "tagString": "Persistent, AoE, Physical, Fire, Detonator, Travel",
+   "skill_def": "Data/Skills/act_str.lua:1563",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Shankgonne",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/boots.lua:279",
+    "Data/Gems.lua:8726"
+   ],
+   "grantedEffectId": "BlackPowderBlitzReservationPlayer"
+  },
+  {
+   "name": "Crossbow Shot",
+   "id": "Metadata/Items/Gems/SkillGemPlayerDefaultCrossbow",
+   "gemType": "Attack",
+   "tagString": "Ammunition, Projectile",
+   "skill_def": "Data/Skills/other.lua:4008",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Crossbow",
+   "group": "default_attack",
+   "evidence": [
+    "Data/Skills/other.lua:4008",
+    "Data/Gems.lua:9881"
+   ],
+   "grantedEffectId": "MeleeCrossbowPlayer"
+  },
+  {
+   "name": "Grenade",
+   "id": "Metadata/Items/Gems/SkillGemPlayerDefaultGrenadeLauncher",
+   "gemType": "Attack",
+   "tagString": "Projectile, AoE, Grenade, Physical, Duration",
+   "skill_def": "Data/Skills/other.lua:8047",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Crossbow",
+   "group": "default_attack",
+   "evidence": [
+    "Data/Skills/other.lua:8047",
+    "Data/Gems.lua:9903"
+   ],
+   "grantedEffectId": "MeleeGrenadeLauncherPlayer"
+  },
+  {
+   "name": "Ice Fragments",
+   "id": "Metadata/Items/Gems/SkillGemIceFragments",
+   "gemType": "Attack",
+   "tagString": "Trigger, Projectile, AoE, Cold, Fragment",
+   "skill_def": "Data/Skills/other.lua:16538",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "ConquerorsGrantsTriggerIceFragmentsOnHitVsFrozenEnemy1",
+   "group": "bloodmarked_modifier",
+   "evidence": [
+    "Data/ModBloodmarked.lua:70",
+    "Data/Skills/other.lua:16538",
+    "Data/Gems.lua:18063"
+   ],
+   "grantedEffectId": "IceFragmentsPlayer",
+   "triggered": true
+  },
+  {
+   "name": "Fulminating Concoction",
+   "id": "Metadata/Items/Gems/SkillGemAscendancyFulminatingConcoction",
+   "gemType": "Attack",
+   "tagString": "Projectile, AoE, Lightning",
+   "skill_def": "Data/Skills/other.lua:7604",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Pathfinder / Brew Concoction",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:167248",
+    "Data/Gems.lua:9970"
+   ],
+   "grantedEffectId": "FulminatingConcoctionPlayer"
+  },
+  {
+   "name": "Shattering Concoction",
+   "id": "Metadata/Items/Gems/SkillGemAscendancyShatteringConcoction",
+   "gemType": "Attack",
+   "tagString": "Projectile, AoE, Cold",
+   "skill_def": "Data/Skills/other.lua:16131",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Pathfinder / Brew Concoction",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:167240",
+    "Data/Gems.lua:9992"
+   ],
+   "grantedEffectId": "ShatteringConcoctionPlayer"
+  },
+  {
+   "name": "Acidic Concoction",
+   "id": "Metadata/Items/Gems/SkillGemAscendancyPoisonousConcoction",
+   "gemType": "Attack",
+   "tagString": "Projectile, AoE, Physical, Duration, Payoff",
+   "skill_def": "Data/Skills/other.lua:125",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Pathfinder / Brew Concoction",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:167256",
+    "Data/Gems.lua:10014"
+   ],
+   "grantedEffectId": "AcidicConcoctionPlayer"
+  },
+  {
+   "name": "Geyser",
+   "id": "Metadata/Items/Gems/SkillGemGeyser",
+   "gemType": "Spell",
+   "tagString": "Trigger, AoE, Sustained, Cold, Duration",
+   "skill_def": "Data/Skills/act_int.lua:28525",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Keelhaul",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/belt.lua:245",
+    "Data/Gems.lua:6904"
+   ],
+   "grantedEffectId": "GeyserPlayer",
+   "triggered": true
+  },
+  {
+   "name": "His Scattering Calamity",
+   "id": "Metadata/Items/Gems/SkillGemScatteringCalamity",
+   "gemType": "Spell",
+   "tagString": "Projectile, AoE, Lightning, Duration, Repeatable",
+   "skill_def": "Data/Skills/act_int.lua:12752",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "The Unborn Lich",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/quarterstaff.lua:149",
+    "Data/Gems.lua:9002"
+   ],
+   "grantedEffectId": "ScatteringCalamityPlayer"
+  },
+  {
+   "name": "Ember Fusillade",
+   "id": "Metadata/Items/Gems/SkillGemUniqueDuskVigilTriggeredBlazingCluster",
+   "gemType": "Spell",
+   "tagString": "Trigger, Projectile, AoE, Fire, Duration, Repeatable",
+   "skill_def": "Data/Skills/act_int.lua:6596",
+   "pob_flag": "fromItem",
+   "also": [],
+   "same_name_as_library_gem": [
+    [
+     "Metadata/Items/Gems/SkillGemEmberFusillade",
+     5
+    ]
+   ],
+   "source": "Dusk Vigil",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/staff.lua:65",
+    "Data/Gems.lua:17146"
+   ],
+   "grantedEffectId": "UniqueDuskVigilTriggeredBlazingClusterPlayer",
+   "triggered": true
+  },
+  {
+   "name": "Sword Slash",
+   "id": "Metadata/Items/Gems/SkillGemPlayerDefault1HSword",
+   "gemType": "Attack",
+   "tagString": "Sword, Melee, Strike, AoE, Sustained, Duration",
+   "skill_def": "Data/Skills/other.lua:37842",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "One Hand Sword",
+   "group": "default_attack",
+   "evidence": [
+    "Data/Skills/other.lua:37842",
+    "Data/Gems.lua:9571"
+   ],
+   "grantedEffectId": "Melee1HSwordPlayer"
+  },
+  {
+   "name": "Spark",
+   "id": "Metadata/Items/Gems/SkillGemUniqueEarthboundTriggeredSpark",
+   "gemType": "Spell",
+   "tagString": "Trigger, Projectile, Lightning, Cold, Duration, Repeatable",
+   "skill_def": "Data/Skills/act_int.lua:20660",
+   "pob_flag": "fromItem",
+   "also": [],
+   "same_name_as_library_gem": [
+    [
+     "Metadata/Items/Gems/SkillGemSpark",
+     1
+    ]
+   ],
+   "source": "Earthbound",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/staff.lua:81",
+    "Data/Gems.lua:17173"
+   ],
+   "grantedEffectId": "UniqueEarthboundTriggeredSparkPlayer",
+   "triggered": true
+  },
+  {
+   "name": "Spear Stab",
+   "id": "Metadata/Items/Gems/SkillGemPlayerDefaultSpear",
+   "gemType": "Attack",
+   "tagString": "Melee, Strike, AoE",
+   "skill_def": "Data/Skills/other.lua:17549",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Spear",
+   "group": "default_attack",
+   "evidence": [
+    "Data/Skills/other.lua:17549",
+    "Data/Gems.lua:9793"
+   ],
+   "grantedEffectId": "MeleeSpearPlayer"
+  },
+  {
+   "name": "Spear Throw",
+   "id": "Metadata/Items/Gems/SkillGemPlayerDefaultSpearThrow",
+   "gemType": "Attack",
+   "tagString": "Projectile, AoE, Repeatable",
+   "skill_def": "Data/Skills/other.lua:17670",
+   "pob_flag": "fromItem",
+   "also": [
+    "base implicit on 37 bases (e.g. Hardwood Spear)"
+   ],
+   "source": "Spear",
+   "group": "default_attack",
+   "evidence": [
+    "Data/Skills/other.lua:17670",
+    "Data/Gems.lua:9837"
+   ],
+   "grantedEffectId": "SpearThrowPlayer"
+  },
+  {
+   "name": "Fungal Terrain",
+   "id": "Metadata/Items/Gems/SkillGemFungalTerrain",
+   "gemType": "Spell",
+   "tagString": "AoE, Physical, Duration, Hazard",
+   "skill_def": "Data/Skills/act_int.lua:28323",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Ervig's Cane",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/staff.lua:23",
+    "Data/Gems.lua:4862"
+   ],
+   "grantedEffectId": "FungalTerrainPlayer"
+  },
+  {
+   "name": "Bonespear Field",
+   "id": "Metadata/Items/Gems/SkillGemBonespearField",
+   "gemType": "Attack",
+   "tagString": "Melee, AoE, Sustained, Physical, Duration, Hazard, Bone",
+   "skill_def": "Data/Skills/act_dex.lua:11523",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "The Infinite Pursuit",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/boots.lua:61",
+    "Data/Gems.lua:4245"
+   ],
+   "grantedEffectId": "BonespearFieldPlayer"
+  },
+  {
+   "name": "Lightning Bolt",
+   "id": "Metadata/Items/Gems/SkillGemUniqueBreachLightningBolt",
+   "gemType": "Spell",
+   "tagString": "Trigger, AoE, Lightning, Repeatable",
+   "skill_def": "Data/Skills/act_int.lua:14639",
+   "pob_flag": "fromItem",
+   "also": [
+    "on uniques: Choir of the Storm, Earthbound"
+   ],
+   "source": "Choir of the Storm (Data/Uniques/amulet.lua:146: the triggered version, not the staff's own)",
+   "bases": [
+    "Voltaic Staff"
+   ],
+   "group": "unique_item",
+   "evidence": [
+    "Data/Bases/staff.lua:31",
+    "Data/Gems.lua:17277"
+   ],
+   "grantedEffectId": "UniqueBreachLightningBoltPlayer",
+   "triggered": true
+  },
+  {
+   "name": "Demon Magus",
+   "id": "Metadata/Items/Gems/SkillGemDemonMagus",
+   "gemType": "Minion",
+   "tagString": "Companion, Persistent, Meta",
+   "skill_def": "Data/Skills/other.lua:37129",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Infernalist / Vassal of K'Tash",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:61118",
+    "Data/Gems.lua:4273"
+   ],
+   "grantedEffectId": "DemonMagusPlayer"
+  },
+  {
+   "name": "Cackling Companions",
+   "id": "Metadata/Items/Gems/SkillGemHyenaCackle",
+   "gemType": "Minion",
+   "tagString": "Companion, Persistent, Physical, Pack",
+   "skill_def": "Data/Skills/act_str.lua:2140",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Hysseg's Claw",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/talisman.lua:43",
+    "Data/Gems.lua:5138"
+   ],
+   "grantedEffectId": "HyenaCacklePlayer"
+  },
+  {
+   "name": "Ruzhan, the Blazing Sword",
+   "id": "Metadata/Items/Gems/SkillGemAscendancySummonFireDjinn",
+   "gemType": "Minion",
+   "tagString": "Persistent, Command, Fire",
+   "skill_def": "Data/Skills/other.lua:15700",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Disciple of Varashta / Barya of Ruzhan",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:111100",
+    "Data/Gems.lua:10238"
+   ],
+   "grantedEffectId": "SummonFireDjinnPlayer"
+  },
+  {
+   "name": "Midnight Zenith",
+   "id": "Metadata/Items/Gems/SkillGemMidnightStar",
+   "gemType": "Buff",
+   "tagString": "Persistent, AoE, Cold, Duration",
+   "skill_def": "Data/Skills/other.lua:11295",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Eventide Petals",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/amulet.lua:192",
+    "Data/Gems.lua:21363"
+   ],
+   "grantedEffectId": "MidnightStarPlayer"
+  },
+  {
+   "name": "Fangs of Agnar",
+   "id": "Metadata/Items/Gems/SkillGemFangsOfAgnar",
+   "gemType": "Attack",
+   "tagString": "Sword, Melee, Slam, AoE, Cold, Duration",
+   "skill_def": "Data/Skills/act_str.lua:24852",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Agnar",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/sword.lua:81",
+    "Data/Gems.lua:21440"
+   ],
+   "grantedEffectId": "FangsOfAgnarDividePlayer"
+  },
+  {
+   "name": "Kinetic Overload",
+   "id": "Metadata/Items/Gems/SkillGemKineticOverload",
+   "gemType": "Blocking",
+   "tagString": "Attack, Melee, AoE, Physical, Channelling",
+   "skill_def": "Data/Skills/other.lua:30157",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "mod/item id UniqueKineticOverloadSkill1",
+   "group": "unique_item_not_named_in_pob",
+   "evidence": [
+    "Data/Skills/other.lua:30157",
+    "Data/Gems.lua:21498"
+   ],
+   "grantedEffectId": "KineticOverloadPlayer",
+   "poe2db_lead": {
+    "item": "Gatecrasher",
+    "url": "https://poe2db.tw/us/Kinetic_Overload",
+    "note": "lead only; item not in PoB Uniques (HEAD or FETCH_HEAD)"
+   }
+  },
+  {
+   "name": "Covenant of K'Tash",
+   "id": "Metadata/Items/Gems/SkillGemAscendancyCovenantOfKtash",
+   "gemType": "Spell",
+   "tagString": "AoE, Duration",
+   "skill_def": "Data/Skills/other.lua:25173",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Infernalist / Infernal Covenant",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:73568",
+    "Data/Gems.lua:10174"
+   ],
+   "grantedEffectId": "CovenantOfKtashPlayer"
+  },
+  {
+   "name": "Pyromantic Pact",
+   "id": "Metadata/Items/Gems/SkillGemPyromanticPact",
+   "gemType": "Buff",
+   "tagString": "Persistent, Fire",
+   "skill_def": "Data/Skills/other.lua:33302",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Infernalist / Pyromantic Pact",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:111671",
+    "Data/Gems.lua:13306"
+   ],
+   "grantedEffectId": "PyromanticPactPlayer"
+  },
+  {
+   "name": "Curse on Block",
+   "id": "Metadata/Items/Gems/SkillGemCastCurseOnBlock",
+   "gemType": "Buff",
+   "tagString": "Persistent, Trigger, Meta",
+   "skill_def": "Data/Skills/act_int.lua:4495",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "",
+   "group": "item_granted_source_not_in_pob",
+   "evidence": [
+    "Data/Skills/act_int.lua:4495",
+    "Data/Gems.lua:13589"
+   ],
+   "grantedEffectId": "MetaCastCurseOnBlockPlayer",
+   "triggered": true
+  },
+  {
+   "name": "Explosive Concoction",
+   "id": "Metadata/Items/Gems/SkillGemAscendancyExplosiveConcoction",
+   "gemType": "Attack",
+   "tagString": "Projectile, AoE, Fire",
+   "skill_def": "Data/Skills/other.lua:6018",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Pathfinder / Brew Concoction",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:167232",
+    "Data/Gems.lua:9947"
+   ],
+   "grantedEffectId": "ExplosiveConcoctionPlayer"
+  },
+  {
+   "name": "Life Remnants",
+   "id": "Metadata/Items/Gems/SkillGemAscendancyLifeRemnants",
+   "gemType": "Buff",
+   "tagString": "Persistent, Remnant",
+   "skill_def": "Data/Skills/other.lua:10382",
+   "pob_flag": "fromTree",
+   "also": [
+    "on uniques: The Covenant (Data/Uniques/body.lua:439)"
+   ],
+   "source": "Blood Mage / Sanguimancy",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:49420",
+    "Data/Gems.lua:9927"
+   ],
+   "grantedEffectId": "LifeRemnantsPlayer"
+  },
+  {
+   "name": "Spear Stab",
+   "id": "Metadata/Items/Gems/SkillGemPlayerDefaultSpearOffHand",
+   "gemType": "Attack",
+   "tagString": "Melee, Strike, AoE",
+   "skill_def": "Data/Skills/other.lua:17429",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Spear",
+   "group": "default_attack",
+   "evidence": [
+    "Data/Skills/other.lua:17429",
+    "Data/Gems.lua:9815"
+   ],
+   "grantedEffectId": "MeleeSpearOffHandPlayer"
+  },
+  {
+   "name": "Moment of Vulnerability",
+   "id": "Metadata/Items/Gems/SkillGemAscendancyMomentOfVulnerability",
+   "gemType": "Spell",
+   "tagString": "AoE, Nova",
+   "skill_def": "Data/Skills/other.lua:12216",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Oracle / Converging Paths",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:40528",
+    "Data/Gems.lua:10363"
+   ],
+   "grantedEffectId": "MomentOfVulnerabilityPlayer"
+  },
+  {
+   "name": "Virtuous Barrier",
+   "id": "Metadata/Items/Gems/SkillGemAscendancyGemlingVirtuousBarrier",
+   "gemType": "Buff",
+   "tagString": "Persistent",
+   "skill_def": "Data/Skills/other.lua:20144",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Gemling Legionnaire / Essence of Virtue",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:57726",
+    "Data/Gems.lua:21781"
+   ],
+   "grantedEffectId": "VirtuousBarrierPlayer"
+  },
+  {
+   "name": "Leylines",
+   "id": "Metadata/Items/Gems/SkillGemLeylines",
+   "gemType": "Buff",
+   "tagString": "Persistent, AoE",
+   "skill_def": "Data/Skills/other.lua:10251",
+   "pob_flag": "none",
+   "also": [
+    "ascendancy choice: Infiltrator / Target: Cadigan's Forge (TreeData/1_0/tree.lua:66991)"
+   ],
+   "source": "costs/uses Runic Ward; icon ExpeditionLeylines.dds",
+   "group": "runic_ward_skill_source_not_in_pob",
+   "evidence": [
+    "Data/Skills/other.lua:10251",
+    "Data/Gems.lua:21824"
+   ],
+   "grantedEffectId": "LeylinesPlayer"
+  },
+  {
+   "name": "Power Leylines",
+   "id": "Metadata/Items/Gems/SkillGemPowertread",
+   "gemType": "Buff",
+   "tagString": "Persistent, AoE",
+   "skill_def": "Data/Skills/other.lua:33180",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Powertread",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/boots.lua:354",
+    "Data/Gems.lua:21844"
+   ],
+   "grantedEffectId": "PowerLeylinesPlayer"
+  },
+  {
+   "name": "Herald of Chayula",
+   "id": "Metadata/Items/Gems/SkillGemHeraldOfChayula",
+   "gemType": "Buff",
+   "tagString": "Attack, Persistent, AoE, Chaos, Herald, Payoff",
+   "skill_def": "Data/Skills/other.lua:27889",
+   "pob_flag": "fromTree",
+   "also": [],
+   "source": "Acolyte of Chayula / Herald of the Dreamer",
+   "group": "ascendancy",
+   "evidence": [
+    "TreeData/1_0/tree.lua:112621",
+    "Data/Gems.lua:13445"
+   ],
+   "grantedEffectId": "HeraldOfChayulaPlayer"
+  },
+  {
+   "name": "Oaksworn Flame",
+   "id": "Metadata/Items/Gems/SkillGemOakswornFlame",
+   "gemType": "Buff",
+   "tagString": "Persistent, AoE, Fire",
+   "skill_def": "Data/Skills/other.lua:32012",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Ashrend",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/body.lua:207",
+    "Data/Gems.lua:21864"
+   ],
+   "grantedEffectId": "OakswornFlamePlayer"
+  },
+  {
+   "name": "Frostflame Nova",
+   "id": "Metadata/Items/Gems/SkillGemFrostflameNova",
+   "gemType": "Spell",
+   "tagString": "AoE, Cold, Fire, Nova, Repeatable",
+   "skill_def": "Data/Skills/other.lua:7415",
+   "pob_flag": "none",
+   "also": [],
+   "group": "runic_ward_skill_source_not_in_pob",
+   "evidence": [
+    "Data/Skills/other.lua:7415",
+    "Data/Gems.lua:21885"
+   ],
+   "grantedEffectId": "FrostflameNovaPlayer",
+   "source": "costs/uses Runic Ward; icon ExpeditionFrostfireNova.dds"
+  },
+  {
+   "name": "Frostflame",
+   "id": "Metadata/Items/Gems/SkillGemBlueflameBracersFrostfire",
+   "gemType": "Spell",
+   "tagString": "Buff, Persistent, Trigger, Cold, Fire, Duration",
+   "skill_def": "Data/Skills/other.lua:27653",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Blueflame Bracers",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/gloves.lua:355",
+    "Data/Gems.lua:21909"
+   ],
+   "grantedEffectId": "FrostflameReservationPlayer",
+   "triggered": true
+  },
+  {
+   "name": "Parry",
+   "id": "Metadata/Items/Gems/SkillGemParryDagger",
+   "gemType": "Blocking",
+   "tagString": "Attack, Melee, AoE, Physical, Duration, Channelling",
+   "skill_def": "Data/Skills/other.lua:32133",
+   "pob_flag": "fromItem",
+   "also": [
+    "on uniques: Arvil's Wheel, Benevolence, Bloodbarrier, Bluetongue, Calgyra's Arc, Dunkelhalt, Elysium, Eyes of the Runefather, Feathered Fortress, Greentusk, Kaltenhalt, Merit of Service, Nocturne, Redbeak, Rondel de Ezo, Silverthorne, Stalwart Ode, Sunsplinter"
+   ],
+   "source": "weapon-implicit Parry variant (DaggerImplicitGrantsOffHandParry1); bases: 108 Buckler/Dagger/One Hand Sword/Targe/Two Hand Sword bases",
+   "bases": [
+    "Aegis Buckler",
+    "Ancient Buckler",
+    "Array Buckler",
+    "Aureate Targe",
+    "Avian Targe",
+    "Balanced Longsword",
+    "Baroque Targe",
+    "Bladeguard Buckler",
+    "Broadsword",
+    "Carved Targe",
+    "Charred Shortsword",
+    "Chiseled Targe",
+    "Coiled Buckler",
+    "Commander Sword",
+    "Crescent Targe",
+    "Cutlass",
+    "Dark Blade",
+    "Desert Buckler",
+    "Edged Buckler",
+    "Falchion",
+    "Feathered Targe",
+    "Flourished Longsword",
+    "Fur-lined Targe",
+    "Golden Targe",
+    "Gothic Sword",
+    "Grand Targe",
+    "Gutspike Buckler",
+    "Hardwood Targe",
+    "Imperial Sword",
+    "Iron Buckler",
+    "Ironwood Targe",
+    "Jingling Buckler",
+    "Kalguuran Shortsword",
+    "Kopis",
+    "Laminate Buckler",
+    "Leather Buckler",
+    "Machete",
+    "Mammoth Targe",
+    "Mercenary Targe",
+    "Messer",
+    "Molten Shortsword",
+    "Mortuary Sword",
+    "Mosaic Targe",
+    "Oak Buckler",
+    "Ornate Buckler",
+    "Painted Buckler",
+    "Parrying Dagger",
+    "Pearl Buckler",
+    "Pelage Targe",
+    "Plated Buckler",
+    "Polished Targe",
+    "Ridged Buckler",
+    "Ringed Buckler",
+    "Runeforged Aegis Buckler",
+    "Runeforged Ancient Buckler",
+    "Runeforged Array Buckler",
+    "Runeforged Aureate Targe",
+    "Runeforged Avian Targe",
+    "Runeforged Baroque Targe",
+    "Runeforged Bladeguard Buckler",
+    "Runeforged Carved Targe",
+    "Runeforged Chiseled Targe",
+    "Runeforged Crescent Targe",
+    "Runeforged Desert Buckler",
+    "Runeforged Edged Buckler",
+    "Runeforged Feathered Targe",
+    "Runeforged Golden Targe",
+    "Runeforged Grand Targe",
+    "Runeforged Gutspike Buckler",
+    "Runeforged Hardwood Targe",
+    "Runeforged Iron Buckler",
+    "Runeforged Jingling Buckler",
+    "Runeforged Laminate Buckler",
+    "Runeforged Leather Buckler",
+    "Runeforged Mammoth Targe",
+    "Runeforged Mosaic Targe",
+    "Runeforged Ornate Buckler",
+    "Runeforged Pearl Buckler",
+    "Runeforged Pelage Targe",
+    "Runeforged Plated Buckler",
+    "Runeforged Polished Targe",
+    "Runeforged Ridged Buckler",
+    "Runeforged Ringed Buckler",
+    "Runeforged Sanctuary Sword",
+    "Runeforged Shortsword",
+    "Runeforged Soaring Targe",
+    "Runeforged Spiked Buckler",
+    "Runeforged Spikeward Buckler",
+    "Runeforged Stone Targe",
+    "Runeforged Stratified Targe",
+    "Runeforged Studded Targe",
+    "Runeforged Wooden Buckler",
+    "Runic Shortsword",
+    "Sabre",
+    "Sanctuary Sword",
+    "Scimitar",
+    "Shortsword",
+    "Sickle Sword",
+    "Slaughter Blade",
+    "Soaring Targe",
+    "Spiked Buckler",
+    "Spikeward Buckler",
+    "Stone Targe",
+    "Stratified Targe",
+    "Studded Targe",
+    "Treasured Blade",
+    "Vampiric Sword",
+    "Wooden Buckler"
+   ],
+   "group": "base_implicit",
+   "evidence": [
+    "Data/Bases/buckler.lua:13",
+    "Data/Gems.lua:17610"
+   ],
+   "grantedEffectId": "ParryDaggerPlayer"
+  },
+  {
+   "name": "Hollow Shell",
+   "id": "Metadata/Items/Gems/SkillGemHollowShell",
+   "gemType": "Spell",
+   "tagString": "Buff, AoE, Duration, Nova",
+   "skill_def": "Data/Skills/other.lua:9397",
+   "pob_flag": "none",
+   "also": [],
+   "group": "runic_ward_skill_source_not_in_pob",
+   "evidence": [
+    "Data/Skills/other.lua:9397",
+    "Data/Gems.lua:21934"
+   ],
+   "grantedEffectId": "HollowShellPlayer",
+   "source": "costs/uses Runic Ward; icon ExpeditionHollowShell.dds"
+  },
+  {
+   "name": "Parry",
+   "id": "Metadata/Items/Gems/SkillGemParrySwordTwoHand",
+   "gemType": "Blocking",
+   "tagString": "Attack, Sword, Melee, AoE, Physical, Duration, Channelling",
+   "skill_def": "Data/Skills/other.lua:32408",
+   "pob_flag": "fromItem",
+   "also": [
+    "on uniques: Arvil's Wheel, Benevolence, Bloodbarrier, Bluetongue, Calgyra's Arc, Dunkelhalt, Elysium, Eyes of the Runefather, Feathered Fortress, Greentusk, Kaltenhalt, Merit of Service, Nocturne, Redbeak, Rondel de Ezo, Silverthorne, Stalwart Ode, Sunsplinter"
+   ],
+   "source": "weapon-implicit Parry variant (SwordImplicitGrantsTwoHandParry1); bases: 108 Buckler/Dagger/One Hand Sword/Targe/Two Hand Sword bases",
+   "bases": [
+    "Aegis Buckler",
+    "Ancient Buckler",
+    "Array Buckler",
+    "Aureate Targe",
+    "Avian Targe",
+    "Balanced Longsword",
+    "Baroque Targe",
+    "Bladeguard Buckler",
+    "Broadsword",
+    "Carved Targe",
+    "Charred Shortsword",
+    "Chiseled Targe",
+    "Coiled Buckler",
+    "Commander Sword",
+    "Crescent Targe",
+    "Cutlass",
+    "Dark Blade",
+    "Desert Buckler",
+    "Edged Buckler",
+    "Falchion",
+    "Feathered Targe",
+    "Flourished Longsword",
+    "Fur-lined Targe",
+    "Golden Targe",
+    "Gothic Sword",
+    "Grand Targe",
+    "Gutspike Buckler",
+    "Hardwood Targe",
+    "Imperial Sword",
+    "Iron Buckler",
+    "Ironwood Targe",
+    "Jingling Buckler",
+    "Kalguuran Shortsword",
+    "Kopis",
+    "Laminate Buckler",
+    "Leather Buckler",
+    "Machete",
+    "Mammoth Targe",
+    "Mercenary Targe",
+    "Messer",
+    "Molten Shortsword",
+    "Mortuary Sword",
+    "Mosaic Targe",
+    "Oak Buckler",
+    "Ornate Buckler",
+    "Painted Buckler",
+    "Parrying Dagger",
+    "Pearl Buckler",
+    "Pelage Targe",
+    "Plated Buckler",
+    "Polished Targe",
+    "Ridged Buckler",
+    "Ringed Buckler",
+    "Runeforged Aegis Buckler",
+    "Runeforged Ancient Buckler",
+    "Runeforged Array Buckler",
+    "Runeforged Aureate Targe",
+    "Runeforged Avian Targe",
+    "Runeforged Baroque Targe",
+    "Runeforged Bladeguard Buckler",
+    "Runeforged Carved Targe",
+    "Runeforged Chiseled Targe",
+    "Runeforged Crescent Targe",
+    "Runeforged Desert Buckler",
+    "Runeforged Edged Buckler",
+    "Runeforged Feathered Targe",
+    "Runeforged Golden Targe",
+    "Runeforged Grand Targe",
+    "Runeforged Gutspike Buckler",
+    "Runeforged Hardwood Targe",
+    "Runeforged Iron Buckler",
+    "Runeforged Jingling Buckler",
+    "Runeforged Laminate Buckler",
+    "Runeforged Leather Buckler",
+    "Runeforged Mammoth Targe",
+    "Runeforged Mosaic Targe",
+    "Runeforged Ornate Buckler",
+    "Runeforged Pearl Buckler",
+    "Runeforged Pelage Targe",
+    "Runeforged Plated Buckler",
+    "Runeforged Polished Targe",
+    "Runeforged Ridged Buckler",
+    "Runeforged Ringed Buckler",
+    "Runeforged Sanctuary Sword",
+    "Runeforged Shortsword",
+    "Runeforged Soaring Targe",
+    "Runeforged Spiked Buckler",
+    "Runeforged Spikeward Buckler",
+    "Runeforged Stone Targe",
+    "Runeforged Stratified Targe",
+    "Runeforged Studded Targe",
+    "Runeforged Wooden Buckler",
+    "Runic Shortsword",
+    "Sabre",
+    "Sanctuary Sword",
+    "Scimitar",
+    "Shortsword",
+    "Sickle Sword",
+    "Slaughter Blade",
+    "Soaring Targe",
+    "Spiked Buckler",
+    "Spikeward Buckler",
+    "Stone Targe",
+    "Stratified Targe",
+    "Studded Targe",
+    "Treasured Blade",
+    "Vampiric Sword",
+    "Wooden Buckler"
+   ],
+   "group": "base_implicit",
+   "evidence": [
+    "Data/Bases/buckler.lua:13",
+    "Data/Gems.lua:17635"
+   ],
+   "grantedEffectId": "ParrySwordTwoHandPlayer"
+  },
+  {
+   "name": "Molten Shower",
+   "id": "Metadata/Items/Gems/SkillGemMoltenShower",
+   "gemType": "Attack",
+   "tagString": "Trigger, Projectile, AoE, Fire",
+   "skill_def": "Data/Skills/other.lua:12092",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "Brutus' Lead Sprinkler",
+   "group": "unique_item",
+   "evidence": [
+    "Data/Uniques/mace.lua:12",
+    "Data/Gems.lua:21956"
+   ],
+   "grantedEffectId": "TriggeredMoltenShowerPlayer",
+   "triggered": true
+  },
+  {
+   "name": "Lightning Bolt",
+   "id": "Metadata/Items/Gems/SkillGemLightningBolt",
+   "gemType": "Spell",
+   "tagString": "AoE, Lightning, Repeatable",
+   "skill_def": "Data/Skills/act_int.lua:14510",
+   "pob_flag": "fromItem",
+   "also": [
+    "on uniques: Choir of the Storm, Earthbound"
+   ],
+   "source": "Voltaic Staff (Staff)",
+   "bases": [
+    "Voltaic Staff"
+   ],
+   "group": "base_implicit",
+   "evidence": [
+    "Data/Bases/staff.lua:31",
+    "Data/Gems.lua:5372"
+   ],
+   "grantedEffectId": "LightningBoltPlayer"
+  },
+  {
+   "name": "Powered by Verisium",
+   "id": "Metadata/Items/Gems/SkillGemPoweredByVerisium",
+   "gemType": "Spell",
+   "tagString": "Repeatable",
+   "skill_def": "Data/Skills/other.lua:13043",
+   "pob_flag": "none",
+   "also": [],
+   "group": "runic_ward_skill_source_not_in_pob",
+   "evidence": [
+    "Data/Skills/other.lua:13043",
+    "Data/Gems.lua:22019"
+   ],
+   "grantedEffectId": "PoweredByVerisiumPlayer",
+   "source": "costs/uses Runic Ward; icon ExpeditionVerisiumInfusion.dds"
+  },
+  {
+   "name": "Repulsion",
+   "id": "Metadata/Items/Gems/SkillGemRepulsion",
+   "gemType": "Spell",
+   "tagString": "Attack, Trigger, AoE, Physical, Duration, Curse, Repeatable",
+   "skill_def": "Data/Skills/other.lua:14389",
+   "pob_flag": "none",
+   "also": [],
+   "group": "runic_ward_skill_source_not_in_pob",
+   "evidence": [
+    "Data/Skills/other.lua:14389",
+    "Data/Gems.lua:22059"
+   ],
+   "grantedEffectId": "CurseOfRepulsionPlayer",
+   "triggered": true,
+   "source": "costs/uses Runic Ward; icon ExpeditionMarkofRepulsion.dds"
+  },
+  {
+   "name": "Unleash",
+   "id": "Metadata/Items/Gems/SkillGemUnleash",
+   "gemType": "Spell",
+   "tagString": "Buff",
+   "skill_def": "Data/Skills/act_int.lua:22826",
+   "pob_flag": "fromItem",
+   "also": [
+    "on uniques: Screamcatcher",
+    "Bloodmarked modifier ConquerorsAmuletUnleash1 (Data/ModBloodmarked.lua:11)"
+   ],
+   "source": "Roaring Staff (Staff)",
+   "bases": [
+    "Roaring Staff"
+   ],
+   "group": "base_implicit",
+   "evidence": [
+    "Data/Bases/staff.lua:101",
+    "Data/Gems.lua:5441"
+   ],
+   "grantedEffectId": "UnleashPlayer"
+  },
+  {
+   "name": "Triskelion Cascade",
+   "id": "Metadata/Items/Gems/SkillGemTriskelionCascade",
+   "gemType": "Spell",
+   "tagString": "Buff",
+   "skill_def": "Data/Skills/other.lua:19786",
+   "pob_flag": "none",
+   "also": [],
+   "group": "runic_ward_skill_source_not_in_pob",
+   "evidence": [
+    "Data/Skills/other.lua:19786",
+    "Data/Gems.lua:22085"
+   ],
+   "grantedEffectId": "TriskelionCascadePlayer",
+   "source": "costs/uses Runic Ward; icon ExpeditionTriskelionCascade.dds"
+  },
+  {
+   "name": "Gelid Palm",
+   "id": "Metadata/Items/Gems/SkillGemGelidPalm",
+   "gemType": "Buff",
+   "tagString": "Attack, Persistent, AoE, Cold",
+   "skill_def": "Data/Skills/other.lua:7862",
+   "pob_flag": "fromItem",
+   "also": [],
+   "source": "",
+   "group": "item_granted_source_not_in_pob",
+   "evidence": [
+    "Data/Skills/other.lua:7862",
+    "Data/Gems.lua:22104"
+   ],
+   "grantedEffectId": "GelidPalmPlayer",
+   "poe2db_lead": {
+    "item": "Thunderfist",
+    "url": "https://poe2db.tw/us/Gelid_Palm",
+    "note": "lead only; PoB holds the unique but not this grant"
+   }
+  },
+  {
+   "name": "Burning Effigy",
+   "id": "Metadata/Items/Gems/SkillGemFlameEffigy",
+   "gemType": "Totem",
+   "tagString": "Spell, Projectile, AoE, Fire, Duration",
+   "skill_def": "Data/Skills/act_int.lua:25072",
+   "pob_flag": "fromItem",
+   "also": [
+    "on uniques: Ashcaller"
+   ],
+   "source": "Searing Wand (Wand)",
+   "bases": [
+    "Searing Wand"
+   ],
+   "group": "base_implicit",
+   "evidence": [
+    "Data/Bases/wand.lua:101",
+    "Data/Gems.lua:8137"
+   ],
+   "grantedEffectId": "FlameEffigyPlayer"
+  }
+ ]
+}

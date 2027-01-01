@@ -129,6 +129,7 @@
     list.forEach(function (n) {
       var r = rankOf(n, q);
       if (r === -1 && tagged(n, q)) r = 4;
+      if (r === -1 && n.kind === 'Keystone' && q.length > 3 && 'keystones'.indexOf(q) === 0) r = 4; // the word itself finds all of them: they have no list of their own
       if (r !== -1) out.push({ n: n, rank: r });
     });
     out.sort(function (a, b) {
@@ -253,7 +254,7 @@
           if (SHARED[n.slug]) nm.appendChild(el('span', 'nm-base', ', ' + n.sub));
           a.appendChild(nm);
           a.appendChild(el('span', 'sr-kind', n.kind));
-          a.appendChild(el('span', 'sr-state', n.worked ? WORDS.worked : n.best ? fill(WORDS.tried.best, 'n', n.best) : n.tried ? WORDS.tried.small : WORDS.notWorked));
+          a.appendChild(el('span', 'sr-state', n.worked ? WORDS.worked : n.best ? fill(WORDS.tried.best, 'n', n.best) : n.tried ? WORDS.tried.small : (n.kind === 'Keystone' || n.kind === WORDS.kindSupport) ? '' : WORDS.notWorked)); // a keystone or a support gem is not something to be worked out
           li.appendChild(a);
           list.appendChild(li);
           rows.push(li);

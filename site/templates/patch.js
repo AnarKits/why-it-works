@@ -10,7 +10,8 @@ const N = W.PATCH, esc = P.esc;
 function patchTerms(site) {
   const { names, also, builds } = site, by = new Map();
   const add = (n, h) => { if (!by.has(n)) by.set(n, { n, b: [] }); const t = by.get(n); if (h && !t.h) t.h = h; return t; };
-  names.concat(also).forEach(n => {
+  // not the keystones: Conduit, Oasis, Resonance and Bulwark are plain words, and Conduit is also a skill that has no page
+  names.filter(n => n.kind !== 'Keystone').concat(also).forEach(n => {
     const h = n.worked ? `${n.slug}.html` : `name.html#${n.slug}`; add(n.name, h);
     const bare = n.name.replace(/ (I|II|III|IV|V)$/, ''); // patch notes often leave the tier off a support gem
     if (bare !== n.name) add(bare, h);
