@@ -11,7 +11,7 @@ A visitor meets a word on a tooltip and has to leave the site to learn what it m
 Things a player picks, wears or takes, each with the game's own words:
 
 1. **Links** (step 1, built 31 December 2026): a term or a gem's tag in a tooltip opens the game's explanation, and a page lists everything that carries it.
-2. **Fill it** (step 2; the support gems built 31 December 2026, the rest not started): every support gem, the skills still missing, the named passives. The support gems have a list of their own (`supports.html`), browsed by the game's tags, and their words are fetched only when one is opened. The look-up command for the team came first (`tools/lookup.js`, built 31 December 2026), so that a game fact is quoted from the data and not recalled.
+2. **Fill it** (step 2; the support gems built 31 December 2026, the 38 keystones on 1 January 2027, the rest not started): every support gem, the skills still missing, the named passives. The support gems have a list of their own (`supports.html`), browsed by the game's tags, and their words are fetched only when one is opened. The look-up command for the team came first (`tools/lookup.js`, built 31 December 2026), so that a game fact is quoted from the data and not recalled.
 3. **Runes and Kalguuran things** (step 3, not started). It waits on a way to tell a Kalguuran gem from the data: none was found on 31 December 2026, and nothing is tagged by guess.
 
 ## Out

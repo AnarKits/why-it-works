@@ -531,6 +531,16 @@ test('look-up: a name gives its own lines, a term its explanation, and what is n
   assert.match(run('--find', 'leech').stdout, /Life Leech \(term\)/);
 });
 
+test('keystones: every one on the passive tree is in the library under its own name, in Path of Building\u2019s words', () => {
+  const N = JSON.parse(fs.readFileSync(path.join(DATA, 'names.json'), 'utf8')).names.filter(n => n.kind === 'Keystone'), C = JSON.parse(fs.readFileSync(path.join(DATA, 'names-words.json'), 'utf8'));
+  const P = JSON.parse(fs.readFileSync(path.join(ROOT, 'concept', 'lists', 'pieces.json'), 'utf8')).filter(p => p.kind === 'passive_keystone');
+  const T = JSON.parse(fs.readFileSync(path.join(DATA, 'tree.json'), 'utf8')).nodes.filter(n => n.t === 'Keystone');
+  assert.strictEqual(P.length, 38); assert.deepStrictEqual(N.map(n => n.name).sort(), P.map(p => p.name).sort()); assert.deepStrictEqual([...new Set(T.map(n => n.n))].sort(), P.map(p => p.name).sort(), 'the same 38 the tree draws');
+  for (const p of P) { const n = N.find(x => x.name === p.name); assert.deepStrictEqual(C[n.slug].lines, p.lines, p.name + ': letter for letter'); assert.strictEqual(C[n.slug].kind, 'Keystone'); assert.ok(p.lines.length, p.name); assert.ok(!n.worked && !C[n.slug].foot); }
+  assert.deepStrictEqual(C['resolute-technique'].lines, ['Accuracy Rating is Doubled', 'Never deal Critical Hits']);
+  const app = fs.readFileSync(path.join(ROOT, 'site', 'static', 'app.js'), 'utf8'); assert.match(app, /var stone = !!n && !step && n\.kind === 'Keystone', lib = gem \|\| stone;/, 'a keystone\u2019s page is its card, and never says it is "not worked out yet"');
+});
+
 test('support gems: every one Path of Building has is in the library with its own lines and tags, on a list of its own, and its words wait until one is opened', () => {
   const N = JSON.parse(fs.readFileSync(path.join(DATA, 'names.json'), 'utf8')).names.filter(n => n.kind === 'Support gem'), C = JSON.parse(fs.readFileSync(path.join(DATA, 'names-words.json'), 'utf8'));
   const P = JSON.parse(fs.readFileSync(path.join(ROOT, 'concept', 'lists', 'pieces.json'), 'utf8')).filter(p => p.kind === 'support');

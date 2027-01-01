@@ -73,7 +73,7 @@
     if (n.kind === 'Support gem') {
       shape = doc.createElementNS(SVG, 'path');
       shape.setAttribute('d', 'M5 1.4 8.6 5 5 8.6 1.4 5z'); shape.setAttribute('fill', 'none'); shape.setAttribute('stroke', 'currentColor'); shape.setAttribute('stroke-width', '1.5');
-    } else if (/passive/i.test(n.kind || '')) {
+    } else if (/passive|keystone/i.test(n.kind || '')) {
       shape = doc.createElementNS(SVG, 'circle');
       shape.setAttribute('cx', '5'); shape.setAttribute('cy', '5'); shape.setAttribute('r', '3.5'); shape.setAttribute('fill', 'none'); shape.setAttribute('stroke', 'currentColor'); shape.setAttribute('stroke-width', '1.5');
     } else if (item) {
@@ -777,7 +777,9 @@
       if (!n) ALSO.forEach(function (x) { if (x.slug === slug) { n = x; step = true; } });
       // a support gem is not something to be worked out: its card, and where it is used. Its words are fetched the first time one is opened
       var gem = !!n && !step && n.kind === WORDS.kindSupport;
-      if (gem) step = true;
+      // nor is a keystone: its card stands alone, like a gem's
+      var stone = !!n && !step && n.kind === 'Keystone', lib = gem || stone;
+      if (lib) step = true;
       if (gem && !cards[n.slug] && !gemsAsked) { gemsAsked = true; var more = doc.createElement('script'); more.src = BASE + 'assets/names-words-support.js'; more.onload = function () { show(); }; doc.head.appendChild(more); }
       if (used) { used.textContent = ''; used.hidden = true; }
       say.hidden = false;
@@ -803,7 +805,7 @@
         mark.appendChild(markFor(n, 14));
         name.textContent = n.name;
         name.className = item ? 'is-unique' : '';
-        kind.textContent = gem ? n.kind + (n.sub ? '. ' + n.sub : '') : step ? alsoKind(n) : n.kind + (n.sub ? '. ' + n.sub : '');
+        kind.textContent = gem ? n.kind + (n.sub ? '. ' + n.sub : '') : stone ? n.kind : step ? alsoKind(n) : n.kind + (n.sub ? '. ' + n.sub : '');
         var sofar = page.getAttribute('data-sofar');
         say.textContent = fill(WORDS.isNotWorked, 'name', n.name) + (sofar ? ' ' + sofar : '');
         what.hidden = step;
@@ -813,8 +815,8 @@
         usedLine(n);
         // an item that was tried has its answer, so the notice that it has no page gives way to it
         var answered = triedPanel(step ? null : n) && (!window.WIW_TRIED[n.slug].why || window.WIW_TRIED[n.slug].why === 'jewelsPage');
-        $('#np-hatch').hidden = answered || (gem && !(n.usedOn || []).length); // a gem no worked page uses has nothing to say there
-        top.classList.toggle('is-alone', gem && !(n.usedOn || []).length); // so its card stands where the eye starts
+        $('#np-hatch').hidden = answered || (lib && !(n.usedOn || []).length); // a gem no worked page uses has nothing to say there
+        top.classList.toggle('is-alone', lib && !(n.usedOn || []).length); // so its card stands where the eye starts
         if (answered) { say.hidden = true; what.hidden = true; }
         $('#np-have').hidden = checked.hidden = !!answered || step;
         // the game's wording, when we hold it; with none, the card and its two lines are left out

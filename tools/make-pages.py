@@ -167,6 +167,8 @@ def card_of(x):
         if x.get('added'):
             c['foot'] = ADDED['foot']    # not Path of Building's words: the card says where they were read
         return c
+    if x['kind'] == 'passive_keystone':
+        return {'name': name, 'kind': 'Keystone', 'sub': None, 'lines': x['lines']}
     if x['kind'] == 'unique':
         return {'name': name, 'kind': 'Unique item', 'sub': x.get('base'), 'req': f"Requires Level {x['level']}" if x.get('level') else None, 'lines': x['lines']}
     return None
@@ -1029,7 +1031,7 @@ def add_urls(o):
 
 def make_names(worked):
     names, words, seen = [], {}, set()
-    KIND = {'skill': 'Skill', 'unique': 'Unique item', 'support': 'Support gem'}
+    KIND = {'skill': 'Skill', 'unique': 'Unique item', 'support': 'Support gem', 'passive_keystone': 'Keystone'}
     dup = {}
     for x in PIECES:
         if x['kind'] == 'unique':
