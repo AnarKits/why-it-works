@@ -540,7 +540,7 @@ test('keystones: every one on the passive tree is in the library under its own n
   assert.deepStrictEqual(C['resolute-technique'].lines, ['Accuracy Rating is Doubled', 'Never deal Critical Hits']);
   const app = fs.readFileSync(path.join(ROOT, 'site', 'static', 'app.js'), 'utf8'); assert.match(app, /var stone = !!n && !step && n\.kind === 'Keystone', lib = gem \|\| stone;/, 'a keystone\u2019s page is its card, and never says it is "not worked out yet"');
   const PN = fs.readFileSync(path.join(OUT, 'assets', 'patch-names.js'), 'utf8'); assert.ok(!/name\.html#(conduit|oasis|resonance|bulwark)"/.test(PN), 'a patch note that says Conduit means the skill, so no keystone is linked from pasted notes');
-  assert.match(app, /n\.kind === 'Keystone' \|\| n\.kind === WORDS\.kindSupport\) \? '' : WORDS\.notWorked/, 'a search row never calls a keystone "not worked out yet"'); assert.match(app, /'keystones'\.indexOf\(q\) === 0/, 'the word finds them');
+  assert.match(app, /n\.kind === 'Keystone' \|\| n\.kind === WORDS\.kindSupport \|\| n\.to \|\| n\.see\) \? '' : WORDS\.notWorked/, 'a search row never calls a keystone "not worked out yet"'); assert.match(app, /'keystones'\.indexOf\(q\) === 0/, 'the word finds them');
 });
 
 test('a support gem\u2019s card reads the same on a worked page as on its own: no sentence is broken in two', () => {
@@ -565,8 +565,15 @@ test('support gems: every one Path of Building has is in the library with its ow
   assert.strictEqual(GONE.length, 69); for (const n of GONE) { const p = P.find(x => x.name === n); assert.ok(p && p.tier === 0, n + ' is a gem Path of Building holds and says never drops'); }
   assert.strictEqual(Object.keys(H.legacy).length, 8); assert.ok(Object.values(H.legacy).includes('Bloodlust'));
   // three the game has and Path of Building does not yet: read elsewhere, and each card says so
-  const A = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'gems-added.json'), 'utf8'));
+  const A0 = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'gems-added.json'), 'utf8')), A = { foot: A0.foot, added: A0.added.filter(g => (g.kind || 'support') === 'support') };
   assert.deepStrictEqual(A.added.map(g => g.name), ['Break Endurance', 'Toxic Residue', 'Scattered Fragments']);
+  // and one skill gem: Bind Spectre, which the game's menu offers and Path of Building holds only as the gem it turns into
+  { const all = JSON.parse(fs.readFileSync(path.join(DATA, 'names.json'), 'utf8')).names, AC = JSON.parse(fs.readFileSync(path.join(DATA, 'names-words.json'), 'utf8')), S = A0.added.filter(g => g.kind === 'skill'), skills = Object.fromEntries(fs.readFileSync(path.join(ROOT, 'concept', 'lists', 'menu-skills-1.0.txt'), 'utf8').trim().split('\n').map(l => [l.split('|')[0], l.split('|')[1].split(',')]));
+    assert.deepStrictEqual(S.map(g => g.name), ['Bind Spectre']); const b = all.find(n => n.name === 'Bind Spectre'), pob = JSON.parse(fs.readFileSync(path.join(ROOT, 'concept', 'lists', 'pieces.json'), 'utf8'));
+    assert.ok(b && b.kind === 'Skill' && !b.worked && b.slug === 'bind-spectre'); assert.ok(skills[7].includes('Bind Spectre'), 'seen in the game\u2019s menu at tier 7'); assert.ok(!pob.some(p => p.name === 'Bind Spectre'), 'once Path of Building holds it, it comes out of gems-added.json');
+    assert.deepStrictEqual(AC['bind-spectre'].lines, S[0].lines); assert.strictEqual(AC['bind-spectre'].foot, A0.foot); assert.match(S[0].read, /^https:\/\/poe2db\.tw\//); assert.deepStrictEqual(b.see, { file: 'spectres.html', text: 'Which monster to bind as a Spectre' });
+    assert.strictEqual(all.filter(n => AC[n.slug] && AC[n.slug].foot).length, 4, 'no other card claims another source');
+    const rd = f => fs.readFileSync(path.join(OUT, f), 'utf8'); assert.match(rd('assets/names.js'), /"slug":"bind-spectre"[^}]*"see":\{"file":"spectres\.html"/); assert.match(rd('name.html'), /id="np-see" hidden/); assert.ok(fs.existsSync(path.join(OUT, 'spectres.html'))); }
   for (const g of A.added) { assert.ok(!P.some(p => p.name === g.name), g.name + ' is not in Path of Building: once it is, it comes out of gems-added.json'); const n = N.find(x => x.name === g.name); assert.ok(n, g.name); assert.strictEqual(flatA(C[n.slug].lines), flatA(g.lines), g.name); assert.strictEqual(C[n.slug].foot, A.foot); assert.match(A.foot, /poe2db\.tw/); assert.match(g.read, /^https:\/\/poe2db\.tw\//); assert.ok(menu[g.tier].includes(g.name), g.name + ' was seen in the game\u2019s menu in that tier'); }
   assert.deepStrictEqual(C['toxic-residue'].req, ['Cost Multiplier: 120%']); assert.ok(!C['break-endurance'].req);
   assert.strictEqual(N.filter(n => C[n.slug].foot).length, 3, 'no other card claims another source');
@@ -1243,6 +1250,25 @@ test('Minions you set up: a Spectre is listed only with a place to find it and a
   assert.deepStrictEqual(S.top.map(x => x.d), S.top.map(x => x.d).sort((a, b) => b - a));
   for (const x of S.unsure) assert.ok(!page.includes(`<span>${P.esc(x.name)}</span><span class="give-sub">`) || S.top.some(y => y.name === x.name), x.name);
   for (const f of ['squire.html', 'demon-magus.html']) assert.ok(html[f].includes('An estimate, not a sum') && html[f].includes(P.esc(W.MINIONS.sureHead)), f);
+});
+
+test('Spectres guides name: twenty, each a monster Path of Building holds at that Spirit, found by name, with who names it and whether we count it', () => {
+  const C = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'spectres-named.json'), 'utf8')), S = SETUPS.spectres, L = S.named.list, page = html['spectres.html'], raw = JSON.parse(fs.readFileSync(path.join(DATA, 'sums', 'spectres.json'), 'utf8'));
+  assert.strictEqual(C.named.length, 20); assert.deepStrictEqual(L.map(x => x.name), C.named.map(x => x.name)); assert.strictEqual(new Set(L.map(x => x.slug)).size, 20);
+  const names = JSON.parse(fs.readFileSync(path.join(DATA, 'names.json'), 'utf8')).names;
+  for (const x of L) {
+    const c = C.named.find(n => n.name === x.name); assert.strictEqual(x.spirit, c.spirit); assert.ok(x.count >= 1 && x.count === Math.floor(S.spirit / x.spirit), x.name + ': as many as the Spirit pays for');
+    assert.ok(c.for10.length + c.older.length >= 1, x.name + ' is named by someone'); for (const g of c.for10) { assert.match(g.url, /^https:\/\/(maxroll\.gg|www\.poe-vault\.com)\//, 'only a guide with an author is linked'); assert.ok(page.includes(`href="${g.url}"`)); }
+    assert.ok(page.includes(`id="sp-${x.slug}"`), x.name); const n = names.find(n => n.kind === 'Spectre' && n.name === x.name); assert.ok(n && n.to === `spectres.html#sp-${x.slug}` && !n.worked, x.name + ' is found by name');
+    // counted only where Path of Building holds more than a plain attack and the pace is known
+    const top = raw.top.findIndex(t => t.name === x.name) + 1;
+    if (x.state === 'top') assert.strictEqual(x.place, top); else assert.strictEqual(top, 0, x.name);
+    if (x.state === 'plain') assert.deepStrictEqual(x.skills, []); if (x.state === 'kept') assert.ok(x.skills.length && x.place > 16 && x.place <= raw.kept);
+  }
+  assert.deepStrictEqual(L.filter(x => x.for10.length).map(x => x.name), ['Vaal Guard', 'Bladelash Transcendent', 'Plague Harvester', 'Chaos Zealot']);
+  assert.ok(!/aoeah|mmoexp|ssegold/.test(page + JSON.stringify(S.named)), 'a currency seller is never named or linked'); assert.strictEqual(names.filter(n => n.kind === 'Spectre').length, 20);
+  assert.ok(page.includes('The Spectres guides name')); for (const n of C.notHeld) { assert.ok(page.includes(n.name)); assert.ok(!raw.named.some(x => x.name === n.name)); }
+  const app = fs.readFileSync(path.join(OUT, 'assets/app.js'), 'utf8'); assert.ok(app.includes("if (n && n.to) { window.location.replace(n.to); return; }")); assert.ok(app.includes("n.to ? n.to : 'name.html#'"));
 });
 
 test('search: the squire, the Demon Magus and Spectres are found, and lead to their place', () => {

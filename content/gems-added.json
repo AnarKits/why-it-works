@@ -1,12 +1,14 @@
 {
- "what": "Support gems that are in the game and not yet in Path of Building's data, added on the owner's word (1 January 2027: \"Add it from what you can find online\"). Each was seen in the game's Gemcutting menu in the owner's screenshots that day, in the tier given. The words are the game's, read on the gem's page on poe2db.tw and held against RePoE's export of the game files (same description and tags). Lines poe2db.tw shows only as the game's internal names, with no wording, are left out. The calculator does not know these gems. When Path of Building holds one, take it out of this file: tools/make-pages.py stops if a name here is also in concept/lists/pieces.json.",
+ "what": "Gems that are in the game and not yet in Path of Building's data, added on the owner's word (1 January 2027: \"Add it from what you can find online\"). Each was seen in the game's Gemcutting menu in the owner's screenshots that day, in the tier given. The words are the game's, read on the gem's page on poe2db.tw and held against RePoE's export of the game files (same description and tags). Lines poe2db.tw shows only as the game's internal names, with no wording, are left out. The calculator does not know these gems. When Path of Building holds one, take it out of this file: tools/make-pages.py stops if a name here is also in concept/lists/pieces.json. Bind Spectre is the one skill gem here (\"kind\": \"skill\"), added on the owner's word the same day (\"add Bind Spectre\"): it is in the owner's screenshot of the skill gem menu at tier 7, its page on poe2db.tw was read twice by two helpers, and Path of Building holds only the gem it turns into (Summon Spectre, which no menu offers).",
  "foot": "The game's words as the fan site poe2db.tw showed them on 1 January 2027; not checked in the game by us. Our calculator (Path of Building) does not have this gem yet, so none of our numbers include it.",
  "added": [
   {
    "id": "Metadata/Items/Gem/SupportGemBreakEndurance",
    "name": "Break Endurance",
    "tier": 2,
-   "tags": ["support"],
+   "tags": [
+    "support"
+   ],
    "head": [],
    "lines": [
     "Supports Skills that Hit, causing the Skill to have a chance based on the target's Power to grant an Endurance Charge when Fully Breaking target Armour.",
@@ -19,8 +21,14 @@
    "id": "Metadata/Items/Gem/SupportGemToxicResidue",
    "name": "Toxic Residue",
    "tier": 3,
-   "tags": ["support", "projectile", "chaos"],
-   "head": ["Cost Multiplier: 120%"],
+   "tags": [
+    "support",
+    "projectile",
+    "chaos"
+   ],
+   "head": [
+    "Cost Multiplier: 120%"
+   ],
    "lines": [
     "Supports Skills that create Poisonous gas clouds, causing them to apply a Poison coating to Projectiles fired by you or your Allies that pass through the cloud. Coated Projectiles Poison on Hit.",
     "Projectiles that have passed through gas clouds created by Supported Skills Poison on Hit, with 15% more Magnitude"
@@ -32,7 +40,10 @@
    "id": "Metadata/Items/Gems/SupportGemScatteredFragments",
    "name": "Scattered Fragments",
    "tier": 5,
-   "tags": ["support", "projectile"],
+   "tags": [
+    "support",
+    "projectile"
+   ],
    "head": [],
    "lines": [
     "Supports Skills which create Fragments, causing those Fragments to be ejected with highly variable angle and speed to spread over a wider area.",
@@ -41,6 +52,28 @@
    ],
    "read": "https://poe2db.tw/us/Scattered_Fragments",
    "since": "1.0.1 (\"New Support\", in poe2db.tw's copy of the notes)"
+  },
+  {
+   "id": "Metadata/Items/Gems/SkillGemBindSpectre",
+   "kind": "skill",
+   "name": "Bind Spectre",
+   "tier": 7,
+   "tags": [
+    "grants_active_skill",
+    "intelligence",
+    "minion",
+    "persistent"
+   ],
+   "head": [],
+   "lines": [
+    "Capture the spirit of a defeated monster, transforming this gem to instead allow you to summon the monster's ghost as a Reviving Minion."
+   ],
+   "read": "https://poe2db.tw/us/Bind_Spectre",
+   "since": "in the game's skill gem menu at tier 7 on 1 January 2027 (the owner's screenshot); poe2db.tw shows tier 7, tags Minion and Persistent, and Intelligence as its requirement",
+   "see": {
+    "file": "spectres.html",
+    "text": "Which monster to bind as a Spectre"
+   }
   }
  ]
 }

@@ -163,6 +163,8 @@ function build(opts) {
     if (n.worked && !made && !pages.some(p => p.slug === n.slug)) warnings.push(`data/names.json calls "${n.name}" worked, but data/pages/ holds no ${n.slug}.json.`);
     const out = { name: n.name, kind: n.kind, slug: n.slug, worked: made, type: n.type || null, sub: n.sub || null };
     out.tags = tagsOf(n.kind === 'Skill' ? Object.assign({}, n, startOf(n.slug)) : n, bestOf(n.slug));
+    if (n.see) out.see = n.see;
+    if (n.to) out.to = n.to;
     if (bestOf(n.slug)) out.best = bestOf(n.slug);
     else if (!made && tried.items[n.slug] && tried.items[n.slug].on) out.tried = true;
     if (made) out.status = statusOf.get(n.slug);

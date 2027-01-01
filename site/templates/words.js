@@ -566,6 +566,21 @@ const MINIONS = {
     where: list => { const l = list.filter(x => x !== 'Found in Maps').slice(0, 2).map(x => x.replace(' (Map)', ' map')); return l.length ? `Found in ${and(l)}${list.length > l.length ? ', among others' : ''}` : 'Found in maps'; },
     how: 'Two other monsters are called Vaal Guard and carry spears. The one ranked here throws grenades and takes 32 Spirit.',
     kept: (all, kept, names) => `We measured all ${all} monsters Path of Building lists and kept the ${kept} whose place and pace of attack are known. The 16 strongest of those were worked out in full. ${and(names)} read higher, but how often they really attack isn’t known, so they are left out.`,
+    named: {
+      head: 'The Spectres guides name', note: 'twenty, in the order guides name them',
+      lead: 'Guides decide only which monsters are here. What is said about each is Path of Building’s data.',
+      line: (n, spirit) => `${n} of them, ${spirit} Spirit each.`, noPlace: 'Path of Building gives no place for it.',
+      who10: n => n > 1 ? 'Guides written for 1.0 take it:' : 'A guide written for 1.0 takes it:',
+      older: (n, also) => also ? (n === 1 ? 'One older list names it too.' : `${n} older lists name it too.`) : n === 1 ? 'One list from before 1.0 names it.' : `${n} lists from before 1.0 name it.`,
+      pob: 'Path of Building marks it as one to bind.',
+      state: {
+        top: place => `Counted above: number ${place} of our 16.`,
+        kept: (place, kept, skills) => `With ${and(skills)}, which is what Path of Building holds for it, it comes number ${place} of the ${kept} we count.`,
+        plain: 'Path of Building holds only its plain attack, so what guides take it for isn’t counted.',
+        pace: 'How often it attacks isn’t known, so we don’t rank it.',
+      },
+      foot: (read, n10, rest, lost) => `Guides read on ${read}. Only ${n10} of these are named by a guide written for 1.0. The other ${rest} come from lists older than 1.0, and the game has changed since. Guides also name ${and(lost)}: Path of Building holds no monster under those names, so they aren’t here.`,
+    },
 basis: spirit => `Plain sums: a level 65 Witch with ${spirit} Spirit, five support gems and a full tree made for skeletons. We count each monster’s best attack alone, as if every hit lands. Nobody has played them to check.`,
   },
   // the tree and the gear for one of them (tools/setup-trees.py)

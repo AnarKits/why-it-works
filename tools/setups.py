@@ -46,6 +46,14 @@ def choices(who):
     return sorted(out, key=lambda x: -x['base'])
 
 
+def named():
+    """The monsters guides name, with who names each (content/spectres-named.json) beside what Path of Building holds (data/sums/spectres.json)."""
+    C = J('content', 'spectres-named.json'); by = {n['name']: n for n in C['named']}
+    slug = lambda s: ''.join(c if c.isalnum() else '-' for c in s.lower()).strip('-')
+    return {'read': C['read'], 'list': [{**m, 'slug': slug(m['name']), 'for10': by[m['name']]['for10'], 'older': len(by[m['name']]['older']), 'pob': bool(by[m['name']].get('pob')), 'note': by[m['name']].get('note')} for m in SP['named']],
+            'notHeld': C['notHeld']}
+
+
 def spectres():
     plan = lambda key, f: {'key': key, 'alive': round(math.sqrt(f['ehp'] * math.exp(sum(map(math.log, f['mh'][:4])) / 4))), 'mana': f['mana'], 'regen': f['regen'], 'phys': round(f['mh'][0]), 'elem': round(min(f['mh'][1:4]))}
     by, out = {m['name']: m for m in J('data', 'sums', 'spectre-trees.json')['monsters']}, []
@@ -56,7 +64,7 @@ def spectres():
     # the skeletons need no hunting: their own pages' sums, on the same tree and with the same number of supports
     known = [{'slug': i, 'name': e['skill'], 'd': round(e['plans'][0]['d']), 'count': next(k['count'] for k in SP['known'] if k['name'] == e['skill']), 'rated': e} for i, e in R.items() if e['kind'] == 'army']
     return {'spirit': SP['spiritHad'], 'measured': SP['measured'], 'kept': SP['kept'], 'known': sorted(known, key=lambda x: -x['d']), 'top': sorted(out, key=lambda x: -x['d']),
-            'unsure': [{k: s[k] for k in ('name', 'attack', 'd')} for s in SP['unsure']]}
+            'unsure': [{k: s[k] for k in ('name', 'attack', 'd')} for s in SP['unsure']], 'named': named()}
 
 
 out = {'level': 65, 'sockets': L['sockets'], 'bonus': BONUS, 'lift': {w: [round(T[w]['inc'] * p['d'] / T[w]['before'], 2) for p in T[w]['plans']] for w in BONUS},

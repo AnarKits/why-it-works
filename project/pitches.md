@@ -73,7 +73,8 @@ Ideas that turn up during a change go here, one line each, with the role and the
 - **A list of the keystones**, as skills, support gems and items have one: today the 38 are found by name or by typing "keystone", and a keystone's page goes back to the home page (reviewer and cold reader, 1 January 2027).
 - **Where a keystone is, and who takes it:** its place on the tree and the builds here that use it. The cold reader expected both on its page (1 January 2027).
 - **A unique item that names a keystone links to it** (Blood Price and Blood Magic, Treefingers and Giant's Blood: 15 items, 10 keystones; reviewer, 1 January 2027).
-- **Bind Spectre from poe2db.tw**, as the three support gems were added: it is in the game's menu at tier 7 and Path of Building will not hold it until someone writes its template (producer, 1 January 2027). Needs the owner's word: his yes was about support gems.
+- **Spectres guides name and Path of Building cannot count** (producer, 1 January 2027): Bladelash Transcendent, Plague Harvester and Gargantuan Wasp are held with a plain attack only, so the guides' three main picks for 1.0 have no figure of ours. Their real skills would have to come from the game's data by another road, or wait for Path of Building.
+- **Weeping Monument** (the same day): one 1.0 build on the official forum runs fifteen of it; Path of Building's list has no such monster.
 
 - **Accounts that remember more, with the player's say** (owner, 30 December 2026). Needs a server and a privacy page, and probably money. It waits with the AI helper.
 

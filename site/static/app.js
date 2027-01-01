@@ -190,7 +190,7 @@
   function find(typed) { return ranked(NAMES, typed); }
   // On the page shown for a missing address every link is written in full, so the search's are too.
   var BASE = WORDS.base || '';
-  function pageOf(n) { return BASE + (n.worked ? n.slug + '.html' : 'name.html#' + n.slug); }
+  function pageOf(n) { return BASE + (n.worked ? n.slug + '.html' : n.to ? n.to : 'name.html#' + n.slug); }
 
   function setUpSearch() {
     var form = $('form.search');
@@ -254,7 +254,7 @@
           if (SHARED[n.slug]) nm.appendChild(el('span', 'nm-base', ', ' + n.sub));
           a.appendChild(nm);
           a.appendChild(el('span', 'sr-kind', n.kind));
-          a.appendChild(el('span', 'sr-state', n.worked ? WORDS.worked : n.best ? fill(WORDS.tried.best, 'n', n.best) : n.tried ? WORDS.tried.small : (n.kind === 'Keystone' || n.kind === WORDS.kindSupport) ? '' : WORDS.notWorked)); // a keystone or a support gem is not something to be worked out
+          a.appendChild(el('span', 'sr-state', n.worked ? WORDS.worked : n.best ? fill(WORDS.tried.best, 'n', n.best) : n.tried ? WORDS.tried.small : (n.kind === 'Keystone' || n.kind === WORDS.kindSupport || n.to || n.see) ? '' : WORDS.notWorked)); // a keystone or a support gem is not something to be worked out
           li.appendChild(a);
           list.appendChild(li);
           rows.push(li);
@@ -785,6 +785,7 @@
       if (used) { used.textContent = ''; used.hidden = true; }
       say.hidden = false;
       if (n && n.worked) { window.location.replace(n.slug + '.html'); return; }
+      if (n && n.to) { window.location.replace(n.to); return; } // a Spectre guides name: its row on the Spectres page
       mark.textContent = '';
       cardBox.textContent = '';
       top.hidden = false;
@@ -797,6 +798,7 @@
         words.hidden = true;
         triedPanel(null);
         if (ask) ask.hidden = true;
+        if ($('#np-see')) $('#np-see').hidden = true;
         doc.title = WORDS.titleNoName || WORDS.site;
       } else {
         var item = n.kind === WORDS.kindItem;
@@ -812,7 +814,8 @@
         what.hidden = step;
         // no page, but the calculator can start from it
         var tryIt = $('#np-calc'); if (tryIt) { tryIt.hidden = !n.calc; $('#np-calc-go').setAttribute('href', 'index.html#' + n.slug); }
-        say.hidden = step; // a step has no page of its own to be worked out: only where it is used is said
+        var see = $('#np-see'); if (see) { see.hidden = !n.see; if (n.see) { $('#np-see-go').setAttribute('href', n.see.file); $('#np-see-go').textContent = n.see.text; } } // a page of ours about this gem
+        say.hidden = step || !!n.see; // a step has no page of its own to be worked out: only where it is used is said
         usedLine(n);
         // an item that was tried has its answer, so the notice that it has no page gives way to it
         var answered = triedPanel(step ? null : n) && (!window.WIW_TRIED[n.slug].why || window.WIW_TRIED[n.slug].why === 'jewelsPage');

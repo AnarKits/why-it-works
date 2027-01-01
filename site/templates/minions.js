@@ -125,6 +125,23 @@ ${shown.map(link).join('\n')}
   return played + '\n' + sums + '\n' + level;
 }
 
+// the monsters guides name: who names each, and what Path of Building holds for it (content/spectres-named.json)
+function namedPanel(S) {
+  const N = M.spectres.named, L = S.named.list, num = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'];
+  const who = x => (x.for10.length ? `${esc(N.who10(x.for10.length))} ${x.for10.map(g => P.outLink(g.url, g.site)).join(', ')}.${x.older ? ' ' + esc(N.older(x.older, true)) : ''}` : esc(N.older(x.older, false))) + (x.pob ? ' ' + esc(N.pob) : '');
+  const state = x => x.state === 'top' ? N.state.top(x.place) : x.state === 'kept' ? N.state.kept(x.place, S.kept, [...new Set(x.skills)]) : N.state[x.state];
+  const li = x => `<li class="give give-plain" id="sp-${esc(x.slug)}"><span class="give-t"><span>${esc(x.name)}</span>` +
+    `<span class="give-sub">${esc(`${N.line(x.count, x.spirit)} ${x.where.length ? M.spectres.where(x.where) + '.' : N.noPlace}`)}</span>` +
+    `<span class="give-sub">${who(x)}</span><span class="give-sub">${esc(state(x))}${x.note ? ' ' + esc(x.note) : ''}</span></span></li>`;
+  const n10 = L.filter(x => x.for10.length).length;
+  return `<section class="panel" id="named" aria-labelledby="named-h">
+<header class="panel-head"><h2 id="named-h">${esc(N.head)}</h2><span class="panel-note">${esc(N.note)}</span></header>
+<p class="panel-line">${esc(N.lead)}</p>
+<ol class="gives">${L.map(li).join('')}</ol>
+<div class="panel-foot"><p>${esc(N.foot(S.named.read, (num[n10] || String(n10)).toLowerCase(), L.length - n10, S.named.notHeld.map(x => x.name)))}</p></div>
+</section>`;
+}
+
 // the tree and the gear for this one alone
 const planPanels = (site, who, ctx, worn) => setupTree(site.setupPages[who], who, M[who].name, ctx) + '\n' + setupWear(site.setupPages[who], who, ctx, worn);
 
@@ -140,7 +157,7 @@ function minionPage(who, setups, builds, site) {
   const main = `<div class="builds minions">
 <div class="page-head"><p class="back"><a href="builds.html">${esc(W.BUILDS.title)}</a></p><h1><span>${esc(x.title)}</span></h1>
 <p class="lead">${esc(x.lead)}</p>${played ? `\n<p class="build-src">${played}</p>` : ''}</div>
-${who === 'spectres' ? spectrePanel(setups.spectres) : `${setupPanel(setups, who, site, { id: 'best', head: x.head })}
+${who === 'spectres' ? spectrePanel(setups.spectres) + '\n' + namedPanel(setups.spectres) : `${setupPanel(setups, who, site, { id: 'best', head: x.head })}
 ${givePanel(setups, who, site, 'give', 8)}
 ${P.folded(`${who === 'squire' ? kitPanels(site) + '\n' : ''}${plan}
 <section class="panel" id="sure" aria-labelledby="sure-h"><header class="panel-head"><h2 id="sure-h">${esc(M.sureHead)}</h2></header>

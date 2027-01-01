@@ -33,8 +33,9 @@ PIECES = J('concept', 'lists', 'pieces.json')
 # support gems the game has and Path of Building does not yet (content/gems-added.json says where each was read)
 ADDED = J('content', 'gems-added.json')
 for g in ADDED['added']:
-    assert not any(x['name'] == g['name'] and x['kind'] == 'support' for x in PIECES), ('Path of Building holds it now: take it out of content/gems-added.json', g['name'])
-    PIECES.append({'id': g['id'], 'kind': 'support', 'name': g['name'], 'tier': g['tier'], 'tags': g['tags'], 'lines': g['lines'], 'level': 0, 'type': 'Support', 'added': True})
+    kind = g.get('kind', 'support')
+    assert not any(x['name'] == g['name'] and x['kind'] == kind for x in PIECES), ('Path of Building holds it now: take it out of content/gems-added.json', g['name'])
+    PIECES.append({'id': g['id'], 'kind': kind, 'name': g['name'], 'tier': g['tier'], 'tags': g['tags'], 'lines': g['lines'], 'level': 0, 'type': 'Support' if kind == 'support' else 'Minion', 'added': True, 'see': g.get('see')})
 for x in PIECES:
     # a game tag whose opening bracket was lost on the way (“Projectile|Projectiles]”): the word shown in game is the second one
     x['lines'] = [re.sub(r'\w+\|(\w+)\]', r'\1', l) for l in x['lines']]
@@ -186,7 +187,10 @@ def card_of(x):
             else:
                 prose.append(l)
         tags = ', '.join(tag_name(t) for t in x.get('tags', []) if t not in ('grants_active_skill', 'strength', 'dexterity', 'intelligence'))
-        return {'name': name, 'kind': 'Skill', 'sub': tags or None, 'lines': prose[:1], 'more': prose[1:] or None, 'tabs': ALL_TABS.get(name)}
+        c = {'name': name, 'kind': 'Skill', 'sub': tags or None, 'lines': prose[:1], 'more': prose[1:] or None, 'tabs': ALL_TABS.get(name)}
+        if x.get('added'):
+            c['foot'] = ADDED['foot']    # not Path of Building's words: the card says where they were read
+        return c
     if x['kind'] == 'support':
         tags = ', '.join(tag_name(t) for t in x.get('tags', []) if t not in ('grants_active_skill', 'strength', 'dexterity', 'intelligence', 'support'))
         # Path of Building's file breaks some sentences in two and leaves a space at the end of others: the words are kept, the break is not
@@ -1096,6 +1100,8 @@ def make_names(worked):
         entry = {'name': x['name'], 'kind': KIND[x['kind']], 'slug': sl, 'worked': sl in worked, 'type': typ, 'sub': sub or None}
         if x['kind'] == 'unique':
             entry['slot'] = x.get('slot')
+        if x.get('see'):
+            entry['see'] = x['see']    # a page of ours that is about this gem (Bind Spectre: which monster to bind)
         if sl in worked:
             pg = J('data', 'pages', sl + '.json')
             entry['status'] = pg['status']['label']
@@ -1106,6 +1112,12 @@ def make_names(worked):
         cd = card_of(x)
         if cd:
             words[sl] = cd
+    # the Spectres guides name (content/spectres-named.json): found by name, and each leads to its row on the Spectres page
+    for m in J('data', 'setups.json')['spectres']['named']['list']:
+        sl = 'spectre-' + m['slug']
+        assert sl not in seen, sl
+        seen.add(sl)
+        names.append({'name': m['name'], 'kind': 'Spectre', 'slug': sl, 'worked': False, 'type': None, 'sub': f"{m['spirit']} Spirit", 'to': 'spectres.html#sp-' + m['slug']})
     # where a worked page uses a name: as a step, or in what you wear
     used = {}
     for sl in sorted(worked):
@@ -1548,7 +1560,7 @@ def make_tried(names):
 def main():
     os.makedirs(os.path.join(ROOT, 'data', 'pages'), exist_ok=True)
     want = sys.argv[1:]
-    all_content = sorted(f[:-5] for f in os.listdir(os.path.join(ROOT, 'content')) if f.endswith('.json') and f not in ('terms.json', 'gem-heads.json', 'gems-gone.json', 'gems-added.json', *NOT_PAGES))
+    all_content = sorted(f[:-5] for f in os.listdir(os.path.join(ROOT, 'content')) if f.endswith('.json') and f not in ('terms.json', 'gem-heads.json', 'gems-gone.json', 'gems-added.json', 'spectres-named.json', *NOT_PAGES))
     worked = set()
     for sl in all_content:
         c = J('content', sl + '.json')
@@ -1569,7 +1581,7 @@ def main():
     # the tabs inside the tooltip of every skill that is not worked out. The calculator's own names for hidden parts, and lines it could not write, are not the game's words.
     for x in J('data', 'sums', 'tabs-others.json'):
         sl = next(n['slug'] for n in names if n['name'] == x['name'] and n['kind'] == 'Skill')
-        if sl not in worked and ALL_TABS[x['name']]:
+        if sl not in worked and ALL_TABS.get(x['name']):
             words[sl]['tabs'] = ALL_TABS[x['name']]
     json.dump(words, open(os.path.join(ROOT, 'data', 'names-words.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     # every wording card belongs to the name it is filed under

@@ -6989,6 +6989,473 @@
     "attack": "Chaos Bolt",
     "d": 1529.6
    }
-  ]
+  ],
+  "named": {
+   "read": "1 January 2027",
+   "list": [
+    {
+     "name": "Vaal Guard",
+     "spirit": 32,
+     "count": 8,
+     "life": 1907,
+     "where": [
+      "Library of Kamasa (Act 3)",
+      "Found in Maps",
+      "Utzaal (Act 3)"
+     ],
+     "skills": [
+      "Explosive Grenade",
+      "Oil Grenade"
+     ],
+     "state": "top",
+     "place": 1,
+     "slug": "vaal-guard",
+     "for10": [
+      {
+       "site": "Maxroll",
+       "url": "https://maxroll.gg/poe2/build-guides/minion-army-lich-build-guide",
+       "date": "31 December 2026"
+      },
+      {
+       "site": "PoE Vault",
+       "url": "https://www.poe-vault.com/poe2/witch/infernalist/spectre-build-guide",
+       "date": "26 December 2026"
+      }
+     ],
+     "older": 4,
+     "pob": false,
+     "note": "Three monsters share the name. Both guides mean the one that throws grenades and takes 32 Spirit."
+    },
+    {
+     "name": "Bladelash Transcendent",
+     "spirit": 48,
+     "count": 5,
+     "life": 2355,
+     "where": [
+      "Eastern Enigma Chamber (Map)",
+      "Mortuary (Map)",
+      "The Black Chambers (Act 3)",
+      "The Stone Citadel (Map)",
+      "Found in Maps"
+     ],
+     "skills": [],
+     "state": "plain",
+     "place": 221,
+     "slug": "bladelash-transcendent",
+     "for10": [
+      {
+       "site": "Maxroll",
+       "url": "https://maxroll.gg/poe2/build-guides/minion-army-lich-build-guide",
+       "date": "31 December 2026"
+      },
+      {
+       "site": "PoE Vault",
+       "url": "https://www.poe-vault.com/poe2/witch/infernalist/spectre-build-guide",
+       "date": "26 December 2026"
+      }
+     ],
+     "older": 0,
+     "pob": false,
+     "note": "Both guides take it for clearing packs: PoE Vault says it leaps."
+    },
+    {
+     "name": "Plague Harvester",
+     "spirit": 84,
+     "count": 3,
+     "life": 3814,
+     "where": [
+      "Dreadnought (Act 2)",
+      "Mawdun Quarry (Act 2)",
+      "The Dreadnought's Wake (Act 2)",
+      "Found in Maps"
+     ],
+     "skills": [],
+     "state": "plain",
+     "place": 176,
+     "slug": "plague-harvester",
+     "for10": [
+      {
+       "site": "Maxroll",
+       "url": "https://maxroll.gg/poe2/build-guides/minion-army-acolyte-of-chayula-build-guide",
+       "date": "1 January 2027"
+      },
+      {
+       "site": "PoE Vault",
+       "url": "https://www.poe-vault.com/poe2/witch/infernalist/spectre-build-guide",
+       "date": "26 December 2026"
+      }
+     ],
+     "older": 1,
+     "pob": false,
+     "note": "Both guides keep it for last, on a finished character."
+    },
+    {
+     "name": "Chaos Zealot",
+     "spirit": 39,
+     "count": 6,
+     "life": 1754,
+     "where": [
+      "Necromancer's Gathering (Map)"
+     ],
+     "skills": [
+      "Spark",
+      "Spark Nova",
+      "Lightning Blast"
+     ],
+     "state": "top",
+     "place": 12,
+     "slug": "chaos-zealot",
+     "for10": [
+      {
+       "site": "Maxroll",
+       "url": "https://maxroll.gg/poe2/build-guides/storm-mage-lich-build-guide",
+       "date": "31 December 2026"
+      }
+     ],
+     "older": 2,
+     "pob": false,
+     "note": "Eleven monsters share the name. Maxroll means the one that casts Spark and takes 39 Spirit, and says it is found in the Trial of Chaos; Path of Building gives another place."
+    },
+    {
+     "name": "Powered Zealot",
+     "spirit": 39,
+     "count": 6,
+     "life": 1754,
+     "where": [
+      "Found in Maps"
+     ],
+     "skills": [
+      "Spark",
+      "Spark Nova",
+      "Lightning Blast"
+     ],
+     "state": "top",
+     "place": 13,
+     "slug": "powered-zealot",
+     "for10": [],
+     "older": 3,
+     "pob": false,
+     "note": "The same Spark caster under another name."
+    },
+    {
+     "name": "Gargantuan Wasp",
+     "spirit": 84,
+     "count": 3,
+     "life": 3814,
+     "where": [
+      "Arastas (Act 4)",
+      "Mournful Cliffside",
+      "Found in Maps",
+      "Trenches (Map)"
+     ],
+     "skills": [],
+     "state": "plain",
+     "place": 175,
+     "slug": "gargantuan-wasp",
+     "for10": [],
+     "older": 5,
+     "pob": false,
+     "note": null
+    },
+    {
+     "name": "Priest of the Sun",
+     "spirit": 84,
+     "count": 3,
+     "life": 3051,
+     "where": [
+      "Sun Temple (Map)",
+      "Temple of Kopec (Act 3)",
+      "Found in Maps"
+     ],
+     "skills": [],
+     "state": "plain",
+     "place": 0,
+     "slug": "priest-of-the-sun",
+     "for10": [],
+     "older": 3,
+     "pob": false,
+     "note": null
+    },
+    {
+     "name": "Faridun Impaler",
+     "spirit": 58,
+     "count": 4,
+     "life": 2860,
+     "where": [
+      "Arid Reservoir (Act 2)",
+      "Bandit Caravan (Act 2)",
+      "Dried Cistern (Map)",
+      "Fortified Gate (Act 2)",
+      "Impenetrable Fortress (Map)",
+      "Lazarin Castle",
+      "Outlaw Convoy (Map)",
+      "The Spires of Deshar (Act 2)"
+     ],
+     "skills": [
+      "Spear Throw"
+     ],
+     "state": "kept",
+     "place": 208,
+     "slug": "faridun-impaler",
+     "for10": [],
+     "older": 4,
+     "pob": false,
+     "note": "The lists give it 67 and 120 Spirit; Path of Building says 58."
+    },
+    {
+     "name": "Death Knight",
+     "spirit": 84,
+     "count": 3,
+     "life": 3814,
+     "where": [
+      "Cemetery of the Eternals (Act 1)",
+      "Necropolis (Map)",
+      "The Manor Ramparts (Act 1)",
+      "Found in Maps"
+     ],
+     "skills": [
+      "Slam",
+      "Overhead Slam"
+     ],
+     "state": "kept",
+     "place": 328,
+     "slug": "death-knight",
+     "for10": [],
+     "older": 3,
+     "pob": false,
+     "note": "The lists say Death Knight Elite: a Rare Death Knight, bound. Path of Building holds the plain monster."
+    },
+    {
+     "name": "Frost Wraith",
+     "spirit": 44,
+     "count": 5,
+     "life": 1549,
+     "where": [
+      "Cemetery of the Eternals (Act 1)",
+      "Lofty Summit (Map)",
+      "Found in Maps",
+      "Trial of the Sekhemas (Floor 4)"
+     ],
+     "skills": [
+      "Sword Barrage",
+      "Dash"
+     ],
+     "state": "kept",
+     "place": 147,
+     "slug": "frost-wraith",
+     "for10": [],
+     "older": 2,
+     "pob": false,
+     "note": null
+    },
+    {
+     "name": "Ravenous Brute",
+     "spirit": 71,
+     "count": 3,
+     "life": 3241,
+     "where": [],
+     "skills": [],
+     "state": "plain",
+     "place": 0,
+     "slug": "ravenous-brute",
+     "for10": [],
+     "older": 1,
+     "pob": true,
+     "note": null
+    },
+    {
+     "name": "Cultist Archer",
+     "spirit": 48,
+     "count": 5,
+     "life": 2479,
+     "where": [
+      "Crux of Nothingness (Map)",
+      "Deforestation (Map)",
+      "Freythorn (Act 1)",
+      "Mire (Map)",
+      "The Viridian Wildwood (Map)",
+      "Found in Maps"
+     ],
+     "skills": [
+      "Toxic Rain"
+     ],
+     "state": "kept",
+     "place": 217,
+     "slug": "cultist-archer",
+     "for10": [],
+     "older": 1,
+     "pob": true,
+     "note": null
+    },
+    {
+     "name": "Fettered Snake",
+     "spirit": 88,
+     "count": 2,
+     "life": 4100,
+     "where": [],
+     "skills": [],
+     "state": "plain",
+     "place": 0,
+     "slug": "fettered-snake",
+     "for10": [],
+     "older": 1,
+     "pob": true,
+     "note": null
+    },
+    {
+     "name": "Vile Vulture",
+     "spirit": 93,
+     "count": 2,
+     "life": 4386,
+     "where": [
+      "Confluence (Map)",
+      "Deshar (Act 2)",
+      "Secluded Temple",
+      "Shrike Island (Act 4)",
+      "Found in Maps"
+     ],
+     "skills": [],
+     "state": "plain",
+     "place": 368,
+     "slug": "vile-vulture",
+     "for10": [],
+     "older": 2,
+     "pob": false,
+     "note": null
+    },
+    {
+     "name": "Nettle Ant",
+     "spirit": 24,
+     "count": 10,
+     "life": 1334,
+     "where": [],
+     "skills": [],
+     "state": "plain",
+     "place": 0,
+     "slug": "nettle-ant",
+     "for10": [],
+     "older": 2,
+     "pob": true,
+     "note": "The older lists call it Frozen Mandibles; one says it was renamed and changed in 0.3."
+    },
+    {
+     "name": "Priest of the Chalice",
+     "spirit": 58,
+     "count": 4,
+     "life": 2860,
+     "where": [
+      "Lost Catacombs (Act 1)",
+      "Runic Catacombs",
+      "Secluded Temple"
+     ],
+     "skills": [],
+     "state": "plain",
+     "place": 18,
+     "slug": "priest-of-the-chalice",
+     "for10": [],
+     "older": 1,
+     "pob": true,
+     "note": null
+    },
+    {
+     "name": "Clawcrunch",
+     "spirit": 99,
+     "count": 2,
+     "life": 4767,
+     "where": [],
+     "skills": [],
+     "state": "plain",
+     "place": 0,
+     "slug": "clawcrunch",
+     "for10": [],
+     "older": 1,
+     "pob": false,
+     "note": null
+    },
+    {
+     "name": "Wardrum Kin",
+     "spirit": 53,
+     "count": 4,
+     "life": 2669,
+     "where": [
+      "Caldera (Map)",
+      "Isle of Kin (Act 4)",
+      "Kinfolk Bestiary (Act 4)",
+      "Found in Maps",
+      "Volcanic Warrens (Act 4)"
+     ],
+     "skills": [],
+     "state": "plain",
+     "place": 289,
+     "slug": "wardrum-kin",
+     "for10": [],
+     "older": 1,
+     "pob": false,
+     "note": null
+    },
+    {
+     "name": "Ancestral Hornbearer",
+     "spirit": 68,
+     "count": 3,
+     "life": 3146,
+     "where": [
+      "Frenzied Village (Map)",
+      "Halls of the Dead (Act 4)",
+      "Morukoa Castle",
+      "Sinkhole (Map)",
+      "Found in Maps"
+     ],
+     "skills": [],
+     "state": "plain",
+     "place": 306,
+     "slug": "ancestral-hornbearer",
+     "for10": [],
+     "older": 1,
+     "pob": false,
+     "note": null
+    },
+    {
+     "name": "Sun Clan Scavenger",
+     "spirit": 84,
+     "count": 3,
+     "life": 3814,
+     "where": [
+      "Mesa (Map)",
+      "Precursor Tower (Map)",
+      "Savannah (Map)",
+      "The Bone Pits (Act 2)",
+      "Found in Maps",
+      "Vastiri Outskirts (Act 2)",
+      "Wetlands (Map)"
+     ],
+     "skills": [
+      "Swipe",
+      "Spear Throw",
+      "Spear Throw"
+     ],
+     "state": "top",
+     "place": 11,
+     "slug": "sun-clan-scavenger",
+     "for10": [],
+     "older": 1,
+     "pob": false,
+     "note": "The list gives it about 100 Spirit; Path of Building says 84."
+    }
+   ],
+   "notHeld": [
+    {
+     "name": "Weeping Monument",
+     "why": "One player's build on the official forum (11 December 2026, for 1.0) uses fifteen of it at 150 Spirit each. Path of Building's list has no monster of that name."
+    },
+    {
+     "name": "Carnivorous Thorns",
+     "why": "Named in the tier list written before 1.0, from demo footage. Not in Path of Building's list."
+    },
+    {
+     "name": "Harano",
+     "why": "Named in the tier list written before 1.0. Path of Building holds Harano, the Meat Carver, which may not be the same monster."
+    }
+   ]
+  }
  }
 }

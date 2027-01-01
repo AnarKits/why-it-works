@@ -1,0 +1,369 @@
+{
+ "what": "The twenty Spectres that guides name most, on the owner's word (1 January 2027: \"go through some online guides and find out like the top 20 spectres and add those, every other spectre can be safely ignored for now\"). Guides are leads, not sources: they decide only WHICH monsters are listed. Everything said about a monster (Spirit, how many fit, where it is found, what it does) is Path of Building's data. Read on 1 January 2027 by seven helpers; a second set of helpers opened every page again to overturn each finding. Only four monsters are named by a guide written for 1.0 (Maxroll and PoE Vault); the other sixteen come from lists written before 1.0, most of them on currency sellers' pages, which name no author and are not linked from the site. Order: named for 1.0 first, then by how many older pages name it; among those named once, the ones Path of Building itself marks as recommended come first, then the one ranked list's order. \"spirit\" picks the monster where several share a name.",
+ "read": "1 January 2027",
+ "named": [
+  {
+   "name": "Vaal Guard",
+   "spirit": 32,
+   "for10": [
+    {
+     "site": "Maxroll",
+     "url": "https://maxroll.gg/poe2/build-guides/minion-army-lich-build-guide",
+     "date": "31 December 2026"
+    },
+    {
+     "site": "PoE Vault",
+     "url": "https://www.poe-vault.com/poe2/witch/infernalist/spectre-build-guide",
+     "date": "26 December 2026"
+    }
+   ],
+   "older": [
+    {
+     "site": "a currency seller",
+     "when": "a list of ten for 0.5 (May 2026)"
+    },
+    {
+     "site": "a currency seller",
+     "when": "a list from May 2025"
+    },
+    {
+     "site": "a currency seller",
+     "when": "a list for 0.3"
+    },
+    {
+     "site": "forum",
+     "when": "the official forum, December 2025"
+    }
+   ],
+   "note": "Three monsters share the name. Both guides mean the one that throws grenades and takes 32 Spirit."
+  },
+  {
+   "name": "Bladelash Transcendent",
+   "spirit": 48,
+   "for10": [
+    {
+     "site": "Maxroll",
+     "url": "https://maxroll.gg/poe2/build-guides/minion-army-lich-build-guide",
+     "date": "31 December 2026"
+    },
+    {
+     "site": "PoE Vault",
+     "url": "https://www.poe-vault.com/poe2/witch/infernalist/spectre-build-guide",
+     "date": "26 December 2026"
+    }
+   ],
+   "older": [],
+   "note": "Both guides take it for clearing packs: PoE Vault says it leaps."
+  },
+  {
+   "name": "Plague Harvester",
+   "spirit": 84,
+   "for10": [
+    {
+     "site": "Maxroll",
+     "url": "https://maxroll.gg/poe2/build-guides/minion-army-acolyte-of-chayula-build-guide",
+     "date": "1 January 2027"
+    },
+    {
+     "site": "PoE Vault",
+     "url": "https://www.poe-vault.com/poe2/witch/infernalist/spectre-build-guide",
+     "date": "26 December 2026"
+    }
+   ],
+   "older": [
+    {
+     "site": "a currency seller",
+     "when": "a tier list written four days before 1.0"
+    }
+   ],
+   "note": "Both guides keep it for last, on a finished character."
+  },
+  {
+   "name": "Chaos Zealot",
+   "spirit": 39,
+   "for10": [
+    {
+     "site": "Maxroll",
+     "url": "https://maxroll.gg/poe2/build-guides/storm-mage-lich-build-guide",
+     "date": "31 December 2026"
+    }
+   ],
+   "older": [
+    {
+     "site": "a currency seller",
+     "when": "a list of ten for 0.5 (May 2026)"
+    },
+    {
+     "site": "a currency seller",
+     "when": "a tier list written four days before 1.0"
+    }
+   ],
+   "note": "Eleven monsters share the name. Maxroll means the one that casts Spark and takes 39 Spirit, and says it is found in the Trial of Chaos; Path of Building gives another place."
+  },
+  {
+   "name": "Powered Zealot",
+   "spirit": 39,
+   "for10": [],
+   "older": [
+    {
+     "site": "Maxroll",
+     "when": "its guides until 12 December 2026, when it took the name out in favour of Chaos Zealot"
+    },
+    {
+     "site": "a currency seller",
+     "when": "a list of ten for 0.5 (May 2026)"
+    },
+    {
+     "site": "a currency seller",
+     "when": "a list for 0.3"
+    }
+   ],
+   "note": "The same Spark caster under another name."
+  },
+  {
+   "name": "Gargantuan Wasp",
+   "spirit": 84,
+   "for10": [],
+   "older": [
+    {
+     "site": "Maxroll",
+     "when": "two guides for 0.5"
+    },
+    {
+     "site": "PoE Vault",
+     "when": "a guide for 0.5"
+    },
+    {
+     "site": "a currency seller",
+     "when": "a list of ten for 0.5 (May 2026)"
+    },
+    {
+     "site": "a currency seller",
+     "when": "a tier list written four days before 1.0"
+    },
+    {
+     "site": "forum",
+     "when": "the official forum, December 2025"
+    }
+   ]
+  },
+  {
+   "name": "Priest of the Sun",
+   "spirit": 84,
+   "for10": [],
+   "older": [
+    {
+     "site": "a currency seller",
+     "when": "a tier list written four days before 1.0"
+    },
+    {
+     "site": "a currency seller",
+     "when": "a list from May 2025"
+    },
+    {
+     "site": "forum",
+     "when": "the official forum, April 2025"
+    }
+   ]
+  },
+  {
+   "name": "Faridun Impaler",
+   "spirit": 58,
+   "for10": [],
+   "older": [
+    {
+     "site": "a currency seller",
+     "when": "a list of ten for 0.5 (May 2026)"
+    },
+    {
+     "site": "a currency seller",
+     "when": "a tier list written four days before 1.0"
+    },
+    {
+     "site": "a currency seller",
+     "when": "a list from May 2025"
+    },
+    {
+     "site": "a currency seller",
+     "when": "a list for 0.3"
+    }
+   ],
+   "note": "The lists give it 67 and 120 Spirit; Path of Building says 58."
+  },
+  {
+   "name": "Death Knight",
+   "spirit": 84,
+   "for10": [],
+   "older": [
+    {
+     "site": "a currency seller",
+     "when": "a list of ten for 0.5 (May 2026)"
+    },
+    {
+     "site": "a currency seller",
+     "when": "a tier list written four days before 1.0"
+    },
+    {
+     "site": "forum",
+     "when": "the official forum, December 2025"
+    }
+   ],
+   "note": "The lists say Death Knight Elite: a Rare Death Knight, bound. Path of Building holds the plain monster."
+  },
+  {
+   "name": "Frost Wraith",
+   "spirit": 44,
+   "for10": [],
+   "older": [
+    {
+     "site": "a currency seller",
+     "when": "a list from May 2025"
+    },
+    {
+     "site": "a currency seller",
+     "when": "a list for 0.3"
+    }
+   ]
+  },
+  {
+   "name": "Ravenous Brute",
+   "spirit": 71,
+   "for10": [],
+   "older": [
+    {
+     "site": "a currency seller",
+     "when": "a list of ten for 0.5 (May 2026)"
+    }
+   ],
+   "pob": true
+  },
+  {
+   "name": "Cultist Archer",
+   "spirit": 48,
+   "for10": [],
+   "older": [
+    {
+     "site": "a currency seller",
+     "when": "a list of ten for 0.5 (May 2026)"
+    }
+   ],
+   "pob": true
+  },
+  {
+   "name": "Fettered Snake",
+   "spirit": 88,
+   "for10": [],
+   "older": [
+    {
+     "site": "a currency seller",
+     "when": "a list of ten for 0.5 (May 2026)"
+    }
+   ],
+   "pob": true
+  },
+  {
+   "name": "Vile Vulture",
+   "spirit": 93,
+   "for10": [],
+   "older": [
+    {
+     "site": "a currency seller",
+     "when": "a list of ten for 0.5 (May 2026)"
+    },
+    {
+     "site": "a currency seller",
+     "when": "a tier list written four days before 1.0"
+    }
+   ]
+  },
+  {
+   "name": "Nettle Ant",
+   "spirit": 24,
+   "for10": [],
+   "older": [
+    {
+     "site": "a currency seller",
+     "when": "a list for 0.3"
+    },
+    {
+     "site": "forum",
+     "when": "the official forum, December 2025"
+    }
+   ],
+   "pob": true,
+   "note": "The older lists call it Frozen Mandibles; one says it was renamed and changed in 0.3."
+  },
+  {
+   "name": "Priest of the Chalice",
+   "spirit": 58,
+   "for10": [],
+   "older": [
+    {
+     "site": "a currency seller",
+     "when": "a list for 0.3"
+    }
+   ],
+   "pob": true
+  },
+  {
+   "name": "Clawcrunch",
+   "spirit": 99,
+   "for10": [],
+   "older": [
+    {
+     "site": "a currency seller",
+     "when": "a tier list written four days before 1.0"
+    }
+   ]
+  },
+  {
+   "name": "Wardrum Kin",
+   "spirit": 53,
+   "for10": [],
+   "older": [
+    {
+     "site": "a currency seller",
+     "when": "a tier list written four days before 1.0"
+    }
+   ]
+  },
+  {
+   "name": "Ancestral Hornbearer",
+   "spirit": 68,
+   "for10": [],
+   "older": [
+    {
+     "site": "a currency seller",
+     "when": "a tier list written four days before 1.0"
+    }
+   ]
+  },
+  {
+   "name": "Sun Clan Scavenger",
+   "spirit": 84,
+   "for10": [],
+   "older": [
+    {
+     "site": "a currency seller",
+     "when": "a tier list written four days before 1.0"
+    }
+   ],
+   "note": "The list gives it about 100 Spirit; Path of Building says 84."
+  }
+ ],
+ "notHeld": [
+  {
+   "name": "Weeping Monument",
+   "why": "One player's build on the official forum (11 December 2026, for 1.0) uses fifteen of it at 150 Spirit each. Path of Building's list has no monster of that name."
+  },
+  {
+   "name": "Carnivorous Thorns",
+   "why": "Named in the tier list written before 1.0, from demo footage. Not in Path of Building's list."
+  },
+  {
+   "name": "Harano",
+   "why": "Named in the tier list written before 1.0. Path of Building holds Harano, the Meat Carver, which may not be the same monster."
+  }
+ ],
+ "refused": "Pages that refused an automated reader were left unread: game8.co, sportskeeda.com, mobalytics.gg, destructoid.com, deltiasgaming.com, u4gm.com (403) and odealo.com (429)."
+}
