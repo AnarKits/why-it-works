@@ -2044,30 +2044,36 @@
    "plural": "Ritualists",
    "pct": 4,
    "chars": null,
-   "lead": "A burning light around you. More Light Radius makes it wider and hotter.",
+   "lead": "A burning light around you, made strong by uniques that only work as a set.",
    "parts": [
     {
      "name": "Radiance",
      "share": null,
-     "text": "Burns everything near you while you walk.",
+     "text": "The light from the helmet. It Ignites everything near you while you walk. More Light Radius makes it wider and the burn stronger.",
+     "early": false
+    },
+    {
+     "name": "Blazing Glare",
+     "share": null,
+     "text": "Comes with the belt. When an enemy hits you it answers with a burst of fire that Blinds. Your burn works 90% faster on Blinded enemies.",
+     "early": false
+    },
+    {
+     "name": "Withering Presence",
+     "share": null,
+     "text": "Keep it on. Enemies near you take more Chaos damage the longer they stay, and Blackflame makes your burn Chaos.",
+     "early": false
+    },
+    {
+     "name": "Despair",
+     "share": null,
+     "text": "For bosses. A curse that lowers Chaos Resistance, which is what your burn meets.",
      "early": false
     },
     {
      "name": "Contagion",
      "share": null,
-     "text": "Spreads the burn when an enemy dies. It needs Blackflame, which turns the burn into Chaos damage.",
-     "early": false
-    },
-    {
-     "name": "Elemental Weakness",
-     "share": null,
-     "text": "For bosses. Lowers the Fire Resistance that Incinerate hits. It does nothing for the burn, which is Chaos.",
-     "early": false
-    },
-    {
-     "name": "Incinerate",
-     "share": null,
-     "text": "A stream of fire. The Mana you spend on anything is its fuel, and one curse is less than a second of it.",
+     "text": "For packs. When an enemy that has it dies, the burn spreads to the next. It needs Blackflame too.",
      "early": false
     }
    ],
@@ -2086,10 +2092,11 @@
    "older": null,
    "missing": [
     "What Contagion adds in a pack",
-    "What Incinerate adds on a boss"
+    "How often enemies hit you, which is what keeps them Blinded",
+    "What Fireflower’s own burn costs you in a big pack"
    ],
    "uniques": [],
-   "caution": null
+   "caution": "Our figure has every item here on, and a boss that is Blinded, under Despair and about five seconds into Withering Presence. The shield asks for 86 Strength and the tree gives 27: the rest has to come from your gear, and without the shield it is 56,571. Collapsing Horizon in place of the wand and shield asks for 15 and does 10% more in our sums. No guide we read plays it that way, so that is theory. The helmet, ring and belt come first. Fireflower goes on last, with your Fire Resistance as high as it goes: it deals 100 Fire damage to you each time you Ignite an enemy. The guide describes KallTorak’s version."
   },
   {
    "slug": "doom-toads-blood-mage",

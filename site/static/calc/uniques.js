@@ -1,11 +1,12 @@
 /*
-  uniques.js: the calculator's unique items. Type the name of one you found and see what it does for this build, or let every one be tried and see which do most.
-  Each is held at its middle rolls against what you wear, and nothing is put on until you say so. What is found belongs to the build as it stands.
+  uniques.js: the calculator's unique items. Type the name of one you found and see what it does for this build, or have every one tried and see the few worth changing for.
+  Each is held at its middle rolls. A unique is not set against the plain piece we assume: it has to beat a good rare there, it may not cost much of the other side (damage, or
+  staying alive), and the second and third are picked with the first ones on, so that pieces that work together show. Nothing is put on until you say so.
 */
 (function (root) {
   'use strict';
   root.WIW_UNIQUES = function (Q) { // Q: what calc.js lends
-    const { $, el, button, say, C, num, percent, ask, setOf, share, worth, alive } = Q, T = C.uq, TOP = 10, box = $('c-uq'), all = $('c-uq-all'), out = $('c-uq-say'); let every = null, turn = 0, open = '', wait = 0, going = false, scanned = '', seenFoe = -1;
+    const { $, el, button, say, C, num, percent, ask, setOf, share, worth, list } = Q, T = C.uq, box = $('c-uq'), all = $('c-uq-all'), out = $('c-uq-say'); let every = null, turn = 0, open = '', wait = 0, going = false, scanned = '', seenAim = '';
     const bare = t => t.toLowerCase().replace(/[^a-z0-9 ]/g, ''), kindOk = x => x.t !== 'Flask' && x.t !== 'Charm';
     const load = () => every || (every = fetch('assets/calc/uniques.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(e => { every = null; throw e; }));
     const mem = () => { const R = Q.known(); return R.uq || (R.uq = { of: new Map(), tops: {} }); };
@@ -24,19 +25,49 @@
     box.addEventListener('input', () => { clearTimeout(wait); wait = setTimeout(look, 300); });
 
     // ---------- all of them ----------
-    // a quick look at every one, and then a proper one at whatever came out on top, for damage and for staying alive
+    // ours: what a pick has to add over a good rare, the most the picks together may cost of the other side, how many are shown, and how many get the closer look
+    const LEAST = 1.03, KEEP = 0.85, PICKS = 3, CLOSE = 8, LINES = 2, side = () => (Q.lens() === 'a' ? 1 : 0);
+    const plain = raw => !raw.trim() || /Stand-in|^Plain /m.test(raw) || /^Rarity: NORMAL/.test(raw.trim()), over = (f, r) => { const a = share(f), b = share(r), k = side(); return [a[k] / b[k], a[1 - k] / b[1 - k]]; };
+    const fine = v => v[0] > LEAST && v[1] >= KEEP, score = v => Math.log(v[0]) + 0.7 * Math.log(Math.max(0.01, v[1])), works = f => f && !f.err && f.d > 0;
+    // a good rare for a slot where we only assume a plain piece: that piece, Life and Resistances and all, with the two lines on it that do most. What you really wear stands for itself
+    // none: an empty slot no rare is known for, and the row says so
+    async function rare(b, s, on) {
+      const M = mem(), k = Q.aim() + s, raw = Q.gear.rawOf(b, s), set = setOf(b); M.rare = M.rare || {}; if (M.rare[k]) return M.rare[k]; if (!plain(raw)) return (M.rare[k] = { raw, f: b.now });
+      M.found = M.found || await ask({ cmd: 'lines' }); const p = M.found[s], L = Q.known().lines[s]; if (!p) return (M.rare[k] = { raw, f: b.now, none: !raw.trim() }); let got = [];
+      if (L && L.done) got = list(L.got).map(x => ({ t: x.text, v: over(x.f, x.b) }));
+      else { const has = new Set(p.raw.split('\n').map(Q.gear.shape)), l = list(p.lines).filter(x => !x.text.every(t => has.has(Q.gear.shape(t)))); for (let i = 0; i < l.length && on(); i += 20) { const some = l.slice(i, i + 20), r = list(await ask({ cmd: 'wear', set, slot: s, raws: [p.raw].concat(some.map(x => p.raw + '\n' + x.text.join('\n'))) })); some.forEach((x, n) => { if (works(r[n + 1]) && works(r[0])) got.push({ t: x.text.join('. '), v: over(r[n + 1], r[0]) }); }); } }
+      if (!on()) return null; const best = got.filter(x => x.v[0] > 1.003).sort((x, y) => y.v[0] - x.v[0]).slice(0, LINES); if (!best.length) return (M.rare[k] = { raw, f: b.now });
+      const made = p.raw + '\n' + best.map(x => x.t.split('. ').join('\n')).join('\n'), f = list(await ask({ cmd: 'wear', set, slot: s, raws: [made] }))[0]; return (M.rare[k] = works(f) ? { raw: made, f } : { raw, f: b.now });
+    }
+    const sets = async (b, l) => list((await ask({ cmd: 'together', set: setOf(b), supports: b.gems.filter(Boolean), sets: l })).f);
+    // what of it does the work: the line it loses most without, and the piece of yours it does far less without
+    async function reason(b, x, world, r, v, others) {
+      const l = x.x.raw.split('\n'), at = l.findIndex(t => /^Implicits: /.test(t)), from = at + 1 + +(l[at] || ': 0').split(': ')[1], own = l.map((t, i) => i).filter(i => i >= from && !/^Radius: /.test(l[i])), on2 = raw => Object.assign({}, world, { [x.slot]: raw });
+      const f = await sets(b, [on2(x.x.raw)].concat(own.map(i => on2(l.filter((_, n) => n !== i).join('\n'))))), k = side(), whole = f[0], lost = own.map((i, n) => ({ t: l[i], v: works(f[n + 1]) ? share(whole)[k] / share(f[n + 1])[k] : f[n + 1] && !f[n + 1].err ? Infinity : 1 })).sort((p, q) => q.v - p.v)[0], out = { why: lost && lost.v > 1.02 ? lost.t : '', most: !!lost && Math.log(lost.v) >= Math.log(v[0]) / 2, needs: '' };
+      if (others.length) { const g = await sets(b, others.flatMap(o => [Object.assign(on2(x.x.raw), { [o.slot]: '' }), Object.assign(on2(r.raw), { [o.slot]: '' })])); let low = 0.5; others.forEach((o, i) => { const [a, c] = [g[2 * i], g[2 * i + 1]]; if (!works(a) || !works(c)) return; const still = Math.log(over(a, c)[0]) / Math.log(v[0]); if (still < low) { low = still; out.needs = o.name; } }); }
+      return out;
+    }
     all.addEventListener('click', async () => {
-      if (going) { turn++; going = false; tell(''); return draw(); } const b = Q.at(); if (!b || Q.busy()) return; box.value = ''; const foe = Q.foe(), same = watch(b), on = () => same() && Q.foe() === foe; going = true; scanned = b.key; seenFoe = foe; draw(); let l;
-      try { l = (await load()).filter(x => kindOk(x) && x.r <= b.level); const got = [];
-        for (let i = 0; i < l.length && on(); i += 12) { tell(say(T.trying, { n: i, all: l.length })); const some = l.slice(i, i + 12), r = await ask({ cmd: 'weigh', raws: some.map(x => x.raw), set: setOf(b), quick: true }); Q.list(r.items).forEach((x, k) => { const t = Q.gear.tries(x, b); if (t.length) got.push({ x: some[k], d: Math.max(...t.map(y => y.f.d / b.now.d)), a: Math.max(...t.map(y => alive(y.f) / alive(b.now))) }); }); }
-        if (!on()) return; tell(T.last); const most = k => got.slice().sort((x, y) => y[k] - x[k]).filter(x => x[k] > 1.002).slice(0, TOP + 4).map(x => x.x), some = Array.from(new Set(most('d').concat(most('a')))); await weigh(b, some, on); if (!on()) return; mem().tops[foe] = { l: some, n: l.length }; going = false; tell(''); draw();
+      if (going) { turn++; going = false; tell(''); return draw(); } const b = Q.at(); if (!b || Q.busy()) return; box.value = ''; const aim = Q.aim(), same = watch(b), on = () => same() && Q.aim() === aim; going = true; scanned = b.key; seenAim = aim; draw();
+      try {
+        const M = mem(), l = (await load()).filter(x => kindOk(x) && x.r <= b.level), worn = x => Object.keys(b.own).concat(Object.keys(b.items)).some(s => Q.gear.rawOf(b, s).split('\n')[1] === x.n), todo = l.filter(x => !worn(x)); M.scan = M.scan || [];
+        for (let i = M.scan.length; i < todo.length && on(); i += 12) { tell(say(T.trying, { n: i, all: todo.length })); const some = todo.slice(i, i + 12), r = await ask({ cmd: 'weigh', raws: some.map(x => x.raw), set: setOf(b), quick: true }); if (!on()) return; Q.list(r.items).forEach((x, k) => M.scan.push({ x: some[k], t: Q.gear.tries(x, b).map(t => ({ slot: t.slot, f: t.f })) })); }
+        if (!on()) return; const slots = Array.from(new Set(M.scan.flatMap(c => c.t.map(t => t.slot)))), base = {}; for (const [n, s] of slots.entries()) { tell(say(T.rares, { n: n + 1, all: slots.length })); base[s] = await rare(b, s, on); if (!on()) return; }
+        tell(T.last); const rated = M.scan.flatMap(c => c.t.map(t => ({ x: c.x, slot: t.slot, v: over(t.f, base[t.slot].f) }))), dear = new Set(rated.filter(c => c.v[0] > LEAST && c.v[1] < KEEP).map(c => c.x.n)), seen = new Set(), close = rated.filter(c => fine(c.v)).sort((p, q) => score(q.v) - score(p.v)).filter(c => seen.has(c.x.n) || seen.size < CLOSE && seen.add(c.x.n)); // a ring is tried on either hand
+        let world = {}, cost = 1, left = close; const picks = [], mine = Array.from(new Set(Object.keys(b.own).concat(Object.keys(b.items)))).map(s => ({ slot: s, raw: Q.gear.rawOf(b, s) })).filter(o => /^Rarity: UNIQUE/m.test(o.raw)).map(o => ({ slot: o.slot, name: o.raw.split('\n')[1] }));
+        while (picks.length < PICKS && left.length && on()) {
+          const at = Array.from(new Set(left.map(c => c.slot))), f = await sets(b, at.map(s => Object.assign({}, world, { [s]: base[s].raw })).concat(left.map(c => Object.assign({}, world, { [c.slot]: c.x.raw })))); if (!on()) return;
+          const tried = left.map((c, i) => { const g = f[at.length + i], r = f[at.indexOf(c.slot)]; return works(g) && works(r) ? Object.assign({}, c, { v: over(g, r), f: g }) : null; }).filter(c => c && fine(c.v) && score(c.v) > 0 && c.v[1] * cost >= KEEP).sort((p, q) => score(q.v) - score(p.v)), c = tried[0]; if (!c) break;
+          c.none = !!base[c.slot].none; Object.assign(c, await reason(b, c, world, base[c.slot], c.v, mine.filter(o => o.slot !== c.slot && !(o.slot in world)).concat(picks.map(o => ({ slot: o.slot, name: o.x.n }))))); if (!on()) return; picks.push(c); world = Object.assign({}, world, { [c.slot]: c.x.raw }); cost *= Math.min(1, c.v[1]); left = tried.slice(1).filter(o => o.slot !== c.slot && o.x.n !== c.x.n);
+        }
+        if (!on()) return; await weigh(b, picks.map(c => c.x), on); if (!on()) return; M.tops[aim] = { l: picks, n: todo.length, dear: dear.size }; going = false; tell(''); draw();
       } catch (e) { if (on()) { going = false; tell(T.failed); draw(); } }
     });
 
     // ---------- what came of it ----------
-    function row(u, b, x) {
-      const r = mem().of.get(x.raw); if (!r) return; const li = el('li', 'cx-gear'), h = el('button', 'cx-gearrow calc-free'), is = open === x.raw, t = Q.gear.tries(r, b), v = t.length ? t[0].v : 0, s = t.length ? share(t[0].f) : null, other = s ? s[Q.lens() === 'a' ? 0 : 1] : 1; h.type = 'button'; h.dataset.k = 'uq-' + x.raw; h.setAttribute('aria-expanded', is ? 'true' : 'false');
-      h.appendChild(el('span', 'cx-slot', t.length ? Q.gear.word(t[0].slot) : x.t)); h.appendChild(el('span', 'cx-on is-unique', x.n)); h.appendChild(el('span', 'cx-look', other < 0.985 ? say(Q.lens() === 'a' ? C.costsDamage : Q.named(C.costsAlive), { a: percent(1, other).slice(1) }) : '')); h.appendChild(el('b', 'cx-v' + (v > 1.0005 ? ' is-gain' : v && v < 0.9995 ? ' is-cost' : ''), v ? percent(1, v) : T.no)); const m = el('span', 'c-pm'); m.setAttribute('aria-hidden', 'true'); h.appendChild(m); li.appendChild(h);
+    function row(u, b, x, c) { // c: one that was picked, and why. Otherwise one that was asked for by name
+      const r = mem().of.get(x.raw); if (!r) return; const li = el('li', 'cx-gear'), h = el('button', 'cx-gearrow calc-free'), is = open === x.raw, t = Q.gear.tries(r, b), v = c ? c.v[0] : t.length ? t[0].v : 0, s = t.length ? share(t[0].f) : null, other = c ? c.v[1] : s ? s[Q.lens() === 'a' ? 0 : 1] : 1, costs = other < 0.985 ? say(Q.lens() === 'a' ? C.costsDamage : Q.named(C.costsAlive), { a: percent(1, other).slice(1) }) : ''; h.type = 'button'; h.dataset.k = 'uq-' + x.raw; h.setAttribute('aria-expanded', is ? 'true' : 'false');
+      h.appendChild(el('span', 'cx-slot', c ? Q.gear.word(c.slot) : t.length ? Q.gear.word(t[0].slot) : x.t)); h.appendChild(el('span', 'cx-on is-unique', x.n)); h.appendChild(el('span', 'cx-look', [c && c.none && T.empty, c && c.why && say(c.most ? T.why : T.best, { line: c.why }), c && c.needs && say(T.needs, { name: c.needs }), costs].filter(Boolean).join(' '))); h.appendChild(el('b', 'cx-v' + (v > 1.0005 ? ' is-gain' : v && v < 0.9995 ? ' is-cost' : ''), v ? percent(1, v) : T.no)); const m = el('span', 'c-pm'); m.setAttribute('aria-hidden', 'true'); h.appendChild(m); li.appendChild(h);
       h.addEventListener('click', () => { open = is ? '' : x.raw; Q.paint('c-uqs', make); });
       if (is) {
         const d = el('div', 'cx-gearbody cx-uqbody'), w = el('ul'); x.raw.split('\n').slice(3).filter(l => !/^(Radius|Implicits): /.test(l)).forEach(l => { const i = el('li'); i.appendChild(el('span', 'cx-gl', l)); w.appendChild(i); }); d.appendChild(w); Q.gear.piece(d, r, b, true); if (x.v) d.appendChild(el('p', 'calc-say', say(T.many, { n: x.v })));
@@ -46,12 +77,12 @@
     }
     let names = null; // the list, once it is here
     function make() {
-      const u = $('c-uqs'), b = Q.at(); u.textContent = ''; u.hidden = true; if (!b) return; const M = mem(), top = M.tops[Q.foe()], typed = box.value.trim().length > 1; let l = [], note = '';
+      const u = $('c-uqs'), b = Q.at(); u.textContent = ''; u.hidden = true; if (!b) return; const M = mem(), top = M.tops[Q.aim()], typed = box.value.trim().length > 1; let l = [], note = '';
       if (typed) { if (!names) return; l = named(names).filter(x => M.of.has(x.raw)); note = l.length ? T.rolls : ''; }
-      else if (top) { const k = x => { const t = Q.gear.tries(M.of.get(x.raw), b); return t.length ? t[0].v : 0; }; l = top.l.filter(x => k(x) > 1.002).sort((x, y) => k(y) - k(x)).slice(0, TOP); note = l.length ? say(T.of, { n: num(top.n), lv: b.level }) + ' ' + T.rolls : say(T.nothing, { n: num(top.n), lv: b.level }); }
+      else if (top) { top.l.forEach(c => row(u, b, c.x, c)); note = [top.l.length ? say(T.of, { n: num(top.n), lv: b.level }) : say(T.nothing, { n: num(top.n), lv: b.level }), top.l.length > 1 && T.order, top.dear && say(Q.lens() === 'a' ? T.dearA : T.dear, { n: num(top.dear) })].filter(Boolean).join(' '); }
       l.forEach(x => row(u, b, x)); if (note) u.appendChild(el('li', 'cx-held-foot calc-say', note)); u.hidden = !u.children.length;
     }
-    function draw() { const b = Q.at(); if (!b) return; if (going && (b.key !== scanned || Q.foe() !== seenFoe)) { going = false; turn++; tell(''); } all.textContent = going ? T.stop : T.all; if (!going && !Q.busy() && box.value.trim().length > 1 && every) { every.then(l => { names = l; if (named(l).some(x => !mem().of.has(x.raw))) { clearTimeout(wait); wait = setTimeout(look, 50); } Q.paint('c-uqs', make); }, () => {}); } else Q.paint('c-uqs', make); }
+    function draw() { const b = Q.at(); if (!b) return; if (going && (b.key !== scanned || Q.aim() !== seenAim)) { going = false; turn++; tell(''); } all.textContent = going ? T.stop : T.all; if (!going && !Q.busy() && box.value.trim().length > 1 && every) { every.then(l => { names = l; if (named(l).some(x => !mem().of.has(x.raw))) { clearTimeout(wait); wait = setTimeout(look, 50); } Q.paint('c-uqs', make); }, () => {}); } else Q.paint('c-uqs', make); }
     // the page of a unique item sends you here with it in hand
     async function seek(slug) { let l; try { l = await load(); } catch (e) { return; } const x = l.find(y => y.s === slug); if (!x || !Q.at()) return; box.value = x.n; open = x.raw; Q.unfold('c-gear'); await look(); Q.state(T.seek); $('c-gear').scrollIntoView({ block: 'start' }); }
     return { seek, load, draw, forget() { open = ''; turn++; going = false; tell(''); } };

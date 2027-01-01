@@ -50,6 +50,7 @@ How to work with the owner: plain words, the answer first, short replies, critic
 - The advice lists (`ahead.js`, `passives.js`) still weigh staying alive the old way, not by the new survival rule.
 - Lines stop at level 64. Nothing is measured against T15 maps.
 - The jewel in each finished tree (`data/tree-jewels.json`) was not re-run for the two newest builds (Lightning Arrow Deadeye, Tempest Flurry Invoker).
+- The unique finder (1 January 2027) sets each unique against a good rare, names at most three, one a slot, and counts each with the ones before it on. It finds sets one piece at a time, so a pair where neither piece does anything alone is still missed. Where most slots already hold uniques, the few free ones are assumed to carry all the Life and Resistances, more than one real piece can, so a unique there may be turned down too readily. It does not know prices, and it does not search the passives again around what it found.
 - Links on item and skill tooltips rest on reading, not on a record of the game's: two reviewers found seventeen kinds wrong after the builder had read them all (`project/library.md`, "Not checked", lists what is left open).
 - Browser tests take 15 to 20 minutes; sharing one warmed-up page between tests could halve that.
 - Formula steps not yet built: reach equal to the points left, a pair test, a shortcut pre-sort, named walks, wording rules as named situations, confidence as counts.

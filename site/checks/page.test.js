@@ -348,6 +348,16 @@ it('an item you already wear is not offered again', async () => {
   await v.p.waitForSelector('#c-weigh button.btn', { state: 'attached' }); await v.p.evaluate(() => document.querySelector('#c-weigh button.btn').click()); await v.p.waitForFunction(() => /You wear this/.test(document.getElementById('c-weigh').textContent), null, { timeout: 20000 }); assert.deepStrictEqual(v.wrong, []); await v.end();
 });
 
+// the owner, 1 January 2027: it put a unique in every slot. Now a few that beat a good rare, one a slot, and never in place of the piece that gives the skill
+const finds = async slug => {
+  const go = /href="([^"]+)"[^>]*>\s*(?:<[^>]+>)*Open this tree/.exec(require('fs').readFileSync(require('path').join(__dirname, '..', '..', 'docs', `build-${slug}.html`), 'utf8'))[1].replace(/&amp;/g, '&');
+  const v = await visit(go); await v.ready(); await v.p.evaluate(() => { for (let n = document.getElementById('c-uq-all'); n; n = n.parentElement) if (n.tagName === 'DETAILS') n.open = true; document.getElementById('c-uq-all').click(); });
+  await v.p.waitForFunction(() => document.querySelector('#c-uqs .cx-held-foot'), null, { timeout: 150000 }); const l = await v.p.evaluate(() => [...document.querySelectorAll('#c-uqs .cx-gear')].map(r => [r.querySelector('.cx-slot, span').textContent, r.querySelector('.cx-v').textContent]));
+  assert.ok(l.length && l.length <= 3, JSON.stringify(l)); assert.strictEqual(new Set(l.map(r => r[0])).size, l.length, 'one a slot'); l.forEach(r => assert.ok(parseFloat(r[1].replace('+', '')) >= 3, JSON.stringify(r))); assert.deepStrictEqual(v.wrong, []); await v.end(); return l;
+};
+it('the unique finder names at most three, one a slot, and leaves alone the helmet the skill comes from', async () => { assert.ok(!(await finds('radiant-grief-ritualist')).some(r => r[0] === 'Helmet')); });
+it('the unique finder sets a unique weapon against a good rare, not the plain one we assume', async () => { const w = (await finds('glacial-lance-tactician')).find(r => r[0] === 'Weapon'); assert.ok(!w || parseFloat(w[1].slice(1)) < 40, String(w)); }); // a plain spear made one look 59% better
+
 const kept = v => v.p.evaluate(() => JSON.parse(localStorage.getItem('wiw-characters') || '[]').map(x => x.name)), again = async (v, at) => { const c = v.p.context(); await v.p.close(); const n = await visitIn(c, at); return n; };
 it('the build you left is there when you come back, a link you only look at does not take its place, and a new start stays empty', async () => {
   let v = await visit('index.html#lightning-arrow~41.'); await v.ready('Lightning Arrow'); await v.p.waitForTimeout(400); assert.deepStrictEqual(await kept(v), [], 'a link is only looked at');

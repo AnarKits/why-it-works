@@ -22,7 +22,8 @@ COUNTS = {
     'dagger-chayula': {'like': 'whirling-blades', 'hits': None},
     'shrapnel-trap-infiltrator': {'like': 'cluster-trap', 'skill': 'Shrapnel Trap', 'gem': 'ShrapnelTrap', 'trap': True, 'type': 'physical', 'far': True, 'hits': [{'k': 1, 'p': 1, 'label': 'Trap', 'how': 'second'}]},
     'doom-toads-blood-mage': {'like': 'volcano', 'skill': 'Elemental Weakness', 'type': 'chaos', 'also': ['Archmage 14/0 1'], 'mods': ['+100 to Spirit'], 'hits': [{'k': 2, 'p': 1, 'label': 'Toads', 'how': 'second'}, {'k': 3, 'p': 1, 'label': 'Doom Blast', 'how': 'second'}]},
-    'radiant-grief-ritualist': {'like': 'volcano', 'skill': 'Radiance', 'gem': 'Radiance', 'type': 'fire', 'hits': [{'k': 1, 'p': 1, 'label': 'Burning', 'how': 'second'}]},
+    # Blazing Glare (the belt's skill) Blinds whoever hits you, Withering Presence Withers what stands near and Blackflame keeps that on what burns, and Despair is cast. The three Withered are what about five seconds give
+    'radiant-grief-ritualist': {'like': 'volcano', 'weapon': 'wand', 'skill': 'Radiance', 'gem': 'Radiance', 'type': 'fire', 'also': ['Withering Presence 14/0 1', 'Despair 14/0 1'], 'mods': ['+60 to Spirit'], 'config': {'conditionEnemyBlinded': True, 'multiplierWitheredStackCount': 3}, 'hits': [{'k': 1, 'p': 1, 'label': 'Burning', 'how': 'second'}]},
     # a stab and then the Bite, in turn, each with supports of its own (tools/sums/combos.lua counts the turns)
     'viper-strike-assassin': {'like': 'viper-strike', 'type': 'chaos', 'also': ["Viper's Bite 14/0 1\nConcentrated Area 1/0 1\nDeadly Poison II 1/0 1\nBrutality II 1/0 1\nHeavy Swing 1/0 1\nRapid Attacks II 1/0 1"], 'hits': [{'k': 1, 'p': 1, 'label': 'Stab and Bite', 'how': 'second'}]},
     # their own pages count the hit alone; here the Bleeding was most of it until Bleed III went from the game (1.0.0), and is counted where anything still inflicts it
@@ -54,11 +55,12 @@ def job_of(slug):
         if held['main'] and held.get('off') == held['main']: L['items']['Weapon 2'] = L['items']['Weapon 1']
         elif held.get('off') and held['off'] in ('Sceptre',): L['items']['Weapon 2'] = 'Rarity: RARE\nPlain Sceptre\nRattling Sceptre\nImplicits: 0'
         if held['main'] in U and int(lv) >= U[held['main']]['r']: L['items']['Weapon 1'] = re.sub(r'(Grants Skill: Level )\(?[\d-]+\)?', lambda m: m[1] + str(L['gemLevel']), U[held['main']]['raw'])  # a named weapon is held as itself
+        if held.get('off') in U and int(lv) >= U[held['off']]['r']: L['items']['Weapon 2'] = re.sub(r'(Grants Skill: Level )\(?[\d-]+\)?', lambda m: m[1] + str(L['gemLevel']), U[held['off']]['raw'])
         for w in kit.get('wear', []):
             if w['slot'] != 'Jewel' and int(lv) >= max(U[w['item']]['r'], kit.get('arrive', {}).get(w['item'], 0)): L['items'][w['slot']] = re.sub(r'(Grants Skill: Level )\d+', lambda m: m[1] + str(L['gemLevel']), U[w['item']]['raw'])
     part = {'part': 1, **({'gem': GEM + c['gem']} if c.get('gem') else {}), **({'trap': True} if c.get('trap') else {})}
     # a skill that isn't a gem can't be asked for by name: the job starts from one that is, and "gem" says which it stands for (part.lua)
-    return {'id': slug, 'class': b['cls'], **({'measure': src['measure']} if src.get('measure') else {}), **({'combos': True} if c.get('also') and src.get('measure') else {}), 'skill': src['skill'] if c.get('gem') else skill, **({} if src.get('measure') else {'any': True}), 'k': (c['hits'] or [{'k': 1}])[0]['k'], 'part': part if c.get('gem') else 1, **({'also': c['also']} if c.get('also') else {}), **({'sockets': True} if c['hits'] and c['hits'][0]['k'] > 1 else {}),
+    return {'id': slug, 'class': b['cls'], **({'measure': src['measure']} if src.get('measure') else {}), **({'combos': True} if c.get('also') and src.get('measure') else {}), 'skill': src['skill'] if c.get('gem') else skill, **({} if src.get('measure') else {'any': True}), 'k': (c['hits'] or [{'k': 1}])[0]['k'], 'part': part if c.get('gem') else 1, **({'also': c['also']} if c.get('also') else {}), **({'config': c['config']} if c.get('config') else {}), **({'sockets': True} if c['hits'] and c['hits'][0]['k'] > 1 else {}),
             'steps': [{'kind': 'support', 'name': n} for n in kit['gems'].get(skill, [])], 'levels': levels}, skill, b
 
 
@@ -134,7 +136,7 @@ def join():
         hits = []
         for h in c['hits']:
             P = Pob({**job, 'id': slug + '-hit', 'k': h['k']}); c.get('far') and P.ask(cmd='distance', tenths=61); hits.append({**h, 'd': P.ask(cmd='eval', sets=[asked(a)])[0]['d']}); P.end()
-        out[slug]['start'] = {'name': skill, 'type': c['type'], 'cls': b['cls'], 'weapon': (others.get(c['like']) or J('data', 'calc.json')[c['like']])['weapon'], 'job': {**job, 'id': key}, 'far': bool(c.get('far')), 'time': 0, 'picks': 0, 'holds': 0, 'speed': 1,
+        out[slug]['start'] = {'name': skill, 'type': c['type'], 'cls': b['cls'], 'weapon': c.get('weapon') or (others.get(c['like']) or J('data', 'calc.json')[c['like']])['weapon'], 'job': {**job, 'id': key}, 'far': bool(c.get('far')), 'time': 0, 'picks': 0, 'holds': 0, 'speed': 1,
                        'sets': {'none': [], 'steps': [], 'hard': ordered(slug, asked(a)), 'tough': asked(t)}, 'rate': {'kind': 'hit', 'reach': 0, 'moving': 0, 'cooldown': 0, 'lasts': 0, 'carries': None, 'also': [], 'needs': [], 'floor': False, 'skip': 'est'},
                        'est': {'own': True, 'hits': hits, 'hard': b['name'], 'tough': b['name'], 'base': job['levels']['65']['items'].get('Weapon 1', '\n\n').split('\n')[2]}}
     json.dump(out, open(ROOT + '/data/build-starts.json', 'w', encoding='utf8'), separators=(',', ':'), ensure_ascii=False)

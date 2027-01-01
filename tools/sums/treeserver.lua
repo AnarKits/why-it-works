@@ -156,7 +156,7 @@ local HUSH={} local function besideName(x) return (x:gsub("%s+%d+/%d+.*$","")) e
 local function putBeside() for i,x in ipairs(also) do local z=build.skillsTab.socketGroupList[i+1] z.beside=besideName(x) z.enabled=not HUSH[z.beside] build.skillsTab:ProcessSocketGroup(z) end end
 local function beside() local l={} for _,z in ipairs(build.skillsTab.socketGroupList) do if z.beside then l[#l+1]={n=z.beside,g=z.beside,on=z.enabled or nil} end end return l end
 if not OWN then putBeside() end
-local function group(names) if OWN then return ownGroup(names) end local g=J.skill.." "..GL.."/"..GQ.." 1" for _,s in ipairs(names) do g=g.."\n"..s.." 1/0 1" end
+local SUPS local function group(names) if OWN then return ownGroup(names) end SUPS=names local g=J.skill.." "..GL.."/"..GQ.." 1" for _,s in ipairs(names) do g=g.."\n"..s.." 1/0 1" end
   wipeTable(build.skillsTab.socketGroupList) build.skillsTab:PasteSocketGroup(g)
   if J.spectre then wipeTable(build.spectreList) build.spectreList[1]=J.spectre.id local sg=build.skillsTab.socketGroupList[1]
     sg.gemList[1]={gemId="Metadata/Items/Gems/SkillGemSummonSpectre",level=GL,quality=GQ,enabled=true,enableGlobal1=true,count=1,statSet={index=1},skillMinion=J.spectre.id,skillMinionSkill=J.spectre.skill} build.skillsTab:ProcessSocketGroup(sg) end
@@ -193,7 +193,9 @@ local LEGION={now={},by={},kinds={}} if OWN then for _,l in ipairs(build.spec.tr
 local function unreadOf(n) local u for i,l in ipairs(n.sd or {}) do local m=n.mods and n.mods[i] if m and (m.extra or not m.list) and not l:match("^Grants Skill") then u=u or {} u[#u+1]=i end end return u end
 -- our own jobs hold only the tree's start, so Path of Building can't see that a passive picked here allows two big weapons: it is told, for as long as the passive is in
 local function grip(on) if OWN or on==(PAIR~="") then return end local i=build.configTab.input local t=(i.customMods or ""):sub(1,-#PAIR-1) PAIR=on and BIG or "" i.customMods=t..PAIR build.configTab:BuildModList() refresh() end
-local function change(q) local out={gems={},items={}} local giant=q.set and GIANT and setOf(q.set)[GIANT] if giant then grip(true) end
+-- a piece that grants a skill takes the support gems off with it, and the main skill may be that one (Radiant Grief): they go back on, whoever asked
+local function regroup(q) if OWN or q.supports or not SUPS or not q.items then return end for slot,raw in pairs(q.items) do local w=slot~="any" and worn(slot) if slot=="any" or raw:find("Grants Skill") or w and w:BuildRaw():find("Grants Skill") then q.supports=SUPS return end end end
+local function change(q) regroup(q) local out={gems={},items={}} local giant=q.set and GIANT and setOf(q.set)[GIANT] if giant then grip(true) end
   if q.turned and OWN then for _,k in pairs(q.turned) do assert(LEGION.by[k],"no such passive") end LEGION.now=q.turned build.spec:BuildAllDependsAndPaths() refresh() end if q.extra then out.needs=extras(q) end if q.supports and not OWN then group(q.supports) end
   if q.mods then local keep={} out.lines={} for _,x in ipairs(q.mods) do local l,rest=modLib.parseMod(x) local ok=l and #l>0 and not (rest and rest:match("%S")) out.lines[#out.lines+1]=ok and true or false if ok then keep[#keep+1]=x end end
     if OWN then lines(table.concat(keep,"\n")) else build.configTab.input.customMods=table.concat(keep,"\n")..PAIR end build.configTab:BuildModList() end
@@ -328,6 +330,10 @@ local function weigh(q) local s=setOf(q.set or {}) local out={} for i,raw in ipa
         else local was={} for _,k in ipairs({"Weapon 1","Weapon 2",slot}) do local w=worn(k) was[k]=w and w:BuildRaw() or "" end
           local c=change({items={[slot]=raw}}) t.bad=c.bad t.cleared=c.cleared[1] t.f=not c.bad and (c.gone and {err="gone"} or figures(s)) or nil change({items=was}) end
         r.tries[#r.tries+1]=t end end end return {base=figures(s),items=out} end
+-- the figures with several pieces on at once ("" leaves a slot bare), one set of them after another. Each is really put on, and the character stands as it did afterwards.
+-- "supports": the main skill's own, always sent: a piece that grants the skill takes them off with it (Radiant Grief)
+local function together(q) local s=setOf(q.set or {}) local out={} for i,items in ipairs(q.sets) do local was={} for _,k in ipairs({"Weapon 1","Weapon 2"}) do local w=worn(k) was[k]=w and w:BuildRaw() or "" end for k in pairs(items) do local w=worn(k) was[k]=w and w:BuildRaw() or "" end
+    local c=change({items=items,supports=q.supports}) out[i]=(c.bad or c.gone) and {err=c.bad or "gone"} or figures(s) change({items=was,supports=q.supports}) end return {base=figures(s),f=out} end
 -- runes, Soul Cores and Idols for one piece worn: each tried in its empty socket, or in the one whose rune does least. A piece with no socket is tried as if it had one.
 -- "part" is one share of them at a time; "put" gives the piece back with that one in
 local function runed(raw,n,on,at,name) local y=new("Item"):Item(raw) y.itemSocketCount=n y.runes={} for i=1,n do y.runes[i]=on[i] or "None" end if at then y.runes[at]=name end y:UpdateRunes() y:BuildAndParseRaw() return y end
@@ -460,6 +466,7 @@ for line in io.stdin:lines() do local q=json.decode(line)
   elseif q.cmd=="hold" then local function put(x) if x.asc then ascend({name=x.asc.name,take=x.asc.take or {},set=x.set}) end return change(x) end
     local ok,r=pcall(function() local c=put(q.with) return {bad=c.bad,req=c.req,needs=c.needs,cleared=c.cleared,f=not c.bad and (c.gone and {err="gone"} or figures(setOf(q.with.set or {}))) or nil} end) local ok2,e=pcall(put,q.back) if ok2 and e.gone then ok2,e=false,"gone" end say(ok2 and (ok and r or {error=tostring(r)}) or {error=tostring(e),lost=true})
   elseif q.cmd=="weigh" then say(weigh(q))
+  elseif q.cmd=="together" then say(together(q))
   elseif q.cmd=="runes" then say(runes(q))
   elseif q.cmd=="mineasc" then local ok,r=pcall(mineAsc) say(ok and r or {error=tostring(r)})
   elseif q.cmd=="ascendancy" then say(ascendancy())

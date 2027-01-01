@@ -1737,6 +1737,12 @@ test('calculator: every unique item can be held up, a quick look agrees with a p
   const h = U.find(u => u.n === 'The Hammer of Faith'), t = e.ask({ cmd: 'weigh', raws: [h.raw], set }).items[0].tries[0]; assert.ok(t.f.d > was.d); calcSame(e.ask({ cmd: 'change', set, items: { [t.slot]: h.raw } }).now, t.f, 'worn');
 });
 
+test('calculator: several pieces tried on together do what wearing them does, in any order, and leave the character as it was', async () => { // 1 January 2027: the helmet that grants the skill took the support gems off with it, and every sum after that was half
+  const U = JSON.parse(fs.readFileSync(path.join(OUT, 'assets/calc/uniques.json'), 'utf8')), of = n => U.find(u => u.n === n).raw, e = await calcEngine(), x = JSON.parse(fs.readFileSync(path.join(OUT, 'assets/calc/skills.json'), 'utf8'))['radiant-grief-ritualist'], set = x.sets.hard, supports = x.job.steps.filter(s => s.kind === 'support').map(s => s.name); e.job(x.job, 65); e.ask({ cmd: 'change', set, supports });
+  const was = e.ask({ cmd: 'eval', sets: [set] })[0], A = { 'Body Armour': of('Perfidy') }, B = { Helmet: of('Radiant Grief'), 'Body Armour': of('Perfidy') }, r = e.ask({ cmd: 'together', set, supports, sets: [A, B, { Amulet: '' }, A] }); calcSame(r.base, was, 'left as it was'); calcSame(r.f[1], r.f[0], 'the same helmet put on again changes nothing'); calcSame(r.f[3], r.f[0], 'the order changes nothing'); assert.ok(r.f[0].d > was.d * 1.05); assert.ok(r.f[2].d < was.d);
+  calcSame(e.ask({ cmd: 'change', set, supports, items: A }).now, r.f[0], 'worn'); e.ask({ cmd: 'change', set, supports, items: { 'Body Armour': '' } }); const bare = e.ask({ cmd: 'eval', sets: [set] })[0]; e.ask({ cmd: 'weigh', set, raws: [of('Radiant Grief'), of('Abyssus')] }); calcSame(e.ask({ cmd: 'eval', sets: [set] })[0], bare, 'looking at another helmet changes nothing');
+});
+
 test('calculator: a passive anointed is worth what it is worth taken, on a line or on the amulet worn, and its emotions have names', async () => {
   const T = require('../templates/words').CALC.anoint, e = await calcEngine(), x = CALC.sunder, set = x.sets.hard, L = x.job.levels['65'], mods = L.mods || []; e.job(x.job, 65); const all = e.ask({ cmd: 'tree' }).nodes.filter(n => n.r && n.r.length), l = all.filter((n, i) => i % 90 === 0 && !set.includes(n.id)); assert.ok(all.length > 900);
   for (const n of all) for (const r of n.r) assert.ok(T.of[r], r); assert.ok(!all.some(n => n.asc));
@@ -2040,6 +2046,10 @@ test('patch notes: the old and new value, a percentage only between like figures
 /* ---------- the opening screen, and a build of your own ---------- */
 
 const TREE = JSON.parse(fs.readFileSync(path.join(DATA, 'tree-map.json'), 'utf8')), unzip = t => JSON.parse(require('zlib').inflateSync(Buffer.from(t, 'base64url')));
+test('every build\u2019s link gives up passives by number, as the calculator reads them: as text, it refuses the whole link', () => { // 1 January 2027: nine cards opened on the bare skill
+  let n = 0; for (const b of BUILDS.builds) for (const m of fs.readFileSync(path.join(OUT, `build-${b.slug}.html`), 'utf8').matchAll(/index\.html#[a-z-]+~65\.([\w-]+)/g)) { const s = unzip(m[1]); if (s.c === undefined) continue; n++; assert.ok(Array.isArray(s.c) && s.c.every(i => Number.isInteger(i) && i > 0), b.slug); }
+  assert.ok(n, 'a build whose jewel asks for passives back');
+});
 
 test('the site opens on the tree with the logo and the pages, and no search box', () => {
   const page = html['index.html']; assert.ok(!/id="q"/.test(page)); assert.ok(page.includes('id="c-logo"') && page.includes('id="c-who"') && page.includes('class="calc is-bare"'));

@@ -1,50 +1,53 @@
 {
- "level": 45,
- "sets": [
-  {
-   "main": "Staff",
-   "off": null,
-   "alt": [
+  "level": 61,
+  "sets": [
     {
-     "main": "Wand",
-     "off": "Focus"
+      "main": "Ashcaller",
+      "off": "Chernobog's Pillar",
+      "alt": [
+        {
+          "main": "Collapsing Horizon",
+          "off": null
+        }
+      ]
     }
-   ]
-  }
- ],
- "wear": [
-  {
-   "slot": "Helmet",
-   "item": "Radiant Grief"
+  ],
+  "wear": [
+    {
+      "slot": "Helmet",
+      "item": "Radiant Grief"
+    },
+    {
+      "slot": "Ring 1",
+      "item": "Blackflame"
+    },
+    {
+      "slot": "Belt",
+      "item": "Solerai's Radiance"
+    },
+    {
+      "slot": "Amulet",
+      "item": "Fireflower"
+    }
+  ],
+  "gems": {
+    "Radiance": [
+      "Searing Flame III",
+      "Swift Affliction II",
+      "Ignite III",
+      "Fire Attunement",
+      "Fire Mastery"
+    ]
   },
-  {
-   "slot": "Ring 1",
-   "item": "Blackflame"
-  },
-  {
-   "slot": "Belt",
-   "item": "Solerai's Radiance"
-  }
- ],
- "gems": {
-  "Radiance": [
-   "Searing Flame III",
-   "Swift Affliction II",
-   "Ignite III",
-   "Fire Attunement",
-   "Fire Mastery"
+  "spirit": [
+    "Withering Presence"
+  ],
+  "needs": [],
+  "sources": [
+    "The pieces that work together (Radiant Grief, Solerai's Radiance, Blackflame, Ashcaller, Chernobog's Pillar, Fireflower, with Despair, Withering Presence and Contagion): first read in ninthskygames.com's write-up (17 and 22 December 2026) of KallTorak's level 96 build, read on 1 January 2027. Used only where the game's own wording backs it: each unique item's lines, and Blazing Glare, Radiance, Withering Presence, Despair and Contagion in concept/lists/pieces.json and data/game-rules.json. KallTorak's own page and Pohx's refuse an automated reader, so neither was read.",
+    "What each piece is worth, by our own sums at level 65 on the finished tree, 70,944 damage a second as it stands: without Blackflame 20,030; without the belt 41,950; without Fireflower 45,434; without the shield 56,571. Counted: the boss is Blinded, holds three Withered and is under Despair.",
+    "Collapsing Horizon in place of the wand and the shield: 77,907 on the same tree. No guide we read names it. Our sums alone, so theory. Radiance is not a Spell, so lines for Spell Damage add nothing to it; Ashcaller counts for 'Gain 50% of Damage as Extra Fire Damage'.",
+    "The level, 61, is the shield's and Collapsing Horizon's.",
+    "Radiance's supports: picked by our own sums, each the one that added most to what was there (tools/calc/build-starts.py). Concentrated Area added more than Ignite III but makes the light smaller, so it was left out."
   ]
- },
- "spirit": [],
- "needs": [
-  {
-   "by": "Incinerate",
-   "need": "a Fire Infusion",
-   "skip": "a bonus the build does not use: nothing in it leaves an Infusion"
-  }
- ],
- "sources": [
-  "Weapon, a judgement: no skill here asks for a weapon (Contagion, Elemental Weakness and Incinerate are spells; Radiance comes with the helmet), and the page asked for one that adds levels to Fire Skills. No rare weapon has that line; the nearest, +Level of all Fire Spell Skills, rolls on staves and wands only (Path of Building, Data/ModItem.lua, GlobalFireSpellGemsLevel...Prefix). The focus beside the wand is what the game lets a wand take there; the page never named it. The three uniques: each one's own wording and slot; the page's level, 45, is the belt's. Radiance: Path of Building's data gives it no Spirit to keep. No sums exist for this build.",
-  "Radiance's supports: picked by our own sums, each the one that added most to what was there (tools/calc/build-starts.py)."
- ]
 }
