@@ -114,7 +114,9 @@ def join():
     for slug, c in COUNTS.items():
         T = tree_of(slug)
         if not T:  # its tree was searched in another work folder: what stands is kept, and only a search changes it
-            if slug in OLD: out[slug] = OLD[slug]; print('kept as it stands:', slug)
+            if slug in OLD:  # but never a stale one: what it wears and holds must still be what its kit says
+                job = job_of(slug)[0]; assert OLD[slug]['gems'] == [x['name'] for x in job['steps']] and OLD[slug]['items'] == job['levels']['65']['items'], f'{slug}: its kit has changed since its tree was searched. Search it again (--tree {slug}).'
+                out[slug] = OLD[slug]; print('kept as it stands:', slug)
             else: print('no tree yet:', slug)
             continue
         job, skill, b = job_of(slug); a, t = T['plans'][:2]; key = slug if c['hits'] else c['like']

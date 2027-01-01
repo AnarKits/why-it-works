@@ -3087,7 +3087,7 @@
    "nodes": [
     {
      "name": "Smith's Masterwork",
-     "text": "Only a Normal body armour, which gains 200 Armour for every notable passive joined to this one.",
+     "text": "Only a Normal body armour. You gain 200 Armour for every notable passive joined to this one.",
      "share": null
     },
     {
@@ -3129,7 +3129,7 @@
     "The Armour, Life and Resistances the body armour passives give"
    ],
    "uniques": [],
-   "caution": "Unlike a Warbringer's, these shouts have a wait. Only Fortifying Cry skips it, and each time costs 15 Rage."
+   "caution": "Unlike a Warbringer's, these shouts have a wait. Only Fortifying Cry skips it, and each time costs 15 Rage. The guide puts Raging Cry on its other shouts without saying which: the two here are our reading."
   },
   {
    "slug": "infernal-step-knight",
@@ -3137,20 +3137,20 @@
    "cls": "Duelist",
    "asc": "Knight",
    "plural": "Knights",
-   "pct": 7,
-   "chars": 9092,
-   "lead": "One button: you teleport into a pack and strike again and again, and every use costs you Fire damage.",
+   "pct": null,
+   "chars": null,
+   "lead": "One button: you teleport into a pack and strike again and again, and every use costs you Fire damage. Counted here with the sword in both hands.",
    "parts": [
     {
      "name": "Infernal Step",
      "share": null,
-     "text": "Your main attack, and it comes with the sword, not from a gem. You teleport and Strike twice. Each use gives you a Sacrificial Flame, up to 3, and they go out if you gain none for 12 seconds. Each Flame adds 3 Strikes and 15% more damage. Each use also deals 400 Fire damage to you for every Flame you hold.",
+     "text": "Your main attack, and it comes with the sword, not from a gem. You teleport and Strike twice. Each use gives you a Sacrificial Flame, up to 3, and they go out if you gain none for 12 seconds. Each Flame adds 3 Strikes and 15% more damage. Each use also deals 400 Fire damage to you for every Flame you hold. Our figure takes all 3 Flames as held and every Strike landing on one enemy within 2 metres. About a tenth of it is Ignite.",
      "early": false
     },
     {
      "name": "Summon Squire",
-     "share": 98,
-     "text": "A companion you equip yourself, who uses the skills you give them. Here they wear The Coming Calamity, which says enemies in the wearer's Presence have no Elemental Resistances.",
+     "share": null,
+     "text": "A companion you equip yourself, who uses the skills you give them. The guide dresses them in The Coming Calamity, which says enemies in the wearer's Presence have no Elemental Resistances. Whether that works from a squire, the game's words do not say.",
      "early": false
     },
     {
@@ -3179,6 +3179,12 @@
      "share": null
     },
     {
+     "name": "Bannerlord",
+     "pick": "Bannerlord of the Kalguur",
+     "text": "On the way to Lead the Crusade. You pick one banner skill of five. The guide's gem list shows Kalguuran Standard, which only this passive gives, so our sum takes that one.",
+     "share": null
+    },
+    {
      "name": "Lead the Crusade",
      "text": "Your Glory skills fill by themselves, 3 Glory every 2 seconds. You also pick one of two. One gives 15% more damage while a single Rare or Unique enemy is near you, and 15% less damage taken while Surrounded. The other swaps the two. The guide does not say which it takes. Our sum takes the second, so nothing of it is in the damage we count.",
      "share": null,
@@ -3192,9 +3198,9 @@
    ],
    "older": null,
    "missing": [
-    "The Fire damage you deal to yourself with every use, and whether your Life keeps up",
-    "The shield in your other hand, and the Strength and Dexterity the sword asks for in one hand",
-    "What the squire adds, and the Elemental Resistances their armour takes off enemies",
+    "Whether your Life keeps up: at 3 Flames each use deals 1,200 Fire damage to you, before your Fire Resistance",
+    "The guide's version with the shield Svalinn in the other hand: our tree has no Giant's Blood, and not the Strength and Dexterity the sword then asks for",
+    "What the squire adds, and whether their armour takes Elemental Resistances off enemies",
     "How much Rage you hold, and so how fast Medved's Felling makes you attack",
     "The Life Medved's Felling costs you with each attack",
     "What Echoing Strikes, Sandblast and the banner add",
@@ -3207,7 +3213,7 @@
      "text": "The two-handed sword the whole build is. It gives Infernal Step, and asks for level 54. It deals no Physical damage, only Fire. You gain 12% of damage as extra Fire damage for each Sacrificial Flame, and a Frenzy Charge every second while you hold all 3."
     }
    ],
-   "caution": "Nobody has counted how many play this: the 7% is every Knight. There is no build before level 54: Infernal Step only exists on Oro's Sacrifice. Held in one hand with Giant's Blood, the sword asks for three times its Strength and Dexterity. The guide is a write-up of another player's videos, and its author has since moved the build to the Master at Arms."
+   "caution": "Nobody has counted how many play this. Infernal Step only exists on Oro's Sacrifice, which asks for level 54; the squire's armour asks for level 61. The guide holds the sword in one hand with Giant's Blood and the shield Svalinn in the other, which triples the Strength and Dexterity the sword asks for. Our tree and figure hold it in both hands, with no shield. The guide is a write-up of another player's videos, and its author has since moved the build to the Master at Arms."
   }
  ]
 }
