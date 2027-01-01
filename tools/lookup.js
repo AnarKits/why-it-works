@@ -16,6 +16,8 @@ const { reader, slug } = require('../site/static/terms');
 const args = process.argv.slice(2), find = args[0] === '--find', q = args.slice(find ? 1 : 0).join(' ').trim(), low = s => s.toLowerCase();
 if (!q) { console.log('usage: node tools/lookup.js <name or term>   |   node tools/lookup.js --find <letters>'); process.exit(2); }
 const from = `Game version ${names.gameVersion}. Path of Building's data; the library was made on ${names.made}.`;
+// three support gems are not Path of Building's: their card carries where they were read
+const fromOf = c => (c && c.foot ? `Game version ${names.gameVersion}. NOT Path of Building's data. ${c.foot}` : from);
 const all = names.names.concat(names.also || []);
 
 if (find) {
@@ -34,7 +36,7 @@ for (const n of all.filter(x => low(x.name) === low(q))) {
   const read = reader(T.words, T.skills), terms = new Set();
   (c.lines || []).concat(...(c.tabs || []).map(t => t[1])).forEach(l => read(l).forEach(p => { if (p[1]) terms.add(p[1]); }));
   if (terms.size) console.log('Terms it names: ' + [...terms].sort().join(', '));
-  console.log(from + '\n');
+  console.log(fromOf(c) + '\n');
 }
 for (const t of Object.keys(T.terms).filter(x => low(x) === low(q) || low(T.words[q] || '') === low(x))) {
   hit = true;

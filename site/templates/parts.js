@@ -248,7 +248,7 @@ function wordingCard(card, opts) {
   return `<div class="gcard gcard-${band}"${o.id ? ` id="${esc(o.id)}"` : ''} data-name="${esc(o.head || card.name)}">` +
     `<div class="gcard-band"><div class="gcard-name">${esc(o.head || card.name)}</div>${under ? `<div class="gcard-kind">${esc(under)}</div>` : ''}</div>` +
     `<div class="gcard-lines">${body}</div>` +
-    `<div class="gcard-foot">${esc(o.foot || W.gamesWords)}</div></div>`;
+    `<div class="gcard-foot">${esc(o.foot || card.foot || W.gamesWords)}</div></div>`;
 }
 
 /* ---------- the sum, as a tape ---------- */

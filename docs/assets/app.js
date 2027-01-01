@@ -621,7 +621,7 @@
       lines.forEach(function (l, i) { body.appendChild(el('p', 'gl' + (isPropLine(card, l, i) ? ' gl-prop' : ''), l)); });
     }
     box.appendChild(body);
-    box.appendChild(el('div', 'gcard-foot', WORDS.gamesWords));
+    box.appendChild(el('div', 'gcard-foot', card.foot || WORDS.gamesWords));
     return box;
   }
 

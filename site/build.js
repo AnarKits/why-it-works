@@ -198,7 +198,7 @@ function build(opts) {
   const cards = {};
   for (const n of names.concat(also)) {
     const c = words[n.slug];
-    if (c) cards[n.slug] = { name: c.name, kind: c.kind, sub: c.sub || null, req: c.req || null, lines: c.lines || [], prose: !!c.prose, tabs: c.tabs };
+    if (c) cards[n.slug] = { name: c.name, kind: c.kind, sub: c.sub || null, req: c.req || null, lines: c.lines || [], prose: !!c.prose, tabs: c.tabs, foot: c.foot };
   }
   // the game's own terms: what each means, and every name that carries it. A page asks for this file the first time it shows the game's words
   const terms = termsOf(readJson(path.join(__dirname, '..', 'content', 'terms.json')), cards, namesFile.names);

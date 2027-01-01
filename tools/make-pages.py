@@ -30,6 +30,11 @@ def orb_cost(kind):
 
 
 PIECES = J('concept', 'lists', 'pieces.json')
+# support gems the game has and Path of Building does not yet (content/gems-added.json says where each was read)
+ADDED = J('content', 'gems-added.json')
+for g in ADDED['added']:
+    assert not any(x['name'] == g['name'] and x['kind'] == 'support' for x in PIECES), ('Path of Building holds it now: take it out of content/gems-added.json', g['name'])
+    PIECES.append({'id': g['id'], 'kind': 'support', 'name': g['name'], 'tier': g['tier'], 'tags': g['tags'], 'lines': g['lines'], 'level': 0, 'type': 'Support', 'added': True})
 for x in PIECES:
     # a game tag whose opening bracket was lost on the way (“Projectile|Projectiles]”): the word shown in game is the second one
     x['lines'] = [re.sub(r'\w+\|(\w+)\]', r'\1', l) for l in x['lines']]
@@ -122,6 +127,7 @@ def tabs_of(name):
 
 # what stands above a support gem's lines on its tooltip (tools/gem-heads.py), by the gem's id
 HEADS = J('content', 'gem-heads.json')['heads']
+HEADS.update({g['id']: g['head'] for g in ADDED['added'] if g['head']})
 # gems that Path of Building marks "Legacy Gem": no longer in the game outside Standard league, so not in the library (the owner, 31 December 2026)
 LEGACY = J('content', 'gem-heads.json')['legacy']
 # gems the patch notes say can no longer be got (content/gems-gone.json, with where each was read)
@@ -157,7 +163,10 @@ def card_of(x):
                 lines[-1] = lines[-1].rstrip() + ' ' + l
             else:
                 lines.append(l)
-        return {'name': name, 'kind': 'Support gem', 'sub': tags or None, 'req': HEADS.get(x['id']), 'lines': [l.strip() for l in lines]}
+        c = {'name': name, 'kind': 'Support gem', 'sub': tags or None, 'req': HEADS.get(x['id']), 'lines': [l.strip() for l in lines]}
+        if x.get('added'):
+            c['foot'] = ADDED['foot']    # not Path of Building's words: the card says where they were read
+        return c
     if x['kind'] == 'unique':
         return {'name': name, 'kind': 'Unique item', 'sub': x.get('base'), 'req': f"Requires Level {x['level']}" if x.get('level') else None, 'lines': x['lines']}
     return None
@@ -1504,7 +1513,7 @@ def make_tried(names):
 def main():
     os.makedirs(os.path.join(ROOT, 'data', 'pages'), exist_ok=True)
     want = sys.argv[1:]
-    all_content = sorted(f[:-5] for f in os.listdir(os.path.join(ROOT, 'content')) if f.endswith('.json') and f not in ('terms.json', 'gem-heads.json', 'gems-gone.json', *NOT_PAGES))
+    all_content = sorted(f[:-5] for f in os.listdir(os.path.join(ROOT, 'content')) if f.endswith('.json') and f not in ('terms.json', 'gem-heads.json', 'gems-gone.json', 'gems-added.json', *NOT_PAGES))
     worked = set()
     for sl in all_content:
         c = J('content', sl + '.json')
