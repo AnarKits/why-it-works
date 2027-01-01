@@ -29,7 +29,7 @@ class Pob:
 
 def alive(f): return (max(f['ehp'], 1) * max(min(f['mh']), 1)) ** .5  # good enough to pick a tree by
 
-def work(r, slug, CALC):
+def work(r, slug, CALC, keep=()):
     once = r['name'] not in SECOND; hits = []
     for h in r['hits']:
         if h.get('off'): continue
@@ -49,8 +49,8 @@ def work(r, slug, CALC):
     def best(): 
         F = P.ask(cmd='eval', sets=[s for _, _, s in sets]); bare = P.ask(cmd='eval', sets=[[]])[0]; F = [f if not f.get('err') else bare for f in F]
         a = max(range(len(F)), key=lambda i: F[i]['d'] * alive(F[i]) ** .25); b = max(range(len(F)), key=lambda i: F[i]['d'] ** .25 * alive(F[i])); return a, b, F
-    a, _, _ = best(); have = []; pool = [x for x in P.ask(cmd='supports') if not x[2] and not ASKS.search(x[1] or '')]; now = None
-    for _ in range(5):
+    a, _, _ = best(); have = list(keep); P.ask(cmd='change', supports=have, set=sets[a][2]); pool = [x for x in P.ask(cmd='supports') if not x[2] and not ASKS.search(x[1] or '')]; now = None
+    for _ in range(5 - len(have)):
         left = [x[0] for x in pool if FAMILY(x[0]) not in map(FAMILY, have)]; f = P.ask(cmd='gems', names=[''] + left, set=sets[a][2])['f']; base = f[0]['d']
         l = sorted(((g['d'], n) for g, n in zip(f[1:], left) if not g.get('err')), reverse=True)
         if not l or l[0][0] <= base * 1.005: break
@@ -77,8 +77,9 @@ if __name__ == '__main__':
     os.makedirs(W + '/oth', exist_ok=True); open(W + '/oth/in.tsv', 'w').write(''.join(f'{ids[n]}\t41,52,65\n' for n in want))
     subprocess.run([LJ, HERE + '/others.lua', W + '/oth/in.tsv', W + '/oth/out.jsonl'], cwd=SRC, stdin=subprocess.DEVNULL, check=True, stdout=subprocess.DEVNULL)
     rows = [json.loads(l) for l in open(W + '/oth/out.jsonl')]; out = {}
+    KEEP = json.load(open(os.environ['WIW_KEEP'])) if os.environ.get('WIW_KEEP') else {}  # supports a skill keeps, so that only the rest are picked anew (after a gem is gone from the game)
     def one(r):
-        try: return r['name'], work(r, names[r['name']]['slug'], CALC)
+        try: return r['name'], work(r, names[r['name']]['slug'], CALC, KEEP.get(names[r['name']]['slug'], ()))
         except Exception as e: return r['name'], repr(e)
     with ThreadPoolExecutor(int(os.environ.get('WIW_AT_ONCE', 3))) as T:
         for n, x in T.map(one, rows):
