@@ -25,7 +25,7 @@ COUNTS = {
     'radiant-grief-ritualist': {'like': 'volcano', 'skill': 'Radiance', 'gem': 'Radiance', 'type': 'fire', 'hits': [{'k': 1, 'p': 1, 'label': 'Burning', 'how': 'second'}]},
     # a stab and then the Bite, in turn, each with supports of its own (tools/sums/combos.lua counts the turns)
     'viper-strike-assassin': {'like': 'viper-strike', 'type': 'chaos', 'also': ["Viper's Bite 14/0 1\nConcentrated Area 1/0 1\nDeadly Poison II 1/0 1\nBrutality II 1/0 1\nHeavy Swing 1/0 1\nRapid Attacks II 1/0 1"], 'hits': [{'k': 1, 'p': 1, 'label': 'Stab and Bite', 'how': 'second'}]},
-    # their own pages count the hit alone; here the Bleeding is most of it
+    # their own pages count the hit alone; here the Bleeding was most of it until Bleed III went from the game (1.0.0), and is counted where anything still inflicts it
     'cobra-lash-assassin': {'like': 'cobra-lash', 'type': 'physical', 'hits': [{'k': 1, 'p': 1, 'label': 'Lash', 'how': 'second'}]},
     'blade-of-night-assassin': {'like': 'blade-of-night', 'type': 'physical', 'hits': [{'k': 1, 'p': 1, 'label': 'Cleave', 'how': 'second'}]},
     # one knife of the eleven, and the stabs without the Shades. Their own pages count the hit alone; here the Bleeding is counted too, with both daggers held

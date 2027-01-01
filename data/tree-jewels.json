@@ -1624,7 +1624,24 @@
    "was": 5088,
    "d": 5234
   },
-  "blade-of-night-assassin": null,
+  "blade-of-night-assassin": {
+   "name": "Emerald",
+   "lines": [
+    "12% increased Damage with Hits against Rare and Unique Enemies",
+    "12% increased Critical Damage Bonus"
+   ],
+   "slot": "Jewel 22613",
+   "take": [
+    "32399",
+    "22613"
+   ],
+   "give": [
+    "21336",
+    "62984"
+   ],
+   "was": 9490,
+   "d": 9986
+  },
   "charged-slash-master-at-arms": {
    "name": "Emerald",
    "lines": [
@@ -1642,20 +1659,20 @@
    "d": 7606
   },
   "cobra-lash-assassin": {
-   "name": "Ruby",
+   "name": "Emerald",
    "lines": [
-    "12% increased Magnitude of Damaging Ailments you inflict with Critical Hits",
-    "12% increased Critical Damage Bonus"
+    "12% increased Damage with Hits against Rare and Unique Enemies",
+    "2% increased Attack Speed"
    ],
    "slot": "Jewel 15438",
    "take": [
     "15438"
    ],
    "give": [
-    "56330"
+    "38541"
    ],
-   "was": 18762,
-   "d": 19288
+   "was": 12857,
+   "d": 13117
   },
   "comet-stormweaver": {
    "name": "Emerald",
@@ -1677,17 +1694,17 @@
    "name": "Sapphire",
    "lines": [
     "Minions deal 8% increased Damage",
-    "Minions have 16% increased Critical Damage Bonus"
+    "Minions have 2% increased Attack and Cast Speed"
    ],
    "slot": "Jewel 28544",
    "take": [
     "28544"
    ],
    "give": [
-    "14033"
+    "11048"
    ],
-   "was": 29823,
-   "d": 30231
+   "was": 20284,
+   "d": 20667
   },
   "cyclone-master-at-arms": {
    "name": "Emerald",
@@ -1712,16 +1729,20 @@
    "d": 8407
   },
   "dagger-chayula": {
-   "name": "Time-Lost Ruby",
+   "name": "Emerald",
    "lines": [
-    "Notable Passive Skills in Radius also grant 6% increased Magnitude of Damaging Ailments you inflict with Critical Hits",
-    "Notable Passive Skills in Radius also grant 6% increased Critical Damage Bonus"
+    "12% increased Damage with Hits against Rare and Unique Enemies",
+    "12% increased Critical Damage Bonus"
    ],
-   "slot": "Jewel 60735",
-   "take": [],
-   "give": [],
-   "was": 4363,
-   "d": 4967
+   "slot": "Jewel 15438",
+   "take": [
+    "15438"
+   ],
+   "give": [
+    "55088"
+   ],
+   "was": 1398,
+   "d": 1431
   },
   "doom-toads-blood-mage": {
    "name": "Emerald",
@@ -1740,22 +1761,37 @@
    "d": 28664
   },
   "essence-drain-lich": null,
-  "ethereal-knives-assassin": null,
+  "ethereal-knives-assassin": {
+   "name": "Emerald",
+   "lines": [
+    "12% increased Damage with Hits against Rare and Unique Enemies",
+    "12% increased Critical Damage Bonus"
+   ],
+   "slot": "Jewel 15438",
+   "take": [
+    "15438"
+   ],
+   "give": [
+    "55088"
+   ],
+   "was": 2643,
+   "d": 2702
+  },
   "explosive-concoction-pathfinder": {
    "name": "Emerald",
    "lines": [
     "12% increased Damage with Hits against Rare and Unique Enemies",
     "2% increased Attack Speed"
    ],
-   "slot": "Jewel 53779",
+   "slot": "Jewel 33631",
    "take": [
-    "53779"
+    "33631"
    ],
    "give": [
     "47895"
    ],
-   "was": 30642,
-   "d": 31653
+   "was": 29892,
+   "d": 30910
   },
   "explosive-shot-witchhunter": {
    "name": "Emerald",
@@ -1940,7 +1976,24 @@
    "d": 12580
   },
   "rampage-shaman": null,
-  "shadow-assault-infiltrator": null,
+  "shadow-assault-infiltrator": {
+   "name": "Emerald",
+   "lines": [
+    "12% increased Damage with Hits against Rare and Unique Enemies",
+    "2% increased Attack Speed"
+   ],
+   "slot": "Jewel 22613",
+   "take": [
+    "32399",
+    "22613"
+   ],
+   "give": [
+    "7576",
+    "33866"
+   ],
+   "was": 5952,
+   "d": 6062
+  },
   "shield-wall-warbringer": {
    "name": "Emerald",
    "lines": [
@@ -2048,24 +2101,20 @@
    "d": 895
   },
   "whirling-blades-infiltrator": {
-   "name": "Ruby",
+   "name": "Emerald",
    "lines": [
-    "12% increased Magnitude of Damaging Ailments you inflict with Critical Hits",
+    "12% increased Damage with Hits against Rare and Unique Enemies",
     "12% increased Critical Damage Bonus"
    ],
-   "slot": "Jewel 60735",
+   "slot": "Jewel 15438",
    "take": [
-    "64747",
-    "33838",
-    "60735"
+    "15438"
    ],
    "give": [
-    "30973",
-    "49320",
-    "52215"
+    "4157"
    ],
-   "was": 4092,
-   "d": 4133
+   "was": 1427,
+   "d": 1459
   }
  }
 }

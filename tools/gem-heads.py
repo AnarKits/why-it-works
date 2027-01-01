@@ -67,8 +67,8 @@ def main():
         h = [] if name in VARIES else head(first[fx])
         if h:
             out[key] = h   # by the gem's own id: two gems can share a name
-    gone = sorted(n for g in json.load(open(os.path.join(ROOT, 'content', 'gems-gone.json'), encoding='utf8'))['gone'] for n in g['names'])
-    open(os.path.join(ROOT, 'tools', 'sums', 'gone.lua'), 'w', encoding='utf8').write('-- made by tools/gem-heads.py from content/gems-gone.json: support gems the patch notes say can no longer be got\nreturn {' + ','.join('[%s]=true' % json.dumps(n) for n in gone) + '}\n')
+    gone = sorted(n for g in json.load(open(os.path.join(ROOT, 'content', 'gems-gone.json'), encoding='utf8'))['gone'] for n in g['names']) + ['Mana Burst']  # and the one whose own text the game marks as not in use
+    open(os.path.join(ROOT, 'tools', 'sums', 'gone.lua'), 'w', encoding='utf8').write('-- made by tools/gem-heads.py from content/gems-gone.json: support gems the patch notes say can no longer be got, and Mana Burst, which the game marks as not in use\nreturn {' + ','.join('[%s]=true' % json.dumps(n) for n in gone) + '}\n')
     json.dump({'from': "Path of Building's Data/Skills/*.lua (first level) worded as its Classes/GemTooltip.lua words them", 'heads': out, 'legacy': old},
               open(os.path.join(ROOT, 'content', 'gem-heads.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0, sort_keys=True)
     import collections
