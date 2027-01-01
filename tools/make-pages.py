@@ -122,6 +122,16 @@ def tabs_of(name):
 
 # what stands above a support gem's lines on its tooltip (tools/gem-heads.py), by the gem's id
 HEADS = J('content', 'gem-heads.json')['heads']
+# gems that Path of Building marks "Legacy Gem": no longer in the game outside Standard league, so not in the library (the owner, 31 December 2026)
+LEGACY = J('content', 'gem-heads.json')['legacy']
+# gems the patch notes say can no longer be got (content/gems-gone.json, with where each was read)
+GONE = {n for g in J('content', 'gems-gone.json')['gone'] for n in g['names']}
+# a tag's name where the game's differs from the word in the data (Path of Building's tagString, and RePoE's gem_tags; "Blocking" is in RePoE's alone)
+TAG_NAME = {'area': 'AoE', 'stages': 'Staged', 'wolf': 'Werewolf', 'active_blocking': 'Blocking'}
+
+
+def tag_name(t):
+    return TAG_NAME.get(t) or t.replace('_', ' ').title()
 
 
 def card_of(x):
@@ -136,10 +146,10 @@ def card_of(x):
                 prose[-1] += ' ' + l
             else:
                 prose.append(l)
-        tags = ', '.join(t.replace('_', ' ').title() for t in x.get('tags', []) if t not in ('grants_active_skill', 'strength', 'dexterity', 'intelligence'))
+        tags = ', '.join(tag_name(t) for t in x.get('tags', []) if t not in ('grants_active_skill', 'strength', 'dexterity', 'intelligence'))
         return {'name': name, 'kind': 'Skill', 'sub': tags or None, 'lines': prose[:1], 'more': prose[1:] or None, 'tabs': ALL_TABS.get(name)}
     if x['kind'] == 'support':
-        tags = ', '.join(t.replace('_', ' ').title() for t in x.get('tags', []) if t not in ('grants_active_skill', 'strength', 'dexterity', 'intelligence', 'support'))
+        tags = ', '.join(tag_name(t) for t in x.get('tags', []) if t not in ('grants_active_skill', 'strength', 'dexterity', 'intelligence', 'support'))
         # Path of Building's file breaks some sentences in two and leaves a space at the end of others: the words are kept, the break is not
         lines = []
         for l in x['lines']:
@@ -1020,6 +1030,9 @@ def make_names(worked):
             continue
         if x['kind'] == 'skill' and not (x.get('tier') or 0) >= 1:
             continue    # granted by an item or an ascendancy: not a gem a player picks
+        if x['kind'] == 'support' and (x['id'] in LEGACY or x['name'] in GONE):
+            assert x['id'] in LEGACY or x.get('tier') == 0, ('said to be gone, and Path of Building has it dropping', x['name'])
+            continue
         if x['kind'] == 'support' and any('DNT' in l for l in x['lines']):
             continue    # the game's own mark for text that is not in use (Mana Burst, 1.0.1)
         sl = slug(x['name'])
@@ -1035,7 +1048,7 @@ def make_names(worked):
         if x['kind'] == 'unique':
             sub = x.get('base')
         else:
-            sub = ', '.join(t.replace('_', ' ').title() for t in tags if t not in ('grants_active_skill', 'strength', 'dexterity', 'intelligence', 'support'))
+            sub = ', '.join(tag_name(t) for t in tags if t not in ('grants_active_skill', 'strength', 'dexterity', 'intelligence', 'support'))
         entry = {'name': x['name'], 'kind': KIND[x['kind']], 'slug': sl, 'worked': sl in worked, 'type': typ, 'sub': sub or None}
         if x['kind'] == 'unique':
             entry['slot'] = x.get('slot')
@@ -1491,7 +1504,7 @@ def make_tried(names):
 def main():
     os.makedirs(os.path.join(ROOT, 'data', 'pages'), exist_ok=True)
     want = sys.argv[1:]
-    all_content = sorted(f[:-5] for f in os.listdir(os.path.join(ROOT, 'content')) if f.endswith('.json') and f not in ('terms.json', 'gem-heads.json', *NOT_PAGES))
+    all_content = sorted(f[:-5] for f in os.listdir(os.path.join(ROOT, 'content')) if f.endswith('.json') and f not in ('terms.json', 'gem-heads.json', 'gems-gone.json', *NOT_PAGES))
     worked = set()
     for sl in all_content:
         c = J('content', sl + '.json')

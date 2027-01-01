@@ -17,6 +17,11 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 SRC = os.path.join(os.environ['WIW_WORK'], 'pob', 'src', 'src')
 
 
+# Gems whose head is not one figure. Vanguard takes the level of the gem it is socketed in, and its cost multiplier falls with that level
+# (poe2db.tw shows 110% to 100%, and RePoE's export 110 at the first level and 100 after; both read 1 January 2027). Path of Building holds the first level only, so the card says nothing.
+VARIES = {'Vanguard I', 'Vanguard II'}
+
+
 def num(block, key):
     m = re.search(r'\b' + key + r' = (-?[\d.]+)', block)
     return float(m[1]) if m else None
@@ -40,27 +45,32 @@ def head(first):
 
 
 def main():
-    first = {}
+    first, legacy = {}, set()
     for f in sorted(glob.glob(os.path.join(SRC, 'Data', 'Skills', '*.lua'))):
         text = open(f, encoding='utf-8').read()
         for m in re.finditer(r'^skills\["([^"]+)"\] = \{\n(.*?)^\}', text, re.S | re.M):
             if re.search(r'^\tsupport = true,', m[2], re.M):
                 lv = re.search(r'^\tlevels = \{\n\t\t\[1\] = \{(.*?)\},\n', m[2], re.S | re.M)
+                if re.search(r'^\tlegacy = true,', m[2], re.M):
+                    legacy.add(m[1])   # Path of Building's tooltip: "Legacy Gem. Gem only exists in Standard League"
                 if lv:   # a support that is part of a skill, not a gem, can lack one: a gem that does is caught below
                     first[m[1]] = lv[1]
     gems = re.findall(r'^\t\["(Metadata/[^"]+)"\] = \{\n(.*?)^\t\},', open(os.path.join(SRC, 'Data', 'Gems.lua'), encoding='utf-8').read(), re.S | re.M)
-    out = {}
+    out, old = {}, {}
     for key, g in gems:
         if 'gemType = "Support"' not in g:
             continue
         name, fx = re.search(r'name = "([^"]+)"', g)[1], re.search(r'grantedEffectId = "([^"]+)"', g)[1]
         assert fx in first, ('a support gem with no effect', name, fx)
-        h = head(first[fx])
+        if fx in legacy:
+            old[key] = name
+        h = [] if name in VARIES else head(first[fx])
         if h:
             out[key] = h   # by the gem's own id: two gems can share a name
-    json.dump({'from': "Path of Building's Data/Skills/*.lua (first level) worded as its Classes/GemTooltip.lua words them", 'heads': out},
+    json.dump({'from': "Path of Building's Data/Skills/*.lua (first level) worded as its Classes/GemTooltip.lua words them", 'heads': out, 'legacy': old},
               open(os.path.join(ROOT, 'content', 'gem-heads.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0, sort_keys=True)
     import collections
+    print(len(old), 'legacy gems:', sorted(old.values()))
     print(len(out), 'of', sum(1 for k, g in gems if 'gemType = "Support"' in g), 'support gems have a head;', dict(collections.Counter(l.split(':')[0] for h in out.values() for l in h)))
 
 

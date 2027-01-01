@@ -772,12 +772,6 @@
 "Metadata/Items/Gems/SkillGemVampirismSupport": [
 "Cost Multiplier: 120%"
 ],
-"Metadata/Items/Gems/SkillGemVanguardSupport": [
-"Cost Multiplier: 110%"
-],
-"Metadata/Items/Gems/SkillGemVanguardSupportTwo": [
-"Cost Multiplier: 110%"
-],
 "Metadata/Items/Gems/SkillGemVarashtasBlessingSupport": [
 "Cost Multiplier: 120%"
 ],
@@ -837,5 +831,15 @@
 "Metadata/Items/Gems/SkillGemZenithSupport": [
 "Cost Multiplier: 120%"
 ]
+},
+"legacy": {
+"Metadata/Items/Gems/SkillGemBloodlustSupport": "Bloodlust",
+"Metadata/Items/Gems/SkillGemCommandmentSupport": "Commandment",
+"Metadata/Items/Gems/SkillGemEmpoweredCullSupport": "Murderous Intent",
+"Metadata/Items/Gems/SkillGemInfernalLegionSupportThree": "Infernal Legion III",
+"Metadata/Items/Gems/SkillGemLastingGroundSupport": "Lasting Ground",
+"Metadata/Items/Gems/SkillGemOverextendSupport": "Overextend",
+"Metadata/Items/Gems/SkillGemShockConductionSupportTwo": "Shock Conduction II",
+"Metadata/Items/Gems/SkillGemUndermineSupport": "Undermine"
 }
 }

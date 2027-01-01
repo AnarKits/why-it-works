@@ -43,15 +43,15 @@ An idea that fits none of these goes to Parked in `pitches.md`.
 
 ## Not checked
 
-- **Support gems (31 December 2026).** A helper who had not seen the work made every gem's lines again from Path of Building and found no wrong figure in 657. What the data could not settle:
-  - 85 gems are of tier 0 and not Lineage (Bleed I to IV, Poison I to III, Armour Break and others). Path of Building calls tier 0 "gems that never drop" and names nothing that grants these. Three of them are in builds players post, so they are kept, and nothing on the page says how a gem is got. Mana Burst is left out: its own text carries the game's mark for words not in use.
-  - What stands above a gem's lines (cost multiplier on 233 gems, added Spirit reservation on 33, reservation multiplier on 9, cooldown on 9) is on the card since 31 December 2026, from `tools/gem-heads.py`. The figures are Path of Building's; the labels ("Cost Multiplier") are the ones its own tooltip uses, and nobody here has held them against the game's screen. The level and attribute a gem asks for are not on the card.
-  - Eight gems carry Path of Building's mark "Legacy Gem" (Bloodlust, Infernal Legion III, Shock Conduction II, Murderous Intent, Lasting Ground, Commandment, Overextend, Undermine). The card does not say so yet.
-  - 30 gems trigger a skill that has a cooldown of its own, which the card does not show.
-  - The game's tag "AoE" is shown as "Area", on skills as on support gems, and "Staged" as "Stages".
-  - 76 gems trigger a skill of their own, and the card shows nothing of that skill.
-  - Doubtful links left as they are: "Echoed" on Echoing Cry, "Verisium Infusion", "Magnitude of Ignite", "Trap Skills".
-
+- **Support gems (31 December 2026, checked against two more sources on 1 January 2027).** 615 are in the library. A helper who had not seen the work made every gem's lines again from Path of Building and found no wrong figure. RePoE's export of the game files agrees on every tag and description, and on the cost multiplier of all but three; poe2db.tw settled those (Perpetual Charge is 130% as shown; Vanguard I and II change with the level, so their cards give no figure).
+  - **Left out:** Mana Burst (the game's own mark for text not in use), the eight gems Path of Building marks "Legacy Gem", and 34 the patch notes say can no longer be got (`content/gems-gone.json`).
+  - **Not settled:** about 40 more gems are in Path of Building's tier 0 ("never drop") with no patch note found about them (Mana Bounty, Dauntless, Armour Break II and III, Malady and others). Eight are the Kalguuran supports, which the 0.5.0 notes say are crafted from remnants. They are in the library, and the page does not say how a gem is got.
+  - A gem's card does not show its tier, its category or what it asks of Strength, Dexterity or Intelligence, which the game's tooltip does. 76 gems trigger a skill of their own, 30 of those with a cooldown, and the card shows nothing of that skill.
+  - Vanguard I and II take the level of the gem they are socketed in; their lines show Path of Building's first level.
+  - The labels above the lines ("Cost Multiplier") are Path of Building's; poe2db.tw uses the same.
+  - Avowed Inexorable Critical is kept: the notes say "Inexorable Critical II: Can no longer be obtained", and nothing proves it is that gem under a new name.
+  - **Builds and sums still use two of the gems left out**: Bleed III (7 builds, 13 skills' sums) and Fire Penetration II (1 build, 12 skills' sums). Putting that right means running the sums again without them, which is a change of its own.
+  - **Links, measured** (`tools/dev/check-links.js`): on 730 support descriptions in RePoE, 2,293 of our links open what the game opens, 24 open a close relative, 216 the game links and we do not (words such as "Gain", "Limit", "Charges" and "Power", which mean other things elsewhere), and 74 we link where the game does not (mostly a shorter span of the same term).
 - Tooltips of items and skills have no record of what the game underlines: only passives do. Links there were read by eye twice, by the builder and by a reviewer who had not seen the work; a third reading, of every linked word, found more again. Left as they are, because the data cannot settle them: "while Blocking" opening Blocking Skills, a minion's "Warcry", "Pin Buildup" explained through Ailments, and "Ignited" or "Poisoned" said of oil, an anvil or a plant. Words with over a hundred uses (Attack, Physical, Projectile, Spell, Melee, Minion, Trigger) were read by example, not line by line.
 - How the game itself shows a term's pop-up. Nobody on the team can open the game.
 - Real phones.

@@ -487,7 +487,7 @@ const TERM = require('../static/terms'), TERMS = JSON.parse(fs.readFileSync(path
 const shippedTerms = () => { const window = {}; vm.runInNewContext(fs.readFileSync(path.join(OUT, 'assets/terms.js'), 'utf8'), { window }); return JSON.parse(JSON.stringify(window.WIW_TERMS)); };
 test('terms: a word opens the term the game means by it, an everyday word opens none, and a name is not cut up', () => {
   const read = TERM.reader(TERMS.words, TERMS.skills), got = l => read(l).filter(p => p[1]).map(p => p.join(' > '));
-  assert.deepStrictEqual(got('Hits with this Weapon Penetrate 50% Cold Resistance against Frozen Enemies'), ['Hits > Hit Damage', 'Cold Resistance > Resistances', 'Frozen > Freeze']);
+  assert.deepStrictEqual(got('Hits with this Weapon Penetrate 50% Cold Resistance against Frozen Enemies'), ['Hits > Hit Damage', 'Penetrate > Resistance Penetration', 'Cold Resistance > Resistances', 'Frozen > Freeze']);
   assert.deepStrictEqual(got('30% chance for Energy Shield Recharge to start when you Kill an Enemy'), ['Energy Shield Recharge > Energy Shield Recharge']);
   for (const l of ['Gain 5 Life per Skill', 'Damage Converted', 'A physical shock to cold hands', 'Allocates A Debt to Darkness', 'Grants Skill: Level (1-20) Supporting Fire', 'Using Supporting Fire again', 'Non-Shocking', 'Shocker']) assert.deepStrictEqual(got(l), [], l);
   for (const l of ['Hits, Hits and Cold Damage.', 'no term at all', '']) assert.strictEqual(read(l).map(p => p[0]).join(''), l, 'every letter is kept');
@@ -505,7 +505,7 @@ test('terms: what the second reviewer found, reading every linked word on 31 Dec
   for (const l of ['Fire an arrow that Chains', 'Leap back. Fire 3 bolts', 'Fire a bouncing Grenade']) assert.ok(!got(l).some(x => /^Fire /.test(x)), l + ': the verb');
   for (const l of ['Adds 3 to 5 Fire damage to Attacks', 'Fire Spells you cast', '+(20-30)% to Fire Resistance']) assert.ok(got(l).some(x => /^Fire/.test(x)), l + ': the element');
   for (const [l, w] of [['Consume a Corpse in your Presence', 'Consume'], ['Empowered Zombies take 30% less damage', 'Empowered'], ['Fragment duration is 6 seconds', 'Fragment'], ['Mark a Corpse with a profane rune', 'Mark'], ['inflicts Riven Armour', 'Armour'], ['You have Avatar of Fire', 'Fire'], ['Spears emerge within a 6 metre length cone', 'Spears'], ['You have Divine Strikes', 'Strikes']]) assert.ok(!got(l).some(x => x.startsWith(w + ' >')), l);
-  assert.deepStrictEqual(got('an enemy with an Open Weakness'), ['Open Weakness > Weaknesses']); assert.ok(!TERMS.tags.Pack, 'Wolf Pack is no pack of monsters');
+  assert.deepStrictEqual(got('an enemy with an Open Weakness'), ['Open Weakness > Weaknesses']); // the tag Pack was unlinked on that reading; the game's own list of tags opens Pack Companion for it, and that is followed since
 });
 test('terms: the explanations are Path of Building\u2019s, and every word, tag and link leads somewhere', () => {
   assert.match(TERMS.from, /Path of Building/); assert.ok(!/RePoE/i.test(JSON.stringify(TERMS)));
@@ -534,17 +534,19 @@ test('look-up: a name gives its own lines, a term its explanation, and what is n
 test('support gems: every one Path of Building has is in the library with its own lines and tags, on a list of its own, and its words wait until one is opened', () => {
   const N = JSON.parse(fs.readFileSync(path.join(DATA, 'names.json'), 'utf8')).names.filter(n => n.kind === 'Support gem'), C = JSON.parse(fs.readFileSync(path.join(DATA, 'names-words.json'), 'utf8'));
   const P = JSON.parse(fs.readFileSync(path.join(ROOT, 'concept', 'lists', 'pieces.json'), 'utf8')).filter(p => p.kind === 'support');
-  assert.strictEqual(N.length, P.length - 1, 'all but the one the game marks as not in use'); assert.ok(N.length > 600); assert.ok(!N.some(n => n.name === 'Mana Burst'));
+  const H = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'gem-heads.json'), 'utf8')), GONE = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'gems-gone.json'), 'utf8')).gone.flatMap(g => g.names), out = p => p.name === 'Mana Burst' || p.id in H.legacy || GONE.includes(p.name);
+  assert.strictEqual(GONE.length, 34); for (const n of GONE) { const p = P.find(x => x.name === n); assert.ok(p && p.tier === 0, n + ' is a gem Path of Building holds and says never drops'); }
+  assert.strictEqual(Object.keys(H.legacy).length, 8); assert.ok(Object.values(H.legacy).includes('Bloodlust'));
+  assert.strictEqual(N.length, P.length - 9 - GONE.length, 'all but the one the game marks as not in use, the eight Legacy gems and those the patch notes say are gone'); assert.ok(N.length > 600); assert.ok(!N.some(n => n.name === 'Mana Burst' || n.name === 'Bloodlust' || n.name === 'Bleed I'));
   const flat = l => l.join(' ').replace(/\s+/g, ' ').trim();
-  for (const p of P.filter(p => p.name !== 'Mana Burst')) { const n = N.find(x => x.name === p.name); assert.ok(n, p.name); assert.strictEqual(flat(C[n.slug].lines), flat(p.lines), p.name + ': letter for letter'); assert.ok(C[n.slug].lines.length && !C[n.slug].lines.some(l => /^ | $|DNT/.test(l)), p.name); }
+  for (const p of P.filter(p => !out(p))) { const n = N.find(x => x.name === p.name); assert.ok(n, p.name); assert.strictEqual(flat(C[n.slug].lines), flat(p.lines), p.name + ': letter for letter'); assert.ok(C[n.slug].lines.length && !C[n.slug].lines.some(l => /^ | $|DNT/.test(l)), p.name); }
   assert.deepStrictEqual(C['close-combat-i'].lines.filter(l => /enemies within/.test(l) && /^[a-z]/.test(l)), [], 'a sentence the file broke in two is one line');
   assert.strictEqual(new Set(N.map(n => n.slug)).size, N.length, 'no two share an address');
   // what stands above the lines: Path of Building's figures, worded as its tooltip words them
-  const H = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'gem-heads.json'), 'utf8'));
   assert.match(H.from, /Path of Building/); assert.ok(Object.keys(H.heads).length > 250);
-  for (const p of P.filter(p => p.name !== 'Mana Burst')) assert.deepStrictEqual(C[N.find(x => x.name === p.name).slug].req || null, H.heads[p.id] || null, p.name);
+  for (const p of P.filter(p => !out(p))) assert.deepStrictEqual(C[N.find(x => x.name === p.name).slug].req || null, H.heads[p.id] || null, p.name);
   for (const h of Object.values(H.heads)) for (const l of h) assert.match(l, /^(Cost Multiplier: \d+%|Reservation Multiplier: \d+%|Cost & Reservation Multiplier: \d+%|Additional Reservation: \d+ Spirit|Cooldown Time: \d+\.\d\d sec( \(\d+ uses\))?)$/);
-  assert.deepStrictEqual(C['brutality-ii'].req, ['Cost Multiplier: 120%']); assert.ok(!C['searing-flame-ii'].req, 'a gem with none has no such line');
+  assert.deepStrictEqual(C['brutality-ii'].req, ['Cost Multiplier: 120%']); assert.ok(!C['vanguard-i'].req && !C['vanguard-ii'].req, 'a figure that changes with the level is not given as one'); assert.ok(!C['searing-flame-ii'].req, 'a gem with none has no such line');
   const page = html['supports.html']; assert.strictEqual((page.match(/<li data-slug=/g) || []).length, N.length); assert.ok(page.includes('href="name.html#searing-flame-ii"'));
   for (const f of ['skills.html', 'items.html', 'supports.html']) assert.strictEqual((html[f].match(/<p class="look">.*?<\/p>/s)[0].match(/<a /g) || []).length, 3, f + ' has the three lists');
   const TT = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'terms.json'), 'utf8'));
@@ -553,6 +555,17 @@ test('support gems: every one Path of Building has is in the library with its ow
   const fire = shippedTerms.WIW_TERMS.on[TT.tags.Fire] || []; for (const n of N.filter(n => (n.sub || '').split(', ').includes('Fire'))) assert.ok(fire.includes(n.slug), n.name + ' is tagged Fire, so it is under that term');
   assert.ok(!read('names-words.js').includes('Supports any Skill that Hits, causing inflicted Ignites'), 'not with the words every name page waits for'); assert.ok(read('names-words-support.js').includes('Supports any Skill that Hits, causing inflicted Ignites'));
   assert.ok(!html['skills.html'].includes('name.html#searing-flame-ii') && !html['items.html'].includes('name.html#searing-flame-ii'), 'and on no other list');
+});
+
+test('tags: a gem tag carries the name the game gives it and opens what the game opens, and the links on support gems follow the words the game underlines', () => {
+  const N = JSON.parse(fs.readFileSync(path.join(DATA, 'names.json'), 'utf8')).names, all = new Set(N.flatMap(n => n.kind === 'Unique item' ? [] : (n.sub || '').split(', ')));
+  for (const t of ['Area', 'Stages', 'Wolf', 'Active Blocking']) assert.ok(!all.has(t), t + ' is the word in the data, not the game\'s name for the tag');
+  for (const t of ['AoE', 'Staged', 'Werewolf', 'Blocking']) assert.ok(all.has(t), t);
+  for (const [t, name] of [['AoE', 'Area of Effect Skills'], ['Staged', 'Stage-Gaining Skills'], ['Duration', 'Duration Skills'], ['Lineage', 'Lineage Supports'], ['Pack', 'Pack Companion'], ['Werewolf', 'Werewolf Form']]) assert.strictEqual(TERMS.tags[t], name);
+  assert.ok(html['skills.html'].includes('data-tag="AoE"') && html['supports.html'].includes('data-tag="AoE"'));
+  const got = l => TERM.reader(TERMS.words, TERMS.skills)(l).filter(p => p[1]).map(p => p[0] + ' > ' + p[1]);
+  for (const [l, w] of [['Supports Attacks that Hit.', 'Attacks > Attacks'], ['causing them to Consume the Parried Debuff on Hit', 'Consume > Effect Consumption'], ['Supports Crossbow Ammunition Skills', 'Crossbow Ammunition > Crossbow Ammunition Skills'], ['inflict Sundered Armour on targets', 'Sundered Armour > Sundered Armour'], ['causing them to Cull Rare and Unique targets', 'Cull > Culling Strike'], ['if you have a Cold Infusion', 'Cold Infusion > Elemental Infusions']]) assert.ok(got(l).includes(w), l + ' | ' + got(l).join(', '));
+  for (const l of ['Consume a Corpse to create a cloud', 'Consumes a Corpse in your Presence', 'Consume a Power Charge to Trigger Creeping Chill', 'Supported Skills Consume all Endurance Charges on use']) assert.ok(!got(l).some(x => x.startsWith('Consume')), l);
 });
 
 // ---- after the review ----

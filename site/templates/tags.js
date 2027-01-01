@@ -10,13 +10,13 @@
 const SKILL_ROWS = [
   ['Damage', ['Fire', 'Cold', 'Lightning', 'Physical', 'Chaos']],
   ['Kind', ['Attack', 'Spell', 'Minion', 'Companion', 'Warcry', 'Buff', 'Aura', 'Herald', 'Curse', 'Mark', 'Totem', 'Trap', 'Grenade', 'Shapeshift', 'Travel', 'Meta']],
-  ['How it hits', ['Area', 'Projectile', 'Melee', 'Strike', 'Slam', 'Nova', 'Channelling', 'Chaining']],
+  ['How it hits', ['AoE', 'Projectile', 'Melee', 'Strike', 'Slam', 'Nova', 'Channelling', 'Chaining']],
 ];
 // a support gem's tags are the game's own
 const SUPPORT_ROWS = [
   ['Damage', ['Fire', 'Cold', 'Lightning', 'Physical', 'Chaos']],
   ['What it supports', ['Attack', 'Spell', 'Minion', 'Warcry', 'Totem', 'Curse', 'Mark', 'Trap', 'Grenade', 'Persistent', 'Buff', 'Trigger']],
-  ['How it hits', ['Area', 'Projectile', 'Melee', 'Strike', 'Slam', 'Channelling', 'Chaining']],
+  ['How it hits', ['AoE', 'Projectile', 'Melee', 'Strike', 'Slam', 'Channelling', 'Chaining']],
 ];
 const ITEM_ROWS = [
   ['Worn', ['Helmet', 'Body Armour', 'Gloves', 'Boots', 'Belt', 'Ring', 'Amulet']],

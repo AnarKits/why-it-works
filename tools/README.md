@@ -100,6 +100,8 @@ Moved here from `CLAUDE.md` on 31 December 2026. Each line says what a piece of 
 - **The practice packs** the Mapping score is tried on are in `data/foes.csv`. Change the chart, run `node tools/foes.mjs`. After new skills, trees or engine: `node tools/foes.mjs --measure` (four parts can run at once: `--measure 0/4 <file>`). After a patch, `--check <mods.json>` names the rows the patch changed.
 
 - **What stands above a support gem's lines** (cost multiplier, reservation, cooldown) is in `content/gem-heads.json`. After a patch: `WIW_WORK=<work folder> python3 -I tools/gem-heads.py`, then the pages.
+- **Gems a player can no longer get** are named by hand in `content/gems-gone.json`, each with the patch note that says so, and the Legacy gems come from Path of Building by `gem-heads.py`. Neither is in the library. After a patch: read the notes for "can no longer be obtained".
+- **Links on support gems, measured:** `WIW_WORK=<work folder> node tools/dev/check-links.js <RePoE's poe2 skill_gems.json>` holds them against the words the game underlines (RePoE is read to check, never copied in).
 - **The game's terms** (what a tooltip underlines, and what each term means) are in `content/terms.json`. After a patch: `WIW_WORK=<work folder> python3 -I tools/terms.py --tell`, then the pages. `--tell` holds every link against the words the game underlines on its passive tree: read the words it counts under "another one". Everyday words that must never be a link are in `PLAIN` in that file.
 
 - **Looking a thing up**: `node tools/lookup.js <name or term>` prints a skill's or item's own lines, or a term's explanation, with the game version. `--find <letters>` lists what there is. What it does not hold it says it does not hold.
