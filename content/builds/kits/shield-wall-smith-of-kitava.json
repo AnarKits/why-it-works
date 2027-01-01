@@ -1,0 +1,57 @@
+{
+ "level": 31,
+ "sets": [
+  {
+   "main": "One Hand Mace",
+   "off": "Tower Shield"
+  }
+ ],
+ "wear": [],
+ "optional": [
+  {
+   "item": "Thrillsteel",
+   "why": "a helmet that gives Onslaught, from level 27; the build does not rest on it"
+  }
+ ],
+ "gems": {
+  "Shield Wall": [
+   "Magnified Area II",
+   "Heavy Swing"
+  ],
+  "Fortifying Cry": [
+   "Enraged Warcry II"
+  ],
+  "Infernal Cry": [
+   "Raging Cry"
+  ],
+  "Intimidate": [
+   "Raging Cry"
+  ]
+ },
+ "needs": [
+  {
+   "by": "Fortifying Cry",
+   "need": "Rage, which Enraged Warcry II spends in place of an Endurance Charge",
+   "word": "rage",
+   "from": [
+    "Raging Cry"
+   ]
+  },
+  {
+   "by": "Infernal Cry",
+   "need": "Endurance Charges",
+   "skip": "they only let you shout again early, and the build has no source of them: it waits for this shout"
+  },
+  {
+   "by": "Intimidate",
+   "need": "Endurance Charges",
+   "skip": "they only let you shout again early, and the build has no source of them: it waits for this shout"
+  }
+ ],
+ "spirit": [],
+ "sources": [
+  "Shield Wall Smith of Kitava maxroll.gg leveling guide (page dated 31 Dec 2026, its own changelog 23 Dec 2026, for 1.0), read twice on 1 Jan 2027 through a page reader: the one-hand mace and tower shield, its last skill list (Shield Wall, Fortifying Cry, Infernal Cry, Intimidate, Shield Charge), Magnified Area II and Heavy Swing on Shield Wall, Enraged Warcry II on Fortifying Cry, Raging Cry on the other shouts (the guide does not say which), and the ascendancy passives it names. Heatproofing is named only in its introduction. The guide also keeps a Talisman in a second weapon set for Ferocious Roar and Pounce until its endgame mace: left out here.",
+  "Levels, fits and wording from data/game-rules.json and concept/lists/pieces.json: Fortifying Cry is Tier 9 (level 31), Shield Wall Tier 7 (level 22), the others Tier 3 (level 6). Thrillsteel asks for level 27.",
+  "Players: MetaRoad's count of 26 December 2026 (124,054 characters): Smith of Kitava 1% (1,334 characters), Shield Wall on 34% of them."
+ ]
+}

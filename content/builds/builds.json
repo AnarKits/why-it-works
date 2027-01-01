@@ -2859,7 +2859,7 @@
    "nodes": [
     {
      "name": "Smith's Masterwork",
-     "text": "Only a Normal body armour, which grows stronger with every passive joined to this one.",
+     "text": "Only a Normal body armour, which grows stronger with every notable passive joined to this one.",
      "share": null
     },
     {
@@ -3042,6 +3042,172 @@
    ],
    "uniques": [],
    "caution": null
+  },
+  {
+   "slug": "shield-wall-smith-of-kitava",
+   "name": "Shield Wall Smith of Kitava",
+   "cls": "Warrior",
+   "asc": "Smith of Kitava",
+   "plural": "Smiths of Kitava",
+   "pct": 1,
+   "chars": 1334,
+   "lead": "Raise walls in the pack, then shout or charge to blow them up. Plain body armour brings the Resistances.",
+   "parts": [
+    {
+     "name": "Shield Wall",
+     "share": 34,
+     "text": "Raises walls out of your shield. They hit harder the more Armour the shield has.",
+     "early": false
+    },
+    {
+     "name": "Fortifying Cry",
+     "share": null,
+     "text": "From level 31. The shout that sets the walls off, and Guards you. With Enraged Warcry II, 15 Rage lets you shout again before its wait is over.",
+     "early": false
+    },
+    {
+     "name": "Infernal Cry",
+     "share": null,
+     "text": "A second shout for the walls. With enemies near, your next melee attacks gain Fire damage. Raging Cry in it brings Rage.",
+     "early": false
+    },
+    {
+     "name": "Intimidate",
+     "share": null,
+     "text": "A third shout, with Raging Cry too. Enemies near you take 10% increased damage and deal 10% reduced damage.",
+     "early": false
+    },
+    {
+     "name": "Shield Charge",
+     "share": null,
+     "text": "Gets you around with the shield up, and sets walls off too.",
+     "early": false
+    }
+   ],
+   "nodes": [
+    {
+     "name": "Smith's Masterwork",
+     "text": "Only a Normal body armour, which gains 200 Armour for every notable passive joined to this one.",
+     "share": null
+    },
+    {
+     "name": "Tantalum Alloy",
+     "text": "The body armour gives 75% Fire Resistance.",
+     "share": null
+    },
+    {
+     "name": "Coal Stoker",
+     "text": "Whatever gives Fire Resistance gives half as much Cold and Lightning Resistance too.",
+     "share": null
+    },
+    {
+     "name": "Molten Symbol",
+     "text": "A quarter of the Physical damage from hits comes in as Fire, which Resistance stops.",
+     "share": null
+    },
+    {
+     "name": "Kitavan Engraving",
+     "text": "The body armour gives 15% increased maximum Life.",
+     "share": null
+    },
+    {
+     "name": "Dedication to Kitava",
+     "text": "Your Armour counts in full against Chaos damage.",
+     "share": null
+    },
+    {
+     "name": "Heatproofing",
+     "text": "Bleeding, Ignite and Poison do nothing to you.",
+     "share": null
+    }
+   ],
+   "older": null,
+   "missing": [
+    "The double blast you get for breaking the wall yourself",
+    "What the warcries add",
+    "Whether Raging Cry on two shouts brings the 15 Rage each early Fortifying Cry spends, least of all against a lone boss",
+    "The Armour, Life and Resistances the body armour passives give"
+   ],
+   "uniques": [],
+   "caution": "Unlike a Warbringer's, these shouts have a wait. Only Fortifying Cry skips it, and each time costs 15 Rage."
+  },
+  {
+   "slug": "infernal-step-knight",
+   "name": "Infernal Step Knight",
+   "cls": "Duelist",
+   "asc": "Knight",
+   "plural": "Knights",
+   "pct": 7,
+   "chars": 9092,
+   "lead": "One button: you teleport into a pack and strike again and again, and every use costs you Fire damage.",
+   "parts": [
+    {
+     "name": "Infernal Step",
+     "share": null,
+     "text": "Your main attack, and it comes with the sword, not from a gem. You teleport and Strike twice. Each use gives you a Sacrificial Flame, up to 3, and they go out if you gain none for 12 seconds. Each Flame adds 3 Strikes and 15% more damage. Each use also deals 400 Fire damage to you for every Flame you hold.",
+     "early": false
+    },
+    {
+     "name": "Summon Squire",
+     "share": 98,
+     "text": "A companion you equip yourself, who uses the skills you give them. Here they wear The Coming Calamity, which says enemies in the wearer's Presence have no Elemental Resistances.",
+     "early": false
+    },
+    {
+     "name": "Sandblast",
+     "share": null,
+     "text": "Your attacks build Glory. At full Glory it whips up a Sand Disk that stays centred on you for 10 seconds and hits nearby enemies.",
+     "early": false
+    },
+    {
+     "name": "War Banner",
+     "share": null,
+     "text": "Your attacks build Glory for it too. At full Glory you place a banner for 10 seconds. Near it, you and your allies get 25% more Attack damage and 25% increased Attack Speed.",
+     "early": false
+    },
+    {
+     "name": "Echoing Strikes",
+     "share": null,
+     "text": "Spends all your Frenzy Charges, and afterimages of you repeat your next Strike. It needs at least one charge. The sword gives one a second while you hold 3 Flames.",
+     "early": false
+    }
+   ],
+   "nodes": [
+    {
+     "name": "Esteemed Mentor",
+     "text": "Where the squire comes from.",
+     "share": null
+    },
+    {
+     "name": "Lead the Crusade",
+     "text": "Your Glory skills fill by themselves, 3 Glory every 2 seconds. You also pick one of two. One gives 15% more damage while a single Rare or Unique enemy is near you, and 15% less damage taken while Surrounded. The other swaps the two. The guide does not say which it takes. Our sum takes the second, so nothing of it is in the damage we count.",
+     "share": null,
+     "pick": "Crusade of Faith"
+    },
+    {
+     "name": "Righteous Bastion",
+     "text": "You gain Guard for 4 seconds, equal to a quarter of the damage you Block.",
+     "share": null
+    }
+   ],
+   "older": null,
+   "missing": [
+    "The Fire damage you deal to yourself with every use, and whether your Life keeps up",
+    "The shield in your other hand, and the Strength and Dexterity the sword asks for in one hand",
+    "What the squire adds, and the Elemental Resistances their armour takes off enemies",
+    "How much Rage you hold, and so how fast Medved's Felling makes you attack",
+    "The Life Medved's Felling costs you with each attack",
+    "What Echoing Strikes, Sandblast and the banner add",
+    "Staying alive in maps"
+   ],
+   "uniques": [
+    {
+     "name": "Oro's Sacrifice",
+     "share": null,
+     "text": "The two-handed sword the whole build is. It gives Infernal Step, and asks for level 54. It deals no Physical damage, only Fire. You gain 12% of damage as extra Fire damage for each Sacrificial Flame, and a Frenzy Charge every second while you hold all 3."
+    }
+   ],
+   "caution": "Nobody has counted how many play this: the 7% is every Knight. There is no build before level 54: Infernal Step only exists on Oro's Sacrifice. Held in one hand with Giant's Blood, the sword asks for three times its Strength and Dexterity. The guide is a write-up of another player's videos, and its author has since moved the build to the Master at Arms."
   }
  ]
 }

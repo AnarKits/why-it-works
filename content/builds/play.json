@@ -2163,6 +2163,117 @@
    "main": "Tempest Flurry",
    "guide": [],
    "check": null
+  },
+  "shield-wall-smith-of-kitava": {
+   "loop": {
+    "pack": [
+     "Shield Wall",
+     "Fortifying Cry",
+     "Shield Charge"
+    ],
+    "boss": [
+     "Intimidate",
+     "Fortifying Cry",
+     "Shield Wall",
+     "Infernal Cry"
+    ]
+   },
+   "best": [
+    "Resistances from plain body armour",
+    "Cheap gear"
+   ],
+   "worst": [
+    "Keeping Rage up",
+    "Placing walls in tight rooms"
+   ],
+   "scales": [
+    "Armour on your shield",
+    "Level of Melee Skills",
+    "Area"
+   ],
+   "lives": [
+    "Armour, against Chaos damage too",
+    "Resistances from the body armour",
+    "Guard"
+   ],
+   "map": [
+    "pack",
+    "away"
+   ],
+   "boss": [
+    "amp"
+   ],
+   "alive": [
+    "armour"
+   ],
+   "cost": [
+    "plain"
+   ],
+   "ladder": null,
+   "main": "Shield Wall",
+   "guide": [
+    "https://maxroll.gg/poe2/build-guides/shield-wall-smith-of-kitava-leveling-guide"
+   ],
+   "check": null
+  },
+  "infernal-step-knight": {
+   "loop": {
+    "on": [
+     "Summon Squire"
+    ],
+    "pack": [
+     "Infernal Step"
+    ],
+    "boss": [
+     "Infernal Step",
+     "Echoing Strikes",
+     "Sandblast",
+     "War Banner"
+    ]
+   },
+   "best": [
+    "One button for packs",
+    "Many strikes from one press"
+   ],
+   "worst": [
+    "Before you have the sword",
+    "You hurt yourself with every use",
+    "Price"
+   ],
+   "scales": [
+    "Fire damage on the sword",
+    "Attack Speed",
+    "Rage"
+   ],
+   "lives": [
+    "Block",
+    "Life leech",
+    "Fire Resistance"
+   ],
+   "map": [
+    "pack",
+    "away"
+   ],
+   "boss": [
+    "amp"
+   ],
+   "alive": [
+    "armour",
+    "heals",
+    "thin"
+   ],
+   "cost": [
+    "dear"
+   ],
+   "ladder": null,
+   "main": "Infernal Step",
+   "keystones": [
+    "Giant's Blood"
+   ],
+   "guide": [
+    "https://kami-labs.fr/en/path-of-exile-2/builds-path-of-exile-2/build-duelliste-infernal-step-saison-1-0/"
+   ],
+   "check": null
   }
  }
 }

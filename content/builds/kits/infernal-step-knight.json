@@ -1,0 +1,81 @@
+{
+ "level": 61,
+ "flags": [
+  "Giant's Blood"
+ ],
+ "sets": [
+  {
+   "main": "Oro's Sacrifice",
+   "off": "Svalinn"
+  }
+ ],
+ "wear": [
+  {
+   "slot": "Helmet",
+   "item": "Corona of the Red Sun"
+  }
+ ],
+ "others": [
+  {
+   "who": "Your squire wears",
+   "wear": [
+    {
+     "slot": "Body Armour",
+     "item": "The Coming Calamity"
+    },
+    {
+     "slot": "Helmet",
+     "item": "Leer Cast"
+    }
+   ]
+  }
+ ],
+ "optional": [
+  {
+   "item": "Ngamahu's Chosen",
+   "why": "a charm that gives up to your maximum Rage when you take Fire damage from a Hit; the guide counts your own Flames as such a Hit, and the game's words do not settle that"
+  },
+  {
+   "item": "Pale Sovereign's Demand",
+   "why": "a jewel the guide lists; it says its Affinities are rolled at random, and that this Knight version does without the roll the author now uses"
+  }
+ ],
+ "gems": {
+  "Infernal Step": [
+   "Close Combat II",
+   "Ancestral Call II",
+   "Fire Attunement",
+   "Medved's Felling",
+   "Elemental Armament II"
+  ],
+  "Sandblast": [
+   "Rage III",
+   "Magnified Area II",
+   "Prolonged Duration II"
+  ],
+  "War Banner": [
+   "Prolonged Duration II"
+  ],
+  "Echoing Strikes": [
+   "Cooldown Recovery II",
+   "Rapid Casting II",
+   "Heightened Charges"
+  ]
+ },
+ "spirit": [
+  "Summon Squire",
+  "War Banner"
+ ],
+ "needs": [
+  {
+   "by": "Echoing Strikes",
+   "need": "Frenzy Charges",
+   "from": [
+    "Oro's Sacrifice"
+   ]
+  }
+ ],
+ "sources": [
+  "Kami's written guide on kami-labs.fr to MAGEFIST's Infernal Step Duelist (published 26 Dec 2026, updated 27 Dec 2026, read 1 Jan 2027 by two readers), its Knight version of 17 December: the sword held with Svalinn through Giant's Blood, Corona of the Red Sun, the squire in The Coming Calamity and Leer Cast, the supports of Infernal Step, Sandblast, War Banner and Echoing Strikes, and the three ascendancy passives it names. Levels, fits and wording from data/game-rules.json and concept/lists/pieces.json. Level 61 is The Coming Calamity's own; whether a squire's armour asks the level of you or of them is not in the data (the squire is one level lower than you). War Banner keeps 30 Spirit; what Summon Squire keeps is not in the data. How many supports Infernal Step can hold is not in the data either: the guide shows five. The way to Lead the Crusade costs four points, and the guide's gem list shows Kalguuran Standard, which only Bannerlord gives, so the way very likely runs through Bannerlord; the guide does not name it. Left out, because the guide lists them and says nothing of what they are for: Kalguuran Standard, Herald of Ash, Magma Barrier, Time of Need, Charge Regulation, Slicing Winds, Earthrend, Cast on Block and Maul."
+ ]
+}

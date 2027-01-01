@@ -34,6 +34,10 @@ COUNTS = {
     'explosive-concoction-pathfinder': {'like': 'lightning-arrow', 'skill': 'Explosive Concoction', 'gem': 'AscendancyExplosiveConcoction', 'type': 'fire', 'far': True, 'empty': True, 'hits': [{'k': 1, 'p': 1, 'label': 'Flask', 'how': 'second'}]},
     'ice-strike-invoker': {'like': 'ice-strike', 'hits': None},
     'storm-mage-infernalist': {'like': 'skeletal-storm-mage', 'hits': None},
+    # Shield Wall has a page, and its tree starts as a Warbringer's does; this one is the Smith's own kit on the same start
+    'shield-wall-smith-of-kitava': {'like': 'shield-wall', 'hits': None},
+    # the sword gives the skill, so the sword itself is held (job_of), with all three Sacrificial Flames, as Path of Building's own box starts
+    'infernal-step-knight': {'like': 'charged-slash', 'skill': 'Infernal Step', 'gem': 'InfernalStep', 'type': 'fire', 'hits': [{'k': 1, 'p': 1, 'label': 'Strikes', 'how': 'second'}]},
     'companion-spirit-walker': {'like': 'storm-lance', 'skill': 'Wild Protector', 'gem': 'WildProtector', 'type': 'physical', 'hits': [{'k': 1, 'p': 1, 'label': 'The bear', 'how': 'one'}]},
 }
 FAMILY = lambda n: re.sub(r' (I|II|III|IV|V)$', '', n)
@@ -49,6 +53,7 @@ def job_of(slug):
         L.pop('search', None); L.pop('base', None); c.get('empty') and L['items'].pop('Weapon 1'); L['mods'] = L['mods'] + c.get('mods', [])
         if held['main'] and held.get('off') == held['main']: L['items']['Weapon 2'] = L['items']['Weapon 1']
         elif held.get('off') and held['off'] in ('Sceptre',): L['items']['Weapon 2'] = 'Rarity: RARE\nPlain Sceptre\nRattling Sceptre\nImplicits: 0'
+        if held['main'] in U and int(lv) >= U[held['main']]['r']: L['items']['Weapon 1'] = re.sub(r'(Grants Skill: Level )\(?[\d-]+\)?', lambda m: m[1] + str(L['gemLevel']), U[held['main']]['raw'])  # a named weapon is held as itself
         for w in kit.get('wear', []):
             if w['slot'] != 'Jewel' and int(lv) >= max(U[w['item']]['r'], kit.get('arrive', {}).get(w['item'], 0)): L['items'][w['slot']] = re.sub(r'(Grants Skill: Level )\d+', lambda m: m[1] + str(L['gemLevel']), U[w['item']]['raw'])
     part = {'part': 1, **({'gem': GEM + c['gem']} if c.get('gem') else {}), **({'trap': True} if c.get('trap') else {})}
@@ -95,7 +100,7 @@ def tree(slug):
     return slug, r.returncode, [l for l in r.stdout.splitlines() if '=>' in l] + r.stderr.splitlines()[-3:]
 
 
-def pick(n, b): return f"{n['id']}:{next(i for i, o in enumerate(n['o'], 1) if any(o[0] == p['name'] for p in b['parts']))}" if n.get('o') else str(n['id'])  # a passive that asks: the choice the build is named for
+def pick(n, b, x={}): return f"{n['id']}:{next(i for i, o in enumerate(n['o'], 1) if o[0] == x.get('pick') or any(o[0] == p['name'] for p in b['parts']))}" if n.get('o') else str(n['id'])  # a passive that asks: the choice the build is named for, or the one its entry says ("pick")
 
 
 def ordered(slug, ids):  # the tree in the order to take it, once tools/gold-line.mjs --order has worked that out
@@ -105,13 +110,17 @@ def ordered(slug, ids):  # the tree in the order to take it, once tools/gold-lin
 
 def join():
     others, M, out = J('data', 'others.json'), J('data', 'tree-map.json'), {}  # read only
+    OLD = J('data', 'build-starts.json')
     for slug, c in COUNTS.items():
         T = tree_of(slug)
-        if not T: print('no tree yet:', slug); continue
+        if not T:  # its tree was searched in another work folder: what stands is kept, and only a search changes it
+            if slug in OLD: out[slug] = OLD[slug]; print('kept as it stands:', slug)
+            else: print('no tree yet:', slug)
+            continue
         job, skill, b = job_of(slug); a, t = T['plans'][:2]; key = slug if c['hits'] else c['like']
         out[slug] = {'skill': skill, 'key': key, 'path': asked(a, True), 'items': job['levels']['65']['items'], 'mods': job['levels']['65']['mods'], 'gems': [s['name'] for s in job['steps']], 'd': round(a['figures']['d'], 1), 'alive': round(a['alive']), 'bare': round(T['page']['figures']['d'], 1)}
         # what the card opens at: the same tree, with the ascendancy passives the build takes
-        at = next(i for i, x in enumerate(M['asc']) if x['n'] == b['asc']); take = [pick(next(n for n in M['nodes'] if n.get('a') == at and n['n'] == x['name']), b) for x in b.get('nodes', [])]
+        at = next(i for i, x in enumerate(M['asc']) if x['n'] == b['asc']); take = [pick(next(n for n in M['nodes'] if n.get('a') == at and n['n'] == x['name']), b, x) for x in b.get('nodes', [])]
         if take:
             P = Pob(job); f = P.ask(cmd='ascend', name=b['asc'], take=take, set=out[slug]['path'])['now']; P.end(); out[slug].update(d=round(f['d'], 1), asc=take)
         # thrown or shot: does it do less from further off? Some passives and gems want the distance
