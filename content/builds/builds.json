@@ -2925,7 +2925,7 @@
     },
     {
      "name": "Pitiless Killer",
-     "text": "Culling Strike: enemies nearly dead die at once.",
+     "text": "Culling Strike: your hits kill an enemy outright at 35% Life or less, 20% for a Magic one, 10% for a Rare and 5% for a Unique.",
      "share": null
     }
    ],
@@ -3221,6 +3221,70 @@
     }
    ],
    "caution": "Nobody has counted how many play this. Infernal Step only exists on Oro's Sacrifice, which asks for level 54; the squire's armour asks for level 61. The guide holds the sword in one hand with Giant's Blood and the shield Svalinn in the other, which triples the Strength and Dexterity the sword asks for. Our tree and figure hold it in both hands, with no shield. The guide is a write-up of another player's videos, and its author has since moved the build to the Master at Arms."
+  },
+  {
+   "slug": "permafrost-bolts-witchhunter",
+   "name": "Permafrost Bolts Witchhunter",
+   "cls": "Mercenary",
+   "asc": "Witchhunter",
+   "plural": "Witchhunters",
+   "pct": 0.4,
+   "chars": 467,
+   "lead": "Freeze a pack with icy bolts, then shoot the Frozen ones to blow them up.",
+   "parts": [
+    {
+     "name": "Permafrost Bolts",
+     "share": 37,
+     "text": "Your main attack, from level 1. Icy bolts that pierce, break into fragments and Freeze far faster than their damage alone would.",
+     "early": false
+    },
+    {
+     "name": "Fragmentation Rounds",
+     "share": 36,
+     "text": "Shoot a Frozen enemy and it uses up the Freeze in a big blast. A Rare takes two such shots before it thaws, a Unique three. Weak on anything that isn’t Frozen.",
+     "early": false
+    },
+    {
+     "name": "Freezing Mark",
+     "share": null,
+     "text": "For bosses, from level 22. The marked enemy Freezes sooner, and when it does you gain 30% of your damage as extra Cold for 10 seconds or more. Marking another enemy ends that early.",
+     "early": false
+    },
+    {
+     "name": "Herald of Ice",
+     "share": null,
+     "text": "Stays on. An enemy your own shot kills while it is Frozen explodes and hurts those around it.",
+     "early": false
+    },
+    {
+     "name": "Shard Scavenger",
+     "share": null,
+     "text": "Stays on, from level 26. Using up a Freeze reloads your crossbow, and for 3 seconds your shots use no bolts. It can do that again 6 to 7 seconds after it last did.",
+     "early": false
+    }
+   ],
+   "nodes": [
+    {
+     "name": "Zealous Inquisition",
+     "text": "Enemies you kill have a 10% chance to explode, twice that for Undead and Demons.",
+     "share": null
+    },
+    {
+     "name": "Pitiless Killer",
+     "text": "Culling Strike: your hits kill an enemy outright at 35% Life or less, 20% for a Magic one, 10% for a Rare and 5% for a Unique.",
+     "share": null
+    }
+   ],
+   "older": null,
+   "missing": [
+    "How many of a shot’s ten fragments hit: our figure counts one of them, so it reads far lower than a full shot",
+    "The blast from Fragmentation Rounds on a Frozen enemy, and the Lightning damage Volt gives it as you move",
+    "How fast a boss Freezes",
+    "The extra Cold damage from Freezing Mark and Ice Bite II",
+    "Enemies that explode, from Herald of Ice and Zealous Inquisition"
+   ],
+   "uniques": [],
+   "caution": "The damage figure counts one of the ten fragments in a shot, so a full shot does far more. Permafrost Bolts works from level 1, and all five skills are in place from level 26. The guide takes this build through the campaign and into early maps, not further. The supports are its last list, for Act 6: it starts with two to a skill and adds more as you go. It names two ascendancy passives, which cost 4 of your 8 points. The other 4 are yours to choose."
   }
  ]
 }

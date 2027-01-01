@@ -36,6 +36,7 @@ COUNTS = {
     'ice-strike-invoker': {'like': 'ice-strike', 'hits': None},
     'storm-mage-infernalist': {'like': 'skeletal-storm-mage', 'hits': None},
     # Shield Wall has a page, and its tree starts as a Warbringer's does; this one is the Smith's own kit on the same start
+    'permafrost-bolts-witchhunter': {'like': 'permafrost-bolts', 'type': 'cold', 'far': True, 'hits': None},  # one of the ten fragments is all that is counted, so the figure is a floor
     'shield-wall-smith-of-kitava': {'like': 'shield-wall', 'hits': None},
     # the sword gives the skill, so the sword itself is held (job_of), with all three Sacrificial Flames, as Path of Building's own box starts
     'infernal-step-knight': {'like': 'charged-slash', 'skill': 'Infernal Step', 'gem': 'InfernalStep', 'type': 'fire', 'hits': [{'k': 1, 'p': 1, 'label': 'Strikes', 'how': 'second'}]},

@@ -2270,6 +2270,63 @@
     "https://kami-labs.fr/en/path-of-exile-2/builds-path-of-exile-2/build-duelliste-infernal-step-saison-1-0/"
    ],
    "check": null
+  },
+  "permafrost-bolts-witchhunter": {
+   "loop": {
+    "on": [
+     "Herald of Ice",
+     "Shard Scavenger"
+    ],
+    "pack": [
+     "Permafrost Bolts",
+     "Fragmentation Rounds"
+    ],
+    "boss": [
+     "Freezing Mark",
+     "Permafrost Bolts",
+     "Fragmentation Rounds"
+    ]
+   },
+   "best": [
+    "Freezing packs",
+    "Big blasts on Frozen enemies",
+    "Working from level 1"
+   ],
+   "worst": [
+    "Bosses that are slow to Freeze",
+    "Falling behind on your crossbow"
+   ],
+   "scales": [
+    "Physical damage on the crossbow",
+    "Cold damage",
+    "Crossbow Reload speed"
+   ],
+   "lives": [
+    "Frozen enemies",
+    "Distance"
+   ],
+   "map": [
+    "pack",
+    "away",
+    "setup"
+   ],
+   "boss": [
+    "burst",
+    "amp",
+    "gaps"
+   ],
+   "alive": [
+    "away"
+   ],
+   "cost": [
+    "plain"
+   ],
+   "ladder": null,
+   "main": "Permafrost Bolts",
+   "guide": [
+    "https://www.poe-vault.com/poe2/mercenary/witchhunter/permafrost-fragmentation-leveling-build"
+   ],
+   "check": null
   }
  }
 }

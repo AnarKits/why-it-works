@@ -39,7 +39,7 @@ How to work with the owner: plain words, the answer first, short replies, critic
 
 ## State of the work at commit time
 
-- 44 builds on the Builds page, 106 skill pages, 202 gold lines (123 re-made under the survival rule and taken on 31 December).
+- 45 builds on the Builds page, 106 skill pages, 202 gold lines (123 re-made under the survival rule and taken on 31 December).
 - Checks: `tools/check.sh`. At the last full run: 300 site, 49 other, 59 browser, all passed.
 - Touch was only ever simulated. Nobody has tried the site on a real phone or in the game.
 

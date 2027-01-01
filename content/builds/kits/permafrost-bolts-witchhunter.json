@@ -1,0 +1,94 @@
+{
+  "level": 26,
+  "sets": [
+    {
+      "main": "Crossbow",
+      "off": null,
+      "skills": [
+        "Permafrost Bolts",
+        "Herald of Ice",
+        "Shard Scavenger"
+      ]
+    },
+    {
+      "main": "Crossbow",
+      "off": null,
+      "skills": [
+        "Fragmentation Rounds",
+        "Herald of Ice",
+        "Shard Scavenger"
+      ]
+    }
+  ],
+  "wear": [],
+  "optional": [
+    {
+      "item": "The Pandemonius",
+      "why": "an amulet from level 52: your hits treat a Frozen enemy’s Elemental Resistances as turned upside down. The guide then takes Cold Exposure off Permafrost Bolts"
+    }
+  ],
+  "gems": {
+    "Permafrost Bolts": [
+      "Brittle Armour",
+      "Cold Attunement",
+      "Elemental Armament II",
+      "Cold Exposure",
+      "Ice Bite II"
+    ],
+    "Fragmentation Rounds": [
+      "Elemental Armament II",
+      "Volt",
+      "Elemental Penetration",
+      "Heavy Projectiles II"
+    ],
+    "Freezing Mark": [
+      "Efficiency II",
+      "Prolonged Duration I",
+      "Reprieve"
+    ],
+    "Herald of Ice": [
+      "Magnified Area I",
+      "Elemental Armament II",
+      "Cold Attunement"
+    ],
+    "Shard Scavenger": [
+      "Prolonged Duration II"
+    ]
+  },
+  "needs": [
+    {
+      "by": "Fragmentation Rounds",
+      "need": "a Frozen enemy",
+      "word": "freez",
+      "from": [
+        "Permafrost Bolts"
+      ]
+    },
+    {
+      "by": "Herald of Ice",
+      "need": "an enemy killed while Frozen",
+      "word": "freez",
+      "from": [
+        "Permafrost Bolts"
+      ]
+    },
+    {
+      "by": "Shard Scavenger",
+      "need": "a Freeze used up",
+      "word": "consume the freeze",
+      "from": [
+        "Fragmentation Rounds"
+      ]
+    }
+  ],
+  "spirit": [
+    "Herald of Ice",
+    "Shard Scavenger"
+  ],
+  "sources": [
+    "Perma-Frag Witchhunter Leveling Build, poe-vault.com, by Dook (its changelog: created 18 Dec 2026, for 1.0), read 1 Jan 2027: a crossbow in each weapon set, Permafrost Bolts on one and Fragmentation Rounds on the other, the five skills, The Pandemonius, and the two ascendancy passives. Its text has Permafrost Bolts on Set 1 and its planner has it on Set 2: the text is followed here. The two lasting skills are listed under both sets, because its text wants kills from Permafrost Bolts to set off Herald of Ice too.",
+    "Supports: the Act 6 list in the guide’s own planner, opened in a browser the same day. Left out: Cannibalism II and Clarity II on Shard Scavenger, which keep 30 and 20 more Spirit than the 60 counted here. The guide puts them in only when there is Spirit to spare.",
+    "Levels, fits and wording from data/game-rules.json and concept/lists/pieces.json: Permafrost Bolts and Fragmentation Rounds are Tier 1, Herald of Ice Tier 4 (level 10), Freezing Mark Tier 7 (level 22), Shard Scavenger Tier 8 (level 26). The two lasting skills keep 60 Spirit. The level is when the last skill joins, not when every support does.",
+    "Players: MetaRoad's count of 26 December 2026 (124,054 characters): Witchhunter 0.4% (467 characters), Permafrost Bolts on 37% of them, Fragmentation Rounds on 36%."
+  ]
+}
