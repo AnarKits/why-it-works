@@ -70,6 +70,11 @@ The researcher has not yet judged which are established, adapted or new, and non
 
 Ideas that turn up during a change go here, one line each, with the role and the date.
 
+- **A list of the keystones**, as skills, support gems and items have one: today the 38 are found by name or by typing "keystone", and a keystone's page goes back to the home page (reviewer and cold reader, 1 January 2027).
+- **Where a keystone is, and who takes it:** its place on the tree and the builds here that use it. The cold reader expected both on its page (1 January 2027).
+- **A unique item that names a keystone links to it** (Blood Price and Blood Magic, Treefingers and Giant's Blood: 15 items, 10 keystones; reviewer, 1 January 2027).
+- **Bind Spectre from poe2db.tw**, as the three support gems were added: it is in the game's menu at tier 7 and Path of Building will not hold it until someone writes its template (producer, 1 January 2027). Needs the owner's word: his yes was about support gems.
+
 - **Accounts that remember more, with the player's say** (owner, 30 December 2026). Needs a server and a privacy page, and probably money. It waits with the AI helper.
 
 ## Builds from older patches, looked at on 30 December 2026
