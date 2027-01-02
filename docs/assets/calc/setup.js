@@ -7,13 +7,15 @@
   const doc = document;
   root.WIW_SETUP = function (Q) { // Q: what calc.js lends
     const { $, el, button, mark, say, C, percent, way, ask, work, change, past, copy, settle, setOf, mods, share, worth, list, family, ASKS, SLOTS } = Q;
+    // what a gem takes away that neither figure shows: it is still offered by hand, with its tag, and never picked for you
+    const TAKES = /unable to|cannot (themselves )?(build up|inflict|Heavy Stun)|preventing (it|them) from (inflicting|damaging|Breaking)|sacrific|you lose Life|take more damage|move slower|Energy Shield cost|Runic Ward|reflecting|Corrupted Blood|remove all Rage/i;
     let open = -1, wordy = '';
     const rel = f => (f && !f.err ? worth(share(f)) : null), change1 = v => (v === null || Math.abs(v - 1) < 0.0005 ? null : percent(1, v));
     // a name that shows the game's wording under it
     const naming = (key, name, lines, redraw) => { const t = button('', () => { wordy = wordy === key ? '' : key; redraw(); }, 'wn calc-free'); t.dataset.k = key; t.setAttribute('aria-expanded', wordy === key ? 'true' : 'false'); t.appendChild(el('span', 'wn-t', name)); return { t, words: wordy === key ? lines.filter(Boolean).map(l => el('p', 'cx-words', l)) : [] }; };
 
     // ---------- gems ----------
-    const gemOf = (b, n) => b.fits.find(x => x[0] === n), easy = g => !ASKS.test(g[1] || '') && !g[2];
+    const gemOf = (b, n) => b.fits.find(x => x[0] === n), easy = g => !ASKS.test(g[1] || '') && !TAKES.test(g[1] || '') && !g[2];
     const free = (b, i) => { const early = !b.mine && b.level < 65, had = b.gems.filter((x, k) => x && k !== i).map(family); return b.fits.filter(x => had.indexOf(family(x[0])) < 0 && x[0] !== b.gems[i] && !(early && x[2])); };
     const place = (b, i) => (b.gems[i] ? b.gems.slice(0, i).filter(Boolean).length + 1 : undefined); // the engine counts only the sockets that hold a gem
     const wear = (i, name) => change(b => { b.gems = b.gems.slice(); while (b.gems.length < SLOTS) b.gems.push(''); b.gems[i] = name; open = -1; });
@@ -33,7 +35,7 @@
       const box = el('div', 'cx-swap'), all = free(b, i), done = R.done['swap' + i], got = list(R.swaps[i]);
       if (!done) box.appendChild(el('p', 'calc-say', say(C.trying, { n: Math.round(got.length / Math.max(1, all.length) * 100) })));
       const l = ranked(b, R, i), top = l.filter(x => easy(x.g)).slice(0, 5).concat(l.filter(x => !easy(x.g)).slice(0, 3)), u = el('ul'); if (done && !top.length) box.appendChild(el('p', 'calc-say', C.gemNone));
-      top.forEach(x => { const li = el('li'), n = naming('swap-' + i + x.g[0], x.g[0], [x.g[1]], () => Q.paint('c-slots', makeGems)), t = el('span'); t.appendChild(n.t); const tag = x.g[2] ? C.lineage : ASKS.test(x.g[1] || '') ? C.asks : ''; if (tag) t.appendChild(el('span', 'cx-tag', tag)); n.words.forEach(w => t.appendChild(w)); li.appendChild(t); li.appendChild(el('span', 'cx-v is-gain', percent(1, x.v))); const use = button(C.use, () => wear(i, x.g[0]), 'btn-text cx-act'); use.setAttribute('aria-label', `${C.use}: ${x.g[0]}`); li.appendChild(use); u.appendChild(li); }); box.appendChild(u);
+      top.forEach(x => { const li = el('li'), n = naming('swap-' + i + x.g[0], x.g[0], [x.g[1]], () => Q.paint('c-slots', makeGems)), t = el('span'); t.appendChild(n.t); const tag = x.g[2] ? C.lineage : !easy(x.g) ? C.asks : ''; if (tag) t.appendChild(el('span', 'cx-tag', tag)); n.words.forEach(w => t.appendChild(w)); li.appendChild(t); li.appendChild(el('span', 'cx-v is-gain', percent(1, x.v))); const use = button(C.use, () => wear(i, x.g[0]), 'btn-text cx-act'); use.setAttribute('aria-label', `${C.use}: ${x.g[0]}`); li.appendChild(use); u.appendChild(li); }); box.appendChild(u);
       if (top.some(x => !easy(x.g))) box.appendChild(el('p', 'calc-say', C.gemWarn));
       const s = el('select'); s.setAttribute('aria-label', C.gemAny); s.appendChild(new Option(C.gemAny, '-')); if (b.gems[i]) s.appendChild(new Option(C.gemEmpty, '')); all.slice().sort((x, y) => (x[0] < y[0] ? -1 : 1)).forEach(x => s.appendChild(new Option(x[0], x[0]))); s.addEventListener('change', () => { if (s.value !== '-') wear(i, s.value); }); box.appendChild(s); return box;
     }

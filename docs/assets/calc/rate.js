@@ -73,6 +73,10 @@
     return { key: p.key, scores: s, fight: Math.round(order * 100) / 100, perPack, packs, boss, each, phys: p.phys, elem: p.elem, stuck, dry: !!dry };
   }
 
+  // how many one use catches once a change has made it wider or sent it on to more: the ground it covers goes by the square of its width, and each chain, pierce, fork, projectile
+  // or split lost reaches one fewer. One gained is not counted: whether a second enemy stands where it goes is not known, and a grenade gains nothing by piercing. was, now: what Path of Building says one use touches (cov, treeserver.lua). An estimate, for choosing between changes only: it is never shown
+  function caught(reach, was, now) { const A = was || {}, B = now || {}; let r = reach; if (A.r && B.r) r *= (B.r / A.r) ** 2; for (const k of ['c', 'p', 'k', 's', 'many']) r += Math.min(0, (B[k] || 0) - (A[k] || 0)); return Math.max(1, Math.min(6, r)); }
+
   // one plan for rate(), out of the calculator's figures. x: the skill's entry in calc.json. The same sums as tools/rate-inputs.py and treeplan.py
   function plan(x, f, key) {
     const k = x.rate, still = k.kind === 'army' || k.kind === 'own';
@@ -90,5 +94,5 @@
     const plan = e.plans.find(p => p.key === best.key), white = e.kept ? one(e, Object.assign({}, plan, { d: plan.d * e.kept })) : null;
     return Object.assign({ floor: e.floor, other: both[1] || null, good: GOOD.filter(g => best.scores[g[0]] >= g[1]).map(g => g[0]), kept: e.kept, white }, best);
   }
-  return { rate, one, plan, held, alone, AXES, FIGHT, ENDS, LIFE, STAGES, BOSS, CARRY, GOOD, WALK, FETCH };
+  return { rate, one, caught, plan, held, alone, AXES, FIGHT, ENDS, LIFE, STAGES, BOSS, CARRY, GOOD, WALK, FETCH };
 });

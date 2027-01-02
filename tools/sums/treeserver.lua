@@ -110,6 +110,8 @@ local function handless(set,drop) local a,b=worn("Weapon 1"),worn("Weapon 2") if
     local n=0 for _,t in ipairs(build.calcsTab.mainEnv.modDB:Tabulate("FLAG",nil,"GiantsBlood")) do if not tostring(t.mod.source):match("^Tree:") then n=n+1 end end return n<=(PAIR~="" and 1 or 0) end if not (a and b and twoHands(a)) or b.type=="Quiver" then return false end
   local any=false for _,t in ipairs(build.calcsTab.mainEnv.modDB:Tabulate("FLAG",nil,"GiantsBlood")) do any=true local id=tonumber(tostring(t.mod.source):match("^Tree:(%d+)")) if not id then return false end for n in pairs(set or {}) do if n.id==id and not (drop and drop[n]) then return false end end end return any end
 local COMBO -- skills that work together, for a job that asks for them (combos.lua)
+-- what one use can touch, as Path of Building has it: how wide (metres), and how many more a projectile goes on to. Left out where there is none
+local function reachOf(o) local function n(v) v=tonumber(v) return v and v>0 and v or nil end local r={r=n(o.AreaOfEffectRadiusMetres),c=n(o.ChainMax),p=n(o.PierceCount),k=n(o.ForkCountMax),s=n(o.SplitCount),many=n(o.ProjectileCount)} return next(r) and r or nil end
 local function figures(set,wear,drop) if not wear and handless(set,drop) then wear={slot="Weapon 2"} end if COMBO then COMBO.sync(wear) end local add,off=over(set,drop) local how={addNodes=add,removeNodes=off,repSlotName=wear and real(wear.slot),repItem=wear and wear.item} local ok,o=pcall(calc,how) if not ok then return {err=tostring(o)} end
   -- "once" in a job: one hit of it, for a skill whose uses a second nobody can say. "any": a skill whose page we have not made, counted as a whole character's is
   -- a whole character: what the skill hits for and its damage over time, each second. Path of Building's own "combined" figure is damage a hit for some skills
@@ -121,7 +123,7 @@ local function figures(set,wear,drop) if not wear and handless(set,drop) then we
       local fine,x=pcall(calc,how) build.mainSocketGroup=was g.enabled=on gi.statSet,gi.statSetCalcs=a,b return fine and x or nil end end end) end
   -- as on the build pages: Path of Building works this one out but leaves it out of the damage
   local r={d=d,more=more,minion=ofMinion,boost=boost~=1 and boost or nil,life=o.Life or 0,es=o.EnergyShield or 0,mana=o.Mana or 0,regen=o.ManaRegenRecovery or 0,cost=(o.ManaCost or 0)>0 and o.ManaCost or (o.Speed or 0)>0 and (o.ManaPerSecondCost or 0)/o.Speed or 0,lc=o.LifeCost or 0,lr=o.LifeRegenRecovery or 0,speed=o.Speed or 0,hit=o.MainHand and o.MainHand.AccuracyHitChance or o.HitChance,crit=o.CritChance,
-    ehp=o.TotalEHP or 0,sp=o.SpiritUnreserved,sk=build.calcsTab.mainEnv.modDB:Sum("BASE",nil,"SkillSlots"),str=o.Str,dex=o.Dex,int=o.Int,rs=o.ReqStr or 0,rd=o.ReqDex or 0,ri=o.ReqInt or 0,walk=o.MovementSpeedMod,miss={Fire=short(o,"Fire"),Cold=short(o,"Cold"),Lightning=short(o,"Lightning")},mh={}}
+    ehp=o.TotalEHP or 0,sp=o.SpiritUnreserved,sk=build.calcsTab.mainEnv.modDB:Sum("BASE",nil,"SkillSlots"),str=o.Str,dex=o.Dex,int=o.Int,rs=o.ReqStr or 0,rd=o.ReqDex or 0,ri=o.ReqInt or 0,walk=o.MovementSpeedMod,cov=reachOf(o),miss={Fire=short(o,"Fire"),Cold=short(o,"Cold"),Lightning=short(o,"Lightning")},mh={}}
   for i,t in ipairs(T) do r.mh[i]=o[t.."MaximumHitTaken"] or 0 end return r end
 -- the pieces a line is tried on: what is worn, or a plain one where the character has none on
 -- genesis_tree tags: Path of Building puts them on every ring and belt, but those lines only come on ones grown on the Genesis Tree

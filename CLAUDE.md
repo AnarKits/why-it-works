@@ -11,6 +11,8 @@ Do not ask for it again, and judge every idea by it. **The easiest Path of Exile
 1. **The gold line is the heart**: what to change next on the build in hand, and the calculated gain. It must be right.
 2. **The calculator is no hassle to use.**
 3. **The builds page is templates**: enough to get a build online and feel comfortable, above all at a new league or after patch notes, on the way to an endgame where players farm what they enjoy.
+   The pages teach how passives, skills, items and odd mechanics work together, so a player can make a build of their own instead of copying one everybody else is buying for.
+   **Start from anything**: a player names a skill or an item they have, or want to have, and the calculator finds what compounds with it (unique and gem; notable, ascendancy passive and a unique's skill; any set of effects). The gold line does this quietly, even when they typed in little.
 4. **Trade links** to the upgrades it names, and help setting up a live search for gear nobody is selling yet.
 5. **Then light maintenance only.**
 
