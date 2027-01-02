@@ -707,7 +707,7 @@ test('a letter is earned: a tree to follow, and the damage counted or proof from
   const text = html['builds.html'], cut = text.indexOf('id="tl-still"'), card = s => (text.match(new RegExp(`href="build-${s}\\.html"[\\s\\S]*?</li>`)) || [''])[0], no = JSON.parse(fs.readFileSync(path.join(DATA, 'ratings.json'), 'utf8')).builds;
   for (const b of BUILDS.builds) {
     const page = html[`build-${b.slug}.html`], go = goOf(b), s = go && unzip(go[2]), earned = text.indexOf(`href="build-${b.slug}.html"`) < cut, r = buildR(b), figures = !!go && (go[1] !== 'own' || !!setupOfTest(b) && r.proven), counted = !(no[b.slug] || {}).no;
-    assert.strictEqual(earned, figures && (counted || r.proven), b.slug); assert.ok(card(b.slug).includes(`From level ${b.play.level}<`), b.slug);
+    assert.strictEqual(earned, figures && (counted || r.proven), b.slug); if (/counts one of the/.test(b.caution || '')) assert.ok(!counted, b.slug + ': its own page says only a part is counted, so ratings.json has to say so too'); assert.ok(card(b.slug).includes(`From level ${b.play.level}<`), b.slug);
     assert.strictEqual(/tcard-short/.test(card(b.slug)), !earned, b.slug); assert.strictEqual(/class="tier"/.test(page), earned, b.slug); assert.strictEqual(/class="glance-short"/.test(page), !earned, b.slug);
     assert.strictEqual((page.match(/class="glance-go"/g) || []).length, s ? 1 : 0, b.slug); if (!s) assert.ok(page.includes('No tree yet'), b.slug);
   }
