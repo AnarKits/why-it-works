@@ -366,6 +366,10 @@ it('heat: every gem and piece worn is as hot as what goes without it, by the sam
   const weighed = gems.filter(g => g.h >= 0).sort((a, b) => a.much - b.much); weighed.forEach((g, i) => { if (i) assert.ok(g.h >= weighed[i - 1].h, `${g.t} is cooler than ${weighed[i - 1].t}`); });
   assert.ok(gems.filter(g => g.h < 0).every(g => !g.much), 'a gem with a figure is weighed');
   assert.strictEqual(gear.find(g => /^Weapon/.test(g.t)).h, 6, 'without its weapon an attack is nothing');
+  // the figure is the new line's, not the piece's: it stands beside the line (the cold reader took a bright +25% for praise of the piece)
+  await v.p.waitForFunction(() => document.querySelector('#c-gears .cx-v.is-gain'), null, { timeout: 90000 }); assert.ok(await v.p.$$eval('#c-gears .cx-gearrow', l => l.filter(r => r.querySelector('.cx-v.is-gain')).every(r => r.querySelector('.cx-v').getBoundingClientRect().top >= r.querySelector('.cx-on').getBoundingClientRect().bottom - 1)));
+  // on a phone the colours are explained before the tree is opened
+  await v.p.setViewportSize({ width: 390, height: 844 }); assert.deepStrictEqual(await v.p.evaluate(() => ['.k-heat', '.k-unread', '.k-star'].map(q => document.querySelector('.cx-key ' + q).getClientRects().length > 0)), [true, true, false]);
   const byStep = new Map(); gems.concat(gear).filter(g => g.h >= 0).forEach(g => { if (byStep.has(g.h)) assert.strictEqual(byStep.get(g.h), g.hot); byStep.set(g.h, g.hot); }); assert.ok(byStep.size > 1);
   assert.deepStrictEqual(v.wrong, []); await v.end();
 });

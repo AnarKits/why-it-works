@@ -109,7 +109,7 @@
           if (n.hid) return; if (n.t === 'ClassStart') { dot(n, r, INK.well, INK.text, 1.5); dot(n, r * 0.55, INK.text); return; }
           if (m.gone.has(n.id)) dot(n, Math.max(r, 3), INK.well, INK.cost, 2);
           else if (m.come.has(n.id)) dot(n, Math.max(r, 3), INK.gold);
-          else if (mineToo) { if (tone && tone.mine && tone.n >= 0) glow[tone.n].push(n); else dot(n, Math.max(r - 0.5, 1.8), INK.well, INK.lit, Math.max(1.2, r * 0.28)); }
+          else if (mineToo) { if (tone && tone.mine && tone.n >= 0) glow[tone.n].push(n); else if (tone && tone.mine) { const e = Math.max(r, 3); pen.setLineDash([e * 0.9, e * 0.67]); dot(n, e, INK.well, INK.text, Math.max(1.4, r * 0.28)); pen.setLineDash([]); } /* no sum can weigh it: a broken ring, never the violet of the road */ else dot(n, Math.max(r - 0.5, 1.8), INK.well, INK.lit, Math.max(1.2, r * 0.28)); }
           else if (m.way.has(n.id)) dot(n, r, INK.well, INK.text, 1.5);
           else if (m.star.has(n.id) && !planned) star(px, py, Math.max(7.5, Math.min(13, r + 5)));
           else if (onPath(n.id) && !planned) dot(n, Math.max(r - 0.5, 2), INK.well, INK.gold, Math.max(1.4, r * 0.28));
