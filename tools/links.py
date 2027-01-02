@@ -14,6 +14,13 @@ MORE = 1.05  # both together have to beat what the two would come to apart by th
 # a skill a unique brings is worked out with that piece on and its other uniques off, or they would stand in the way of everything
 ONLY = {'radiant-grief-ritualist': 'Helmet'}
 
+# pairs the sums like and the words do not settle. Left out until they are
+NOT = {frozenset(p): why for *p, why in (
+    ('Hinekora\'s Sight', 'Maligaro\'s Virtuosity', 'one rerolls Critical Hit Chance, the other says it cannot be'),
+    ('Blackflame', 'Kalandra\'s Touch', 'the shorter Ignite counts twice, and nothing is left of it'),
+    ('Blackflame', 'Ingenuity', 'the Ignite lasts under half a second, and nothing says how often Radiance sets a new one'),
+    ('Blood Price', 'The Covenant', 'Blood Magic turns the Mana cost into Life; whether The Covenant still adds to it is not said'))}
+
 
 class Engine:
     def __init__(s, slug):
@@ -49,8 +56,8 @@ def join():
             a = r['base'][0] / b
             for j, l in r['with']:
                 for s, f in l:
-                    if s != r['slot'] and f[0] > 0 and (j, s) in one and f[0] / b > MORE * a * one[j, s] and f[0] / b > MORE * max(1, a, one[j, s]): x, y = h['names'][r['a']], h['names'][j]; links.setdefault(x, set()).add(y); links.setdefault(y, set()).add(x)
-    json.dump({'about': 'Uniques that do more damage together than apart on at least one of these skills, by our own sums (tools/links.py)', 'skills': skills, 'links': {n: sorted(s) for n, s in sorted(links.items())}}, open(ROOT + '/data/unique-links.json', 'w'), indent=0, ensure_ascii=False)
+                    if s != r['slot'] and f[0] > 0 and (j, s) in one and f[0] / b > MORE * a * one[j, s] and f[0] / b > MORE * max(1, a, one[j, s]) and frozenset((h['names'][r['a']], h['names'][j])) not in NOT: x, y = h['names'][r['a']], h['names'][j]; links.setdefault(x, set()).add(y); links.setdefault(y, set()).add(x)
+    json.dump({'about': 'Uniques that do more damage together than apart on at least one of these skills, by our own sums (tools/links.py)', 'skills': skills, 'not': [[*sorted(p), why] for p, why in NOT.items()], 'links': {n: sorted(s) for n, s in sorted(links.items())}}, open(ROOT + '/data/unique-links.json', 'w'), indent=0, ensure_ascii=False)
     print(len(skills), 'skills,', sum(map(len, links.values())) // 2, 'pairs,', len(links), 'uniques')
 
 

@@ -1,0 +1,16 @@
+-- Where Path of Building counts more than the game's own words allow, put right here. Each was found by reading both items of a pair that came out strong (2 January 2027).
+-- 1. "Your Critical Hit Chance cannot be Rerolled" (Maligaro's Virtuosity). Path of Building has no reading of it, and with Hinekora's Sight or a passive that bifurcates it then
+-- counts three to four times the real damage. The game's own word for it, Rerolling Critical Hit Chance: "anything that makes Critical Hit Chance Lucky, Unlucky, Bifurcated,
+-- or Inevitable". So the line is given a reading, and while it is on, those count for nothing.
+local LINE,REROLLS="your critical hit chance cannot be rerolled",{CritChanceLucky=true,CritChanceUnlucky=true,BifurcateCrit=true,InevitableCriticalHits=true}
+local parse=modLib.parseMod modLib.parseMod=function(line,...) if type(line)=="string" and line:lower():match("^%s*(.-)%s*$")==LINE then return {modLib.createMod("NoCritReroll","FLAG",true)},nil end return parse(line,...) end
+for _,n in ipairs({"ModList","ModDB"}) do local class=common.classes[n] local flag=class.Flag class.Flag=function(self,cfg,name,...) local on=flag(self,cfg,name,...) if on and REROLLS[name] and select("#",...)==0 and flag(self,nil,"NoCritReroll") then return false end return on end end
+-- 2. Vaal Pact (Atziri's Acuity): "Life Leech effects are not removed when Unreserved Life is Filled". Path of Building takes that as Leeching all the time, also for a skill that Leeches
+-- nothing: a Spell with "Leech 10% of Physical Attack Damage as Life" on. So "while Leeching" holds only where something of the skill is Leeched.
+-- 3. An Ignite, Bleeding or Poison whose Duration comes to nothing (two Blackflames: "68% reduced Ignite Duration on Enemies", twice) deals nothing. Path of Building stops the time at 0 and keeps the damage.
+local calcs=require("Modules.CalcBase") local perform=calcs.perform local KINDS={"","Physical","Lightning","Cold","Fire","Chaos","Elemental"} local dry=false
+local function leeches(env) local as=env.player and env.player.mainSkill local l=as and as.skillModList if not l then return true end for _,c in ipairs({as.skillCfg or false,as.weapon1Cfg or false,as.weapon2Cfg or false}) do if c then for _,k in ipairs(KINDS) do if (l:Sum("BASE",c,k.."DamageLifeLeech") or 0)>0 then return true end end end end return false end
+do local class=common.classes.ModDB local flag=class.Flag class.Flag=function(self,cfg,name,...) if dry and name=="CanLeechLifeOnFullLife" and select("#",...)==0 then return false end return flag(self,cfg,name,...) end end
+local function ends(o) for _,a in ipairs({"Ignite","Bleed","Poison"}) do local t=o and (o[a.."Duration"] or o.MainHand and o.MainHand[a.."Duration"]) if t and t<=0 then local d=o["Total"..a.."DPS"] or o[a.."DPS"] or 0 if d>0 then
+  o.TotalDotDPS=math.max(0,(o.TotalDotDPS or 0)-d) if o.CombinedDPS then o.CombinedDPS=math.max(0,o.CombinedDPS-d) end o["Total"..a.."DPS"]=o["Total"..a.."DPS"] and 0 o[a.."DPS"]=0 end end end end
+calcs.perform=function(env,...) local was=dry dry=not leeches(env) local ok,a,b,c=pcall(perform,env,...) dry=was if not ok then error(a,0) end ends(env.player and env.player.output) ends(env.minion and env.minion.output) return a,b,c end

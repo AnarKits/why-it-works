@@ -8,14 +8,14 @@
   // LINK: what two pieces must add by being together. WIDE: how many sets are grown on from each size. SEEDS: the best alone, tried beside everything. MOST: the largest set. SURE: how many are put on for real. WORTH: what being together has to add before it is called a set. HOPE: how far behind good rares a set may still be and be grown on
   const LINK = Math.log(1.04), HOPE = Math.log(1.6), WIDE = 6, SEEDS = 2, MOST = 6, SURE = 4, BATCH = 72, WORTH = 1.05;
   const ln = v => v.map(x => Math.log(Math.max(1e-6, x))), key = p => p.map(c => c.x.n).sort().join('|');
-  // q: cands [{x, slot, v}] with v the gain over a good rare alone, close: the best of them; rare(slot): the raw text of that rare; links(name): the names it is known to work with;
+  // q: cands [{x, slot, v}] with v the gain over a good rare alone, close: the best of them; rare(slot): the raw text of that rare; links(name): the names it is known to work with, x.a: those it is kept apart from, because the words of the two do not settle what they come to;
   // weigh([{on, raws}]) -> [{base, items:[[{slot, f}]]}]; together(worlds) -> [f]; over, works, score, LEAST, KEEP as uniques.js has them; on(): still wanted; tell(i, all)
   async function find(q) {
     const by = new Map(); q.cands.forEach(c => { if (c.v[0] > 0) by.set(c.x.n, (by.get(c.x.n) || []).concat(c)); });
     const seen = new Set(), world = p => Object.fromEntries(p.map(c => [c.slot, c.x.raw])), good = s => q.score(s.v.map(Math.exp));
     // each of these sets with each of its next pieces: [[set, pieces], ...]
     async function grow(jobs, tell) {
-      const out = [], todo = jobs.map(([w, l]) => { l = Array.from(new Set(l)).filter(c => !w.p.some(o => o.slot === c.slot || o.x.n === c.x.n) && !seen.has(key(w.p.concat(c))) && w.v[0] + Math.log(c.v[0]) > -HOPE && w.v[1] + Math.log(c.v[1]) > Math.log(q.KEEP) - HOPE); return { w, l, raws: Array.from(new Set(Array.from(new Set(l.map(c => c.slot))).map(s => q.rare(s)).filter(r => r.trim()).concat(l.map(c => c.x.raw)))) }; }).filter(o => o.l.length);
+      const out = [], todo = jobs.map(([w, l]) => { l = Array.from(new Set(l)).filter(c => !w.p.some(o => o.slot === c.slot || o.x.n === c.x.n || (c.x.a || []).includes(o.x.n)) && !seen.has(key(w.p.concat(c))) && w.v[0] + Math.log(c.v[0]) > -HOPE && w.v[1] + Math.log(c.v[1]) > Math.log(q.KEEP) - HOPE); return { w, l, raws: Array.from(new Set(Array.from(new Set(l.map(c => c.slot))).map(s => q.rare(s)).filter(r => r.trim()).concat(l.map(c => c.x.raw)))) }; }).filter(o => o.l.length);
       for (let i = 0; i < todo.length && q.on();) {
         let n = 0; const some = []; while (i < todo.length && (!some.length || n + todo[i].raws.length <= BATCH && some.length < 6)) { n += todo[i].raws.length; some.push(todo[i++]); } if (tell) q.tell(i, todo.length);
         const got = some[0].raws.length > BATCH ? [await long(some[0])] : await q.weigh(some.map(o => ({ on: world(o.w.p), raws: o.raws }))); if (!q.on()) return []; some.forEach((o, k) => out.push(...read(o, got[k])));

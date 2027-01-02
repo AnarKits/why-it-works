@@ -24,6 +24,28 @@
 "vipers-bite",
 "volcano"
 ],
+"not": [
+[
+"Hinekora's Sight",
+"Maligaro's Virtuosity",
+"one rerolls Critical Hit Chance, the other says it cannot be"
+],
+[
+"Blackflame",
+"Kalandra's Touch",
+"the shorter Ignite counts twice, and nothing is left of it"
+],
+[
+"Blackflame",
+"Ingenuity",
+"the Ignite lasts under half a second, and nothing says how often Radiance sets a new one"
+],
+[
+"Blood Price",
+"The Covenant",
+"Blood Magic turns the Mana cost into Life; whether The Covenant still adds to it is not said"
+]
+],
 "links": {
 "Abyssus": [
 "Marohi Erqi"
@@ -62,16 +84,11 @@
 "Marohi Erqi"
 ],
 "Blackflame": [
-"Ingenuity",
-"Kalandra's Touch",
 "The Unborn Lich",
 "Veilpiercer"
 ],
 "Blackheart": [
 "Kalandra's Touch"
-],
-"Blood Price": [
-"The Covenant"
 ],
 "Bonemeld": [
 "Marohi Erqi"
@@ -96,8 +113,7 @@
 ],
 "Carnage Heart": [
 "Atziri's Acuity",
-"Marohi Erqi",
-"Sable Edge"
+"Marohi Erqi"
 ],
 "Choir of the Storm": [
 "Marohi Erqi"
@@ -216,15 +232,11 @@
 "Prism Guardian",
 "Vis Mortis"
 ],
-"Ingenuity": [
-"Blackflame"
-],
 "Irongrasp": [
 "Astramentis",
 "Crown of Eyes"
 ],
 "Kalandra's Touch": [
-"Blackflame",
 "Blackheart",
 "Bursting Decay",
 "Cracklecreep",
@@ -375,9 +387,6 @@
 "Painter's Servant",
 "Whisper of the Brotherhood"
 ],
-"Sable Edge": [
-"Carnage Heart"
-],
 "Safrin's Resolve": [
 "Marohi Erqi"
 ],
@@ -411,9 +420,6 @@
 "Beacon of Azis",
 "Leopold's Applause",
 "Prism Guardian"
-],
-"The Covenant": [
-"Blood Price"
 ],
 "The Fallen Formation": [
 "Fireflower",

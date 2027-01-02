@@ -1768,6 +1768,19 @@ test('calculator: Critical Hit Chance that cannot be Rerolled is not, whatever e
   assert.strictEqual(sight.crit, 100); assert.ok(mal.crit < 20 && both.crit < 20, 'Inevitable is a kind of Rerolling'); assert.ok(both.d / none.d < 1.05 * (sight.d / none.d) * (mal.d / none.d), `${both.d / none.d}`);
 });
 
+// tools/sums/misread.lua: where Path of Building counts more than the words allow
+test('calculator: a Spell that Leeches nothing is not Leeching, and an Ignite of no time burns nobody', async () => {
+  const e = await calcEngine(), U = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'data', 'unique-items.json'), 'utf8')), raw = n => U.find(u => u.n === n).raw, S = JSON.parse(fs.readFileSync(path.join(OUT, 'assets', 'calc', 'skills.json'), 'utf8')), at = (slug, sets) => { const x = S[slug]; e.job(x.job, 65); return e.ask({ cmd: 'together', set: x.sets.hard, supports: x.job.steps.filter(s => s.kind === 'support').map(s => s.name), sets }).f.map(f => f.d); };
+  const leech = [{ Amulet: '', Gloves: '' }, { Amulet: raw('Carnage Heart'), Gloves: raw('Atziri\'s Acuity') }]; let [none, both] = at('arc', leech); assert.ok(Math.abs(both / none - 1) < 0.005, 'a Spell'); [none, both] = at('sunder', leech); assert.ok(both / none > 1.05, 'an Attack does Leech');
+  const bare = { 'Ring 1': '', 'Ring 2': '', Belt: '', Amulet: '', 'Weapon 1': '', 'Weapon 2': '' }, [one, two] = at('radiant-grief-ritualist', [{ ...bare, 'Ring 1': raw('Blackflame') }, { ...bare, 'Ring 1': raw('Blackflame'), 'Ring 2': raw('Kalandra\'s Touch') }]); assert.ok(one > 1000); assert.ok(two < one * 0.1, String(two));
+});
+
+test('calculator: a two-handed weapon is held up beside others though something is in the other hand', async () => {
+  const e = await calcEngine(), x = CALC['skeletal-arsonist'], set = x.sets.hard, U = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'data', 'unique-items.json'), 'utf8')), raw = n => U.find(u => u.n === n).raw, sup = x.job.steps.filter(s => s.kind === 'support').map(s => s.name), staff = U.find(u => u.t === 'Staff' && +u.r <= 65).raw; e.job(x.job, 65); e.ask({ cmd: 'change', set, items: { 'Weapon 1': '', 'Weapon 2': raw('Prism Guardian') } });
+  const was = e.ask({ cmd: 'eval', sets: [set] })[0].d, w = e.ask({ cmd: 'weigh', set, supports: sup, worlds: [{ on: { 'Weapon 1': staff }, raws: [raw('Fireflower')] }, { on: { Amulet: raw('Fireflower') }, raws: [raw('Vis Mortis')] }] }).worlds, t = e.ask({ cmd: 'together', set, supports: sup, sets: [{ 'Weapon 1': staff, Amulet: raw('Fireflower') }, { Amulet: raw('Fireflower'), 'Body Armour': raw('Vis Mortis') }] }).f;
+  w.forEach((r, i) => { assert.ok(!r.base.err, String(r.base.err)); assert.ok(Math.abs(r.items[0].tries[0].f.d / t[i].d - 1) < 1e-6, `${i}: ${r.items[0].tries[0].f.d} and ${t[i].d}`); }); assert.ok(Math.abs(e.ask({ cmd: 'eval', sets: [set] })[0].d / was - 1) < 1e-6, 'nothing stays on');
+});
+
 test('calculator: pieces held up beside others come to the same as all of them put on, and nothing stays on', async () => {
   const e = await calcEngine(), x = CALC.sunder, set = x.sets.hard, U = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'data', 'unique-items.json'), 'utf8')), raw = n => U.find(u => u.n === n).raw, sup = x.job.steps.filter(s => s.kind === 'support').map(s => s.name); e.job(x.job, 65); const was = e.ask({ cmd: 'eval', sets: [set] })[0].d;
   const [H, B, G] = ['Crown of Eyes', 'Irongrasp', 'Doedre\'s Tenure'].map(raw), r = e.ask({ cmd: 'weigh', set, supports: sup, worlds: [{ on: { Helmet: H, 'Body Armour': B }, raws: [G] }, { on: { Gloves: G }, raws: [H, B] }] }).worlds, t = e.ask({ cmd: 'together', set, supports: sup, sets: [{ Helmet: H, 'Body Armour': B, Gloves: G }, { Gloves: G, Helmet: H }, { Gloves: G, 'Body Armour': B }] }).f, near = (a, b) => assert.ok(Math.abs(a / b - 1) < 1e-6, `${a} and ${b}`);

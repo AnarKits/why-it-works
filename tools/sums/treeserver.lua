@@ -17,6 +17,7 @@
 --   {"cmd":"hold","with":{as change, and "asc":{"name":..,"take":[ids]}},"back":{the same, as the build is}}  the figures with all of that on, and then the build as it was
 --   {"cmd":"asctry","take":[ids],"try":"id","set":[ids]}  one ascendancy passive beside those taken: its figures and its way's, and then the build as it was
 --   {"cmd":"weigh","raws":[item text,...],"set":[ids],"quick":true if a rough order will do}  pasted pieces, each held up against what is worn in every place it could go. Nothing is put on
+--     or with "worlds":[{"on":{slot:item text},"raws":[...]}] in place of "raws": the same with other pieces already on, one answer for each, and everything as it was afterwards (see beside)
 --   {"cmd":"waits","set":[ids]}      lines on the uniques worn that wait for something nothing in the build gives (waits.lua): the piece, its line, what it waits for, and gems that would
 --   {"cmd":"mine","set":[ids],"slot":"Belt"}  what each line on the Magic and Rare pieces worn (or on that one) is worth: the figures without it
 --   {"cmd":"idle","set":[ids],"lines":[{"slot":"Belt","i":2},...]}  which of those lines can all come off together with nothing changed
@@ -34,7 +35,7 @@ local jobf,lv=... ; arg={} ; print=function() end
 dofile("HeadlessWrapper.lua")
 local here=(debug.getinfo(1,"S").source:match("@(.*/)") or "") HERE=here
 local pickPart=dofile(here.."part.lua")
-dofile(here.."reroll.lua")
+dofile(here.."misread.lua")
 local json=require("dkjson") local function read(p) local f=assert(io.open(p)) local d=assert(json.decode(f:read("*a"))) f:close() return d end
 local J=read(jobf) local OWN=J.xml local MADE=not OWN and not J.levels[lv] and dofile(here.."level.lua")(J,tonumber(lv)) or nil local L=OWN and {} or MADE or J.levels[lv]
 -- a whole character, as Path of Building exports it: {"xml":...} is loaded as it stands, and everything asked is a change to it
@@ -338,7 +339,8 @@ local function together(q) local s=setOf(q.set or {}) local out={} for i,items i
     local c=change({items=items,supports=q.supports}) out[i]=(c.bad or c.gone) and {err=c.bad or "gone"} or figures(s) change({items=was,supports=q.supports}) end return {base=figures(s),f=out} end
 -- pieces held up as in weigh, with others already on: what the next piece of a set would do. "worlds": [{"on":{slot: raw},"raws":[item text,...]},...], one after another; the character stands as it did afterwards
 local function beside(q) local was,out={}, {} for _,k in ipairs({"Weapon 1","Weapon 2"}) do local w=worn(k) was[k]=w and w:BuildRaw() or "" end for _,o in ipairs(q.worlds) do for k in pairs(o.on) do local w=worn(k) was[k]=w and w:BuildRaw() or "" end end
-  local now={} for i,o in ipairs(q.worlds) do local put={} for k in pairs(now) do put[k]=was[k] end for k,raw in pairs(o.on) do put[k]=raw end put["Weapon 1"]=put["Weapon 1"] or was["Weapon 1"] put["Weapon 2"]=put["Weapon 2"] or was["Weapon 2"] now=o.on
+  local now={} for i,o in ipairs(q.worlds) do local put={} -- a weapon can take the other hand off with it, so after one everything goes back first
+    if now["Weapon 1"] or now["Weapon 2"] then change({items=was,supports=q.supports}) else for k in pairs(now) do put[k]=was[k] end end for k,raw in pairs(o.on) do put[k]=raw end now=o.on
     local c=change({items=put,supports=q.supports}) out[i]=(c.bad or c.gone) and {base={err=c.bad or "gone"},items={}} or weigh({set=q.set,quick=true,raws=o.raws}) end
   change({items=was,supports=q.supports}) return {worlds=out} end
 -- what the uniques worn wait for and nothing in the build gives (waits.lua). "set": the passives taken
