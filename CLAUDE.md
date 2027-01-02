@@ -4,6 +4,18 @@ A free public website for Path of Exile 2: start from a skill or a found item, g
 
 The team's documents are in `project/` (moved there on 31 Dec 2026; inside them, a bare file name means a file beside it, and a path such as `concept/…` starts at the repository's root). `HANDOVER.md` says where the work stands and what waits on the owner: read it at the start of a session.
 
+## The mission (the owner, 2 January 2027)
+
+Do not ask for it again, and judge every idea by it. **The easiest Path of Exile 2 calculator there is**: what Path of Building can work out, without its confusing screens. In this order:
+
+1. **The gold line is the heart**: what to change next on the build in hand, and the calculated gain. It must be right.
+2. **The calculator is no hassle to use.**
+3. **The builds page is templates**: enough to get a build online and feel comfortable, above all at a new league or after patch notes, on the way to an endgame where players farm what they enjoy.
+4. **Trade links** to the upgrades it names, and help setting up a live search for gear nobody is selling yet.
+5. **Then light maintenance only.**
+
+How many people play a build matters little to the owner: never let counts, permissions or another site hold the work up. Work round a closed door with our own sums, say so in a line, and carry on.
+
 ## The owner
 
 Strong sense of product and of the game's economy, little coding experience. Explain in plain words, lead with the answer, keep replies short, and do the work instead of handing him steps. He wants critical pushback, not agreement. Call him "the owner" in files: this repository is public.

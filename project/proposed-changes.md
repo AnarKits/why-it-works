@@ -2,6 +2,26 @@
 
 Examined 30 December 2026, ten portions, on the site as it stands. Nothing here is built. Damage figures are Path of Building sums.
 
+## The road to "light maintenance only" (2 January 2027)
+
+The mission is the owner's and stands in `CLAUDE.md`. The steps below are **proposed, not approved**; each waits for the owner's yes.
+
+What was found, using the calculator as a visitor would (Chromium, level 65):
+
+- **Our own templates are not finished.** "Make the best changes for me" was pressed on seven of them. Every one gained damage: Gas Arrow Infiltrator 4%, Lightning Arrow Deadeye 33% (4.8% less staying alive), Sunder Titan 40%, Ice Shot Deadeye 54%, Essence Drain Lich 56%, Cyclone Master at Arms 108%, Plants Oracle 327%. The other 38 were not tried.
+- **Part of that is the button's fault.** It counts damage to one enemy, so it throws out what only helps against a pack (Chain on Essence Drain, Ricochet on Ice Shot).
+- **Three buttons do nearly one job**: "Improve my tree", "Make the best changes for me", "Find uniques worth wearing". A finished build's page is 4,600 pixels tall on a phone, with over 100 things to press.
+- **Trade links are fixed per skill and slot**, made for levels 41, 52 and 65. They do not ask for the line the gold line just named, and there is none for a character pasted from Path of Building or a skill without a page.
+- **Gold lines stop at level 64, and nothing is measured against T15 maps.**
+
+| Step | What changes | Done when |
+|---|---|---|
+| 1. Templates and gold line agree | Packs count as well as a boss; every template is improved by our own search | Pressing the button on any template finds nothing worth having, and a check holds it so |
+| 2. One way to improve | The three buttons become one list, best first; the page gets shorter | One press takes a visitor from a build to its next change |
+| 3. Trade links that match | Each gear suggestion opens a search for that very line, on any character; how to turn on live search is said once | Every gear row has a link that asks for what the row says |
+| 4. Templates to the endgame | Each build in stages: campaign, first maps, T15, on ordinary gear first | A player can follow one from level 1 to farming |
+| 5. Patch day | One command re-runs every sum and names what changed | A patch is one run and one read |
+
 ## The short answer
 
 **The look stays. The engine can be trusted.** About 30 suggestions were pressed, with four skills at two levels, and every one gave the gain it promised.
