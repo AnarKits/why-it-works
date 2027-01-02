@@ -39,9 +39,9 @@ function score(p, pct, figure, many, counted) {
   // fewer of its players get to the top, and Hardcore says nothing better of it: no higher than B
   const doubt = L.top === 'weak' && !(L.hard === 'usual' || L.hard === 'strong');
   // no figure from us and no proof from players: nothing backs an A
-  const bare = !proven && (figure === false || counted === false && !p.ladder);
-  const i = TIERS.findIndex(t => avg >= t[1] - 1e-9 && least >= t[2] && (!t[3] || climbs) && (!(doubt || bare) || t[1] < 7));
-  return { scores, avg, least, proven, climbs, popular, doubt, bare, tier: TIERS[i][0] };
+  const bare = figure === false && !proven, alone = counted === false && !proven && !p.ladder; // no figure at all; or nothing behind it but our own reading
+  const i = TIERS.findIndex(t => avg >= t[1] - 1e-9 && least >= t[2] && (!t[3] || climbs) && (!(doubt || bare || alone) || t[1] < 7));
+  return { scores, avg, least, proven, climbs, popular, doubt, bare, alone, tier: TIERS[i][0] };
 }
 
 module.exports = { score, reach, AXES, FIGHT, SIGNS, TIERS, START, STEP, PLAYED };
