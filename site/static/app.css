@@ -1172,7 +1172,7 @@ input[type="checkbox"] { accent-color: var(--violet); }
 .cx-gemrow.is-warn, .cx-also li.is-warn { box-shadow: -3px 0 0 var(--amber); }
 .heat { --hot: var(--heat-0); --far: 20%; box-shadow: inset 5px 0 0 var(--hot); background: linear-gradient(90deg, color-mix(in srgb, var(--hot) 24%, transparent), transparent var(--far)); } .heat.is-warn { box-shadow: inset 5px 0 0 var(--hot), -3px 0 0 var(--amber); } .cx-gemrow.heat { padding-left: 14px; }
 .heat.h1 { --hot: var(--heat-1); --far: 25%; } .heat.h2 { --hot: var(--heat-2); --far: 32%; } .heat.h3 { --hot: var(--heat-3); --far: 42%; } .heat.h4 { --hot: var(--heat-4); --far: 55%; } .heat.h5 { --hot: var(--heat-5); --far: 72%; } .heat.h6 { --hot: var(--heat-6); --far: 90%; }
-.heat.is-unread { background: none; box-shadow: inset 2px 0 0 var(--violet); } .cx-gearrow.heat:hover, .cx-gearrow.heat[aria-expanded="true"] { background-color: var(--raise); }
+.cx-gearrow.heat .cx-slot, .cx-gearrow.heat .cx-on.is-guess { color: var(--text-2); } .cx-gearrow.h6 .cx-slot, .cx-gearrow.h6 .cx-on.is-guess { color: var(--text); } .heat.is-unread { background: none; box-shadow: inset 2px 0 0 var(--violet); } .cx-gearrow.heat:hover, .cx-gearrow.heat[aria-expanded="true"] { background-color: var(--raise); }
 .calc-map.is-full .own-stage { flex: 1 1 auto; display: flex; min-height: 0; } .calc-map.is-full { background: var(--bg); } .page-calc .calc-map.is-full .calc-map-pic { height: auto; flex: 1 1 auto; }
 .calc-map-btn { left: auto; right: var(--s4); } .calc-node { background: rgba(9, 10, 14, .96); } .own-pick { max-height: calc(100% - 272px); }
 /* on a phone the card stands beside the passive it is about */

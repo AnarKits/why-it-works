@@ -84,7 +84,7 @@
     }
     $('c-look-all').addEventListener('change', e => { strict = e.target.checked; draw(); if (Q.at()) { const R = Q.known(); delete R.done.look; delete R.done.weaker; if (!Q.busy()) Q.ahead.run(); } });
     // a gem that changes neither figure nor what one use catches, in words the sums can't judge: nothing says it is spare
-    const unread = (name, f) => { const g = list(Q.at().fits).find(x => x[0] === name); return !!f && !f.err && still(f) && Math.abs(Q.packs(f) - Q.packs(Q.at().now)) < 1e-6 && !can(String((g || [])[1] || '').split(/\n|\. | \/ /).filter(Boolean)); };
+    const unread = (name, f) => { const g = list(Q.at().fits).find(x => x[0] === name); if (/how close|farther away/i.test((g || [])[1] || '')) return false; /* where the enemy stands is counted: nothing there is nothing */ return !!f && !f.err && still(f) && Math.abs(Q.packs(f) - Q.packs(Q.at().now)) < 1e-6 && !can(String((g || [])[1] || '').split(/\n|\. | \/ /).filter(Boolean)); };
     return { find, draw, measure, unread, strict: () => strict, gem: i => found.some(o => o.kind === 'gem' && o.slot === i), run: n => found.some(o => o.kind === 'run' && o.name === n), list: () => found };
   };
 })(window);

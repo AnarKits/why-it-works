@@ -14,7 +14,7 @@
       const slower = f => { const a = Q.packs(first), b = Q.packs(f); return a && b ? b / a : 1; };
       const whole = f => { const w = [f.d / first.d, Q.alive(f) / Q.alive(first)]; return w[1 - side]; }, fits = f => f && !f.err && whole(f) > 0.9 && (side || slower(f) < 1.1 && f.d >= b.now.d * 0.9995) /* what packs gain is an estimate: it never costs damage that is counted */ && [['str', 'rs'], ['dex', 'rd'], ['int', 'ri']].every(([h, n]) => Math.max(0, f[n] - f[h]) <= Math.max(0, first[n] - first[h]) + 0.5) && (f.sp === undefined || f.sp >= Math.min(0, first.sp || 0) - 0.5) && (room(f) >= 60 || room(f) >= dry0 * 0.9);
       // a skill that is thrown or shot is not one to stand next to the enemy for, and a melee one is never far away
-      const wrong = b.mine ? /(?!)/ : b.x.far ? /how close/i : /farther away/i, width = f => (f.cov || {}).r || 0, narrow = f => !side && !Q.packs(first) && width(f) < width(first) * 0.98; // with no measure of packs, a smaller area has a price nobody has counted
+      const wrong = b.mine ? /(?!)/ : b.x.far ? /how close/i : /farther away/i, width = f => (f.cov || {}).r || Math.sqrt((f.cov || {}).a || 0), narrow = f => !side && !Q.packs(first) && width(f) < width(first) * 0.98; // with no measure of packs, a smaller area has a price nobody has counted
       const worth = f => (fits(f) && !narrow(f) ? side ? share(f)[1] : Q.both(f) : 0), refused = new Set();
       // makes one, and looks at what it really gave: one that gave nothing goes back
       const make = async (name, act, more) => { const was = b.now, gave = side ? 0 : Q.packs(was), n = b.past.length; await act(); if (me !== turn || Q.at() !== b) return false; key = b.key; const v = [b.now.d / was.d, Q.alive(b.now) / Q.alive(was)][side]; if (b.past.length === n) return false; const all = gave ? Math.sqrt(v * gave / Q.packs(b.now)) : v; if (all < 1.002 || v < 0.9995 || !fits(b.now)) { await Q.undo(); key = b.key; refused.add(name); return false; } log.l.push({ t: [more && more.tree || b.did || name, more && more.also].filter(Boolean).join(' '), v, p: gave ? gave / Q.packs(b.now) : 1 }); log.key = key; draw(); return true; };
@@ -38,6 +38,6 @@
       if (going) return; const was = log.l.length && b.past[log.from] ? { fig: log.first } : null; p.appendChild(el('p', 'calc-say', (log.end === 'done' ? log.l.length ? T.done : T.none : log.end === 'broke' ? C.broke : log.l.length ? T.stopped : T.stoppedNone) + (log.end === 'done' && !b.mine ? ' ' + T.spirit : ''))); if (was) { const all = Q.packs(b.now) ? packs(Q.packs(was.fig) / Q.packs(b.now)) : ''; p.lastChild.textContent = `${T.sum} ${C.todo.damage} ${percent(was.fig.d, b.now.d)}, ${C.todo.alive} ${percent(Q.alive(was.fig), Q.alive(b.now))}${all ? ', ' + all : ''}. ` + p.lastChild.textContent; const d = el('p', 'cx-made-a'); d.appendChild(button(T.list, () => { Q.todo.open(); }, 'btn-text calc-free')); d.appendChild(button(T.back, back, 'btn-text')); p.appendChild(d); }
     }
     const draw = () => Q.paint('c-best', make);
-    return { draw, go, back, going: () => going, forget() { turn++; going = false; log = null; Q.hold(false); } };
+    return { draw, go, back, packs, going: () => going, forget() { turn++; going = false; log = null; Q.hold(false); } };
   };
 })(window);

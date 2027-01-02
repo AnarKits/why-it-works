@@ -38,6 +38,6 @@
       if (going) return; const was = log.l.length && b.past[log.from] ? { fig: log.first } : null; p.appendChild(el('p', 'calc-say', (log.end === 'done' ? log.l.length ? T.done : T.none : log.end === 'broke' ? C.broke : log.l.length ? T.stopped : T.stoppedNone) + (log.end === 'done' && !b.mine ? ' ' + T.spirit : ''))); if (was) { const all = Q.packs(b.now) ? packs(Q.packs(was.fig) / Q.packs(b.now)) : ''; p.lastChild.textContent = `${T.sum} ${C.todo.damage} ${percent(was.fig.d, b.now.d)}, ${C.todo.alive} ${percent(Q.alive(was.fig), Q.alive(b.now))}${all ? ', ' + all : ''}. ` + p.lastChild.textContent; const d = el('p', 'cx-made-a'); d.appendChild(button(T.list, () => { Q.todo.open(); }, 'btn-text calc-free')); d.appendChild(button(T.back, back, 'btn-text')); p.appendChild(d); }
     }
     const draw = () => Q.paint('c-best', make);
-    return { draw, go, back, going: () => going, forget() { turn++; going = false; log = null; Q.hold(false); } };
+    return { draw, go, back, packs, going: () => going, forget() { turn++; going = false; log = null; Q.hold(false); } };
   };
 })(window);
