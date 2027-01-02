@@ -22,9 +22,10 @@ const reach = b => { const x = (b.parts || []).find(q => q.name === b.play.main)
 const clamp = v => Math.max(1, Math.min(10, v));
 const LADDER = { strong: 1, usual: 0, weak: -1 };
 
+// counted: our sum holds all of the main skill's damage. An A needs something behind it beyond our own reading of the build: its players, how they fare on the ladder, or such a sum (the owner, 2 January 2027)
 // figure: false for a build whose damage we could not count
 // many: reach(b). A build this many people stay with works, whatever we could count of it (the owner, 30 December 2026). Few players say nothing against one
-function score(p, pct, figure, many) {
+function score(p, pct, figure, many, counted) {
   const sum = (axis, from) => (p[axis] || []).reduce((a, k) => { if (!(k in SIGNS[axis])) throw new Error(`no such sign: ${axis} ${k}`); return a + STEP * SIGNS[axis][k]; }, from);
   const L = p.ladder || {};
   const scores = {
@@ -38,7 +39,7 @@ function score(p, pct, figure, many) {
   // fewer of its players get to the top, and Hardcore says nothing better of it: no higher than B
   const doubt = L.top === 'weak' && !(L.hard === 'usual' || L.hard === 'strong');
   // no figure from us and no proof from players: nothing backs an A
-  const bare = figure === false && !proven;
+  const bare = !proven && (figure === false || counted === false && !p.ladder);
   const i = TIERS.findIndex(t => avg >= t[1] - 1e-9 && least >= t[2] && (!t[3] || climbs) && (!(doubt || bare) || t[1] < 7));
   return { scores, avg, least, proven, climbs, popular, doubt, bare, tier: TIERS[i][0] };
 }

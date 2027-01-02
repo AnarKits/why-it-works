@@ -39,13 +39,14 @@ const MIN_OF = { 'Summon Squire': 'squire', 'Demon Magus': 'magus' };
 const setupOf = (b, site) => { const x = site.ratings && site.ratings.builds[b.slug]; return x && x.setup; };
 // the skill whose tree and gear are drawn for this build, when we have worked one out for its class
 const ratedOn = (b, site) => { const x = site.ratings && site.ratings.builds[b.slug]; return typeof x === 'string' ? site.ratings.skills[x] : null; };
-const rated = b => score(b.play, b.pct, b.sums !== false, reach(b));
+const counted = (b, site) => { const x = site.ratings.builds[b.slug]; return !(x && x.no) && !(typeof x === 'string' && site.ratings.skills[x].floor); }; // our sum holds all of the main skill's damage
+const rated = (b, site) => score(b.play, b.pct, b.sums !== false, reach(b), counted(b, site));
 // A letter has to be earned: a tree you can follow, and most of the damage counted or proof that players do well with it.
 // What a build still lacks, in the card's words, or nothing when it has earned its letter.
 const lacks = (b, site) => {
   const to = openBuild(b, site), x = site.ratings.builds[b.slug];
-  if (/#own~/.test(to)) return treeless(to) ? B.noTree : !setupOf(b, site) ? B.noFigures : rated(b).proven ? '' : B.onlyGuess; // a Minion the engine doesn't have: an estimate of ours, on the build's own tree
-  return x && x.no && !rated(b).proven ? B.halfCounted : '';
+  if (/#own~/.test(to)) return treeless(to) ? B.noTree : !setupOf(b, site) ? B.noFigures : rated(b, site).proven ? '' : B.onlyGuess; // a Minion the engine doesn't have: an estimate of ours, on the build's own tree
+  return x && x.no && !rated(b, site).proven ? B.halfCounted : '';
 };
 // strength first, then round the tree, as the class pick has them
 const CLASSES = ['Warrior', 'Duelist', 'Mercenary', 'Ranger', 'Huntress', 'Monk', 'Shadow', 'Sorceress', 'Witch', 'Druid'];
@@ -58,13 +59,13 @@ const treeless = to => !JSON.parse(require('zlib').inflateSync(Buffer.from(to.sp
 const loopText = l => l.join(', ');
 
 function card(b, site) {
-  const r = rated(b), short = lacks(b, site);
+  const r = rated(b, site), short = lacks(b, site);
   return `<li class="tcard" data-cls="${esc(b.cls)}"${AXES.map(k => ` data-${k}="${r.scores[k]}"`).join('')}><a class="tcard-main" href="${esc(hrefOf(b))}">${star(b.name, short ? Object.assign({}, r, { tier: '' }) : r, { size: 168, tags: true })}` +
     `<span class="tcard-t"><span class="tcard-name">${esc(b.name)}</span><span class="tcard-sub">${esc(loopText((b.play.loop.on || []).slice(0, 1).concat(b.play.loop.pack)))}</span><span class="tcard-sub tcard-good">${esc(b.play.best[0])}</span><span class="tcard-sub">${esc(`${b.cls}, ${b.asc}`)}</span><span class="tcard-sub tcard-from">${esc(B.fromLevel(b.play.level))}</span>${short ? `<span class="tcard-sub tcard-short">${esc(short)}</span>` : ''}</span><span class="tcard-s">${esc(short ? '' : r.tier)}</span></a></li>`;
 }
 
 function buildsPage(data, site) {
-  const all = data.builds.map(b => ({ b, r: rated(b) })).sort(byRank), earned = all.filter(x => !lacks(x.b, site)), rest = all.filter(x => lacks(x.b, site)).sort((x, y) => x.b.play.level - y.b.play.level);
+  const all = data.builds.map(b => ({ b, r: rated(b, site) })).sort(byRank), earned = all.filter(x => !lacks(x.b, site)), rest = all.filter(x => lacks(x.b, site)).sort((x, y) => x.b.play.level - y.b.play.level);
   const tiers = TIERS.map(([t]) => {
     const list = earned.filter(x => x.r.tier === t), id = 'tier-' + (t === 'S+' ? 's-plus' : t.toLowerCase());
     return list.length ? `<section class="tl-tier" id="${id}" aria-labelledby="${id}-h"><h2 class="tl-letter" id="${id}-h">${esc(t)}</h2>
@@ -88,7 +89,7 @@ ${rest.length ? `<section class="tl-tier tl-still" id="tl-still" aria-labelledby
 }
 
 function buildPage(b, data, site, pages) {
-  const types = {}, Y = b.play, r = rated(b), short = lacks(b, site), open = short === B.noTree ? '' : openBuild(b, site);
+  const types = {}, Y = b.play, r = rated(b, site), short = lacks(b, site), open = short === B.noTree ? '' : openBuild(b, site);
   Object.keys(b.words).forEach(k => { const t = typeOf(k, site); if (t) types[k] = t; });
   const ctx = { words: Object.assign({}, data.jewels, b.words), types, used: new Set() };
   const nameOf = (n, mark) => P.markedName(n, null, ctx, mark === undefined ? {} : { mark });

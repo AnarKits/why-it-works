@@ -221,6 +221,14 @@ it('on a phone one finger moves the tree, the page scrolls from beside it, and a
   await v.p.evaluate(() => document.querySelector('.calc-map-pic').scrollIntoView({ block: 'center' })); const p = await mid(v); await v.p.touchscreen.tap(p[0], p[1]); await v.p.waitForTimeout(300); assert.strictEqual(await full(), false, 'a tap is for taking, not for opening'); assert.ok(await v.p.isVisible('#c-node'), 'and the strip is under the tree'); assert.ok(await v.p.isVisible('#c-map-in') && await v.p.isVisible('#c-map-open'), 'nearer, further and full screen are at hand'); assert.deepStrictEqual(v.wrong, []); await v.end();
 });
 
+it('a finger the browser never says was lifted does not leave the tree able only to zoom', async () => {
+  const c = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }); await c.addInitScript(SEEN); const v = await visitIn(c, 'index.html#lightning-arrow~41.'); await v.ready('Lightning Arrow'); await v.p.evaluate(() => document.querySelector('.calc-map-pic').scrollIntoView({ block: 'center' })); await v.p.waitForTimeout(900);
+  const [x, y] = await mid(v), d = await c.newCDPSession(v.p), lost = (px, py) => v.p.evaluate(([x, y]) => document.querySelector('#c-map canvas').dispatchEvent(new PointerEvent('pointerdown', { pointerId: 900, pointerType: 'touch', isPrimary: true, bubbles: true, clientX: x, clientY: y })), [px, py]);
+  const drag = async () => { const go = (type, k) => d.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y: y - k }] }); await go('touchStart', 0); for (let k = 20; k <= 160; k += 20) { await go('touchMove', k); await v.p.waitForTimeout(16); } await go('touchEnd'); await v.p.waitForTimeout(700); };
+  await lost(x - 60, y - 60); const a = await view(v); await drag(); const b = await view(v); assert.strictEqual(b[2], a[2], 'one finger does not zoom'); assert.ok(b[1] > a[1] + 50, 'it moves the tree');
+  await lost(x - 60, y - 60); await v.p.evaluate(() => window.dispatchEvent(new Event('blur'))); const e = await view(v); await drag(); const f = await view(v); assert.strictEqual(f[2], e[2]); assert.ok(f[1] > e[1] + 50); assert.deepStrictEqual(v.wrong, []); await v.end();
+});
+
 it('the wheel zooms the tree once the pointer has moved onto it, and a reader scrolling the page, fast or slow, down or up, is never caught by it', async () => {
   const c = await browser.newContext({ viewport: { width: 1280, height: 900 } }); await c.addInitScript(SEEN); const v = await visitIn(c, 'index.html#lightning-arrow~41.'); await v.ready('Lightning Arrow'); await v.p.evaluate(() => scrollTo(0, 0)); await v.p.waitForTimeout(900);
   const top = await v.p.evaluate(() => document.querySelector('#c-map canvas').getBoundingClientRect().top), a = await view(v);
@@ -352,7 +360,7 @@ it('an item you already wear is not offered again', async () => {
 const finds = async slug => {
   const go = /href="([^"]+)"[^>]*>\s*(?:<[^>]+>)*Open this tree/.exec(require('fs').readFileSync(require('path').join(__dirname, '..', '..', 'docs', `build-${slug}.html`), 'utf8'))[1].replace(/&amp;/g, '&');
   const v = await visit(go); await v.ready(); await v.p.evaluate(() => { for (let n = document.getElementById('c-uq-all'); n; n = n.parentElement) if (n.tagName === 'DETAILS') n.open = true; document.getElementById('c-uq-all').click(); });
-  await v.p.waitForFunction(() => document.querySelector('#c-uqs .cx-held-foot'), null, { timeout: 150000 }); const l = await v.p.evaluate(() => [...document.querySelectorAll('#c-uqs .cx-gear')].map(r => [r.querySelector('.cx-slot, span').textContent, r.querySelector('.cx-v').textContent, /Without it the rest comes to/.test(r.textContent)]));
+  await v.p.waitForFunction(() => document.querySelector('#c-uqs .cx-held-foot'), null, { timeout: 150000 }); const l = await v.p.evaluate(() => [...document.querySelectorAll('#c-uqs .cx-gear')].map(r => [r.querySelector('.cx-slot, span').textContent, r.querySelector('.cx-v').textContent, /Without it the rest comes to/.test(r.textContent), /You walk/.test(r.textContent)]).filter(r => !r[3]));
   const set = l.filter(r => r[2]), alone = l.filter(r => !r[2]); assert.ok(l.length && alone.length <= 3, JSON.stringify(l)); assert.notStrictEqual(set.length, 1, 'no set of one'); for (const g of [set, alone]) assert.strictEqual(new Set(g.map(r => r[0])).size, g.length, 'one a slot'); alone.forEach(r => assert.ok(parseFloat(r[1].replace('+', '')) >= 3, JSON.stringify(r))); assert.deepStrictEqual(v.wrong, []); await v.end(); return l;
 };
 it('the unique finder names at most three or one set, one a slot, and leaves alone the helmet the skill comes from', async () => { assert.ok(!(await finds('radiant-grief-ritualist')).some(r => r[0] === 'Helmet')); });
@@ -365,6 +373,12 @@ it('the unique finder shows a set that only works together, and says what each p
   const v = await visit('index.html#ice-strike~65.'); await v.ready(); await v.p.evaluate(() => { for (let n = document.getElementById('c-uq-all'); n; n = n.parentElement) if (n.tagName === 'DETAILS') n.open = true; document.getElementById('c-uq-all').click(); });
   await v.p.waitForFunction(() => /We tried/.test(document.getElementById('c-uqs').textContent), null, { timeout: 150000 }); const t = await v.p.evaluate(() => [...document.querySelectorAll('#c-uqs > li')].map(l => l.textContent)); assert.ok(t.some(x => /wear these 2 together instead: \+\d+% damage/.test(x)), t.join(' | ')); const leo = t.find(x => x.includes('Leopold\'s Applause') && /^Gloves/.test(x)); assert.match(leo, /Without it the rest comes to/);
   await v.p.evaluate(() => [...document.querySelectorAll('#c-uqs .cx-gearrow')].find(b => b.textContent.includes('Leopold')).click()); await v.p.waitForSelector('#c-uqs .cx-uqbody', { state: 'attached' }); assert.deepStrictEqual(v.wrong, []); await v.end();
+});
+it('early uniques: a level 1 caster is shown Lifesprig and the fast boots, and speed stays out of staying alive', async () => {
+  const v = await visit('index.html#entangle~1.'); await v.ready(); await v.p.evaluate(() => { for (let n = document.getElementById('c-uq-all'); n; n = n.parentElement) if (n.tagName === 'DETAILS') n.open = true; document.getElementById('c-uq-all').click(); });
+  await v.p.waitForFunction(() => /We tried/.test(document.getElementById('c-uqs').textContent), null, { timeout: 110000 }); const rows = await v.p.$$eval('#c-uqs .cx-gear', l => l.map(x => x.textContent)), at = n => rows.find(t => t.includes(n)) || '';
+  assert.match(at('Lifesprig'), /\+\d+%/); assert.match(at('Seven-League Step'), /You walk 27% faster.*21% less.*nothing against a hit that lands/);
+  assert.match(await v.p.textContent('#fig-walk b'), /^[+\u2212]?\d+%$/); await v.p.click('#fig-walk'); assert.match(await v.p.textContent('#fig-walk + .cx-why'), /Not part of staying alive.*(less|more) from it/); assert.deepStrictEqual(v.wrong, []); await v.end();
 });
 it('the unique finder sets a unique weapon against a good rare, not the plain one we assume', async () => { const w = (await finds('glacial-lance-tactician')).find(r => r[0] === 'Weapon'); assert.ok(!w || parseFloat(w[1].slice(1)) < 40, String(w)); }); // a plain spear made one look 59% better
 it('a unique with a line nothing in the build sets off says what it needs, and one that is served stays quiet', async () => {
