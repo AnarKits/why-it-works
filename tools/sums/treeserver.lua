@@ -17,6 +17,7 @@
 --   {"cmd":"hold","with":{as change, and "asc":{"name":..,"take":[ids]}},"back":{the same, as the build is}}  the figures with all of that on, and then the build as it was
 --   {"cmd":"asctry","take":[ids],"try":"id","set":[ids]}  one ascendancy passive beside those taken: its figures and its way's, and then the build as it was
 --   {"cmd":"weigh","raws":[item text,...],"set":[ids],"quick":true if a rough order will do}  pasted pieces, each held up against what is worn in every place it could go. Nothing is put on
+--   {"cmd":"waits","set":[ids]}      lines on the uniques worn that wait for something nothing in the build gives (waits.lua): the piece, its line, what it waits for, and gems that would
 --   {"cmd":"mine","set":[ids],"slot":"Belt"}  what each line on the Magic and Rare pieces worn (or on that one) is worth: the figures without it
 --   {"cmd":"idle","set":[ids],"lines":[{"slot":"Belt","i":2},...]}  which of those lines can all come off together with nothing changed
 --   {"cmd":"main","g":2,"k":1}         for a whole character: count this skill from here on
@@ -334,6 +335,15 @@ local function weigh(q) local s=setOf(q.set or {}) local out={} for i,raw in ipa
 -- "supports": the main skill's own, always sent: a piece that grants the skill takes them off with it (Radiant Grief)
 local function together(q) local s=setOf(q.set or {}) local out={} for i,items in ipairs(q.sets) do local was={} for _,k in ipairs({"Weapon 1","Weapon 2"}) do local w=worn(k) was[k]=w and w:BuildRaw() or "" end for k in pairs(items) do local w=worn(k) was[k]=w and w:BuildRaw() or "" end
     local c=change({items=items,supports=q.supports}) out[i]=(c.bad or c.gone) and {err=c.bad or "gone"} or figures(s) change({items=was,supports=q.supports}) end return {base=figures(s),f=out} end
+-- what the uniques worn wait for and nothing in the build gives (waits.lua). "set": the passives taken
+local WAITS local function waits(q) WAITS=WAITS or dofile(here.."waits.lua") local s=setOf(q.set or {}) local function lines(it) local l={} for _,k in ipairs({"enchantModLines","runeModLines","implicitModLines","explicitModLines"}) do for _,m in ipairs(it[k] or {}) do if m.line and (not it.CheckModLineVariant or it:CheckModLineVariant(m)) then l[#l+1]=m.range and itemLib.applyRange(m.line,m.range,m.valueScalar) or m.line end end end return l end
+  local on={} for key,x in pairs(build.itemsTab.slots) do local nm=shown(key) local it=nm and build.itemsTab.items[x.selItemId] if it and it.base and not (nm=="Weapon 2" and handless(s)) then on[#on+1]={slot=nm,name=it.title,lines=lines(it),buckler=it.base.subType=="Buckler" or it.base.tags.buckler or it.type=="Buckler"} end end table.sort(on,function(a,b) return a.slot<b.slot end)
+  local l,by=WAITS.find({worn=function() return on end,
+    parts=function() local l={} for _,g in ipairs(build.skillsTab.socketGroupList) do if g.enabled and not g.gone then for _,x in ipairs(g.gemList or {}) do if x.enabled~=false then local d=x.gemData local seen={} for _,e in ipairs(d and d.grantedEffectList or {}) do if not seen[e] then seen[e]=1 l[#l+1]={e=e,name=d.name} end end local e=x.grantedEffect or d and d.grantedEffect if e and not seen[e] then l[#l+1]={e=e,name=e.name} end end end end end
+      for _,x in ipairs(on) do for _,t in ipairs(x.lines) do l[#l+1]={slot=x.slot,line=t} end if x.buckler then l[#l+1]={slot=x.slot,line="",buckler=true} end end
+      local function node(n) for _,t in ipairs(n.sd or {}) do l[#l+1]={line=t} end end for n in pairs(s) do node(n) end for _,n in pairs(build.spec.allocNodes) do if n.ascendancyName then node(n) end end
+      for t in ((build.configTab.input.customMods or "").."\n"..BLOCK.text):gmatch("[^\n]+") do l[#l+1]={line=t} end return l end,
+    could=function() local l={} GONE=GONE or dofile(here.."gone.lua") local ms=build.calcsTab.mainEnv.player.mainSkill for _,g in pairs(build.data.gems) do local e=g.grantedEffect if e and e.support and not e.hidden and not e.legacy and not e.isLineage and not GONE[g.name] and ms and calcLib.canGrantedEffectSupportActiveSkill(e,ms) then l[g.name]=true end end for _,x in ipairs(runPool()) do l[x.n]=true end return l end}) return {l=l,by=by} end
 -- runes, Soul Cores and Idols for one piece worn: each tried in its empty socket, or in the one whose rune does least. A piece with no socket is tried as if it had one.
 -- "part" is one share of them at a time; "put" gives the piece back with that one in
 local function runed(raw,n,on,at,name) local y=new("Item"):Item(raw) y.itemSocketCount=n y.runes={} for i=1,n do y.runes[i]=on[i] or "None" end if at then y.runes[at]=name end y:UpdateRunes() y:BuildAndParseRaw() return y end
@@ -467,6 +477,7 @@ for line in io.stdin:lines() do local q=json.decode(line)
     local ok,r=pcall(function() local c=put(q.with) return {bad=c.bad,req=c.req,needs=c.needs,cleared=c.cleared,f=not c.bad and (c.gone and {err="gone"} or figures(setOf(q.with.set or {}))) or nil} end) local ok2,e=pcall(put,q.back) if ok2 and e.gone then ok2,e=false,"gone" end say(ok2 and (ok and r or {error=tostring(r)}) or {error=tostring(e),lost=true})
   elseif q.cmd=="weigh" then say(weigh(q))
   elseif q.cmd=="together" then say(together(q))
+  elseif q.cmd=="waits" then say(waits(q))
   elseif q.cmd=="runes" then say(runes(q))
   elseif q.cmd=="mineasc" then local ok,r=pcall(mineAsc) say(ok and r or {error=tostring(r)})
   elseif q.cmd=="ascendancy" then say(ascendancy())

@@ -1,5 +1,6 @@
 /*
-  look.js: "Worth a look". The picks that do nothing for the build as it stands: passive points, support gems, skills kept running, and the main skill itself.
+  look.js: "Worth a look". The picks that do nothing for the build as it stands: passive points, support gems, skills kept running, the main skill itself,
+  and a unique with a line that waits for something nothing in the build gives.
   Each says why, and what to take instead with the figure the engine gives for exactly that swap. A switch also shows picks that work and could be better.
   A pick these sums can't judge is never called wasted.
 */
@@ -57,6 +58,8 @@
       }
       // skills kept running beside it
       const flip = R.runs && R.runs.flip; if (flip) { const pool0 = list(R.runs.l), pool = list(R.runs.l).filter(o => worth(share(o.f)) > 1.002 && !ASKS.test(o.x.w || '')).sort((x, y) => worth(share(y.f)) - worth(share(x.f))); b.extra.add.forEach(n => { const f = flip.get(n); if (!f || f.err) return; const best = pool.find(o => o.x.n !== n), said = pool0.find(o => o.x.n === n) || list(R.runs.own).find(o => o && (o.n || (o.x || {}).n) === n), idle = still(f) && !!said && can(String(said.w || (said.x || {}).w || '').split(/\n|\. | \/ /).filter(Boolean)), mine = 1 / worth(share(f)); if (still(f) && !idle) { cantGems.push(n); return; } if (!idle && !(strict && best && worth(share(best.f)) > mine + 0.005)) return; const sp = Math.round((f.sp || 0) - (b.now.sp || 0)); l.push({ kind: 'run', name: n, bad: idle, why: (idle ? sp > 0 ? say(T.runNothing, { n: num(sp) }) : T.nothing : T.runLess) + (best ? ' ' + say(T.runOther, { a: best.x.n, v: percent(1, worth(share(best.f))) }) : ''), acts: [[C.map.off, () => change(z => { z.extra = Object.assign({}, z.extra, { add: z.extra.add.filter(x => x !== n) }); })]] }); }); }
+      // what a unique worn waits for, and nothing here gives. One row a piece, however many of its lines wait
+      const waits = new Map(); list(R.waits).forEach(x => { if (!waits.has(x.slot)) waits.set(x.slot, []); waits.get(x.slot).push(x); }); waits.forEach((w, slot) => l.push({ kind: 'item', name: w[0].name, why: w.map(x => say(T.waits, { line: x.line, what: T.states[x.state] }) + (list(x.could).length ? ' ' + say(list(x.could).length > 1 ? T.gives : T.gives1, { list: list(x.could).join(', ') }) : '')).join(' '), acts: [[T.see, () => Q.gear.show(slot)]] }));
       // passives
       const aimed = new Set(); ends(b, R).sort((x, y) => (y.less || 0) - (x.less || 0)).forEach(g => { // one better passive is offered once, in place of the point worth least
         const n = web.get(g.id), o = R.look && R.look.get(key(g)); if (g.wasted && g.ids.length > 1 && !(R.lots && R.lots.get(key(g)))) return; if (!g.wasted && (!o || aimed.has(o.to.id))) return; if (o && !g.wasted) aimed.add(o.to.id); const nodes = g.ids.map(i => web.get(i)), acts = [];
@@ -69,7 +72,7 @@
     let all = false; const MOST = 6;
     function draw() {
       find(); Q.paint('c-look-in', () => {
-        const b = Q.at(), u = $('c-look-list'), s = $('c-look-say'); u.textContent = ''; $('c-look').hidden = !b; if (!b) return; const R = Q.known(), done = R.done.gems && R.done.mine && R.done.runs && R.done.look && (!strict || R.done.weaker), bare = !setOf(b).length && !b.gems.some(Boolean) && !b.extra.add.length;
+        const b = Q.at(), u = $('c-look-list'), s = $('c-look-say'); u.textContent = ''; $('c-look').hidden = !b; if (!b) return; const R = Q.known(), done = R.done.gems && R.done.mine && R.done.runs && R.done.waits && R.done.look && (!strict || R.done.weaker), bare = !setOf(b).length && !b.gems.some(Boolean) && !b.extra.add.length;
         $('c-look-n').textContent = found.length || ''; $('c-look-n').hidden = !found.length; found.slice(0, all ? 99 : MOST).forEach(o => {
           const li = el('li', o.bad ? 'is-warn' : ''), h = el('p', 'look-h'); h.appendChild(o.kind === 'point' ? button(o.name, () => Q.picture.show(o.id), 'wn calc-free own-name') : el('b', null, o.name)); h.appendChild(el('span', 'cx-tag', T.kinds[o.kind] + (o.ids && o.ids.length > 1 ? ', ' + o.tag : ''))); li.appendChild(h); li.appendChild(el('p', 'calc-say', o.why));
           if (o.acts) { const p = el('p', 'look-acts'); o.acts.forEach(([t, go], i) => { const x = button(t, go, i ? 'btn-text' : 'btn own-act'); x.dataset.k = 'look-' + o.name + i; p.appendChild(x); }); li.appendChild(p); } u.appendChild(li);

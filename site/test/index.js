@@ -1718,6 +1718,28 @@ test('calculator: a look at someone else\u2019s things on your build gives what 
   const less = e.ask({ cmd: 'hold', with: Object.assign({}, base, { items: { Belt: raw }, supports: sup.slice(1) }), back: Object.assign({}, base, { items: { Belt: raw } }) }); assert.ok(less.f.d < worn.d, 'one support fewer'); calcSame(e.ask({ cmd: 'eval', sets: [set] })[0], worn, 'after the second look');
 });
 
+// what a unique waits for: data/waits.csv, and what the engine makes of it
+test('calculator: the chart of uniques that wait for something matches the items, the engine and the words', () => {
+  const root = path.join(__dirname, '..', '..'), lua = fs.readFileSync(path.join(root, 'tools', 'sums', 'waits-data.lua'), 'utf8'), rules = fs.readFileSync(path.join(root, 'tools', 'sums', 'waits.lua'), 'utf8'), items = new Map(JSON.parse(fs.readFileSync(path.join(root, 'data', 'unique-items.json'), 'utf8')).map(u => [u.n, u.raw])), words = require('../templates/words').CALC.warn.states;
+  const rows = [...lua.matchAll(/name="(.+?)",state="(.+?)",line="(.+?)"\}/g)].map(m => m.slice(1)); assert.ok(rows.length > 80); assert.strictEqual(rows.length, fs.readFileSync(path.join(root, 'data', 'waits.csv'), 'utf8').trim().split('\n').length - 1, 'run python3 tools/waits.py');
+  rows.forEach(([n, state, line]) => { assert.ok(items.has(n) && items.get(n).split('\n').some(l => l.includes(line)), n + ': ' + line); assert.ok(words[state], state + ' has words'); assert.ok(rules.includes(`G["${state}"]=`), state + ' has a rule'); });
+});
+
+test('calculator: a unique says what it waits for only while nothing in the build gives it', async () => {
+  const e = await calcEngine(), S = JSON.parse(fs.readFileSync(path.join(OUT, 'assets', 'calc', 'skills.json'), 'utf8')), U = JSON.parse(fs.readFileSync(path.join(OUT, 'assets', 'calc', 'uniques.json'), 'utf8')), raw = n => U.find(u => u.n === n).raw, list = x => Object.values(x || {});
+  const s = S.sunder, set = s.sets.hard; e.job(s.job, 65); const wear = (items, more) => { e.ask(Object.assign({ cmd: 'change', set, items }, more)); return list(e.ask({ cmd: 'waits', set }).l).map(o => [o.name, o.state, list(o.could)]); };
+  assert.deepStrictEqual(wear({}), [], 'no unique, nothing to say');
+  assert.deepStrictEqual(wear({ Helmet: raw('Corona of the Red Sun') }), [['Corona of the Red Sun', 'Ignited', ['Fire Attunement']]]);
+  for (const [slot, n, gem] of [['Helmet', 'Corona of the Red Sun', 'Fire Attunement'], ['Ring 1', 'Polcirkeln', 'Cold Attunement']]) { // the gem it names does give it
+    assert.deepStrictEqual(wear({ Helmet: '', 'Ring 1': '', [slot]: raw(n) }, { supports: [] }).map(x => x[2]), [[gem]], n); assert.deepStrictEqual(wear({}, { supports: [gem] }), [], n + ' with ' + gem); }
+  for (const [slot, n] of [['Helmet', 'Abyssus'], ['Ring 1', 'Blackflame'], ['Body Armour', 'The Coming Calamity'], ['Gloves', 'Blessed Bonds']]) for (const [, state, gems] of wear({ Helmet: '', 'Ring 1': '', 'Body Armour': '', Gloves: '', [slot]: raw(n) }, { supports: [], extra: { add: [], off: [] } })) { assert.ok(gems.length, n + ' has a gem to name'); for (const g of gems) assert.ok([{ supports: [g], extra: { add: [], off: [] } }, { supports: [], extra: { add: [g], off: [] } }].some(o => !wear({}, o).some(x => x[1] === state)), `${g} gives ${n} what it waits for`); }
+  e.ask({ cmd: 'change', set, items: { 'Ring 1': '' } });
+  const P = S.spark; e.job(P.job, 65); e.ask({ cmd: 'change', set: P.sets.hard, items: { 'Weapon 1': raw('Screamcatcher') }, supports: [] }); assert.deepStrictEqual(list(e.ask({ cmd: 'waits', set: P.sets.hard }).l).map(o => [o.state, list(o.could)]), [['Pinned', []]]); e.ask({ cmd: 'change', set: P.sets.hard, supports: ['Pin'] }); assert.deepStrictEqual(list(e.ask({ cmd: 'waits', set: P.sets.hard }).l), [], 'a gem whose name is a word of the line still counts'); e.job(s.job, 65);
+  assert.deepStrictEqual(wear({ Helmet: raw('Abyssus') }).map(x => x[1]), ['Rage']); assert.deepStrictEqual(wear({}, { supports: ['Rage I'] }), [], 'Rage from a support');
+  assert.deepStrictEqual(wear({ Helmet: '', Belt: raw('Solerai\'s Radiance') }), [], 'the belt\'s own skill Blinds');
+  const T = S['skeletal-arsonist']; if (T) { e.job(T.job, 65); e.ask({ cmd: 'change', set: T.sets.hard, items: { 'Body Armour': raw('Necromantle') } }); assert.deepStrictEqual(list(e.ask({ cmd: 'waits', set: T.sets.hard }).l), [], 'Minions are there'); }
+});
+
 test('calculator: every word and every place its scripts ask for is on the page', () => {
   const C = require('../templates/words').CALC, ids = new Set([...html['index.html'].matchAll(/ id="([\w-]+)"/g)].map(m => m[1])), names = ['calc', 'sum', 'setup', 'also', 'path', 'every', 'versus', 'todo', 'gear', 'uniques', 'anoint', 'nothing', 'jewels', 'best', 'runes', 'ahead', 'passives', 'map', 'own', 'look', 'kept'];
   for (const n of names) {

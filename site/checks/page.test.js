@@ -357,6 +357,11 @@ const finds = async slug => {
 };
 it('the unique finder names at most three, one a slot, and leaves alone the helmet the skill comes from', async () => { assert.ok(!(await finds('radiant-grief-ritualist')).some(r => r[0] === 'Helmet')); });
 it('the unique finder sets a unique weapon against a good rare, not the plain one we assume', async () => { const w = (await finds('glacial-lance-tactician')).find(r => r[0] === 'Weapon'); assert.ok(!w || parseFloat(w[1].slice(1)) < 40, String(w)); }); // a plain spear made one look 59% better
+it('a unique with a line nothing in the build sets off says what it needs, and one that is served stays quiet', async () => {
+  const v = await visit('index.html#radiant-grief-ritualist~65.'); await v.ready(); await v.p.waitForFunction(() => [...document.querySelectorAll('#c-look-list li')].some(l => l.textContent.includes('Ashcaller')), null, { timeout: 90000 });
+  const l = await v.p.evaluate(() => [...document.querySelectorAll('#c-look-list li')].map(x => x.textContent)); assert.match(l.find(t => t.includes('Ashcaller')), /needs a Fire Infusion, and nothing added here gives that: .The next 3 Fire Spells/); assert.ok(!l.some(t => /^(Solerai|Blackflame)/.test(t)), l.join(' | '));
+  if (!(await v.p.evaluate(() => document.getElementById('c-look').open))) await v.p.click('#c-look > summary'); if (process.env.WIW_SHOT) await (await v.p.$('#c-look')).screenshot({ path: process.env.WIW_SHOT }); await v.p.click('#c-look-list button:has-text("Show it")'); await v.p.waitForTimeout(400); assert.match(await v.p.evaluate(() => document.activeElement.dataset.k || ''), /^gear-Weapon/, 'its row is open'); assert.deepStrictEqual(v.wrong, []); await v.end();
+});
 
 const kept = v => v.p.evaluate(() => JSON.parse(localStorage.getItem('wiw-characters') || '[]').map(x => x.name)), again = async (v, at) => { const c = v.p.context(); await v.p.close(); const n = await visitIn(c, at); return n; };
 it('the build you left is there when you come back, a link you only look at does not take its place, and a new start stays empty', async () => {

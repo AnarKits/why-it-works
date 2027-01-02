@@ -632,7 +632,9 @@ const CALC = {
   },
   // picks that do nothing, and with the switch on also weaker ones (look.js)
   warn: {
-    head: 'Picks that do little', all: 'Also show weaker picks', kinds: { skill: 'main skill', gem: 'support gem', run: 'kept running', point: 'passive' },
+    head: 'Worth a second look', all: 'Also show weaker picks', kinds: { skill: 'main skill', gem: 'support gem', run: 'kept running', item: 'unique', point: 'passive' },
+    waits: 'One of its lines needs {what}, and nothing added here gives that: “{line}”.', gives: 'Gems that do: {list}.', gives1: 'A gem that does: {list}.', see: 'Show it',
+    states: { Blinded: 'Blinded enemies', Ignited: 'Ignited enemies', Frozen: 'Frozen enemies', Chilled: 'Chilled enemies', Shocked: 'Shocked enemies', Poisoned: 'Poisoned enemies', Bleeding: 'Bleeding enemies', Withered: 'Withered enemies', Cursed: 'Cursed enemies', Marked: 'a Mark', Pinned: 'Pinned enemies', Parried: 'a Parry', Rage: 'Rage', 'Frenzy Charges': 'Frenzy Charges', 'Endurance Charges': 'Endurance Charges', Charges: 'Charges', Minions: 'Minions', 'Undead Minions': 'Undead Minions', Companions: 'a Companion', Totems: 'a Totem', Warcry: 'a Warcry', Grenades: 'a Grenade', Banners: 'a Banner', Offerings: 'an Offering', Slams: 'a Slam', Shapeshift: 'Shapeshifting', Hazards: 'a Hazard', 'Fire Infusion': 'a Fire Infusion', Energy: 'a skill that gains Energy', 'Armour Broken': 'enemies with Broken Armour' },
     noDamage: 'Path of Building finds no damage for this skill as it stands.', tier: 'It is {a} tier on our sums. {b} is {t}, and it also uses {w}.', tryIt: 'Try {a}',
     nothing: 'It changes neither your damage nor what you survive.', gemOff: 'It doesn’t work with this skill, or needs something you don’t have.', branch: 'None of these change your damage or what you survive.', weaker: 'Another gem adds more against one enemy.', pointWeak: 'A passive nearby adds more for the same points.',
     runNothing: 'It changes neither your damage nor what you survive, and holds {n} Spirit.', runLess: 'Another adds more.', runOther: '{a} would add {v}.', swap: 'Swap for {a}, {v}', look: 'See other gems',

@@ -23,6 +23,7 @@
         ['every', async () => { await Q.every.find(b, R, set, on); }],
         ['order', async () => { if (!Q.web() || !Q.todo.wanted()) return false; const r = await Q.todo.find(b, on); if (on()) { R.order = r; Q.todo.draw(); } }],
         ['runs', async () => { await Q.also.find(b, R, set, on); if (on()) Q.also.draw(); }],
+        ['waits', async () => { const r = await ask({ cmd: 'waits', set }); if (on()) R.waits = list(r.l); }],
         ['wanted', async () => { const i = S.open(); if (i >= 0 && !R.done['swap' + i]) await swaps(i); }],
         ['weakest', async () => {
           // the socket to change: an empty one, or the gem that does least
