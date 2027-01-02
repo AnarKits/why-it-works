@@ -472,6 +472,7 @@ const RATE = {
     `**S asks for proof.** At least ${S.PLAYED}% of players must be on that ascendancy, and as many of its players must reach level 97 as in other builds. If fewer do, and it does no better in Hardcore, it stays at B or below.`,
     `**Popularity counts.** A build that at least ${S.PLAYED}% of all players run has shown that it works. Few players say nothing against one: new classes draw a crowd, and some strong builds stay rare. So popularity can earn a build its letter and never lowers it.`,
     '**A letter has to be earned.** A build needs a tree you can follow, and either most of its damage counted, the proof that S asks for, or that crowd. A Minion that Path of Building can\u2019t count goes by our own estimate, and its page says so. The rest are listed as \u201cStill working on\u201d.',
+    '**An A needs backing.** Our signs alone aren’t enough. The build also needs plenty of players, a fair showing on the ladder, or all of its main skill’s damage counted by Path of Building. Without that it stays at B or below.',
     `${S.TIERS.filter(t => t[1]).map(t => `${t[0]}: ${t[1]} on average, none under ${t[2]}`).join('. ')}. D is the rest.`,
     'The signs are our reading of guides, the game’s text and what players run. Most of our scores match the guides’ own ratings, because we had read them first.',
   ],
