@@ -23,8 +23,8 @@ const mine = {}, save = () => { Object.assign(was, fs.existsSync(OUT) ? JSON.par
 async function press(browser, root, slug) {
   const p = await browser.newPage({ viewport: { width: 1280, height: 900 } }), link = linkOf(slug);
   try {
-    await p.goto(root + link); const ready = () => p.waitForFunction(() => /a second\s+[\d,]+/i.test(document.body.innerText), null, { timeout: 60000 }); await ready(); await p.waitForTimeout(3000);
-    const look = () => p.evaluate(() => ({ d: Number((/a second\s+([\d,]+)/i.exec(document.body.innerText) || [0, '0'])[1].replace(/,/g, '')), gems: [...document.querySelectorAll('#c-slots .cx-gemrow .wn-t')].map(e => e.innerText.trim()) }));
+    await p.goto(root + link); const ready = () => p.waitForFunction(() => /a second(?: of one Minion)?\s+[\d,]+/i.test(document.body.innerText), null, { timeout: 60000 }); await ready(); await p.waitForTimeout(3000);
+    const look = () => p.evaluate(() => ({ d: Number((/a second(?: of one Minion)?\s+([\d,]+)/i.exec(document.body.innerText) || [0, '0'])[1].replace(/,/g, '')), gems: [...document.querySelectorAll('#c-slots .cx-gemrow .wn-t')].map(e => e.innerText.trim()) }));
     const before = await look(); await p.getByRole('button', { name: 'Make the best changes for me' }).click();
     await p.waitForFunction(() => /All of it together|We found nothing to change/i.test(document.body.innerText), null, { timeout: 170000 }); const after = await look();
     const steps = await p.evaluate(() => { const t = document.body.innerText, i = t.indexOf('Make the best changes for me'), j = t.search(/All of it together|We found nothing to change/i); return t.slice(i + 29, j).replace(/\s*\n\s*/g, ' ').trim(); });

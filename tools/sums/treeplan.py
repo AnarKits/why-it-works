@@ -6,6 +6,7 @@ better connected sets for the points, Path of Building measures those, the best 
 from several different first trees, and at the end swaps single passives against the real calculator. The damage printed is
 always Path of Building's for that exact tree. It is the best tree FOUND: nothing here proves that no better one exists.
 
+       WIW_FROM=<folder> holds <skill id>.json, a list of passives to start one more time from
 usage: WIW_WORK=<work folder> python3 treeplan.py <skill id> [--level 65] [--points 88] [--out file]
 needs: numpy, and g++ -O2 -shared -fPIC -o $WIW_WORK/libtreesearch.so treesearch.cpp
 """
@@ -286,6 +287,10 @@ class Plan:
             for k in range(a.starts):  # different first trees, so that one lucky or unlucky start does not decide
                 T = first if k == 0 else set(plans[0]['path']) if k == 1 and plans else self.look(w2 if k % 2 else w, set(), 0, 100 + k, None, .5 + .2 * k)
                 if self.legal(T): ends.append(self.climb(T, None, a.seconds, k + 1, f'start {k + 1}'))
+            seed = os.path.join(os.environ.get('WIW_FROM') or '/none', a.skill + '.json')  # a tree found some other way, such as by the calculator's own button: one more place to start, kept only where it ends better
+            if os.path.exists(seed):
+                T = {i for i in json.load(open(seed)) if i in self.V}; T = {i for i in T if self.reach(T, i)}
+                if len(T) <= a.points and T: ends.append(self.climb(T, None, a.seconds, 50, 'start given'))
             self.join(ends); self.rebuild(a.rebuild); self.polish()
             plans.append(self.result(name, None, ends)); s0, T0, _ = self.best
             # the same points again with one jewel: the rings that look best from here are each tried

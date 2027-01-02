@@ -13,7 +13,7 @@
   {
    "id": "intelligence3",
    "level_interval": [
-    10,
+    12,
     100
    ],
    "additional_text": "Allocate Dexterity"
@@ -21,7 +21,7 @@
   {
    "id": "intelligence4",
    "level_interval": [
-    10,
+    12,
     100
    ],
    "additional_text": "Allocate Dexterity"
@@ -29,85 +29,23 @@
   {
    "id": "intelligence5",
    "level_interval": [
-    10,
+    12,
     100
    ],
    "additional_text": "Allocate Dexterity"
   },
   {
-   "id": "shadow_monk_notable1",
-   "level_interval": [
-    10,
-    100
-   ]
-  },
-  {
-   "id": "evasion_and_energy_shield26",
-   "level_interval": [
-    10,
-    100
-   ]
-  },
-  {
-   "id": "evasion_and_energy_shield35_",
-   "level_interval": [
-    10,
-    100
-   ]
-  },
-  {
-   "id": "evasion_and_energy_shield27",
-   "level_interval": [
-    10,
-    100
-   ]
-  },
-  {
-   "id": "shadow_monk_notable2",
-   "level_interval": [
-    10,
-    100
-   ]
-  },
-  {
-   "id": "evasion_and_energy_shield4",
-   "level_interval": [
-    11,
-    100
-   ]
-  },
-  {
-   "id": "evasion_and_energy_shield2",
+   "id": "intelligence9",
    "level_interval": [
     12,
     100
-   ]
-  },
-  {
-   "id": "attack_speed46",
-   "level_interval": [
-    17,
-    100
-   ]
-  },
-  {
-   "id": "attack_speed37",
-   "level_interval": [
-    17,
-    100
-   ]
-  },
-  {
-   "id": "attack_speed47",
-   "level_interval": [
-    17,
-    100
-   ]
+   ],
+   "additional_text": "Allocate Intelligence"
   },
   {
    "id": "intelligence10",
    "level_interval": [
-    17,
+    12,
     100
    ],
    "additional_text": "Allocate Dexterity"
@@ -115,7 +53,7 @@
   {
    "id": "dexterity6",
    "level_interval": [
-    17,
+    12,
     100
    ],
    "additional_text": "Allocate Dexterity"
@@ -123,35 +61,35 @@
   {
    "id": "attack41__",
    "level_interval": [
-    17,
+    12,
     100
    ]
   },
   {
    "id": "attack42",
    "level_interval": [
-    17,
+    12,
     100
    ]
   },
   {
    "id": "attack43",
    "level_interval": [
-    17,
+    12,
     100
    ]
   },
   {
    "id": "attack45",
    "level_interval": [
-    17,
+    12,
     100
    ]
   },
   {
    "id": "attributes28",
    "level_interval": [
-    28,
+    19,
     100
    ],
    "additional_text": "Allocate Intelligence"
@@ -159,7 +97,7 @@
   {
    "id": "intelligence7",
    "level_interval": [
-    28,
+    19,
     100
    ],
    "additional_text": "Allocate Dexterity"
@@ -167,15 +105,15 @@
   {
    "id": "attributes41",
    "level_interval": [
-    28,
+    19,
     100
    ],
-   "additional_text": "Allocate Dexterity"
+   "additional_text": "Allocate Strength"
   },
   {
    "id": "intelligence25",
    "level_interval": [
-    28,
+    19,
     100
    ],
    "additional_text": "Allocate Dexterity"
@@ -183,7 +121,7 @@
   {
    "id": "dexterity9",
    "level_interval": [
-    28,
+    19,
     100
    ],
    "additional_text": "Allocate Dexterity"
@@ -191,7 +129,7 @@
   {
    "id": "dexterity7",
    "level_interval": [
-    28,
+    19,
     100
    ],
    "additional_text": "Allocate Dexterity"
@@ -199,7 +137,7 @@
   {
    "id": "intelligence67",
    "level_interval": [
-    28,
+    19,
     100
    ],
    "additional_text": "Allocate Dexterity"
@@ -207,7 +145,7 @@
   {
    "id": "attributes12",
    "level_interval": [
-    28,
+    19,
     100
    ],
    "additional_text": "Allocate Dexterity"
@@ -215,28 +153,35 @@
   {
    "id": "mana23",
    "level_interval": [
-    28,
+    19,
     100
    ]
   },
   {
    "id": "mana14",
    "level_interval": [
-    28,
+    19,
     100
    ]
   },
   {
    "id": "mana19",
    "level_interval": [
-    28,
+    19,
+    100
+   ]
+  },
+  {
+   "id": "shadow_monk_notable1",
+   "level_interval": [
+    20,
     100
    ]
   },
   {
    "id": "intelligence66",
    "level_interval": [
-    33,
+    25,
     100
    ],
    "additional_text": "Allocate Dexterity"
@@ -244,7 +189,7 @@
   {
    "id": "attributes25",
    "level_interval": [
-    33,
+    25,
     100
    ],
    "additional_text": "Allocate Dexterity"
@@ -252,119 +197,217 @@
   {
    "id": "monkchakra1",
    "level_interval": [
-    33,
+    25,
     100
    ]
   },
   {
    "id": "monkchakra4",
    "level_interval": [
-    33,
+    25,
     100
    ]
   },
   {
    "id": "monkchakra5",
    "level_interval": [
-    33,
+    25,
     100
    ]
   },
   {
-   "id": "area_attacks44",
+   "id": "evasion_and_energy_shield26",
    "level_interval": [
-    33,
+    27,
     100
    ]
   },
   {
-   "id": "area_attacks47",
+   "id": "evasion_and_energy_shield35_",
    "level_interval": [
-    33,
+    27,
     100
    ]
   },
   {
-   "id": "area_attacks48",
+   "id": "evasion_and_energy_shield27",
    "level_interval": [
-    33,
+    28,
     100
    ]
   },
   {
-   "id": "area_attacks58",
+   "id": "dexterity44",
    "level_interval": [
-    33,
+    34,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "dexterity43",
+   "level_interval": [
+    34,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "attributes75",
+   "level_interval": [
+    34,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "attributes35",
+   "level_interval": [
+    34,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "attributes22_",
+   "level_interval": [
+    34,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "dexterity41",
+   "level_interval": [
+    34,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "attributes26",
+   "level_interval": [
+    34,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "attack18",
+   "level_interval": [
+    34,
     100
    ]
   },
   {
-   "id": "evasion_and_energy_shield16",
+   "id": "mana_leech2",
    "level_interval": [
-    36,
+    34,
     100
    ]
   },
   {
-   "id": "evasion_and_energy_shield10",
+   "id": "accuracy30",
    "level_interval": [
-    36,
+    34,
     100
    ]
   },
   {
-   "id": "evasion_and_energy_shield9_",
+   "id": "evasion_and_energy_shield30",
    "level_interval": [
-    36,
+    38,
+    100
+   ]
+  },
+  {
+   "id": "evasion_and_energy_shield36",
+   "level_interval": [
+    38,
+    100
+   ]
+  },
+  {
+   "id": "evasion_and_energy_shield32",
+   "level_interval": [
+    38,
+    100
+   ]
+  },
+  {
+   "id": "evasion_and_energy_shield31",
+   "level_interval": [
+    38,
     100
    ]
   },
   {
    "id": "evasion_and_energy_shield5",
    "level_interval": [
-    38,
+    42,
     100
    ]
   },
   {
    "id": "evasion_and_energy_shield8",
    "level_interval": [
-    38,
+    42,
     100
    ]
   },
   {
    "id": "evasion_and_energy_shield22",
    "level_interval": [
-    40,
+    42,
     100
    ]
   },
   {
    "id": "evasion_and_energy_shield7",
    "level_interval": [
-    40,
+    42,
     100
    ]
   },
   {
-   "id": "evasion_and_energy_shield17",
+   "id": "evasion_and_energy_shield16",
    "level_interval": [
-    41,
+    43,
     100
    ]
   },
   {
    "id": "evasion_and_energy_shield11",
    "level_interval": [
-    42,
+    44,
+    100
+   ]
+  },
+  {
+   "id": "evasion_and_energy_shield10",
+   "level_interval": [
+    46,
+    100
+   ]
+  },
+  {
+   "id": "evasion_and_energy_shield9_",
+   "level_interval": [
+    46,
+    100
+   ]
+  },
+  {
+   "id": "evasion_and_energy_shield17",
+   "level_interval": [
+    46,
     100
    ]
   },
   {
    "id": "intelligence68",
    "level_interval": [
-    52,
+    54,
     100
    ],
    "additional_text": "Allocate Intelligence"
@@ -372,7 +415,7 @@
   {
    "id": "intelligence69",
    "level_interval": [
-    52,
+    54,
     100
    ],
    "additional_text": "Allocate Dexterity"
@@ -380,7 +423,7 @@
   {
    "id": "attributes86",
    "level_interval": [
-    52,
+    54,
     100
    ],
    "additional_text": "Allocate Dexterity"
@@ -388,7 +431,7 @@
   {
    "id": "attributes1",
    "level_interval": [
-    52,
+    54,
     100
    ],
    "additional_text": "Allocate Intelligence"
@@ -396,7 +439,7 @@
   {
    "id": "intelligence60",
    "level_interval": [
-    52,
+    54,
     100
    ],
    "additional_text": "Allocate Intelligence"
@@ -404,7 +447,7 @@
   {
    "id": "intelligence59",
    "level_interval": [
-    52,
+    54,
     100
    ],
    "additional_text": "Allocate Dexterity"
@@ -412,7 +455,7 @@
   {
    "id": "intelligence58",
    "level_interval": [
-    52,
+    54,
     100
    ],
    "additional_text": "Allocate Dexterity"
@@ -420,7 +463,7 @@
   {
    "id": "intelligence45",
    "level_interval": [
-    52,
+    54,
     100
    ],
    "additional_text": "Allocate Dexterity"
@@ -428,7 +471,7 @@
   {
    "id": "intelligence54",
    "level_interval": [
-    52,
+    54,
     100
    ],
    "additional_text": "Allocate Dexterity"
@@ -436,42 +479,42 @@
   {
    "id": "fire13",
    "level_interval": [
-    52,
+    54,
     100
    ]
   },
   {
    "id": "fire18",
    "level_interval": [
-    52,
+    54,
     100
    ]
   },
   {
    "id": "fire_penetration10",
    "level_interval": [
-    52,
+    54,
     100
    ]
   },
   {
    "id": "fire_penetration11_",
    "level_interval": [
-    52,
+    54,
     100
    ]
   },
   {
    "id": "fire_penetration24",
    "level_interval": [
-    52,
+    54,
     100
    ]
   },
   {
    "id": "intelligence53_",
    "level_interval": [
-    54,
+    57,
     100
    ],
    "additional_text": "Allocate Dexterity"
@@ -479,168 +522,131 @@
   {
    "id": "energy_shield24",
    "level_interval": [
-    54,
+    57,
     100
    ]
   },
   {
    "id": "energy_shield23",
    "level_interval": [
-    54,
+    57,
     100
    ]
   },
   {
    "id": "energy_shield36",
    "level_interval": [
-    54,
+    57,
     100
    ]
   },
   {
    "id": "intelligence103",
    "level_interval": [
-    55,
+    60,
     100
    ]
   },
   {
    "id": "energy_shield44",
    "level_interval": [
-    55,
+    60,
     100
    ]
   },
   {
    "id": "energy_shield33_",
    "level_interval": [
-    55,
+    60,
     100
    ]
   },
   {
    "id": "fire8",
    "level_interval": [
-    59,
+    61,
     100
    ]
   },
   {
    "id": "fire11_",
    "level_interval": [
-    59,
+    61,
     100
    ]
   },
   {
    "id": "fire12",
    "level_interval": [
-    59,
+    61,
     100
    ]
   },
   {
    "id": "fire37",
    "level_interval": [
-    59,
+    61,
     100
    ]
   },
   {
    "id": "energy_shield22",
    "level_interval": [
-    60,
+    61,
     100
    ]
   },
   {
    "id": "energy_shield46_",
    "level_interval": [
-    61,
+    62,
     100
    ]
   },
   {
    "id": "energy_shield9",
    "level_interval": [
-    61,
+    63,
+    100
+   ]
+  },
+  {
+   "id": "evasion_and_energy_shield1",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "evasion_and_energy_shield3",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "evasion_and_energy_shield2",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "evasion_and_energy_shield4",
+   "level_interval": [
+    65,
     100
    ]
   },
   {
    "id": "ground16",
    "level_interval": [
-    61,
+    65,
     100
    ]
   },
   {
    "id": "ground1",
-   "level_interval": [
-    61,
-    100
-   ]
-  },
-  {
-   "id": "ground2",
-   "level_interval": [
-    61,
-    100
-   ]
-  },
-  {
-   "id": "dexterity46",
-   "level_interval": [
-    65,
-    100
-   ],
-   "additional_text": "Allocate Intelligence"
-  },
-  {
-   "id": "dexterity47",
-   "level_interval": [
-    65,
-    100
-   ],
-   "additional_text": "Allocate Strength"
-  },
-  {
-   "id": "evasion_and_energy_shield33",
-   "level_interval": [
-    65,
-    100
-   ]
-  },
-  {
-   "id": "evasion_and_energy_shield32",
-   "level_interval": [
-    65,
-    100
-   ]
-  },
-  {
-   "id": "evasion_and_energy_shield31",
-   "level_interval": [
-    65,
-    100
-   ]
-  },
-  {
-   "id": "evasion_and_energy_shield36",
-   "level_interval": [
-    65,
-    100
-   ]
-  },
-  {
-   "id": "evasion_and_energy_shield30",
-   "level_interval": [
-    65,
-    100
-   ]
-  },
-  {
-   "id": "mana_flasks28",
    "level_interval": [
     65,
     100
