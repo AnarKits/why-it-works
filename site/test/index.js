@@ -1940,7 +1940,7 @@ test('builds: on every template the best-changes button finds nothing worth havi
   assert.deepStrictEqual(on.filter(s => !WHY[s] && !S[s]), [], 'never pressed: run tools/settled.js');
   assert.deepStrictEqual(on.filter(s => S[s] && S[s].link !== stamp(linkOf(s))), [], 'changed since the button was pressed on them: run tools/settled.js');
   assert.deepStrictEqual(on.filter(s => S[s] && S[s].found >= LEAST && !WHY[s]).map(s => `${s} +${S[s].found}%`), [], 'the button still finds something: take it into the template, or say why not in content/builds/unsettled.json');
-  for (const s of Object.keys(WHY)) { assert.ok(on.includes(s), s); assert.ok(!S[s] || S[s].found >= LEAST, `${s} is settled: its reason can go`); }
+  for (const [s, x] of Object.entries(WHY)) { assert.ok(on.includes(s) && x.why, s); if (S[s]) { assert.ok(S[s].found >= LEAST, `${s} is settled: its reason can go`); assert.ok(S[s].found <= x.most, `${s}: the button finds ${S[s].found}%, more than its reason was written for`); } }
 });
 
 test('calculator: making the best changes keeps what adds, gives back what does not, and can all be taken back', async () => {
@@ -1963,7 +1963,7 @@ test('calculator: making the best changes keeps what adds, gives back what does 
 });
 
 test('calculator: what one use catches is only ever marked down for what a change loses, and a gem with a hidden price is never picked for you', () => {
-  const { caught } = require('../static/rate.js'); assert.strictEqual(caught(4, { r: 2 }, { r: 2 }), 4); assert.ok(Math.abs(caught(4, { r: 2 }, { r: 1.6 }) - 2.56) < 1e-9); assert.strictEqual(caught(3, { c: 2 }, {}), 1); assert.strictEqual(caught(3, {}, { p: 3, many: 3 }), 3, 'a grenade gains nothing by piercing'); assert.strictEqual(caught(4, { many: 3 }, { many: 1 }), 2); assert.strictEqual(caught(4, undefined, undefined), 4);
+  const { caught } = require('../static/rate.js'); assert.strictEqual(caught(4, { r: 2 }, { r: 2 }), 4); assert.ok(Math.abs(caught(4, { r: 2 }, { r: 1.6 }) - 2.56) < 1e-9); assert.strictEqual(caught(3, { c: 2 }, {}), 1); assert.strictEqual(caught(3, {}, { p: 3, many: 3 }), 3, 'a grenade gains nothing by piercing'); assert.strictEqual(caught(4, { many: 3 }, { many: 1 }), 2); assert.strictEqual(caught(4, undefined, undefined), 4); assert.strictEqual(caught(4, { a: 1 }, { a: 0.5 }), 2, 'half the area with no width known'); assert.strictEqual(caught(4, { a: 1 }, { a: 1.5 }), 4, 'a bigger one is not counted');
   const src = fs.readFileSync(path.join(__dirname, '../static/calc/setup.js'), 'utf8'), takes = new RegExp(/TAKES = \/(.*)\/i;/.exec(src)[1], 'i');
   for (const t of ['be unable to inflict Elemental Ailments', 'cannot themselves inflict Elemental Ailments', 'will cause you to Sacrifice a portion of your Life', 'gain an Energy Shield cost equal to', 'Minions both deal and take more damage', 'causing you to move slower while using them', 'making you lose Life based on your Rage']) assert.ok(takes.test(t), t);
   for (const t of ['Ice Fragments skill when they lose life', 'causing it to deal more damage over time but have a shorter duration', 'boosting their Physical damage at the cost of Attack Speed', 'Cannot Support Skills used by Minions']) assert.ok(!takes.test(t), t);

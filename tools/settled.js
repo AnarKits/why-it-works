@@ -28,7 +28,7 @@ async function press(browser, root, slug) {
     const before = await look(); await p.getByRole('button', { name: 'Make the best changes for me' }).click();
     await p.waitForFunction(() => /All of it together|We found nothing to change/i.test(document.body.innerText), null, { timeout: 170000 }); const after = await look();
     const steps = await p.evaluate(() => { const t = document.body.innerText, i = t.indexOf('Make the best changes for me'), j = t.search(/All of it together|We found nothing to change/i); return t.slice(i + 29, j).replace(/\s*\n\s*/g, ' ').trim(); });
-    return { link: stamp(link), d: before.d, found: Math.round((after.d / before.d - 1) * 1000) / 10, ...(after.d > before.d ? { steps } : {}) };
+    return { link: stamp(link), d: before.d, found: Math.round((after.d / before.d - 1) * 1000) / 10, ...(steps && !/^We found/.test(steps) ? { steps } : {}) };
   } finally { await p.close(); }
 }
 server.listen(0, async () => {

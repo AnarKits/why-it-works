@@ -74,8 +74,8 @@
   }
 
   // how many one use catches once a change has made it wider or sent it on to more: the ground it covers goes by the square of its width, and each chain, pierce, fork, projectile
-  // or split lost reaches one fewer. One gained is not counted: whether a second enemy stands where it goes is not known, and a grenade gains nothing by piercing. was, now: what Path of Building says one use touches (cov, treeserver.lua). An estimate, for choosing between changes only: it is never shown
-  function caught(reach, was, now) { const A = was || {}, B = now || {}; let r = reach; if (A.r && B.r) r *= (B.r / A.r) ** 2; for (const k of ['c', 'p', 'k', 's', 'many']) r += Math.min(0, (B[k] || 0) - (A[k] || 0)); return Math.max(1, Math.min(6, r)); }
+  // or split lost reaches one fewer. One gained is not counted: whether a second enemy stands where it goes is not known, and a grenade gains nothing by piercing. was, now: what Path of Building says one use touches (cov, treeserver.lua). An estimate, for choosing between changes only: the button's list words what comes of it as “about”, and no score on a page uses it
+  function caught(reach, was, now) { const A = was || {}, B = now || {}; let r = reach; if (A.r && B.r) r *= (B.r / A.r) ** 2; else if (A.a && B.a) r *= Math.min(1, B.a / A.a); /* no width known: only a loss is counted */ for (const k of ['c', 'p', 'k', 's', 'many']) r += Math.min(0, (B[k] || 0) - (A[k] || 0)); return Math.max(1, Math.min(6, r)); }
 
   // one plan for rate(), out of the calculator's figures. x: the skill's entry in calc.json. The same sums as tools/rate-inputs.py and treeplan.py
   function plan(x, f, key) {

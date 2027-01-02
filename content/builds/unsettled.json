@@ -1,9 +1,32 @@
 {
- "squire-knight": "opens without a figure: its main skill has no sums of ours",
- "demon-magus-infernalist": "opens without a figure: its main skill has no sums of ours",
- "greatsword-master-at-arms": "four passives for Accuracy would add about 12% damage and take about 1% off staying alive. Our tree search counts staying alive for more on a melee build, and kept its own tree when it was started from that one",
- "oil-grenade-gemling": "opens on Oil Grenade's own page and its gems, not on the build's: its main skill, Incendiary Shot, has no tree of ours yet",
- "ice-strike-invoker": "opens on the tree of Ice Strike's own page, one passive short of the best for this build's gear",
- "doom-toads-blood-mage": "mostly Despair, a second curse the build's page does not teach",
- "poisonburst-chayula": "eight passives would add about 5%. Counted without the ascendancy passives, a tree grown from those empties its Mana in about 46 seconds where this one lasts nearly two minutes, and our tree search kept the one that lasts"
+ "squire-knight": {
+  "why": "opens without a figure: its main skill has no sums of ours"
+ },
+ "demon-magus-infernalist": {
+  "why": "opens without a figure: its main skill has no sums of ours"
+ },
+ "greatsword-master-at-arms": {
+  "why": "four passives for Accuracy would add about 12% damage and take about 1% off staying alive. Our tree search counts staying alive for more on a melee build, and kept its own tree when it was started from that one",
+  "most": 13
+ },
+ "oil-grenade-gemling": {
+  "why": "opens on Oil Grenade's own page and its gems, not on the build's: its main skill, Incendiary Shot, has no tree of ours yet",
+  "most": 28
+ },
+ "ice-strike-invoker": {
+  "why": "opens on the tree of Ice Strike's own page, one passive short of the best for this build's gear",
+  "most": 7
+ },
+ "doom-toads-blood-mage": {
+  "why": "mostly Despair, a second curse the build's page does not teach",
+  "most": 28
+ },
+ "poisonburst-chayula": {
+  "why": "eight passives would add about 5%. Counted without the ascendancy passives, a tree grown from those empties its Mana in about 46 seconds where this one lasts nearly two minutes, and our tree search kept the one that lasts",
+  "most": 7
+ },
+ "rampage-shaman": {
+  "why": "Brutality II would add about 9%, and it halves the Elemental damage that freezing and shattering lean on, which the sums don't count",
+  "most": 15
+ }
 }
