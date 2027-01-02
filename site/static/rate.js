@@ -77,12 +77,15 @@
   // or split lost reaches one fewer. One gained is not counted: whether a second enemy stands where it goes is not known, and a grenade gains nothing by piercing. was, now: what Path of Building says one use touches (cov, treeserver.lua). An estimate, for choosing between changes only: the button's list words what comes of it as “about”, and no score on a page uses it
   function caught(reach, was, now) { const A = was || {}, B = now || {}; let r = reach; if (A.r && B.r) r *= (B.r / A.r) ** 2; else if (A.a && B.a) r *= Math.min(1, B.a / A.a); /* no width known: only a loss is counted */ for (const k of ['c', 'p', 'k', 's', 'many']) r += Math.min(0, (B[k] || 0) - (A[k] || 0)); return Math.max(1, Math.min(6, r)); }
 
+  // what is left of you when something you wear takes Life every second: counted five seconds into the fight, with no flask drunk and nothing leeched. Our own yardstick, on the careful side. No drain: all of it
+  const SPELL = 5, left = f => { const gone = f && f.lr < 0 && f.life > 0 ? -f.lr * SPELL / (f.life + (f.es || 0)) : 0; return Math.max(0.05, 1 - gone); };
+
   // one plan for rate(), out of the calculator's figures. x: the skill's entry in calc.json. The same sums as tools/rate-inputs.py and treeplan.py
   function plan(x, f, key) {
     const k = x.rate, still = k.kind === 'army' || k.kind === 'own';
     const use = f.cost * (k.kind === 'dot' && x.holds ? Math.min(f.speed, 1 / x.holds) : f.speed) - f.regen, dry = use > 0 ? f.mana / use : 9999;
-    const big = Math.exp(f.mh.slice(0, 4).reduce((a, v) => a + Math.log(Math.max(v, 1)), 0) / 4);
-    return { key: key || 'yours', d: f.d, live: Math.sqrt(Math.max(f.ehp, 1) * big), alive: Math.round(Math.sqrt(Math.max(f.ehp, 1) * big)), // live: the same, not rounded, for telling two trees apart
+    const stay = left(f), big = Math.exp(f.mh.slice(0, 4).reduce((a, v) => a + Math.log(Math.max(v, 1)), 0) / 4);
+    return { key: key || 'yours', d: f.d, live: Math.sqrt(Math.max(f.ehp, 1) * big) * stay, alive: Math.round(Math.sqrt(Math.max(f.ehp, 1) * big) * stay), // live: the same, not rounded, for telling two trees apart
       each: still ? x.time : f.speed ? x.time * x.speed / f.speed : 1, mana: Math.round(f.mana), regen: f.regen,
       dry: dry < 9999 ? dry : null, wait: k.cooldown > 1 && f.speed ? 1 / f.speed : null, phys: Math.round(f.mh[0]), elem: Math.round(Math.min(f.mh[1], f.mh[2], f.mh[3])) };
   }

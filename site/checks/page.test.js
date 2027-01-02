@@ -136,6 +136,15 @@ it('one wrong letter still finds the name, and it is offered, not opened', async
   await v.p.click('#c-skill-none button'); assert.ok(await v.p.isVisible('#c-doors a[href$="#spark"]')); await v.p.goto(base + 'builds.html'); await v.p.fill('#q', 'coment'); assert.match(await v.p.innerText('.search'), /Did you mean[\s\S]*Comet/); await v.p.press('#q', 'Enter'); await v.p.waitForTimeout(200); assert.match(v.p.url(), /builds/); assert.deepStrictEqual(v.wrong, []); await v.end();
 });
 
+it('combos: a unique you type shows the skills it goes with and the catch, and opening one gives the damage it promised', async () => {
+  const v = await visit(); await v.p.waitForFunction(() => document.querySelector('#c-doors li a')); await v.p.fill('#c-skill', 'bursting'); await v.p.waitForSelector('.cb-hit'); assert.match(await v.p.innerText('#c-combo-hits'), /Bursting Decay\s+Ring/); await v.p.press('#c-skill', 'Enter'); await v.p.waitForSelector('.cb-card'); assert.ok(!(await v.p.isVisible('.own-doors')));
+  await v.p.click('.cb-row:has-text("Viper Strike")'); const card = await v.p.innerText('.cb-card'); assert.match(card, /Viper Strike with these (two|three|four)/); assert.match(card, /The catch: .*Resistance.*every second.*Needs level \d\d/s); const said = +(await v.p.innerText('.cb-row.is-on .cb-d')).replace(/\D/g, '');
+  await v.p.click('.cb-card .btn'); await v.p.waitForFunction(() => /Opened with the set on/.test(document.getElementById('c-state').textContent), null, { timeout: 60000 }); const got = +(await v.p.innerText('#fig-d')).replace(/\D/g, ''); assert.ok(Math.abs(got / said - 1) < 0.02, `${said} promised, ${got} there`); assert.match(await v.p.evaluate(() => location.hash), /^#viper-strike~70\.[\w-]{100,}/, 'its address holds the whole build'); assert.deepStrictEqual(v.wrong, []); await v.end();
+});
+it('combos: a skill by name shows its sets, and other letters bring the skills back', async () => {
+  const v = await visit('', { width: 390, height: 844 }); await v.p.waitForFunction(() => document.querySelector('#c-doors li a')); await v.p.fill('#c-skill', 'viper strike'); await v.p.click('.cb-hit'); assert.match(await v.p.innerText('#c-combo'), /Sets that lift Viper Strike[\s\S]* \+ /); assert.ok(await v.p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'nothing runs off the side'); await v.p.fill('#c-skill', 'spark'); assert.ok(await v.p.isVisible('#c-doors a[href$="#spark"]')); assert.ok(!(await v.p.isVisible('#c-combo'))); assert.deepStrictEqual(v.wrong, []); await v.end();
+});
+
 it('the search on the items page finds the items we have worked out', async () => {
   const v = await visit('items.html'); for (const n of ['doedre’s tenure', 'The Hallowed Monarch']) { await v.p.fill('#q', n); assert.ok(await v.p.isVisible('#all-items .tl-rows li:not([hidden])'), n); } await v.p.fill('#q', 'hallowed monrach'); assert.match(await v.p.textContent('#match-say'), /Did you mean The Hallowed Monarch/); assert.deepStrictEqual(v.wrong, []); await v.end();
 });

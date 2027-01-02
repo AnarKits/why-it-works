@@ -1773,6 +1773,19 @@ test('uniques: the pairs a set grows from are real pieces, and a pair goes both 
   for (const [a, l] of Object.entries(links)) { assert.ok(names.has(a), a); l.forEach(b => assert.ok(links[b].includes(a), a + ' and ' + b)); } assert.ok(links['Crown of Eyes'].includes('Doedre\'s Tenure')); assert.ok(!(links['Hinekora\'s Sight'] || []).includes('Maligaro\'s Virtuosity'), 'one line rules the other out');
 });
 
+test('Life that drains away counts against staying alive, five seconds of it', () => {
+  const R = require('../static/rate'), x = CALC['viper-strike'], f = { d: 1, ehp: 100, mh: [100, 100, 100, 100, 100], life: 1000, es: 0, mana: 1, regen: 0, cost: 0, speed: 1, lr: 0 }, live = o => R.plan(x, Object.assign({}, f, o)).live;
+  assert.strictEqual(live({}), 100); assert.strictEqual(live({ lr: 50 }), 100, 'gaining Life is not counted here'); assert.ok(Math.abs(live({ lr: -100 }) - 50) < 1e-9); assert.ok(Math.abs(live({ lr: -100, es: 1000 }) - 75) < 1e-9, 'Energy Shield does not drain'); assert.ok(live({ lr: -900 }) > 0);
+});
+
+test('combos: every set is of real pieces, one to a slot, worth more together than apart, and kept-apart pairs stay apart', () => {
+  const root = path.join(__dirname, '..', '..', 'data'), D = JSON.parse(fs.readFileSync(path.join(root, 'sets.json'), 'utf8')), U = new Map(JSON.parse(fs.readFileSync(path.join(root, 'unique-items.json'), 'utf8')).map(u => [u.n, u])), { not } = JSON.parse(fs.readFileSync(path.join(root, 'unique-links.json'), 'utf8')), S = JSON.parse(fs.readFileSync(path.join(OUT, 'assets/calc/skills.json'), 'utf8')), W = require('../templates/words').CALC;
+  assert.ok(Object.keys(D.sets).length > 100, String(Object.keys(D.sets).length)); D.names.forEach(([n, s]) => { assert.ok(U.has(n), n); assert.strictEqual(U.get(n).s, s); }); Object.values(D.alone).flat().forEach(([k]) => assert.ok(S[k], k));
+  for (const [k, l] of Object.entries(D.sets)) { assert.ok(S[k], k); for (const s of l) {
+    const n = s.p.map(p => D.names[p[0]][0]), say = k + ': ' + n.join(' + '); assert.ok(n.length >= 2 && n.length <= 4 && new Set(n).size === n.length && new Set(s.p.map(p => p[1])).size === n.length, say); s.p.forEach(([i, slot, , why]) => { assert.ok(W.slots[slot], slot); assert.ok(!why || U.get(D.names[i][0]).raw.split('\n').includes(why), say + ': ' + why); });
+    assert.ok(s.g > s.a && s.g >= 1.05, say); assert.strictEqual(s.r, Math.max(...n.map(x => U.get(x).r)), say); assert.ok(s.r <= D.level, say); not.forEach(([a, b]) => assert.ok(!(n.includes(a) && n.includes(b)), say)); if (n.includes('Bursting Decay')) assert.ok(s.x > 0, say + ': the drain is told'); if (n.includes('Kaom\'s Heart')) assert.ok(s.no.some(x => /no Spirit/.test(x[1])), say); } }
+});
+
 test('calculator: Critical Hit Chance that cannot be Rerolled is not, whatever else is worn', async () => {
   const e = await calcEngine(), x = CALC.sunder, set = x.sets.hard, U = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'data', 'unique-items.json'), 'utf8')), raw = n => U.find(u => u.n === n).raw; e.job(x.job, 65); const wear = items => { e.ask({ cmd: 'change', set, items: { Amulet: '', Gloves: '', ...items } }); return e.ask({ cmd: 'eval', sets: [set] })[0]; };
   const none = wear({}), sight = wear({ Amulet: raw('Hinekora\'s Sight') }), mal = wear({ Gloves: raw('Maligaro\'s Virtuosity') }), both = wear({ Amulet: raw('Hinekora\'s Sight'), Gloves: raw('Maligaro\'s Virtuosity') }); wear({});

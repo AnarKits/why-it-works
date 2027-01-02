@@ -57,8 +57,9 @@ function calcPage(calc, others, ratings, rules) {
 <div class="cx-turned" id="c-turned" hidden></div>
 <div class="cx-idle"><p id="c-idle-say"></p><ul class="calc-worn" id="c-idle" hidden></ul></div></section>
 <div class="cx-start" id="c-start">
-<section class="panel" id="c-doors" aria-labelledby="c-doors-h"><header class="panel-head"><h2 id="c-doors-h">${esc(C.own.skill)}</h2><span class="panel-note">${esc(C.own.skillNote)}</span></header>
-<div class="cx-bar"><label class="vh" for="c-skill">${esc(C.skill)}</label><input type="text" id="c-skill" class="calc-free" maxlength="40" placeholder="${esc(C.choose)}" autocomplete="off" spellcheck="false"></div>
+<section class="panel" id="c-doors" aria-labelledby="c-doors-h"><header class="panel-head"><h2 id="c-doors-h">${esc(C.combos.head)}</h2><span class="panel-note">${esc(C.combos.note)}</span></header>
+<div class="cx-bar"><label class="vh" for="c-skill">${esc(C.skill)}</label><input type="text" id="c-skill" class="calc-free" maxlength="40" placeholder="${esc(C.combos.grey)}" autocomplete="off" spellcheck="false"></div>
+<ul class="cb-hits" id="c-combo-hits" hidden></ul><div class="cb-out" id="c-combo" hidden></div>
 <div class="own-doors"><div class="cx-doors" id="c-skills">${doors}</div><div class="cx-more" id="c-more"><h2>${esc(C.est.head)}</h2><p>${esc(C.est.headLine)}</p></div><div class="cx-doors" id="c-skills-more">${doorsOf(others)}</div></div><p class="panel-line" id="c-skill-none" hidden>${esc(C.noSuch)}</p></section>
 <div class="cx-col"><section class="panel" id="c-mine" aria-labelledby="c-mine-h"><header class="panel-head"><h2 id="c-mine-h">${esc(C.mine)}</h2></header>
 <div class="calc-form"><p class="calc-say">${esc(C.mineLine)}</p><label class="vh" for="c-code">${esc(C.mineCode)}</label><textarea id="c-code" rows="4" placeholder="${esc(C.mineGrey)}" spellcheck="false" autocomplete="off"></textarea><button type="button" class="btn" id="c-load">${esc(C.mineGo)}</button><button type="button" class="btn-text" id="c-saved">${esc(C.mineFile)}</button><input type="file" id="c-saved-in" accept=".xml" hidden><p class="calc-say">${esc(C.planLine)}</p><button type="button" class="btn-text" id="c-file">${esc(C.planGo)}</button><input type="file" id="c-file-in" accept=".build" hidden><p class="calc-say">${esc(C.mineNo)}</p></div></section>
@@ -81,7 +82,7 @@ ${panel('c-late', C.late, `<div class="cx-asc" id="c-asc"></div><div class="calc
 <div class="calc-bar" id="c-bar" hidden aria-hidden="true"></div>
 <script type="application/json" id="calc-words">${JSON.stringify({ C, tiers, from, RATE: { axes: W.RATE.axes }, at: '.' }).replace(/</g, '\\u003c')}</script>
 </div>`;
-  return P.frame({ title: W.site, bodyClass: 'page-builds page-calc', comment: 'The calculator.', main, calc: true, extraScripts: ['ordinary', 'rate', 'star-draw', 'map', 'search', 'passives', 'sum', 'setup', 'also', 'route', 'path', 'every', 'versus', 'todo', 'gear', 'sets', 'uniques', 'anoint', 'nothing', 'jewels', 'best', 'runes', 'ahead', 'own', 'look', 'kept', 'calc'].map(n => `assets/calc/${n}.js`) });
+  return P.frame({ title: W.site, bodyClass: 'page-builds page-calc', comment: 'The calculator.', main, calc: true, extraScripts: ['ordinary', 'rate', 'star-draw', 'map', 'search', 'passives', 'sum', 'setup', 'also', 'route', 'path', 'every', 'versus', 'todo', 'gear', 'sets', 'uniques', 'combos', 'anoint', 'nothing', 'jewels', 'best', 'runes', 'ahead', 'own', 'look', 'kept', 'calc'].map(n => `assets/calc/${n}.js`) });
 }
 
 // a link that opens one of a worked skill's full trees, with these ascendancy passives taken if any, in the form the page itself uses for a changed build

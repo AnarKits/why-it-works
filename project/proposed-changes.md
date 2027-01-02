@@ -17,7 +17,7 @@ What was found, using the calculator as a visitor would (Chromium, level 65):
 | Step | What changes | Done when |
 |---|---|---|
 | 1. Templates and gold line agree | Packs count as well as a boss; every template is improved by our own search | Pressing the button on any template finds nothing worth having, and a check holds it so |
-| 1b. Start from anything | Name a skill or an item; the calculator finds the sets that compound with it, across gems, passives, ascendancy and uniques, and says why each works | A skill or item with a known strong set has it named, without being told |
+| 1b. Combos | Name a skill or an item; the calculator finds the sets that compound with it, across gems, passives, ascendancy and uniques, and says why each works | A skill or item with a known strong set has it named, without being told |
 | 1c. Heat (the owner's idea and yes, 2 January 2027) | One scale from dark to glowing for how much each of your picks carries the build, the same on passives, gems and gear: cold grey does nothing here, glowing carries it. The star stays “take this next”. It replaces the three shades of violet on your passives, adds no control, and red is never used, because red says “bad”. What the sums can't judge is not grey: it gets a mark of its own. | The strongest and the idle picks of a build are seen without reading a figure |
 | 2. One way to improve | The three buttons become one list, best first; the page gets shorter | One press takes a visitor from a build to its next change |
 | 3. Trade links that match | Each gear suggestion opens a search for that very line, on any character; how to turn on live search is said once | Every gear row has a link that asks for what the row says |

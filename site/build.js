@@ -243,6 +243,7 @@ function build(opts) {
   write(path.join(calcDir, 'trade.json'), JSON.stringify({ urls: Array.from(seen.keys()), skills: trade }));
   const links = readJson(path.join(dataDir, 'unique-links.json')), apart = n => links.not.filter(p => p.slice(0, 2).includes(n)).map(p => p.find(m => m !== n)); // the uniques known to do more together (tools/links.py)
   write(path.join(calcDir, 'uniques.json'), JSON.stringify(readJson(path.join(dataDir, 'unique-items.json')).map(x => Object.assign({}, x, links.links[x.n] && { w: links.links[x.n] }, apart(x.n).length && { a: apart(x.n) }))));
+  fs.copyFileSync(path.join(dataDir, 'sets.json'), path.join(calcDir, 'combos.json')); // sets of uniques, worked out beforehand (tools/sets.mjs)
   fs.copyFileSync(path.join(dataDir, 'tree-map.json'), path.join(calcDir, 'tree.json'));
   write(path.join(outDir, 'index.html'), calcPage(calc, others, ratings, readJson(path.join(dataDir, 'game-rules.json'))));
   // patch notes: the page, what it looks for, and the reader
