@@ -1107,6 +1107,7 @@ test('builds: the scores are counted from the signs, and only mapping, bossing a
   // an A needs something beside our own reading: players, the ladder, or a sum that holds it all
   assert.strictEqual(BS.score(none, 0.5, true, null, false).tier, 'B'); assert.strictEqual(BS.score(none, 0.5, true, null, true).tier, 'A'); assert.strictEqual(BS.score(S, 0.5, true, null, false).tier, 'A', 'the ladder speaks for it'); assert.strictEqual(BS.score(none, 5, true, 3, false).tier, 'A', 'its players do');
   assert.strictEqual(buildR(BUILDS.builds.find(b => b.slug === 'arc-chronomancer')).tier, 'B');
+  for (const b of BUILDS.builds) assert.strictEqual(html[`build-${b.slug}.html`].includes(`<dt>${W.BUILDS.damage}</dt><dd>${P.esc(W.BUILDS.noFigure)}`), b.sums === false && !buildR(b).proven, `${b.slug}: only a build with no figure at all says so`);
   assert.strictEqual(flip({ ladder: { top: 'weak', hard: 'usual', solo: 'usual' } }).tier, 'A', 'Hardcore speaks for it');
   for (const b of BUILDS.builds) {
     const r = buildR(b), three = ['map', 'boss', 'alive'].map(k => r.scores[k]), avg = three.reduce((a, v) => a + v, 0) / 3, low = Math.min(...three);
