@@ -241,7 +241,8 @@ function build(opts) {
   const seen = new Map(), slotOf = { body: 'Body Armour', belt: 'Belt', boots: 'Boots', amulet: 'Amulet', ring1: 'Ring 1', ring2: 'Ring 2', helmet: 'Helmet', gloves: 'Gloves' }, ref = u => { if (!seen.has(u)) seen.set(u, seen.size); return seen.get(u); };
   const trade = Object.fromEntries(pages.filter(p => p.kind === 'skill').map(p => [p.slug, Object.fromEntries(p.levels.map(l => { const at = p.byLevel[l], w = at.weapon && at.weapon.trade, main = (calc[p.slug].job.levels[l].items || {})['Weapon 1'] ? 'Weapon 1' : 'Weapon 2'; return [l, Object.assign(w ? { [main]: ref(w.url) } : {}, Object.fromEntries(Object.entries(at.gearTrade || {}).map(([s, t]) => [slotOf[s], ref(t.url)])))]; }))]));
   write(path.join(calcDir, 'trade.json'), JSON.stringify({ urls: Array.from(seen.keys()), skills: trade }));
-  write(path.join(calcDir, 'uniques.json'), JSON.stringify(readJson(path.join(dataDir, 'unique-items.json'))));
+  const links = readJson(path.join(dataDir, 'unique-links.json')).links; // the uniques known to do more together (tools/links.py)
+  write(path.join(calcDir, 'uniques.json'), JSON.stringify(readJson(path.join(dataDir, 'unique-items.json')).map(x => (links[x.n] ? Object.assign({}, x, { w: links[x.n] }) : x))));
   fs.copyFileSync(path.join(dataDir, 'tree-map.json'), path.join(calcDir, 'tree.json'));
   write(path.join(outDir, 'index.html'), calcPage(calc, others, ratings, readJson(path.join(dataDir, 'game-rules.json'))));
   // patch notes: the page, what it looks for, and the reader

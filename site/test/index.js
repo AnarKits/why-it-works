@@ -1740,8 +1740,42 @@ test('calculator: a unique says what it waits for only while nothing in the buil
   const T = S['skeletal-arsonist']; if (T) { e.job(T.job, 65); e.ask({ cmd: 'change', set: T.sets.hard, items: { 'Body Armour': raw('Necromantle') } }); assert.deepStrictEqual(list(e.ask({ cmd: 'waits', set: T.sets.hard }).l), [], 'Minions are there'); }
 });
 
+// uniques as sets (site/static/calc/sets.js): the owner, 2 January 2027: "dont think of it as pairs, think of unique combos as sets. Sometimes a 3rd or 4th is required"
+const setsOf = () => { const r = {}; require('vm').runInNewContext(fs.readFileSync(path.join(__dirname, '..', 'static', 'calc', 'sets.js'), 'utf8').replace(/typeof window[^)]*window/, 'r'), { r, Math, Map, Set, Array, Object, Infinity }); return r.WIW_SETS; };
+// a made-up character: one piece a slot, and what they come to worked out by hand
+const madeUp = (worth, { links = {}, all }) => {
+  const f = w => worth(new Set(Object.values(w))), cands = all.map(n => ({ x: { n, raw: n }, slot: n, v: [f({ [n]: n }).d / f({}).d, f({ [n]: n }).a / f({}).a] })), score = v => Math.log(v[0]) + 0.7 * Math.log(v[1]);
+  return { cands, close: cands.filter(c => c.v[0] > 1.03 && c.v[1] >= 0.85), rare: () => '', links: n => links[n] || [], over: (x, y) => [x.d / y.d, x.a / y.a], works: x => !!x && x.d > 0, score, LEAST: 1.03, KEEP: 0.85, on: () => true, tell() {},
+    weigh: async l => l.map(o => ({ base: f(o.on), items: o.raws.map(r => [{ slot: r, f: f({ ...o.on, [r]: r }) }]) })), together: async l => l.map(w => f(Object.fromEntries(Object.entries(w).filter(([, r]) => r)))) };
+};
+test('uniques: a set grows to as many pieces as it takes, and holds none that only comes along', async () => {
+  const S = setsOf(), has = (s, ...l) => l.every(n => s.has(n)), all = ['a', 'b', 'c', 'd', 'plain', 'dud'], links = { a: ['b'], b: ['a', 'c'], c: ['b', 'd'], d: ['c'] };
+  const four = s => ({ d: 100 * (has(s, 'a', 'b') ? 1.1 : 1) * (has(s, 'a', 'b', 'c') ? 1.3 : 1) * (has(s, 'a', 'b', 'c', 'd') ? 1.5 : 1) * (s.has('plain') ? 1.05 : 1), a: 100 });
+  const r = await S.find(madeUp(four, { all, links })); assert.strictEqual(r.p.map(c => c.x.n).sort().join(), 'a,b,c,d'); assert.ok(Math.abs(r.v[0] - 1.1 * 1.3 * 1.5) < 1e-9); assert.ok(Math.abs(r.apart - 1) < 1e-9, 'apart they do nothing'); r.p.forEach(c => assert.ok(c.leans.length));
+  assert.strictEqual(await S.find(madeUp(s => ({ d: 100 * (s.has('a') ? 1.2 : 1) * (s.has('b') ? 1.2 : 1), a: 100 }), { all, links })), null, 'two good pieces that have nothing to do with each other are no set');
+  assert.strictEqual(await S.find(madeUp(s => ({ d: has(s, 'a', 'b') ? 200 : 100, a: has(s, 'a', 'b') ? 60 : 100 }), { all, links })), null, 'nor one that costs too much of staying alive');
+  let n = 0; assert.strictEqual(await S.find(Object.assign(madeUp(four, { all, links }), { on: () => n++ < 2 })), null, 'it stops when told to');
+});
+
+test('uniques: the pairs a set grows from are real pieces, and a pair goes both ways', () => {
+  const root = path.join(__dirname, '..', '..'), { links, skills } = JSON.parse(fs.readFileSync(path.join(root, 'data', 'unique-links.json'), 'utf8')), names = new Set(JSON.parse(fs.readFileSync(path.join(root, 'data', 'unique-items.json'), 'utf8')).map(u => u.n)); assert.ok(skills.length >= 20, String(skills.length));
+  for (const [a, l] of Object.entries(links)) { assert.ok(names.has(a), a); l.forEach(b => assert.ok(links[b].includes(a), a + ' and ' + b)); } assert.ok(links['Crown of Eyes'].includes('Doedre\'s Tenure')); assert.ok(!(links['Hinekora\'s Sight'] || []).includes('Maligaro\'s Virtuosity'), 'one line rules the other out');
+});
+
+test('calculator: Critical Hit Chance that cannot be Rerolled is not, whatever else is worn', async () => {
+  const e = await calcEngine(), x = CALC.sunder, set = x.sets.hard, U = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'data', 'unique-items.json'), 'utf8')), raw = n => U.find(u => u.n === n).raw; e.job(x.job, 65); const wear = items => { e.ask({ cmd: 'change', set, items: { Amulet: '', Gloves: '', ...items } }); return e.ask({ cmd: 'eval', sets: [set] })[0]; };
+  const none = wear({}), sight = wear({ Amulet: raw('Hinekora\'s Sight') }), mal = wear({ Gloves: raw('Maligaro\'s Virtuosity') }), both = wear({ Amulet: raw('Hinekora\'s Sight'), Gloves: raw('Maligaro\'s Virtuosity') }); wear({});
+  assert.strictEqual(sight.crit, 100); assert.ok(mal.crit < 20 && both.crit < 20, 'Inevitable is a kind of Rerolling'); assert.ok(both.d / none.d < 1.05 * (sight.d / none.d) * (mal.d / none.d), `${both.d / none.d}`);
+});
+
+test('calculator: pieces held up beside others come to the same as all of them put on, and nothing stays on', async () => {
+  const e = await calcEngine(), x = CALC.sunder, set = x.sets.hard, U = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'data', 'unique-items.json'), 'utf8')), raw = n => U.find(u => u.n === n).raw, sup = x.job.steps.filter(s => s.kind === 'support').map(s => s.name); e.job(x.job, 65); const was = e.ask({ cmd: 'eval', sets: [set] })[0].d;
+  const [H, B, G] = ['Crown of Eyes', 'Irongrasp', 'Doedre\'s Tenure'].map(raw), r = e.ask({ cmd: 'weigh', set, supports: sup, worlds: [{ on: { Helmet: H, 'Body Armour': B }, raws: [G] }, { on: { Gloves: G }, raws: [H, B] }] }).worlds, t = e.ask({ cmd: 'together', set, supports: sup, sets: [{ Helmet: H, 'Body Armour': B, Gloves: G }, { Gloves: G, Helmet: H }, { Gloves: G, 'Body Armour': B }] }).f, near = (a, b) => assert.ok(Math.abs(a / b - 1) < 1e-6, `${a} and ${b}`);
+  near(r[0].items[0].tries[0].f.d, t[0].d); near(r[1].items[0].tries[0].f.d, t[1].d); near(r[1].items[1].tries[0].f.d, t[2].d); near(e.ask({ cmd: 'eval', sets: [set] })[0].d, was);
+});
+
 test('calculator: every word and every place its scripts ask for is on the page', () => {
-  const C = require('../templates/words').CALC, ids = new Set([...html['index.html'].matchAll(/ id="([\w-]+)"/g)].map(m => m[1])), names = ['calc', 'sum', 'setup', 'also', 'path', 'every', 'versus', 'todo', 'gear', 'uniques', 'anoint', 'nothing', 'jewels', 'best', 'runes', 'ahead', 'passives', 'map', 'own', 'look', 'kept'];
+  const C = require('../templates/words').CALC, ids = new Set([...html['index.html'].matchAll(/ id="([\w-]+)"/g)].map(m => m[1])), names = ['calc', 'sum', 'setup', 'also', 'path', 'every', 'versus', 'todo', 'gear', 'sets', 'uniques', 'anoint', 'nothing', 'jewels', 'best', 'runes', 'ahead', 'passives', 'map', 'own', 'look', 'kept'];
   for (const n of names) {
     const t = fs.readFileSync(path.join(__dirname, '..', 'static', 'calc', n + '.js'), 'utf8');
     for (const m of t.matchAll(/\bC\.(\w+)(?:\.(\w+))?/g)) { assert.ok(m[1] in C, `${n}.js: C.${m[1]}`); if (m[2] && typeof C[m[1]] === 'object' && !Array.isArray(C[m[1]])) assert.ok(m[2] in C[m[1]], `${n}.js: C.${m[1]}.${m[2]}`); }

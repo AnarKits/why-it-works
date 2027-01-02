@@ -34,6 +34,7 @@ local jobf,lv=... ; arg={} ; print=function() end
 dofile("HeadlessWrapper.lua")
 local here=(debug.getinfo(1,"S").source:match("@(.*/)") or "") HERE=here
 local pickPart=dofile(here.."part.lua")
+dofile(here.."reroll.lua")
 local json=require("dkjson") local function read(p) local f=assert(io.open(p)) local d=assert(json.decode(f:read("*a"))) f:close() return d end
 local J=read(jobf) local OWN=J.xml local MADE=not OWN and not J.levels[lv] and dofile(here.."level.lua")(J,tonumber(lv)) or nil local L=OWN and {} or MADE or J.levels[lv]
 -- a whole character, as Path of Building exports it: {"xml":...} is loaded as it stands, and everything asked is a change to it
@@ -335,6 +336,11 @@ local function weigh(q) local s=setOf(q.set or {}) local out={} for i,raw in ipa
 -- "supports": the main skill's own, always sent: a piece that grants the skill takes them off with it (Radiant Grief)
 local function together(q) local s=setOf(q.set or {}) local out={} for i,items in ipairs(q.sets) do local was={} for _,k in ipairs({"Weapon 1","Weapon 2"}) do local w=worn(k) was[k]=w and w:BuildRaw() or "" end for k in pairs(items) do local w=worn(k) was[k]=w and w:BuildRaw() or "" end
     local c=change({items=items,supports=q.supports}) out[i]=(c.bad or c.gone) and {err=c.bad or "gone"} or figures(s) change({items=was,supports=q.supports}) end return {base=figures(s),f=out} end
+-- pieces held up as in weigh, with others already on: what the next piece of a set would do. "worlds": [{"on":{slot: raw},"raws":[item text,...]},...], one after another; the character stands as it did afterwards
+local function beside(q) local was,out={}, {} for _,k in ipairs({"Weapon 1","Weapon 2"}) do local w=worn(k) was[k]=w and w:BuildRaw() or "" end for _,o in ipairs(q.worlds) do for k in pairs(o.on) do local w=worn(k) was[k]=w and w:BuildRaw() or "" end end
+  local now={} for i,o in ipairs(q.worlds) do local put={} for k in pairs(now) do put[k]=was[k] end for k,raw in pairs(o.on) do put[k]=raw end put["Weapon 1"]=put["Weapon 1"] or was["Weapon 1"] put["Weapon 2"]=put["Weapon 2"] or was["Weapon 2"] now=o.on
+    local c=change({items=put,supports=q.supports}) out[i]=(c.bad or c.gone) and {base={err=c.bad or "gone"},items={}} or weigh({set=q.set,quick=true,raws=o.raws}) end
+  change({items=was,supports=q.supports}) return {worlds=out} end
 -- what the uniques worn wait for and nothing in the build gives (waits.lua). "set": the passives taken
 local WAITS local function waits(q) WAITS=WAITS or dofile(here.."waits.lua") local s=setOf(q.set or {}) local function lines(it) local l={} for _,k in ipairs({"enchantModLines","runeModLines","implicitModLines","explicitModLines"}) do for _,m in ipairs(it[k] or {}) do if m.line and (not it.CheckModLineVariant or it:CheckModLineVariant(m)) then l[#l+1]=m.range and itemLib.applyRange(m.line,m.range,m.valueScalar) or m.line end end end return l end
   local on={} for key,x in pairs(build.itemsTab.slots) do local nm=shown(key) local it=nm and build.itemsTab.items[x.selItemId] if it and it.base and not (nm=="Weapon 2" and handless(s)) then on[#on+1]={slot=nm,name=it.title,lines=lines(it),buckler=it.base.subType=="Buckler" or it.base.tags.buckler or it.type=="Buckler"} end end table.sort(on,function(a,b) return a.slot<b.slot end)
@@ -475,7 +481,7 @@ for line in io.stdin:lines() do local q=json.decode(line)
   -- somebody else's pieces, gems, passives or ascendancy on this build for one look, and then the build as it was
   elseif q.cmd=="hold" then local function put(x) if x.asc then ascend({name=x.asc.name,take=x.asc.take or {},set=x.set}) end return change(x) end
     local ok,r=pcall(function() local c=put(q.with) return {bad=c.bad,req=c.req,needs=c.needs,cleared=c.cleared,f=not c.bad and (c.gone and {err="gone"} or figures(setOf(q.with.set or {}))) or nil} end) local ok2,e=pcall(put,q.back) if ok2 and e.gone then ok2,e=false,"gone" end say(ok2 and (ok and r or {error=tostring(r)}) or {error=tostring(e),lost=true})
-  elseif q.cmd=="weigh" then say(weigh(q))
+  elseif q.cmd=="weigh" then say((q.worlds and beside or weigh)(q))
   elseif q.cmd=="together" then say(together(q))
   elseif q.cmd=="waits" then say(waits(q))
   elseif q.cmd=="runes" then say(runes(q))
