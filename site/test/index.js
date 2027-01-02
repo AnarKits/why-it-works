@@ -775,7 +775,7 @@ test('builds: each figure on an ascendancy passive is the sums\u2019 own, and st
     if (r.with) assert.ok(html[`build-${b.slug}.html`].includes(P.esc(r.with.say)), `${n.name} says what it takes as true`);
     seen++;
   }
-  assert.ok(seen >= 10, seen + ' figures');
+  assert.ok(seen >= 8, seen + ' figures'); // a build with sums of its own says what its passives do together, on its own tree
 });
 
 test('a unique item that gives a skill says so, and a low-level weapon with no gain says it was tried at level 65', () => {
@@ -879,7 +879,7 @@ test('builds: the second big sword and the warcry say what the sums say, and wha
   assert.ok(two.includes(`${evis.asks.need.Str} Strength and ${evis.asks.need.Dex} Dexterity`));
   assert.ok(two.includes('Triple Attribute requirements of Martial Weapons'), 'the passive opens in the game\u2019s own words');
   const titan = html['build-sunder-titan.html'];
-  assert.ok(titan.includes(`${gain(extra('sunder', 'infernal-cry'))}% to Sunder`) && titan.includes('Brutality II'));
+  assert.ok(titan.includes(`${gain(extra('earthshatter', 'infernal-cry'))}% to Earthshatter`) && !/% to Sunder/.test(titan) && titan.includes('Brutality II'));
 });
 
 test('dagger skills: what a second dagger adds is what the sums say', () => {
@@ -1922,6 +1922,25 @@ test('calculator: a jewel that skips the way opens the passives in its ring, and
     assert.ok(Math.abs(r.now.d / f.d - 1) < 1e-6 && Math.abs(r.now.ehp / f.ehp - 1) < 1e-6, `${j.v}: promised ${f.d}, gave ${r.now.d}`); const back = e.ask({ cmd: 'change', items: { [slot]: '' }, set }).now; assert.ok(Math.abs(back.d / was.d - 1) < 1e-6, 'not as it was');
   }
   assert.strictEqual(e.ask({ cmd: 'loose', l: [{ raw: 'Rarity: MAGIC\nRuby', socket: socket.id }] })[0].length, 0, 'an ordinary jewel opens nothing');
+});
+
+test('builds: a thrown or shot build opens with the boss as far off as where its tree was searched', () => {
+  const Z = require('zlib'), { linkOf } = require('../../tools/settled.js'), all = Object.assign({}, JSON.parse(fs.readFileSync(path.join(DATA, 'others.json'), 'utf8')), JSON.parse(fs.readFileSync(path.join(DATA, 'calc.json'), 'utf8'))); let seen = 0;
+  for (const b of BUILDS.builds) {
+    const f = path.join(DATA, 'sums', 'builds', 'tree', b.slug + '.json'), link = linkOf(b.slug); if (!fs.existsSync(f) || !link) continue; const far = !!all[P.slug(b.play.main)].far;
+    assert.strictEqual(JSON.parse(fs.readFileSync(f, 'utf8')).far, far, `${b.slug}: its tree was searched from the wrong distance`);
+    const s = JSON.parse(Z.inflateSync(Buffer.from(link.split('.').pop(), 'base64url'))); assert.strictEqual((s.f || {}).enemyDistance, far ? 61 : undefined, b.slug); if (far) seen++;
+  }
+  assert.ok(seen >= 7, seen + ' thrown or shot');
+});
+
+test('builds: on every template the best-changes button finds nothing worth having, or the page knows why', () => {
+  const { linkOf, stamp } = require('../../tools/settled.js'), LEAST = 5, S = JSON.parse(fs.readFileSync(path.join(DATA, 'settled.json'), 'utf8')), WHY = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'builds', 'unsettled.json'), 'utf8'));
+  const on = SRC.builds.map(b => b.slug).filter(linkOf); assert.ok(on.length >= 40, on.length + ' builds open in the calculator');
+  assert.deepStrictEqual(on.filter(s => !WHY[s] && !S[s]), [], 'never pressed: run tools/settled.js');
+  assert.deepStrictEqual(on.filter(s => S[s] && S[s].link !== stamp(linkOf(s))), [], 'changed since the button was pressed on them: run tools/settled.js');
+  assert.deepStrictEqual(on.filter(s => S[s] && S[s].found >= LEAST && !WHY[s]).map(s => `${s} +${S[s].found}%`), [], 'the button still finds something: take it into the template, or say why not in content/builds/unsettled.json');
+  for (const s of Object.keys(WHY)) { assert.ok(on.includes(s), s); assert.ok(!S[s] || S[s].found >= LEAST, `${s} is settled: its reason can go`); }
 });
 
 test('calculator: making the best changes keeps what adds, gives back what does not, and can all be taken back', async () => {

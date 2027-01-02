@@ -17,7 +17,7 @@
 
   root.WIW_MAP = function (box, on) { // on: {point(id or null): the pointer is over it, press(id or null, {touch, dense: the dots are closer than a fingertip}), hold(id): a finger rested on it, stay(where the pointer went): keep what was pointed at, pick(ascendancy), left(): how much of the picture a panel covers, under(): how much of its foot the strip covers}
     const doc = document, cv = box.querySelector('canvas'), pen = cv.getContext('2d'), css = getComputedStyle(doc.documentElement), ink = k => css.getPropertyValue('--' + k).trim();
-    const INK = { faint: ink('tree-line'), small: ink('tree-small'), big: ink('tree-big'), key: ink('tree-key'), lit: ink('violet'), warn: ink('cost'), well: ink('well'), text: ink('text'), dim: ink('text-3'), mid: ink('text-2'), gain: ink('gain'), cost: ink('cost'), panel: ink('panel'), mine: ['tree-mine-1', 'tree-mine-1', 'tree-mine-2', 'tree-mine-3'].map(ink), gold: ink('amber'), helps: ink('tree-helps'), tag: ink('tree-tag') };
+    const INK = { faint: ink('tree-line'), small: ink('tree-small'), big: ink('tree-big'), key: ink('tree-key'), lit: ink('violet'), warn: ink('cost'), well: ink('well'), text: ink('text'), dim: ink('text-3'), mid: ink('text-2'), gain: ink('gain'), cost: ink('cost'), panel: ink('panel'), mine: [0, 1, 2, 3, 4, 5, 6].map(i => ink('heat-' + i)), asc: ink('tree-mine-3'), tie: ink('tree-mine-1'), gold: ink('amber'), helps: ink('tree-helps'), tag: ink('tree-tag') };
     const m = { all: new Map(), taken: new Set(), cut: new Set(), fresh: new Set(), way: new Set(), found: new Set(), gone: new Set(), come: new Set(), tone: new Map(), warn: new Set(), marks: new Set(), lit: new Set(), star: new Map(), tag: new Set(), path: new Set(), back: new Set(), give: new Set(), at: null, pin: null, wide: null, home: -1, cls: '' };
     let edges = [], base = null, asc = [], inAsc = new Map(), boxes = [], names2 = [], hot = -1, mix = 0, flight = 0, auto = 'whole', grid = new Map(), v = { x: 0, y: 0, k: 0.05 }, w = 0, h = 0, due = false, ratio = 1, moved = 0;
     const CELL = 600, cell = (x, y) => Math.floor(x / CELL) + ',' + Math.floor(y / CELL);
@@ -95,7 +95,7 @@
       if (mix < 1 && asc.length) { const R = (small() ? 90 : 165) / v.k, g = pen.createRadialGradient(0, 0, R * 0.62, 0, 0, R * 1.12); g.addColorStop(0, `rgba(10,11,15,${1 - mix})`); g.addColorStop(1, 'rgba(10,11,15,0)'); pen.fillStyle = g; pen.fillRect(-R * 1.2, -R * 1.2, R * 2.4, R * 2.4); }
       ascendancies(thin); pen.setTransform(ratio, 0, 0, ratio, 0, 0); if (on.at) on.at(X(0), Y(0));
       const x0 = v.x - w / 2 / v.k - 1400, x1 = v.x + w / 2 / v.k + 1400, y0 = v.y - h / 2 / v.k - 1400, y1 = v.y + h / 2 / v.k + 1400, inside = (x, y) => x > x0 && x < x1 && y > y0 && y < y1;
-      const starts = id => (m.all.get(id) || {}).t === 'ClassStart', has = id => m.taken.has(id), way = id => has(id) || m.way.has(id), mine = [], walk = [], gold = [], onPath = id => m.path.has(id), glow = [[], [], [], []];
+      const starts = id => (m.all.get(id) || {}).t === 'ClassStart', has = id => m.taken.has(id), way = id => has(id) || m.way.has(id), mine = [], walk = [], gold = [], onPath = id => m.path.has(id), glow = [[], [], [], [], [], [], []]; // one of yours glows by how much it does; one not weighed, or that no sum can judge, stays a hollow ring
       edges.forEach(e => { if (!inside(e.x1, e.y1) && !inside(e.x2, e.y2)) return; (has(e.a) && has(e.b) ? mine : (onPath(e.a) || onPath(e.b)) && (onPath(e.a) || has(e.a) || starts(e.a)) && (onPath(e.b) || has(e.b) || starts(e.b)) && !(m.gone.size + m.come.size) ? gold : m.way.size && way(e.a) && way(e.b) && (m.way.has(e.a) || m.way.has(e.b)) ? walk : []).push(e); });
       const shine = (n, make, col) => { pen.shadowColor = col || INK.lit; pen.shadowBlur = n * ratio; make(); make(); pen.shadowBlur = 0; };
       pen.strokeStyle = INK.lit; pen.lineWidth = thin; shine(7, () => path(mine));
@@ -109,7 +109,7 @@
           if (n.hid) return; if (n.t === 'ClassStart') { dot(n, r, INK.well, INK.text, 1.5); dot(n, r * 0.55, INK.text); return; }
           if (m.gone.has(n.id)) dot(n, Math.max(r, 3), INK.well, INK.cost, 2);
           else if (m.come.has(n.id)) dot(n, Math.max(r, 3), INK.gold);
-          else if (mineToo) glow[tone ? tone.n : 2].push(n);
+          else if (mineToo) { if (tone && tone.mine && tone.n >= 0) glow[tone.n].push(n); else dot(n, Math.max(r - 0.5, 1.8), INK.well, INK.lit, Math.max(1.2, r * 0.28)); }
           else if (m.way.has(n.id)) dot(n, r, INK.well, INK.text, 1.5);
           else if (m.star.has(n.id) && !planned) star(px, py, Math.max(7.5, Math.min(13, r + 5)));
           else if (onPath(n.id) && !planned) dot(n, Math.max(r - 0.5, 2), INK.well, INK.gold, Math.max(1.4, r * 0.28));
@@ -122,7 +122,7 @@
           if (big && n.t !== 'Socket' && px > 2 && py > 2 && px < w - 2 && py < h - 2) { const p = n.id === m.pin || n.id === m.at ? 9 : hunt && m.found.has(n.id) ? 6 : m.come.has(n.id) || m.gone.has(n.id) ? 7 : m.star.has(n.id) && !mineToo && !planned ? 8 : onPath(n.id) && !planned ? 6 : mineToo ? 5 : m.way.has(n.id) ? 5 : v.k > 0.15 ? 1 : 0; if (p) names.push({ n, p, r, px, py, s: mineToo ? tone && tone.say || '' : planned ? '' : m.star.get(n.id) || '' }); }
         });
       });
-      glow.forEach((l, t) => { if (!l.length) return; pen.fillStyle = INK.mine[t]; shine(8, () => { pen.beginPath(); l.forEach(n => { const r = radius(n); pen.moveTo(X(n.x) + r, Y(n.y)); pen.arc(X(n.x), Y(n.y), r, 0, 7); }); pen.fill(); }); });
+      glow.forEach((l, t) => { if (!l.length) return; pen.fillStyle = INK.mine[t]; shine(t ? 2 + t * 2 : 0, () => { pen.beginPath(); l.forEach(n => { const r = radius(n); pen.moveTo(X(n.x) + r, Y(n.y)); pen.arc(X(n.x), Y(n.y), r, 0, 7); }); pen.fill(); }, INK.mine[t]); });
       ownAscendancy(names, thin, shine);
       // names, the ones that matter most first, each only where nothing is written yet
       pen.font = '500 12px ' + ink('sans'); pen.textBaseline = 'middle'; const put = [], used = []; names.sort((a, b) => b.p - a.p);
@@ -148,7 +148,7 @@
       const a = asc[m.home]; if (a && a.p === 1) {
         const move = e => { const o = Object.assign({}, e); ['x1', 'x2', 'cx'].forEach(k => { if (o[k] !== undefined) o[k] -= a.x; }); ['y1', 'y2', 'cy'].forEach(k => { if (o[k] !== undefined) o[k] -= a.y; }); return o; }, yes = n => m.lit.has(n.id) || n.t === 'AscendClassStart';
         const l = a.edges.filter(e => yes({ id: e.a, t: a.at.get(e.a).t }) && yes({ id: e.b, t: a.at.get(e.b).t }) && (m.lit.has(e.a) || m.lit.has(e.b))).map(move); if (l.length) { pen.strokeStyle = INK.lit; pen.lineWidth = thin; shine(7, () => path(l)); }
-        const lit = a.nodes.filter(n => m.lit.has(n.id)); if (lit.length) { pen.fillStyle = INK.mine[3]; shine(8, () => { pen.beginPath(); lit.forEach(n => { const o = place(a, n), r = radius(n); pen.moveTo(X(o.x) + r, Y(o.y)); pen.arc(X(o.x), Y(o.y), r, 0, 7); }); pen.fill(); }); }
+        const lit = a.nodes.filter(n => m.lit.has(n.id)); if (lit.length) { pen.fillStyle = INK.asc; shine(8, () => { pen.beginPath(); lit.forEach(n => { const o = place(a, n), r = radius(n); pen.moveTo(X(o.x) + r, Y(o.y)); pen.arc(X(o.x), Y(o.y), r, 0, 7); }); pen.fill(); }); }
         a.nodes.forEach(n => { const o = Object.assign({}, n, place(a, n)), r = radius(n), px = X(o.x), py = Y(o.y), me = n.id === m.pin || n.id === m.at; if (me) dot(o, r + 5, null, INK.text, n.id === m.pin ? 2.5 : 1.25); if (n.t === 'Notable' && px > 2 && py > 2 && px < w - 2 && py < h - 2 && (me || v.k > 0.075)) names.push({ n, p: me ? 9 : m.lit.has(n.id) ? 5 : 1, r, px, py, s: '' }); });
       }
       boxes = []; names2 = []; if (small() || !asc.length) return; const s = v.k, far = whole().k, fade = Math.max(0, Math.min(1, 1 - (s - far * 1.25) / (far * 0.8))); if (!fade) return; pen.globalAlpha = fade; pen.textBaseline = 'middle'; const own = asc[m.home];
@@ -158,7 +158,7 @@
         if (a.twin !== undefined) return; const on2 = own && (own === a || own.twin === a.i) || hot === a.i, cx = Math.cos(a.ang), cy = Math.sin(a.ang), two = asc.find(o => o.twin === a.i); let l = two ? [a.n + ' or', two.n] : a.n.length > 10 && a.n.includes(' ') ? [a.n.split(' ').slice(0, -1).join(' '), a.n.split(' ').pop()] : [a.n]; if (Math.abs(cy) < 0.8 && !two) l = [l.join(' ')];
         const x = X(cx * (RING + 1330)) + cx * 8; let y = Y(cy * (RING + 1330)) + cy * (8 + (l.length - 1) * 8); const near = y; pen.font = (on2 ? 700 : 500) + ' 14.5px ' + ink('sans'); const side = cx > 0.42 ? 'left' : cx < -0.42 ? 'right' : 'center', wide = Math.max(...l.map(t => pen.measureText(t).width)), high = l.length * 16;
         const x0 = side === 'left' ? x : side === 'right' ? x - wide : x - wide / 2; for (let i = 0; i < 9 && side === 'center' && boxes.some(b => x0 < b[2] + 5 && x0 + wide > b[0] - 5 && y - high / 2 < b[3] + 4 && y + high / 2 > b[1] - 4); i++) y += Math.sign(cy) * 9;
-        if (Math.abs(y - near) > 10) { pen.beginPath(); pen.moveTo(x, Y(cy * (RING + 1250))); pen.lineTo(x, y - Math.sign(cy) * (high / 2 + 1)); pen.lineWidth = 1; pen.strokeStyle = INK.mine[1]; pen.stroke(); } // a name that had to make room is tied to its tree
+        if (Math.abs(y - near) > 10) { pen.beginPath(); pen.moveTo(x, Y(cy * (RING + 1250))); pen.lineTo(x, y - Math.sign(cy) * (high / 2 + 1)); pen.lineWidth = 1; pen.strokeStyle = INK.tie; pen.stroke(); } // a name that had to make room is tied to its tree
         pen.textAlign = side; pen.fillStyle = on2 ? INK.text : '#c9bfee'; l.forEach((t, j) => pen.fillText(t, x, y + (j - (l.length - 1) / 2) * 16)); boxes.push([x0 - 3, y - high / 2 - 2, x0 + wide + 3, y + high / 2 + 2, a.i]);
       });
       pen.globalAlpha = 1; pen.textAlign = 'left';

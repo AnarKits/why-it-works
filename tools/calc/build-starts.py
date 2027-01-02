@@ -127,9 +127,10 @@ def join():
         # what the card opens at: the same tree, with the ascendancy passives the build takes
         at = next(i for i, x in enumerate(M['asc']) if x['n'] == b['asc']); take = [pick(next(n for n in M['nodes'] if n.get('a') == at and n['n'] == x['name']), b, x) for x in b.get('nodes', [])]
         if take:
-            P = Pob(job); f = P.ask(cmd='ascend', name=b['asc'], take=take, set=out[slug]['path'])['now']; P.end(); out[slug].update(d=round(f['d'], 1), asc=take)
+            P = Pob(job); c.get('far') and P.ask(cmd='distance', tenths=61); f = P.ask(cmd='ascend', name=b['asc'], take=take, set=out[slug]['path'])['now']; P.end(); out[slug].update(d=round(f['d'], 1), asc=take)
         # thrown or shot: does it do less from further off? Some passives and gems want the distance
-        if not (c.get('far') or (others.get(c['like']) or J('data', 'calc.json')[c['like']]).get('far')): pass
+        if c.get('far'): out[slug]['far'] = True  # searched and counted from six metres: its card opens there too
+        elif not (others.get(c['like']) or J('data', 'calc.json')[c['like']]).get('far'): pass
         else:
             P = Pob(job); q = {'cmd': 'ascend', 'name': b['asc'], 'take': take, 'set': out[slug]['path']} if take else {'cmd': 'eval', 'sets': [out[slug]['path']]}; P.ask(cmd='distance', tenths=61); f = P.ask(**q); P.end()
             if (f['now'] if take else f[0])['d'] < out[slug]['d'] * 0.995: out[slug]['near'] = True

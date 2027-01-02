@@ -146,7 +146,7 @@
     hunt.addEventListener('input', seek); hunt.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); step(e.shiftKey ? -1 : 1); } else if (e.key === 'Escape') { hunt.value = ''; seek(); } });
 
     // ---------- tones: what each of yours does, and what each near one would add ----------
-    const step3 = (v, a, b, c) => (v >= c ? 3 : v >= b ? 2 : v >= a ? 1 : 0), unsure = n => list(n.u).length > 0;
+    const unsure = n => list(n.u).length > 0;
     // the passives near enough to look at: up to four points away, the way there counted with each
     const nearby = () => { const l = []; web.forEach(n => { const far = w.far.get(n.id); if (n.asc || n.attr || n.lock || n.t === 'ClassStart' || n.t === 'Socket' || n.x === undefined || !(n.sd || []).length || !far || far > 4 || map.taken.has(n.id)) return; l.push(n); }); return l.sort((x, y) => w.far.get(x.id) - w.far.get(y.id)); };
     // what a passive adds by itself, where the way to it already does something
@@ -166,7 +166,7 @@
     let mode = 'best', matched = '';
     function tones() {
       const b = Q.at(); if (!web || !w || !b) return; const R = Q.known(), all2 = mode === 'all'; map.tone = new Map();
-      R.drop2 && R.drop2.forEach((f, id) => { const n = web.get(id), v = f.err ? 1 : worthOf(share(f)), much = 1 - v; if (n) map.tone.set(id, { mine: true, n: step3(much, 0.0005, 0.01, 0.03), say: much >= 0.0005 ? percent(1, v) : unsure(n) ? '?' : '' }); });
+      R.drop2 && R.drop2.forEach((f, id) => { const n = web.get(id), v = f.err ? 1 : worthOf(share(f)), much = 1 - v; if (n) map.tone.set(id, { mine: true, n: f.err || !Q.heat(f, 'passive') && unsure(n) ? -1 : Q.heat(f, 'passive'), say: much >= 0.0005 ? percent(1, v) : unsure(n) ? '?' : '' }); });
       const helps = (f, id, x) => { if (!f.err && !f.through && !map.tone.has(id) && !map.taken.has(id) && Q.care(x ? itself(x) : share(f)) > 0.002) map.tone.set(id, { n: 1 }); }; if (all2) { R.near.forEach((x, id) => helps(x.f, id, x)); if (R.whole) R.whole.f.forEach((f, id) => helps(f, id)); }
       // the stars stay where they were until the new ones are known, so they move once
       if (mode === 'off') map.star = new Map(); else if (R.done.near) map.star = new Map(best(all2 ? 8 : 5).map(x => { const k = x.s[1] > x.s[0] && x.s[0] < 1.004 || Q.lens() === 'a' ? 1 : 0; return [x.id, percent(1, x.s[k])]; }));

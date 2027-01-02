@@ -20,6 +20,7 @@
 --     or with "worlds":[{"on":{slot:item text},"raws":[...]}] in place of "raws": the same with other pieces already on, one answer for each, and everything as it was afterwards (see beside)
 --   {"cmd":"waits","set":[ids]}      lines on the uniques worn that wait for something nothing in the build gives (waits.lua): the piece, its line, what it waits for, and gems that would
 --   {"cmd":"mine","set":[ids],"slot":"Belt"}  what each line on the Magic and Rare pieces worn (or on that one) is worth: the figures without it
+--   {"cmd":"bare","set":[ids],"slots":["Belt",...]}  the figures with nothing in each of those slots, one at a time
 --   {"cmd":"idle","set":[ids],"lines":[{"slot":"Belt","i":2},...]}  which of those lines can all come off together with nothing changed
 --   {"cmd":"main","g":2,"k":1}         for a whole character: count this skill from here on
 --   {"cmd":"config","input":{name: value}}  one of Path of Building's own settings, from here on: which boss, how far away, and every "is the enemy ..?"
@@ -296,6 +297,8 @@ local function held(s,slot) local w=worn(slot) return not w or not wide(w) and a
 local function inSlot(s,slot,its) local out={} if held(s,slot) then for i,it in ipairs(its) do out[i]=figures(s,{slot=slot,item=it}) end return out end
   local was={} for _,k in ipairs({"Weapon 1","Weapon 2",slot}) do local w=worn(k) was[k]=w and w:BuildRaw() or "" end
   for i,it in ipairs(its) do local c=change({items={[slot]=it:BuildRaw()}}) out[i]=(c.bad or c.gone) and {err="gone"} or figures(s) end change({items=was}) return out end
+local function bareOf(s,slot) if held(s,slot) then return figures(s,{slot=slot}) end local was={} for _,k in ipairs({"Weapon 1","Weapon 2",slot}) do local w=worn(k) was[k]=w and w:BuildRaw() or "" end
+  local c=change({items={[slot]=""}}) local f=(c.bad or c.gone) and {err="gone"} or figures(s) change({items=was}) return f end
 -- every line a jewel can roll, at the lowest it rolls, tried in one socket of this set. "kinds" names the jewels it comes on.
 -- "lost": the lines of a Time-Lost jewel, which each big (or small) passive you have in its ring grants again. Those are tried as one line that many times as big, so a jewel picked from them is weighed again as itself
 local JEWELS={{"Ruby","strjewel","str_radius_jewel"},{"Emerald","dexjewel","dex_radius_jewel"},{"Sapphire","intjewel","int_radius_jewel"}}
@@ -493,6 +496,7 @@ for line in io.stdin:lines() do local q=json.decode(line)
   elseif q.cmd=="ascendancy" then say(ascendancy())
   elseif q.cmd=="jewels" then local ok,r=pcall(jewels,q) say(ok and r or {error=tostring(r)})
   elseif q.cmd=="idle" then say(idle(q))
+  elseif q.cmd=="bare" then local s,out=setOf(q.set or {}),{} for i,k in ipairs(q.slots) do local ok,f=pcall(bareOf,s,k) out[i]=ok and f or {err="failed"} end say(out)
   elseif q.cmd=="mine" then say(mine(setOf(q.set or {}),q.slot))
   elseif q.cmd=="loose" then local out={} for i,x in ipairs(q.l) do local ids={} out[i]=ids local ok,it=pcall(function() return new("Item"):Item(x.raw) end) local d=ok and it and it.jewelData local r=d and it.jewelRadiusIndex -- the passives a jewel lets you take with no way to them
       local function ring(n) for id in pairs(n and n.nodesInRadius and n.nodesInRadius[r] or {}) do local o=build.spec.nodes[id] if o and not o.ascendancyName and (o.type=="Notable" or o.type=="Normal" or o.type=="Keystone") then ids[#ids+1]=id end end end

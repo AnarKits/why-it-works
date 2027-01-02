@@ -1,0 +1,669 @@
+{
+ "name": "Rampage Bear Shaman: full tree with From Nothing",
+ "author": "Why it works",
+ "description": "Druid. 88 passive points, all you have at level 65: the tree with one jewel in it, in the order to take them. Worked out with Path of Building, not yet played. No ascendancy passives and no keystones are in it.",
+ "passives": [
+  {
+   "id": "placeholder2",
+   "level_interval": [
+    2,
+    100
+   ]
+  },
+  {
+   "id": "strength4",
+   "level_interval": [
+    13,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "strength5",
+   "level_interval": [
+    13,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "strength6",
+   "level_interval": [
+    13,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "strength12",
+   "level_interval": [
+    13,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "strength89",
+   "level_interval": [
+    13,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "attributes65",
+   "level_interval": [
+    13,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "strength11",
+   "level_interval": [
+    13,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "strength2",
+   "level_interval": [
+    13,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "shapeshifting1",
+   "level_interval": [
+    13,
+    100
+   ]
+  },
+  {
+   "id": "shapeshifting3",
+   "level_interval": [
+    13,
+    100
+   ]
+  },
+  {
+   "id": "shapeshifting12",
+   "level_interval": [
+    13,
+    100
+   ]
+  },
+  {
+   "id": "strength45_",
+   "level_interval": [
+    16,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "area_attacks12",
+   "level_interval": [
+    16,
+    100
+   ]
+  },
+  {
+   "id": "area_attacks6__",
+   "level_interval": [
+    16,
+    100
+   ]
+  },
+  {
+   "id": "area_attacks29",
+   "level_interval": [
+    16,
+    100
+   ]
+  },
+  {
+   "id": "templar_druid_notable1",
+   "level_interval": [
+    16,
+    100
+   ]
+  },
+  {
+   "id": "strength54",
+   "level_interval": [
+    19,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "physical26",
+   "level_interval": [
+    19,
+    100
+   ]
+  },
+  {
+   "id": "physical28",
+   "level_interval": [
+    19,
+    100
+   ]
+  },
+  {
+   "id": "physical29",
+   "level_interval": [
+    19,
+    100
+   ]
+  },
+  {
+   "id": "physical37",
+   "level_interval": [
+    19,
+    100
+   ]
+  },
+  {
+   "id": "aftershock12",
+   "level_interval": [
+    23,
+    100
+   ]
+  },
+  {
+   "id": "aftershock8",
+   "level_interval": [
+    23,
+    100
+   ]
+  },
+  {
+   "id": "aftershock10",
+   "level_interval": [
+    23,
+    100
+   ]
+  },
+  {
+   "id": "aftershock1",
+   "level_interval": [
+    23,
+    100
+   ]
+  },
+  {
+   "id": "strength16",
+   "level_interval": [
+    28,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "strength17",
+   "level_interval": [
+    28,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "marauder_brute_notable1",
+   "level_interval": [
+    28,
+    100
+   ]
+  },
+  {
+   "id": "melee54",
+   "level_interval": [
+    28,
+    100
+   ]
+  },
+  {
+   "id": "melee55",
+   "level_interval": [
+    28,
+    100
+   ]
+  },
+  {
+   "id": "attributes16",
+   "level_interval": [
+    33,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "attributes15",
+   "level_interval": [
+    33,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "attributes84",
+   "level_interval": [
+    33,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "strength48",
+   "level_interval": [
+    33,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "melee11",
+   "level_interval": [
+    33,
+    100
+   ]
+  },
+  {
+   "id": "melee10",
+   "level_interval": [
+    33,
+    100
+   ]
+  },
+  {
+   "id": "melee33",
+   "level_interval": [
+    33,
+    100
+   ]
+  },
+  {
+   "id": "melee12",
+   "level_interval": [
+    33,
+    100
+   ]
+  },
+  {
+   "id": "strength20",
+   "level_interval": [
+    40,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "strength19",
+   "level_interval": [
+    40,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "strength21",
+   "level_interval": [
+    40,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "two_handed1",
+   "level_interval": [
+    40,
+    100
+   ]
+  },
+  {
+   "id": "two_handed2",
+   "level_interval": [
+    40,
+    100
+   ]
+  },
+  {
+   "id": "two_handed3",
+   "level_interval": [
+    40,
+    100
+   ]
+  },
+  {
+   "id": "two_handed4",
+   "level_interval": [
+    40,
+    100
+   ]
+  },
+  {
+   "id": "two_handed8",
+   "level_interval": [
+    40,
+    100
+   ]
+  },
+  {
+   "id": "strength58",
+   "level_interval": [
+    44,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "attack_speed53",
+   "level_interval": [
+    44,
+    100
+   ]
+  },
+  {
+   "id": "attack_speed54",
+   "level_interval": [
+    44,
+    100
+   ]
+  },
+  {
+   "id": "attack_speed55",
+   "level_interval": [
+    44,
+    100
+   ]
+  },
+  {
+   "id": "strength15",
+   "level_interval": [
+    48,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "attributes32",
+   "level_interval": [
+    48,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "attributes48",
+   "level_interval": [
+    48,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "strength68",
+   "level_interval": [
+    48,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "slow_attacks2_",
+   "level_interval": [
+    48,
+    100
+   ]
+  },
+  {
+   "id": "slow_attacks3",
+   "level_interval": [
+    48,
+    100
+   ]
+  },
+  {
+   "id": "slow_attacks5",
+   "level_interval": [
+    48,
+    100
+   ]
+  },
+  {
+   "id": "slow_attacks10",
+   "level_interval": [
+    48,
+    100
+   ]
+  },
+  {
+   "id": "strength67",
+   "level_interval": [
+    53,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "attributes71",
+   "level_interval": [
+    53,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "strength65_",
+   "level_interval": [
+    53,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "mace13",
+   "level_interval": [
+    53,
+    100
+   ]
+  },
+  {
+   "id": "mace12",
+   "level_interval": [
+    53,
+    100
+   ]
+  },
+  {
+   "id": "strength61_",
+   "level_interval": [
+    55,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "attributes51",
+   "level_interval": [
+    55,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "attributes81",
+   "level_interval": [
+    55,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "slam_area1",
+   "level_interval": [
+    55,
+    100
+   ]
+  },
+  {
+   "id": "slam_area4",
+   "level_interval": [
+    55,
+    100
+   ]
+  },
+  {
+   "id": "slam_area5",
+   "level_interval": [
+    55,
+    100
+   ]
+  },
+  {
+   "id": "warcries9",
+   "level_interval": [
+    60,
+    100
+   ]
+  },
+  {
+   "id": "warcries7_",
+   "level_interval": [
+    60,
+    100
+   ]
+  },
+  {
+   "id": "aftershock7",
+   "level_interval": [
+    60,
+    100
+   ]
+  },
+  {
+   "id": "aftershock5",
+   "level_interval": [
+    60,
+    100
+   ]
+  },
+  {
+   "id": "aftershock3",
+   "level_interval": [
+    60,
+    100
+   ]
+  },
+  {
+   "id": "melee47",
+   "level_interval": [
+    62,
+    100
+   ]
+  },
+  {
+   "id": "melee45_",
+   "level_interval": [
+    62,
+    100
+   ]
+  },
+  {
+   "id": "melee48_",
+   "level_interval": [
+    62,
+    100
+   ]
+  },
+  {
+   "id": "melee52",
+   "level_interval": [
+    62,
+    100
+   ]
+  },
+  {
+   "id": "aftershock6_",
+   "level_interval": [
+    62,
+    100
+   ]
+  },
+  {
+   "id": "aftershock2",
+   "level_interval": [
+    62,
+    100
+   ]
+  },
+  {
+   "id": "mace15",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "mace11",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "jewel_slot1956",
+   "level_interval": [
+    65,
+    100
+   ],
+   "additional_text": "The jewel From Nothing goes here (Resonance)"
+  },
+  {
+   "id": "mace8",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "chaos35",
+   "level_interval": [
+    65,
+    100
+   ],
+   "additional_text": "Needs the jewel From Nothing (Resonance)"
+  },
+  {
+   "id": "monkchakra4",
+   "level_interval": [
+    65,
+    100
+   ],
+   "additional_text": "Needs the jewel From Nothing (Resonance)"
+  },
+  {
+   "id": "monkchakra5",
+   "level_interval": [
+    65,
+    100
+   ],
+   "additional_text": "Needs the jewel From Nothing (Resonance)"
+  }
+ ],
+ "skills": [
+  {
+   "id": "Metadata/Items/Gems/SkillGemBearRampage",
+   "support_skills": [
+    "Metadata/Items/Gems/SupportGemConcentratedEffect",
+    "Metadata/Items/Gems/SupportGemBrutalityTwo",
+    "Metadata/Items/Gems/SupportGemAftershock",
+    "Metadata/Items/Gems/SupportGemChaosInfusion",
+    "Metadata/Items/Gems/SupportGemBullseye"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,665 @@
+{
+ "name": "Tempest Flurry Invoker: sturdier tree",
+ "author": "Why it works",
+ "description": "Monk. 88 passive points, all you have at level 65: staying alive counted three times over, in the order to take them. Worked out with Path of Building, not yet played. No ascendancy passives and no keystones are in it.",
+ "passives": [
+  {
+   "id": "evasion_and_energy_shield1",
+   "level_interval": [
+    16,
+    100
+   ]
+  },
+  {
+   "id": "dexterity1",
+   "level_interval": [
+    16,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "dexterity2",
+   "level_interval": [
+    16,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "dexterity3",
+   "level_interval": [
+    16,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "dexterity8",
+   "level_interval": [
+    16,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "dexterity87",
+   "level_interval": [
+    16,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "attributes66",
+   "level_interval": [
+    16,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "dexterity39",
+   "level_interval": [
+    16,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "dexterity40",
+   "level_interval": [
+    16,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "dexterity42",
+   "level_interval": [
+    16,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "dexterity41",
+   "level_interval": [
+    16,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "attributes26",
+   "level_interval": [
+    16,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "attack18",
+   "level_interval": [
+    16,
+    100
+   ]
+  },
+  {
+   "id": "mana_leech2",
+   "level_interval": [
+    16,
+    100
+   ]
+  },
+  {
+   "id": "accuracy30",
+   "level_interval": [
+    16,
+    100
+   ]
+  },
+  {
+   "id": "attributes22_",
+   "level_interval": [
+    16,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "attributes35",
+   "level_interval": [
+    16,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "lightning_penetration7",
+   "level_interval": [
+    16,
+    100
+   ]
+  },
+  {
+   "id": "lightning_penetration24",
+   "level_interval": [
+    16,
+    100
+   ]
+  },
+  {
+   "id": "shadow_monk_notable2",
+   "level_interval": [
+    21,
+    100
+   ]
+  },
+  {
+   "id": "evasion_and_energy_shield27",
+   "level_interval": [
+    21,
+    100
+   ]
+  },
+  {
+   "id": "evasion_and_energy_shield35_",
+   "level_interval": [
+    21,
+    100
+   ]
+  },
+  {
+   "id": "evasion_and_energy_shield26",
+   "level_interval": [
+    21,
+    100
+   ]
+  },
+  {
+   "id": "shadow_monk_notable1",
+   "level_interval": [
+    21,
+    100
+   ]
+  },
+  {
+   "id": "attributes75",
+   "level_interval": [
+    33,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "evasion_and_energy_shield30",
+   "level_interval": [
+    33,
+    100
+   ]
+  },
+  {
+   "id": "evasion_and_energy_shield36",
+   "level_interval": [
+    33,
+    100
+   ]
+  },
+  {
+   "id": "evasion_and_energy_shield32",
+   "level_interval": [
+    33,
+    100
+   ]
+  },
+  {
+   "id": "evasion_and_energy_shield33",
+   "level_interval": [
+    33,
+    100
+   ]
+  },
+  {
+   "id": "dexterity47",
+   "level_interval": [
+    33,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "dexterity46",
+   "level_interval": [
+    33,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "dexterity7",
+   "level_interval": [
+    33,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "intelligence67",
+   "level_interval": [
+    33,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "attributes12",
+   "level_interval": [
+    33,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "mana23",
+   "level_interval": [
+    33,
+    100
+   ]
+  },
+  {
+   "id": "mana14",
+   "level_interval": [
+    33,
+    100
+   ]
+  },
+  {
+   "id": "mana19",
+   "level_interval": [
+    33,
+    100
+   ]
+  },
+  {
+   "id": "evasion_and_energy_shield31",
+   "level_interval": [
+    33,
+    100
+   ]
+  },
+  {
+   "id": "lightning2",
+   "level_interval": [
+    36,
+    100
+   ]
+  },
+  {
+   "id": "lightning4",
+   "level_interval": [
+    36,
+    100
+   ]
+  },
+  {
+   "id": "lightning8",
+   "level_interval": [
+    36,
+    100
+   ]
+  },
+  {
+   "id": "lightning5",
+   "level_interval": [
+    36,
+    100
+   ]
+  },
+  {
+   "id": "lightning33",
+   "level_interval": [
+    36,
+    100
+   ]
+  },
+  {
+   "id": "attack_speed57",
+   "level_interval": [
+    39,
+    100
+   ]
+  },
+  {
+   "id": "attack_speed59",
+   "level_interval": [
+    39,
+    100
+   ]
+  },
+  {
+   "id": "attack_speed60_",
+   "level_interval": [
+    39,
+    100
+   ]
+  },
+  {
+   "id": "evasion_and_energy_shield4",
+   "level_interval": [
+    40,
+    100
+   ]
+  },
+  {
+   "id": "evasion_and_energy_shield24",
+   "level_interval": [
+    42,
+    100
+   ]
+  },
+  {
+   "id": "evasion_and_energy_shield23",
+   "level_interval": [
+    42,
+    100
+   ]
+  },
+  {
+   "id": "evasion_and_energy_shield2",
+   "level_interval": [
+    43,
+    100
+   ]
+  },
+  {
+   "id": "intelligence68",
+   "level_interval": [
+    52,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "intelligence69",
+   "level_interval": [
+    52,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "attributes86",
+   "level_interval": [
+    52,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "attributes1",
+   "level_interval": [
+    52,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "intelligence60",
+   "level_interval": [
+    52,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "intelligence59",
+   "level_interval": [
+    52,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "intelligence58",
+   "level_interval": [
+    52,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "lightning17",
+   "level_interval": [
+    52,
+    100
+   ]
+  },
+  {
+   "id": "lightning19",
+   "level_interval": [
+    52,
+    100
+   ]
+  },
+  {
+   "id": "lightning20__",
+   "level_interval": [
+    52,
+    100
+   ]
+  },
+  {
+   "id": "lightning_penetration12",
+   "level_interval": [
+    52,
+    100
+   ]
+  },
+  {
+   "id": "lightning_penetration15_",
+   "level_interval": [
+    52,
+    100
+   ]
+  },
+  {
+   "id": "lightning_penetration27",
+   "level_interval": [
+    52,
+    100
+   ]
+  },
+  {
+   "id": "lightning21",
+   "level_interval": [
+    54,
+    100
+   ]
+  },
+  {
+   "id": "lightning22",
+   "level_interval": [
+    54,
+    100
+   ]
+  },
+  {
+   "id": "lightning29",
+   "level_interval": [
+    54,
+    100
+   ]
+  },
+  {
+   "id": "lightning67_",
+   "level_interval": [
+    55,
+    100
+   ]
+  },
+  {
+   "id": "lightning66",
+   "level_interval": [
+    55,
+    100
+   ]
+  },
+  {
+   "id": "lightning65__",
+   "level_interval": [
+    55,
+    100
+   ]
+  },
+  {
+   "id": "lightning70",
+   "level_interval": [
+    55,
+    100
+   ]
+  },
+  {
+   "id": "intelligence45",
+   "level_interval": [
+    61,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "intelligence54",
+   "level_interval": [
+    61,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "intelligence53_",
+   "level_interval": [
+    61,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "energy_shield24",
+   "level_interval": [
+    61,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield23",
+   "level_interval": [
+    61,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield36",
+   "level_interval": [
+    61,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield22",
+   "level_interval": [
+    61,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield9",
+   "level_interval": [
+    61,
+    100
+   ]
+  },
+  {
+   "id": "intelligence103",
+   "level_interval": [
+    62,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield44",
+   "level_interval": [
+    62,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield33_",
+   "level_interval": [
+    62,
+    100
+   ]
+  },
+  {
+   "id": "dexterity9",
+   "level_interval": [
+    65,
+    100
+   ],
+   "additional_text": "Allocate Dexterity"
+  },
+  {
+   "id": "evasion_and_energy_shield5",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "evasion_and_energy_shield8",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "evasion_and_energy_shield22",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "evasion_and_energy_shield7",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "evasion_and_energy_shield11",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield46_",
+   "level_interval": [
+    65,
+    100
+   ]
+  }
+ ],
+ "skills": [
+  {
+   "id": "Metadata/Items/Gems/SkillGemTempestFlurry",
+   "support_skills": [
+    "Metadata/Items/Gems/SupportGemElementalPenetration",
+    "Metadata/Items/Gems/SupportGemLightningInfusion",
+    "Metadata/Items/Gems/SupportGemPrimalArmamentTwo",
+    "Metadata/Items/Gems/SupportGemChaosInfusion",
+    "Metadata/Items/Gems/SupportGemBullseye"
+   ]
+  }
+ ]
+}

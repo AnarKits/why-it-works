@@ -20,9 +20,11 @@
   --lit:       #e9e4fb; /* THE ONE LIGHT SURFACE: a link of the sum that this step changed. Used for nothing else. */
   /* the two colours of the mark */
   --amber: #ffb020; --violet: #a98bff; --violet-deep: #2a2342;
-  /* the passive tree: its lines and dots at rest, yours by what they do, near ones by what they would add */
+  /* heat: how much one of your picks does, from nothing to what carries the build. The same seven on passives, gems and gear. Never red: red says a thing is bad */
+  --heat-0: #4a5163; --heat-1: #7a4a3a; --heat-2: #a4532c; --heat-3: #d06a22; --heat-4: #f58f1f; --heat-5: #ffc34d; --heat-6: #fff0c4;
+  /* the passive tree: its lines and dots at rest, near ones by what they would add */
   --tree-line: #3a4051; --tree-small: #5b6379; --tree-big: #7b84a0; --tree-key: #a9b1c8;
-  --tree-mine-1: #8b7fb0; --tree-mine-2: #bba6ff; --tree-mine-3: #e2d8ff; --tree-helps: #c98a2e; --tree-tag: #8d6a35;
+  --tree-mine-1: #8b7fb0; --tree-mine-3: #e2d8ff; --tree-helps: #c98a2e; --tree-tag: #8d6a35;
   /* lines */
   --line:      #2b2f3a; /* rules and panel edges. Never the only sign of a control. */
   --edge:      #6f768a; /* the edge of anything pressed or typed in */
@@ -895,7 +897,7 @@ h1.hatch-say { font: 500 15px/22px var(--sans); }
 .cx-bar input[type="text"] { flex: 1 1 200px; max-width: 320px; } .cx-bar .btn-text { font-size: 13px; }
 #c-better { margin-left: auto; }
 .cx-key { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s6); padding: var(--s3) var(--s4); font: 400 13px/18px var(--sans); color: var(--text-2); } .cx-key i { display: inline-block; width: 11px; height: 11px; margin-right: 3px; border-radius: 50%; vertical-align: -1px; } .cx-key i:last-of-type { margin-right: 7px; }
-.k-mine { background: var(--tree-mine-1); } .k-mine2 { background: var(--tree-mine-2); } .cx-key .k-star { width: 15px; height: 15px; border-radius: 0; vertical-align: -3px; background: var(--amber); clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); } .k-dot { background: var(--tree-helps); } .k-tag { border: 2px solid var(--tree-tag); }
+.cx-key .k-heat { width: 46px; border-radius: 5px; background: linear-gradient(90deg, var(--heat-0), var(--heat-2), var(--heat-4), var(--heat-6)); } .cx-key .k-unread { background: none; border: 2px solid var(--violet); } .cx-key .k-star { width: 15px; height: 15px; border-radius: 0; vertical-align: -3px; background: var(--amber); clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); } .k-dot { background: var(--tree-helps); } .k-tag { border: 2px solid var(--tree-tag); }
 .calc-map:not([data-gold="all"]) .k-all, .calc-map[data-gold="off"] .k-gold { display: none; }
 .cx-path { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s5); padding: 0 var(--s4) var(--s3); font: 500 15px/22px var(--sans); color: var(--text); } @media (max-width: 719px) { .cx-path { padding-top: var(--s4); } } .cx-path[hidden] { display: none; } .cx-path { box-sizing: border-box; min-height: 30px; } .calc.is-open .cx-path[hidden] { display: flex !important; visibility: hidden; } @media (max-width: 719px) { .cx-path { min-height: 42px; } } .cx-path i { display: inline-block; width: 11px; height: 11px; margin-right: 8px; border: 2px solid var(--amber); border-radius: 50%; vertical-align: -1px; } .cx-path .is-back i { border-color: var(--cost); }
 .cx-gold { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s5); padding: 0 var(--s4) var(--s2); } .cx-gold button { min-height: 44px; padding: 0; background: none; border: 0; border-bottom: 2px solid transparent; font: 400 13px/18px var(--sans); color: var(--text-2); cursor: pointer; } .cx-gold button[aria-pressed="true"] { color: var(--text); font-weight: 600; border-bottom-color: var(--amber); } .cx-gold .calc-say { order: 1; }
@@ -1168,6 +1170,9 @@ input[type="checkbox"] { accent-color: var(--violet); }
 .look-n { display: inline-grid; place-items: center; min-width: 22px; height: 20px; margin-left: 6px; padding: 0 6px; border-radius: 10px; background: var(--amber); color: var(--ink); font: 700 12px/20px var(--sans); }
 .look-list li { padding: var(--s3) var(--s4) var(--s4); border-bottom: 1px solid var(--line); border-left: 3px solid transparent; } .look-list li.is-warn { border-left-color: var(--amber); } .look-h { font: 600 14px/20px var(--sans); } .look-acts { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); align-items: center; margin-top: var(--s3); } .look-acts .btn-text { font-size: 13px; } .look-all { display: flex; align-items: center; gap: var(--s3); min-height: 44px; padding: 0 var(--s4); font: 400 13px/18px var(--sans); color: var(--text-2); cursor: pointer; }
 .cx-gemrow.is-warn, .cx-also li.is-warn { box-shadow: -3px 0 0 var(--amber); }
+.heat { --hot: var(--heat-0); --far: 20%; box-shadow: inset 5px 0 0 var(--hot); background: linear-gradient(90deg, color-mix(in srgb, var(--hot) 24%, transparent), transparent var(--far)); } .heat.is-warn { box-shadow: inset 5px 0 0 var(--hot), -3px 0 0 var(--amber); } .cx-gemrow.heat { padding-left: 14px; }
+.heat.h1 { --hot: var(--heat-1); --far: 25%; } .heat.h2 { --hot: var(--heat-2); --far: 32%; } .heat.h3 { --hot: var(--heat-3); --far: 42%; } .heat.h4 { --hot: var(--heat-4); --far: 55%; } .heat.h5 { --hot: var(--heat-5); --far: 72%; } .heat.h6 { --hot: var(--heat-6); --far: 90%; }
+.heat.is-unread { background: none; box-shadow: inset 2px 0 0 var(--violet); } .cx-gearrow.heat:hover, .cx-gearrow.heat[aria-expanded="true"] { background-color: var(--raise); }
 .calc-map.is-full .own-stage { flex: 1 1 auto; display: flex; min-height: 0; } .calc-map.is-full { background: var(--bg); } .page-calc .calc-map.is-full .calc-map-pic { height: auto; flex: 1 1 auto; }
 .calc-map-btn { left: auto; right: var(--s4); } .calc-node { background: rgba(9, 10, 14, .96); } .own-pick { max-height: calc(100% - 272px); }
 /* on a phone the card stands beside the passive it is about */

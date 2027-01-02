@@ -12,7 +12,7 @@
       "+1 to Level of all Projectile Skills"
      ],
      "kind": "Suffix",
-     "d": 1.1336,
+     "d": 1.134,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -23,7 +23,7 @@
       "+1 to Level of all Spell Skills"
      ],
      "kind": "Suffix",
-     "d": 1.1336,
+     "d": 1.134,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -34,7 +34,7 @@
       "17% increased Cast Speed"
      ],
      "kind": "Suffix",
-     "d": 1.1164,
+     "d": 1.1148,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -45,7 +45,7 @@
       "29% increased Spell Damage"
      ],
      "kind": "Prefix",
-     "d": 1.0576,
+     "d": 1.0512,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -57,18 +57,7 @@
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.0517,
-     "walk": 0.0,
-     "mana": 1.0,
-     "regen": 1.0
-    },
-    {
-     "t": [
-      "33% increased maximum Energy Shield"
-     ],
-     "kind": "Prefix",
-     "d": 1.0,
-     "alive": 1.0423,
+     "alive": 1.0467,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -79,7 +68,29 @@
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.0414,
+     "alive": 1.0452,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "33% increased maximum Energy Shield"
+     ],
+     "kind": "Prefix",
+     "d": 1.0,
+     "alive": 1.04,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "3% increased maximum Life"
+     ],
+     "kind": "Prefix",
+     "d": 1.0,
+     "alive": 1.0188,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -97,22 +108,11 @@
     },
     {
      "t": [
-      "3% increased maximum Life"
-     ],
-     "kind": "Prefix",
-     "d": 1.0,
-     "alive": 1.0168,
-     "walk": 0.0,
-     "mana": 1.0,
-     "regen": 1.0
-    },
-    {
-     "t": [
       "+21 to Strength"
      ],
      "kind": "Suffix",
      "d": 1.0,
-     "alive": 1.0142,
+     "alive": 1.0158,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -123,10 +123,10 @@
      ],
      "kind": "Suffix",
      "d": 1.0,
-     "alive": 1.0091,
+     "alive": 1.0105,
      "walk": 0.0,
      "mana": 1.033,
-     "regen": 1.032
+     "regen": 1.035
     }
    ]
   },
@@ -140,7 +140,7 @@
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.0484,
+     "alive": 1.0526,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -162,7 +162,7 @@
      ],
      "kind": "Suffix",
      "d": 1.0,
-     "alive": 1.0142,
+     "alive": 1.0158,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -190,7 +190,7 @@
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.1361,
+     "alive": 1.1231,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -202,7 +202,7 @@
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.0674,
+     "alive": 1.0611,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -213,7 +213,18 @@
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.0606,
+     "alive": 1.0547,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "+140 to maximum Life"
+     ],
+     "kind": "Prefix",
+     "d": 1.0,
+     "alive": 1.0526,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -225,18 +236,7 @@
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.0542,
-     "walk": 0.0,
-     "mana": 1.0,
-     "regen": 1.0
-    },
-    {
-     "t": [
-      "+140 to maximum Life"
-     ],
-     "kind": "Prefix",
-     "d": 1.0,
-     "alive": 1.0484,
+     "alive": 1.051,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -264,18 +264,7 @@
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.0536,
-     "walk": 0.0,
-     "mana": 1.0,
-     "regen": 1.0
-    },
-    {
-     "t": [
-      "+42 to maximum Energy Shield"
-     ],
-     "kind": "Prefix",
-     "d": 1.0,
-     "alive": 1.0418,
+     "alive": 1.0485,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -286,19 +275,18 @@
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.0414,
+     "alive": 1.0452,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
     },
     {
      "t": [
-      "27% increased Energy Shield",
-      "+41 to Stun Threshold"
+      "+42 to maximum Energy Shield"
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.0178,
+     "alive": 1.0377,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -310,6 +298,18 @@
      "kind": "Suffix",
      "d": 1.0,
      "alive": 1.0171,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
+      "27% increased Energy Shield",
+      "+41 to Stun Threshold"
+     ],
+     "kind": "Prefix",
+     "d": 1.0,
+     "alive": 1.0163,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -333,22 +333,22 @@
    "lines": [
     {
      "t": [
-      "+42 to maximum Energy Shield"
+      "+120 to maximum Life"
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.0418,
+     "alive": 1.0452,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
     },
     {
      "t": [
-      "+120 to maximum Life"
+      "+42 to maximum Energy Shield"
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.0414,
+     "alive": 1.0377,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -359,7 +359,7 @@
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.0358,
+     "alive": 1.0322,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -371,7 +371,7 @@
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.0202,
+     "alive": 1.0203,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -399,7 +399,7 @@
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.0716,
+     "alive": 1.0648,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -410,7 +410,7 @@
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.0484,
+     "alive": 1.0526,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -421,7 +421,7 @@
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.0475,
+     "alive": 1.0431,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -433,7 +433,7 @@
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.0323,
+     "alive": 1.0312,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -445,10 +445,10 @@
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.0238,
+     "alive": 1.0217,
      "walk": 0.0,
      "mana": 1.025,
-     "regen": 1.024
+     "regen": 1.026
     },
     {
      "t": [
@@ -469,22 +469,10 @@
    "lines": [
     {
      "t": [
-      "100% of Lightning Damage Converted to Cold Damage"
-     ],
-     "kind": "Prefix",
-     "on": true,
-     "d": 2.2054,
-     "alive": 1.0,
-     "walk": 0.0,
-     "mana": 1.0,
-     "regen": 1.0
-    },
-    {
-     "t": [
       "17% increased Cast Speed"
      ],
      "kind": "Suffix",
-     "d": 1.1164,
+     "d": 1.1148,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -495,18 +483,7 @@
       "24% increased Cold Damage"
      ],
      "kind": "Prefix",
-     "d": 1.0414,
-     "alive": 1.0,
-     "walk": 0.0,
-     "mana": 1.0,
-     "regen": 1.0
-    },
-    {
-     "t": [
-      "24% increased Chaos Damage"
-     ],
-     "kind": "Prefix",
-     "d": 1.0064,
+     "d": 1.0424,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -518,7 +495,7 @@
      ],
      "kind": "Prefix",
      "d": 1.0,
-     "alive": 1.0345,
+     "alive": 1.0378,
      "walk": 0.0,
      "mana": 1.0,
      "regen": 1.0
@@ -536,6 +513,17 @@
     },
     {
      "t": [
+      "+21 to Strength"
+     ],
+     "kind": "Suffix",
+     "d": 1.0,
+     "alive": 1.0158,
+     "walk": 0.0,
+     "mana": 1.0,
+     "regen": 1.0
+    },
+    {
+     "t": [
       "+142 to Evasion Rating"
      ],
      "kind": "Prefix",
@@ -547,25 +535,14 @@
     },
     {
      "t": [
-      "+21 to Strength"
-     ],
-     "kind": "Suffix",
-     "d": 1.0,
-     "alive": 1.0142,
-     "walk": 0.0,
-     "mana": 1.0,
-     "regen": 1.0
-    },
-    {
-     "t": [
       "+8 to all Attributes"
      ],
      "kind": "Suffix",
      "d": 1.0,
-     "alive": 1.0047,
+     "alive": 1.0063,
      "walk": 0.0,
      "mana": 1.019,
-     "regen": 1.018
+     "regen": 1.019
     }
    ]
   },
@@ -579,7 +556,7 @@
      ],
      "kind": "Prefix",
      "on": true,
-     "d": 1.5793,
+     "d": 1.5795,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -590,7 +567,7 @@
       "Gain 43% of Damage as Extra Cold Damage"
      ],
      "kind": "Prefix",
-     "d": 1.3085,
+     "d": 1.3282,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -601,7 +578,7 @@
       "+2 to Level of all Spell Skills"
      ],
      "kind": "Prefix",
-     "d": 1.2743,
+     "d": 1.2747,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -625,11 +602,11 @@
       "+67 to maximum Mana"
      ],
      "kind": "Prefix",
-     "d": 1.2592,
+     "d": 1.2594,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.08,
-     "regen": 1.079
+     "regen": 1.081
     },
     {
      "t": [
@@ -637,7 +614,7 @@
      ],
      "kind": "Suffix",
      "on": true,
-     "d": 1.2479,
+     "d": 1.2577,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -648,7 +625,7 @@
       "Gain 43% of Damage as Extra Fire Damage"
      ],
      "kind": "Prefix",
-     "d": 1.0737,
+     "d": 1.0803,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,
@@ -659,7 +636,7 @@
       "Gain 43% of Damage as Extra Lightning Damage"
      ],
      "kind": "Prefix",
-     "d": 1.0737,
+     "d": 1.0803,
      "alive": 1.0,
      "walk": 0.0,
      "mana": 1.0,

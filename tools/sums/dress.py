@@ -52,6 +52,7 @@ def dress(slug):
     kit = J('content', 'builds', 'kits', slug + '.json'); b = next(x for x in J('content', 'builds', 'builds.json')['builds'] if x['slug'] == slug)
     main = J('content', 'builds', 'play.json')['builds'][slug].get('main') or b['parts'][0]['name']
     jobs = {j['skill']: j for j in (J('tools', 'sums', 'jobs', f) for f in sorted(os.listdir(HERE + '/jobs')) if f.endswith('.json'))}
+    page = re.sub(r'[^a-z0-9]+', '-', main.lower().replace("'", '')); jobs[main] = J('tools', 'sums', 'jobs', page + '.json') if os.path.exists(f'{HERE}/jobs/{page}.json') else jobs[main]  # a unique's job counts the same skill with that unique on: the skill's own job is the one to start from
     job = json.loads(json.dumps(jobs[main])); own = os.path.join(HERE, 'builds', slug + '.json'); was = json.load(open(own)) if os.path.exists(own) else {}
     for k in ('config', 'perUse', 'part', 'measure', 'also', 'ticks', 'k', 'once'):  # how the skill is counted, where this build's own job said otherwise
         if was.get('ownJob') and k in was: job[k] = was[k]

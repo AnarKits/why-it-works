@@ -356,6 +356,20 @@ it('an item you already wear is not offered again', async () => {
   await v.p.waitForSelector('#c-weigh button.btn', { state: 'attached' }); await v.p.evaluate(() => document.querySelector('#c-weigh button.btn').click()); await v.p.waitForFunction(() => /You wear this/.test(document.getElementById('c-weigh').textContent), null, { timeout: 20000 }); assert.deepStrictEqual(v.wrong, []); await v.end();
 });
 
+// the owner, 2 January 2027: one heat on passives, gems and gear. What does more is never cooler, and a pick no sum can judge is not shown as doing nothing
+it('heat: every gem and piece worn is as hot as what goes without it, by the same colours', async () => {
+  const go = /href="(index\.html#[^"]+)"/.exec(require('fs').readFileSync(require('path').join(__dirname, '..', '..', 'docs', 'build-charged-slash-master-at-arms.html'), 'utf8'))[1].replace(/&amp;/g, '&');
+  const v = await visit(go); await v.ready(); await v.p.waitForFunction(() => document.querySelectorAll('#c-slots .heat').length >= 4 && document.querySelectorAll('#c-gears .heat').length >= 9, null, { timeout: 90000 });
+  const read = id => v.p.$$eval(`#${id} .heat`, l => l.map(e => ({ h: e.classList.contains('is-unread') ? -1 : Number((/\bh(\d)\b/.exec(e.className) || [0, 'NaN'])[1]), t: e.textContent, hot: getComputedStyle(e).getPropertyValue('--hot').trim() })));
+  const gems = (await read('c-slots')).map(g => Object.assign(g, { much: Number((/−([\d.]+)%/.exec(g.t) || [0, 0])[1]) })), gear = await read('c-gears');
+  for (const g of gems.concat(gear)) assert.ok(g.h >= -1 && g.h <= 6, g.t);
+  const weighed = gems.filter(g => g.h >= 0).sort((a, b) => a.much - b.much); weighed.forEach((g, i) => { if (i) assert.ok(g.h >= weighed[i - 1].h, `${g.t} is cooler than ${weighed[i - 1].t}`); });
+  assert.ok(gems.filter(g => g.h < 0).every(g => !g.much), 'a gem with a figure is weighed');
+  assert.strictEqual(gear.find(g => /^Weapon/.test(g.t)).h, 6, 'without its weapon an attack is nothing');
+  const byStep = new Map(); gems.concat(gear).filter(g => g.h >= 0).forEach(g => { if (byStep.has(g.h)) assert.strictEqual(byStep.get(g.h), g.hot); byStep.set(g.h, g.hot); }); assert.ok(byStep.size > 1);
+  assert.deepStrictEqual(v.wrong, []); await v.end();
+});
+
 // the owner, 1 January 2027: it put a unique in every slot. Now a few that beat a good rare, one a slot, and never in place of the piece that gives the skill
 const finds = async slug => {
   const go = /href="([^"]+)"[^>]*>\s*(?:<[^>]+>)*Open this tree/.exec(require('fs').readFileSync(require('path').join(__dirname, '..', '..', 'docs', `build-${slug}.html`), 'utf8'))[1].replace(/&amp;/g, '&');

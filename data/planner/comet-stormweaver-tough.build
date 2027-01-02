@@ -1,0 +1,668 @@
+{
+ "name": "Comet Stormweaver: sturdier tree",
+ "author": "Why it works",
+ "description": "Sorceress. 88 passive points, all you have at level 65: staying alive counted three times over, in the order to take them. Worked out with Path of Building, not yet played. No ascendancy passives and no keystones are in it.",
+ "passives": [
+  {
+   "id": "spells18",
+   "level_interval": [
+    10,
+    100
+   ]
+  },
+  {
+   "id": "intelligence11",
+   "level_interval": [
+    10,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "intelligence12",
+   "level_interval": [
+    10,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "intelligence13",
+   "level_interval": [
+    10,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "witch_sorceress_notable1",
+   "level_interval": [
+    10,
+    100
+   ]
+  },
+  {
+   "id": "mana_regeneration14",
+   "level_interval": [
+    10,
+    100
+   ]
+  },
+  {
+   "id": "mana_regeneration22_",
+   "level_interval": [
+    10,
+    100
+   ]
+  },
+  {
+   "id": "mana_regeneration21",
+   "level_interval": [
+    10,
+    100
+   ]
+  },
+  {
+   "id": "witch_sorceress_notable2",
+   "level_interval": [
+    10,
+    100
+   ]
+  },
+  {
+   "id": "intelligence26",
+   "level_interval": [
+    16,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "attributes2",
+   "level_interval": [
+    16,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "intelligence27",
+   "level_interval": [
+    16,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "intelligence37",
+   "level_interval": [
+    16,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "intelligence83",
+   "level_interval": [
+    16,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "intelligence35_",
+   "level_interval": [
+    16,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "intelligence88",
+   "level_interval": [
+    16,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "cold_penetration5",
+   "level_interval": [
+    16,
+    100
+   ]
+  },
+  {
+   "id": "cold_penetration9",
+   "level_interval": [
+    16,
+    100
+   ]
+  },
+  {
+   "id": "cold_penetration25",
+   "level_interval": [
+    16,
+    100
+   ]
+  },
+  {
+   "id": "intelligence38",
+   "level_interval": [
+    24,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "intelligence2",
+   "level_interval": [
+    24,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "energy_shield42__",
+   "level_interval": [
+    24,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield43",
+   "level_interval": [
+    24,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield38",
+   "level_interval": [
+    24,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield41",
+   "level_interval": [
+    24,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield29",
+   "level_interval": [
+    24,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield39",
+   "level_interval": [
+    24,
+    100
+   ]
+  },
+  {
+   "id": "intelligence49",
+   "level_interval": [
+    28,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "elemental12",
+   "level_interval": [
+    28,
+    100
+   ]
+  },
+  {
+   "id": "elemental11_",
+   "level_interval": [
+    28,
+    100
+   ]
+  },
+  {
+   "id": "elemental39",
+   "level_interval": [
+    28,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield27",
+   "level_interval": [
+    29,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield21",
+   "level_interval": [
+    30,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield10_",
+   "level_interval": [
+    32,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield37",
+   "level_interval": [
+    32,
+    100
+   ]
+  },
+  {
+   "id": "attributes14",
+   "level_interval": [
+    36,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "attributes13",
+   "level_interval": [
+    36,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "attributes83",
+   "level_interval": [
+    36,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "intelligence51",
+   "level_interval": [
+    36,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "intelligence52",
+   "level_interval": [
+    36,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "energy_shield9",
+   "level_interval": [
+    36,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield22",
+   "level_interval": [
+    36,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield36",
+   "level_interval": [
+    36,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield23",
+   "level_interval": [
+    37,
+    100
+   ]
+  },
+  {
+   "id": "intelligence53_",
+   "level_interval": [
+    44,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "intelligence54",
+   "level_interval": [
+    44,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "intelligence45",
+   "level_interval": [
+    44,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "cold7",
+   "level_interval": [
+    44,
+    100
+   ]
+  },
+  {
+   "id": "cold13",
+   "level_interval": [
+    44,
+    100
+   ]
+  },
+  {
+   "id": "cold_penetration12__",
+   "level_interval": [
+    44,
+    100
+   ]
+  },
+  {
+   "id": "cold_penetration26",
+   "level_interval": [
+    44,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield24",
+   "level_interval": [
+    45,
+    100
+   ]
+  },
+  {
+   "id": "intelligence58",
+   "level_interval": [
+    47,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "intelligence59",
+   "level_interval": [
+    47,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "intelligence102",
+   "level_interval": [
+    47,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield46_",
+   "level_interval": [
+    47,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield33_",
+   "level_interval": [
+    47,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield44",
+   "level_interval": [
+    47,
+    100
+   ]
+  },
+  {
+   "id": "cold57",
+   "level_interval": [
+    51,
+    100
+   ]
+  },
+  {
+   "id": "cold56",
+   "level_interval": [
+    51,
+    100
+   ]
+  },
+  {
+   "id": "cold55",
+   "level_interval": [
+    51,
+    100
+   ]
+  },
+  {
+   "id": "cold59",
+   "level_interval": [
+    51,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield_and_armour30",
+   "level_interval": [
+    54,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield_and_armour31",
+   "level_interval": [
+    54,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield_and_armour33",
+   "level_interval": [
+    54,
+    100
+   ]
+  },
+  {
+   "id": "cold12",
+   "level_interval": [
+    54,
+    100
+   ]
+  },
+  {
+   "id": "attributes33",
+   "level_interval": [
+    55,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "mana28",
+   "level_interval": [
+    55,
+    100
+   ]
+  },
+  {
+   "id": "damage_from_mana2",
+   "level_interval": [
+    55,
+    100
+   ]
+  },
+  {
+   "id": "damage_from_mana1",
+   "level_interval": [
+    55,
+    100
+   ]
+  },
+  {
+   "id": "cold38",
+   "level_interval": [
+    56,
+    100
+   ]
+  },
+  {
+   "id": "lightning51",
+   "level_interval": [
+    57,
+    100
+   ]
+  },
+  {
+   "id": "intelligence60",
+   "level_interval": [
+    62,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "attributes1",
+   "level_interval": [
+    62,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "attributes86",
+   "level_interval": [
+    62,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "intelligence69",
+   "level_interval": [
+    62,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "intelligence68",
+   "level_interval": [
+    62,
+    100
+   ],
+   "additional_text": "Allocate Intelligence"
+  },
+  {
+   "id": "attributes12",
+   "level_interval": [
+    62,
+    100
+   ],
+   "additional_text": "Allocate Strength"
+  },
+  {
+   "id": "mana23",
+   "level_interval": [
+    62,
+    100
+   ]
+  },
+  {
+   "id": "mana14",
+   "level_interval": [
+    62,
+    100
+   ]
+  },
+  {
+   "id": "mana19",
+   "level_interval": [
+    62,
+    100
+   ]
+  },
+  {
+   "id": "cold65",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "cold63",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "cold64__",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "cold69_",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "lightning46",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "lightning52",
+   "level_interval": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "lightning53",
+   "level_interval": [
+    65,
+    100
+   ]
+  }
+ ],
+ "skills": [
+  {
+   "id": "Metadata/Items/Gems/SkillGemComet",
+   "support_skills": [
+    "Metadata/Items/Gems/SupportGemElementalPenetration",
+    "Metadata/Items/Gems/SupportGemConcentratedEffect",
+    "Metadata/Items/Gems/SupportGemElementalFocus",
+    "Metadata/Items/Gems/SupportGemChaosInfusion",
+    "Metadata/Items/Gem/SupportGemConsideredCasting"
+   ]
+  },
+  {
+   "id": "Metadata/Items/Gem/SkillGemLivingBombPlayer"
+  }
+ ]
+}

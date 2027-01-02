@@ -1598,20 +1598,22 @@
     "12% increased Damage with Hits against Rare and Unique Enemies",
     "2% increased Attack Speed"
    ],
-   "slot": "Jewel 53779",
+   "slot": "Jewel 32763",
    "take": [
-    "53779"
+    "19955",
+    "32763"
    ],
    "give": [
+    "21336",
     "62984"
    ],
-   "was": 51283,
-   "d": 53509
+   "was": 67548,
+   "d": 70007
   },
   "arc-chronomancer": {
    "name": "Sapphire",
    "lines": [
-    "8% increased Spell Damage",
+    "8% increased Elemental Damage",
     "2% increased Cast Speed"
    ],
    "slot": "Jewel 61419",
@@ -1621,8 +1623,8 @@
    "give": [
     "27491"
    ],
-   "was": 5088,
-   "d": 5234
+   "was": 5129,
+   "d": 5279
   },
   "blade-of-night-assassin": {
    "name": "Emerald",
@@ -1653,10 +1655,10 @@
     "61419"
    ],
    "give": [
-    "56818"
+    "54176"
    ],
-   "was": 7509,
-   "d": 7606
+   "was": 7908,
+   "d": 8032
   },
   "cobra-lash-assassin": {
    "name": "Emerald",
@@ -1687,8 +1689,8 @@
    "give": [
     "2254"
    ],
-   "was": 8259,
-   "d": 8578
+   "was": 10711,
+   "d": 11101
   },
   "companion-spirit-walker": {
    "name": "Sapphire",
@@ -1706,28 +1708,7 @@
    "was": 20284,
    "d": 20667
   },
-  "cyclone-master-at-arms": {
-   "name": "Emerald",
-   "lines": [
-    "12% increased Damage with Hits against Rare and Unique Enemies",
-    "2% increased Attack Speed"
-   ],
-   "slot": "Jewel 23788",
-   "take": [
-    "49231",
-    "43183",
-    "11153",
-    "23788"
-   ],
-   "give": [
-    "59915",
-    "30839",
-    "35671",
-    "31172"
-   ],
-   "was": 8191,
-   "d": 8407
-  },
+  "cyclone-master-at-arms": null,
   "dagger-chayula": {
    "name": "Emerald",
    "lines": [
@@ -1799,15 +1780,11 @@
     "12% increased Damage with Hits against Rare and Unique Enemies",
     "10% increased Crossbow Reload speed"
    ],
-   "slot": "Jewel 33631",
-   "take": [
-    "33631"
-   ],
-   "give": [
-    "56910"
-   ],
-   "was": 4655,
-   "d": 4918
+   "slot": "Jewel 22613",
+   "take": [],
+   "give": [],
+   "was": 4873,
+   "d": 5109
   },
   "gas-arrow-infiltrator": {
    "name": "Emerald",
@@ -1853,11 +1830,15 @@
     "12% increased Damage with Hits against Rare and Unique Enemies",
     "2% increased Attack Speed"
    ],
-   "slot": "Jewel 22613",
-   "take": [],
-   "give": [],
-   "was": 5468,
-   "d": 5669
+   "slot": "Jewel 53779",
+   "take": [
+    "53779"
+   ],
+   "give": [
+    "17854"
+   ],
+   "was": 7515,
+   "d": 7797
   },
   "greatsword-master-at-arms": null,
   "ice-shot-deadeye": {
@@ -1871,10 +1852,10 @@
     "53779"
    ],
    "give": [
-    "17854"
+    "22049"
    ],
-   "was": 7192,
-   "d": 7422
+   "was": 7696,
+   "d": 7822
   },
   "ice-strike-invoker": {
    "name": "Emerald",
@@ -1905,8 +1886,8 @@
    "give": [
     "52442"
    ],
-   "was": 24960,
-   "d": 25269
+   "was": 27952,
+   "d": 28299
   },
   "lightning-arrow-deadeye": {
    "name": "Emerald",
@@ -1914,15 +1895,15 @@
     "12% increased Damage with Hits against Rare and Unique Enemies",
     "2% increased Attack Speed"
    ],
-   "slot": "Jewel 36634",
+   "slot": "Jewel 61419",
    "take": [
-    "36634"
+    "61419"
    ],
    "give": [
-    "17854"
+    "55429"
    ],
-   "was": 9218,
-   "d": 9542
+   "was": 8223,
+   "d": 8347
   },
   "lightning-spear-amazon": {
    "name": "Emerald",
@@ -1935,26 +1916,26 @@
     "61419"
    ],
    "give": [
-    "37389"
+    "54176"
    ],
-   "was": 7508,
-   "d": 7654
+   "was": 7481,
+   "d": 7607
   },
   "molten-blast-smith-of-kitava": {
    "name": "Emerald",
    "lines": [
-    "12% increased Damage with Hits against Rare and Unique Enemies",
+    "6% increased Accuracy Rating",
     "2% increased Attack Speed"
    ],
-   "slot": "Jewel 53779",
+   "slot": "Jewel 33631",
    "take": [
-    "53779"
+    "33631"
    ],
    "give": [
-    "7888"
+    "6923"
    ],
-   "was": 6509,
-   "d": 6767
+   "was": 7480,
+   "d": 7635
   },
   "oil-grenade-gemling": {
    "name": "Emerald",
@@ -1990,7 +1971,24 @@
    "was": 712,
    "d": 741
   },
-  "plants-oracle": null,
+  "plants-oracle": {
+   "name": "Emerald",
+   "lines": [
+    "12% increased Damage with Hits against Rare and Unique Enemies",
+    "12% increased Critical Damage Bonus"
+   ],
+   "slot": "Jewel 60028",
+   "take": [
+    "27900",
+    "60028"
+   ],
+   "give": [
+    "18822",
+    "56703"
+   ],
+   "was": 3096,
+   "d": 3163
+  },
   "poisonburst-chayula": {
    "name": "Emerald",
    "lines": [
@@ -2004,8 +2002,8 @@
    "give": [
     "37644"
    ],
-   "was": 24607,
-   "d": 25734
+   "was": 31031,
+   "d": 32502
   },
   "radiant-grief-ritualist": {
    "name": "Emerald",
@@ -2051,20 +2049,20 @@
    "slot": "Jewel 45196",
    "take": [],
    "give": [],
-   "was": 4504,
-   "d": 4695
+   "was": 11003,
+   "d": 11321
   },
   "shield-wall-warbringer": {
    "name": "Emerald",
    "lines": [
-    "6% increased Accuracy Rating",
+    "12% increased Damage with Hits against Rare and Unique Enemies",
     "2% increased Attack Speed"
    ],
    "slot": "Jewel 45196",
    "take": [],
    "give": [],
-   "was": 4945,
-   "d": 5143
+   "was": 11194,
+   "d": 11570
   },
   "shrapnel-trap-infiltrator": {
    "name": "Emerald",
@@ -2085,7 +2083,7 @@
   "spark-stormweaver": {
    "name": "Sapphire",
    "lines": [
-    "8% increased Spell Damage",
+    "8% increased Cold Damage",
     "2% increased Cast Speed"
    ],
    "slot": "Jewel 32763",
@@ -2094,11 +2092,11 @@
     "32763"
    ],
    "give": [
-    "38105",
-    "44299"
+    "4061",
+    "27491"
    ],
-   "was": 2772,
-   "d": 2854
+   "was": 3064,
+   "d": 3133
   },
   "storm-mage-infernalist": {
    "name": "Sapphire",
@@ -2123,10 +2121,14 @@
     "2% increased Attack Speed"
    ],
    "slot": "Jewel 26725",
-   "take": [],
-   "give": [],
-   "was": 55586,
-   "d": 57930
+   "take": [
+    "26725"
+   ],
+   "give": [
+    "25482"
+   ],
+   "was": 68495,
+   "d": 71396
   },
   "tempest-flurry-invoker": {
    "name": "Emerald",
@@ -2134,15 +2136,21 @@
     "12% increased Damage with Hits against Rare and Unique Enemies",
     "2% increased Attack Speed"
    ],
-   "slot": "Jewel 53779",
+   "slot": "Jewel 32671",
    "take": [
-    "53779"
+    "29408",
+    "31888",
+    "34300",
+    "32671"
    ],
    "give": [
-    "2254"
+    "7576",
+    "2254",
+    "21336",
+    "62984"
    ],
-   "was": 6912,
-   "d": 7193
+   "was": 10360,
+   "d": 10594
   },
   "viper-strike-assassin": {
    "name": "Emerald",
@@ -2164,17 +2172,19 @@
    "name": "Emerald",
    "lines": [
     "12% increased Damage with Hits against Rare and Unique Enemies",
-    "12% increased Critical Damage Bonus"
+    "2% increased Attack Speed"
    ],
-   "slot": "Jewel 47055",
+   "slot": "Jewel 51396",
    "take": [
-    "47055"
+    "326",
+    "51396"
    ],
    "give": [
-    "62984"
+    "62984",
+    "15975"
    ],
-   "was": 858,
-   "d": 895
+   "was": 1916,
+   "d": 1992
   },
   "whirling-blades-infiltrator": {
    "name": "Emerald",
