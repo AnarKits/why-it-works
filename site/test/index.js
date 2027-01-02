@@ -2037,7 +2037,7 @@ test('the sums wear what the page says: the same weapon, the same named items an
     for (const x of b.parts) if (x.name !== main && !b.kit.same.includes(x.name)) assert.ok(!sums.includes(`<h3><a href="${P.slug(x.name)}.html">`), `${b.slug} quotes ${x.name}, counted with another weapon`);
     assert.strictEqual(b.sums, !!(b.figures || b.kit.same.length || setupOfTest(b) || STARTS[b.slug]), b.slug);
   }
-  assert.ok(own >= 8 && page >= 3, `${own} with sums of their own, ${page} on their skill's page`);
+  assert.ok(own >= 8 && own + page >= 20 /* most have sums of their own since 2 January 2027 */, `${own} with sums of their own, ${page} on their skill's page`);
 });
 const setupOfTest = b => { const x = RATINGS.builds[b.slug]; return x && typeof x === 'object' && x.setup; };
 
@@ -2191,8 +2191,8 @@ test('calculator: a build card opens at the figure the build\u2019s own page giv
   const JEWELS = JSON.parse(fs.readFileSync(path.join(DATA, 'tree-jewels.json'), 'utf8')).builds, e = await calcEngine(), cards = new Map(BUILDS.builds.map(b => [b.name, goOf(b)]).filter(x => x[1] && x[1][1] !== 'own').map(([n, m]) => [n, [m[1], unzip(m[2])]])), OTHERS = JSON.parse(fs.readFileSync(path.join(DATA, 'others.json'), 'utf8')); let n = 0;
   for (const b of BUILDS.builds.filter(x => cards.has(x.name))) {
     const [slug, s] = cards.get(b.name), st = STARTS[b.slug], x = CALC[slug] || st.start || OTHERS[slug], y = b.onTree.find(o => o.own && o.slug === slug), jewel = JEWELS[b.slug], want = st ? st.d : y ? y.with : b.own ? b.own.full.plans[0].d : (b.onTree.find(o => o.slug === slug) || {}).with; if (n++ % 3 && !st && !(b.own || {}).pair && s.t === 'none') continue; // every third, and any with two big swords: each takes a second or two
-    const set = treeOf(slug, s); e.job(s.k ? Object.assign({}, x.job, { class: s.k }) : x.job, 65); if (x.far && s.t !== 'none') e.ask({ cmd: 'distance', tenths: 61 }); if (s.a) e.ask({ cmd: 'ascend', name: s.a[0], take: s.a.slice(1), set });
-    const r = e.ask({ cmd: 'change', supports: s.g, mods: s.l, items: s.i, set }); assert.ok(!r.bad, b.name); if (jewel) { assert.ok(Math.abs(jewel.was / want - 1) < 1e-3, `${b.name}: ${jewel.was} for ${want}`); assert.ok(Math.abs(r.now.d / jewel.d - 1) < 1e-3, `${b.name}: ${r.now.d} for ${jewel.d}`); } else assert.ok(Math.abs(r.now.d / want - 1) < 1e-5, `${b.name}: ${r.now.d} for ${want}`);
+    const set = treeOf(slug, s); e.job(s.k ? Object.assign({}, x.job, { class: s.k }) : x.job, 65); if (x.far && s.t !== 'none' || s.f) e.ask({ cmd: 'distance', tenths: s.f ? s.f.enemyDistance : 61 }); if (s.a) e.ask({ cmd: 'ascend', name: s.a[0], take: s.a.slice(1), set });
+    const r = e.ask({ cmd: 'change', supports: s.g, mods: s.l, items: s.i, set }); assert.ok(!r.bad, b.name); if (s.x) { const more = e.ask({ cmd: 'change', supports: s.g, mods: s.l, items: s.i, set, extra: s.x }); assert.ok(more.now.d > r.now.d, `${b.name}: ${s.x.add} is counted beside it`); e.ask({ cmd: 'change', supports: s.g, mods: s.l, items: s.i, set, extra: { gem: null, add: [], off: [] } }); } if (jewel) { assert.ok(Math.abs(jewel.was / want - 1) < 1e-3, `${b.name}: ${jewel.was} for ${want}`); assert.ok(Math.abs(r.now.d / jewel.d - 1) < 1e-3, `${b.name}: ${r.now.d} for ${jewel.d}`); } else assert.ok(Math.abs(r.now.d / want - 1) < 1e-5, `${b.name}: ${r.now.d} for ${want}`);
   }
   assert.ok(n >= 10, String(n));
 });
