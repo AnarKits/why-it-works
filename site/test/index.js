@@ -1687,8 +1687,8 @@ test('calculator: a level nobody worked out gets the gear, gem and lines the sam
 
 test('calculator: a caster or a Minion build holds a weapon of its own level, too, not one of level 41', async () => {
   const e = await calcEngine(), plain = Object.entries(CALC).filter(([, x]) => Object.values(x.job.levels || {}).some(L => /\nPlain /.test(Object.values(L.items || {}).join('\n')))); assert.ok(plain.length >= 15, String(plain.length));
-  for (const [id, x] of plain.filter((_, i) => i % 3 === 0).concat(plain.filter(([k]) => k === 'entangle'))) { let was = 0; for (const lv of [1, 20, 41]) { const h = e.job(x.job, lv), { d, sp } = e.ask({ cmd: 'eval', sets: [[]] })[0], L = h.made && Object.values(h.made.items).join('\n'); assert.ok(d > was || lv === 1 && sp < 0, `${id} ${lv}: ${d} after ${was}, ${sp} Spirit left`); was = d; // a level 1 sceptre may not hold the Spirit for the Minion at all
-      if (lv === 1) assert.ok(!/\+[2-9] to Level/.test(L), `${id}: ${L}`); } }
+  for (const [id, x] of plain.filter((_, i) => i % 3 === 0).concat(plain.filter(([k]) => k === 'entangle'))) { let was = 0; for (const lv of [1, 8, 20, 30, 40, 41, 42, 47, 52, 55, 64]) { const h = e.job(x.job, lv), { d, sp } = e.ask({ cmd: 'eval', sets: [[]] })[0], L = h.made && Object.values(h.made.items).join('\n'); assert.ok(d >= was || lv === 1 && sp < 0, `${id} ${lv}: ${d} after ${was}, ${sp} Spirit left`); was = d; // a level 1 sceptre may not hold the Spirit for the Minion at all
+      if (lv > 41 && h.made) { const at = x.job.levels[lv < 52 ? '41' : '52'].items; for (const s of Object.keys(at)) if (/\nPlain /.test(at[s])) assert.strictEqual(h.made.items[s], at[s], `${id} ${lv}`); } if (lv === 1) assert.ok(!/\+[2-9] to Level/.test(L), `${id}: ${L}`); } }
 });
 
 test('calculator: a build saved for the game is a file its Build Planner describes, and opening one brings the same build back', async () => {

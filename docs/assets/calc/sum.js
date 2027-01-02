@@ -77,7 +77,7 @@
     }
     // how fast you walk, beside what you survive and never in it: what it saves depends on walking out of something
     const speed = w => { const n = Math.round((w - 1) * 100); return (n > 0 ? '+' : n < 0 ? '\u2212' : '') + Math.abs(n) + '%'; };
-    const walks = (into, w) => into.appendChild(el('p', 'calc-say', say(C.walkWhy, { a: Math.abs(w - 1) < 0.005 ? C.walkSame : say(w > 1 ? C.walkLess : C.walkMore, { n: percent(1, 1 / w).slice(1) }) })));
+    const walks = (into, w) => into.appendChild(el('p', 'calc-say', say(C.walkWhy, { a: Math.abs(w - 1) < 0.005 ? C.walkSame : say(w > 1 ? C.walkLess : C.walkMore, { n: Math.round(Math.abs(1 / w - 1) * 100) + '%' }) })));
     function make() {
       const u = $('c-figs'), b = Q.at(); if (!b) return; const R = Q.known(), p = Q.plan(b.now), q = Q.plan(b.start), a = b.now, z = b.start, el3 = f => [['Fire', f.mh[1]], ['Cold', f.mh[2]], ['Lightning', f.mh[3]]].sort((x, y) => x[1] - y[1])[0]; u.textContent = '';
       const rows = [['d', a.d, z.d, i => damage(i, R)], a.hit < 99.5 && !a.minion ? ['hit', a.hit, z.hit, null, '%'] : null, ['alive', p.alive, q.alive, i => hits(i, R)], a.walk > 0 && z.walk > 0 ? ['walk', a.walk, z.walk, i => walks(i, a.walk)] : null, ['phys', p.phys, q.phys, i => pool(i, R, 'Physical')], ['elem', p.elem, q.elem, i => pool(i, R, el3(a)[0])], ['life', a.life, z.life], a.es > 0 || z.es > 0 ? ['es', a.es, z.es] : null, ['dry', p.dry, q.dry, i => dry(i, R, p)]];
