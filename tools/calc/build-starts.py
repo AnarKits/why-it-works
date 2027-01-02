@@ -97,6 +97,8 @@ def tree(slug):
     job, skill, b = job_of(slug); C = W + '/starts/copy'; T = C + '/tools/sums'
     P = Pob(job); far = COUNTS[slug].get('far')
     bare = P.ask(cmd='eval', sets=[[]])[0]['d']; P.end(); json.dump(job, open(f'{T}/jobs/{slug}.json', 'w'))
+    if far:  # thrown or shot: its tree is searched from six metres, as a skill's own page is
+        e = json.load(open(ROOT + '/tools/sums/extras.json')); e.update({k: [{'id': 'six-metres'}] for k, v in COUNTS.items() if v.get('far')}); f = f'{T}/extras.json'; json.dump(e, open(f + slug, 'w')); os.replace(f + slug, f)
     # treeplan first asks whether it gets the page's own figure. There is no page: it is held to the figure with no passives, asked for here by a program of its own
     json.dump({'levels': {'65': {'treeSteps': [], 'rows': [{'dps': bare}]}}}, open(f'{C}/data/sums/{slug}.json', 'w'))
     r = subprocess.run([sys.executable, T + '/treeplan.py', slug, '--copies', '1', '--out', f'{W}/starts/tree-{slug}.json'], capture_output=True, text=True, stdin=subprocess.DEVNULL, env={**os.environ, 'WIW_ARMOUR': '1'})

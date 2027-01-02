@@ -1038,7 +1038,7 @@ def kit_into(b, y, facts):
     # a swap: one fight asks for skills of both weapon sets
     y['swaps'] = 1 if len(k['sets']) > 1 and any(all(p & set(q.get('skills', [])) for q in k['sets']) for p in pressed) else 0
     b['slots'] = {n: unique(n)['slot'] for n in y['items'] + [o['item'] for o in k.get('optional', [])] + [w['item'] for o in k.get('others', []) for w in o['wear']]}
-    b['kit'] = {x: k[x] for x in ('sets', 'wear', 'optional', 'others', 'arrive', 'later', 'spiritFrom') if k.get(x)}
+    b['kit'] = {x: k[x] for x in ('sets', 'wear', 'optional', 'others', 'arrive', 'later', 'spiritFrom', 'counts') if k.get(x)}
     b['kit']['same'] = facts['same']
     b['kit']['beside'] = {n: l for n, l in k['gems'].items() if n != main and l}  # the supports of what isn't the main skill
     if len(k['sets']) > 1:  # the weapon set the main skill is not used from
