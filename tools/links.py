@@ -10,7 +10,7 @@ import glob, json, os, subprocess, sys, tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); WORK = os.environ['WIW_WORK']; OUT = WORK + '/links'
 CALC = ROOT + '/docs/assets/calc/'; SKILLS = json.load(open(CALC + 'skills.json'))
 U = [u for u in json.load(open(ROOT + '/data/unique-items.json')) if u['t'] not in ('Flask', 'Charm', 'Jewel') and int(u['r']) <= 65]
-MORE = 1.04  # both together have to beat what the two would come to apart by this much, and the better of them alone too
+MORE = 1.05  # both together have to beat what the two would come to apart by this much, and the better of them alone too
 # a skill a unique brings is worked out with that piece on and its other uniques off, or they would stand in the way of everything
 ONLY = {'radiant-grief-ritualist': 'Helmet'}
 

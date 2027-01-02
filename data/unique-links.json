@@ -1,19 +1,31 @@
 {
 "about": "Uniques that do more damage together than apart on at least one of these skills, by our own sums (tools/links.py)",
 "skills": [
+"arc",
+"contagion",
+"earthquake",
 "essence-drain",
+"explosive-grenade",
 "fireball",
+"hexblast",
+"high-velocity-rounds",
+"ice-nova",
+"ice-strike",
 "lightning-arrow",
+"lightning-spear",
+"poisonburst-arrow",
+"radiant-grief-ritualist",
 "skeletal-arsonist",
+"skeletal-storm-mage",
+"snipe",
 "spark",
 "sunder",
-"vipers-bite"
+"twister",
+"vipers-bite",
+"volcano"
 ],
 "links": {
 "Abyssus": [
-"Marohi Erqi"
-],
-"Andvarius": [
 "Marohi Erqi"
 ],
 "Apron of Emiran": [
@@ -34,13 +46,11 @@
 "Carnage Heart"
 ],
 "Beacon of Azis": [
+"The Coming Calamity",
 "Vis Mortis"
 ],
 "Belmund's Bandolier": [
 "Marohi Erqi"
-],
-"Belmund's Bane": [
-"The Bringer of Rain"
 ],
 "Berek's Grip": [
 "Marohi Erqi"
@@ -50,6 +60,12 @@
 ],
 "Bijouborne": [
 "Marohi Erqi"
+],
+"Blackflame": [
+"Ingenuity",
+"Kalandra's Touch",
+"The Unborn Lich",
+"Veilpiercer"
 ],
 "Blackheart": [
 "Kalandra's Touch"
@@ -64,20 +80,24 @@
 "Marohi Erqi"
 ],
 "Bursting Decay": [
-"Couture of Crimson",
-"Defiance of Destiny",
 "Kalandra's Touch",
 "Kaom's Roots",
-"Reins of the Lord",
 "The Rat Cage",
 "Veil of the Night"
 ],
 "Bushwhack": [
 "Marohi Erqi"
 ],
+"Call of the Brotherhood": [
+"Essentia Sanguis",
+"Hand of Wisdom and Action",
+"Mind of the Council",
+"Wake of Destruction"
+],
 "Carnage Heart": [
 "Atziri's Acuity",
-"Marohi Erqi"
+"Marohi Erqi",
+"Sable Edge"
 ],
 "Choir of the Storm": [
 "Marohi Erqi"
@@ -88,11 +108,9 @@
 "Cornathaum": [
 "Hand of Wisdom and Action"
 ],
-"Couture of Crimson": [
-"Bursting Decay"
-],
 "Coward's Legacy": [
-"Marohi Erqi"
+"Marohi Erqi",
+"Redbeak"
 ],
 "Cracklecreep": [
 "Kalandra's Touch"
@@ -107,13 +125,13 @@
 "Marohi Erqi"
 ],
 "Death Rush": [
+"Kalandra's Touch",
 "Marohi Erqi"
 ],
 "Decree of Acuity": [
 "Marohi Erqi"
 ],
 "Defiance of Destiny": [
-"Bursting Decay",
 "Marohi Erqi"
 ],
 "Doedre's Tenure": [
@@ -128,20 +146,14 @@
 "Prism Guardian",
 "Ventor's Gamble"
 ],
-"Erian's Cobble": [
-"Marohi Erqi"
-],
 "Eshtera's Path": [
 "Marohi Erqi"
 ],
 "Essentia Sanguis": [
+"Call of the Brotherhood",
 "Original Sin"
 ],
-"Eventide Petals": [
-"Hand of Wisdom and Action"
-],
 "Evergrasping Ring": [
-"Ingenuity",
 "Kalandra's Touch"
 ],
 "Eye of Chayula": [
@@ -174,8 +186,8 @@
 ],
 "Hand of Wisdom and Action": [
 "Astramentis",
+"Call of the Brotherhood",
 "Cornathaum",
-"Eventide Petals",
 "Ligurium Talisman",
 "Marohi Erqi",
 "Original Sin"
@@ -187,8 +199,10 @@
 "Kalandra's Touch"
 ],
 "Hinekora's Sight": [
-"Marohi Erqi",
-"The Bringer of Rain"
+"Marohi Erqi"
+],
+"Horror's Flight": [
+"Marohi Erqi"
 ],
 "Icefang Orbit": [
 "Kalandra's Touch",
@@ -203,19 +217,18 @@
 "Vis Mortis"
 ],
 "Ingenuity": [
-"Evergrasping Ring",
-"Ming's Heart",
-"Snakepit"
+"Blackflame"
 ],
 "Irongrasp": [
 "Astramentis",
-"Crown of Eyes",
-"Meginord's Girdle"
+"Crown of Eyes"
 ],
 "Kalandra's Touch": [
+"Blackflame",
 "Blackheart",
 "Bursting Decay",
 "Cracklecreep",
+"Death Rush",
 "Evergrasping Ring",
 "Gifts from Above",
 "Heartbound Loop",
@@ -224,6 +237,7 @@
 "Snakepit",
 "Veilpiercer",
 "Venopuncture",
+"Vigilant View",
 "Whisper of the Brotherhood"
 ],
 "Kaom's Roots": [
@@ -242,17 +256,18 @@
 "Ligurium Talisman": [
 "Hand of Wisdom and Action"
 ],
+"Loreweave": [
+"Marohi Erqi"
+],
 "Mageblood": [
 "Maligaro's Virtuosity"
 ],
 "Maligaro's Virtuosity": [
 "Mageblood",
-"Marohi Erqi",
 "The Bringer of Rain"
 ],
 "Marohi Erqi": [
 "Abyssus",
-"Andvarius",
 "Apron of Emiran",
 "Assailum",
 "Astramentis",
@@ -274,7 +289,6 @@
 "Decree of Acuity",
 "Defiance of Destiny",
 "Elevore",
-"Erian's Cobble",
 "Eshtera's Path",
 "Eye of Chayula",
 "Fidelio",
@@ -284,11 +298,12 @@
 "Hand of Wisdom and Action",
 "Headhunter",
 "Hinekora's Sight",
+"Horror's Flight",
 "Icefang Orbit",
 "Idol of Uldurn",
 "Leer Cast",
 "Lightning Coil",
-"Maligaro's Virtuosity",
+"Loreweave",
 "Myris Uxor",
 "Pariah's Embrace",
 "Safrin's Resolve",
@@ -314,15 +329,11 @@
 "Wondertrap",
 "Zaida's Longevity"
 ],
-"Meginord's Girdle": [
-"Irongrasp"
-],
 "Mind of the Council": [
-"Original Sin",
-"The Thaumic Draw"
+"Call of the Brotherhood",
+"Original Sin"
 ],
 "Ming's Heart": [
-"Ingenuity",
 "Kalandra's Touch"
 ],
 "Myris Uxor": [
@@ -338,7 +349,11 @@
 "Hand of Wisdom and Action",
 "Mind of the Council",
 "Nighthowl",
+"Riptide",
 "Wake of Destruction"
+],
+"Painter's Servant": [
+"Riptide"
 ],
 "Pariah's Embrace": [
 "Marohi Erqi"
@@ -347,12 +362,21 @@
 "Enfolding Dawn",
 "Fireflower",
 "Immaculate Adherence",
+"The Coming Calamity",
 "The Fallen Formation",
 "Ventor's Gamble",
 "Vis Mortis"
 ],
-"Reins of the Lord": [
-"Bursting Decay"
+"Redbeak": [
+"Coward's Legacy"
+],
+"Riptide": [
+"Original Sin",
+"Painter's Servant",
+"Whisper of the Brotherhood"
+],
+"Sable Edge": [
+"Carnage Heart"
 ],
 "Safrin's Resolve": [
 "Marohi Erqi"
@@ -368,7 +392,6 @@
 ],
 "Snakepit": [
 "Crown of Eyes",
-"Ingenuity",
 "Kalandra's Touch"
 ],
 "Sorrowshroud": [
@@ -381,13 +404,13 @@
 "Marohi Erqi"
 ],
 "The Bringer of Rain": [
-"Belmund's Bane",
-"Hinekora's Sight",
 "Maligaro's Virtuosity",
 "Marohi Erqi"
 ],
 "The Coming Calamity": [
-"Leopold's Applause"
+"Beacon of Azis",
+"Leopold's Applause",
+"Prism Guardian"
 ],
 "The Covenant": [
 "Blood Price"
@@ -409,8 +432,8 @@
 "The Smiling Knight": [
 "Marohi Erqi"
 ],
-"The Thaumic Draw": [
-"Mind of the Council"
+"The Unborn Lich": [
+"Blackflame"
 ],
 "The Vile Knight": [
 "Marohi Erqi"
@@ -429,6 +452,7 @@
 "Marohi Erqi"
 ],
 "Veilpiercer": [
+"Blackflame",
 "Kalandra's Touch"
 ],
 "Venopuncture": [
@@ -441,6 +465,7 @@
 "Vis Mortis"
 ],
 "Vigilant View": [
+"Kalandra's Touch",
 "Marohi Erqi"
 ],
 "Vis Mortis": [
@@ -451,12 +476,14 @@
 "Ventor's Gamble"
 ],
 "Wake of Destruction": [
+"Call of the Brotherhood",
 "Original Sin"
 ],
 "Whisper of the Brotherhood": [
 "Kalandra's Touch",
 "Marohi Erqi",
-"Nighthowl"
+"Nighthowl",
+"Riptide"
 ],
 "Wings of Caelyn": [
 "Marohi Erqi"

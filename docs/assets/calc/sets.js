@@ -5,8 +5,8 @@
 */
 (function (root) {
   'use strict';
-  // LINK: what two pieces must add by being together. WIDE: how many sets are grown on from each size. SEEDS: the best alone, tried beside everything. MOST: the largest set. SURE: how many are put on for real. HOPE: how far behind good rares a set may still be and be grown on
-  const LINK = Math.log(1.04), HOPE = Math.log(1.6), WIDE = 6, SEEDS = 2, MOST = 6, SURE = 4, BATCH = 24;
+  // LINK: what two pieces must add by being together. WIDE: how many sets are grown on from each size. SEEDS: the best alone, tried beside everything. MOST: the largest set. SURE: how many are put on for real. WORTH: what being together has to add before it is called a set. HOPE: how far behind good rares a set may still be and be grown on
+  const LINK = Math.log(1.04), HOPE = Math.log(1.6), WIDE = 6, SEEDS = 2, MOST = 6, SURE = 4, BATCH = 72, WORTH = 1.05;
   const ln = v => v.map(x => Math.log(Math.max(1e-6, x))), key = p => p.map(c => c.x.n).sort().join('|');
   // q: cands [{x, slot, v}] with v the gain over a good rare alone, close: the best of them; rare(slot): the raw text of that rare; links(name): the names it is known to work with;
   // weigh([{on, raws}]) -> [{base, items:[[{slot, f}]]}]; together(worlds) -> [f]; over, works, score, LEAST, KEEP as uniques.js has them; on(): still wanted; tell(i, all)
@@ -44,7 +44,7 @@
       const own = less.map(r => q.works(r) ? q.over(whole, r) : null), leans = p.map(() => []); if (own.some(v => !v)) return null;
       two.forEach(([i, k], n) => { if (q.works(both[n]) && Math.log(own[i][0]) - Math.log(q.over(less[k], both[n])[0]) > LINK) { leans[i].push(p[k].x.n); leans[k].push(p[i].x.n); } });
       const bad = own.map((v, i) => ({ i, v: v[0], out: v[0] <= q.LEAST || !leans[i].length })).filter(o => o.out).sort((a, b) => a.v - b.v)[0]; if (bad) { p = p.filter((_, i) => i !== bad.i); continue; }
-      const v = q.over(whole, none); return v[0] > q.LEAST && v[1] >= q.KEEP && q.score(v) > 0 ? { p: p.map((c, i) => Object.assign({}, c, { v: own[i], leans: leans[i] })), v, apart: Math.exp(p.reduce((t, c) => t + Math.log(c.v[0]), 0)) } : null;
+      const v = q.over(whole, none), apart = Math.exp(p.reduce((t, c) => t + Math.log(c.v[0]), 0)); return v[0] > q.LEAST && v[0] > apart * WORTH && v[1] >= q.KEEP && q.score(v) > 0 ? { p: p.map((c, i) => Object.assign({}, c, { v: own[i], leans: leans[i] })), v, apart } : null;
     }
   }
   root.WIW_SETS = { find };

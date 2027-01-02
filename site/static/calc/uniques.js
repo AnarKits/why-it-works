@@ -65,16 +65,18 @@
           c.none = !!base[c.slot].none; Object.assign(c, await reason(b, c, world, base[c.slot], c.v, mine.filter(o => o.slot !== c.slot && !(o.slot in world)).concat(picks.map(o => ({ slot: o.slot, name: o.x.n }))))); if (!on()) return null; picks.push(c); world = Object.assign({}, world, { [c.slot]: c.x.raw }); cost *= Math.min(1, c.v[1]); left = tried.slice(1).filter(o => o.slot !== c.slot && o.x.n !== c.x.n);
         } return { picks, total }; };
         let got = await add([]), kept = null; if (!on()) return;
-        if (set) { const o = await add(set.p); if (!on()) return; if (o.total > got.total) { got = o; kept = set; const w = Object.assign({}, ...set.p.map(c => ({ [c.slot]: c.x.raw }))); for (const c of set.p) { c.none = !!base[c.slot].none; Object.assign(c, await reason(b, c, w, base[c.slot], c.v, [])); if (!on()) return; } } }
-        const picks = got.picks; await weigh(b, picks.map(c => c.x), on); if (!on()) return; M.tops[aim] = { l: picks, set: kept, n: todo.length, dear: dear.size }; going = false; tell(''); draw();
+        if (set) {
+          const o = await add(set.p); if (!on()) return; kept = set; kept.first = o.total > got.total; if (kept.first) got = o;
+          const w = Object.assign({}, ...set.p.map(c => ({ [c.slot]: c.x.raw }))); for (const c of set.p) { c.none = !!base[c.slot].none; Object.assign(c, await reason(b, c, w, base[c.slot], c.v, [])); if (!on()) return; } }
+        const picks = got.picks; await weigh(b, picks.concat(kept ? kept.p : []).map(c => c.x), on); if (!on()) return; M.tops[aim] = { l: kept && kept.first ? picks.slice(set.p.length) : picks, set: kept, n: todo.length, dear: dear.size }; going = false; tell(''); draw();
       } catch (e) { if (on()) { going = false; tell(T.failed); draw(); } }
     });
 
     // ---------- what came of it ----------
     function row(u, b, x, c) { // c: one that was picked, and why. Otherwise one that was asked for by name
-      const r = mem().of.get(x.raw); if (!r) return; const li = el('li', 'cx-gear'), h = el('button', 'cx-gearrow calc-free'), is = open === x.raw, t = Q.gear.tries(r, b), v = c ? c.v[0] : t.length ? t[0].v : 0, s = t.length ? share(t[0].f) : null, other = c ? c.v[1] : s ? s[Q.lens() === 'a' ? 0 : 1] : 1, costs = other < 0.985 ? say(Q.lens() === 'a' ? C.costsDamage : Q.named(C.costsAlive), { a: percent(1, other).slice(1) }) : ''; h.type = 'button'; h.dataset.k = 'uq-' + x.raw; h.setAttribute('aria-expanded', is ? 'true' : 'false');
+      const r = mem().of.get(x.raw); if (!r) return; const li = el('li', 'cx-gear'), h = el('button', 'cx-gearrow calc-free'), id = (c && c.leans ? 'set-' : '') + x.raw, is = open === id, t = Q.gear.tries(r, b), v = c ? c.v[0] : t.length ? t[0].v : 0, s = t.length ? share(t[0].f) : null, other = c ? c.v[1] : s ? s[Q.lens() === 'a' ? 0 : 1] : 1, costs = other < 0.985 ? say(Q.lens() === 'a' ? C.costsDamage : Q.named(C.costsAlive), { a: percent(1, other).slice(1) }) : ''; h.type = 'button'; h.dataset.k = 'uq-' + id; h.setAttribute('aria-expanded', is ? 'true' : 'false');
       h.appendChild(el('span', 'cx-slot', c ? Q.gear.word(c.slot) : t.length ? Q.gear.word(t[0].slot) : x.t)); h.appendChild(el('span', 'cx-on is-unique', x.n)); h.appendChild(el('span', 'cx-look', [c && c.none && T.empty, c && c.why && say(c.most ? T.why : T.best, { line: c.why }), c && c.needs && say(T.needs, { name: c.needs }), c && c.leans && say(T.leans, { names: both(c.leans) }), costs].filter(Boolean).join(' '))); h.appendChild(el('b', 'cx-v' + (v > 1.0005 ? ' is-gain' : v && v < 0.9995 ? ' is-cost' : ''), v ? percent(1, v) : T.no)); const m = el('span', 'c-pm'); m.setAttribute('aria-hidden', 'true'); h.appendChild(m); li.appendChild(h);
-      h.addEventListener('click', () => { open = is ? '' : x.raw; Q.paint('c-uqs', make); });
+      h.addEventListener('click', () => { open = is ? '' : id; Q.paint('c-uqs', make); });
       if (is) {
         const d = el('div', 'cx-gearbody cx-uqbody'), w = el('ul'); x.raw.split('\n').slice(3).filter(l => !/^(Radius|Implicits): /.test(l)).forEach(l => { const i = el('li'); i.appendChild(el('span', 'cx-gl', l)); w.appendChild(i); }); d.appendChild(w); Q.gear.piece(d, r, b, true); if (x.v) d.appendChild(el('p', 'calc-say', say(T.many, { n: x.v })));
         const a = el('a', null, T.page); a.href = 'name.html#' + x.s; const p = el('p', 'calc-say'); p.appendChild(a); d.appendChild(p); li.appendChild(d);
@@ -87,8 +89,10 @@
       const u = $('c-uqs'), b = Q.at(); u.textContent = ''; u.hidden = true; if (!b) return; const M = mem(), top = M.tops[Q.aim()], typed = box.value.trim().length > 1; let l = [], note = '';
       if (typed) { if (!names) return; l = named(names).filter(x => M.of.has(x.raw)); note = l.length ? T.rolls : ''; }
       else if (top) {
-        const s = top.set, n = s ? s.p.length : 0; if (s) u.appendChild(el('li', 'cx-held-foot cx-uqset', say(T.set, { n, all: percent(1, s.v[0]), apart: percent(1, s.apart) }))); top.l.slice(0, n).forEach(c => row(u, b, c.x, c)); if (s && top.l.length > n) u.appendChild(el('li', 'cx-held-foot cx-uqset', T.beside)); top.l.slice(n).forEach(c => row(u, b, c.x, c));
-        note = [top.l.length ? say(T.of, { n: num(top.n), lv: b.level }) : say(T.nothing, { n: num(top.n), lv: b.level }), s && T.inset, s && !b.mine && n > PICKS && say(T.room, { n }), top.l.length > Math.max(1, n) && T.order, top.dear && say(Q.lens() === 'a' ? T.dearA : T.dear, { n: num(top.dear) })].filter(Boolean).join(' '); }
+        // a set and the best on their own, the better of the two first
+        const s = top.set, n = s ? s.p.length : 0, head = t => u.appendChild(el('li', 'cx-held-foot cx-uqset', t)), ofSet = () => { head(say(s.first ? T.set : T.orSet, { n, all: percent(1, s.v[0]), apart: percent(1, s.apart) })); s.p.forEach(c => row(u, b, c.x, c)); };
+        if (s && s.first) { ofSet(); if (top.l.length) head(T.beside); } top.l.forEach(c => row(u, b, c.x, c)); if (s && !s.first) ofSet();
+        note = [top.l.length || s ? say(T.of, { n: num(top.n), lv: b.level }) : say(T.nothing, { n: num(top.n), lv: b.level }), s && T.inset, s && !b.mine && n > PICKS && say(T.room, { n }), (top.l.length > 1 || s && s.first && top.l.length) && T.order, top.dear && say(Q.lens() === 'a' ? T.dearA : T.dear, { n: num(top.dear) })].filter(Boolean).join(' '); }
       l.forEach(x => row(u, b, x)); if (note) u.appendChild(el('li', 'cx-held-foot calc-say', note)); u.hidden = !u.children.length;
     }
     function draw() { const b = Q.at(); if (!b) return; if (going && (b.key !== scanned || Q.aim() !== seenAim)) { going = false; turn++; tell(''); } all.textContent = going ? T.stop : T.all; if (!going && !Q.busy() && box.value.trim().length > 1 && every) { every.then(l => { names = l; if (named(l).some(x => !mem().of.has(x.raw))) { clearTimeout(wait); wait = setTimeout(look, 50); } Q.paint('c-uqs', make); }, () => {}); } else Q.paint('c-uqs', make); }
